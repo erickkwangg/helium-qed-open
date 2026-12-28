@@ -7112,3 +7112,25 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - No new claim.
 - Next: as in this run's first entry.
 - Status: in progress
+
+## 2026-12-28 10:33 UTC — W3c Blind check of W3 (run 136)
+- Did: Run 136 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI's latest full run passed (7a17afb), so there was nothing to fix.
+  - **Blind to the lead this run.** My first commands again listed recent commits and printed the end of the journal before the helper script (the usual slips); they showed only W3c's own commits and entries. Nothing of W3's or W3b's was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - The DGX Spark jobs (W3c2, W3c3, W3c4) have not run, and none of the jobs left is known to fit this sandbox. Runs 134 and 135 tried the Spark's commands on small samples. This run tried what comes after the Spark: the steps later W3c runs will take here to turn the Spark's records into E_L of 2³P and compare it (NOTES.md section 155).
+  - **The check.** New script `helium/checks/w3c/chain_dryrun.py`. On the dry runs' small sample records it runs, each in its own process as the real commands will: rule HE2P-E1's last step with all its own settings (never run whole before: the earlier dry run gave it zero constants), rule HE2P-E3's last step, and rule HE2P-EL, which adds the three parts. Rule HE2P-EL redoes each part and checks that every line it prints is in that part's saved printout (guard gA). Last, the comparison script reads rule HE2P-EL's printout. Nothing printed is a value.
+- Found:
+  - **Every step ran, in both runs.** Rule HE2P-E1's last step with its own settings took about 4 minutes here, nearly all in solving the trial state Φ(7) 21 times. So it fits the sandbox easily.
+  - **Guard gA held for all three parts:** each part, redone in another process after the others, printed only lines of its saved printout. Had it failed, E_L of 2³P would have come out "exploratory", and we would have learned it only after the Spark's hours of work.
+  - The comparison script read all five 2³P quantities from rule HE2P-EL's printout. On samples it counted none as valid, as it should, since guard gC must fail there.
+  - My predictions, written before the first run: 5 of 5 right.
+  - A slip of mine, fixed before the committed run: the first run's memory figure for each step was its parent's (a child process's count includes its parent's memory). The script now reads each process's own peak, and the committed printout is the second run's.
+  - Tests: 6 new ones, under a second. The fast set passed (1 880 passed, 6 skipped, in three shards of 7 to 8.5 minutes), from a copy made before any change and without the lead's tests.
+  - No new claim: no rule row and no value.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **The DGX Spark:** W3c4 (the pre-check, then the dry run, then the jobs; `w3c4_left.py` gives the list), then W3c2 (its dry run first, then the jobs, then `parts` before the joins). W3c3 is optional.
+  - Then blind W3c runs apply the rules once each (about 4 minutes for rule HE2P-E1's step here, 5 for rule HE2P-EL's), and then the comparison, as in run 125's entry.
+  - **Owner, a decision** (asked since run 110): pause W3c until the Spark has run, or let it go on with side checks. The Spark's commands and now the steps after them have all been tried on samples, so few useful side checks are left. If paused, please keep W3b's commits out of the last five when W3c resumes.
+  - **Owner, a request repeated from runs 86 and 98 to 135:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`; never `grep` that file or `tail` the journal" into the prompt of W3c's runs, and "do not run `tools/agent_preflight.py`".
+  - W3c stays the next eligible task (it stays `in progress`).
+- Status: in progress

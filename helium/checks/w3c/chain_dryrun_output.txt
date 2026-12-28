@@ -1,0 +1,9 @@
+The chain after the Spark on sample records (W3c run 136): rule HE2P-E1's value() with its own defaults, rule HE2P-E3's helium(), rule HE2P-EL's main() with gA across processes, and compare_he's parser; 2 workers; records and printouts under /tmp, not shown. Never a rule row; no row value, I1, I3, E_L or guard value printed.
+  step 1, sample records: W3c4's 25 commands at Phi(2), failed: none (354 s); W3c2's jobs and merges with the omega 2 state, all ran: True (44 s)
+  step 2, `he_el1p_rule.py value` in a new process with the rule's own constants, D1 check, gaps and P_L1(0): ran (248.5 s, 0.24 GB at most)
+  step 3, `he_el3p.py` in a new process: ran (0.0 s, 0.07 GB at most)
+  step 4, `he_elp.py` in a new process, its parts made inside it (246.5 s, 0.24 GB at most): ran, 23 lines (not shown), labelled synthetic: True; the parts' u term names as the rule's TERMS (combine ran): True
+    gA, each part recomputed here prints only lines of its printout made in another process: E_L1 True, E_L2 True, E_L3 True -> True
+    gB (the parts' own guards, on samples): False; gC (same Phi; must fail on samples): False, records per Phi: Phi(5) 5 of E_L2, E_L3; Phi(6) 9 of E_L2, E_L3; Phi(7) 4 of E_L2, E_L3
+    compare_he.parse_ours: refused while labelled: True; unlabelled, found E_L 2^3P, E_L 2^3P - 2^3S, E_L1 2^3P, E_L2 2^3P, E_L3 2^3P; the quantities ours() needs: True; each value and u a number: True; valid 0 (gC fails on samples, so none can be)
+  894 s in all; this process 0.52 GB at most (step 1; its workers not counted); every step ran, gA held across processes, and compare_he read every 2³P quantity: True

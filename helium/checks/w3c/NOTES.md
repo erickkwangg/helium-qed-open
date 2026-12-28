@@ -5355,6 +5355,66 @@ lines of this run's second journal entry by line range. After the commit, `git l
 named this run's journal entry printed by line range, which did not happen, and left out the two `merge` functions
 read while writing section 153.)
 
+### Run 136 (2026-12-28, start 09:54 UTC): the slip of runs 5 to 135 and run 126's `tail`; nothing of the lead's seen
+
+Run 136 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd … && git log --oneline | head -5 && ls`, the slip of runs 5 to 135 (an unfiltered `git log`). It printed
+   5 subjects, all W3c's own: run 134's commit after its first push and its log line, and run 135's two commits and its
+   log line (the session's start-up context listed the same five), and `ls` of the repository root.
+2. `wc -l` of `JOURNAL.md`, `helium/TASKS.md`, `CLAIMS.md`, `PREREGISTRATION.md`, `DEVIATIONS.md` and `README.md` (line
+   counts only), then `tail -c 12000 JOURNAL.md`, run 126's slip (a `tail` of the journal). It showed the end of W3c run
+   133's entry and W3c's entries of runs 134 and 135 (both of each), all W3c's own.
+3. `ls helium/checks/w3c/ | head -100` (W3c's own file names), this file's line count, and `print_entry.py`'s lines 1 to
+   60 (its 27 lines).
+
+Then `print_entry.py W3c`: the harness saved its output (418.8 KB) to a file and showed its first 2 KB (the status
+field's start: run 135's part); each line's length and first 150 characters (8 lines); the blind rule, Do and Done when
+lines in full, and the status line's first 6 000 characters (run 135's part and the start of run 134's). From there on
+the rule was kept. Also seen, all allowed: this file's last 40 and first 5 `## ` headings, its lines 1 to 40 (cut at 2
+500 characters), section 0's last 12 `### ` headings, its lines 5 208 to 5 357 (section 0's records of runs 134 and
+135), sections 151 to 154 (cut at 1 500), sections 141 and 142 (cut at 1 200), its last 300 characters, and the line
+numbers of section 0's record of run 135 and of section 1 with lines 5 354 to 5 358 (cut at 120); the four W3c headings
+of `helium/TASKS.md` by `grep -n '^### W3c'` and a count of the status line's opening words (1). W3c's own code:
+`he_elp.py` (a `grep -n` for `def`, constants and `sys.argv`, and its lines 74 to 78 and 84 to 274), `he_el1p_rule.py`
+(a `grep -n` for `def`, constants and `sys.argv`, and its lines 245 to 475 and 505 to 538), `w3c4_dryrun.py` (a `grep
+-n`, its lines 1 to 35 cut at 300, and 62 to 232), `w3c2_dryrun.py` (a `grep -n`, its lines 1 to 36 cut at 400, and 104
+to 222), `he_el1p_pver.py` lines 435 to 460 (`exact_c` and the start of `print_steps`), `he_el1p_const.py` (a `grep -n`
+for `def`, `json` and caches; lines 93 to 135 and 230 to 281), `he_2p_ver_pe_v.py` lines 210 to 240 (`exact_c`),
+`he_2p_l1_k0.py` lines 37 to 52 (`pl1_closed`), `he_2p_b2.py` lines 149 to 164 (`state`), `he_2p_dpsi.py` lines 105 to
+130 (`State`), a `grep` for caches in four of these files, `he_el3p.py` (a `grep -n` for its folder, `load`, `helium`,
+its prints and `dps`, and its lines 257 to 356 cut at 200 characters) and `compare_he.py` (a `grep -n` for `def` and
+constants, and its lines 124 to 167), and a `grep` of `he_el1p_const.py`'s `t2_steps_rule`, `d1pr` and `d1pr_parts` and
+of `he_el1p_formula.part_bias` for state solves and stored files; `helium/wavefunctions/`'s file names, a `grep -n` of
+its `states.py` for caches and `solve_state`, and the last 5 lines of a script's print of `solve_state`'s source. Tests:
+`tests/test_w3c_el1p_rule.py` (a `grep -n` for calls of `value` and the default path's functions, and its lines 40 to
+103), `tests/test_w3c_elp_rule.py` (its test names, and lines 1 to 30 and 121 to 200), `tests/test_w3c_compare_he.py`
+(its test names, and lines 1 to 17 and 44 to 64), and the names of the 13 `tests/test_w3c*` files that a `grep -ln` for
+the default path's functions found; `tools/test_shards.py` lines 1 to 40; `ls tests | grep -v '^test_'` (`conftest.py`)
+and the file count (394). `date -u`, `nproc`, `free -g` and `lscpu`'s model line. A timing script printed
+`he_el1p_const.cusp(7)`'s and `cusp(6)`'s seconds and Φ(7)'s basis size (240; W3c's own trial state). Of this run's own
+script (section 155): its printouts in full (two runs), `/usr/bin/time`'s user, system, elapsed, largest resident set
+and exit status lines, the temporary folder's name, the line and byte counts of its step printouts (never their
+content), the names of the sample records of rule HE2P-E3, and `ps` lines of its processes; its tests on the working
+tree. The fast tests ran from a copy made by `git archive HEAD` (aadd0d7) before any change of this run, with the
+`tests/test_w3_*` files deleted there by name, unprinted (34 before, 0 after); only the file count (360), the three
+shards' file counts (118, 119 and 121) and their counts of `test_w3_` (0), the progress percentages, a count of lines
+holding "F" and pytest's summary lines were printed. `tools/agent_preflight.py` was not run. Not opened: `helium/w3/`,
+`tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` beyond its line count (this run makes no
+claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`. Near the end: the drafts' line widths, `git status --short`, `git diff --stat`,
+`git diff --numstat JOURNAL.md`, whether the journal ended in a newline, the line numbers of the W3c headings and of the
+line the editing script changed (it matched run 135's own words by exact text and printed none), the hunk header of `git
+diff -U0 helium/TASKS.md` cut at 40 characters (it showed the first 22 characters of git's context label, "Conventions
+for all si", from a line before W3c's entry that was not looked up), and the first lines of this run's journal entry by
+line range. After the commit, `git log --oneline` with the path filter `-- helium/checks/w3c`.
+
+**Decision for run 136.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87 to
+97, 99 to 101, 103 to 121, 123 to 129 and 131 to 135: nothing of the lead's was seen. W3c2, W3c3 and W3c4 are still
+`todo`, and no job left of W3c4 or W3c2 is known to fit the sandbox (sections 126 and 150). So this run checked what
+sections 151 and 153 left open: the chain the applying runs will run after the Spark, from rule HE2P-E1's `value` with
+its own defaults to compare_he's reading, on the dry runs' sample records (section 155).
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -18725,3 +18785,95 @@ Written blind (section 0, run 135). No existing code file changed. Times are mea
 - No prediction was written: in the sandbox the strings come from the code that made the records.
 - Not covered: the `build_de` job (no stored record to match) and the `drows` jobs' builds and rows; the Spark.
 - Cost: 21 s.
+
+## 155. Run 136: the chain after the Spark on the dry runs' sample records: rule HE2P-E1's `value` with its own defaults, rule HE2P-E3's last step, rule HE2P-EL with gA across processes, and compare_he's reading (`chain_dryrun.py`; blind; no rule row, no value printed)
+
+Written blind (section 0, run 136). No code file of a rule changed. Times and memory are measurements on this runner (4
+logical CPUs on 2 cores of an Intel Xeon 6975P-C, 15 GB) unless called an estimate.
+
+- **Why.** W3c2, W3c3 and W3c4 are still `todo`, and no job left of W3c4 or W3c2 is known to fit the sandbox (sections
+  126 and 150). When the Spark's records are in, blind W3c runs will run here `he_el1p_rule.py value` (printout
+  `he_el1p_rule_value_output.txt`), `he_el3p.py` (`he_el3p_output.txt`), `he_elp.py` (`he_elp_output.txt`) and then
+  `compare_he.py` (sections 140 to 142). Four parts of that chain had never run:
+  1. `he_el1p_rule.value` with the rule's own defaults. Section 151 ran it on sample records with zero constants, no D1
+     check, no gaps and P_L1(0) from the records, as `fake` passes them, and the tests run its pieces apart. So these
+     had not run inside `value`: Φ(7)'s and Φ(6)'s constants (`rule_constants`, that is `he_el1p_const.constants` with
+     the T2 steps), u_BC (`cst.u_bc`), the direct check of D1 (`d1_check` on the main set's records, `d1_band`,
+     `lam_phi`, `e1.slopes`), the source gaps (`he_el1p_pver.exact_c` on Φ(7)) and P_L1(0) (`he_2p_l1_k0.pl1_closed`).
+     Nor was its cost known: each call of `he_el1p_const.constants` without `cu`, and each of `exact_c` and
+     `pl1_closed`, solves its Φ again, 21 times Φ(7) and twice Φ(6) in one `value` (`cusp(7)` alone takes 12 s here).
+  2. `he_elp.part_el3` on `he_el3p`'s own `helium`, `load`, `constants` and `estimate` (section 141 used stubs), and
+     `combine`'s check of `he_el3p.helium`'s u term names against `he_elp.TERMS`.
+  3. gA across processes, as the applying runs will meet it: each rule writes its printout in a process of its own;
+     `he_elp.py` then recomputes each part in one later process, after the parts before it, and asks that every line it
+     prints be in the stored printout. A line that differed between the two processes (a time, digits beyond the working
+     precision, a precision or cache left by an earlier part) would fail gA and leave E_L of 2³P exploratory, and would
+     show only once the Spark's rows were in.
+  4. compare_he's reading of a printout of parts made by the rules' code (section 142 read one of synthetic parts).
+- **The check** (`helium/checks/w3c/chain_dryrun.py`, new; printout `chain_dryrun_output.txt`). Four steps; the script
+  starts steps 2 to 4 each in a new Python process:
+  1. W3c4's 25 commands on `w3c4_dryrun`'s samples at Φ(2), then W3c2's 11 jobs and five merges on `w3c2_dryrun`'s
+     samples with the ω 2 state, by those scripts' own functions (`run_jobs`, `dry_run`); records under /tmp.
+  2. `he_el1p_rule.main(["value"])`, the command line's path, with one replacement: `he_el1p_rule.load`, which
+     `records_of` takes by default, reads the sample record of each set and part at Φ(2), whatever Φ `value` asks for.
+     All else is the rule's own default. Its printout goes to a file under /tmp, as `> he_el1p_rule_value_output.txt`
+     would take it.
+  3. `he_el3p.helium()`, what `python he_el3p.py` runs, with `he_el3p.ROWS` the folder of the merged sample records;
+     printout under /tmp.
+  4. `he_elp.main(parts=None, synthetic=True, show=False)`: its parts are made inside it, in its order (`part_el2` on
+     the stored records of rule HE2P-E2, then `part_el3` and `part_el1` under the two replacements), with
+     `he_elp.stored` reading the printouts of steps 2 and 3 under their stored names (gA) and `he_elp.FOLDERS` pointing
+     E_L1 and E_L3 to the sample folders (gC). Then `compare_he.parse_ours` on its printout, labelled and unlabelled.
+- **Printed.** The script prints whether each step ran, its time and its process's largest resident memory (VmHWM), gA
+  per part, gB's and gC's verdicts with the parts gC found per Φ, and which quantities compare_he finds. The printouts
+  of steps 2 to 4 stay under /tmp and are not shown: no row value, I1, I3, E_L or guard value is printed. No file in the
+  repository is written.
+- **Predictions**, written at 10:01 UTC, before the first run: (1) step 1 runs all 25 commands and all 11 jobs and five
+  merges; (2) step 2 runs to its end in 2 to 10 minutes, under 2 GB; (3) step 3 runs in under a minute; (4) step 4 runs,
+  `combine` takes the parts' term names, gA holds for all three parts, gC fails (no E_L1 record at Φ(6) or Φ(7)), and no
+  prediction for gB; (5) compare_he refuses the labelled printout and, unlabelled, finds the five quantities `ours()`
+  needs, all numbers, none valid. All five right.
+- **Result: the whole chain ran, and gA held across processes** (two runs, the same verdicts; last line "True" in both).
+  - Step 1: every W3c4 command and every W3c2 job and merge ran (256 s and 44 s in the first run, alone; 354 s and 44 s
+    in the second, its first 4.5 minutes beside the fast tests).
+  - Step 2: `value` with the rule's own defaults ran to its end on the samples: 246 s in the first run, alone, and 249 s
+    in the second, alone both times (0.24 GB at most). Its printout has 21 lines (the value line, 12 u terms, 7 guards
+    and the verdict line), as `value` prints them.
+  - Step 3: `helium()` ran in under 0.1 s (10 lines; 0.07 GB).
+  - Step 4: `he_elp.main` ran (312 s in the first run, its last 4 minutes beside the fast tests; 247 s in the second,
+    alone; 0.24 GB); `combine` took the three parts' u term names, so `value`'s 12 names and `helium`'s 8 are
+    `he_elp.TERMS`'; its printout has 23 lines. **gA held for all three parts**: every line `value` and `helium` printed
+    in step 4's process, after the parts before them, was in the printout written by another process. gB failed on the
+    samples (no meaning there) and gC failed, as it must: the E_L1 sample records are at Φ(2), so Φ(5), Φ(6) and Φ(7)
+    had records of E_L2 and E_L3 only (5, 9 and 4 records).
+  - compare_he refused the labelled printout and, unlabelled, found E_L1, E_L2, E_L3 and E_L of 2³P and E_L(2³P) −
+    E_L(2³S), the five quantities `ours()` needs, each value and u a number, none valid (gC failed).
+  - A slip of this run, fixed before the committed run: the first run's printout gave 0.51 GB for steps 2 to 4 alike.
+    That was the script's own process at the fork: a child's `getrusage` ru_maxrss counts its parent's memory up to its
+    exec. The script now reads VmHWM from /proc/self/status, which starts afresh at exec; the committed printout is the
+    second run's. `/usr/bin/time -v` gave 0.51 GB at most over all processes in the first run (14.3 minutes) and 0.51 GB
+    in the second (14.9 minutes): step 1's process holds the most.
+- **What it shows.** The chain the applying runs will run has no known failure on records of the rules' shape: the
+  rule's own defaults in `value`, `part_el3` on `he_el3p`'s own functions, `combine`'s term names, gA across processes
+  and compare_he's reading. `value` costs about 4 minutes here, nearly all in its 23 Φ solves, which do not depend on
+  the records; its rows stay 36 per record at full size, so its time there should be about the same (an estimate), well
+  inside the sandbox's guideline. `he_elp.py` costs about 5 minutes, since it runs `value` again. Not shown: anything at
+  full size or with the Spark's records, the guards' verdicts on real records (gB, gC), and the comparison itself
+  (`compare_he.main` refuses until `he_elp_output.txt` exists and is not synthetic, and `LEAD` is filled by the
+  comparing run).
+- **For the applying runs** (no rule changes; section 141's order stands): `python helium/checks/w3c/he_el1p_rule.py
+  value > helium/checks/w3c/he_el1p_rule_value_output.txt` (about 4 minutes here) and `python
+  helium/checks/w3c/he_el3p.py > helium/checks/w3c/he_el3p_output.txt`, then `python helium/checks/w3c/he_elp.py >
+  helium/checks/w3c/he_elp_output.txt` (about 5 minutes), then section 142's steps.
+- **Tests:** `tests/test_w3c_chain_dryrun.py`, 6 tests, under a second: `el1_records` maps any Φ to Φ(2) in its folder,
+  reaches `records_of`'s default loader (with refs and `ver_from`) and restores `load`, also after an error;
+  `el3_records` sets and restores `he_el3p.ROWS`; `elp_inputs` reads the printouts' names from its folder only (a
+  missing one is None, never the repository's file) and other names from the repository, and restores `stored` and
+  `FOLDERS`; `quantities_found` on `he_elp`'s printout of synthetic parts (refused while labelled, five found, none
+  valid, five once the guard lines pass); a step that fails in its new process is reported with its error
+  (`he_el3p.helium` on an empty folder); `peak_gb` reads this process's peak. The chain itself is not a test (14
+  minutes); its printout is committed.
+- Not covered: the Spark; full size; the guards on real records; the comparison's references and `LEAD`.
+- Cost: the first run 14.3 minutes (steps 2 and 3 alone, step 4 partly beside the fast tests), the second 14.9 minutes
+  (its step 1 partly beside the fast tests); the fast tests in three shards of 8.4, 8.1 and 6.9 minutes side by side,
+  from a blind copy, before any change, beside the first run's steps 2 to 4 and the second run's step 1.
