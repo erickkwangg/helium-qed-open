@@ -4765,6 +4765,51 @@ P_ver build left, C4's ³S, is 354 903 elements, about 56 minutes on this runner
 this run wrote the one rule left that needs no Spark row: rule HE2P-EL, which sums E_L of 2³P from its three parts,
 pushed before E_L1 and E_L3 of 2³P exist (section 141).
 
+### Run 126 (2026-12-28, start 01:31 UTC): the slip of runs 5 to 125, and a `tail` of the journal; nothing of the lead's seen
+
+Run 126 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd … && git log --oneline | head -20 && git status | head -20`, the slip of runs 5 to 125 (an unfiltered
+   `git log`). It printed 20 subjects, all W3c's own: the commits and log lines of W3c runs 121 to 125 (the session's
+   start-up context listed the last five), and a clean `git status`.
+2. `ls`, `wc -l` of six top-level files (`JOURNAL.md` 6 826 lines, `helium/TASKS.md` 1 544, `CLAIMS.md` 215), and
+   **`tail -c 12000 JOURNAL.md`**: a `tail` of the journal, which run 1's breach and the blind rule forbid, since the
+   journal's end could hold W3's entries. It printed only W3c's own entries: the end of run 123's first entry, run
+   123's second, run 124's two and run 125's. So nothing of the lead's was seen, but only because W3c's runs fill the
+   journal's end.
+3. `ls helium/checks/w3c/ | head -100` and the folder's count of names, and `print_entry.py`'s first 60 lines.
+
+Then `print_entry.py W3c`: its size (402 177 characters), its first 20 000 characters (the status field, runs 125 to
+118), and from a file each line's length and first 300 characters, the prerequisites, blind rule, Do and Done when
+lines in full, and the notes' first 6 000 and last 9 000 characters (runs 1 to 8 and 117 to 124). From there on the rule
+was kept. Also seen, all allowed: `print_entry.py W3c2`, `W3c3` and `W3c4` (lines cut at 1 500 characters, W3c2's
+further to 9 000, W3c4's in full); `ls` of `he_el1p_rule_rows/`; this file's last 40 `## ` headings, section 0's
+records of runs 124 and 125, sections 127, 140, 141 and 142 (lines cut at 1 200 to 3 000 characters), and lines on
+P_pwf's times and memory (a `grep` of this file, then lines of sections 101, 103 and 105 and the cost lines of 134 and
+135); `nproc`, `free`, `lscpu`; `he_el1p_rule.py commands`. W3c's own code,
+in parts: `he_el1p_rule.py`, `he_el1p_rows.py` (`header`, `build`, `stored`, the docstring), `he_el1p_pver.py` (`phi`,
+`channel`, `_mods`, the docstring), `he_el1p_pwf.py` (`phi`, `attach`), `he_el1p_sum.check_inputs`,
+`he_el3p_rows.merge`, `he_kgrid.py`, `hyd_el2.gl`, the numpy lines of `he_2p_b2.py`, `he_own_d.py` and `he_d3.py`, an
+import closure of `he_el1p_rule` by module name; `helium/wavefunctions/solver.py`'s docstring and inverse iteration and
+the numpy lines of `quadrature.py`; `tests/test_w3c_el1p_rows.py`'s fixtures; `tools/test_shards.py`; the pinned
+versions of five packages. From W3c's own records: `he_el1p_rule_rows/C4_verPe_phi7.json`'s header keys with the values
+of `ladder` and `E` only (no row), and `he_el1p_rows_stored_output.txt` (run 117's). The printouts of `he_2p_dpsi.first`
+(Φ(6)'s and Φ(7)'s ⟨H_B⟩ and its parts), which `spark_precheck.py` prints on its way. No stored helium row was read. The
+fast tests ran from a copy made by `git archive HEAD`, with this run's two new files copied in and the `tests/test_w3_*`
+files deleted there by name, unprinted (34 before, 0 after); only the shards' file counts and their counts of
+`test_w3_` (0), the progress percentages, a count of lines holding "F" and pytest's summary lines were printed.
+When the journal entry was appended, two more `tail -c` of the journal (its last 200 and 300 bytes, to check its
+final newline and the appended text) showed only the last line of run 125's entry and this run's own entry.
+`tools/agent_preflight.py` was not run. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's
+journal entries, `CLAIMS.md` (only its line count), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the
+E_L rows of `helium/targets/reference_values.yaml`.
+
+**Decision for run 126.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87 to
+97, 99 to 101, 103 to 121 and 123 to 125: nothing of the lead's was seen. The `tail` in item 2 is a new slip of run 1's
+kind; it is harmless only while W3c's entries are the journal's last. W3c2, W3c3 and W3c4 are still `todo`, and no job
+left fits the sandbox (run 125's decision, with P_pwf's C4 build added in section 143). So this run took the one item
+that bears on W3c4 before it runs: the machines' arithmetic for set C4, whose records come from both (section 143).
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -17220,3 +17265,53 @@ script's docstring.
 - Not covered: the large-k constants of YPP18 Table 1 against W3c's own (a possible diagnostic, with no verdict); the
   differences from He⁺ (no such row was among the E_L locations listed).
 - Cost: the tests 0.4 s.
+
+## 143. Run 126: set C4's records come from two machines; the header strings rule HE2P-E1's sum needs equal, and a one-minute pre-check for W3c4 (`spark_precheck.py`; blind; no job, no row read, no QED number)
+
+Written blind (section 0, run 126). No existing code file changed. Every time and memory figure is a measurement on this
+runner unless called an estimate.
+
+- **Why.** No W3c job fits the sandbox. Run 125 put the smallest P_ver build left, C4's ³S, at about 56 minutes. P_pwf's
+  C4 job has no H_B, but scaled from run 119's ω_ch 3 job (section 135: build 83 s, then per Φ 143 s for Φ, 259 s for
+  the sources and 344 s for the rows on 3 workers, 3 GB per row worker) by ³Dᵉ's size (1 550 against 1 046
+  functions), with the rows as N² to N³, it takes about 45 to 65 minutes with its two Φ. By panel it takes 30 to 45
+  minutes a job, since this runner's memory then allows only 2 row workers (estimates). So this run looked for what
+  could still go wrong on the Spark. One thing in rule HE2P-E1 depends on two machines. Set C4's ³Pᵉ records were made
+  here (run 124, x86-64). Its ³S, ³Dᵉ and P_pwf records will be made on the DGX Spark (aarch64). The steep sets SP4,
+  SC4 and SM4 and g6's sum "C4 + X4's ³S" also take C4's ³Pᵉ records. `he_el1p_sum.check_inputs` refuses a sum unless
+  its three P_ver records' "E" strings (20 digits) and "<P^2>" strings (16 digits) are equal, and P_pwf's "A1 direct"
+  P2 equals P_ver's "<P^2>". If the machines printed different strings, `value` would stop on C4, and only after all
+  24 jobs.
+- **What the strings depend on** (read from the code): Φ alone. The energy comes from exact rational matrices
+  (`solver.build_matrices`, `integrals.to_fmpq`) by inverse iteration in python-flint arb at 320 bits from a fixed
+  start vector (`solver.lowest_eigenvalue` through `states.solve_state`). ⟨P²⟩ comes from `he_2p_pwf.a1_direct` and
+  ⟨H_B⟩ from `he_2p_dpsi.first`, both in arb; `mp.nstr` prints them. No float64 enters them. The k nodes are mpmath
+  strings too (`he_kgrid.nodes`, Gauss–Legendre by Newton steps in mpmath in `hyd_el2.gl`, D0 fixed at 53 bits). In the
+  rule's import closure numpy appears only in `he_2p_b2.delta_quadrature`, `he_own_d.py` and `he_d3.py` (through
+  `quadrature.py` and the D₁ check), which are diagnostics or run at `value` time, on one machine. So with the pinned
+  python-flint 0.9.0 and mpmath 1.3.0 the strings should be equal on any machine. Another library version or build
+  could still change them.
+- **The pre-check** (`spark_precheck.py`). It follows the job's order: `he_el1p_rule.bases("C4")` (which installs the
+  ladders), then `he_el1p_pver.phi` for Φ(6) and Φ(7). It compares the three header fields that `he_el1p_rows.header`
+  writes from Φ alone ("E", "<H_B>", "<P^2>") with the stored `C4_verPe_phi6.json` and `_phi7.json`. It reads no row.
+  The channel build is skipped, since `phi` sets its own precision and the fields do not depend on the channel.
+  - Here: all six strings equal, in 32.2 s alone (52.6 s beside the fast tests), 0.21 GB at most (`/usr/bin/time -v`).
+    Printout `spark_precheck_sandbox_output.txt`.
+  - For W3c4 (its Do line now starts with this): run it first on the Spark, into `spark_precheck_spark_output.txt`. If
+    the last line is "all equal: True", go on. If not, make `ver C4 Pe` there too, so that C4's four records come from
+    one machine. Its build is about 38 to 65 worker-minutes at section 128's 15.1 to 26.1 ms per element (an
+    estimate).
+- **Tests:** `tests/test_w3c_spark_precheck.py`, 3 tests, about 35 s, so marked slow. (1) `phi_fields` equals
+  `he_el1p_rows.header`'s three fields on R.SMOKE's tiny ³Pᵉ channel with Φ(2). (2) The stored C4 fields are remade
+  here. (3) A stored string with its last digit changed fails the check, and the printout names that field.
+- **Predictions**, written at 01:41:42 UTC after the first run started and before any of its output was read: (1) all
+  six strings equal: right. (2) Φ(6) 15 to 30 s and Φ(7) 20 to 40 s, under 2 minutes in all: the total right, both
+  per-Φ times wrong (14.6 s and 17.0 s). (3) the largest process under 1.5 GB: right (0.21 GB).
+- Not covered:
+  - The Spark itself; the check is to run there first.
+  - P_pwf's strings: every P_pwf record is made on the Spark, beside its own set's ³S record, so the strings
+    `check_inputs` compares there come from one machine.
+  - Rule HE2P-E3's r2_w7, whose even group's P1 was made here and whose P0 and P2 will be made on the Spark.
+    `he_el3p_rows.merge` takes the header from the file with k = 0 and sums the rows without comparing strings. So a
+    machine difference there could move rows only at their last digits and would stop nothing.
+- Cost: the pre-check 32 s; its tests 33 s; the fast tests in three shards (see the journal).

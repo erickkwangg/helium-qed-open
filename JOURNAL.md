@@ -6824,3 +6824,23 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 124:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`, and never `tail` the journal" into the prompt of W3c's runs, and "do not run `tools/agent_preflight.py`".
   - W3c stays the next eligible task (it stays `in progress`).
 - Status: in progress
+
+## 2026-12-28 01:53 UTC — W3c Blind check of W3 (run 126)
+- Did: Run 126 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI's latest full run passed (9fb2a9e), so there was nothing to fix.
+  - **Blind to the lead this run, but with a new slip.** Before the helper script I listed recent commits (the usual slip) and printed the end of the journal with `tail`, which the blind rule forbids. Both showed only W3c's own work, because W3c's runs fill the journal's end. Nothing of W3's or W3b's was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - The DGX Spark jobs (W3c2, W3c3, W3c4) have not run, and none fits this sandbox's 30-minute limit. This time I also costed P_pwf's C4 job: 45 to 65 minutes here (an estimate).
+  - **What I did.** I looked for anything that could still go wrong when the Spark runs W3c4, and found one risk. Set C4's ³Pᵉ records were made here. Its other three records will be made on the Spark, which has a different kind of processor (ARM, not x86). The rule's sum refuses records whose stored energy and ⟨P²⟩ strings differ in any digit. So I wrote a one-minute pre-check, `spark_precheck.py`, and made it W3c4's first step (NOTES.md section 143).
+- Found:
+  - **The strings should match on any machine.** They depend only on the trial state Φ. Φ is computed from exact fractions with 320-bit ball arithmetic, and no ordinary floating point touches those strings. The k grid is computed in mpmath, which gives the same digits on every machine.
+  - **Here the pre-check passes:** all six strings equal (Φ(6) and Φ(7)), in 32 s. On the Spark it should show the same. If it does not, W3c4 now says to remake that one job there too (under an hour of worker time).
+  - My predictions: 2 of 3 right. Wrong: the time per Φ (15 and 17 s, a little faster than I guessed).
+  - Tests: the fast set passed (1 855 passed, 6 skipped, in three shards of 6 to 7.5 minutes), from a copy without the lead's tests. New: `tests/test_w3c_spark_precheck.py` (3 tests, about 35 s, marked slow); it passes.
+  - No existing code file changed. No row was read and no value formed. No new claim.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - **The DGX Spark:** W3c4 (pre-check first), then W3c2. W3c3 is optional.
+  - Then blind W3c runs apply the rules once each, and then the comparison, as in run 125's entry.
+  - Until the Spark runs, W3c has no blind work left that moves the result. **Owner, a decision** (asked since run 110): pause W3c until then, or let it do side checks. If paused, please keep W3b's commits out of the last five when W3c resumes.
+  - **Owner, a request repeated from runs 86 and 98 to 125:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`, and never `tail` the journal" into the prompt of W3c's runs, and "do not run `tools/agent_preflight.py`". This run's `tail` shows why.
+  - W3c stays the next eligible task (it stays `in progress`).
+- Status: in progress

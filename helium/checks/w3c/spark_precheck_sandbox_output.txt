@@ -1,0 +1,14 @@
+first omega 6: N 168  <H_B> -1.967367260957201  (Breit part 0.03508049569600353)  <H_B> - Breit -2.002447756653205  <H4> - Breit -2.002510079333441  difference 6.232e-5  (<p1^4 + p2^4> 79.2978815100, <delta(r1)> 1.25887184966; 14 s)
+first omega 7: N 240  <H_B> -1.967355246252847  (Breit part 0.03508075631322740)  <H_B> - Breit -2.002436002566075  <H4> - Breit -2.002406979651221  difference -2.902e-5  (<p1^4 + p2^4> 79.2962338539, <delta(r1)> 1.25885547941; 15 s)
+spark_precheck.py (W3c run 126; NOTES.md section 143): Phi's header fields of rule HE2P-E1's records, remade here, against the stored C4_verPe records. No row read.
+machine x86_64, Linux 7.0.0-1021-aws, Python 3.12.16, python-flint 0.9.0, mpmath 1.3.0 (backend python)
+Phi(6) (24.4 s), against the record made by: he_el1p_rows.py build C4_verPe Pe 4 r2xa 'set:5,3/5@4+set:5,2@4+set:5/4,2@4' 4 6 P0,P1,P2 (W3c)
+  E: equal True
+  <H_B>: equal True
+  <P^2>: equal True
+Phi(7) (27.9 s), against the record made by: he_el1p_rows.py build C4_verPe Pe 4 r2xa 'set:5,3/5@4+set:5,2@4+set:5/4,2@4' 4 7 P0,P1,P2 (W3c)
+  E: equal True
+  <H_B>: equal True
+  <P^2>: equal True
+seconds in all: 52.6
+all equal: True
