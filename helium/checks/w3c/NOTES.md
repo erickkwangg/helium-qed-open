@@ -4639,6 +4639,49 @@ command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_en
 that file; and `tools/agent_preflight.py` must not run with the workflow's two files set. Run 86's journal entry asked
 the owner to put the first of these into the prompt of W3c's runs; runs 98 to 121 repeated it, and run 122 repeats it.
 
+### Run 123 (2026-12-27, start 23:39 UTC): the slip of runs 5 to 122; nothing of the lead's seen
+
+Run 123 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd … && git log --oneline | head -20 && git status | head -20`, the slip of runs 5 to 122 (an unfiltered
+   `git log`). It printed 20 subjects, all W3c's own: the commits and log lines of W3c runs 118 to 122 (the session's
+   start-up context listed the last five), and a clean `git status`.
+2. `wc -c` of seven top-level files (`CLAIMS.md` 660 284 bytes), `ls`, `ls helium` and its count.
+3. `grep -n "^## " JOURNAL.md | tail -15`: the journal's last 15 `## ` headings, all W3c's (runs 116 to 122).
+4. `sed -n 6581,6760p JOURNAL.md`: W3c's own entries of runs 119 to 122, chosen from those headings (entries not titled
+   W3, as the blind rule allows; no `tail`).
+5. `ls helium/checks/`, the first 100 names of this folder with their count, and `print_entry.py`'s first 60 lines.
+
+Then `print_entry.py W3c`: its size (8 lines, 393 228 characters) and its first 40 lines cut at 3 000 characters: the
+status field's first 3 000 characters (run 122's part and the start of run 121's), the prerequisites, the notes
+field's first 3 000 characters (runs 1 to 4), and the blind rule, Do and Done when in full. From there on the rule was
+kept. Also seen, all allowed: this file's `## ` headings (the last 30 and the first 10) and `### Run` headings;
+section 0's records of runs 121 and 122; sections 9, 43 and 138 in full and section 128's constants, u and open-items
+clauses (lines cut at 1 200 to 3 000 characters); `README.md`'s lines holding "DOI" or "OSF"; W3c's own code
+(`he_el1p_formula.py` lines 1 to 275 in parts, `he_d1_gap.py` lines 1 to 70 and 199 to 473, `hyd_2p_pl1_tail.py`
+lines 1 to 360 and its `def` lines, `hyd_2p_tail.py`'s `a_op`, `weights` and `LADDERS` lines, `he_pl1_bown.py`'s
+`moments` lines 82 to 94, `hyd_pl1.py` lines 28 to 56 and its `def` lines, `he_d1.py` lines 1 to 80); W3c's stored data
+(`he_d1_gap_output.txt` lines 257 to 314, section 43's direct fits of W3c's own 2³S rows; `he_el1p_const_output.txt`'s
+lines holding B1, W3c's own constants of Φ for 2³P); `tests/test_w3c_el1p_formula.py` lines 1 to 40,
+`tools/test_shards.py` lines 1 to 40; `print_entry.py W3c2` and `W3c3`, their first three lines cut at 300 characters
+(both `todo`), and the journal's last three `## ` headings near the end of the run; `nproc`, `free`, `date`, a count of
+pytest processes; and this run's own outputs. The fast tests ran from a copy of the repository in `/tmp` made by `git
+archive HEAD` (without `.git`, before any change of this run) with the `tests/test_w3_*` files deleted by name
+unprinted (only their count, 34 before and 0 after, the shards' file counts and their counts of `test_w3_`, 0, each
+shard's progress percentage, a count of lines holding "F" in each shard's output, 0, and pytest's summary lines were
+printed). `tools/agent_preflight.py` was not run. Near the end, `git diff -U0 helium/TASKS.md | grep '^@@'` (to confirm
+that this run's two edits are W3c's lines 1178 and 1180) printed, as git's hunk context, one line from above W3c's
+entry: "Conventions for all six tasks (they follow R3's and R3c's practice):", a heading line with no number. Not
+opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only its size;
+this run makes no claim), W3's transcripts, the `notes` of
+W3's rows in `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`.
+
+**Decision for run 123.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87 to
+97, 99 to 101, 103 to 121: nothing of the lead's was seen. W3c2 and W3c3 are still `todo` and the journal's last
+entries hold no DGX Spark run. So this run took up run 122's first next item, section 138's scaled subtraction tested
+on section 43's 2³S rows, with section 138's one-electron test of it (hydrogenic 2s against 1s/8) and the printed D₁ on
+2s (section 139). Its messages hold no number of the lead's, so later runs may read them.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -16707,3 +16750,109 @@ or a least-squares fit, except the exact constants.
     the residual below 10⁻²⁰ with scale 0.99, and −0.01 × 1s's bias to 10⁻²⁰ with scale 1: right (7.4 × 10⁻²⁴).
     (9) 0.01 × |1s's bias| at most 0.026 on the six windows and below 10⁻³ on (1 000, 10⁵): right (0.025 2 and
     6.2 × 10⁻⁴).
+
+## 139. Run 123: section 138's scaled subtraction tested on section 43's 2³S rows and on hydrogen-like 2s against 1s/8; 2s's own D₁ and appendix A's printed D₁ on 2s (blind; no integral over k, no value of E_L1, no QED number)
+
+Run 123 took up run 122's first next item (section 138's proposal 3 and item 4): does the fit bias that section 43's
+direct check of the printed D₁ subtracts scale with the state's density at the nucleus, λ = B₁(state)/B₁(He⁺)? New
+files `he_d1_scale.py` (2³S, section 43's rows; output `he_d1_scale_output.txt`) and `hyd_2s_pl1.py` (one electron;
+output `hyd_2s_pl1_output.txt`, rows `hyd_2s_pl1_rows.json` and `hyd_2s_pl1_high_rows.json`), tests
+`tests/test_w3c_d1_scale.py` (11 tests, about 7 s). No existing code file changed. Every number below is an estimate
+(finite bases, least-squares fits; FLINT balls at 400 bits for the one-electron rows, radii below 10⁻⁷⁴), except the
+exact one-electron constants.
+
+- **The test on 2³S** (`he_d1_scale.py`). r_w(s) = D_fit,w − D₁,pr(ψ) − s b_w, with b_w He⁺'s bias for the same form and
+  window, s = 1 (section 43) or s = λ (section 138). A window-independent part of r (g(ψ) and any ψ-independent error
+  of the formula) is the same on every window, so the flatter set of r over the windows marks the better s. The line
+  fit r_w(1) = c + μ b_w reads the data's own scale: μ = 0 for section 43's subtraction, μ = λ − 1 for section 138's.
+  The windows share rows, so μ's spread between forms and windows, not a formal error, is its uncertainty.
+  1. Check: s = 1 gives section 43's printed D_fit − D₁,pr and bracket back for S(5), S(6) and S(7), all 168 entries.
+  2. λ = 1.037 005 on S(7) (S(5) 1.037 025, S(6) 1.037 005); the C₁ ratio and the density ratio 2d₀/32 agree to 10⁻⁴.
+  3. Section 43's main form, D + a k + (E + F ln k)/√k + G/k, on its six windows to 10⁵, S(7):
+
+     | window | b (He⁺ bias) | r(1) | r(λ) |
+     |---|---|---|---|
+     | (100, 3 000) | −2.521 | +0.015 5 | +0.108 8 |
+     | (100, 10⁴) | −1.412 | −0.014 0 | +0.038 3 |
+     | (300, 10⁴) | −0.528 | −0.053 3 | −0.033 8 |
+     | (300, 3 × 10⁴) | −0.227 | −0.004 2 | +0.004 2 |
+     | (1 000, 10⁵) | +0.062 | +0.038 7 | +0.036 4 |
+     | (100, 10⁵) | −0.418 | +0.010 6 | +0.026 1 |
+
+     Spread 0.092 with s = 1, 0.143 with s = λ. μ = +0.000 4 (S(5) −0.002 3, S(6) +0.000 9), against λ − 1 = 0.037;
+     the line's rms is 0.029, so the windows' scatter is not the bias's.
+  4. Section 43's second form, D + (E + F ln k)/√k + G/k, on its three windows to 10⁴: r(1) +0.004 6, +0.014 4,
+     +0.024 4 (spread 0.020), r(λ) +0.045 6, +0.035 5, +0.029 8 (0.016); μ = +0.020 (S(6) +0.023, S(5) −0.013).
+  5. On the four forms without G/k, μ is 0.03 to 0.05 with rms 0.000 3 to 0.001 4 (to 10⁴): D + E/√k 0.047,
+     D + a k + E/√k 0.049, D + (E + F ln k)/√k 0.032, D + a k + (E + F ln k)/√k 0.032. Their biases, 0.5 to 38 in size,
+     follow λ there.
+- **Hydrogen-like 2s at Z = 2** (`hyd_2s_pl1.py`). 2s has 1s's local Z, 1/8 of its density at the nucleus and another
+  energy (−Z²/8). P_L1 by hyd_2p_pl1_tail's radial reduction and its `Rows` unchanged (an s state's gradients live in
+  l = 1, as 1s's), on 2s data derived here in SymPy:
+  1. δφ(2s) = e^(−Zr/2)[a/r + (b₀ + b₁ r) ln r + c₀ + c₁ r + c₂ r² + c₃ r³] solves (E − H)δφ = (H4 − E4)φ identically for
+     r > 0, with c₀ from ⟨φ|δφ⟩ = 0: at Z = 2, e^(−r)[1/(2r) + (2r − 2) ln r + r²/2 + (2γ + 2 ln 2 − 21/4) r − 2 ln 2 −
+     2γ + 9/4]. E4 = −5Z⁴/128 and a = Z/4 (the δ terms' 1/r coefficient, as for 1s), checked at Z = 1, 2, 3; b₀ = −2 =
+     −Z²/2 at Z = 2, as for 1s. A₁ = −7 at Z = 2 (exact), ⟨p²⟩ = Z²/4, B₁ = √2 Z⁵/8 = 4√2, C₁ = Z⁶/8 = 8.
+  2. Rows at section 43's 15 k on L240 and L200: they agree to 1.1 × 10⁻¹⁵ (at 10⁶); 11 s on 2 workers. B₁ and C₁ hold
+     on them: free b√k and c ln k on the offset form over all 15 k give b = −2.0 × 10⁻⁵ B₁ and c = 0.10 % of C₁ (He⁺,
+     whose constants are exact: −8.0 × 10⁻⁵ and 1.4 %, the fit's own bias).
+  3. **2s's own D₁**, from 16 rows of 1s and 2s on L240 from 10⁴ to 10¹⁰ (15 s) fitted with D + (E + F ln k)/√k +
+     (G + H ln k)/k + (I + J ln k)/k^1.5: the same fit gives 1s's exact D₁ to 2.5 × 10⁻⁵, 4.4 × 10⁻⁶ and 4.5 × 10⁻⁵ on
+     three windows; D₁(2s) = −2.183 755 ± 4.5 × 10⁻⁵.
+  4. **The 2s bias does not follow He⁺'s/8 on section 43's forms.** Main form, six windows to 10⁵: 2s bias −0.014 5,
+     +0.040 7, +0.079 8, +0.071 4, +0.043 4, +0.055 9, against He⁺'s/8 −0.315, −0.177, −0.066, −0.028, +0.008, −0.052
+     (ratios −2.5 to 5.6). The second form: +0.044, +0.054, +0.061 on its three windows against −0.139, −0.071, −0.018.
+     The line slope μ′ of D_fit(W(2s)) on He⁺'s bias (density scaling: 0.125) is 0.029 on the main form to 10⁵ and
+     −0.004 on the second form to 10⁵, but 0.098 to 0.182 on the four forms without G/k.
+  5. **Appendix A's printed D₁ holds on 2s.** Section 9's one-electron reading (every electron-2 and r₁₂ term dropped,
+     E4(⟨2/r⟩ − 4E) → −4E E4, the regularized ⟨1/r³⟩, the δ bracket; `printed_d1_s`, SymPy) gives on 2s at Z = 2
+     T1 27, T2 −5/4, T3 −49.930 7, T4 29.090 4, T5 −7.093 4, so −41 + 56 ln 2 = −2.183 757 9 in the projected reading
+     ((Z/2)⟨p πδ p⟩ projected to L = 0, zero on s states). The rows' D₁(2s) minus it is +3.1 × 10⁻⁶, inside the rows'
+     4.5 × 10⁻⁵; the plain reading is Z⁶/16 = 4 off. The same code gives section 9's 1s formula exactly
+     (−352 + 320 ln 2 at Z = 2). So for one electron the printed D₁ is right on 1s (section 9), 2p (section 90) and now
+     2s, an s state with a node and a quarter of 1s's binding energy: its energy dependence and its δ bracket hold.
+- **The sum reading.** If 2³S's bias is He⁺'s (unscaled) plus its 2s electron's own, and that electron's bias is
+  hydrogenic 2s's times its density at the nucleus, then μ = (λ − 1) × 8μ′ (`he_d1_scale.compare`). On the four forms
+  without G/k: predicted 0.051, 0.054, 0.031 and 0.034 (to 10⁴) and 0.049, 0.051, 0.029 and 0.032 (to 10⁵), against
+  helium's 0.047, 0.049, 0.032 and 0.032, and 0.047, 0.047, 0.040 and 0.032: 7 of 8 within 10 %. The 8th, D + (E + F ln k)/√k
+  to 10⁵, has no offset term on windows where section 43 found the basis's error. On the G/k forms the prediction
+  (−0.001 to 0.014) and helium's μ (−0.034 to +0.021, leaving out the second form to 10⁵, which has no offset term)
+  both sit inside helium's own scatter (rms 0.029 on the main form): not resolved. So run 122's picture (a model's bias is its electrons' biases added) holds where the bias is large,
+  and its density scaling does not carry over to a 2s electron on the forms the check uses.
+- **What follows** (proposals; the rule decides).
+  1. **Section 138's scaled subtraction should not be used** on section 43's G/k forms: on 2³S it widens the main
+     form's spread from 0.092 to 0.143, and on 2s the bias of those forms is not proportional to the density.
+     Section 43's unscaled subtraction stands for 2³S. By the sum reading the 2s electron's own share on the main
+     form's six windows is 8(λ − 1) × 2s's bias = −0.004 to +0.024, inside 2³S's ±0.05.
+  2. **For 2³P** the only s electron is the inner one; the 2p electron's share is below 7.1 × 10⁻⁵ screened (section
+     138). The inner electron's density is λ = B₁(Φ(7))/B₁(He⁺) = 0.988 703 of He⁺'s (he_el1p_const's printed B₁;
+     B₁(Φ) gives the same to 10⁻⁸). Whether its bias scales with its density is not settled here: the 2s test changes
+     the energy as well, while the inner electron's local energy is close to He⁺'s (an argument, not computed). The
+     two subtractions differ by (λ − 1)b_w: +0.028 5, +0.016 0, +0.006 0, +0.002 6, −0.000 7 and +0.004 7 on the main
+     form's six windows, +0.012 5, +0.006 5 and +0.001 6 on the second form's three. Proposal for rule HE2P-E1's u_D
+     formula term: the direct check on the rule's own rows with section 43's unscaled subtraction plus 2p's share
+     (z_out = 1), each window's residual widened by |λ − 1||b_w| (at most 0.029; at most 0.006 on windows from k = 300).
+  3. The printed formula's own error, for 2³P as for 2³S, can then only come from its two-electron terms: for one
+     electron it holds on 1s, 2s and 2p.
+- **Predictions**, written before each output (`/tmp`, copied here; times corrected from `date -u` before any output,
+  see below). 2³S test, at 23:44 UTC: (1) 168 of 168 at the printed digits: right. (2) λ(S(7)) = 1.037 and S(5), S(6)
+  equal to 10⁻⁴: right (2 × 10⁻⁵). (3) the main form's scaled spread about 0.14 against 0.092, (100, 3 000) moving by
+  about +0.093: right (0.143, +0.093). (4) μ within ±0.01 of 0: right (+0.000 4). (5) the second form a little flatter
+  scaled, about 0.016 against 0.020: right. (6) under 2 minutes: right (5 s). 2s test, at 23:48 UTC: (7) E4 = −5Z⁴/128,
+  residual 0, ⟨φ|δφ⟩ = 0, a = Z/4: right. (8) the offset form's fits within 3 on the six windows: right (0.094).
+  (9) μ′ between 0.08 and 0.16 and D_fit − b/8 spreading by less than 0.1 on the main form: wrong (0.029; 0.265).
+  (10) μ′ within 10 % of 0.125 on D + E/√k and D + a k + E/√k: wrong (0.164 to 0.182, 31 % to 45 % above).
+  (11) the rows under 3 minutes: right (11 s). Direct D₁, at 23:54 UTC: (12) 1s's exact D₁ within 0.01 and 2s's D₁
+  in −2.20 to −2.08: right (4.5 × 10⁻⁵; −2.183 8). (13) 2s's bias on the main form's (100, 3 000) between −0.15 and 0:
+  right (−0.014 5). (14) under 3 minutes: right (15 s). Printed formula, at 23:57 UTC: (15) section 9's 1s form
+  exactly: right. (16) the projected reading within 10⁻⁴ of the rows' D₁(2s), the plain one 4 above: right
+  (3.1 × 10⁻⁶; 4.0).
+- My slips: the usual order slip (section 0). I stamped four prediction notes with a guessed time (23:58, 23:49, 23:55
+  and 00:00 for 23:44, 23:48, 23:54 and 23:57) and corrected each from `date -u` before its output. The first version
+  of two test helpers rewrote the stored outputs when the tests ran; they take `write=False` now, and the outputs'
+  checksums are unchanged by the tests.
+- Not covered: any 2³P row (the direct check needs P_pwf's X panel on the rule's build, section 138); whether the inner
+  electron's bias in 2³P scales with its density; the two-electron terms of the printed formula; the rule's u terms
+  and text.
+- Cost: `he_d1_scale.py` 5 s; the 2s rows 11 s and the rows to 10¹⁰ 15 s on 2 workers; each fit a few seconds; the
+  tests about 7 s.

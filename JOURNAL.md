@@ -6727,3 +6727,28 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - No new claim.
 - Next: a blind run first tests the scaling on run 32's 2³S rows (do the windows agree better with it?), then uses whichever holds for 2³P. Otherwise as in this run's first entry.
 - Status: in progress
+
+## 2026-12-28 00:02 UTC — W3c Blind check of W3 (run 123)
+- Did: Run 123 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run was cancelled (07a086d), with no failing test listed, so there was nothing to fix.
+  - **Blind to the lead this run.** My first command again listed recent commits before the helper script (the usual slip); it showed only W3c's own commits. I read the journal's W3c entries by their headings, with no `tail`. Nothing of W3's or W3b's was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - The two DGX Spark jobs that the 2³P work waits for (W3c2, W3c3) have not run yet.
+  - **What I did.** The check of the printed D₁ formula fits the helium rows and subtracts a "fit bias", measured on He⁺, whose answer is known. Run 122 asked whether that bias should first be scaled by the state's density at the nucleus (λ). I tested this two ways (NOTES.md section 139):
+    - on the stored 2³S rows (`he_d1_scale.py`);
+    - on hydrogen-like 2s, an electron with the same nuclear charge near the nucleus but 1/8 of 1s's density there and a different energy (`hyd_2s_pl1.py`, with 2s's perturbed function derived in SymPy).
+- Found:
+  - **Scaling does not help on the fits the check uses.** On 2³S it spreads the six windows' results wider: 0.143 against 0.092 unscaled. The data's own best scale is 1.000 4, not λ = 1.037.
+  - **The 2s test says why.** On those fits, the 2s bias is not He⁺'s bias divided by 8: −0.014 to +0.080 against −0.315 to +0.008. It also has the opposite sign on most windows. On cruder fits the bias does roughly follow the density, and the 2s numbers then predict 2³S's slopes within 10 % in 7 of 8 cases.
+  - **The printed formula holds for one-electron 2s.** Fitting the exact 2s rows out to k = 10¹⁰ gives 2s's own D₁ = −2.183 755 ± 0.000 045. The same fit on 1s gets the known answer to 0.000 045. Appendix A's printed formula, reduced to one electron, gives −41 + 56 ln 2 = −2.183 758, only 3 × 10⁻⁶ away. So for one electron the formula is right on 1s, 2p and 2s. Any error in it for helium must come from its two-electron terms.
+  - **For 2³P:** the inner electron's density is 0.9887 of He⁺'s. The scaling question shifts the check by at most 0.029, and by at most 0.006 on windows starting at k = 300. Proposal: subtract unscaled, as for 2³S, and add that shift to each window's uncertainty. All numbers are estimates.
+  - My predictions, written before each output: right on 14 of 16 parts. Wrong on two about 2s: I expected its bias to follow the density (it does not on the check's fits), and I expected the crude fits to follow it within 10 % (they were 31 % to 45 % above).
+  - Tests: the fast set passed (1 814 passed, 6 skipped, in three shards of 6 to 7 minutes). It ran from a copy of the repository made before any change of this run, without the lead's test files. New: `tests/test_w3c_d1_scale.py` (11 tests, about 7 s); it passes with run 122's `tests/test_w3c_el1p_formula.py`. No existing code file changed.
+  - No new claim: no value of E_L1 was formed, and no row of the 2³P rule exists.
+  - My mistakes: the usual order slip. I stamped four prediction notes with a guessed time and corrected each from the clock before its output. Two test helpers at first rewrote the stored outputs; fixed before the commit.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - A blind W3c run: the 2³P rule's u terms and text, with open items 3 to 5 and 7 settled (u_D now has its formula term: section 139's proposal), pushed before any of its rows, and a `needs-spark` task for them.
+  - The DGX Spark: W3c2 and W3c3, as before.
+  - **Owner, a decision** (runs 110 to 122): only the Spark unblocks W3c's rows. If W3c is paused meanwhile, please keep W3b's commits out of the last five when it resumes.
+  - **Owner, a request repeated from runs 86 and 98 to 122:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`, and never `tail` the journal" into the prompt of W3c's runs. Also "do not run `tools/agent_preflight.py`" there.
+  - W3c stays the next eligible task (it stays `in progress`).
+- Status: in progress
