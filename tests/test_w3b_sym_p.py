@@ -122,6 +122,10 @@ def test_signed_sources_are_el2_leans_in_its_case_and_vanish_by_antisymmetry(sma
             assert np.max(np.abs(dead[k])) <= 1e-12 * np.max(np.abs(live[k])), (sigma, tau, k)
     with pytest.raises(ValueError):
         sym_p.source_vectors_signed(st, basis, rule, 2, 1)
+    # two workers: the same sums in another order
+    pooled = sym_p.source_vectors_signed(st, basis, rule, 1, -1, workers=2)
+    for k in ("a", "b", "a_p3", "a_K"):
+        assert np.max(np.abs(pooled[k] - live[k])) <= 1e-12 * np.max(np.abs(live[k])), k
 
 
 def test_symmetric_case_against_the_cartesian_functions_point_by_point(small_case):
@@ -199,3 +203,39 @@ def test_a_small_row_on_the_symmetric_functions_obeys_its_sum_rules():
         assert abs(row[k] / tgt[k] - 1) <= tol, k
         assert abs(row[k]) <= abs(tgt[k])                      # a truncated basis approaches each from below
     assert 0.04 < row["omega_min"] < 0.07
+    # checks 1 and 2 of el2_pl2.py, now possible on the symmetric functions: the quadrature b against the exact b
+    assert row["check1"] < 1e-4 and row["check2"] < 1e-4 and row["check3"] < 1e-7
+
+
+# ---------------------------------------------------------------------------------------------------------
+# the exact vector b for either sign
+
+def test_signed_gradient_kernel_is_bethe_logs_for_the_total_gradient(small_case):
+    import bethe_log
+    import parallel_build
+    st, basis, _ = small_case
+    assert sorted(map(str, sym_p.gradient_terms_signed(1))) == sorted(map(str, bethe_log.gradient_terms()))
+    G1, G0 = sym_p.gradient_matrix_signed(basis, st.basis, 1), parallel_build.gradient_matrix(basis, st.basis)
+    assert all(G1[i, j] == G0[i, j] for i in range(G1.nrows()) for j in range(G1.ncols()))
+    # the relative gradient: the r12 terms of the two electrons add, so the kernel gains terms in r12^-2
+    assert sorted({term[3] for term in sym_p.gradient_terms_signed(-1)}) == [-2, 0, 2]
+    G2 = sym_p.gradient_matrix_signed(basis, st.basis, -1, workers=2)
+    Gm = sym_p.gradient_matrix_signed(basis, st.basis, -1)
+    assert all(G2[i, j] == Gm[i, j] for i in range(Gm.nrows()) for j in range(Gm.ncols()))
+    with pytest.raises(ValueError):
+        sym_p.gradient_matrix_signed(basis, st.basis, 0)
+
+
+@pytest.mark.slow
+def test_exact_relative_gradient_vector_against_the_quadrature(small_case):
+    """<Phi+|(d_1 - d_2) psi>: exact rational integrals against the quadrature of source_vectors_signed, two code
+    paths that share only the state. Seen: 1.2e-6 at order 6 and 9.3e-9 at order 8 (about 20 s together)."""
+    import el2_helium as el2
+    st, basis, _ = small_case
+    bx = sym_p.gradient_vector_signed(basis, st.basis, st.x, -1)
+    bxf = np.array([float(bx[i, 0].mid()) for i in range(len(basis))])
+    errs = []
+    for n in (6, 8):
+        v = sym_p.source_vectors_signed(st, basis, el2.steep_rule(n, [0.01, 0.02, 0.05]), 1, -1, workers=2)
+        errs.append(float(np.max(np.abs(v["b"] - bxf)) / np.max(np.abs(bxf))))
+    assert errs[0] < 5e-6 and errs[1] < 5e-8 and errs[1] < errs[0]

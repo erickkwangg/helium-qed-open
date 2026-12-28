@@ -21,9 +21,13 @@ quadrature of the Cartesian functions; the serial and the parallel builders agre
 -1 the builder is pstate.build_components_p; the lowest eigenvalue of H on a small basis falls as the basis
 grows, lies above our own E(2^3P) and below the He+(1s) threshold -2.
 
-NOT here yet (the next bricks, NOTES.md section 39): the source vectors <Phi+|d^- psi> and <Phi+|D^- psi> by
-quadrature (el2_lean's evaluator with the two electrons' terms subtracted), a family of such functions for
-the response, and the rows.
+Added later in the same run (below; NOTES.md section 39d, 39e): the source vectors <Phi+|d^- psi> and
+<Phi+|D^- psi> by quadrature (el2_lean's sums with two signs), a row on the symmetric functions read through
+its sum rules (`trial`), and the two rows on the same primitives read through the label-resolved sums (`pair`).
+NOT here: any logarithmic sum, any estimator, any production row.
+
+    python helium/w3/sym_p.py trial --omega-s 6 --omega-p 4 --rungs 8 --out helium/w3/sym_p_trial_rows/S6_P4_r8.json
+    python helium/w3/sym_p.py pair --omega-s 6 --omega-p 4 --rungs 8 --out helium/w3/sym_p_trial_rows/pair_S6_P4_r8.json
 """
 import pathlib
 import sys
@@ -132,12 +136,31 @@ def combine_signed(MP, MQ, arrays, sigma, tau):
     return a_p3, a_k, bq
 
 
-def source_vectors_signed(state, basis, rule, sigma, tau, chunk=2000):
+_W = {}
+
+
+def _signed_worker(span):
+    import numpy as np
+    ev, arrays, (r1, r2, r, w), chunk, tau = (_W[k] for k in ("ev", "arrays", "rule", "chunk", "tau"))
+    N = arrays[0].size
+    MP, MQ = np.zeros((N, 8)), np.zeros((N, 8))
+    for s in range(span[0], span[1], chunk):
+        sl = slice(s, min(s + chunk, span[1]))
+        p, q = chunk_sums_signed(ev, arrays, r1[sl], r2[sl], r[sl], w[sl], tau)
+        MP += p
+        MQ += q
+    return MP, MQ
+
+
+def source_vectors_signed(state, basis, rule, sigma, tau, chunk=2000, workers=1):
     """{"a", "b", "a_p3", "a_K"} of el2_lean.lean_source_vectors, generalised: <Phi^sigma_N|D^tau psi> and
     <Phi^sigma_N|d^tau psi> for an S state, each divided by 3 and by 2 pi^2. (sigma, tau) = (-1, +1) is
     el2_lean's case (the triplet rows); (+1, -1) is the case of the exchange-symmetric functions. For an
-    antisymmetric psi the cases (+1, +1) and (-1, -1) vanish on a rule that is symmetric in the electrons."""
+    antisymmetric psi the cases (+1, +1) and (-1, -1) vanish on a rule that is symmetric in the electrons.
+    workers > 1: el2_lean's pool of forked workers over contiguous spans of the points (the result then
+    differs from the serial one by the order of the additions only)."""
     import math
+    import multiprocessing
     import numpy as np
     from el2_lean import _basis_arrays
     from hessian import Evaluator2
@@ -145,14 +168,20 @@ def source_vectors_signed(state, basis, rule, sigma, tau, chunk=2000):
         raise ValueError("sigma and tau must be +1 or -1")
     r1, r2, r, w = rule[:4]
     arrays = _basis_arrays(basis)
-    ev = Evaluator2(state.float_coefficients())
-    N = arrays[0].size
-    MP, MQ = np.zeros((N, 8)), np.zeros((N, 8))
-    for s in range(0, r1.size, chunk):
-        sl = slice(s, s + chunk)
-        p, q = chunk_sums_signed(ev, arrays, r1[sl], r2[sl], r[sl], w[sl], tau)
-        MP += p
-        MQ += q
+    _W.update(ev=Evaluator2(state.float_coefficients()), arrays=arrays, rule=(r1, r2, r, w), chunk=chunk, tau=tau)
+    n = r1.size
+    try:
+        if workers <= 1:
+            MP, MQ = _signed_worker((0, n))
+        else:
+            edges = np.linspace(0, n, 4 * workers + 1).astype(int)
+            spans = [(int(lo), int(hi)) for lo, hi in zip(edges[:-1], edges[1:])]
+            with multiprocessing.get_context("fork").Pool(workers) as pool:
+                parts = pool.map(_signed_worker, spans)
+            MP = sum(p for p, _ in parts)
+            MQ = sum(q for _, q in parts)
+    finally:
+        _W.clear()
     a_p3, a_k, bq = combine_signed(MP, MQ, arrays, sigma, tau)
     scale = 1 / (3 * 2 * math.pi**2)
     return {"a": (a_p3 + a_k) * scale, "b": bq * scale, "a_p3": a_p3 * scale, "a_K": a_k * scale,
@@ -182,6 +211,70 @@ def divergence_forms_signed():
     f1 = phi * (3 + a - al * r1 + c * s1 / r) + sg * phit * ((b / r1 - be) * t / r1 + c * s2 / r)
     f2 = phi * ((b / r2 - be) * t / r2 - c * s1 / r) + sg * phit * (3 + a - al * r2 - c * s2 / r)
     return div1 - f1, div2 - f2
+
+
+# ------------------------------------------------------------------------------------------------
+# the exact vector b = <Phi^sigma|(d_1 + tau d_2) psi> (sigma = -tau), for check 1 and check 2 of a row
+
+_GRAD_TERMS = {}
+
+
+def gradient_terms_signed(tau):
+    """bethe_log.gradient_terms with the second electron's gradient multiplied by tau: the rotational average of
+    z1 [(grad_1 + tau grad_2) phi_f]_z / phi_f as [(coefficient, p, q, s)]. tau = +1 is bethe_log's own kernel
+    (tested equal); for tau = -1 the r12 terms of the two gradients add where they cancelled, so the kernel has
+    terms in r12^-2, each with the factor c of phi_f."""
+    if tau not in _GRAD_TERMS:
+        import sympy as sp
+        from pstate import _SYM, _add, _angular_average, _dot, _monomial_terms, _r1, _r2, _r12, _scale, _z1
+        _, _, _, _, _, ap, bp, cp, alp, bep = _SYM
+        d1 = ap / _r1 - alp
+        d2 = bp / _r2 - bep
+        d12 = cp / _r12
+        rel = {"R1": sp.Integer(1), "R2": sp.Integer(-1)}
+        grad1 = _add(_scale(d1 / _r1, {"R1": 1}), _scale(d12 / _r12, rel))
+        grad2 = _add(_scale(d2 / _r2, {"R2": 1}), _scale(-d12 / _r12, rel))
+        total = _add(grad1, _scale(sp.Integer(tau), grad2))
+        z_component = _dot(total, {"Z": sp.Integer(1)})
+        _GRAD_TERMS[tau] = tuple(_monomial_terms(_angular_average(_z1 * z_component)))
+    return _GRAD_TERMS[tau]
+
+
+def gradient_matrix_signed(p_basis, s_basis, tau, workers=1):
+    """Exact G[g, f] = <Phi^sigma_g,z|(d/dz1 + tau d/dz2)|phi_f - phi_f(swapped)> / (2 pi^2) with sigma = -tau, as
+    fmpq_mat. By exchange symmetry <Phi^sigma_g|d^tau|psi_f> = (1 - sigma tau) [kappa(g, f) - kappa(g, f~)] with
+    kappa(g, f) = <z1 phi_g|(d/dz1 + tau d/dz2)|phi_f> (it vanishes for sigma = tau), so the entries are
+    bethe_log.gradient_matrix's with the signed kernel; parallel_build's row function is used as it is.
+    tau = +1: parallel_build.gradient_matrix (tested equal)."""
+    from bethe_log import _GradElements
+    from pstate import _exactify
+    if tau not in (1, -1):
+        raise ValueError("tau must be +1 or -1")
+    top = max(f.a + f.b + f.c for f in p_basis) + max(f.a + f.b + f.c for f in s_basis)
+    el = _GradElements(top + 10)
+    el.terms = [(_exactify(coeff), p, q, s) for coeff, p, q, s in gradient_terms_signed(tau)]
+    state = parallel_build._STATE
+    state.clear()
+    state.update({"p": p_basis, "s": s_basis, "gel": el})
+    G = flint.fmpq_mat(len(p_basis), len(s_basis))
+    try:
+        for i, row in parallel_build._run(parallel_build._rows_g, parallel_build.row_groups(p_basis), workers):
+            for j, (p, q) in enumerate(row):
+                G[i, j] = flint.fmpq(p, q)
+    finally:
+        state.clear()
+    return G
+
+
+def gradient_vector_signed(p_basis, s_basis, x, tau, prec=512, workers=1):
+    """b = G x as an arb column (x: the S state's coefficients): the exact <Phi^sigma|d^tau psi>, sigma = -tau."""
+    old = flint.ctx.prec
+    flint.ctx.prec = prec
+    try:
+        G = flint.arb_mat(gradient_matrix_signed(p_basis, s_basis, tau, workers))
+        return G * flint.arb_mat([[v] for v in x])
+    finally:
+        flint.ctx.prec = old
 
 
 # ------------------------------------------------------------------------------------------------
@@ -221,17 +314,35 @@ def minus_row(state, basis, rule, workers=1):
 
 def signed_row(state, basis, rule, sigma, workers=1):
     """The row on Phi^sigma with the sources of the matching sign tau = -sigma (sigma = -1: the triplet row of
-    el2_pl2.py, <D psi|G_-|d psi>, here with the quadrature b; sigma = +1: <D^- psi|G_+|d^- psi>)."""
+    el2_pl2.py, <D psi|G_-|d psi>; sigma = +1: <D^- psi|G_+|d^- psi>). As in el2_pl2.py, beta is the projection
+    of the EXACT b of that sign, the a vectors are by quadrature, and the row carries checks 1, 2 and 3."""
     import numpy as np
     import el2_pl2
     S, T, V, W = components_p_signed(basis, sigma, workers=workers)
     H = T - 2 * V + W
-    vec = source_vectors_signed(state, basis, rule, sigma, -sigma)
+    vec = source_vectors_signed(state, basis, rule, sigma, -sigma, workers=workers)
     s = float(state.s.mid())
-    omegas, (alpha, beta, alpha_k), info = el2_pl2.spectrum(
-        H, S, state.energy, [list(vec["a"]), list(vec["b"]), list(vec["a_K"])])
+    # the exact b (el2_pl2's checks 1 and 2: the only vector with an exact value, here for either sign)
+    bx = gradient_vector_signed(basis, state.basis, state.x, -sigma, workers=workers)
+    bx = [bx[i, 0] for i in range(len(basis))]
+    bxf = np.array([float(v.mid()) for v in bx])
+    b_err = {}
+    for key in sorted({(str(f.alpha), str(f.beta)) for f in basis}, key=lambda t: (float(eval(t[0])), t[1])):
+        idx = [i for i, f in enumerate(basis) if (str(f.alpha), str(f.beta)) == key]
+        b_err[f"{key[0]}, {key[1]}"] = float(np.max(np.abs(vec["b"][idx] - bxf[idx])) / np.max(np.abs(bxf[idx])))
+    omegas, (alpha, beta, beta_q, alpha_k), info = el2_pl2.spectrum(
+        H, S, state.energy, [list(vec["a"]), bx, list(vec["b"]), list(vec["a_K"])])
+    ks = np.array(el2_pl2.KGRID)
+    j_exact = 3 * np.sum(beta**2 / (omegas + ks[:, None]), axis=1) / s
+    j_quad = 3 * np.sum(beta_q**2 / (omegas + ks[:, None]), axis=1) / s
+    kcheck = [0.1, 100.0, 1e4]
+    j_direct = el2_pl2.direct_j(H, S, state.energy, bx, kcheck, state.s)       # check 3: a 512-bit solve
+    j_spec = [float(3 * np.sum(beta**2 / (omegas + k)) / s) for k in kcheck]
     wgt = 3 * beta**2 / s
     return {"N": len(basis), "s": s, "omega_s": state.omega, "points": vec["points"],
+            "check1_b_quadrature_error": b_err, "check1": max(b_err.values()),
+            "check2": float(np.max(np.abs(j_quad / j_exact - 1))),
+            "check3": max(abs(x / y - 1) for x, y in zip(j_spec, j_direct)),
             "trk": (2 / 3) * float(np.sum(wgt / omegas)), "sum_w": float(np.sum(wgt)),
             "closure": -3 * float(np.sum(alpha * beta)) / s,
             "closure_K": -3 * float(np.sum(alpha_k * beta)) / s,
@@ -264,6 +375,7 @@ def trial(args):
           f"N = {row['N']}, {row['points']} points, {row['seconds']:.0f} s; lowest omega {row['omega_min']:.6f}")
     for k in ("trk", "sum_w", "closure_K", "D_K"):
         print(f"   {k:10s} row {row[k]:+.9f}   target {tgt[k]:+.9f}   row/target - 1 = {row[k] / tgt[k] - 1:+.2e}")
+    print(f"   checks 1, 2, 3 (el2_pl2.py's, with the exact b): {row['check1']:.1e}, {row['check2']:.1e}, {row['check3']:.1e}")
     if args.out:
         # scalars only: no array of the response is stored before an estimator for it is pushed
         pathlib.Path(args.out).parent.mkdir(parents=True, exist_ok=True)
@@ -317,6 +429,9 @@ def pair(args):
           f"N = {len(basis)}, {rows[1]['points']} points, {out['seconds']:.0f} s; top energy {rows[1]['omega_max']:.3e}")
     for k, t in tgt.items():
         print(f"   {k:11s} pair of rows {sums[k]:+.9f}   state alone {t:+.9f}   difference {sums[k] - t:+.2e}")
+    for name, sg in (("antisymmetric", -1), ("symmetric", 1)):
+        print(f"   checks 1, 2, 3 of the {name} row (el2_pl2.py's, with the exact b of its sign): "
+              f"{rows[sg]['check1']:.1e}, {rows[sg]['check2']:.1e}, {rows[sg]['check3']:.1e}")
     print(f"   each row's own D_p3: {sums['D_p3_minus_row']:+.6f} (antisymmetric), {sums['D_p3_plus_row']:+.6f} (symmetric)")
     if args.out:
         pathlib.Path(args.out).parent.mkdir(parents=True, exist_ok=True)
