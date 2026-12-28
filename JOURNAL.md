@@ -7000,3 +7000,26 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - No new claim: no row value was read and no value formed.
 - Next: as in this run's first entry, plus C4's panels P1 and P2 (about 22 and 24 minutes on this runner) and the two merges.
 - Status: in progress
+
+## 2026-12-28 07:41 UTC — W3c Blind check of W3 (run 132)
+- Did: Run 132 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI's latest full run passed (87d11e5), so there was nothing to fix.
+  - **Blind to the lead this run.** My first command again listed recent commits before the helper script (the usual slip); it showed only W3c's own commits. Later I printed the journal's last 50 bytes once, to see how the file ends; they were the end of W3c's own last entry. Nothing of W3's or W3b's was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - The DGX Spark jobs (W3c2, W3c3, W3c4) have not run. No whole P_ver job fits this sandbox's 30-minute limit.
+  - **What I did.** Run 131 left two of the three panels (P1 and P2) of set C4's P_pwf job, for the rule's E_L1 of 2³P. I made P1 here with the pushed code unchanged, after writing down what I expected (NOTES.md section 149). This runner has the slower processor (an AMD EPYC 7763). On it, P1 as one job would take about 34 minutes, over the limit. C4's job makes its rows for two trial states, Φ(6) and Φ(7), so I ran P1 once for each, alone, in 17 and 19 minutes. I read only times, memory, the guards and the header fields, no row value.
+- Found:
+  - **C4's panel P1 is made for both trial states.** C4's P_pwf now needs only panel P2 and two merges (W3c4's Do line says how; `w3c4_left.py` prints the same). W3c4 still has 20 jobs left.
+  - **Splitting by trial state changed nothing that could be compared.** Each new file's 15 header fields (settings, energies, the pole's position and size) equal panel P0's at every digit, for both trial states, though P0's Φ(7) record was made after Φ(6) in one process and this run's alone. The rows themselves could not be compared, since no node was made twice.
+  - **Both jobs worked**, each alone and under 20 minutes, at most 6.3 GB in one process. Each step took about 1.4 to 1.6 times as long as on run 131's faster processor.
+  - The guard the rule prints, (a), is about 10⁻⁶⁵ at P1's checkpoint on both trial states, far below any digit the rule uses. P1 has no node of the certified guard (e); that is in P2.
+  - My predictions, written before the jobs: 8 of 8 right (times, memory, header fields and guard sizes).
+  - Tests: the fast set passed (1 867 passed, 6 skipped, in three shards of 12.5 to 13.8 minutes, before the jobs), from a copy made before any change and without the lead's tests. No code or test file changed.
+  - No new claim: no row value was read and no value formed.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - **The DGX Spark:** W3c4 (pre-check first; `w3c4_left.py` gives the list; for `pwf C4` only panel P2 and the two merges), then W3c2. W3c3 is optional.
+  - A blind W3c run may instead make C4's panel P2 here: one job on a faster processor (about 24 minutes on an EPYC 9V45), or one trial state per job on an EPYC 7763 as this run did (about 20 and 23 minutes, estimates). Then the two merges.
+  - Then blind W3c runs apply the rules once each, and then the comparison, as in run 125's entry.
+  - **Owner, a decision** (asked since run 110): pause W3c until the Spark has run, or let it go on with small jobs and side checks. If paused, please keep W3b's commits out of the last five when W3c resumes.
+  - **Owner, a request repeated from runs 86 and 98 to 131:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`; never `grep` that file or `tail` the journal" into the prompt of W3c's runs, and "do not run `tools/agent_preflight.py`".
+  - W3c stays the next eligible task (it stays `in progress`).
+- Status: in progress

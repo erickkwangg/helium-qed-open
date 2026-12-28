@@ -5086,6 +5086,63 @@ makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`,
 whole P_ver job fits the sandbox. Runs 129 and 130 named set X4's P_pwf panel P2 as the job for a blind run here, so
 this run made it alone, with the pushed code unchanged, then the merge (section 148), and ran the fast tests after it.
 
+### Run 132 (2026-12-28, start 06:45 UTC): the slip of runs 5 to 131, and a `tail -c 50` of the journal; nothing of the lead's seen
+
+Run 132 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd … && git log --oneline -5 && git status | head -20`, the slip of runs 5 to 131 (an unfiltered
+   `git log`). It printed 5 subjects, all W3c's own: the commits and log lines of W3c runs 130 and 131 (the session's
+   start-up context listed the same five), and a clean `git status`.
+2. `grep -n "^## " JOURNAL.md | tail -15` (the journal's last 15 headings, all W3c's: runs 123 to 131) and the
+   journal's line count, then the journal's lines 6 881 to 7 002 by range (W3c's own entries of runs 128 to 131).
+3. `ls helium/checks/w3c/ | head -100` (W3c's own file names), `print_entry.py --help` (it printed "0 headings for
+   --help; nothing printed") and `print_entry.py`'s lines 1 to 60 (its 27 lines).
+
+Then `print_entry.py W3c`: its size (417 055 characters), its first 6 000 characters (the status field: run 131's
+part, run 130's and run 129's, to the start of run 129's after-push part), each line's length and first 100
+characters (8 lines), and the prerequisites, blind rule, Do and Done when lines in full. From there on the rule was
+kept but for one slip below. Also seen, all allowed: this file's size and its `## ` and `### ` headings (the first
+40; from the 40th on into a saved file, of which the first 2 KB were shown, section 0's runs 39 to 54; from the 120th
+on, cut at 120 characters), section 0's record of run 131 (cut at 1 500 characters a line) and section 148 in full
+(cut at 2 500); `nproc`, `free -g`, `lscpu` (model, CPUs, threads, cores, socket) and `uptime`; `print_entry.py W3c4`
+(each line's length and first 300 characters, then the Do and Done when lines in full; `todo`). W3c's own code:
+`he_el1p_rule.py` (its line count, a `grep -n` for `def`, `sys.argv`, `OMEGA_PHI` or `phis`, cut at 200, and its
+lines 95 to 124, 141 to 200, 225 to 265 and 505 to 538), `he_el1p_pwf_rows.py` (a `grep -n` for `def`, `HEADER` or
+`phis`, and its lines 60 to 110 and 171 to 246), `w3c4_left.py` (a `grep -n` for "output" or "printout", its lines 40
+to 110, and `w3c4_left.py 2`'s first 5 lines and C4's P_pwf lines), `tools/test_shards.py` lines 1 to 60;
+`he_el1p_rule.SETS["C4"]`'s ω, ladder, extra, Φs and panels, `he_el1p_rows.fname` for P1, and P1's nodes from
+`he_el1p_pwf_rows.jobs(("P1",))`; the file names in `he_el1p_rule_rows/`; the printout
+`he_el1p_rule_C4_pwf_P0_output.txt` (3 lines: the build, then each Φ's k₀ and limits, header fields). By scripts in
+`/tmp` (not kept): the key names of C4's Φ(7) P0 record; of C4's two P0 records the settings, k₀, the seconds, each
+node's panel, index, k (10 digits) and seconds, the guard fields, and which header fields equal the other Φ's; the
+guard (a) lines of SC4's, SP4's, SM4's and X4's merged records, X4's P1 node lines and P2's guard lines. `pgrep` lines
+of the test processes, which showed the first test file of each shard (none of W3's). **The slip:** `tail -c 50
+JOURNAL.md` through `od -c`, to see whether the file ends in a newline (with `tail -c 200` of this file). It showed
+"atus: in progress" and a newline, the end of W3c run 131's after-push entry: run 126's slip, a `tail` of the
+journal, in its smallest form, and W3c's own text.
+Of this run's own jobs (section 149): their printout (one line per channel build and per record, with k₀ and the
+limits, header fields), `/usr/bin/time`'s exit status, elapsed, user, system and largest resident set lines, `ps`
+lines of the job, the memory sampler's lines, and from the two records, by the reader script, the settings, k₀, the
+seconds, each node's panel, index, k (10 digits) and seconds, the guard fields, and which header fields equal those
+of C4's P0 record of the same Φ and of the other Φ's P1 record; no row value. Then `w3c4_left.py 2` (its first line
+and C4's P_pwf lines), `--check`'s exit code (1) and its tests on the working tree (12 passed). The fast tests ran
+from a copy made by `git archive HEAD` (db240a7) before any change of this run, with the `tests/test_w3_*` files
+deleted there by name, unprinted (34 before, 0 after); only the three shards' file counts (117, 117 and 120) and
+their counts of `test_w3_` (0), the progress percentages, a count of lines holding "F" (0 in each) and pytest's
+summary lines were printed. `tools/agent_preflight.py` was not run. Near the end: `git diff --stat`, the line ranges
+of `git diff -U0 helium/TASKS.md`'s hunks (1 178 and 1 203, without git's context label), the line numbers of the
+four W3c headings (1 177, 1 185, 1 192 and 1 199), W3c4's new sentence on `pwf C4` and the start of W3c's status
+field through `print_entry.py`, a count of the journal's removed lines (0), and this run's journal entry by line
+range. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal
+entries, `CLAIMS.md` (this run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the
+E_L rows of `helium/targets/reference_values.yaml`.
+
+**Decision for run 132.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87 to
+97, 99 to 101, 103 to 121, 123 to 129 and 131: nothing of the lead's was seen. W3c2, W3c3 and W3c4 are still `todo`,
+and no whole P_ver job fits the sandbox. Run 131 named set C4's P_pwf panels P1 and P2 as jobs a blind run may make
+here. This runner is an EPYC 7763, on which P1 as one job would take about 34 minutes, so this run made P1 one Φ per
+process, each alone and under 20 minutes, with the fast tests before them (section 149).
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -18029,3 +18086,82 @@ estimate.
     4 different; k₀ inside g4's window and within 10⁻¹⁰ of SC4's; Φ(6)'s and Φ(7)'s k₀ different: right (3.0 × 10⁻¹²
     from SC4's). (4) guard (a) at P0's node of Φ(7) between 10⁻⁷² and 10⁻⁵⁶ in B and between 10⁻⁷⁰ and 10⁻⁵⁵ in Q:
     right (1.4 × 10⁻⁶³ and 1.15 × 10⁻⁶³).
+
+## 149. Run 132: rule HE2P-E1's job `pwf C4`'s panel P1 in the sandbox, one process per Φ (blind; no row value read, no integral over k, no QED number)
+
+Written blind (section 0, run 132). No code file changed. The jobs ran the pushed code unchanged. Every time and memory
+figure is a measurement on this runner (4 logical CPUs on 2 cores of an AMD EPYC 7763, 15.6 GB) unless called an
+estimate.
+
+- **Why.** W3c2, W3c3 and W3c4 are still `todo`, and no whole P_ver job fits the sandbox. Section 148's last bullet left
+  set C4's P_pwf needing panels P1 and P2 and the merges at Φ(6) and Φ(7), and named P1 (about 22 minutes on run 131's
+  EPYC 9V45) and P2 (about 24) as jobs a blind run may make here. This runner is an EPYC 7763, which ran each step 1.4
+  to 1.7 times slower than the 9V45 (section 148). Scaled by those factors, C4's P0 times give about 34 minutes for P1
+  as one job (an estimate), over the sandbox's 30-minute guideline. C4's job makes Φ(6) and Φ(7) on one channel build,
+  and `he_el1p_pwf_rows.build` takes the Φs as an argument. So this run made P1 one Φ per process, each well under the
+  guideline, at the cost of a second build (about 4 minutes), with the fast tests before the jobs, not beside them.
+- **The command.** Each job ran `he_el1p_rule.run_pwf`'s call with the Φs `(6,)`, then `(7,)`, in place of the set's
+  `(6, 7)`, from the repository root, with stdout appended to the printout `he_el1p_rule_C4_pwf_P1_output.txt`:
+  `OMP_NUM_THREADS=1 python -c "import sys; sys.path.insert(0, 'helium/checks/w3c'); import he_el1p_rule as H,
+  he_el1p_pwf_rows as PR; s = H.SETS['C4']; PR.build('C4_pwf', s['omega_ch'], s['ladder'], s['s'][0], 2, (OMEGA,),
+  ('P1',), out_dir=H.OUT, bases=H.bases('C4'))"` with OMEGA 6, then 7. The records' `made_by` is the one a whole job
+  writes for each Φ (`he_el1p_pwf_rows.py build C4_pwf 4 r2xa 1 2 <Φ> P1 (W3c)`); only `seconds total` differs, since
+  in a whole job Φ(7)'s counts Φ(6)'s time too. Memory was sampled every 5 s from `/proc/PID/smaps_rollup` by a script
+  in `/tmp` (not kept), with `/usr/bin/time -v` around each job. Only times, memory, the nodes' positions, k₀, the
+  guards and the header fields were read, the last compared by a script that printed only which agree; no row value.
+- **P1 at Φ(6)** (12 nodes, k from about 1.04 to 95.8; guard (a) at index 6, k ≈ 13.34), alone: 17.3 minutes (1 033.9
+  s in the record; 17:15 wall; user CPU 1 482 s). The build took 234 s, Φ(6) 99 s, attach 319 s and the 12 rows 381 s
+  (the record's `seconds rows`, 700.2 s, counts attach too): plain nodes 42.6 to 44.7 s, the guard (a) node 251.4 s.
+  Record `he_el1p_rule_rows/C4_pwf_phi6_P1.json`.
+  - Against run 131's P0 of the same set on its EPYC 9V45: the build 1.46 times slower here, Φ(6) 1.62 times, attach
+    1.64 times, the guard (a) node 1.48 times (P0's at another k). So this CPU stands to the 9V45 as section 148
+    found from run 129's 7763.
+  - Memory: the parent alone held 4.75 GB at the end of attach, before the fork. The largest process reached 6.19 GB
+    resident (6.21 GB by `/usr/bin/time`) and the summed PSS 10.96 GB near the end of the rows, and at least 4.30 GB
+    stayed available. Less than P0's whole job (6.47 GB and 12.26 GB), which held both Φ.
+  - k₀ and all 15 header fields equal P0's Φ(6) record's at every digit.
+  - **Guard (a) at P1's node: 4.1 × 10⁻⁶⁶ (B and A) and 9.1 × 10⁻⁶⁶ (Q).** From P0's node (1.43 × 10⁻⁶³ and 1.15 ×
+    10⁻⁶³ on Φ(6)) that is 348 times lower in B and 126 in Q, where the 2³S pole law 1/|k₀ − k| gives 79: in Q, (a) ×
+    |k₀ − k| is 1.9 × 10⁻⁶⁴ at P0's node and 1.2 × 10⁻⁶⁴ at P1's, 1.6 times below the law (the step sets' Q fell 80
+    to 115 times from P0 to P1). All far below any digit the rule uses; P1 has no guard (e) node.
+- **P1 at Φ(7)**, alone, after the first: 19.2 minutes (1 150.2 s in the record; 19:11 wall; user CPU 1 637 s). The
+  build took 233 s, Φ(7) 149 s, attach 385 s and the 12 rows 384 s (`seconds rows` 768.6 s): plain nodes 42.7 to 45.3
+  s, the guard (a) node 253.6 s. Record `he_el1p_rule_rows/C4_pwf_phi7_P1.json`. Against P0's Φ(7) part on the 9V45:
+  Φ(7) 1.62 times slower, attach 1.54 times, the guard node 1.41 times.
+  - Memory: the parent held 4.85 GB at the end of attach; the largest process reached 6.34 GB resident (6.34 GB by
+    `/usr/bin/time`) and the summed PSS 11.14 GB near the end of the rows; at least 4.12 GB stayed available.
+  - **k₀ and all 15 header fields equal P0's Φ(7) record's at every digit,** though P0's Φ(7) was made after Φ(6) on
+    the same channel build in one process, and this one alone. So making Φ(6) first does not change any header field
+    of Φ(7).
+  - **Guard (a) at P1's node: 4.0 × 10⁻⁶⁶ (B and A) and 9.1 × 10⁻⁶⁶ (Q),** within 4 % of Φ(6)'s in B and A and 0.1
+    % in Q. So, as on P0, guard (a) follows the ³S basis, not Φ.
+- **What is left of `pwf C4`.** Panel P2 at both Φ, then `merge C4 pwf 6` and `merge C4 pwf 7`; no merge was run,
+  since `merge` needs all three panels. `w3c4_left.py 2` now prints `C4 pwf: panels (panels left P2)`, the command
+  `pwf C4 2 P2` with its printout `he_el1p_rule_C4_pwf_P2_output.txt`, and the two merges; 25 jobs, 5 done, 20 left,
+  no printout missing; its tests pass on the folder (12). W3c4's Do line said to run `pwf C4 WORKERS P1,P2`, which
+  would now make P1 a second time (in a file `..._P1P2.json`) and stop the merge ("a panel is in two files"). It now
+  says to run only `pwf C4 WORKERS P2`, and, if `merge` stops on a header field, to remake P0 and P1 there by two
+  jobs, `pwf C4 WORKERS P0` and `pwf C4 WORKERS P1`, which overwrite the sandbox's files of the same names, before
+  merging again. Its Done when still counts 20 jobs.
+- **For W3c4 and later blind runs.**
+  - Making a panel one Φ per process gives records whose 15 header fields equal those of a whole job's, at every
+    digit (Φ(6) and Φ(7) here, against P0's, which run 131 made with both Φ in one process). The rows were not
+    compared, as no two files hold the same node.
+  - On an EPYC 7763, C4's P2 would take about 20 minutes at Φ(6) and 23 at Φ(7), one Φ per process, or about 39 as
+    one job (estimates: this run's steps, with P2's two guard nodes, (a) and (e), at about 250 s each); on an EPYC
+    9V45 about 24 as one job (section 148's estimate). Check `lscpu` first.
+- **Predictions**, written at 06:51:17 UTC, before the fast tests ended and before either job started (job 1 at
+  07:03:18, job 2 at 07:20:44). Job 1: (1) 15 to 22 minutes, with the build 200 to 270 s, Φ(6) 85 to 125 s, attach 270
+  to 360 s, the rows 330 to 470 s, plain nodes 42 to 58 s, the guard node 230 to 320 s: right (17.3; every part
+  inside, the plain nodes at the bottom of the range). (2) the largest process 5.8 to 7.0 GB, summed PSS under 13 GB,
+  at least 2 GB available: right (6.21, 10.96 and 4.30 GB). (3) 12 rows at P1's nodes, guard (a) at i = 6, all 15
+  header fields equal to P0's Φ(6) record's: right. (4) guard (a) at P1's node between 5 × 10⁻⁶⁶ and 5 × 10⁻⁶⁵ in Q
+  and between 10⁻⁶⁷ and 5 × 10⁻⁶⁴ in B: right (9.1 × 10⁻⁶⁶ and 4.1 × 10⁻⁶⁶). Job 2: (1) 17 to 25 minutes, with the
+  build 200 to 270 s, Φ(7) 130 to 180 s, attach 350 to 460 s, the rows 360 to 500 s, plain nodes 42 to 60 s, the guard
+  node 240 to 330 s: right (19.2; every part inside). (2) the largest process 6.0 to 7.2 GB, summed PSS under 13.5
+  GB, at least 1.5 GB available: right (6.34, 11.14 and 4.12 GB). (3) all 15 header fields equal to P0's Φ(7)
+  record's: right. (4) guard (a) within 10 % of Φ(6)'s in each of B, A and Q: right (4 %, 4 % and 0.1 %). So 8 of 8.
+- Not covered: C4's panel P2 and the merges; the other P_pwf jobs (Q4, QL4 and M5) and every P_ver job but `ver C4
+  Pe`; whether rows (not only headers) made one Φ per process equal a whole job's (no node was made twice); the Spark.
+- Cost: 17.3 and 19.2 minutes on 2 workers, one after the other; the fast tests before them, in three shards of 12.5,
+  13.4 and 13.8 minutes side by side.
