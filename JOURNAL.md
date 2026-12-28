@@ -6935,3 +6935,13 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 128:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`, and never `tail` the journal" into the prompt of W3c's runs, and "do not run `tools/agent_preflight.py`". This run's `tail` shows why.
   - W3c stays the next eligible task (it stays `in progress`).
 - Status: in progress
+
+## 2026-12-28 05:33 UTC — W3c Blind check of W3 (run 129, after the first push)
+- Did: Still run 129, still blind. Time was left, so I made set X4's P_pwf panels P0 and P1 here in one job, with the pushed code unchanged and nothing beside it, after writing down what I expected. X4 adds one more power of the same functions to every channel, so it also tested my reading of guard (a).
+- Found:
+  - **The job worked:** 28.8 minutes, at most 6.7 GB in one process. X4's P_pwf now needs only panel P2 and a merge (W3c4's Do line says how), here or on the Spark.
+  - **Guard (a) is the smallest yet** (about 10⁻⁶⁶, some ten million times below set SC4's). So adding more powers of the same functions does not raise it; adding a new exponent or steeper pairs does. All these guards are far below any digit the rule uses; the rule only prints guard (a).
+  - My predictions: 4 of 6 right. Wrong: guard (a) (below my range, though the reading behind it held) and the largest process's memory (just under my range).
+  - No new claim: no row value was read and no value formed.
+- Next: as in this run's first entry, plus X4's panel P2 (about 23 to 25 minutes on this runner) and its merge.
+- Status: in progress

@@ -4967,7 +4967,8 @@ W3's journal entries, `CLAIMS.md` (only its line count), W3's transcripts, the `
 it is harmless only while W3c's entries are the journal's last. W3c2, W3c3 and W3c4 are still `todo`, and no whole
 P_ver job fits the sandbox. Run 128 left set SP4's P_pwf needing only panel P2 and the merge, and named set X4's P_pwf
 as the other one a blind run could make here the same way. So this run made SP4's P2 and the merge with the pushed
-code unchanged (section 146).
+code unchanged (section 146). After the push, time was left, so it made set X4's panels P0 and P1 in one job (section
+146's last bullet; the same fields read, by the same reader script, no row value).
 
 ## 1. Sources (read in run 1 unless marked)
 
@@ -17744,3 +17745,32 @@ estimate.
 - Not covered: the other P_pwf jobs (X4, C4, Q4, QL4 and M5) and every P_ver job but `ver C4 Pe`; the CPU of runs 127
   and 128; a node timed on both CPUs; the Spark.
 - Cost: 35.5 minutes on 2 workers; the fast tests in two shards of 21.7 and 18.5 minutes beside it.
+- **After the push: set X4's P0 and P1.** `pwf X4 2 P0,P1` (X4 is C4 with one more extra power in every channel: ³S
+  extra 2, ³Pᵉ and ³Dᵉ extra 1; ³S 907, ³Pᵉ 579, ³Dᵉ 1 622 functions), alone, with the pushed code unchanged: 28.8
+  minutes (1 724.7 s; user CPU 2 738 s; build 270 s, Φ(7) 149 s, attach 404 s, 24 rows 901 s: plain nodes 50.1 to
+  58.3 s, the guard (a) nodes 293.8 and 314.8 s). The parent held 5.17 GB before the fork; the largest process 6.68 GB
+  resident; summed PSS at most 12.51 GB; at least 2.04 GB available. Record `he_el1p_rule_rows/X4_pwf_phi7_P0P1.json`,
+  printout `he_el1p_rule_X4_pwf_P0P1_output.txt`. k₀ = 0.042 065 188 841 654 376 924, inside g4's window, 3.4 × 10⁻¹²
+  above SC4's. Against SC4's, SP4's and SM4's merged records, 10 of 15 header fields are equal, those of Φ(7), δψ and
+  the settings, and 5 differ: `extra` (³S's extra power, 2 here) and the 4 of ³S.
+  - **Guard (a): 9.3 × 10⁻⁶⁷ (B), 9.6 × 10⁻⁶⁷ (A) and 8.6 × 10⁻⁶⁵ (Q) at P0's node; 1.9 × 10⁻⁶⁷ (B and A) and 1.0 ×
+    10⁻⁶⁶ (Q) at P1's.** The smallest of the four sets: in B at P0's node, about 2 × 10⁷ below SC4's, 3 × 10²¹ below
+    SP4's and 5 × 10²⁸ below SM4's. In Q, (a) × |k₀ − k| is 1.4 and 1.3 × 10⁻⁶⁵ at the two nodes, so Q's sits in the
+    2³S pole term; B's falls slower than that law. So more powers of the same functions (X4's extra power, SC4's
+    higher cap) do not raise guard (a), while a new exponent (SP4's 5/2) or steeper pairs (SM4's c ≤ 4) raise it by
+    many orders. That fits section 145's last bullet, as a pattern on four ³S bases; the ³S matrices' conditioning is
+    still not measured. All far below any digit the rule uses; the rule only prints (a).
+  - **For W3c4.** `pwf X4` needs only panel P2 and then the merge: `OMP_NUM_THREADS=1 python
+    helium/checks/w3c/he_el1p_rule.py pwf X4 WORKERS P2`, then `python helium/checks/w3c/he_el1p_rule.py merge X4 pwf
+    7`. Do not merge before P2 exists. If `merge` stops on a header field (P2 made on another machine), run `pwf X4
+    WORKERS P0,P1` there too and merge again. A later blind W3c run may instead make P2 here: about 23 to 25 minutes
+    alone on an EPYC 7763, about 18 on the faster runner (estimates from this job and SC4's P2).
+  - **Predictions**, written at 04:32:53 UTC, before the job started at 05:02:59: (1) 21 to 29 minutes in all: right
+    (28.8; the build and Φ(7) inside my ranges, attach just over (404 s against 270 to 400), the rows over (901 s
+    against 620 to 850), the plain nodes partly over (50.1 to 58.3 s against 36 to 52) and the guard nodes over (294
+    and 315 s against 200 to 280), all on the slower CPU, which I had not checked). (2) the largest process 6.9 to 8.0
+    GB, summed PSS under 14.8 GB, at least 0.8 GB available: wrong in the first (6.68 GB), right in the others (12.51
+    and 2.04 GB). (3) k₀ inside g4's window and within 10⁻¹⁰ of SC4's: right (3.4 × 10⁻¹²). (4) 10 header fields equal
+    to SC4's and 5 different (`extra`, `channels`, `k0`, `residue`, `limit`): right. (5) guard (a) at P0's node near
+    SC4's, between 10⁻⁶² and 10⁻⁵⁵: wrong (9.3 × 10⁻⁶⁷ and 8.6 × 10⁻⁶⁵, below my range), though its reading, that extra
+    powers do not raise it, held. (6) one record of 24 rows: right.
