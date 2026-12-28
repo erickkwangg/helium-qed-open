@@ -5205,6 +5205,70 @@ journal entries, `CLAIMS.md` (this run makes no claim), W3's transcripts, the `n
 blind run may make here. This runner is again an EPYC 7763, so this run made P2 one Φ per process, each alone and
 under 30 minutes, with the fast tests before them, then the merges (section 150).
 
+### Run 134 (2026-12-28, start 08:46 UTC): the slip of runs 5 to 133 and run 126's `tail`; nothing of the lead's seen
+
+Run 134 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd … && git log --oneline -8 && git status | head -20`, the slip of runs 5 to 133 (an unfiltered `git
+   log`). It printed 8 subjects, all W3c's own: the commits and log lines of W3c runs 131 (its after-push commit) to
+   133 (the session's start-up context listed the first five), and a clean `git status`.
+2. `wc -l` of `JOURNAL.md`, `helium/TASKS.md`, `CLAIMS.md`, `PREREGISTRATION.md`, `DEVIATIONS.md` and `README.md`
+   (line counts only) and `ls` of the repository root.
+3. `tail -c 15000 JOURNAL.md`, run 126's slip (a `tail` of the journal). It showed the end of W3c run 130's entry and
+   W3c's entries of runs 131 (both), 132 and 133, all W3c's own.
+4. `ls helium/checks/w3c/ | head -100` (W3c's own file names), `print_entry.py --help` (it printed "0 headings for
+   --help; nothing printed") and `print_entry.py`'s lines 1 to 60 (its 27 lines).
+
+Then `print_entry.py W3c`: the harness saved its output (412.1 KB) to a file and showed its first 2 KB (the status
+field's start: run 133's part); the same output saved in `/tmp`, each line's length and first 120 characters (8
+lines), the prerequisites, blind rule, Do and Done when lines in full, and the status line's first 9 000 characters
+(runs 133 to 130, to the start of run 129's). From there on the rule was kept. Also seen, all allowed: this file's
+size and its last 40 `## ` headings, its lines 1 to 40 (cut at 1 500 characters), section 0's last 8 `### ` headings,
+its lines 5 089 to 5 207 (section 0's records of runs 132 and 133) and 5 203 to 5 209, its last 3 lines (cut at 200),
+section 150 (cut at 3 000), section 143 and section 127 (cut at 2 500), and a `grep -n -i` of it for "aarch64",
+"arm64", "grace", "wheel" or "cortex" (one hit, in section 143) and for "blind copy" or "git archive" (last 3, cut at
+600); `print_entry.py W3c4` (each line's length and first 300 characters, then the Do and Done when lines in full),
+`print_entry.py W3c2` and `W3c3` (each line's length and first 400 characters; all three `todo`); `lscpu` (model,
+CPUs, threads, cores, socket), `free -g`, `nproc`; `w3c4_left.py 2` (first 60 lines; after this run's change, its
+first 5); `requirements.lock` and `requirements.in` in full, and the installed versions of python-flint, mpmath and
+numpy. W3c's own code: `he_el1p_rule.py` (its line count, a `grep -n` for `def`, `sys.argv` and module constants,
+and its lines 97 to 104, 120 to 278 and 324 to 538), `he_el1p_rows.py` (a `grep -n` for `def`, `ladder` or `variant`
+and for its panel constants, and its lines 74 to 92 and 195 to 201), `he_el1p_pver.channel` (lines 129 to 169),
+`he_el1p_pwf_rows.py` (lines 60 to 72 and 192 to 237), `he_el1p_pwf.channel` (lines 55 to 85), `he_el1p_sum.py`
+(lines 81 to 113 and a `grep -n` for `guards`, `at_zero` and `a1`), `w3c4_left.py` (lines 1 to 40 and 130 to 160, and
+a `grep -n` for the pre-check); `tests/test_w3c_el1p_rule_smoke.py` in full, `tests/test_w3c_el1p_rule.py` (lines 1 to
+60 and its test names), `tests/test_w3c_w3c4_left.py` (a `grep -n` for the pre-check), the names of the
+`tests/test_w3c*` files and of those that import `he_el1p_rule`, and counts of W3c test files marked slow per test or
+per file; `tools/test_shards.py` lines 1 to 40. The file names in `he_el1p_rule_rows/`, and by scripts in `/tmp` (not
+kept) the key names of `C4_verPe_phi7.json`, `C4_pwf_phi7_P0.json` and `C4_pwf_phi7.json` and of their rows (no
+value), and which key names differ between the dry run's first QL4 record and `C4_pwf_phi7_P0.json`. From PyPI, into
+`/tmp`: the JSON metadata of python-flint 0.9.0, numpy 2.5.5, mpmath 1.3.0 and sympy 1.14.0 (file names and
+`requires_python`), python-flint 0.9.0's aarch64 abi3 wheel (its sha256 and zip listing only; never installed or
+run), and `pip download` of `requirements.lock` for aarch64 and CPython 3.12, and of python-flint and numpy for 3.13
+and 3.14 (file names and the bundled libraries' license folders); the installed python-flint's FLINT version, WHEEL
+tag and bundled library names. Of this run's own dry runs (section 151): their printouts in full, `/usr/bin/time`'s
+exit status, elapsed, user and largest resident set lines, `ps` lines of their processes and of the test processes
+(the first test file of each shard; none of W3's), the temporary folder's file names, and the per-job times by a
+script. The fast tests ran from a copy made by `git archive HEAD` (7a17afb) before any change of this run, with the
+`tests/test_w3_*` files deleted there by name, unprinted (34 before, 0 after); only `ls tests | grep -v '^test_'`
+(`conftest.py`), the file count (354), the three shards' file counts (117, 117 and 120) and their counts of
+`test_w3_` (0), the progress lines, a count of lines holding "F" (0 in each) and pytest's summary lines were printed.
+`tools/agent_preflight.py` was not run. Near the end: `git status --short`, `git diff --stat`, `git diff --numstat
+JOURNAL.md` (21 lines added, 0 removed), the line numbers of the W3c headings (1 177, 1 185, 1 192 and 1 199) and of
+the lines the editing script changed (1 178, 1 203 and 1 204; it matched W3c4's old sentences by exact text and
+printed none), the line ranges of `git diff -U0 helium/TASKS.md`'s hunks (without git's context label), the first 700
+characters of W3c4's new Do line through `print_entry.py W3c4`, whether the journal ended in a newline (True or False
+only), and the first 4 lines of this run's journal entry by line range. After each commit, `git log --oneline` with
+the path filter `-- helium/checks/w3c` (all W3c's own). Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's
+journal entries, `CLAIMS.md` (this run makes no claim), W3's transcripts, the `notes` of W3's rows in
+`runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`.
+
+**Decision for run 134.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87 to
+97, 99 to 101, 103 to 121, 123 to 129 and 131 to 133: nothing of the lead's was seen. W3c2, W3c3 and W3c4 are still
+`todo`, and no W3c4 job left is known to fit the sandbox (section 150). So this run made two side checks for the
+Spark: the pinned environment on aarch64, and a dry run of all 25 commands of W3c4 on samples of each set's own bases
+(section 151).
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -18346,3 +18410,82 @@ estimate.
   process equal a whole job's (no node was made twice); the Spark, and its pre-check.
 - Cost: 20.6 and 22.7 minutes on 2 workers, one after the other; the merges about a second; the fast tests before the
   jobs, in three shards of 13.0, 13.4 and 14.5 minutes side by side.
+
+## 151. Run 134: task W3c4's 25 commands on samples of each set's own bases (`w3c4_dryrun.py`), and the pinned environment on the DGX Spark's aarch64 (blind; no job of the rule, no row value read, no QED number)
+
+Written blind (section 0, run 134). No code file of the rule changed. Every time and memory figure is a measurement on
+this runner (4 logical CPUs on 2 cores of an AMD EPYC 9V74, 15.6 GB) unless called an estimate.
+
+- **Why.** W3c2, W3c3 and W3c4 are still `todo`, and no W3c4 job left is known to fit the sandbox (section 150). So
+  this run looked for what could still stop the Spark's jobs, as section 143 did. Two things had not been checked.
+  1. The Spark is aarch64, and W3c4's Do line asks for "the pinned environment (`requirements.lock`)". If a pinned
+     package had no aarch64 wheel, pip would build it from source (python-flint needs the FLINT C library), and
+     another FLINT could change the strings the pre-check compares.
+  2. Of the 25 commands, only `ver C4 Pe` and the five P_pwf jobs (all on r2xa at ω_ch 4) have run, and `smoke` (run
+     124) runs the job code on C4's first functions only. The other 19 have not run through the rule's drivers on
+     their own sets' bases: ω_ch 5 (M5, X5S), the ladders r2xq and r2xql (Q4, QL4), X4's extra power in all three
+     channels, the steep sets' ³S in P_ver, and M5's panel X in whole jobs. A failure there would show only on the
+     Spark, perhaps after a build of an hour.
+- **The pinned environment on aarch64** (PyPI's JSON metadata and `pip download` into `/tmp`; nothing installed or
+  run).
+  - `pip download -r requirements.lock --platform manylinux_2_28_aarch64 --python-version 3.12 --implementation cp
+    --only-binary=:all: --no-deps` takes all nine pinned packages as wheels: python-flint 0.9.0's
+    `cp310-abi3-manylinux_2_27_aarch64.manylinux_2_28_aarch64`, numpy 2.5.5's `cp312-cp312-manylinux_2_27_aarch64.
+    manylinux_2_28_aarch64`, and seven pure-Python wheels (mpmath, sympy, pytest, pluggy, iniconfig, packaging,
+    pygments). So on aarch64 Linux with glibc 2.28 or later and CPython 3.12, `pip install -r requirements.lock`
+    needs no compiler. For CPython 3.13 and 3.14 pip takes python-flint's and numpy's wheels for that version; both
+    exist. numpy 2.5.5 needs CPython 3.12 or later (its `requires_python`), so an older Python cannot install the
+    lock.
+  - The bundled libraries: python-flint 0.9.0's aarch64 wheels (abi3, cp313 and cp314) carry FLINT 3.6.0, GMP 6.3.0
+    and MPFR 4.2.2 (their license folders), the same versions as the x86-64 abi3 wheel installed here
+    (`flint.__FLINT_VERSION__` 3.6.0; WHEEL tag `cp310-abi3-manylinux_2_17_x86_64`). The aarch64 abi3 wheel's sha256
+    equals PyPI's digest. So section 143's reading (the header strings depend on Φ alone, through FLINT's arb and
+    mpmath) meets the same library versions on the Spark. Whether FLINT's aarch64 build gives the same digits is what
+    the pre-check tests.
+  - Not checked: the Spark's own glibc and Python. DGX OS is based on Ubuntu, whose 24.04 has glibc 2.39 and CPython
+    3.12 (an assumption here, not a reading).
+- **The dry run** (`helium/checks/w3c/w3c4_dryrun.py`, new; printout `w3c4_dryrun_output.txt`). Every command
+  `he_el1p_rule.py commands` prints runs through `he_el1p_rule.main`, the command line's own path (`run_ver` or
+  `run_pwf`, then `he_el1p_rows.build` or `he_el1p_pwf_rows.build`). Three things are replaced, inside a context
+  manager that restores them: `bases` by a sample of the set's own bases, every set's Φs by Φ(2), and `OUT` by a
+  folder under `/tmp`.
+  - A sample is a sub-list of the set's basis, in its order: its first functions (`smoke`'s 20, 10 and 10, so that
+    ³S holds a 2³S state), 4 spread over the whole list, and 6 spread over the functions that C4's basis of that
+    channel lacks, so that each set's own kinds of functions enter: 23 to 29 functions in ³S and 13 to 19 in ³Pᵉ and
+    ³Dᵉ, of them 6 to 8 not in C4's in every channel the set changes (none in C4 and in the steep sets' ³Pᵉ and ³Dᵉ).
+  - Then each record is loaded as `value` loads it (`he_el1p_rule.load`, M5's `_P0P1P2X` names included). Each of the
+    rule's 10 sums is composed by `records_of`, with the refs (QL4's ³Pᵉ and ³Dᵉ from Q4, the steep sets' from C4,
+    X5S's P_pwf from M5, and g6's two mixed sums), and passed through `he_el1p_sum.check_inputs`. Last, `value` runs
+    on these records with zero constants, no D1 check and no gaps, as `fake` runs it. Nothing of it is printed: no
+    row value, no I1 and no guard value. A command that fails is reported with its error and the next one runs, so
+    that one run lists every failing command; the last line then says False.
+  - **Result: all 25 commands ran and every sum composed** (last line "True"). Each record has 36 rows (M5's 52,
+    panel X included) on its panels' nodes once, and every header field its driver writes. The record and row key
+    names of the 8 P_pwf and 4 ³Pᵉ records equal those of the full-size records made here (`C4_pwf_phi7_P0.json` with
+    the merged `C4_pwf_phi7.json`, and `C4_verPe_phi7.json`); ³S and ³Dᵉ have no full-size record yet. All 10 sums
+    passed `check_inputs`, and `value` composed its 15 sums and formed its 12 u terms and 7 guards.
+  - Cost, alone, 2 workers: 4.7 minutes in all (281 s; P_ver jobs 1.7 to 6.3 s, P_pwf jobs 24.7 to 31.7 s), at most
+    0.48 GB resident (`/usr/bin/time -v`). The committed printout is the third run's. Two earlier runs gave the same
+    results (6.7 minutes beside the fast tests, then 4.7 alone); between them one phrase of the printout was reworded,
+    and then a failing command was made to be reported in place of stopping the run.
+  - So no W3c4 command is known to fail on its own set's kinds of functions, and the records each writes are the
+    kind the sum takes. This covers code paths only: not the jobs' time or memory at full size, not Φ(6) or Φ(7) (Φ(2)
+    here), not jobs split by panel, and not the aarch64 build.
+- **For W3c4.** Its Do line now asks for the dry run on the Spark right after the pre-check (a few minutes; printout
+  `w3c4_dryrun_spark_output.txt`; stop and say so in the journal unless its last line ends in "True"), so that the
+  whole code path runs once on aarch64 before the hours of jobs. It also names CPython 3.12 or later, and its Done
+  when names the dry run's printout. `w3c4_left.py` prints the dry run's command after the pre-check's. Its
+  pre-check note had said only "remake `ver C4 Pe` there too", which run 133 made incomplete (a failed pre-check also
+  means the five P_pwf jobs made here); it now points to W3c4's Do line.
+- **Tests:** `tests/test_w3c_w3c4_dryrun.py`, 6 tests: `spread` and `sample` on integer lists; every set's samples
+  (ordered sub-lists with the front, with the set's own functions in every channel it changes and none in the
+  others); the context manager restores `bases`, `OUT` and `SETS` after an error; two commands that
+  `he_el1p_rule` refuses before any build are each reported with their error, and the second runs after the first;
+  and, slow (about 35 s), QL4's P_pwf job and X5S's ³S job on their samples. `tests/test_w3c_w3c4_left.py` asserts the dry run's command in the
+  printout (12 tests pass).
+- No prediction was written before the dry run: it makes no rule row and has no range to predict, only whether each
+  command runs.
+- Not covered: the Spark itself; full-size time and memory; Φ(6) and Φ(7) on the sets not yet run; W3c2's and W3c3's
+  commands (other drivers).
+- Cost: the dry run 4.7 minutes alone (6.7 beside the tests); the fast tests in three shards of 8.7, 8.9 and 9.6
+  minutes side by side, from a blind copy, before any change.

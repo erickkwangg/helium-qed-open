@@ -1,0 +1,49 @@
+W3c4 dry run (W3c run 134): every command of `he_el1p_rule.py commands` through he_el1p_rule.main on a sample of its set's own bases, Phi(2), 2 workers, records under /tmp. Never a rule row; no row value, I1 or guard value is printed.
+samples (sampled size, of it not in C4's basis of the channel, full size), built in 1 s:
+  M5: S 29 (7 not in C4's) of 1099, Pe 19 (6 not in C4's) of 770, De 19 (6 not in C4's) of 2174
+  C4: S 23 (0 not in C4's) of 842, Pe 13 (0 not in C4's) of 546, De 13 (0 not in C4's) of 1550
+  Q4: S 29 (6 not in C4's) of 1094, Pe 19 (6 not in C4's) of 690, De 19 (7 not in C4's) of 1982
+  QL4: S 29 (7 not in C4's) of 1220, Pe 19 (6 not in C4's) of 690, De 19 (7 not in C4's) of 1982
+  X4: S 29 (7 not in C4's) of 907, Pe 19 (6 not in C4's) of 579, De 19 (6 not in C4's) of 1622
+  SP4: S 29 (7 not in C4's) of 1178, Pe 13 (0 not in C4's) of 546, De 13 (0 not in C4's) of 1550
+  SC4: S 29 (7 not in C4's) of 1034, Pe 13 (0 not in C4's) of 546, De 13 (0 not in C4's) of 1550
+  SM4: S 29 (8 not in C4's) of 970, Pe 13 (0 not in C4's) of 546, De 13 (0 not in C4's) of 1550
+  X5S: S 29 (7 not in C4's) of 1179, Pe 19 (6 not in C4's) of 770, De 19 (6 not in C4's) of 2174
+  ver M5 S WORKERS: ran in 6.3 s; 52 rows, on its panels' nodes once: True; header fields present: True; no full-size record of this part made yet; 3 driver lines
+  ver M5 Pe WORKERS: ran in 4.2 s; 52 rows, on its panels' nodes once: True; header fields present: True; record and row keys equal to those of C4_verPe_phi7.json and C4_verPe_phi7.json: True; 3 driver lines
+  ver M5 De WORKERS: ran in 3.2 s; 52 rows, on its panels' nodes once: True; header fields present: True; no full-size record of this part made yet; 3 driver lines
+  pwf M5 WORKERS: ran in 31.7 s; 52 rows, on its panels' nodes once: True; header fields present: True; record and row keys equal to those of C4_pwf_phi7_P0.json and C4_pwf_phi7.json: True; 2 driver lines
+  ver C4 S WORKERS: ran in 1.7 s; 36 rows, on its panels' nodes once: True; header fields present: True; no full-size record of this part made yet; 3 driver lines
+  ver C4 Pe WORKERS: ran in 1.9 s; 36 rows, on its panels' nodes once: True; header fields present: True; record and row keys equal to those of C4_verPe_phi7.json and C4_verPe_phi7.json: True; 3 driver lines
+  ver C4 De WORKERS: ran in 1.7 s; 36 rows, on its panels' nodes once: True; header fields present: True; no full-size record of this part made yet; 3 driver lines
+  pwf C4 WORKERS: ran in 24.7 s; 36 rows, on its panels' nodes once: True; header fields present: True; record and row keys equal to those of C4_pwf_phi7_P0.json and C4_pwf_phi7.json: True; 2 driver lines
+  ver Q4 S WORKERS: ran in 2.6 s; 36 rows, on its panels' nodes once: True; header fields present: True; no full-size record of this part made yet; 3 driver lines
+  ver Q4 Pe WORKERS: ran in 3.6 s; 36 rows, on its panels' nodes once: True; header fields present: True; record and row keys equal to those of C4_verPe_phi7.json and C4_verPe_phi7.json: True; 3 driver lines
+  ver Q4 De WORKERS: ran in 3.1 s; 36 rows, on its panels' nodes once: True; header fields present: True; no full-size record of this part made yet; 3 driver lines
+  pwf Q4 WORKERS: ran in 29.7 s; 36 rows, on its panels' nodes once: True; header fields present: True; record and row keys equal to those of C4_pwf_phi7_P0.json and C4_pwf_phi7.json: True; 2 driver lines
+  ver QL4 S WORKERS: ran in 2.7 s; 36 rows, on its panels' nodes once: True; header fields present: True; no full-size record of this part made yet; 3 driver lines
+  pwf QL4 WORKERS: ran in 29.5 s; 36 rows, on its panels' nodes once: True; header fields present: True; record and row keys equal to those of C4_pwf_phi7_P0.json and C4_pwf_phi7.json: True; 2 driver lines
+  ver X4 S WORKERS: ran in 2.4 s; 36 rows, on its panels' nodes once: True; header fields present: True; no full-size record of this part made yet; 3 driver lines
+  ver X4 Pe WORKERS: ran in 3.5 s; 36 rows, on its panels' nodes once: True; header fields present: True; record and row keys equal to those of C4_verPe_phi7.json and C4_verPe_phi7.json: True; 3 driver lines
+  ver X4 De WORKERS: ran in 2.9 s; 36 rows, on its panels' nodes once: True; header fields present: True; no full-size record of this part made yet; 3 driver lines
+  pwf X4 WORKERS: ran in 28.5 s; 36 rows, on its panels' nodes once: True; header fields present: True; record and row keys equal to those of C4_pwf_phi7_P0.json and C4_pwf_phi7.json: True; 2 driver lines
+  ver SP4 S WORKERS: ran in 3.1 s; 36 rows, on its panels' nodes once: True; header fields present: True; no full-size record of this part made yet; 3 driver lines
+  pwf SP4 WORKERS: ran in 27.4 s; 36 rows, on its panels' nodes once: True; header fields present: True; record and row keys equal to those of C4_pwf_phi7_P0.json and C4_pwf_phi7.json: True; 2 driver lines
+  ver SC4 S WORKERS: ran in 3.3 s; 36 rows, on its panels' nodes once: True; header fields present: True; no full-size record of this part made yet; 3 driver lines
+  pwf SC4 WORKERS: ran in 28.0 s; 36 rows, on its panels' nodes once: True; header fields present: True; record and row keys equal to those of C4_pwf_phi7_P0.json and C4_pwf_phi7.json: True; 2 driver lines
+  ver SM4 S WORKERS: ran in 3.4 s; 36 rows, on its panels' nodes once: True; header fields present: True; no full-size record of this part made yet; 3 driver lines
+  pwf SM4 WORKERS: ran in 27.7 s; 36 rows, on its panels' nodes once: True; header fields present: True; record and row keys equal to those of C4_pwf_phi7_P0.json and C4_pwf_phi7.json: True; 2 driver lines
+  ver X5S S WORKERS: ran in 3.1 s; 36 rows, on its panels' nodes once: True; header fields present: True; no full-size record of this part made yet; 3 driver lines
+files written: 25: C4_pwf_phi2.json C4_verDe_phi2.json C4_verPe_phi2.json C4_verS_phi2.json M5_pwf_phi2_P0P1P2X.json M5_verDe_phi2_P0P1P2X.json M5_verPe_phi2_P0P1P2X.json M5_verS_phi2_P0P1P2X.json Q4_pwf_phi2.json Q4_verDe_phi2.json Q4_verPe_phi2.json Q4_verS_phi2.json QL4_pwf_phi2.json QL4_verS_phi2.json SC4_pwf_phi2.json SC4_verS_phi2.json SM4_pwf_phi2.json SM4_verS_phi2.json SP4_pwf_phi2.json SP4_verS_phi2.json X4_pwf_phi2.json X4_verDe_phi2.json X4_verPe_phi2.json X4_verS_phi2.json X5S_verS_phi2.json
+  sum main: records composed and check_inputs passed: True
+  sum C4: records composed and check_inputs passed: True
+  sum Q4: records composed and check_inputs passed: True
+  sum QL4: records composed and check_inputs passed: True
+  sum X4: records composed and check_inputs passed: True
+  sum SP4: records composed and check_inputs passed: True
+  sum SC4: records composed and check_inputs passed: True
+  sum SM4: records composed and check_inputs passed: True
+  sum C4 + X4's 3S: records composed and check_inputs passed: True
+  sum M5 + X5S's 3S: records composed and check_inputs passed: True
+value() ran on these records (zero constants; nothing of it printed): 15 sums, u terms u_BC, u_D, u_basis, u_ch, u_extra, u_forms, u_ladder, u_phi, u_quad, u_sep, u_steep, u_tail; guards g1, g1 form A, g2, g3, g4, g5, g6
+all 25 commands ran and every sum composed: True (281 s in all)

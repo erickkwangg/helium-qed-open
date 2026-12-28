@@ -35,6 +35,8 @@ PRINTOUT = "helium/checks/w3c/he_el1p_rule_{tag}_output.txt"
 MERGE = "python helium/checks/w3c/he_el1p_rule.py merge {n} {part} {om}"
 PRECHECK = ("OMP_NUM_THREADS=1 python helium/checks/w3c/spark_precheck.py > "
             "helium/checks/w3c/spark_precheck_spark_output.txt")
+DRYRUN = ("OMP_NUM_THREADS=1 python helium/checks/w3c/w3c4_dryrun.py 2 > "      # W3c run 134 (NOTES.md section 151)
+          "helium/checks/w3c/w3c4_dryrun_spark_output.txt")
 PANEL_RE = re.compile(r"^(?:P[0-2]|X)+$")
 
 
@@ -138,8 +140,9 @@ def report(out_dir=rule.OUT, workers="WORKERS", precheck=None, show=True, txt_di
     if precheck is None:
         precheck = os.path.exists(os.path.join(HERE, "spark_precheck_spark_output.txt"))
     if left and not precheck:
-        head.append(f"on the DGX Spark, first the pre-check (W3c4's Do line; if its last line is not "
-                    f"'all equal: True', remake `ver C4 Pe` there too):\n    {PRECHECK}")
+        head.append(f"on the DGX Spark, first the pre-check, then the dry run (W3c4's Do line says what to remake if "
+                    f"the pre-check's last line is not 'all equal: True', and to stop if the dry run's last line does "
+                    f"not end in True):\n    {PRECHECK}\n    {DRYRUN}")
     lines = head + lines
     if show:
         print("\n".join(lines))

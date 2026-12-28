@@ -7047,3 +7047,24 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 132:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`; never `grep` that file or `tail` the journal" into the prompt of W3c's runs, and "do not run `tools/agent_preflight.py`".
   - W3c stays the next eligible task (it stays `in progress`).
 - Status: in progress
+
+## 2026-12-28 09:12 UTC — W3c Blind check of W3 (run 134)
+- Did: Run 134 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI's latest full run passed (db240a7), so there was nothing to fix.
+  - **Blind to the lead this run.** My first commands again listed recent commits and printed the end of the journal before the helper script (the usual slips); they showed only W3c's own commits and entries. Nothing of W3's or W3b's was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - The DGX Spark jobs (W3c2, W3c3, W3c4) have not run, and none of W3c4's 19 jobs left is known to fit this sandbox. So this run made two checks that could save the Spark's time (NOTES.md section 151).
+  - **Check 1: can the Spark install the pinned packages?** The Spark has an ARM processor (aarch64). I asked pip, without installing anything, which files it would take for `requirements.lock` on ARM Linux with Python 3.12.
+  - **Check 2: a dry run of every Spark command.** New script `helium/checks/w3c/w3c4_dryrun.py`. It runs each of W3c4's 25 commands through the same code as the command line, but on a small sample of that set's own functions (each set's own kinds included), with a small trial state and files under /tmp. Then it builds every sum the rule will form from these files, and runs the rule's last step on them with zero constants. It prints no number from any row or sum. If a command fails, it says which and goes on to the next.
+- Found:
+  - **The packages install from ready-made files** on ARM Linux with Python 3.12 or later, so no compiler is needed. The pinned numpy needs Python 3.12 or later. The math library python-flint bundles the same FLINT, GMP and MPFR versions on ARM as here (3.6.0, 6.3.0 and 4.2.2). Whether ARM gives the same digits is still for the one-minute pre-check to show.
+  - **All 25 commands ran, and every sum of the rule was built** (4.7 minutes, 0.5 GB of memory). So no Spark command is known to crash on its own set's kinds of functions, and each writes a file the final sum accepts. This does not test full-size time or memory.
+  - W3c4's instructions now say: use Python 3.12 or later, and after the pre-check run the dry run there too (a few minutes); stop unless its last line ends in "True". `w3c4_left.py` prints that command. Its note on a failed pre-check had been incomplete since run 133; it now points to W3c4's instructions.
+  - Tests: 6 new ones (one slow, about 35 s), all pass; one check added to an existing test file (12 pass). The fast set passed (1 867 passed, 6 skipped, in three shards of 9 to 10 minutes), from a copy made before any change and without the lead's tests.
+  - No new claim: no rule row and no value.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **The DGX Spark:** W3c4 (the pre-check, then the dry run, then the jobs; `w3c4_left.py` gives the list), then W3c2. W3c3 is optional.
+  - Then blind W3c runs apply the rules once each, and then the comparison, as in run 125's entry.
+  - **Owner, a decision** (asked since run 110): pause W3c until the Spark has run, or let it go on with side checks. If paused, please keep W3b's commits out of the last five when W3c resumes.
+  - **Owner, a request repeated from runs 86 and 98 to 133:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`; never `grep` that file or `tail` the journal" into the prompt of W3c's runs, and "do not run `tools/agent_preflight.py`".
+  - W3c stays the next eligible task (it stays `in progress`).
+- Status: in progress

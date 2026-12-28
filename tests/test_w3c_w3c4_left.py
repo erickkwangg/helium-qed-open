@@ -133,6 +133,7 @@ def test_check_exits_when_jobs_are_left(tmp_path, monkeypatch):
     assert e.value.code == 1
     rows, lines = real(out_dir=d, precheck=False, show=False)
     assert lines[1].startswith("on the DGX Spark, first the pre-check") and W.PRECHECK in lines[1]
+    assert W.DRYRUN in lines[1] and "w3c4_dryrun.py" in W.DRYRUN     # W3c run 134
 
 
 def test_committed_folder():
