@@ -125,3 +125,14 @@ def test_printed_d1_on_1s_and_2s():
     assert sp.simplify(d2["plain"] - d2["projected"] - Z ** 6 / 16) == 0
     out = H.formula_check(show=False, write=False)
     assert abs(out["rows_minus_projected"]) < mp.mpf("1e-5")
+
+
+def test_sum_subtraction(data):
+    """Section 139 after the first push: subtracting the 2s electron's own bias (the sum reading) as well leaves the main
+    form's six windows no flatter on S(5) to S(7) (spread 0.10 against 0.09), the second form's within 0.006 of r(1)'s."""
+    out = S.sum_subtraction(show=False, write=False)
+    for om in (5, 6, 7):
+        a, b, _ = out[(MAIN, om)]
+        assert 0.085 < a < 0.095 and 0.098 < b < 0.108 and b > a
+        a, b, _ = out[(SHORT, om)]
+        assert abs(a - b) < 0.006

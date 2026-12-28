@@ -241,6 +241,35 @@ def compare(show=True, write=True):
     return out
 
 
+def sum_subtraction(show=True, write=True):
+    """Section 139, after the first push: the sum reading's subtraction on 2³S, r_w = D_fit - D1,pr - b_w -
+    8 (lambda - 1) x 2s's bias_w (hyd_2s_pl1.direct, 2s's own D1), on section 43's two G/k forms: is it flatter than
+    r(1)? {(form, om): (spread of r(1), spread of the sum reading's r, list of r)}."""
+    import hyd_2s_pl1 as hs
+    data = psi_data()
+    mp.mp.dps = 30
+    lam = lambdas(data)
+    b2 = hs.direct(show=False, write=False)["bias"]
+    out = {}
+    lines = ["", "sum_subtraction (section 139, after the first push): r(sum) = D_fit - D1,pr - b - 8 (lambda - 1) x 2s's "
+             "bias, against r(1), on section 43's two G/k forms"]
+    for form, windows in ((MAIN, W5), (SHORT, W4)):
+        for om in data:
+            r1 = residuals(data, om, 1)
+            u = [r1[(form, w)][1] for w in windows]
+            v = [u[i] - 8 * (lam[om][0] - 1) * b2[(form, w)] for i, w in enumerate(windows)]
+            out[(form, om)] = (max(u) - min(u), max(v) - min(v), v)
+            lines.append(f"  {form:38s} S({om}): r(sum) " + ", ".join(mp.nstr(x, 3) for x in v)
+                         + f";  spread {mp.nstr(max(v) - min(v), 3)} against r(1)'s {mp.nstr(max(u) - min(u), 3)}")
+    if show:
+        print("\n".join(lines))
+    if write:
+        with open(OUTPUT, "a", encoding="utf-8") as fh:
+            fh.write("\n".join(lines) + "\n")
+    return out
+
+
 if __name__ == "__main__":
     main()
     compare()
+    sum_subtraction()

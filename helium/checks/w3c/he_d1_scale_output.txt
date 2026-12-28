@@ -42,7 +42,7 @@ mu on every form, on the windows up to 1e4 and up to 1e5 (r(1) = c + mu b; S(7))
   D + a k + (E + F ln k)/sqrt(k) + G/k       to 1e4 (3 windows): mu =   -0.03423   c =   -0.06816   rms 0.00413
   D + a k + (E + F ln k)/sqrt(k) + G/k       to 1e5 (6 windows): mu =  0.0004337   c =  -0.000751   rms 0.0286
 
-(total 2 s)
+(total 3 s)
 
 compare (section 139): mu of 2³S's rows (line fit r(1) = c + mu b, S(5), S(6), S(7)) against the sum reading's (lambda - 1) x 8 mu', mu' from hydrogenic 2s at Z = 2 (hyd_2s_pl1.fit), lambda - 1 = 0.03701
   D + E/sqrt(k)                              to 1e4 (3 windows): mu     0.0479, 0.0464, 0.0468   2s mu'    0.1721   predicted mu     0.051
@@ -59,3 +59,11 @@ compare (section 139): mu of 2³S's rows (line fit r(1) = c + mu b, S(5), S(6), 
   D + a k + (E + F ln k)/sqrt(k)             to 1e5 (6 windows): mu     0.0317, 0.0313, 0.0315   2s mu'    0.1074   predicted mu    0.0318
   D + a k + (E + F ln k)/sqrt(k) + G/k       to 1e4 (3 windows): mu  -0.0378, -0.0333, -0.0342   2s mu'   0.04743   predicted mu     0.014
   D + a k + (E + F ln k)/sqrt(k) + G/k       to 1e5 (6 windows): mu -0.00225, 0.000928, 0.000434   2s mu'   0.02874   predicted mu   0.00851
+
+sum_subtraction (section 139, after the first push): r(sum) = D_fit - D1,pr - b - 8 (lambda - 1) x 2s's bias, against r(1), on section 43's two G/k forms
+  D + a k + (E + F ln k)/sqrt(k) + G/k   S(5): r(sum) 0.172, 0.122, 0.0677, 0.118, 0.173, 0.14;  spread 0.105 against r(1)'s 0.0941
+  D + a k + (E + F ln k)/sqrt(k) + G/k   S(6): r(sum) -0.0118, -0.0567, -0.107, -0.0548, -0.00546, -0.0362;  spread 0.101 against r(1)'s 0.0906
+  D + a k + (E + F ln k)/sqrt(k) + G/k   S(7): r(sum) 0.0198, -0.026, -0.077, -0.0253, 0.0258, -0.00595;  spread 0.103 against r(1)'s 0.092
+  D + (E + F ln k)/sqrt(k) + G/k         S(5): r(sum) 0.125, 0.115, 0.108;  spread 0.0177 against r(1)'s 0.0124
+  D + (E + F ln k)/sqrt(k) + G/k         S(6): r(sum) -0.0382, -0.0304, -0.0216;  spread 0.0167 against r(1)'s 0.0219
+  D + (E + F ln k)/sqrt(k) + G/k         S(7): r(sum) -0.00835, -0.00161, 0.00625;  spread 0.0146 against r(1)'s 0.0199

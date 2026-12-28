@@ -6752,3 +6752,14 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 122:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`, and never `tail` the journal" into the prompt of W3c's runs. Also "do not run `tools/agent_preflight.py`" there.
   - W3c stays the next eligible task (it stays `in progress`).
 - Status: in progress
+
+## 2026-12-28 00:05 UTC — W3c Blind check of W3 (run 123, after the first push)
+- Did: Still run 123, still blind. The first push found that 2³S's fit bias, on the cruder fits, looks like He⁺'s bias plus the 2s electron's own. So I subtracted the 2s electron's bias as well, on the two fit forms the check uses, after writing down what I expected.
+- Found:
+  - **It does not make the windows agree better.** The main form's six windows spread by 0.103 instead of 0.092 (on S(7)). The second form's three spread by 0.015 instead of 0.020.
+  - So the windows' scatter in 2³S comes from something else: perhaps the basis's error at large k, or terms only two electrons have (neither tested). The check's ±0.05 for 2³S stands as its own uncertainty.
+  - My prediction (about 0.10, not flatter): right.
+  - Tests: `tests/test_w3c_d1_scale.py` now has 12 tests; with `tests/test_w3c_el1p_formula.py` all 21 pass (11 s). The fast set ran earlier in this run (1 814 passed, 6 skipped).
+  - No new claim: no value of E_L1 was formed.
+- Next: as in run 123's first entry.
+- Status: in progress

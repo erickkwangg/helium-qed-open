@@ -16856,3 +16856,12 @@ exact one-electron constants.
   and text.
 - Cost: `he_d1_scale.py` 5 s; the 2s rows 11 s and the rows to 10¹⁰ 15 s on 2 workers; each fit a few seconds; the
   tests about 7 s.
+- **After the first push: the sum reading's subtraction on 2³S** (`he_d1_scale.sum_subtraction`; the output's last
+  lines; the test file now 12 tests). r_w = D_fit − D₁,pr − b_w − 8(λ − 1) × 2s's bias_w, with 2s's bias from its own
+  D₁ (item 3 of the 2s bullet). On the main form's six windows the spread is 0.105, 0.101 and 0.103 on S(5), S(6) and
+  S(7), against 0.094, 0.091 and 0.092 for section 43's r(1); on the second form's three windows it is 0.018, 0.017 and
+  0.015 against 0.012, 0.022 and 0.020. So the 2s electron's own bias, read this way, does not explain the windows'
+  scatter on the check's forms. The scatter (rms 0.029 about a line on the main form) has another source, not found
+  here (the basis's error at large k or the rows' two-electron terms; neither tested), and section 43's ±0.05 stands
+  as the check's own uncertainty for 2³S. Prediction, written at 00:04 UTC before the output: (17) not flatter, a
+  spread of about 0.10 on S(7): right (0.103).
