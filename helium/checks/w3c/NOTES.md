@@ -5464,7 +5464,11 @@ in `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`. The
 runs (row values of sampled bases) were never shown. Near the end: `git diff --numstat` of the edited files, whether
 this file and the journal ended in a newline, this file's line number of section 1, and two checks by `grep -o ... | wc
 -l` that the exact phrases the editing script replaced occur once in W3c3's Do and Done when lines. After the commit,
-`git log --oneline` with the path filter `-- helium/checks/w3c`.
+`git log --oneline` with the path filter `-- helium/checks/w3c`. After the first push: a `grep -n` of
+`tests/test_w3c_compare_he.py` for its tests and reference functions, its lines 1 to 17 and 65 to 78, and pytest's
+summary lines for that file (9 passed) and with the new dry run's fast tests (15 passed); the last 3 lines of this file
+and the last 2 of the journal. The test added there asserts only booleans and names; it passed, so it printed nothing
+of the references.
 
 **Decision for run 137.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87 to
 97, 99 to 101, 103 to 121, 123 to 129 and 131 to 136: nothing of the lead's was seen. W3c2, W3c3 and W3c4 are still
@@ -19000,3 +19004,12 @@ on this runner (4 logical CPUs on 2 cores of an AMD EPYC 9V45, 15 GB) unless cal
   and its `fit` reader through `dry_run`, with the repository's two record files unchanged byte for byte.
 - Cost: the four runs 1.4, 0.9, 0.6 and 0.5 minutes; the fast tests in three shards of 9.5, 8.8 and 9.6 minutes side by
   side, from a blind copy, before any change.
+- **After the first push: the comparison's references through compare_he's own path** (section 155's "Not covered":
+  the comparison's references). Section 142 counted the 14 target rows by location only (`ref_counts`).
+  `compare_he.reference` and `references`, the path the comparing run will take (both transcriptions agreeing exactly as
+  decimals, u(ref) printed or else half a unit in the last digit, PYP21's transition from its Table 5), had run only on
+  made-up data. A new test in `tests/test_w3c_compare_he.py` runs `references` on the real files for PYP21 and YPP18 and
+  asserts only booleans and names: no row missing or unchecked, each value a finite decimal with u(ref) > 0, PYP21's 9
+  quantities with the transition and YPP18's 6. It passes (the file's 9 tests in 0.4 s), so the comparing run will not
+  meet a reference row it cannot read. Nothing of the references was printed. YPP18's caption units (section 142) and
+  `LEAD` stay for that run.

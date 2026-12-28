@@ -1,7 +1,9 @@
 """W3c run 125: the step-6 comparison script (helium/checks/w3c/compare_he.py, NOTES.md section 142), before its run.
 
 No reference value and no claim of W3's is read here: the target rows are counted by location only, the lead's quotes
-are tested on a temporary file, and 2³P's printout is rule HE2P-EL's on synthetic parts. Under 1 s.
+are tested on a temporary file, and 2³P's printout is rule HE2P-EL's on synthetic parts. Under 1 s. W3c run 137 added
+one test that reads the target rows through compare_he.references, as the comparing run will, and asserts only booleans
+and the quantities' names, so no reference value is printed, even on a failure (NOTES.md section 156's last bullet).
 """
 import os
 import sys
@@ -74,6 +76,25 @@ def test_every_reference_row_is_in_both_transcriptions_once():
             n += 1
     assert n == 14
     assert c.ref_location("YPP18", "E_L", "2^3S") is None
+
+
+def test_references_read_through_compare_he_booleans_only():
+    """W3c run 137: the 14 rows, and PYP21's transition, through compare_he.references, the comparing run's own path:
+    both transcriptions agree exactly, the value is a finite decimal and u(ref) > 0. Only names and reasons are put in a
+    failure message; no value, uncertainty or printed string is."""
+    found = {}
+    for key in ("PYP21", "YPP18"):
+        refs, missing = c.references(key)
+        bad = [f"{key} {q}: {why}" for q, why in missing.items()]
+        for q, entry in refs.items():
+            v, u = entry[0], entry[1]
+            ok = isinstance(v, Decimal) and isinstance(u, Decimal) and v.is_finite() and u.is_finite() and u > 0
+            if not ok:
+                bad.append(f"{key} {q}: not a finite decimal with u > 0")
+        assert not bad, "; ".join(bad)
+        found[key] = sorted(refs)
+    assert len(found["PYP21"]) == 9 and len(found["YPP18"]) == 6
+    assert c.TRANSITION in found["PYP21"] and c.TRANSITION not in found["YPP18"]
 
 
 def test_main_refuses_before_2P_exists(capsys):

@@ -7156,3 +7156,12 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 136:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`; never `grep` that file or `tail` the journal" into the prompt of W3c's runs, and "do not run `tools/agent_preflight.py`".
   - W3c stays the next eligible task (it stays `in progress`).
 - Status: in progress
+
+## 2026-12-28 10:55 UTC — W3c Blind check of W3 (run 137, after the first push)
+- Did: Still run 137, still blind. Time was left, so I closed a small gap in the final comparison step. Its script reads the published values from the project's two independent transcriptions, but so far that reading had only been tested on made-up data. A new test runs it on the real files and checks only yes/no facts, so no published number is ever printed, even if the test fails.
+- Found:
+  - **The comparison script can read every published value it needs:** all 14 table entries are found, the two transcriptions agree exactly, and each has a usable uncertainty. So the comparing run will not stop on a reference it cannot read.
+  - Tests: the file's 9 tests pass, under a second.
+  - No new claim.
+- Next: as in this run's first entry.
+- Status: in progress
