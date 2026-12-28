@@ -1,5 +1,8 @@
 """W3c run 113: the estimator of rule HE2P-E1 (E_L1 of helium 2³P), A DRAFT (NOTES.md sections 128 and 129).
 
+Since W3c run 124 this file's estimator, pole parts and U_CAL are rule HE2P-E1's (he_el1p_rule.py; NOTES.md section
+140), unchanged: the words "a draft" and "not the rule" here describe the file before then, and a change to them is now a
+deviation. Before run 124:
 NOT THE RULE. Rule HE2P-E1 is fixed only when a later blind run pushes its full text and code (Phi's omega, the bases,
 the sets, the u terms, the guards) before any row of its bases on its grid exists (section 128). Until then any line
 here may change without a deviation. This file holds the parts that none of section 128's open items 1 to 5 and 7

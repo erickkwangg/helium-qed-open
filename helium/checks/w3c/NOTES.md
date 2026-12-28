@@ -4682,6 +4682,42 @@ entries hold no DGX Spark run. So this run took up run 122's first next item, se
 on section 43's 2³S rows, with section 138's one-electron test of it (hydrogenic 2s against 1s/8) and the printed D₁ on
 2s (section 139). Its messages hold no number of the lead's, so later runs may read them.
 
+### Run 124 (2026-12-28, start 00:06 UTC): the slip of runs 5 to 123; nothing of the lead's seen
+
+Run 124 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd … && git log --oneline | head -20 && git status | head -20`, the slip of runs 5 to 123 (an unfiltered
+   `git log`). It printed 20 subjects, all W3c's own: the commits and log lines of W3c runs 119 to 123 (the session's
+   start-up context listed the last five), and a clean `git status`.
+2. `wc -c` of six top-level files (`CLAIMS.md` 660 284 bytes), `ls`, `ls helium | head -50`, `ls tools`.
+3. `grep -n "^## " JOURNAL.md | tail -15`: the journal's last 15 `## ` headings, all W3c's (runs 117 to 123).
+4. `sed -n 6615,6800p JOURNAL.md`: W3c's own entries of runs 120 to 123, chosen from those headings (entries not titled
+   W3, as the blind rule allows). The range ran to the file's end, which is W3c's own run 123 entry; no `tail`.
+5. `ls helium/checks/`, all names of this folder with their count, `wc -c` of this file, and `print_entry.py` in full.
+
+Then `print_entry.py W3c`: its size (8 lines, 396 573 characters), each line's length and first 600 characters, the
+blind rule in full, and the status field's first 12 000 characters (runs 123 to 119). From there on the rule was kept.
+Also seen, all allowed: this file's `## ` and `### ` headings; section 0's records of runs 122 and 123; sections 128 and
+129 in full; the proposal bullets of sections 130 to 139; section 81 (rule HE2P-E3; lines cut at 900 characters);
+section 43's conclusion and section 44's u_D clause; the first items of sections 111 and 112; `print_entry.py W3c2`
+and `W3c3`, lines cut at 1 500 characters (both `todo`). W3c's own code, in parts: `he_el1p.py`, `he_el1p_rows.py`,
+`he_el1p_pver.py`, `he_el1p_pwf_rows.py`, `he_el1p_pwf_kinds.py`, `he_el1p_pwf.py`'s `channel`, `he_el1p_sum.py`,
+`he_el1p_const.py`, `he_el1p_formula.py`, `he_el1p_design.py`, `he_d1_gap.py`'s forms and windows, `he_2p_pwf_cap.py`,
+`he_2p_pwf_gap.py`'s ladders, `he_2p_ver_pe.py`'s `install`, `he_2p_ver_pe_v.py`'s `parse`, `he_2p_l1_k0.py`'s
+`pl1_closed`. Also `tools/test_shards.py` lines 1 to 40, `nproc`, `free`, `date`, and this run's own outputs. No stored
+helium row was read. The fast tests ran from a copy of the repository in `/tmp` made by `git archive HEAD` (without
+`.git`, before any change of this run). The `tests/test_w3_*` files were deleted there by name, unprinted. Only their
+count (34 before, 0 after), the shards' file counts and their counts of `test_w3_` (0), each shard's progress
+percentage, a count of lines holding "F" in each shard's output, and pytest's summary lines were printed.
+`tools/agent_preflight.py` was not run. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's
+journal entries, `CLAIMS.md` (only its size; this run makes no claim), W3's transcripts, the `notes` of W3's rows in
+`runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`.
+
+**Decision for run 124.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87 to
+97, 99 to 101, 103 to 121 and 123: nothing of the lead's was seen. W3c2 and W3c3 are still `todo`, and the journal's
+last entries hold no DGX Spark run. So this run took up run 123's next item: rule HE2P-E1's u terms and text, with
+section 128's open items settled, pushed before any of its rows, and a `needs-spark` task for them (section 140).
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -16865,3 +16901,148 @@ exact one-electron constants.
   here (the basis's error at large k or the rows' two-electron terms; neither tested), and section 43's ±0.05 stands
   as the check's own uncertainty for 2³S. Prediction, written at 00:04 UTC before the output: (17) not flatter, a
   spread of about 0.10 on S(7): right (0.103).
+
+## 140. Rule HE2P-E1: E_L1 of helium 2³P (run 124; fixed before any row of its sets on its grid, pushed before its rows)
+
+Written blind (section 0, run 124). When it was pushed, no row of its sets existed (the folder `he_el1p_rule_rows/` did
+not exist) and no integral over k of 2³P rows on its bases had been formed. Trial rows exist only on other bases
+(sections 97 to 136: channels at ω_ch 2 to 4, coupled ω 4 builds, Φ(2) to Φ(7)); they chose the bases, the ω plan and
+the u terms, and enter nothing else. The rule in full, with every formula, is the docstring of `he_el1p_rule.py`. Its
+rows are made by `he_el1p_rows.build` (P_ver, one channel) and `he_el1p_pwf_rows.build` (P_pwf, all three), unchanged,
+with each set's bases passed in. It calls, as they stand at this push: `he_el1p.estimate` (section 129), `he_el1p_sum`
+(the sum and its guards, section 136), `he_el1p_const.constants` and `u_bc` (section 137) and `he_el1p_formula.check`
+(sections 138 and 139). The words "draft" and "not the rule" in those files' docstrings describe them before this run; a
+change to any function the rule calls is now a deviation. A change after the rule's first application is a deviation, to
+be recorded with its reason. Everything it produces is an estimate (PREREGISTRATION.md section 2); u is a numerical
+uncertainty in I1, its terms added linearly. Tests: `tests/test_w3c_el1p_rule.py` (10 tests, about 5 s) and
+`tests/test_w3c_el1p_rule_smoke.py` (the smoke below, 1 test, slow, about 40 s); printouts in `he_el1p_rule_output.txt`.
+- **Section 128's open items, settled.**
+  1. **The ω plan.** Φ(7) for the value, and Φ(6) on the same channel builds for the Φ step. Both parts' channels at
+     ω_ch 5 (the main set), and at ω_ch 4 for the channel step. Both parts take Φ at a higher ω than their channels
+     by the split routes, whose Φ and channel steps separate (sections 130 to 134). Where the cross term was large
+     against a Φ step (³S, P_pwf: sections 132 and 134), the rule measures it (u_sep) instead of assuming it.
+  2. **P_pwf's ³Pᵉ and ³Dᵉ bases** are P_ver's set bases (section 135 item 5). So there is one basis per channel for
+     both parts, and one ³S basis ("extra1 cap+1 cmax2"). Section 136 item 4 left that open. One ³S basis also gives
+     both parts one k₀, which guard g4 tests.
+  3. **Basis steps at ω_ch 4 stand for ω_ch 5.** The ladder, extra-power and steep steps are measured at ω_ch 4 with
+     Φ(7). This is an assumption, stated: every gap and step measured so far fell with ω_ch (section 128's last
+     bullet; sections 129, 130 item 3, 132, 134 and 135 item 2). Guard g6 tests it on one quantity: P_ver's ³S extra
+     step at ω_ch 4 and at 5. ³S is the channel that carries most of the extra step (section 135 item 4).
+  4. **u_D's formula term**, by section 139 item 2's proposal: the direct check of the printed D₁ on the main set's own
+     rows, with section 43's unscaled subtraction plus the 2p electron's share. Each window is widened by
+     |λ − 1||b_w|. The band is combined with κρ's range and the T2 steps as rule HE-E1 combined section 43's check
+     with g's range: the largest distance from the D₁ used.
+  5. **W3c3's records do not enter.** C4's ³Dᵉ is W3c3's `build_de` basis at ω_ch 4, here with Φ(6) and Φ(7)
+     decoupled, and the ladder steps are Q4's and QL4's. W3c3's plain ladder steps (r2x → r2xa → r2xlo → halfx at
+     ω 4) would only be a diagnostic.
+  6. Settled in section 129 (`he_el1p.estimate`'s closed pole parts, one pole per part).
+  7. **Nodes:** 52 on the main set (panel X adds k = 0 for g1 and the nodes to 10⁵ for the D₁ check), 36 on the others.
+- **Bases**, one per channel for both parts, on the steep ladder r2xa unless a set says otherwise:
+  - ³S: `chan_for_cap` with the steep pairs' cap raised by 1, c ≤ 2, partners 3/5 and 2, and one extra power (sections
+    112 and 117);
+  - ³Pᵉ: chan_for's plus the sets (5, 3/5), (5, 2) and (5/4, 2) to degree ω_ch (section 115);
+  - ³Dᵉ: chan_for's plus those three sets and (5/2, 2) (section 115).
+  `bases(SET)` builds them. A test checks them against `he_el1p_pver`'s own builders, and their sizes against section
+  128's table (842, 546, 1 550 at ω 4; 1 099, 770, 2 174 at ω 5; ³Dᵉ 1 982 on r2xq).
+- **Sets** (`SETS`; functions in ³S, ³Pᵉ, ³Dᵉ; P_ver's H_B elements j ≥ i at section 128's 15.1 to 26.1 ms per element
+  and worker, ω 4's cost; an element at higher ω costs up to 1.13 to 1.33 times more, measured at ω 7):
+
+  | set | what | Φ | ³S | ³Pᵉ | ³Dᵉ | P_ver built | P_ver worker-hours |
+  |---|---|---|---|---|---|---|---|
+  | M5 | main, ω_ch 5, r2xa, 52 nodes | 6, 7 | 1 099 | 770 | 2 174 | S, Pe, De | 13.6 to 23.7 |
+  | C4 | ω_ch 4 | 6, 7 | 842 | 546 | 1 550 | S, Pe, De | 7.1 to 12.4 |
+  | Q4 | C4 on r2xq | 7 | 1 094 | 690 | 1 982 | S, Pe, De | 11.7 to 20.2 |
+  | QL4 | Q4 with ³S on r2xql | 7 | 1 220 | 690 | 1 982 | S | 3.1 to 5.4 |
+  | X4 | C4 with one more extra power in every channel | 7 | 907 | 579 | 1 622 | S, Pe, De | 7.9 to 13.7 |
+  | SP4 | C4 with ³S's partner 5/2 | 7 | 1 178 | 546 | 1 550 | S | 2.9 to 5.0 |
+  | SC4 | C4 with ³S's cap raised by 2 | 7 | 1 034 | 546 | 1 550 | S | 2.2 to 3.9 |
+  | SM4 | C4 with c ≤ 4 in ³S's steep pairs | 7 | 970 | 546 | 1 550 | S | 2.0 to 3.4 |
+  | X5S | M5 with ³S at extra 2 (g6) | 7 | 1 179 | 770 | 2 174 | S (no P_pwf) | 2.9 to 5.0 |
+
+  Every set but X5S also has one P_pwf build (all three channels, no H_B). A set's unbuilt parts are its reference
+  set's records: C4's for the steep sets, Q4's for QL4, M5's for X5S. On r2xql, ³Pᵉ and ³Dᵉ keep r2xq. That ladder's
+  extra rungs 5/4, 5/2 and 5 are the sets' own exponents, so the bases would hold some functions twice; there the sets
+  already hold the step below 10. The first `sizes` run found this, through `pe_basis`'s duplicate check.
+- **Value:** I1* = I1[M5, Φ(7)] by `he_el1p.estimate` on the sum, form (B), with Φ(7)'s constants: A₁ from the set's
+  P_pwf record; B₁(Φ) and C₁(Φ) from section 42's cusp forms; D₁ = D₁,pr + the T2 steps on the rule's δψ (+0.002 639,
+  section 137) + κρ, κ from section 122's ω 5 basis, its middle. E_L1* = (2/3π) I1*.
+- **u** (in I1, added linearly; I[X] is I1 on set X at Φ(7) in form (B)):
+  - u_quad = 10⁻⁴, as in rule HE2P-E3.
+  - u_tail = the larger change on the two sub-windows, plus U_CAL = 0.351 (section 129 item 2).
+  - u_forms = |I1(A) − I1(B)| on M5, each form with its own constants.
+  - u_BC = |I1(printed pair) − I1(cusp pair)|, by `u_bc`.
+  - u_D = |dI1/dD₁| × U_D1 (dI1/dD₁ = −13.470), with U_D1 = max(|lo − δ|, |hi − δ|, h) + |s|. Here s is the T2 steps
+    added, δ = s + κρ is the D₁ used measured from D₁,pr, h is κρ's half range, and [lo, hi] is the check's band:
+    r_w ∓ |λ − 1||b_w| over the offset form's six windows to 10⁵, with λ(Φ(7)) = 0.988 703. On section 137's numbers,
+    without the check, U_D1 would be 0.006 + 0.002 6 (0.116 in I1). The check's band can only widen it.
+  - u_phi = 2|I[M5, Φ(7)] − I[M5, Φ(6)]|, both Φ with section 92's ω 5 T2 steps, so that they cancel in the step.
+  - u_ch = 2|I[M5] − I[C4]|. The rest of the channel series beyond ω_ch 5 is at most twice the step if each step is at
+    most 2/3 of the one before; the measured gaps and steps fell 4 to 87 times per ω_ch.
+  - u_sep = |(I[M5, 7] − I[M5, 6]) − (I[C4, 7] − I[C4, 6])|, the cross term, measured.
+  - u_ladder = 2(|I[Q4] − I[C4]| + |I[QL4] − I[Q4]|).
+  - u_extra = 2|I[X4] − I[C4]|. The factor is r/(1 − r) at r = 2/3, the largest ratio of successive extra steps seen
+    (sections 105 and 106).
+  - u_steep = 2 Σ |I[S] − I[C4]| over SP4, SC4 and SM4.
+  - u_basis = Σ_L K_L |c_L(Φ(7)) − c_L(M5's P_ver record)|, with K_S = 2.3 × 10⁷ (section 117) and K_Pe = K_De =
+    4.0 × 10⁷ (section 115's 1.6 × 10⁶ times the +d form's |A| ≤ 25). From section 129's gaps this should be about
+    1 × 10⁻³.
+- **Guards** (`value`). If one fails, the value is exploratory until a deviation says why it may be used.
+  - g1: |P_L1,N(0) − P_L1(0)| < 10⁻³ in form (B) on M5's Φ(7), with form (A)'s printed beside it.
+  - g2: every fit's rms < 1, on every set.
+  - g3: guard (e) < 10⁻⁴⁰ on every record, with no failed ball solve.
+  - g4: on every set, both parts' k₀ lie in (0.0420, 0.0421) and agree to 10⁻¹⁰.
+  - g5: A₁ is the same on every set's P_pwf record at one Φ, to 10⁻²⁰.
+  - g6: |I[M5 with X5S's ³S] − I[M5]| ≤ |I[C4 with X4's ³S] − I[C4]|.
+- **Assumptions, stated:**
+  - EFGHI+d's shape beyond K, with He⁺'s error as its measure.
+  - Section 122's κ (ω 5 response basis, without the p-steep set; section 137 moved it by at most 1.1 % with it).
+  - The T2 steps belong in D₁ (section 137 item 2, from one electron).
+  - The Φ and channel steps separate apart from the measured cross term.
+  - Basis steps at ω_ch 4 overstate those at ω_ch 5 (g6 tests one of them).
+  - Successive steps shrink by at least 2/3 (the factors 2).
+  - The approximate node solves equal certified ones (g3).
+  What a skeptic should check: that I1 on C4 and on M5 agree within u (u_ch is that test), and that the D₁ check's
+  band sits around the D₁ used.
+- **Compute.** The rows do not fit the sandbox. P_ver's 17 channel builds are 54 to 93 worker-hours at ω 4's cost per
+  element, plus the higher-ω factor; the largest is M5's ³Dᵉ, with 2.36 M elements and 10 to 17 worker-hours. The 8
+  P_pwf builds have no H_B. A row worker at ω_ch 5 may hold about 7 GB (section 133 item 3, an estimate), so the
+  number of workers is a matter of memory as well as cores. They go to the `needs-spark` task W3c4 in
+  `helium/TASKS.md`, with the commands `python helium/checks/w3c/he_el1p_rule.py commands` prints. Then
+  `python helium/checks/w3c/he_el1p_rule.py value` forms the value from the stored records only, once, in a blind
+  W3c run.
+- **Checks this run** (no helium row):
+  - `sizes`: every set's function counts (the table above), equal to section 128's at ω 4 and 5 and on r2xq.
+  - The bases equal `he_el1p_pver.s_basis` and `basis_of` for C4, M5 and X4. Each step set changes only its own
+    channels, as a superset.
+  - `fake`: on he_el1p_sum's synthetic records for every set, with exact constants, I1* meets the exact I1 to
+    10⁻⁹, every step's u term is below 10⁻⁹, and every guard passes (g3: the synthetic records hold no guard (e)).
+    A known shift of X4's ³Pᵉ comes back as u_extra: 0.002 995 732 276, against 2 × 0.01 × 0.05 ln 20 =
+    0.002 995 732 274. A shift of X5S's ³S fails g6, as it should. `d1_band` was checked on hand numbers.
+  - `smoke`: the job code on C4's first 20, 10 and 10 functions with Φ(2), all 52 nodes and 2 workers, under `/tmp`
+    (never a rule row): 38 s. Both drivers took the rule's bases. The panel files merged into the names `value` loads.
+    The sum went through the estimator (with zero constants: a plumbing check, not a number). Guard (e) was at most
+    4.4 × 10⁻¹⁰², and both parts' k₀ agreed at every printed digit (one ³S basis). Its first two runs found two bugs in
+    the new code, both fixed before the push. `load` did not find a job's file when the set's panels are not P0, P1, P2
+    (M5's `_P0P1P2X` files): it now takes either name. `merge` sent P_pwf's files to P_ver's merge, whose header fields
+    differ: P_pwf's now go to `he_el1p_pwf_rows.merge`.
+  - The constants `value` calls all run: Φ(7) in both forms with the rule's T2 steps and without them, Φ(6) and Φ(7)
+    with ω 5's T2 steps, `u_bc`, λ, `exact_c` in the three channels (12 s each) and P_L1(0) on Φ(7) (9 s). On Φ(7) in
+    form (B) they equal section 137's at every printed digit: D₁ −127.548 117, D₁,pr −127.503 285, T2 steps +0.002 639,
+    κρ −0.047 5 with half range 0.005 9, u_BC −0.077. λ = 0.988 703, as in section 139. Guard g4 first tested the two
+    parts' k₀ agreement on g6's two sums too, which mix two ³S bases. It now tests it on each set's own records only.
+  - Run beside the code: the fast set passed (1 826 passed, 6 skipped, in three shards of 13.6 to 14.3 minutes), from a
+    blind copy made before any change of this run. With both new test files and the sum's,
+    estimator's, formula's and constants' tests: 44 passed in 54 s.
+- **Predictions:** none was written before `sizes`, `fake` or the tests ran. For `smoke`, written at 00:21 UTC
+  after the first record's progress lines and before its last output line (`/tmp`, copied here): (1) under 10 minutes:
+  right (38 s). (2) Both drivers take the rule's bases and `value`'s composition runs: wrong at first (the two bugs
+  above), right after the fixes. (3) g3 true with guard (e) below 10⁻⁶⁰: right (4.4 × 10⁻¹⁰²). (4) |k₀(P_pwf) −
+  k₀(P_ver)| below 10⁻¹⁰: right (equal at every printed digit). k₀ far from 0.042 on 20 ³S functions: wrong (0.042 13).
+- Not covered: any row of the rule; the rule applied; E_L of 2³P; the comparison (task step 6, by a script written
+  before it is run).
+- My slips: the usual order slip (section 0). Two plumbing bugs, found by the smoke run (above). I first included g6's
+  two mixed sums in g4's k₀ agreement test, which would have failed on any real records; found on reading the code
+  before the push. My first `value` printed synthetic numbers as "I1*" and "E_L1*" without saying so; they are now
+  headed SYNTHETIC.
+- Cost: `sizes` under 1 s per set (function lists only); `fake` about 2 s; the smoke 38 s on 2 workers; the constants
+  check 150 s; the new tests 5 s fast and 40 s slow.

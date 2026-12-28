@@ -1,0 +1,66 @@
+W3c run 124: rule HE2P-E1's code (he_el1p_rule.py; NOTES.md section 140). No helium row: sizes are function counts, fake runs on synthetic records, smoke on C4's first few functions with Phi(2) under /tmp.
+
+== python helium/checks/w3c/he_el1p_rule.py sizes
+  M5: {'S': 1099, 'Pe': 770, 'De': 2174} (4043 functions)
+  C4: {'S': 842, 'Pe': 546, 'De': 1550} (2938 functions)
+  Q4: {'S': 1094, 'Pe': 690, 'De': 1982} (3766 functions)
+  QL4: {'S': 1220, 'Pe': 690, 'De': 1982} (3892 functions)
+  X4: {'S': 907, 'Pe': 579, 'De': 1622} (3108 functions)
+  SP4: {'S': 1178, 'Pe': 546, 'De': 1550} (3274 functions)
+  SC4: {'S': 1034, 'Pe': 546, 'De': 1550} (3130 functions)
+  SM4: {'S': 970, 'Pe': 546, 'De': 1550} (3066 functions)
+  X5S: {'S': 1179, 'Pe': 770, 'De': 2174} (4123 functions)
+
+== python helium/checks/w3c/he_el1p_rule.py commands (task W3c4)
+OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_rule.py ver M5 S WORKERS
+OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_rule.py ver M5 Pe WORKERS
+OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_rule.py ver M5 De WORKERS
+OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_rule.py pwf M5 WORKERS
+OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_rule.py ver C4 S WORKERS
+OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_rule.py ver C4 Pe WORKERS
+OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_rule.py ver C4 De WORKERS
+OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_rule.py pwf C4 WORKERS
+OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_rule.py ver Q4 S WORKERS
+OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_rule.py ver Q4 Pe WORKERS
+OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_rule.py ver Q4 De WORKERS
+OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_rule.py pwf Q4 WORKERS
+OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_rule.py ver QL4 S WORKERS
+OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_rule.py pwf QL4 WORKERS
+OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_rule.py ver X4 S WORKERS
+OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_rule.py ver X4 Pe WORKERS
+OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_rule.py ver X4 De WORKERS
+OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_rule.py pwf X4 WORKERS
+OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_rule.py ver SP4 S WORKERS
+OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_rule.py pwf SP4 WORKERS
+OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_rule.py ver SC4 S WORKERS
+OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_rule.py pwf SC4 WORKERS
+OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_rule.py ver SM4 S WORKERS
+OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_rule.py pwf SM4 WORKERS
+OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_rule.py ver X5S S WORKERS
+
+== python helium/checks/w3c/he_el1p_rule.py fake
+SYNTHETIC RECORDS (he_el1p_sum.FAKE), NOT HELIUM: Rule HE2P-E1 (W3c run 124; NOTES.md section 140): I1* -0.01521820781 +- 0.351, E_L1* -0.003229403997 +- 0.0745 (alpha^7 m; estimates)
+  u_quad 0.0001
+  u_tail 0.351
+  u_forms 7.997e-8
+  u_BC 0.0
+  u_D 0.0
+  u_phi 0.0
+  u_ch 0.0
+  u_sep 0.0
+  u_ladder 0.0
+  u_extra 0.0
+  u_steep 0.0
+  u_basis 0.0
+  g1: 0.0005 -> True
+  g1 form A: 0.0005143 -> None
+  g2: 4.953e-13 -> True
+  g3: [None, None, None, None, None, None, None, None, None, None, None, None, None, None, None] -> None
+  g4: ([True, True, True, True, True, True, True, True, True, True, True, True, True, True, True], mpf('0.0')) -> True
+  g5: 0.0 -> True
+  g6: (mpf('0.0'), mpf('0.0')) -> True
+  all guards passed
+  with X4's 3Pe free pole amplitude + 0.01: u_extra 0.002995732276 (exact 2 x 0.01 x 0.05 ln 20 = 0.002995732274)
+
+== OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_rule.py smoke (its last line; run 124, beside other jobs)
+smoke (C4's first {'S': 20, 'Pe': 10, 'De': 10} functions, Phi(2), 2 workers, 38 s; files in /tmp/he_el1p_rule_smoke_y3c1mksj): I1 with zero constants 399.24832, rms 0.172; k0 pwf 0.042129912940271282880, k0 ver 0.042129912940271282880; g3 True (max (e) 4.3902e-102); P_L1,N(0) -4.2717525

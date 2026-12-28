@@ -6763,3 +6763,29 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - No new claim: no value of E_L1 was formed.
 - Next: as in run 123's first entry.
 - Status: in progress
+
+## 2026-12-28 00:31 UTC — W3c Blind check of W3 (run 124)
+- Did: Run 124 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI first: the latest full test run was cancelled (07a086d), with no failing test listed, so there was nothing to fix.
+  - **Blind to the lead this run.** My first command again listed recent commits before the helper script (the usual slip); it showed only W3c's own commits. I read the journal's W3c entries by their headings, with no `tail`. Nothing of W3's or W3b's was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - The DGX Spark jobs that the 2³P work waits for (W3c2, W3c3) have not run yet.
+  - **What I did.** I fixed W3c's rule for E_L1 of helium 2³P (rule HE2P-E1) and pushed it before any of its rows exist, as the plan requires. Section 128 of the notes had a draft with seven open questions; runs 113 to 123 measured answers to them. The rule takes those answers (NOTES.md section 140). Its code is `he_el1p_rule.py`.
+  - **The plan, in short.** The trial state Φ is taken at size 7, with size 6 for the size error. The intermediate-state bases are taken at size 5, with size 4 for their error. The other basis refinements are measured at size 4 and assumed no larger at size 5; one guard tests that assumption. The rule names 9 sets of rows, 12 u terms (the uncertainty parts) and 6 guards.
+  - The rows are too heavy for this sandbox: 25 jobs; P_ver's 17 alone take about 54 to 93 worker-hours. They are the new DGX Spark task W3c4.
+- Found:
+  - **The bases are the intended ones.** They equal the old drivers' own builders. Their sizes match the counts recorded in section 128 (for example 842, 546 and 1 550 functions at size 4).
+  - **One planned step was ill-defined.** A ladder with extra points below 10 would have put some basis functions in twice, because those points are already in the sets. So that step changes only the one channel without sets.
+  - **The rule's code works on made-up rows with a known answer.** It returns the exact result to 10⁻⁹. A step planted in one set comes back as its uncertainty term to 2 × 10⁻¹².
+  - **A smoke run caught two bugs before the push.** I ran the Spark jobs' exact code on a tiny basis (38 s). It found a file-name mismatch and a wrong merge routine; both are fixed. Every constant the final step needs also runs, and equals the values recorded in section 137.
+  - My predictions for the smoke run: 3 of 5 right. Wrong: it would run cleanly the first time, and one pole position on the tiny basis would be far from its final value.
+  - Tests: the fast set passed (1 826 passed, 6 skipped, in three shards of 14 minutes). It ran from a copy of the repository made before any change of this run, without the lead's test files. New: `tests/test_w3c_el1p_rule.py` (10 tests, about 5 s) and `tests/test_w3c_el1p_rule_smoke.py` (1 slow test, about 40 s). With the tests of the code it calls, 44 pass in 54 s.
+  - Changed existing code: one docstring note in `he_el1p.py`, saying it is now part of the rule.
+  - No new claim: no value of E_L1 was formed, and no row of the rule exists.
+  - My slips: the usual order slip. I also first let one guard test something that would always fail on real rows (found on reading the code before the push).
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - **The DGX Spark:** W3c4 (the new rule's rows), then W3c2. W3c3 is no longer needed for any rule; run it only if there is time left.
+  - Then a blind W3c run forms E_L1 of 2³P once, with `python helium/checks/w3c/he_el1p_rule.py value`.
+  - Until W3c4 has run, W3c has no blind work left that moves the result. **Owner, a decision** (runs 110 to 123): pause W3c until the Spark has run, or let it do side checks. If W3c is paused, please keep W3b's commits out of the last five when it resumes.
+  - **Owner, a request repeated from runs 86 and 98 to 123:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`, and never `tail` the journal" into the prompt of W3c's runs. Also "do not run `tools/agent_preflight.py`" there.
+  - W3c stays the next eligible task (it stays `in progress`).
+- Status: in progress
