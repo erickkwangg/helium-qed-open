@@ -1,0 +1,48 @@
+W3b run 2, EXPLORATORY: readings ADDED AFTER RULE FK WAS APPLIED (el2_p3cross.py bands). They form no value.
+Each piece's plain sums over the pseudostates of a matched pair, by band of omega (hartree): the strength sum of
+t omega, and its part of the plain logarithmic sum, -(4/3 pi) sum of t omega ln omega (alpha^7 m).
+
+K_direct: D of the state alone = +0.0265668; rule FK's value = -0.02954
+   pair                    [0, 40)               [40, 200)              [200, 688)            [688, 40000)          [40000, 1e+07)            [1e+07, inf)        all bands
+   W10  strength                +0.020752               +0.002285               +0.000004               +0.000051               +0.000283               +0.004641        +0.028016
+        log part                -0.016570               -0.003917               -0.000044               -0.000312               -0.001738               -0.038533        -0.061115
+   W8   strength                +0.020752               +0.002285               +0.000004               +0.000051               +0.000282               +0.004634        +0.028008
+        log part                -0.016570               -0.003917               -0.000044               -0.000312               -0.001734               -0.038477        -0.061054
+   H8   strength                +0.018328               +0.004196               +0.000549               -0.000231               +0.000538               +0.000556        +0.023936
+        log part                -0.013501               -0.005820               -0.001291               +0.000886               -0.003186               -0.004341        -0.027253
+   V10  strength                +0.023912               -0.000507               +0.000042               +0.000030               +0.000192               +0.002637        +0.026306
+        log part                -0.021915               +0.000794               -0.000121               -0.000194               -0.001188               -0.021800        -0.044425
+   C8   strength                +0.027915               -0.004306               -0.000212               +0.000166               +0.001561               +0.011040        +0.036163
+        log part                -0.027910               +0.006256               +0.000489               -0.000619               -0.009449               -0.091223        -0.122456
+   the plain sums below 688 hartree (172 Z^2): W10 -0.02053, W8 -0.02053, H8 -0.02061, V10 -0.02124, C8 -0.02117
+   rule FK's value minus that (what the rule puts above 688 hartree): W10 -0.00901, W8 -0.00901, H8 -0.00893, V10 -0.00830, C8 -0.00837
+   rule FK's remainder term 2 (S - D) at K = 10, 30, 100 and its two ratios (a pure k^(-1/2) law gives 1.732 twice), and sqrt(K) (S - D):
+      W10  -0.0256022 -0.0156742 -0.0075638   ratios 1.633, 2.072   sqrt(K) (S - D): -0.04048, -0.04293, -0.03782
+      W8   -0.0256023 -0.0156742 -0.0075640   ratios 1.633, 2.072   sqrt(K) (S - D): -0.04048, -0.04293, -0.03782
+      H8   -0.0256032 -0.0156824 -0.0076040   ratios 1.633, 2.062   sqrt(K) (S - D): -0.04048, -0.04295, -0.03802
+      V10  -0.0256062 -0.0157191 -0.0080234   ratios 1.629, 1.959   sqrt(K) (S - D): -0.04049, -0.04305, -0.04012
+
+p3_cross: D of the state alone = +0.0174601; rule FK's value = -0.01475
+   pair                    [0, 40)               [40, 200)              [200, 688)            [688, 40000)          [40000, 1e+07)            [1e+07, inf)        all bands
+   W10  strength                +0.070990               +0.122978               +0.036892               +0.002766               -7.508904            -4435.620895     -4442.896173
+        log part                -0.089818               -0.329709               -0.205250               -0.388153              +49.367635           +39242.670215    +39291.024919
+   W8   strength                +0.070993               +0.122982               +0.036879               +0.002476               -7.475508            -4413.690284     -4420.932461
+        log part                -0.089822               -0.329720               -0.205217               -0.386825              +49.146533           +39048.542868    +39096.677816
+   H8   strength                +1.129783               -4.441058               +3.202529               +0.074386              -11.505127            +8397.605587     +8386.066100
+        log part                -1.747769               +9.219307               -7.131368               -0.127001              +79.137496           -75041.176943    -74961.826278
+   V10  strength                +0.132592               +0.054682               +0.026143               +0.009705               -7.496021            -4439.494416     -4446.767315
+        log part                -0.194488               -0.213168               -0.169132               -0.387181              +49.306821           +39276.061507    +39324.404360
+   C8   strength                +0.064606               +0.279753               +0.014670               -0.331174              +55.057702           +29176.530328    +29231.615885
+        log part                -0.084928               -0.676998               -0.227509               +0.922028             -366.935020          -258599.340216   -258966.342643
+   the plain sums below 688 hartree (172 Z^2): W10 -0.62478, W8 -0.62476, H8 +0.34017, V10 -0.57679, C8 -0.98943
+   rule FK's value minus that (what the rule puts above 688 hartree): W10 +0.61003, W8 +0.61001, H8 -0.35492, V10 +0.56204, C8 +0.97469
+   rule FK's remainder term 2 (S - D) at K = 10, 30, 100 and its two ratios (a pure k^(-1/2) law gives 1.732 twice), and sqrt(K) (S - D):
+      W10  -0.0104899 -0.0065594 -0.0020765   ratios 1.599, 3.159   sqrt(K) (S - D): -0.01659, -0.01796, -0.01038
+      W8   -0.0104894 -0.0065592 -0.0020773   ratios 1.599, 3.158   sqrt(K) (S - D): -0.01659, -0.01796, -0.01039
+      H8   -0.0104917 -0.0065745 -0.0021569   ratios 1.596, 3.048   sqrt(K) (S - D): -0.01659, -0.01801, -0.01078
+      V10  -0.0105007 -0.0066656 -0.0027934   ratios 1.575, 2.386   sqrt(K) (S - D): -0.01660, -0.01825, -0.01397
+   (FOR THIS PIECE THE BAND SUMS MEAN NOTHING, and the two lines above with them: each row's own sums are far larger
+    than the piece (the one-electron current's direct part, whose strength sum diverges with the ladder), and the two
+    rows' pseudostates do not fall on the same side of a band's edge. This is run 1's finding (39e) band by band,
+    and why this piece is read at fixed k.)
+

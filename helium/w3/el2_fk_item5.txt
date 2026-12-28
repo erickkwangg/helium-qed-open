@@ -1,0 +1,17 @@
+W3b run 2, EXPLORATORY: stored numbers side by side for item 5 (el2_p3cross.py item5; added after rule FK was applied).
+No value is formed. The model is RV5's, with our own inputs (reviews/RV5; el2_split.py); no published number is used.
+
+the finite part of the label-cross part of P_L2 of 2^3S: 9.6375 (the three u added: 0.0236)
+RV5's model for this part, 10/11 of its cross part (RV1's frozen-core formula with our inputs): 9.6736
+   difference -0.0361 (-0.37 %), 1.5 times the added u
+   the K part alone (run 29): 9.6227, difference -0.0509 (-0.53 %)
+
+by the energy of the intermediate state (Z^2 hartree): the K part on W10 and over run 29's five rows, the model x 10/11,
+and what the K term's direct piece holds above w by rule FK's value less the pairs' plain sums below w:
+   w      K part (W10)   five rows          model x 10/11   K direct above w (W10, H8, V10)
+     10     6.7326       6.61 to 6.91         6.6228        -0.0130, -0.0160, -0.0076
+     50     4.1442       4.09 to 4.54         4.3081        -0.0091, -0.0102, -0.0084
+    172     2.6629       2.64 to 2.77         2.8713        -0.0090, -0.0089, -0.0083
+
+the two small pieces in all: K direct -0.0295, one-electron cross -0.0147; the cross part is the K part
+minus the first plus the second. The second has no reading by intermediate-state energy (its band sums mean nothing).

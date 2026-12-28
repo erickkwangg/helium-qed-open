@@ -164,3 +164,22 @@ def test_rule_fk_adds_its_terms_and_refuses_without_a_pair_or_with_a_failed_guar
     (minus, plus), lab = made["W10"]
     far = pc.piece_estimate(minus, plus, lab, "K_direct", 1e10)     # (not higher: A K is subtracted in doubles)
     assert pc.C2 * far["F"] == pytest.approx(pc.kd.pair_estimate(minus, plus, lab)["pure"], rel=1e-4)
+
+
+def test_stored_record_of_rule_fk_is_what_the_rule_gives_from_the_stored_rows():
+    """The stored record (el2_fk_23S.json) is `read`'s on the stored pairs; skipped until the rule is applied."""
+    import json
+    record = pc.HERE / "el2_fk_23S.json"
+    if not record.exists():
+        pytest.skip("rule FK has not been applied yet")
+    stored = json.loads(record.read_text())["pieces"]
+    pairs = {n: (pc.kd.load_minus(n), pc.kd.load_plus(n)) for n in pc.FK_PAIRS}
+    labels = {n: pc.kd.label_strengths(p[0]["omega_s"], 10) for n, p in pairs.items()}
+    for which in pc.PIECES:
+        res = pc.apply_fk(pairs, labels, pc.kd.label_strengths(10, 8), which)
+        assert res["value"] == pytest.approx(stored[which]["rule"]["value"], rel=1e-10)
+        assert res["u"] == pytest.approx(stored[which]["rule"]["u"], rel=1e-8)
+        # the value is the pair W10 at the cut 30, and the two pieces have the sizes the record's text gives
+        assert res["K"] == 30.0 and res["value"] == pytest.approx(stored[which]["table"]["W10"]["30"]["est"], rel=1e-10)
+    assert stored["K_direct"]["rule"]["value"] == pytest.approx(-0.02954, abs=1e-5)
+    assert stored["p3_cross"]["rule"]["value"] == pytest.approx(-0.01475, abs=1e-5)

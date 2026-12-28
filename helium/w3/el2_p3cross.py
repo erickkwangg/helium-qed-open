@@ -238,6 +238,142 @@ def read(args):
         pathlib.Path(args.out).write_text(json.dumps(out, indent=1) + "\n")
 
 
+# ------------------------------------------------------------------------------------------------
+# ADDED AFTER RULE FK WAS APPLIED (readings; they form no value and change no rule)
+
+BANDS = (0.0, 40.0, 200.0, 688.0, 4e4, 1e7, float("inf"))          # hartree; 40, 200, 688 = 10, 50, 172 Z^2 hartree
+
+
+def band_sums(minus, plus, which):
+    """The piece's plain sums by band of the pseudostates' omega: [(lo, hi, sum of t omega, -(4/3 pi) sum of
+    t omega ln omega)], with the half sum (K_direct) or the half difference (p3_cross) of the two rows."""
+    part, sign, _, _ = PIECES[which]
+    out = []
+    for lo, hi in zip(BANDS[:-1], BANDS[1:]):
+        d = e = 0.0
+        for row, sg in ((minus, 1.0), (plus, sign)):
+            om, a, ak, be = (np.array(row[k], float) for k in ("omegas", "alpha", "alpha_K", "beta"))
+            src = ak if part == "K" else a - ak
+            m = (om >= lo) & (om < hi)
+            t = 3 * src[m] * be[m] / row["s"]
+            d += 0.5 * sg * float(np.sum(t * om[m]))
+            e += 0.5 * sg * float(np.sum(t * om[m] * np.log(om[m])))
+        out.append((lo, hi, d, -C2 * e))
+    return out
+
+
+def bands(args):
+    """Where each pair's plain sums put a piece's strength, band by band, beside rule FK's value."""
+    pairs = {n: (kd.load_minus(n), kd.load_plus(n)) for n in list(kd.NAMES) + list(kd.EXTRA) if kd.plus_path(n).exists()}
+    fk = json.loads((HERE / "el2_fk_23S.json").read_text())["pieces"]
+    L = ["W3b run 2, EXPLORATORY: readings ADDED AFTER RULE FK WAS APPLIED (el2_p3cross.py bands). They form no value.",
+         "Each piece's plain sums over the pseudostates of a matched pair, by band of omega (hartree): the strength sum of",
+         "t omega, and its part of the plain logarithmic sum, -(4/3 pi) sum of t omega ln omega (alpha^7 m).", ""]
+    out = {}
+    for which in PIECES:
+        d_exact = kd.label_strengths(10, 10)[PIECES[which][3]]
+        value = fk[which]["rule"].get("value")
+        L += [f"{which}: D of the state alone = {d_exact:+.7f}; rule FK's value = {value:+.5f}",
+              "   pair   " + "".join(f"{f'[{lo:g}, {hi:g})':>24s}" for lo, hi in zip(BANDS[:-1], BANDS[1:])) + "        all bands"]
+        out[which] = {}
+        for n, (minus, plus) in pairs.items():
+            b = band_sums(minus, plus, which)
+            out[which][n] = b
+            L.append(f"   {n:4s} strength " + "".join(f"{x[2]:+24.6f}" for x in b) + f"   {sum(x[2] for x in b):+14.6f}")
+            L.append("        log part " + "".join(f"{x[3]:+24.6f}" for x in b) + f"   {sum(x[3] for x in b):+14.6f}")
+        below = {n: sum(x[3] for x in b if x[1] <= 688.0) for n, b in out[which].items()}
+        L += ["   the plain sums below 688 hartree (172 Z^2): " + ", ".join(f"{n} {v:+.5f}" for n, v in below.items()),
+              "   rule FK's value minus that (what the rule puts above 688 hartree): "
+              + ", ".join(f"{n} {value - v:+.5f}" for n, v in below.items())]
+        tab = fk[which]["table"]
+        L.append("   rule FK's remainder term 2 (S - D) at K = 10, 30, 100 and its two ratios (a pure k^(-1/2) law gives 1.732 twice), "
+                 "and sqrt(K) (S - D):")
+        for n in tab:
+            r = [tab[n][k]["remainder"] for k in ("10", "30", "100")]
+            L.append(f"      {n:4s} {r[0]:+.7f} {r[1]:+.7f} {r[2]:+.7f}   ratios {r[0] / r[1]:.3f}, {r[1] / r[2]:.3f}   sqrt(K) (S - D): "
+                     + ", ".join(f"{math.sqrt(K) * x / 2:+.5f}" for K, x in zip((10, 30, 100), r)))
+        if which == "p3_cross":
+            L += ["   (FOR THIS PIECE THE BAND SUMS MEAN NOTHING, and the two lines above with them: each row's own sums are far larger",
+                  "    than the piece (the one-electron current's direct part, whose strength sum diverges with the ladder), and the two",
+                  "    rows' pseudostates do not fall on the same side of a band's edge. This is run 1's finding (39e) band by band,",
+                  "    and why this piece is read at fixed k.)"]
+        L.append("")
+    text = "\n".join(L) + "\n"
+    print(text)
+    if args.text:
+        pathlib.Path(args.text).write_text(text)
+    if args.out:
+        pathlib.Path(args.out).write_text(json.dumps({"bands": BANDS[:-1], "pieces": out}, indent=1) + "\n")
+
+
+def extra(args):
+    """Rule FK's est on the pairs that no rule uses (kd.EXTRA), beside the rule's pair they vary."""
+    L = ["W3b run 2, EXPLORATORY: a reading ADDED AFTER RULES KD AND FK WERE APPLIED (el2_p3cross.py extra): rule FK's est on a",
+         "pair that no rule uses, beside its partner among the rules' pairs. It forms no value and changes no u.", ""]
+    out = {}
+    partner = {"C8": "W8"}
+    for name in kd.EXTRA:
+        if not kd.plus_path(name).exists():
+            continue
+        prs = {n: (kd.load_minus(n), kd.load_plus(n)) for n in (name, partner[name])}
+        labs = {n: kd.label_strengths(p[0]["omega_s"], 10) for n, p in prs.items()}
+        g = kd.guards(*prs[name], labs[name])
+        e_kd = {n: kd.pair_estimate(*prs[n], labs[n]) for n in prs}
+        L += [f"{name} (N = {prs[name][0]['N_P']}; c <= {prs[name][0]['cmax']} on the steep sets) beside {partner[name]} (N = {prs[partner[name]][0]['N_P']}; c <= {prs[partner[name]][0]['cmax']}):",
+              "   rule KD's guards on it: " + ("all pass" if all(v[2] for v in g.values()) else "FAIL: " + ", ".join(k for k, v in g.items() if not v[2])),
+              "      " + "; ".join(f"{k} {v[0]:+.1e}" for k, v in g.items()),
+              f"   rule KD's plain-sum est (ratio form): {name} {e_kd[name]['est']:+.6f}, {partner[name]} {e_kd[partner[name]]['est']:+.6f}; "
+              f"D_direct,N/D_direct - 1: {e_kd[name]['D_direct_N'] / labs[name]['D_direct'] - 1:+.3e}, {e_kd[partner[name]]['D_direct_N'] / labs[partner[name]]['D_direct'] - 1:+.3e}"]
+        out[name] = {"guards_pass": all(v[2] for v in g.values()), "kd_est": e_kd[name]["est"], "fk": {}}
+        for which in PIECES:
+            L.append(f"   {which}:   K     est({name})    est({partner[name]})    difference     S({name})      closure offset ({name})")
+            out[name]["fk"][which] = {}
+            for K in (K_STEPS[0], K_VALUE, K_STEPS[1]):
+                a, b = (piece_estimate(*prs[n], labs[n], which, K) for n in (name, partner[name]))
+                out[name]["fk"][which][str(int(K))] = {"est": a["est"], "partner": b["est"], "S": a["S"],
+                                                       "closure_offset": a["closure_offset"]}
+                L.append(f"            {int(K):5d}   {a['est']:+.6f}   {b['est']:+.6f}   {a['est'] - b['est']:+.6f}     {a['S']:+.7f}   {a['closure_offset']:+.2e}")
+        L.append("")
+    text = "\n".join(L) + "\n"
+    print(text)
+    if args.text:
+        pathlib.Path(args.text).write_text(text)
+    if args.out:
+        pathlib.Path(args.out).write_text(json.dumps(out, indent=1) + "\n")
+
+
+def item5(args):
+    """ADDED AFTER RULE FK WAS APPLIED: stored numbers side by side for W3b's item 5 (no value is formed)."""
+    fk = json.loads((HERE / "el2_fk_23S.json").read_text())
+    k_all = json.loads((HERE / "el2_split_23S.json").read_text())
+    bd = json.loads((HERE / "el2_fk_bands.json").read_text())["pieces"]["K_direct"]
+    total, u = fk["readings"]["P_L2_cross_finite_part"], fk["readings"]["u_added"]
+    frozen, kpart = k_all["value"]["frozen_core_formula"], k_all["value"]["E_L2_K"]
+    kd_value = fk["pieces"]["K_direct"]["rule"]["value"]
+    p3_value = fk["pieces"]["p3_cross"]["rule"]["value"]
+    L = ["W3b run 2, EXPLORATORY: stored numbers side by side for item 5 (el2_p3cross.py item5; added after rule FK was applied).",
+         "No value is formed. The model is RV5's, with our own inputs (reviews/RV5; el2_split.py); no published number is used.", "",
+         f"the finite part of the label-cross part of P_L2 of 2^3S: {total:.4f} (the three u added: {u:.4f})",
+         f"RV5's model for this part, 10/11 of its cross part (RV1's frozen-core formula with our inputs): {frozen:.4f}",
+         f"   difference {total - frozen:+.4f} ({(total / frozen - 1) * 100:+.2f} %), {abs(total - frozen) / u:.1f} times the added u",
+         f"   the K part alone (run 29): {kpart:.4f}, difference {kpart - frozen:+.4f} ({(kpart / frozen - 1) * 100:+.2f} %)", "",
+         "by the energy of the intermediate state (Z^2 hartree): the K part on W10 and over run 29's five rows, the model x 10/11,",
+         "and what the K term's direct piece holds above w by rule FK's value less the pairs' plain sums below w:",
+         "   w      K part (W10)   five rows          model x 10/11   K direct above w (W10, H8, V10)"]
+    for cz in ("10", "50", "172"):
+        sp = k_all["split"][cz]
+        rows = sp["rows"]
+        above = [kd_value - sum(x[3] for x in bd[n] if x[1] <= 4 * float(cz)) for n in ("W10", "H8", "V10")]
+        L.append(f"   {cz:>4s}   {rows['W10']:8.4f}       {min(rows.values()):.2f} to {max(rows.values()):.2f}       {sp['model_above_times_10_11']:8.4f}        "
+                 + ", ".join(f"{v:+.4f}" for v in above))
+    L += ["", f"the two small pieces in all: K direct {kd_value:+.4f}, one-electron cross {p3_value:+.4f}; the cross part is the K part",
+          "minus the first plus the second. The second has no reading by intermediate-state energy (its band sums mean nothing)."]
+    text = "\n".join(L) + "\n"
+    print(text)
+    if args.text:
+        pathlib.Path(args.text).write_text(text)
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -247,8 +383,12 @@ def main():
     r = sub.add_parser("read")
     r.add_argument("--text")
     r.add_argument("--out")
+    for name in ("bands", "extra", "item5"):
+        x = sub.add_parser(name)
+        x.add_argument("--text")
+        x.add_argument("--out")
     args = ap.parse_args()
-    {"study": study, "read": read}[args.cmd](args)
+    {"study": study, "read": read, "bands": bands, "extra": extra, "item5": item5}[args.cmd](args)
 
 
 if __name__ == "__main__":
