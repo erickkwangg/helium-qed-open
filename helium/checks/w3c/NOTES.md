@@ -4840,7 +4840,8 @@ node's seconds of the seven `he_el1p_pwf_kinds/` records (no row value), and run
 `he_el1p_rule_C4_verPe_output.txt` with its commit line (`git log` with a path). Of this run's own jobs (section 144):
 their printouts (P0's last line also showed the three basis limits, a header field), the time and memory figures, and
 from the records the header fields `k0`, `channels`, `N_dpsi`, `dpsi`, `others` and the seconds, the guard fields, and
-the 15 header fields of P0 and P2 compared by a script that printed only whether they agree; no row value. The fast tests ran from a copy made by `git archive HEAD` before any
+the 15 header fields of P0 and P2 compared by a script that printed only whether they agree (P1's, after the push, by
+`merge`); no row value. The fast tests ran from a copy made by `git archive HEAD` before any
 change of this run, with the `tests/test_w3_*` files deleted there by name, unprinted (34 before, 0 after); only the
 shards' file counts and their counts of `test_w3_` (0), the progress percentages, a count of lines holding "F" and
 pytest's summary lines were printed. When the journal entry was appended, `grep -n '^## ' JOURNAL.md | tail -2` and a
@@ -17454,3 +17455,10 @@ figure is a measurement on this runner (4 logical CPUs on 2 cores, 15.6 GB) unle
   GB).
 - Not covered: panel P1; the other P_pwf jobs; any P_ver ³S record of SM4 (its guard (a)); the Spark.
 - Cost: P0 15.8 minutes and P2 22.8 minutes on 2 workers; the fast tests in two shards beside P2 (see the journal).
+- **After the push: P1 and the merge.** `pwf SM4 2 P1`, alone on the runner, took 15.8 minutes; the largest
+  process 6.51 GB. Guard (a) at its index 6 (k ≈ 13.34): 6.6 × 10⁻⁴⁰ (B and A) and 8.4 × 10⁻³⁹ (Q), so
+  (a) × |k₀ − k| is again about 10⁻³⁸ in B and 10⁻³⁷ in Q. Then `python helium/checks/w3c/he_el1p_rule.py merge SM4
+  pwf 7` wrote `he_el1p_rule_rows/SM4_pwf_phi7.json`: 36 rows, each node once, the three files' headers equal at every
+  digit. So set SM4's P_pwf record is complete and made on one machine, and the first sub-bullet of "For W3c4" above
+  (P1 left) no longer holds: W3c4 has 23 jobs left. Predictions, written at 02:52:35 UTC before P1 started:
+  (1) 14 to 19 minutes: right (15.8). (2) from (a) × |k₀ − k|, guard (a) in B between 3 × 10⁻⁴⁰ and 2 × 10⁻³⁹ and in Q between 3 × 10⁻³⁹ and 2 × 10⁻³⁸: right (6.6 × 10⁻⁴⁰ and 8.4 × 10⁻³⁹). (3) the headers equal and the merge gives 36 rows, each node once: right. (4) the largest process within 10 % of 6.6 GB: right (6.51).

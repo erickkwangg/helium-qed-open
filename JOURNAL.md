@@ -6867,3 +6867,13 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 126:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`, and never `tail` the journal" into the prompt of W3c's runs, and "do not run `tools/agent_preflight.py`".
   - W3c stays the next eligible task (it stays `in progress`).
 - Status: in progress
+
+## 2026-12-28 03:09 UTC — W3c Blind check of W3 (run 127, after the first push)
+- Did: Still run 127, still blind. Time was left, so I made SM4's last panel, P1, here with the pushed code unchanged, after writing down what I expected, and merged the three panels into one record.
+- Found:
+  - **Set SM4's P_pwf record is complete** (36 rows, every node once, the three files' headers equal at every digit), and all of it was made on one machine. So W3c4 has 23 jobs left, and its Do line no longer needs the merge exception that the first push added.
+  - P1 took 15.8 minutes alone. Its guard (a) fits the first push's reading: it sits in the 2³S pole term.
+  - My predictions: all 4 right (the time, guard (a)'s size from the pole reading, the merge, the memory).
+  - No new claim: no row value was read and no value formed.
+- Next: as in this run's first entry.
+- Status: in progress
