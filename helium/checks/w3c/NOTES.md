@@ -17307,12 +17307,19 @@ runner unless called an estimate.
 - **Predictions**, written at 01:41:42 UTC after the first run started and before any of its output was read: (1) all
   six strings equal: right. (2) Φ(6) 15 to 30 s and Φ(7) 20 to 40 s, under 2 minutes in all: the total right, both
   per-Φ times wrong (14.6 s and 17.0 s). (3) the largest process under 1.5 GB: right (0.21 GB).
-- **Also checked, by reading, after the commit:** every worker pool on the jobs' paths takes the fork context by name
-  (`he_el1p_rows`, `he_el1p_pwf_rows`, `he_2p_ver`'s H_B build, `he_2p_pwf`'s q vectors, `he_el3p_rows`, `he_kgrid`;
-  22 pool lines in the import closure of `he_el1p_rule`, `he_el3p_rows` and `spark_precheck`). The eight pool lines
-  without it are in E_L2's, D₂'s and the hydrogen code, which these jobs do not run. Python 3.14 changed the default
-  start method on Linux from fork to forkserver, and `requirements.lock` does not pin Python (the sandbox has 3.12.16).
-  With fork named, a newer Python on the Spark would still let the row workers share the built matrices.
+- **Also checked, after the first commit: the workers' start method.** Python 3.14 changed the default start method on
+  Linux from fork to forkserver, and `requirements.lock` does not pin Python (the sandbox has 3.12.16). The row workers
+  must be forked to share the built matrices.
+  - By reading: in the import closure of `he_el1p_rule`, `he_el3p_rows` and `spark_precheck`, 22 pool lines name the
+    fork context (among them `he_el1p_rows`, `he_el1p_pwf_rows`, `he_2p_ver`'s H_B build, `he_2p_pwf`'s q vectors and
+    `he_el3p_rows`). Two more (`he_el2_rows`, `he_kgrid`) take a fork context made on the line before. The six left use
+    the default and sit in E_L2's, D₂'s and the hydrogen code (`he_d2`, `he_pl2_ladder`, `he_x1r1`, `hyd_el1` to
+    `hyd_el3`).
+  - By running, with the default set to forkserver (driver scripts in `/tmp`, files under `/tmp`): rule HE2P-E1's
+    `smoke` (C4's first 20, 10 and 10 functions, Φ(2), 2 workers) ran in 25.8 s, and its summary line equals the one
+    run 124 stored in `he_el1p_rule_output.txt` apart from time and folder. Rule HE2P-E3's driver on its smoke set t_w2
+    (odd group, 2 workers, 7.2 s) gave a record equal in all 16 header fields and 36 rows (times aside) to the same job
+    run beside it with the default fork. So the jobs of W3c4 and W3c2 do not depend on the default start method.
 - Not covered:
   - The Spark itself; the check is to run there first.
   - P_pwf's strings: every P_pwf record is made on the Spark, beside its own set's ³S record, so the strings
