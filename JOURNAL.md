@@ -6789,3 +6789,14 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 123:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`, and never `tail` the journal" into the prompt of W3c's runs. Also "do not run `tools/agent_preflight.py`" there.
   - W3c stays the next eligible task (it stays `in progress`).
 - Status: in progress
+
+## 2026-12-28 01:04 UTC — W3c Blind check of W3 (run 124, after the first push)
+- Did: Still run 124, still blind. With the rule pushed, I ran its smallest Spark job here, `ver C4 Pe` (546 functions, Φ(6) and Φ(7)), with the pushed code unchanged, after writing down what I expected. It is a full-size test of the job code before the Spark runs the rest. I read only its times, memory and guard values, no row value.
+- Found:
+  - **It works at full size.** Two records of 36 rows each. The certified check of the fast solves (guard (e)) agrees to 10⁻¹⁰⁵. The basis's source gap equals the value run 113 measured on the same basis, so the job built the intended basis.
+  - It took 27 minutes on 4 workers (the matrix build 24 of them), at most 1.6 GB per process. Per worker that is about 1.5 to 2.5 times the cost assumed for W3c4, because two workers shared each of this runner's two cores; per core it matches.
+  - W3c4 now has 24 jobs; its entry says not to rerun this one.
+  - My predictions: 3 of 4 right. Wrong: the time (27 minutes, against 10 to 20).
+  - No new claim: no value of E_L1 was formed.
+- Next: as in run 124's first entry: the DGX Spark runs W3c4, then a blind W3c run forms the value once.
+- Status: in progress

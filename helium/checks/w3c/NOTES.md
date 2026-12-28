@@ -17046,3 +17046,20 @@ uncertainty in I1, its terms added linearly. Tests: `tests/test_w3c_el1p_rule.py
   headed SYNTHETIC.
 - Cost: `sizes` under 1 s per set (function lists only); `fake` about 2 s; the smoke 38 s on 2 workers; the constants
   check 150 s; the new tests 5 s fast and 40 s slow.
+- **After the push: the job `ver C4 Pe` made in the sandbox** (`OMP_NUM_THREADS=1 python
+  helium/checks/w3c/he_el1p_rule.py ver C4 Pe 4`, the pushed code unchanged; records
+  `he_el1p_rule_rows/C4_verPe_phi6.json` and `C4_verPe_phi7.json`, printout `he_el1p_rule_C4_verPe_output.txt`). It
+  is the smallest of the 25 jobs, run as a full-size test of the job code before the Spark runs the rest; nothing was
+  read from its rows.
+  - Time: 27.0 minutes in all. The build (546 functions, 149 331 elements of H_B) took 1 422 s on 4 workers, about
+    38 ms per element and worker. That is 1.5 to 2.5 times section 128's 15.1 to 26.1 ms, measured with one worker per
+    core; section 128 found this runner's 4 logical CPUs to be two cores, so per core it is about 19 ms. Then Φ(6) and
+    Φ(7): 19 s and 25 s for Φ, 28 s and 37 s for the sources, 70.5 s and 82.3 s for the 36 rows (slowest node 13 s).
+  - Memory: 1.61 GB in the largest process (`/usr/bin/time -v`), about 1.0 GB per build worker.
+  - Guard (e) at P2's last node: −2.1 × 10⁻¹⁰⁵ and 5.2 × 10⁻¹⁰⁶ (radii 7.2 × 10⁻⁹⁶ and 8.8 × 10⁻⁹⁶).
+  - ³Pᵉ's source gap at Φ(7), exact c_Pe minus the record's: 4.080 × 10⁻¹¹, section 129's value for Φ(7) on the ω 4
+    three-set basis. So the job built the basis section 129 measured.
+  - For W3c4: 24 jobs are left. Its cost estimate stands per core, and with workers sharing cores each takes longer.
+  - Predictions, written at 00:35 UTC before the job started (`/tmp`, copied here): (5) 10 to 20 minutes: wrong
+    (27.0). (6) the largest process under 3 GB: right (1.61). (7) two records of 36 rows with guard (e) below 10⁻⁶⁰:
+    right. (8) the Φ(7) source gap between 10⁻¹¹ and 10⁻¹⁰: right (4.080 × 10⁻¹¹).

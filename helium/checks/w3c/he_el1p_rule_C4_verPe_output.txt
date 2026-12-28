@@ -1,0 +1,5 @@
+  C4_verPe: channel Pe omega_ch 4 r2xa set:5,3/5@4+set:5,2@4+set:5/4,2@4: 546 functions, built in 1422 s
+first omega 6: N 168  <H_B> -1.967367260957201  (Breit part 0.03508049569600353)  <H_B> - Breit -2.002447756653205  <H4> - Breit -2.002510079333441  difference 6.232e-5  (<p1^4 + p2^4> 79.2978815100, <delta(r1)> 1.25887184966; 13 s)
+  C4_verPe Phi(6): c_Pe 0.70142390866576834083, a_Pe -2.9921248487495145058e-8; 36 rows on 4 workers in 70.5 s (slowest node 12.83 s); Phi 19 s, sources 28 s
+first omega 7: N 240  <H_B> -1.967355246252847  (Breit part 0.03508075631322740)  <H_B> - Breit -2.002436002566075  <H4> - Breit -2.002406979651221  difference -2.902e-5  (<p1^4 + p2^4> 79.2962338539, <delta(r1)> 1.25885547941; 13 s)
+  C4_verPe Phi(7): c_Pe 0.70142074545367348340, a_Pe -3.0292672599376227889e-8; 36 rows on 4 workers in 82.3 s (slowest node 12.94 s); Phi 25 s, sources 37 s
