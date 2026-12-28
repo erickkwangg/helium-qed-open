@@ -5475,6 +5475,59 @@ of the references.
 `todo`, and no job left of W3c4 or W3c2 is known to fit the sandbox (sections 126 and 150). So this run tried what
 sections 151, 153 and 154 left open: task W3c3's commands on samples of their own ³Dᵉ bases (section 156).
 
+### Run 138 (2026-12-28, start 10:56 UTC): the slip of runs 5 to 137 and run 126's `tail`; nothing of the lead's seen
+
+Run 138 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd … && git log --oneline | head -5 && ls`, the slip of runs 5 to 137 (an unfiltered `git log`). It printed
+   5 subjects, all W3c's own: run 137's log line, its commit after its first push and its first commit, and run 136's
+   log line and commit (the session's start-up context listed the same five), and `ls` of the repository root.
+2. `wc -l` of `JOURNAL.md`, `helium/TASKS.md`, `CLAIMS.md`, `DEVIATIONS.md` and `PREREGISTRATION.md` (line counts
+   only), then `tail -c 12000 JOURNAL.md`, run 126's slip (a `tail` of the journal). It showed the end of W3c run 135's
+   first entry, run 135's entry after its first push, run 136's entry and run 137's two entries, all W3c's own.
+
+Then `print_entry.py W3c | head -c 30000`: the harness saved its output (29.6 KB) to a file and showed its first 2 KB;
+the saved file read in full (the status field's parts of runs 137 back to 126, cut there with a BrokenPipeError). Then
+`print_entry.py W3c` into a file: its line and byte counts (8, 434 097) and each line's length and first 200
+characters; the blind rule, Do and Done when lines in full, and the Notes line's first 6 000 characters. From there on
+the rule was kept. Also seen, all allowed: W3c2's, W3c3's and W3c4's entries by `print_entry.py` (each line's length
+and first 400 characters; their Do and Done when lines and W3c4's Notes line in full); `ls` of the Spark printouts in
+`helium/checks/w3c/` (two names), `git log` of W3c's last 5 commits with the path filter `-- helium/checks/w3c` (hash,
+author, date and subject cut at 200 characters), and the hashes, authors and dates (no subjects) of the commits since
+2026-12-18 not by `claude[bot]` (10 shown, all `github-actions[bot]`); `gh run list` of the last 4 runs of
+`tests.yml` as JSON with status, conclusion, head commit, time and run ID (no titles); `DEVIATIONS.md` (each line cut
+at 300 characters); this file's line count, its last 15, first 12 and 12th to 141st `## ` headings (cut at 230
+characters), its lines 1 to 40 (cut at 1 500), section 0's `### Run 13` headings, its lines 5 358 to 5 477 (section 0's
+records of runs 136 and 137), section 156 (cut at 2 500), a `grep -n 'pip download'` (cut at 300) and lines 18 635 to
+18 660 (section 151's environment bullet), a `grep -n 'paused'` (5 lines, cut at 250) and lines 5 474 to 5 478, and
+its last 400 characters; the journal's heading of W3c run 125 (by `grep -n '^## ' JOURNAL.md | grep -n 'W3c' | grep
+'run 125'`) and that entry (lines 6 804 to 6 830, stopped at the next heading). `.gitignore`, `requirements.lock`'s
+package lines, the sizes of the largest 8 files in `he_el1p_rule_rows/` and in `he_el3p_rows/` and of
+`he_2p_ver_lnk_rows.json` and `he_2p_ver_pe_tail_rows.json` (no content). Tools, not task text: `ls tools/`,
+`tools/test_shards.py` lines 1 to 40, `tools/agent_preflight.py` (a `grep -n -i` for statuses, `needs-spark` and `def`,
+its lines 1 to 60, 75 to 138 and 254 to 300, and its last 3 lines), and a `grep -rn needs-spark` of `tools/` and
+`.github/` (two lines, both in the picker). `nproc`, `free -g` and `lscpu`'s model line. This run's check (section 157)
+imports the picker's functions and reads `helium/TASKS.md` and `README.md` whole into memory, as `print_entry.py` does,
+but printed only booleans, the prerequisites the picker reads for W3c ("W3") and the IDs of W3c's own family; an inline
+census of the `### ` headings printed only two counts (64, 56) and the ID-like headings the picker does not parse
+(W3c2, W3c3, W3c4). `tools/agent_preflight.py` itself was not run. The fast tests ran from a copy made by `git archive
+HEAD` (2005e9f) before any change of this run, with the `tests/test_w3_*` files deleted there by name, unprinted (34
+before, 0 after); only the file count (360), the three shards' file counts (119, 119 and 122) and their counts of
+`test_w3_` (0), the progress percentages, a count of lines holding "F" and pytest's summary lines were printed. Not
+opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` beyond its line
+count (this run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
+`helium/targets/reference_values.yaml`. Near the end: `git status --short`, the new test file's pytest summary, and
+the line numbers of this file's section 1 heading and its last 3 lines, `git diff --numstat` of the edited
+files, and whether this file and the journal ended in a newline. After the commit, `git log --oneline` with the path
+filter `-- helium/checks/w3c`.
+
+**Decision for run 138.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87 to
+97, 99 to 101, 103 to 121, 123 to 129 and 131 to 137: nothing of the lead's was seen. W3c2, W3c3 and W3c4 are still
+`todo`, no job left of W3c4 or W3c2 is known to fit the sandbox (sections 126 and 150), and every Spark command and the
+chain after the Spark have been tried on samples (sections 151 and 153 to 156). So no side check was left that would
+save the Spark's time; this run ran the fast tests and checked how the task picker would treat the owner's pending
+decision on pausing W3c (section 157).
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -19013,3 +19066,38 @@ on this runner (4 logical CPUs on 2 cores of an AMD EPYC 9V45, 15 GB) unless cal
   quantities with the transition and YPP18's 6. It passes (the file's 9 tests in 0.4 s), so the comparing run will not
   meet a reference row it cannot read. Nothing of the references was printed. YPP18's caption units (section 142) and
   `LEAD` stay for that run.
+
+## 157. Run 138: no side check left for the Spark; how the task picker would treat a pause of W3c (`pause_check.py`; blind; no job, no row read, no QED number)
+
+Written blind (section 0, run 138). No code file of a rule or of a Spark job changed, and no file was changed to pause
+W3c.
+
+- **Why no side check.** W3c2, W3c3 and W3c4 are still `todo`. Every command of theirs has been tried on samples
+  (sections 151, 153, 154 and 156), and so have the chain the applying runs will run after the Spark (section 155) and
+  the comparison's reading of the references (section 156's last bullet). This run looked for anything else that could
+  fail on the Spark or after it and found nothing worth a script: the records the Spark will commit are small (the
+  stored ones 9 to 61 KB, far below GitHub's file limits) and no path the Do lines name is git-ignored (`.gitignore`
+  holds only `.agent/` and Python's caches); the pinned wheels for CPython 3.13 and 3.14 on aarch64 were covered by
+  section 151. No job left fits the sandbox's guideline (sections 126, 127 and 150).
+- **The owner's pending decision** (asked since run 110: pause W3c until the Spark has run, or let it go on).
+  `tools/agent_preflight.py` already has a mechanism for it: a task whose heading carries the tag `paused` ("set aside
+  by the owner") is skipped even when it is `in progress`. New `helium/checks/w3c/pause_check.py` shows what the picker
+  would do, on copies of `helium/TASKS.md` held in memory (the file is never written), printing only booleans and the
+  IDs of W3c's own family of tasks (printout `pause_check_output.txt`):
+  - as stored, W3c is eligible and first;
+  - with `paused` added to W3c's heading, W3c is not eligible;
+  - with W3c's prerequisites changed to "W3, W3c2, W3c4" (a natural way to make W3c wait for the Spark), W3c stays
+    eligible and first: the picker reads the prerequisites as "W3" alone. Its task-ID patterns (`TASK_ID`,
+    `[A-Z]+\d+[a-z]?` between word boundaries, and `TASK_HEADING`) do not match an ID with a digit after its letter,
+    so W3c2, W3c3 and W3c4 are not parsed as tasks at all and are dropped from a prerequisites list without a warning.
+    By an inline script that printed only counts and such IDs: of the 64 `### ` headings in `helium/TASKS.md`, 56 parse
+    as tasks, and the only ID-like headings that do not are W3c2, W3c3 and W3c4. Harmless so far: those three are
+    `needs-spark`, which the picker skips anyway, and no task lists them as prerequisites.
+  - So, if the owner pauses W3c, the one edit is the tag `paused` on its heading, to be removed when W3c2 and W3c4 are
+    done. Prerequisites would not work unless the picker's patterns change (the owner's file, not W3c's).
+- **Tests:** `tests/test_w3c_pause_check.py`, 5 tests on made-up task lists, under a second: each variant changes only
+  its own line; an entry whose heading or prerequisites differ from the expected ones (or a doubled heading) is
+  refused; the tag `paused` stops W3c. They do not assert the ID-pattern quirk, so they keep passing if the owner
+  changes it.
+- Cost: the check under a second; the fast tests in three shards of 9.6, 9.5 and 9.9 minutes side by side, from a
+  blind copy, before any change (1 893 passed, 6 skipped).

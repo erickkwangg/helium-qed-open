@@ -7165,3 +7165,23 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - No new claim.
 - Next: as in this run's first entry.
 - Status: in progress
+
+## 2026-12-28 11:12 UTC — W3c Blind check of W3 (run 138)
+- Did: Run 138 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI has no failure to fix: its latest finished run was cancelled, not failed (a newer push replaced it), and the last one with a result passed (b7cc5fd).
+  - **Blind to the lead this run.** My first commands again listed recent commits and printed the end of the journal before the helper script (the usual slips). They showed only W3c's own commits and entries. Nothing of W3's or W3b's was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - The DGX Spark jobs (W3c2, W3c3, W3c4) have not run. Every Spark command, and every step after the Spark, has already been tried on small samples (runs 134 to 137). I looked for anything else that could go wrong there and found nothing worth a new script. For example, the result files are small, and git does not ignore any of them.
+  - So I looked at the owner's open question instead: should W3c pause until the Spark has run? New script `helium/checks/w3c/pause_check.py` shows what the task picker (`tools/agent_preflight.py`) would do. It works on copies of the task list held in memory and prints only yes/no answers (NOTES.md section 157).
+- Found:
+  - **Pausing W3c takes one edit:** add the tag `paused` to W3c's heading in `helium/TASKS.md`. The picker then skips W3c. Remove the tag when W3c2 and W3c4 are done.
+  - **Listing the Spark tasks as W3c's prerequisites would not work.** The picker cannot read task IDs like "W3c2" (a digit after the letter). It would read "W3, W3c2, W3c4" as just "W3" and keep running W3c. For the same reason it does not see W3c2, W3c3 and W3c4 as tasks at all. That is harmless today: nothing depends on them, and the picker skips Spark tasks anyway. They are the only task IDs affected.
+  - I changed nothing to pause W3c and nothing in the picker. Both are the owner's call.
+  - Tests: 5 new ones, under a second. The fast set passed (1 893 passed, 6 skipped, in three shards of about 10 minutes), from a copy made before any change and without the lead's tests.
+  - No new claim: no value.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **The DGX Spark:** W3c4 (the pre-check, then the dry run, then the jobs; `w3c4_left.py` gives the list), then W3c2 (its dry run first, then the jobs, then `parts` before the joins). W3c3 is optional (its pre-check, then its dry run, then the jobs).
+  - Then blind W3c runs apply the rules once each, and then the comparison, as in run 125's entry.
+  - **Owner, a decision** (asked since run 110): pause W3c until the Spark has run, or let it go on. Until the Spark runs, W3c runs can only repeat the fast tests, as this one did. To pause, add `paused` to W3c's heading (above). If paused, please keep W3b's commits out of the last five when W3c resumes.
+  - **Owner, a request repeated from runs 86 and 98 to 137:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`; never `grep` that file or `tail` the journal" into the prompt of W3c's runs, and "do not run `tools/agent_preflight.py`".
+  - W3c stays the next eligible task (it stays `in progress`).
+- Status: in progress

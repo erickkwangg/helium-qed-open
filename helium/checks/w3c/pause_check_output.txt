@@ -1,0 +1,8 @@
+preregistered: True
+as stored: {'parsed as tasks': {'W3c': True, 'W3c2': False, 'W3c3': False, 'W3c4': False}, 'W3c prerequisites read': ['W3'], 'W3c eligible': True, 'W3c first eligible': True}
+tag `paused` added to W3c's heading: {'parsed as tasks': {'W3c': True, 'W3c2': False, 'W3c3': False, 'W3c4': False}, 'W3c prerequisites read': ['W3'], 'W3c eligible': False, 'W3c first eligible': False}
+W3c's prerequisites W3, W3c2, W3c4: {'parsed as tasks': {'W3c': True, 'W3c2': False, 'W3c3': False, 'W3c4': False}, 'W3c prerequisites read': ['W3'], 'W3c eligible': True, 'W3c first eligible': True}
+TASK_ID on 'W3, W3c2, W3c4': ['W3']
+TASK_HEADING matches '### W3c2 — x': False
+the tag `paused` stops W3c: True
+prerequisites W3c2 and W3c4 stop W3c: False
