@@ -6131,6 +6131,51 @@ and the push's output.
 as CLAUDE.md writes it, and found from the logged times that a run's cost per hour falls with its length (section 168).
 W3c's status was not changed.
 
+Run 150 (checker, Claude Opus 5.5 at max effort, GitHub Actions). The harness's start-up context listed the last five
+commit subjects (dd5ef28 back to 045ce6e), all W3c's own. Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline | head -20 && ls`, the slip of runs 5 to 149 (an unfiltered `git log`). It printed
+   20 subjects, all W3c's own: run 142's corrections (7f107f6) to run 149's log line (dd5ef28); and the repository's
+   top-level names.
+2. `wc -l` of `JOURNAL.md`, `helium/TASKS.md`, `CLAIMS.md`, `PREREGISTRATION.md`, `DEVIATIONS.md`, `README.md` and
+   `POLICIES.md` (line counts only), and the journal's last 15 `## ` headings, all W3c's own (run 137's entry after its
+   first push to run 149's).
+3. The journal by line range, 7 214 to 7 438: runs 140 to 149's entries, all W3c's own. The harness kept the printout in
+   a file and showed its first 2 KB (the start of run 140's entry); the file was not opened.
+4. The journal by line range, 7 379 to 7 438: runs 147 to 149's entries, W3c's own.
+5. `ls` of this folder (its first 100 names) and the byte count of `print_entry.py W3c`'s printout.
+
+Then `print_entry.py W3c` into a file: its line and byte counts, its first 6 000 bytes (the heading and the start of the
+status line: run 149's part to the start of run 145's), each line's length with its first 400 characters, lines 5 to 7
+(the blind rule, Do and Done when), and the Notes field's first 8 000 characters (runs 1 to 10's notes and the start of
+run 11's) and last 12 000 (the end of run 117's notes to run 127's). From there on the rule was kept. Also seen, all
+allowed: this file's line and byte counts, its last 40 `## ` headings and its first 5, sections 150, 158 and 164 to 168,
+and section 0's lines 6 080 to 6 136 (run 149's record and the start of section 1); `print_entry.py` for W3c2, W3c3 and
+W3c4 into files, of each its lines' lengths with their first 300 characters; `w3c4_left.py`'s last 5 lines; the runner
+(`nproc`, `lscpu`'s model, CPU, thread and core lines, `free -g`, `df -h .`, the Python version); CI's run list (`gh`,
+without run titles); `runs/log.jsonl`: its line count, the last row's field names, the last 6 rows' fields other than
+`notes` (runs 144 to 149's, all W3c's), sums of `cost_usd` (all rows; from 2026-12-14; W3c's; W3's and W3c's together;
+2026-12-28's) and runs 147 to 149's intervals, costs and token counts (no `notes` field printed); `PREREGISTRATION.md`'s
+headings, a `grep` for budget words (cut at 300 characters) and its lines 120 to 162; a `grep` of this file for the
+expert gate (no match) and of `README.md` for "expert"; a `grep` of `DEVIATIONS.md` that printed D-015's and D-016's
+lines cut at 160 characters, then D-015 in full. The fast tests ran from a copy made by `git archive HEAD` (dd5ef28)
+before any change of this run, with the `tests/test_w3_*` files deleted there by name, unprinted (34 before, 0 after; no
+`tests/test_w3b*` file exists), in one process; of them only the exit code, the time, pytest's last line, a count of F
+characters, and the progress lines' last characters (dots, s's and percentages) were printed. Not opened: `helium/w3/`,
+`tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` beyond its line count (this run makes no
+claim), W3's transcripts, the `notes` of any row in `runs/log.jsonl`; `tools/agent_preflight.py` was not run. Near the
+end: `git fetch`, the count of new commits (0) and `git log --oneline HEAD..origin/main` with the path filter `--
+helium/checks/w3c` (empty); the last bytes of this file and of the journal; this run's edit script's printout (counts
+and booleans), `git status --short` and `git diff --stat`, the start of W3c's status line by `print_entry.py` (this
+run's part), the journal's last two `## ` headings and this run's entry by its line range, an `awk` for lines over 120
+characters in this run's text here, and after the commit `git log --oneline` with the path filter `-- helium/checks/w3c`
+and the push's output.
+
+**Decision for run 150.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87 to
+97, 99 to 101, 103 to 121, 123 to 129 and 131 to 149: nothing of the lead's was seen. W3c2, W3c3 and W3c4 are still
+`todo`, and no job left is known to fit the sandbox (sections 150 and 159). A waiting run: the fast set in one process,
+and run 149's cost per hour against runs 147 and 148's (section 169). W3c's status was not changed.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -20304,3 +20349,42 @@ cores of an AMD EPYC 9V45, 15 GB.
   failed). The run on 70f7eb0 (run 148's code) was running at 17:01 UTC. Nothing to fix.
 - Cost: the fast tests from a blind copy, before any change, in one process, 13.5 minutes (1 922 passed, 6 skipped);
   no build and no job.
+
+## 169. Run 150: no side check; run 149's cost per hour against runs 147 and 148's (blind; no job, no row read, no QED number)
+
+Written blind (section 0, run 150). No code file changed and no job of a rule run. This runner: 4 logical CPUs on 2
+cores of an AMD EPYC 7763, 15 GB (the kind of section 150).
+
+- **Why no side check.** As in sections 164 to 168: W3c2, W3c3 and W3c4 are still `todo` (their entries' status lines;
+  the last 20 commits are W3c's own, none the Spark's, and none is new on the remote), and `w3c4_left.py` lists 19 jobs
+  left. None fits the sandbox: on this kind of runner the P_pwf jobs left (Q4, QL4, M5) would take about 34 minutes of
+  rows a panel on the one row worker its memory allows, before the build, Φ and attach (section 150), and every P_ver
+  job needs a build of 25 minutes or more even on the faster EPYC 9V45 (section 159).
+- **Run 149's cost per hour**, as section 168 asked. From `runs/log.jsonl`'s `logged_at_utc`, `cost_usd` and
+  `output_tokens` (an inline script; no `notes` printed):
+
+  | run | interval since the row before | cost | per hour | output tokens |
+  |---|---|---|---|---|
+  | 147 | 15.8 minutes | $2.82 | $10.72 | 46 544 |
+  | 148 | 13.5 minutes | $2.43 | $10.79 | 55 432 |
+  | 149 | 26.2 minutes | $4.15 | $9.51 | 86 826 |
+
+  Run 149 ran the fast set in one process (13.5 minutes) and cost 12 % less an hour than runs 147 and 148, though it
+  took more turns (it read and computed more, section 168) and cost 1.5 to 1.7 times as much a run. So the one-process
+  tests lower a waiting run's cost per hour a little, less than section 168's "about a quarter", and this run kept them.
+  Estimates: three rows, unlike in their work, and each interval includes the workflow's own minutes.
+- **The spend, updated** (the inline sums of sections 165 to 168; `cost_usd` only): all 316 rows $3 798.80 (12 without a
+  cost); from 2026-12-14 $3 495.39; W3c's 148 rows $1 244.21, of which run 149's $4.15; 2026-12-28's 27 rows $166.74,
+  all W3c's; W3's and W3c's rows $1 815.88, $184.12 below W3's $2,000 cap (if W3c counts under W3).
+- **D-015, read for the owner's pending decision** (no rule changed). It removed the expert gate's $2,000 trigger and
+  keeps in force the month-2 expert stop rule, the per-workstream caps, the "twice its cap" rule, the competence gate
+  "and every other gate and rule". It does not name section 5's "up to $3,000 a month", which month 1 has passed
+  (section 165), and it says the amounts are API-equivalent dollars on the owner's flat subscription. So whether month
+  1's overrun needs a deviation or a pause is still the owner's reading.
+- W3c's status was not changed (section 158: the owner's call).
+- **CI.** Its last finished full run, on 395bc2c (run 144's code), passed. The runs on e2ba98a, 33fb15d and 045ce6e were
+  cancelled while they waited (replaced, not failed). At 17:07 UTC the run on 70f7eb0 (run 148's code) was running and
+  the run on dd5ef28 (run 149's log line) pending. Nothing to fix.
+- Cost: the fast tests from a blind copy, before any change, in one process, 24.7 minutes (1 922 passed, 6 skipped),
+  against 13.5 minutes on run 149's EPYC 9V45 (section 168) and three shards of 13.0 to 14.5 minutes side by side on an
+  EPYC 7763 in run 133 (section 150); no build and no job.
