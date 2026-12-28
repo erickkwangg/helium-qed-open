@@ -5805,10 +5805,16 @@ start methods; a look at one of its logs printed counts and function names. The 
 unprinted (34 before, 0 after); of them only progress percentages, pytest's summary lines and exit codes were printed.
 Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` beyond its
 line count (this run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows'
-values in `helium/targets/`; `tools/agent_preflight.py` was not run. Near the end: `git status --short`, `git diff
---stat`, this file's lines around this record and its last bytes, W3c's entry's first bytes (this run's status part),
-W3c4's entry's Notes line's last bytes, the journal's last bytes (the end of run 142's last entry and this run's), and,
-after the commit, `git log --oneline` with the path filter `-- helium/checks/w3c`.
+values in `helium/targets/`; `tools/agent_preflight.py` was not run. Near the end (this list corrected after the first push: it had named "this file's lines around this record", which
+were not printed, and left out the task-list check, a diff, CI's list and the test runs below): `git diff --stat`
+and `git status --short`; a `grep -n` for this record's, run 142's and section 1's headings; this file's last 1 500
+and 300 bytes (section 162's end); W3c's status line's first 400 characters (this run's part) and W3c4's entry's
+line lengths and first 40 characters, with its Notes line's last 400; a check that the task list changed only by
+this run's two insertions (a boolean and sizes); the diff of `w3c3_dryrun.py`; the journal's last 200 and 300
+bytes (the end of run 142's last entry and of this run's); `gh run list` of `tests.yml` (5 runs with their
+commits); a `grep -l` for "TASKS" over `tests/*.py` with `test_w3_*` excluded (4 names), and the summary lines of
+those four files' fast tests and of three of W3c's test files; `py_compile` of the changed scripts; and, after the
+commit, `git log --oneline` with the path filter `-- helium/checks/w3c` and the push's output.
 
 **Decision for run 143.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87 to
 97, 99 to 101, 103 to 121, 123 to 129 and 131 to 142: nothing of the lead's was seen. W3c2, W3c3 and W3c4 are still
