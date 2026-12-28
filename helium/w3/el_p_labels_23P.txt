@@ -1,0 +1,22 @@
+W3b item 4 (run 1), EXPLORATORY: the label strengths of P_L2 of helium 2^3P by quadrature on the state alone.
+Estimates. Nothing here changes a value or a verdict of W3. Rule LP (el_p_labels.py's docstring).
+
+rows (Omega, order):      A cross        A direct       D_K cross       D_K direct      P3 A cross     P3 D cross      norm/exact - 1
+   ( 8, 10)          0.7945623237  -0.0701617037  -5.791358658  +0.0433486780  -0.1196255019  -0.0237381285  -2.6e-11
+   (10, 10)          0.7945623170  -0.0701617678  -5.791343638  +0.0433483525  -0.1196255365  -0.0237327267  -2.6e-11
+   (10, 12)          0.7945623170  -0.0701617678  -5.791343638  +0.0433483526  -0.1196255365  -0.0237327267  -6.0e-15
+
+guards (size / limit):
+   (8:10) norm 2.6e-11/1e-08; D_direct_nuclear 8.4e-12/1e-08; P3_D_cross_nuclear 4.2e-12/1e-08; zero_check 4.3e-12/1e-08; sum_A 3.3e-16/1e-10; sum_D 3.6e-15/1e-10
+   (10:10) norm 2.6e-11/1e-08; D_direct_nuclear 8.4e-12/1e-08; P3_D_cross_nuclear 4.2e-12/1e-08; zero_check 4.3e-12/1e-08; sum_A 1.1e-15/1e-10; sum_D 7.1e-15/1e-10; P3_A 1.5e-14/1e-10
+   (10:12) norm 6.0e-15/1e-08; D_direct_nuclear 1.6e-13/1e-08; P3_D_cross_nuclear 5.8e-14/1e-08; zero_check 9.4e-14/1e-08; sum_A 5.6e-16/1e-10; sum_D 1.3e-14/1e-10; P3_A 1.3e-15/1e-10
+
+values under rule LP (all guards pass):
+   K term, cross:   D_K,cross(2^3P)               = -5.7913436378   u = 3.00e-05   (state 3.00e-05, order 1.56e-10)
+   K term, direct:  D_K,direct(2^3P)              = +0.0433483526   u = 6.51e-07   (state 6.51e-07, order 6.76e-12)
+   one-electron current, cross: P3_D_cross(2^3P)  = -0.0237327267   u = 1.08e-05   (state 1.08e-05, order 4.34e-12)
+   K term, cross:   A                             = +0.7945623170   u = 1.35e-08   (state 1.35e-08, order 1.40e-11)
+   K term, direct:  A                             = -0.0701617678   u = 1.28e-07   (state 1.28e-07, order 2.47e-12)
+   one-electron current, cross: A                 = -0.1196255365   u = 6.92e-08   (state 6.92e-08, order 1.91e-11)
+
+   D_K,cross / D_K2 = 1.007541; P3_D_cross / D_K2 = +0.004129

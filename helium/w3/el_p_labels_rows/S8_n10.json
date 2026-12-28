@@ -1,0 +1,23 @@
+{
+ "state": "2^3P",
+ "label": "estimates (quadrature); W3b item 4, exploratory",
+ "rows": [
+  {
+   "A_cross": 0.7945623237216871,
+   "A_direct": -0.07016170373269179,
+   "D_cross": -5.791358658284826,
+   "D_direct": 0.043348677979093586,
+   "D_cross_nuclear": -5.748009980297291,
+   "D_direct_nuclear": -8.44590595240487e-12,
+   "P3_A_cross": -0.11962550185991884,
+   "P3_D_cross": -0.02373812850651749,
+   "P3_D_cross_nuclear": 4.153908190899208e-12,
+   "zero_check": -4.2588767840813674e-12,
+   "omega": 8,
+   "N": 330,
+   "order": 10,
+   "points": 4091940,
+   "norm_rel": -2.6307067635400472e-11
+  }
+ ]
+}

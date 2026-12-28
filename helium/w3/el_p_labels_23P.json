@@ -1,0 +1,225 @@
+{
+ "rule": "LP",
+ "pairs": [
+  [
+   8,
+   10
+  ],
+  [
+   10,
+   10
+  ],
+  [
+   10,
+   12
+  ]
+ ],
+ "missing_rows": [],
+ "guards": {
+  "8:10": {
+   "norm": {
+    "size": 2.6307067635400472e-11,
+    "limit": 1e-08,
+    "pass": true
+   },
+   "D_direct_nuclear": {
+    "size": 8.44590595240487e-12,
+    "limit": 1e-08,
+    "pass": true
+   },
+   "P3_D_cross_nuclear": {
+    "size": 4.153908190899208e-12,
+    "limit": 1e-08,
+    "pass": true
+   },
+   "zero_check": {
+    "size": 4.2588767840813674e-12,
+    "limit": 1e-08,
+    "pass": true
+   },
+   "sum_A": {
+    "size": 3.3306690738754696e-16,
+    "limit": 1e-10,
+    "pass": true
+   },
+   "sum_D": {
+    "size": 3.552713678800501e-15,
+    "limit": 1e-10,
+    "pass": true
+   }
+  },
+  "10:10": {
+   "norm": {
+    "size": 2.6167623623507552e-11,
+    "limit": 1e-08,
+    "pass": true
+   },
+   "D_direct_nuclear": {
+    "size": 8.443876852935587e-12,
+    "limit": 1e-08,
+    "pass": true
+   },
+   "P3_D_cross_nuclear": {
+    "size": 4.17137756702537e-12,
+    "limit": 1e-08,
+    "pass": true
+   },
+   "zero_check": {
+    "size": 4.25477832662046e-12,
+    "limit": 1e-08,
+    "pass": true
+   },
+   "sum_A": {
+    "size": 1.1102230246251565e-15,
+    "limit": 1e-10,
+    "pass": true
+   },
+   "sum_D": {
+    "size": 7.105427357601002e-15,
+    "limit": 1e-10,
+    "pass": true
+   },
+   "P3_A": {
+    "size": 1.5015766408055242e-14,
+    "limit": 1e-10,
+    "pass": true
+   }
+  },
+  "10:12": {
+   "norm": {
+    "size": 5.995204332975845e-15,
+    "limit": 1e-08,
+    "pass": true
+   },
+   "D_direct_nuclear": {
+    "size": 1.576715377939559e-13,
+    "limit": 1e-08,
+    "pass": true
+   },
+   "P3_D_cross_nuclear": {
+    "size": 5.783920647158143e-14,
+    "limit": 1e-08,
+    "pass": true
+   },
+   "zero_check": {
+    "size": 9.406962327783517e-14,
+    "limit": 1e-08,
+    "pass": true
+   },
+   "sum_A": {
+    "size": 5.551115123125783e-16,
+    "limit": 1e-10,
+    "pass": true
+   },
+   "sum_D": {
+    "size": 1.3322676295501878e-14,
+    "limit": 1e-10,
+    "pass": true
+   },
+   "P3_A": {
+    "size": 1.3461454173580023e-15,
+    "limit": 1e-10,
+    "pass": true
+   }
+  }
+ },
+ "guards_pass": true,
+ "values": {
+  "D_cross": {
+   "value": -5.7913436377563405,
+   "u": 3.004090047475927e-05,
+   "u_state": 3.0040743977721718e-05,
+   "u_order": 1.5649703755116207e-10,
+   "label": "estimate; rule LP: the row (10, 12); u = twice the state's step 8 -> 10 at order 10 plus the order's step 10 -> 12 at Omega 10"
+  },
+  "D_direct": {
+   "value": 0.04334835255368686,
+   "u": 6.508710916272586e-07,
+   "u_state": 6.508643322356011e-07,
+   "u_order": 6.759391657507052e-12,
+   "label": "estimate; rule LP: the row (10, 12); u = twice the state's step 8 -> 10 at order 10 plus the order's step 10 -> 12 at Omega 10"
+  },
+  "P3_D_cross": {
+   "value": -0.02373272674813036,
+   "u": 1.0803529793938088e-05,
+   "u_state": 1.080352545404506e-05,
+   "u_order": 4.3398930282823045e-12,
+   "label": "estimate; rule LP: the row (10, 12); u = twice the state's step 8 -> 10 at order 10 plus the order's step 10 -> 12 at Omega 10"
+  },
+  "A_cross": {
+   "value": 0.794562316953155,
+   "u": 1.3523090203193533e-08,
+   "u_state": 1.3509116270071786e-08,
+   "u_order": 1.3973933121746995e-11,
+   "label": "estimate; rule LP: the row (10, 12); u = twice the state's step 8 -> 10 at order 10 plus the order's step 10 -> 12 at Omega 10"
+  },
+  "A_direct": {
+   "value": -0.07016176777695936,
+   "u": 1.2808606546232948e-07,
+   "u_state": 1.28083595785089e-07,
+   "u_order": 2.469677240490853e-12,
+   "label": "estimate; rule LP: the row (10, 12); u = twice the state's step 8 -> 10 at order 10 plus the order's step 10 -> 12 at Omega 10"
+  },
+  "P3_A_cross": {
+   "value": -0.11962553645192613,
+   "u": 6.924125212082188e-08,
+   "u_state": 6.92221729381437e-08,
+   "u_order": 1.9079182678183315e-11,
+   "label": "estimate; rule LP: the row (10, 12); u = twice the state's step 8 -> 10 at order 10 plus the order's step 10 -> 12 at Omega 10"
+  }
+ },
+ "rows": [
+  {
+   "A_cross": 0.794562316967129,
+   "A_direct": -0.07016176777448968,
+   "D_cross": -5.791343637912838,
+   "D_direct": 0.04334835254692747,
+   "D_cross_nuclear": -5.747995285357467,
+   "D_direct_nuclear": -8.443876852935587e-12,
+   "P3_A_cross": -0.11962553647100531,
+   "P3_D_cross": -0.023732726743790466,
+   "P3_D_cross_nuclear": 4.17137756702537e-12,
+   "zero_check": -4.25477832662046e-12,
+   "omega": 10,
+   "N": 572,
+   "order": 10,
+   "points": 4091940,
+   "norm_rel": -2.6167623623507552e-11
+  },
+  {
+   "A_cross": 0.794562316953155,
+   "A_direct": -0.07016176777695936,
+   "D_cross": -5.7913436377563405,
+   "D_direct": 0.04334835255368686,
+   "D_cross_nuclear": -5.747995285202496,
+   "D_direct_nuclear": -1.576715377939559e-13,
+   "P3_A_cross": -0.11962553645192613,
+   "P3_D_cross": -0.02373272674813036,
+   "P3_D_cross_nuclear": 5.783920647158143e-14,
+   "zero_check": -9.406962327783517e-14,
+   "omega": 10,
+   "N": 572,
+   "order": 12,
+   "points": 7068312,
+   "norm_rel": -5.995204332975845e-15
+  },
+  {
+   "A_cross": 0.7945623237216871,
+   "A_direct": -0.07016170373269179,
+   "D_cross": -5.791358658284826,
+   "D_direct": 0.043348677979093586,
+   "D_cross_nuclear": -5.748009980297291,
+   "D_direct_nuclear": -8.44590595240487e-12,
+   "P3_A_cross": -0.11962550185991884,
+   "P3_D_cross": -0.02373812850651749,
+   "P3_D_cross_nuclear": 4.153908190899208e-12,
+   "zero_check": -4.2588767840813674e-12,
+   "omega": 8,
+   "N": 330,
+   "order": 10,
+   "points": 4091940,
+   "norm_rel": -2.6307067635400472e-11
+  }
+ ],
+ "label": "W3b item 4, exploratory (D-007); estimates; rule LP of el_p_labels.py"
+}
