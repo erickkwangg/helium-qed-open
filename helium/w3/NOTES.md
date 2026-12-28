@@ -3154,3 +3154,107 @@ Task W3b, the rest of W3's step 6, labelled exploratory under D-007. Every numbe
 3. Item 1 (E_L3's cross part): the same construction for T, W and L² of `el3_pl3.py` on ¹Dᵉ-, ¹Pᵒ- and ¹Pᵉ-like functions. Not begun; more than one run.
 4. Item 3 as in 39f.
 Timings on this runner (four cores, shared with the fast tests): a row of rule LP 4 to 7 minutes on one core; the pair at N = 120 85 s and at N = 286 228 s, on two workers.
+
+## 40. W3b run 2 (2026-12-28, GitHub Actions run 52401149765): item 2 for 2³S, the two small label pieces of E_L2: plain sums over matched pairs (rule KD) do not resolve them; an integral to a fixed photon energy (rule FK) does
+
+Task W3b, exploratory under D-007. Every number is an estimate. **Nothing here changes a value or a verdict of W3.** No published number exists for anything computed here, and nothing was compared with one.
+
+**40a. The choice.** Item 2, as 39h planned: first the K term's direct piece under an estimator pushed before its rows, then a study of the one-electron current's cross piece at fixed k, then an estimator for it. Items 1 and 3 were not touched.
+
+**40b. Rule KD** (`el2_kdirect.py`, docstring; pushed as commit f28ead4 at 22:49:31 UTC, before any row on the symmetric functions of these bases existed; the four rows were started at 22:49:44). With t_n = (3/s)α_K,nβ_n on each row, L_σ = Σt ω ln ω, D_σ,N = Σtω, M_σ = L_σ/D_σ,N:
+  E_K,direct = −(4/3π)·½[L₋ + L₊],  E_K,cross = −(4/3π)·½[L₋ − L₊]  (39e),
+  est(pair) = −(4/3π)[D_direct(M₋ + M₊)/2 + D_cross(M₋ − M₊)/2]  (each row's mean logarithm with the exact label strengths of 37f).
+Pairs: the stored rows of `el2_split_rows/` (W10, W8, H8, V10) and their partners on the exchange-symmetric functions of the same primitives, the same state and the same quadrature rule (`el2_kdirect.py build`, which calls `sym_p.signed_row`; records `el2_kdirect_rows/*_plus.json`). Value: est(W10). u, added linearly: (a) the state, 2|est(W10) − est(W8)|; (b) Ω_P, 2|est(V10) − est(W10)|; (c) the ladder's density, 2|est(H8) − est(W8)|; (d) est against the pure sum; (e) each row's missing strength at the top of the ladder, with no credit for cancellation; (f) the quadrature order of the strengths. Guards: `el2_pl2`'s checks 1 to 3 at rule E2c's limits on both rows; the pair matched; every ω positive; each row's A within 10⁻³ and D within 2 × 10⁻² of its target; Thomas–Reiche–Kuhn within 10⁻⁴; the pair's own A_direct within 5 % and D_direct within 10 %; the label rows' norm. A fallback pair for (b), P5, was to be built only if V10's partner had not finished by 23:45 UTC; it finished at 23:01, so P5 was not built. What I knew: the label strengths, the K part's M₋ on the stored rows, run 29's E_L2,K, and the size −(4/3π)D_direct M₋ = −0.041. No logarithmic sum on symmetric functions had been formed.
+
+**40c. Rule KD's rows and value** (`el2_kdirect_23S.json`, `.txt`; applied once at 23:02:32 UTC, pushed as f8a5275).
+
+| pair | N | M₋ | M₊ | M₋ − M₊ | the pair's D_direct / D_direct − 1 | pure sum | est |
+|---|---|---|---|---|---|---|---|
+| W10 = S10/P6 on R | 688 | 3.668 412 | 3.681 632 | −0.013 221 | +5.5 × 10⁻² | −0.061 115 | **−0.058 851** |
+| W8 = S8/P6 on R | 688 | 3.668 457 | 3.681 641 | −0.013 183 | +5.4 × 10⁻² | −0.061 054 | −0.058 802 |
+| H8 = W8, half-step ladder | 1048 | 3.670 964 | 3.663 369 | +0.007 595 | −9.9 × 10⁻² | −0.027 253 | −0.031 345 |
+| V10 = S10/P7 on R | 864 | 3.668 446 | 3.671 068 | −0.002 622 | −9.8 × 10⁻³ | −0.044 425 | −0.044 831 |
+
+- All guards pass. The rows on the symmetric functions: checks 1, 2, 3 are 1.2 × 10⁻¹¹, 2.5 × 10⁻¹¹, 1.5 × 10⁻⁸ (W10, W8), 2.6 × 10⁻¹¹, 2.5 × 10⁻¹¹, 9.3 × 10⁻⁹ (V10) and 2.1 × 10⁻¹¹, 1.3 × 10⁻⁹, 7.9 × 10⁻⁸ (H8; check 3's limit is 10⁻⁷); Thomas–Reiche–Kuhn − 2 is −7.5 × 10⁻⁷ to −1.1 × 10⁻⁷; the lowest level is 0.051 387 hartree above 2³S. Their own sums against the targets: A to −3.9 × 10⁻⁵ (V10: −2.8 × 10⁻⁵), D to +4.3 × 10⁻⁴, +4.3 × 10⁻⁴, −7.4 × 10⁻⁴, −1.2 × 10⁻⁴ (W10, W8, H8, V10). The rows on the antisymmetric functions had 4 × 10⁻⁸ and 4 × 10⁻⁵ (37c): the symmetric rows are a thousand times worse in the closure and ten times worse in the strength. Two of the pairs' D_direct sit at half of the guard's limit and one at its edge (9.9 % of 10 %).
+- **E_L2,K,direct(2³S) = −0.0589, u = 0.0981** (α⁷m; rule KD; exploratory estimate). u: (a) 0.0001, (b) 0.0280, (c) 0.0549, (d) 0.0023, (e) 0.0128, (f) 0.0000. **The u is 1.7 times the value: the rule does not resolve the piece, not even its sign.** The pairs' est range from −0.031 to −0.059.
+- Timings (two workers per row, two rows side by side, the fast tests on a third core): 279 s and 289 s (N = 688), 345 s (864), 469 s (1048).
+
+**40d. The study at fixed k** (`el2_p3cross.py study`, `el2_p3cross_study.txt`, `.json`; no integral over k and no logarithmic sum formed). For each piece, c(k) = ½[kP₋ ± kP₊] of a pair, read as k[c − A] against the piece's strength D of the state alone.
+
+| k (hartree) | 10 | 30 | 100 | 300 | 1000 | 10⁴ | 10⁵ | D |
+|---|---|---|---|---|---|---|---|---|
+| K term, direct, k[c − A_N] on W10 | 0.013 602 | 0.018 237 | 0.021 143 | 0.022 301 | 0.022 771 | 0.022 986 | 0.023 072 | 0.026 567 |
+| the same on V10 | 0.013 648 | 0.018 360 | 0.021 399 | 0.022 651 | 0.023 169 | 0.023 398 | 0.023 463 | |
+| one-electron current, cross, k[c − A] on W10 | 0.012 215 | 0.014 180 | 0.016 422 | 0.020 560 | 0.033 813 | 0.201 801 | 1.881 317 | 0.017 460 |
+| the same on H8 | 0.012 214 | 0.014 173 | 0.016 381 | 0.020 421 | 0.033 336 | 0.197 218 | 1.840 037 | |
+
+  (A: the state's own closure; A_N: the pair's. The first two lines use A_N, the last two A.)
+- **The K term's direct piece: the rows stop delivering strength above k ≈ 300.** k[c − A_N] stays between 0.0223 and 0.0235 from k = 300 to 10⁵ (0.0228 to 0.0235 from k = 1000 on), where D_direct = 0.0266; the pair's own sum over all pseudostates is then +5 %, −1 % and −10 % of D_direct on W10, V10 and H8 (40c's table). So each pair puts a different amount of strength at the very top of the ladder, and rule KD's plain sums weigh it with ln ω ≈ 20. 40f has this band by band.
+- **The rows' c(k) tends to the pair's own closure, which is off.** A_N − A is +1.2 × 10⁻⁵ to +2.3 × 10⁻⁵ for both pieces on all pairs. For the one-electron current's cross piece, k times that offset swamps the strength above k ≈ 100: k[c − A] passes through D near k = 150 without stopping and grows like k; with A_N in place of A the pairs part instead (at k = 10⁵: −0.39 on W10, W8 and V10, +0.60 on H8).
+- **Below k ≈ 30 the four pairs agree**: in k[c − A] to 0.03 % of D or better at k = 10, to 0.1 % (K direct) and 0.3 % (one-electron cross) at k = 30, and to 0.9 % and 2 % at k = 100. There √k(k[c − A] − D) changes slowly: −0.0405, −0.0429 (K direct, k = 10, 30) and −0.0166, −0.0180 (one-electron cross; `el2_fk_bands.txt` prints them), roughly as a term in k^(−3/2) in c(k) would make it: from k = 10 to 30 the distance to D falls by 1.63 and 1.60, where a pure k^(−1/2) law gives 1.73.
+- **A judgment on the cause, not shown by a computation:** for a triplet, d⁻ψ = (d₁ − d₂)ψ does not vanish where the electrons meet (ψ ∝ a⃗·r⃗₁₂ there, so d⁻ψ → 2a⃗), and K d⁻ψ is singular like 1/r₁₂. The source of the antisymmetric rows, (d₁ + d₂)ψ, vanishes there. Both pieces' strengths come from the r₁₂ term of ∇V only (37f). Our functions have powers of r₁₂ but nothing that resolves short distances in r₁₂ at high energy: the steep rungs are steep in r₁ or r₂. So the symmetric rows should be poor exactly where these two pieces have their large-k weight.
+
+**40e. Rule FK** (`el2_p3cross.py`, docstring; pushed as commit ffcbce7 at 23:08 UTC, **after the study and after rule KD's value, before any integral over k of either piece was formed**; not blind to the rows, which are rule KD's). For a piece with A and D of the state alone, and the integral exact for the rows' pseudostates,
+  F(K) = ∫₀^K c dk − A K − D ln K,  S(K) = K[c(K) − A],  est(pair, K) = (4/3π)[F(K) + 2(S(K) − D)],
+where the last term is the remainder ∫_K^∞ (S − D) dk/k for S − D = E/√k. So the rows are used up to K only. Value: est(W10, K = 30). u, added linearly: (a) the state, (b) Ω_P, (c) the ladder's density, each 2|step| at K = 30; (d) the cut, K = 10 and 100 against 30; (e) the tail's form, half the remainder term; (f) the closure offset charged in full over [0, K] and in the remainder, (4/3π)·3K|A_N − A|; (g) the quadrature order of A and D. Guards: rule KD's, on the four pairs. A test puts a made-up piece with a pure k^(−3/2) tail through the estimator and gets its plain logarithmic sum back to 2 × 10⁻³ at K = 10, 30 and 100.
+
+Applied once at 23:08:36 UTC, pushed as 38ab771 (`el2_fk_23S.json`, `.txt`). est at the three cuts:
+
+| piece | pair | K = 10 | K = 30 | K = 100 |
+|---|---|---|---|---|
+| K term, direct | W10 | −0.028 998 | **−0.029 538** | −0.029 031 |
+| | W8 | −0.028 998 | −0.029 538 | −0.029 031 |
+| | H8 | −0.028 999 | −0.029 543 | −0.029 054 |
+| | V10 | −0.029 000 | −0.029 562 | −0.029 278 |
+| one-electron current, cross | W10 | −0.014 450 | **−0.014 746** | −0.013 985 |
+| | W8 | −0.014 449 | −0.014 746 | −0.013 985 |
+| | H8 | −0.014 451 | −0.014 754 | −0.014 031 |
+| | V10 | −0.014 455 | −0.014 802 | −0.014 386 |
+
+- All guards pass. **The K term's direct piece: E = −0.0295, u = 0.0046** (rule FK). u: (a) 0.0000, (b) 0.0000, (c) 0.0000, (d) 0.0005, (e) 0.0033, (f) 0.0006, (g) 0.0000. At K = 30, F = −0.053 923 and the remainder term is −0.015 674 (in the bracket), 23 % of the value.
+- **The one-electron current's cross piece: E = −0.0147, u = 0.0032** (rule FK). u: (a) 0.0000, (b) 0.0001, (c) 0.0000, (d) 0.0008, (e) 0.0014, (f) 0.0009, (g) 0.0000. F = −0.028 185, remainder term −0.006 559.
+- The pairs differ by 2 × 10⁻⁵ and 6 × 10⁻⁵ at K = 30, where rule KD's est differed by 0.028. Almost all of each u is the allowance for the tail's form, which is a judgment (half the remainder), not a measurement: the powers of the tail are assumed, not derived.
+- **Mean logarithms** (readings, est/(−(4/3π)D)): 2.62 for the K term's direct piece and 1.99 for the one-electron current's cross piece, against 3.668 for the K part as a whole. Run 29's planning sizes, which used the K part's own mean logarithm, were −0.041 and −0.027; the pieces are −0.030 and −0.015.
+- **The two rules on the same piece:** rule KD −0.0589 (u 0.0981), rule FK −0.0295 (u 0.0046). They agree within rule KD's u. Rule KD's value stands as the number under an estimator pushed before its rows; rule FK's is the sharper one and is not blind to the rows.
+- **The finite part of the label-cross part of P_L2 of 2³S** (a reading): E_L2,K − K direct + one-electron cross = 9.6227 + 0.0295 − 0.0147 = **9.6375**, the three u added 0.0236 (0.0159 of it is run 29's). The two small pieces together move the K part by +0.0148, that is 0.15 %.
+
+**40f. Where the plain sums put the strength** (`el2_p3cross.py bands`, `el2_fk_bands.txt`, `.json`; added after rule FK was applied; forms no value). The K term's direct piece, by band of the pseudostates' ω:
+
+| pair | strength below 40 | 40 to 200 | 200 to 4 × 10⁴ | 4 × 10⁴ to 10⁷ | above 10⁷ hartree | its part of the plain logarithmic sum |
+|---|---|---|---|---|---|---|
+| W10 | 0.020 752 | 0.002 285 | 0.000 055 | 0.000 283 | **0.004 641** | −0.038 533 of −0.061 115 |
+| H8 | 0.018 328 | 0.004 196 | 0.000 318 | 0.000 538 | **0.000 556** | −0.004 341 of −0.027 253 |
+| V10 | 0.023 912 | −0.000 507 | 0.000 072 | 0.000 192 | **0.002 637** | −0.021 800 of −0.044 425 |
+
+- **Rule KD's spread is the last band.** Without it the three plain sums are −0.0226, −0.0229 and −0.0226. Below 688 hartree they are −0.0205, −0.0206 and −0.0212, so rule FK's −0.0295 puts −0.008 to −0.009 above 688 hartree; between 200 and 10⁷ hartree the rows hold only 0.0003 to 0.0009 of the strength, where the state's D_direct leaves 0.003 to 0.004 to be delivered above 200 hartree.
+- For the one-electron current's cross piece the band sums mean nothing (each row's own sums are far larger than the piece and the two rows' pseudostates do not fall on the same side of a band's edge): run 1's finding (39e), band by band.
+
+**40g. One more pair, built after both rules were applied** (declared in commit 46ad15a before its rows; `el2_kdirect.py`'s `EXTRA`; `el2_p3cross.py extra`, `el2_fk_extra.txt`, `.json`; a reading, no term of u). C8 = S8/P6 on R with the powers c ≤ 2 of r₁₂ on the steep sets (870 functions; the rules' pairs have c ≤ 1): a direction both rules list as not measured, and the one 40d's judgment points at. Its row on the antisymmetric functions was built by `el2_split.py build --cmax 2` into `el2_kdirect_rows/`, so W3's folder is untouched.
+
+| | est(C8) | est(W8) | difference |
+|---|---|---|---|
+| rule FK, K term direct, K = 10, 30, 100 | −0.028 998, −0.029 537, −0.029 118 | −0.028 998, −0.029 538, −0.029 031 | 0.000 000, +0.000 001, −0.000 087 |
+| rule FK, one-electron cross, K = 10, 30, 100 | −0.014 451, −0.014 767, −0.014 186 | −0.014 449, −0.014 746, −0.013 985 | −0.000 002, −0.000 022, −0.000 201 |
+| rule KD, plain sums (ratio form) | −0.107 307 | −0.058 802 | −0.048 505 |
+
+- **Rule FK's estimates do not move** (10⁻⁶ and 2 × 10⁻⁵ at K = 30) on a pair whose rows did not exist when the rule was pushed. **Rule KD's plain sum moves by 0.049**: with the extra functions the pair's own D_direct is 36 % too large (the top band holds 0.011 of strength), and rule KD's guard on it fails, as it should.
+- Rule FK took rule KD's guards over whole, so by its letter C8 would give no value: the failing guard tests the plain sums, which rule FK does not use. For a next rule this guard should be dropped from the fixed-k estimator. The other guards pass on C8 (checks 1 to 3 of the symmetric row: 1.3 × 10⁻¹¹, 2.5 × 10⁻¹¹, 3.2 × 10⁻⁸).
+- What C8 does not test: the form of the tail above K, which makes most of both u.
+
+**40h. Item 5, as far as it goes now** (`el2_p3cross.py item5`, `el2_fk_item5.txt`; stored numbers side by side; the model is RV5's with our own inputs).
+- For 2³S the finite part of the label-cross part of P_L2 is 9.6375 (the three u added: 0.0236). RV5's model has 10/11 of its cross part there, 9.6736 (37d's formula). **The atom is 0.036 below (−0.37 %; 1.5 times the added u).** The K part alone was 0.051 below (−0.53 %): the two small pieces bring the atom 0.015 closer to the model's number.
+- By the energy of the intermediate state: 37e's table for the K part stands (6.73, 4.14, 2.66 above 10, 50, 172 Z² hartree against the model's 6.62, 4.31, 2.87, with the rows scattering by up to 0.45). The K term's direct piece holds −0.008 to −0.016 above each of the three thresholds (rule FK's value less the pairs' plain sums below; three pairs), and the one-electron current's cross piece is −0.0147 in all. So the label-resolved split of P_L2's cross part differs from the K part's by about 0.03 at most at any threshold (a judgment for the second piece, which has no reading by intermediate-state energy), far inside the rows' scatter. **The split of P_L2's cross part has the model's shape, as the K part's had; the labels do not change that.**
+- Still missing for the whole cross part: E_L3's label-cross part, the model's other 1/11 (item 1), and for 2³P the two small pieces (no symmetric functions for a P state exist yet; W3b's items do not ask for them).
+
+**40i. Mistakes and changes of plan in run 2.**
+1. **Rule KD's estimator was a poor choice, and I had the evidence to know it.** Run 1's trial pair already showed the pair's own D_direct 12 % low and "still rising with the ladder" (39e). Before the push I weighed a form that removes each row's strength error at the top of the ladder and took the ratio form with a conservative term (e) instead. The rule did what a rule should: its u (0.098) says that it resolved nothing. It cost one application; the rows served rule FK.
+2. **Rule FK is not blind.** It was written after I had read the study's printout of c(k) at twelve k on four pairs and rule KD's value; its cut K = 30 and its window were chosen from that printout. The integrals were formed only after the push. By eye, before the push, I had put the K term's direct piece near −0.03 from the plateau of 40d; the rule gave −0.0295. C8 (40g) is the only row built after the rule.
+3. Rule FK's text describes the study loosely in two places: it says k[c − A_N] of the K term's direct piece stays at "0.0230 to 0.0235" from k = 300 (at k = 300 it is 0.0223 on W10 and 0.0227 on V10), and it gives the pairs' agreement at k = 30 as "0.3-0.5 %" (that is with A_N for the K term; with A it is 0.1 %). The estimator does not depend on either sentence; I left the pushed text as it is.
+4. A test of mine compared rule FK's F at K = 10¹³ with the plain sum and failed by 2 × 10⁻⁴: A·K is subtracted in doubles. The test was wrong, not the code; it now uses K = 10¹⁰.
+5. The fast test set started at 22:43 UTC, before this run's files existed, and ran beside the rows (23 minutes). The new test files were run in full afterwards.
+
+**40j. What the next run does.**
+1. **Item 1 (E_L3's cross part of 2³S), with the fixed-k estimator from the start.** The lesson of this run: on symmetric functions the plain sums of a label piece are spoiled at the top of the ladder, and the pair resolves c(k) only below k of about 30 to 100. So: the sources T, W and L² of `el3_pl3.py` on ¹Dᵉ-, ¹Pᵒ- and ¹Pᵉ-like functions (the ¹Pᵒ-like matrices exist, `sym_p.py`; the other two families need their symmetric builders), then c(k) of the cross combination at fixed k, A and D of the cross part from the state alone (D: 38e's operators plus YPP18's T₅ to T₇), and a rule of FK's kind **pushed before the rows**, without rule KD's guard on the plain D (40g). More than one run.
+2. **A derivation of the tail's form** for the two pieces of item 2 (which powers of k follow D/k in the label pieces, from the behaviour where the electrons meet), in SymPy. It would replace term (e), which is most of both u.
+3. Item 3 as in 39f.
+Timings on this runner (four cores): a symmetric row on two workers beside another row and the fast tests, 279 to 469 s (N = 688 to 1048); C8's two rows on four workers alone, 176 s (without its 512-bit check) and 193 s (N = 870).

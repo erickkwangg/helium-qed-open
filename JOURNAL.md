@@ -7686,3 +7686,27 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **For the owner:** W3c is blocked until the DGX Spark jobs run (its run 160). W3b's commits are now the newest; W3c's resume steps in run 160's entry cover that. I kept all numbers out of my commit subjects. The chain will keep taking W3b until it is done; tag it `paused` if W5 should start first.
   - W3b stays the next eligible task (in progress), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-28 23:20 UTC — W3b The rest of W3's step 6: the cross part of E_L beyond the two-electron term (run 2)
+- Did: Run 2 of W3b (lead; Claude Fable 5.2 at max effort; GitHub Actions run 52401149765). Exploratory work under D-007: nothing here changes a value or a verdict of W3, and nothing was compared with a published number. CI had no failure to fix: its latest completed run, on 80da9f4, passed.
+  - What this is about: the "cross part" of the relativistic Bethe logarithm is the piece in which a soft photon leaves one electron and is absorbed by the other. Most of it is one term, the "K part" (9.62, from W3). Item 2 of the task asks for the two small pieces that turn the K part into the true cross part of this term, for the 2³S state.
+  - **Rule KD, pushed before its rows** (`helium/w3/el2_kdirect.py`, commit f28ead4). It reads the first small piece from pairs of tables: each stored table of W3 and a new partner table built on functions of the other exchange symmetry. I built four partners (5 to 8 minutes each); all their built-in checks pass. Applied once.
+  - **A study, then rule FK** (`helium/w3/el2_p3cross.py`, commit ffcbce7). The study looked at both pieces at fixed photon energies, with no integral formed. Rule FK then integrates up to a photon energy of 30 hartree and adds a term for the rest. It was pushed before any integral was formed, but **it is not blind**: I wrote it after seeing the study and rule KD's result. Applied once.
+  - One more pair of tables, built after both rules were applied, as a check on rule FK.
+- Found (all estimates, in units of α⁷m):
+  - **Rule KD does not resolve its piece: −0.059 with u 0.098.** The reason, shown by script: each pair of tables puts a different small amount of weight at the very highest energies (above 10⁷ hartree), and a plain sum multiplies it by a large logarithm.
+  - **Rule FK gives both pieces: the K term's direct piece −0.0295 (u 0.0046) and the one-electron current's cross piece −0.0147 (u 0.0032).** The four pairs agree to 0.00006 or better. Most of each u is an allowance for the shape of the response above 30 hartree, which I assumed and did not derive.
+  - The extra pair moved rule FK's two numbers by 0.000001 and 0.00002. It moved rule KD's plain sum by 0.049.
+  - **The cross part of this term for 2³S is then 9.6375 (u 0.024)**: the K part less the first piece plus the second. The two small pieces change the K part by 0.15 %.
+  - **Item 5, as far as it goes.** The reviewer's model (RV5), with our own inputs, has 9.6736 for this part. Ours is 0.036 below (0.37 %; 1.5 times our u). The K part alone was 0.53 % below. Split by energy, the picture of W3's notes (37e) stands: the small pieces can shift it by about 0.03, far less than the tables scatter. The model's last eleventh (item 1) is still not computed.
+  - A mistake of mine: rule KD's estimator was a poor choice, and run 1's trial had already hinted at it (NOTES.md 40i). Its large u is honest; it cost one application.
+  - Tests: the fast set passed (2,343 passed, 6 skipped, 23 minutes in one process). It started before this run's files existed, so both new test files were then run in full, slow test included (17 passed), and the task-list and tool tests after the edits (16 passed).
+  - New claim: P-179 (derived, exploratory). Spend: W3's 30 runs are logged at $571.68 and W3b's first run at $20.61; they count together under W3's $2,000 cap.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - Item 1 (the model's last eleventh, from the term E_L3): use a rule of FK's kind from the start, pushed before its tables. Two builders for other symmetric families are still to write. More than one run.
+  - Derive the shape of the response at high photon energy for item 2's two pieces, in SymPy. It would replace the allowance that makes most of their u.
+  - Item 3 (the limit test on a product state), as planned in NOTES.md 39f.
+  - **For the owner:** I count item 2 as done with one caveat: its sharp numbers come from rule FK, which was fixed after its tables existed. A clean repeat would apply rule FK unchanged to new pairs of tables; say so if you want it. W3c stays blocked until the DGX Spark jobs run (its run 160).
+  - W3b stays the next eligible task (in progress), so the queue is not at its end.
+- Status: in progress
