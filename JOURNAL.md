@@ -6834,6 +6834,7 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **The strings should match on any machine.** They depend only on the trial state Φ. Φ is computed from exact fractions with 320-bit ball arithmetic, and no ordinary floating point touches those strings. The k grid is computed in mpmath, which gives the same digits on every machine.
   - **Here the pre-check passes:** all six strings equal (Φ(6) and Φ(7)), in 32 s. On the Spark it should show the same. If it does not, W3c4 now says to remake that one job there too (under an hour of worker time).
   - My predictions: 2 of 3 right. Wrong: the time per Φ (15 and 17 s, a little faster than I guessed).
+  - **The job code also works on a newer Python.** Python 3.14 starts worker processes differently by default, and the Spark's Python version is not pinned. Both rules' job code asks for the old way (fork) by name. I tested it: small runs of both with the new default gave the same results as before.
   - Tests: the fast set passed (1 855 passed, 6 skipped, in three shards of 6 to 7.5 minutes), from a copy without the lead's tests. New: `tests/test_w3c_spark_precheck.py` (3 tests, about 35 s, marked slow); it passes.
   - No existing code file changed. No row was read and no value formed. No new claim.
   - Nothing in any paper or file asked me to act outside the rules.
