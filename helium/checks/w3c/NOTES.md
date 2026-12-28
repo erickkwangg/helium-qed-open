@@ -18166,3 +18166,62 @@ estimate.
   Pe`; whether rows (not only headers) made one Φ per process equal a whole job's (no node was made twice); the Spark.
 - Cost: 17.3 and 19.2 minutes on 2 workers, one after the other; the fast tests before them, in three shards of 12.5,
   13.4 and 13.8 minutes side by side.
+
+## 150. Run 133: rule HE2P-E1's job `pwf C4` completed in the sandbox (P2 one process per Φ, then the two merges) (blind; no row value read, no integral over k, no QED number)
+
+Written blind (section 0, run 133). No code file changed. The jobs ran the pushed code unchanged. Every time and memory
+figure is a measurement on this runner (4 logical CPUs on 2 cores of an AMD EPYC 7763, 15.6 GB) unless called an
+estimate.
+
+- **Predictions**, written at 07:47 UTC, while the fast tests ran and before either job started. P2's nodes: 12, k
+  from about 104 to 9 584, guard (a) at i = 6 (k ≈ 1 334), guard (e) at i = 11. Rows model: `pool.map` with
+  chunksize 1 on 2 workers, so nodes 0 to 5 take about 3 plain nodes per worker, then one worker takes the guard (a)
+  node while the other takes nodes 7 to 10 and then the guard (e) node: about 3 + 4 plain nodes and one guard node,
+  about 550 s here (an estimate; the same model gives 461 s for X4's P2 on run 131's 9V45, which measured 459 s).
+  Job 1, P2 at Φ(6), alone: (1) 17 to 25 minutes, with the build 200 to 270 s, Φ(6) 85 to 125 s, attach 270 to 360 s,
+  the rows 480 to 700 s, plain nodes 40 to 58 s, each guard node 220 to 330 s. (2) the largest process 6.0 to 7.5 GB,
+  summed PSS under 14 GB, at least 1.5 GB available. (3) 12 rows at P2's nodes, with (a) at i = 6 and (e) at i = 11;
+  k₀ and all 15 header fields equal to P0's and P1's Φ(6) records'. (4) guard (e) a dict, not "failed", below 10⁻⁴⁰
+  (g3) in each of B, A and Q, and between 10⁻⁹² and 10⁻⁸⁵ in B (C4's guard (a) lies between X4's and SC4's, and the
+  four step sets' guards (e) follow their guards (a)). (5) guard (a) at P2's node between 10⁻⁷⁰ and 10⁻⁶⁷ in B and
+  between 10⁻⁶⁹ and 3 × 10⁻⁶⁷ in Q (the 2³S pole law from P1's node gives about 4 × 10⁻⁶⁸ in B and 9 × 10⁻⁶⁸ in Q).
+  Job 2, P2 at Φ(7), alone, after job 1: (6) 19 to 27 minutes, with the build 200 to 270 s, Φ(7) 130 to 180 s, attach
+  340 to 460 s, the rows 480 to 700 s, the nodes as in (1). (7) the largest process 6.0 to 7.6 GB, summed PSS under 14
+  GB, at least 1.5 GB available. (8) k₀ and all 15 header fields equal to P0's and P1's Φ(7) records'. (9) guard (a)
+  within 10 % of Φ(6)'s in each of B, A and Q; guard (e) a dict, below 10⁻⁴⁰, within a factor 3 of Φ(6)'s in B. The
+  merges: (10) `merge C4 pwf 6` and `merge C4 pwf 7` each print nothing and write a record of 36 rows from 3 files whose
+  15 header fields equal each panel file's; then `w3c4_left.py` prints 25 jobs, 6 done, 19 left.
+- **Why.** W3c2, W3c3 and W3c4 are still `todo`, and no whole P_ver job fits the sandbox. Section 149 left set C4's
+  P_pwf needing only panel P2 and the merges at Φ(6) and Φ(7), and named P2 as a job a blind run may make here: one job
+  on an EPYC 9V45, or one Φ per process on an EPYC 7763. This runner is again an EPYC 7763 (`lscpu`), so this run made
+  P2 one Φ per process, each alone, with the fast tests before them, then the two merges.
+- **The command.** Section 149's, with the panel `('P2',)`: from the repository root, `OMP_NUM_THREADS=1 python -c
+  "import sys; sys.path.insert(0, 'helium/checks/w3c'); import he_el1p_rule as H, he_el1p_pwf_rows as PR; s =
+  H.SETS['C4']; PR.build('C4_pwf', s['omega_ch'], s['ladder'], s['s'][0], 2, (OMEGA,), ('P2',), out_dir=H.OUT,
+  bases=H.bases('C4'))"` with OMEGA 6, then 7, stdout appended to `he_el1p_rule_C4_pwf_P2_output.txt` (the printout
+  `w3c4_left.py` names for `pwf C4 2 P2`). That is `he_el1p_rule.run_pwf("C4", 2, ["P2"])` (its lines 236 to 242)
+  with the set's Φs `(6, 7)` replaced by one Φ. Memory was sampled every 5 s from `/proc/PID/smaps_rollup` by a
+  script in `/tmp` (not kept), with `/usr/bin/time -v` around each job. Only times, memory, the nodes' positions, k₀,
+  the guards and the header fields were read, the last compared by a script that printed only which agree; no row
+  value. Then `python helium/checks/w3c/he_el1p_rule.py merge C4 pwf 6` and `... merge C4 pwf 7`.
+- **P2 at Φ(6)** (12 nodes, k from about 104.3 to 9 584.3; guard (a) at index 6, k ≈ 1 334.2; guard (e) at index 11),
+  alone, from 07:59:09 to 08:19:44 UTC: 20.6 minutes (1 234.3 s in the record; 20:35.6 wall; user CPU 1 725 s). The
+  build took 234 s, Φ(6) 100 s, attach 320 s and the 12 rows 581 s (the record's `seconds rows`, 900.7 s, counts
+  attach too): plain nodes 43.9 to 47.8 s, the guard (a) node 262.5 s and the guard (e) node 262.7 s. Record
+  `he_el1p_rule_rows/C4_pwf_phi6_P2.json`.
+  - Against run 132's P1 of the same Φ on the same kind of CPU: the build, Φ(6) and attach took the same time to 1 %,
+    the plain nodes (43.9 to 47.8 s against 42.6 to 44.7) and the guard (a) node (262.5 s against 251.4) 3 to 7 %
+    longer. The rows took 581 s against the model's 550 s.
+  - Memory (GB here and below are 2³⁰ bytes, as the sampler and section 149 count them): the largest process
+    reached 5.96 GB resident (5.99 GB, 6 282 108 kB, by `/usr/bin/time`), the summed PSS 11.06 GB in the rows, and at
+    least 3.51 GB stayed available. P1's Φ(6) job: 6.21, 10.96 and 4.30 GB. So the guard (e) node's ball solves did
+    not raise the largest process above P1's.
+  - k₀ and all 15 header fields equal P0's and P1's Φ(6) records' at every digit.
+  - **Guard (e): 1.88 × 10⁻⁹¹ (B and A) and 1.19 × 10⁻⁹¹ (Q) in size, radius 1.2 × 10⁻⁸⁵, no failed ball solve.**
+    So g3 (below 10⁻⁴⁰) passes on this record, by 50 orders. In B it is 2.7 times below X4's (5.1 × 10⁻⁹¹, at Φ(7))
+    and 3.6 × 10⁴ times below SC4's: the smallest of the five sets so far, though C4's guard (a) lies about 1.5 × 10³
+    times above X4's. So guard (e) does not follow guard (a) between C4 and X4, as it did among the four step sets.
+  - **Guard (a) at P2's node: 1.54 × 10⁻⁷⁰ (B), 1.37 × 10⁻⁷⁰ (A) and 7.9 × 10⁻⁶⁹ (Q) in size.** In Q, (a) × |k₀ −
+    k| is 1.21 × 10⁻⁶⁴ at P1's node and 1.06 × 10⁻⁶⁵ at P2's: 11 times below the 2³S pole law 1/|k₀ − k| (X4's
+    2.8, SP4's 12). In B it falls 2.7 × 10⁴ times from P1's node, 266 times faster than that law. All far below any
+    digit the rule uses.
