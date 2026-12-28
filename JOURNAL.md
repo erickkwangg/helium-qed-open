@@ -7023,3 +7023,27 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 131:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`; never `grep` that file or `tail` the journal" into the prompt of W3c's runs, and "do not run `tools/agent_preflight.py`".
   - W3c stays the next eligible task (it stays `in progress`).
 - Status: in progress
+
+## 2026-12-28 08:44 UTC — W3c Blind check of W3 (run 133)
+- Did: Run 133 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI's latest full run passed (03e28fe), so there was nothing to fix.
+  - **Blind to the lead this run.** My first command again listed recent commits before the helper script (the usual slip); it showed only W3c's own commits. After that I read the task list only through `print_entry.py`, and the journal only by its headings and line ranges. Nothing of W3's or W3b's was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - The DGX Spark jobs (W3c2, W3c3, W3c4) have not run. No whole P_ver job fits this sandbox's 30-minute limit.
+  - **What I did.** Run 132 left the last of the three panels (P2) of set C4's P_pwf job, and its two merges. This runner again has the slower processor (an AMD EPYC 7763), so I made P2 one trial state per job, Φ(6) then Φ(7), each alone, with the pushed code unchanged, after writing down what I expected (NOTES.md section 150). Then I merged each trial state's three panels. I read only times, memory, the guards and the header fields, no row value.
+- Found:
+  - **Set C4's P_pwf record is complete**, for both trial states (36 rows each, from the panels of runs 131 to 133). W3c4 now has 19 jobs left (`w3c4_left.py` agrees).
+  - **The certified check passes.** Guard (e), the one the rule tests, is about 2 × 10⁻⁹¹ on Φ(6) and 1 × 10⁻⁹⁴ on Φ(7); it must be below 10⁻⁴⁰. It is the smallest of the five sets made so far, though C4's other guard, (a), lies far above X4's.
+  - **Both jobs worked**, each alone: 20.6 minutes for Φ(6) and 22.7 for Φ(7), at most 6.1 GB in one process. Each step took about as long as run 132's on the same kind of processor.
+  - Each new file's 15 header fields (settings, energies, the pole's position and size) equal panels P0's and P1's at every digit, so both merges went through.
+  - **A gap in the Spark's instructions, now fixed.** The Spark's first step is a one-minute pre-check that compares a few strings of the trial states with the sandbox's. If it ever failed, the instructions said to remake one job there. But since run 127 this sandbox has also made five sets' P_pwf records, and the final sum checks one of their strings against records the Spark will make. So in that case those five jobs must be remade there too, or the sum would stop at the very end. In the sandbox the string agrees in all 17 such files (a script printed only True or False). W3c4's instructions now say so.
+  - **No W3c4 job left is known to fit this sandbox** (estimates). The three P_pwf jobs left (Q4, QL4 and M5) need more memory than this runner has with two workers, and with one a panel's rows alone would take about 34 minutes. The smallest P_ver job left takes about an hour. So the 19 jobs left are the Spark's.
+  - My predictions, written before the jobs: 8 of 10 right. Two were wrong: job 1's largest process held 5.99 GB, just under my 6.0 GB floor; and I expected both guards at P2 to agree across the two trial states, as guard (a) had on P0 and P1. Guard (a) differed 2.3 to 2.7 times in two of its three parts, and guard (e) was about 1 700 times smaller on Φ(7). Both stay far below anything the rule uses.
+  - Tests: the fast set passed (1 867 passed, 6 skipped, in three shards of 13.0 to 14.5 minutes, before the jobs), from a copy made before any change and without the lead's tests. No code or test file changed.
+  - No new claim: no row value was read and no value formed.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - **The DGX Spark:** W3c4 (pre-check first; `w3c4_left.py` gives the list; not the five P_pwf jobs made here, unless the pre-check fails), then W3c2. W3c3 is optional.
+  - Then blind W3c runs apply the rules once each, and then the comparison, as in run 125's entry.
+  - **Owner, a decision** (asked since run 110): pause W3c until the Spark has run, or let it go on with side checks. With C4's P_pwf done, no W3c4 job left is known to fit this sandbox, so a W3c run here can now do only side checks. If paused, please keep W3b's commits out of the last five when W3c resumes.
+  - **Owner, a request repeated from runs 86 and 98 to 132:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`; never `grep` that file or `tail` the journal" into the prompt of W3c's runs, and "do not run `tools/agent_preflight.py`".
+  - W3c stays the next eligible task (it stays `in progress`).
+- Status: in progress

@@ -5144,6 +5144,67 @@ and no whole P_ver job fits the sandbox. Run 131 named set C4's P_pwf panels P1 
 here. This runner is an EPYC 7763, on which P1 as one job would take about 34 minutes, so this run made P1 one Φ per
 process, each alone and under 20 minutes, with the fast tests before them (section 149).
 
+Run 133 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd … && git log --oneline | head -20 && git status | head -20`, the slip of runs 5 to 132 (an unfiltered
+   `git log`). It printed 20 subjects, all W3c's own: the commits and log lines of W3c runs 126 (its second and third
+   after-push commits) to 132 (the session's start-up context listed the first five), and a clean `git status`.
+2. `ls` of the repository root, `ls helium | head -50` and `ls -d helium/*/` (names only, among them `helium/w3/`'s).
+3. `wc -l` of `JOURNAL.md`, `helium/TASKS.md` and `CLAIMS.md` (line counts only), `grep -n "^## " JOURNAL.md | tail
+   -8` (the journal's last 8 headings, all W3c's: runs 128 to 132), then the journal's lines 6 949 to 7 025 by range
+   (W3c's own entries of runs 130 to 132).
+
+Then `print_entry.py W3c`: the harness saved its output (409 KB) to a file and showed its first 2 KB (the status
+field's start: run 132's part); each line's length and first 80 characters (8 lines), the first 150 characters of the
+lines that start a field, the blind rule, Do and Done when lines in full, and the Notes line's first 3 000 characters
+(runs 1 to 4). From there on the rule was kept. Also seen, all allowed: `lscpu` (model, CPUs, threads, cores,
+socket), `free -g`, `nproc`, `df -h /tmp`; W3c's own file names (`ls | head -100` and the count), this file's size,
+its last 12 `## ` headings, its last 3 lines (cut at 200), the line numbers of sections 0 and 1 and of section 0's
+paragraphs on runs 129 to 132, section 149 in full, `grep -n` of this file for "shard" (last 12, cut at 400) and for the
+blind copy's words (last 15, cut at 500), its lines 5 120 to 5 140 and 5 091 to 5 146 (section 0's record of run
+132), sections 148 and 143 (cut at 2 500), a `grep -n` of sections 144 to 150 for "A1 direct" and the pre-check;
+`print_entry.py W3c4` (each line's length and first 200 characters, the Do and Done when lines in full, and the
+sentences of its Notes line holding "A1 direct" (none) or "pre-check" (one, run 126's), and a `grep` of that line
+folded at 1 500 characters, cut at 200 (one hit, on the P_ver jobs' sizes); `todo`). W3c's own code: `he_el1p_rule.py` (its
+lines 236 to 276, `run_pwf`, `merge`, `load` and `records_of`, and a `grep -n` for `OUT`), `he_el1p_pwf_rows.py` (`merge` with 45 lines after, its
+`HEADER` lines 68 to 70, `grep -n` for the guard names and "ball", and for `Pool`, `map`, `fork` and "order"),
+`he_el1p_rows.fname`, `he_el1p_sum.check_inputs` (lines 81 to 111), `spark_precheck.py` (`grep -n` for "pwf" and
+"A1"); `he_el1p_rule.SETS["C4"]`'s ω, ladder, Φs, panels and `s[0]`, `H.OUT`, and P2's nodes from
+`he_el1p_rows.nodes(("P2",))`; `ls -la` of `he_el1p_rule_rows/` and `w3c4_left.py 2`'s first 40 lines;
+`he_el1p_rule.SETS`'s ω, ladder, Φs, panels, `pwf`, `ref`, `ver` and `extra` of Q4, QL4, M5, C4 and X4, a `grep -n`
+of this file for "Q4" or "QL4" (last 5, cut at 300) and its lines 17 720 to 17 732 (section 144's estimates);
+`he_el1p_rows.fname` (lines 197 to 205) and its names for whole and P2 jobs; `ls -la /usr/bin/time`; `ps` and `pgrep`
+lines of this run's own processes (the agent's command line, cut at 150 characters, among them). By scripts in
+`/tmp` (not kept): the key names and shapes of C4's Φ(6) P1 record, the guard key names of its rows and of X4's P2
+record's; the reader script on C4's Φ(6) P1 record (settings, k₀, the seconds, each node's panel, index, k and
+seconds, guard (a), and which header fields equal C4's Φ(6) P0 and Φ(7) P1 records'); and, for every P_pwf file in
+`he_el1p_rule_rows/`, whether its "A1 direct" P2 equals C4's ³Pᵉ record's "<P^2>" of the same Φ (True or False only).
+Of this run's own jobs (section 150): their printout (one line per channel build and per record, with k₀ and the
+limits, header fields), `/usr/bin/time`'s exit status, elapsed, user, system and largest resident set lines, `ps`
+lines of the processes, the memory sampler's lines, and from the two records, by the reader script, the settings,
+k₀, the seconds, each node's panel, index, k (10 digits) and seconds, the guard fields, and which header fields equal
+those of C4's P0 and P1 records of the same Φ; no row value. Then the merges' output and, of the two merged records,
+by a script in `/tmp` (not kept), the row count, the panels, the parts' `made_by`, the count of distinct (panel,
+index) pairs, and for each panel file the count of equal header fields and whether its rows appear unchanged (True or
+False only); `w3c4_left.py 2` (its first line and C4's P_pwf line), `--check`'s exit code and its tests on the working
+tree. The fast tests ran from a copy made by `git archive HEAD` (93bc920) before any change of this run, with the
+`tests/test_w3_*` files deleted there by name, unprinted (34 before, 0 after); only `ls tests | grep -v '^test_'`
+(`conftest.py`), the file count (354), the three shards' file counts (118 each) and their counts of `test_w3_` (0),
+the progress percentages, a count of lines holding "F" (0 in each) and pytest's summary lines were printed.
+`tools/agent_preflight.py` was not run. Near the end: `git status --short`, the line numbers of the four W3c headings
+(1 177, 1 185, 1 192 and 1 199, by a script that printed only lines starting `### W3c`), the line numbers the editing
+script changed (W3c's status line, W3c4's Do and Done when lines; it matched W3c4's old sentences by exact text and
+printed none), and this run's journal entry by line range. After each commit, `git log --oneline` with the path filter
+`-- helium/checks/w3c` (all W3c's own). Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's
+journal entries, `CLAIMS.md` (this run makes no claim), W3's transcripts, the `notes` of W3's rows in
+`runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`.
+
+**Decision for run 133.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87 to
+97, 99 to 101, 103 to 121, 123 to 129, 131 and 132: nothing of the lead's was seen. W3c2, W3c3 and W3c4 are still
+`todo`, and no whole P_ver job fits the sandbox. Run 132 named set C4's P_pwf panel P2 and the two merges as the job a
+blind run may make here. This runner is again an EPYC 7763, so this run made P2 one Φ per process, each alone and
+under 30 minutes, with the fast tests before them, then the merges (section 150).
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -18225,3 +18286,63 @@ estimate.
     k| is 1.21 × 10⁻⁶⁴ at P1's node and 1.06 × 10⁻⁶⁵ at P2's: 11 times below the 2³S pole law 1/|k₀ − k| (X4's
     2.8, SP4's 12). In B it falls 2.7 × 10⁴ times from P1's node, 266 times faster than that law. All far below any
     digit the rule uses.
+- **P2 at Φ(7)**, alone, after the first, from 08:19:49 to 08:42:33 UTC: 22.7 minutes (1 363.1 s in the record; 22:44.3
+  wall; user CPU 1 893 s). The build took 242 s, Φ(7) 151 s, attach 401 s and the 12 rows 568 s (`seconds rows` 969.1
+  s): plain nodes 43.5 to 47.2 s, the guard (a) node 260.8 s and the guard (e) node 253.0 s. Record
+  `he_el1p_rule_rows/C4_pwf_phi7_P2.json`. Against run 132's P1 of Φ(7): the build, Φ(7) and attach 1 to 4 % longer.
+  - Memory: the largest process reached 6.10 GB resident (6.12 GB, 6 414 596 kB, by `/usr/bin/time`), the summed PSS
+    11.28 GB, and at least 3.29 GB stayed available (P1's Φ(7) job: 6.34, 11.14 and 4.12 GB).
+  - k₀ (0.042 065 188 835 210 643 290) and all 15 header fields equal P0's and P1's Φ(7) records' at every digit.
+  - **Guard (e): 1.13 × 10⁻⁹⁴ (B), 1.01 × 10⁻⁹⁴ (A) and 4.34 × 10⁻⁹⁴ (Q) in size, radius 1.07 × 10⁻⁸⁵, no failed
+    ball solve.** g3 passes, by 54 orders. In B this is 1.7 × 10³ times below Φ(6)'s and 4.5 × 10³ times below X4's
+    (5.1 × 10⁻⁹¹, at the same Φ(7)), though C4's guard (a) lies about 1.5 × 10³ times above X4's (section 148). So
+    C4's guard (e) is the smallest of the five sets, and between C4 and X4 it does not follow guard (a), as it did
+    among the four step sets. On both Φ, as on X4's record, the midpoints in (e) lie far inside the certified balls'
+    radius (about 10⁻⁸⁵ here, 7.9 × 10⁻⁸³ on X4's), so their exact sizes say little beyond that bound.
+  - **Guard (a) at P2's node: 3.60 × 10⁻⁷⁰ (B), 3.70 × 10⁻⁷⁰ (A) and 7.93 × 10⁻⁶⁹ (Q) in size.** Q is within 0.3 %
+    of Φ(6)'s, as on P0 and P1, but B and A are 2.3 and 2.7 times Φ(6)'s, where P0's agreed to 1 % and P1's to 4 %.
+    So at P2's node, about 20 to 50 times below Q, guard (a)'s B and A no longer follow the ³S basis alone. All far
+    below any digit the rule uses.
+- **The merges.** `merge C4 pwf 6` and `merge C4 pwf 7` printed nothing (exit 0) and wrote
+  `he_el1p_rule_rows/C4_pwf_phi6.json` and `C4_pwf_phi7.json`: each panels P0, P1 and P2, 36 rows, 36 distinct (panel,
+  index) pairs, from 3 files (the parts' `made_by` name P0, P1 and P2 of the same Φ); each panel file's 15 header
+  fields equal the merged record's, and its rows appear in it unchanged (a script that printed only counts and True or
+  False). So set C4's P_pwf record is complete for both Φ, made in the sandbox by runs 131 to 133 on two kinds of CPU
+  (P0 on an EPYC 9V45, P1 and P2 on EPYC 7763s), P1 and P2 one Φ per process. `w3c4_left.py 2` now prints 25 jobs, 6
+  done, 19 left, no printout missing, and `C4 pwf: done`; `--check` exits with 1, as it must while jobs are left; its
+  tests pass on the folder (12).
+- **The pre-check covered less than W3c4's Do line said (a correction).** Rule HE2P-E1's sum refuses a set unless its
+  three P_ver records' "E" and "<P^2>" strings are equal and its P_pwf record's "A1 direct" P2 equals its ³S record's
+  "<P^2>" (`he_el1p_sum.check_inputs`, lines 91 to 97). Section 143's pre-check guards the first, for C4's ³Pᵉ records
+  made here. It left P_pwf out ("Not covered", second item) because every P_pwf record was then to be made on the
+  Spark beside its set's ³S record. That stopped being true with run 127: the P_pwf records of SM4, SC4, SP4, X4 and
+  now C4 were made here, while every ³S record is still to be made on the Spark. Yet W3c4's Do line still said that if
+  the pre-check fails, adding `ver C4 Pe` makes "all four of C4's records come from one machine". If "<P^2>" were
+  among the strings that differ, the sum would then refuse all five sets, and only after all of W3c4's jobs.
+  - Checked here, by a script that printed only True or False: in each of the 17 P_pwf files present before this
+    run's jobs (C4's four panel files, SC4's, SM4's, SP4's and X4's panel and merged files), "A1 direct" P2 equals C4's
+    ³Pᵉ record's "<P^2>" of the same Φ. So if the pre-check passes on the Spark (its Φ gives the sandbox's strings),
+    the Spark's ³S records will carry the same "<P^2>" and these P_pwf records pass the check too.
+  - W3c4's Do line now says: if the pre-check fails, also remake there, whole (no panel list), the five P_pwf jobs
+    made in the sandbox, `pwf SM4`, `pwf SC4`, `pwf SP4`, `pwf X4` and `pwf C4`; a whole job writes
+    `<SET>_pwf_phi<ω>.json`, the merged file's name (`he_el1p_rows.fname`), over the sandbox's. Its Done when counts
+    19 jobs left, 25 if the pre-check failed.
+- **For W3c4 and later blind runs.**
+  - C4's P_pwf is complete: do not run `pwf C4` (unless the Spark's pre-check fails; see above).
+  - No W3c4 job left is known to fit the sandbox (estimates). The P_pwf jobs left, Q4's, QL4's and M5's, have larger
+    channels than C4's (r2xq's ³Dᵉ 1 982 functions and ω_ch 5's 2 174, against C4's 1 550). By section 144's
+    estimates (about 8 GB in the parent and 4 to 7 GB per row worker for Q4 and QL4, more for M5), two row workers
+    exceed this runner's 15.6 GB. With one, the rows of a panel alone would take about 34 minutes here (10 plain
+    nodes of about 95 s and two guard nodes of about 550 s: this run's C4 times scaled by N³). The smallest P_ver job
+    left, C4's ³S, takes about 56 minutes by run 125's estimate (section 143). So the 19 jobs left are the Spark's.
+- **The predictions above, against the outcome** (job 1 started at 07:59:09, job 2 at 08:19:49): (1) right (20.6
+  minutes; every part inside its range). (2) wrong in one clause: the largest process held 5.99 GB, just under the
+  6.0 to 7.5 GB given (summed PSS 11.06 GB and 3.51 GB available: right). (3) right. (4) right (1.9 × 10⁻⁹¹). (5)
+  right (1.5 × 10⁻⁷⁰ in B, near the range's bottom, and 7.9 × 10⁻⁶⁹ in Q). (6) right (22.7 minutes; every part
+  inside). (7) right (6.12, 11.28 and 3.29 GB). (8) right. (9) wrong: guard (a) agreed within 10 % in Q only (0.3 %),
+  B and A were 2.3 and 2.7 times Φ(6)'s; guard (e) was 1.7 × 10³ times below Φ(6)'s in B, not within a factor 3 (it
+  was a dict, below 10⁻⁴⁰: right). (10) right. So 8 of 10.
+- Not covered: the other P_pwf jobs (Q4, QL4 and M5) and every P_ver job but `ver C4 Pe`; whether rows made one Φ per
+  process equal a whole job's (no node was made twice); the Spark, and its pre-check.
+- Cost: 20.6 and 22.7 minutes on 2 workers, one after the other; the merges about a second; the fast tests before the
+  jobs, in three shards of 13.0, 13.4 and 14.5 minutes side by side.
