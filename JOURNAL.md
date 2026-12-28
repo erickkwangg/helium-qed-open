@@ -7100,3 +7100,15 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 134:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`; never `grep` that file or `tail` the journal" into the prompt of W3c's runs, and "do not run `tools/agent_preflight.py`".
   - W3c stays the next eligible task (it stays `in progress`).
 - Status: in progress
+
+## 2026-12-28 09:51 UTC — W3c Blind check of W3 (run 135, after the first push)
+- Did: Still run 135, still blind. Time was left, so I checked W3c3, the Spark's last and optional task, which section 153 had left out. Four of its jobs build a large piece of P_ver and only at the very end add it to records made here in the sandbox. That last step stops unless the records' trial-state strings ("E", "<P^2>") equal the job's. New script `helium/checks/w3c/w3c3_precheck.py` makes those strings by the jobs' own code, without the long build, and compares them with the four stored records, with their k nodes too.
+- Found:
+  - **All equal in the sandbox** (21 s). On the Spark it will show, in under a minute, whether those jobs (up to about an hour each) could store their rows at all.
+  - W3c3's instructions now say: use Python 3.12 or later, run this pre-check first, and skip those four jobs unless its last line is "all equal: True".
+  - I corrected my first notes paragraph for this run: it listed a journal print that did not happen and left out two functions I had read.
+  - One printout during a trial showed a line of the trial state's own first-order values (W3c's own numbers, not the lead's); NOTES.md section 0 says so.
+  - Tests: 2 new ones (one slow, about 21 s), both pass.
+  - No new claim.
+- Next: as in this run's first entry.
+- Status: in progress

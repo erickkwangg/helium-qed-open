@@ -5320,10 +5320,13 @@ The fast tests ran from a copy made by `git archive HEAD` (b7cc5fd) before any c
 `tests/test_w3_*` files deleted there by name, unprinted (34 before, 0 after); only `ls tests | grep -v '^test_'`
 (`conftest.py`), the file count (356), the three shards' file counts (118, 118 and 120) and their counts of
 `test_w3_` (0), the progress percentages, a count of lines holding "F" (0 in each) and pytest's summary lines were
-printed. `tools/agent_preflight.py` was not run. Near the end: `git status --short`, `git diff --stat`, `git diff
---numstat JOURNAL.md`, the line numbers of the W3c headings and of the lines the editing script changed (it matched
-W3c's and W3c2's old words by exact text and printed none), and the first lines of this run's journal entry by line
-range. After each commit, `git log --oneline` with the path filter `-- helium/checks/w3c` (all W3c's own). Not
+printed. `tools/agent_preflight.py` was not run. While writing section 153: `he_el1p_rows.merge` and
+`he_el1p_pwf_rows.merge` (their first 15 and 14 lines, and a `grep -n` for `def merge` and `HEADER`). Near the end:
+`git status --short`, `git diff --stat`, `git diff --numstat JOURNAL.md` (22 lines added, 0 removed), whether the
+journal ended in a newline (True or False only), the line numbers of the W3c headings and of the lines the editing
+script changed (1 178, 1 189 and 1 190; it matched W3c's and W3c2's old words by exact text and printed none), and
+W3c2's Do and Done when lines after the edit, through `print_entry.py W3c2` (cut at 3 200 characters). After each
+commit, `git log --oneline` with the path filter `-- helium/checks/w3c` (all W3c's own). Not
 opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` beyond its line
 count (this run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of
 `helium/targets/reference_values.yaml`.
@@ -5333,6 +5336,24 @@ count (this run makes no claim), W3's transcripts, the `notes` of W3's rows in `
 `todo`, and no job left of W3c4 or W3c2 is known to fit the sandbox (sections 126 and 150). So this run made the side
 check section 151 left open for the Spark's second task: a dry run of W3c2's jobs on samples of each set's own bases,
 and a check of its part files' headers (section 153).
+
+After the first push (still run 135, still blind): `git pull --rebase` and the push printed nothing, and `git fetch`
+showed origin's main at this run's commit. Then `he_2p_ver_pe.py` (a `grep -n` for `def`, `sys.argv`, constants,
+`drows` and `build_de`, and its lines 50 to 152 and 424 to 440), `spark_precheck.py` (its non-empty lines),
+`he_2p_verk.channel_data` (lines 69 to 175, cut at 180 and 160 characters), `he_2p_ver_lnk.py` (`key` and `update`,
+lines 87 to 108, and a `grep -n` for its constants and `json`), and a `grep -n` of `he_2p_ver_pe_tail.py` for
+`build_de`, "another Phi", `assert`, `store` and its output file. By scripts in `/tmp` (not kept): the four stored
+records' field names, row counts and row keys (no value) and the tail file's record count and first three ³Dᵉ keys;
+then a trial of Φ(4)'s strings against the four records (True or False only), during which `dp.first` printed its
+line twice: Φ(4)'s N and its first-order values (<H_B>, its Breit part, <H4> minus Breit, <p1⁴ + p2⁴>, <δ(r1)>), W3c's
+own trial state's numbers, nothing of the lead's. Of this run's own pre-check (section 154): its printout in full,
+`/usr/bin/time`'s line and its tests; `print_entry.py W3c3`'s Do line (first 700 and 900 characters) and Done when line
+after the edit. Near the end: `git status --short`, `git diff --stat`, the line numbers of the W3c headings and of the
+lines the editing script changed (it matched W3c's and W3c3's old words by exact text and printed none), and the first
+lines of this run's second journal entry by line range. After the commit, `git log --oneline` with the path filter
+`-- helium/checks/w3c`. Nothing of the lead's was seen. (Corrected after the first push: the paragraph above had
+named this run's journal entry printed by line range, which did not happen, and left out the two `merge` functions
+read while writing section 153.)
 
 ## 1. Sources (read in run 1 unless marked)
 
@@ -18666,3 +18687,41 @@ Written blind (section 0, run 135). No code file of the rule changed. Times and 
   commands (`he_2p_ver_pe_tail.py build_de`, `he_2p_ver_pe.py drows`; optional work).
 - Cost: the dry run 1.0 minute alone; the fast tests in three shards of 11.2, 11.5 and 11.9 minutes side by side, from
   a blind copy, before any change.
+
+## 154. Run 135, after the first push: a pre-check for task W3c3's `drows` jobs (`w3c3_precheck.py`; blind; no job, no row value read, no QED number)
+
+Written blind (section 0, run 135). No existing code file changed. Times are measurements on this runner (an AMD EPYC
+7763, 4 logical CPUs on 2 cores, 15.6 GB).
+
+- **Why.** Section 153 left W3c3's commands uncovered. W3c3 (optional, a diagnostic; sections 98, 99 and 115) runs one
+  `he_2p_ver_pe_tail.py build_de` job, which writes a new record, and four `he_2p_ver_pe.py drows 4 LADDER WORKERS`
+  jobs, which build P_ver's ³Dᵉ part on the ladders r2x, r2xa, r2xlo and halfx and then merge it into the stored record
+  "4 LADDER" of `he_2p_ver_lnk_rows.json` (`he_2p_ver_pe.store_merged`). Those four records were made in the sandbox
+  (x86-64) by earlier W3c runs; the jobs are to run on the Spark (aarch64). `store_merged` asserts that the record's
+  "E" and "<P^2>" strings equal the job's ("another Phi") and that their k nodes are equal, but only at the job's end,
+  after its build and rows (about 15 to 55 minutes each on 12 workers, W3c3's estimates). If Φ(4)'s strings came out
+  differently on the Spark, every `drows` job would stop at its last step and store nothing. Rule HE2P-E1's pre-check
+  (`spark_precheck.py`, section 143) compares Φ(6) and Φ(7) by another code path (`he_el1p_pver.phi`), so it does not
+  cover this.
+- **The pre-check** (`helium/checks/w3c/w3c3_precheck.py`, new; printout `w3c3_precheck_sandbox_output.txt`). For each
+  ladder, after `rows_one`'s `install()`, `he_2p_verk.channel_data(4, LADDER, 1, channels=())`: the jobs' own path up to
+  the channel loop (`dp.State(4)`, `he_2p_pwf.a1_direct`, `dp.first(4)`), which returns before any channel is built
+  when ³S is not among the channels; the strings formatted as `rows_one` formats them ("E" to 20 digits, "<P^2>" and
+  "<H_B>" to 16). They are compared with the stored record's; so are `rows_one`'s k nodes (`he_2p_ver_lnk.KS`, 16) with
+  the record's, and the record's "sizes", "c_L" and "a_L" entries, which `store_merged` fills, are checked to be
+  present. `store_merged` does not compare "<H_B>", but the ³Dᵉ rows use it, so the pre-check asks for it too. The line
+  `dp.first` prints (Φ(4)'s first-order values) is captured, not shown. A differing string is printed with both values
+  (Φ's own strings, as `spark_precheck.py` prints them).
+- **Result in the sandbox: all equal.** For all four records "E", "<P^2>" and "<H_B>" are equal, the k nodes are equal
+  (16) and the entries are present; last line "all equal: True" (21 s in all: the first ladder 10.9 s, the others 3.3 s
+  each; 0.09 GB). So the code that made these records still gives their strings here.
+- **For W3c3.** Its Do line now names CPython 3.12 or later and asks first for the pre-check on the Spark
+  (`OMP_NUM_THREADS=1 python helium/checks/w3c/w3c3_precheck.py > helium/checks/w3c/w3c3_precheck_spark_output.txt`):
+  unless its last line is "all equal: True", do not run the `drows` jobs, and say so in the journal (the `build_de` job
+  writes a new record and may still run). Its Done when names that printout.
+- **Tests:** `tests/test_w3c_w3c3_precheck.py`, 2 tests: on made-up records, equal strings pass, and a changed "E", a
+  missing k node, a missing "a_L" and a missing record each fail, with their line; and, slow (about 21 s), the stored
+  records pass in the sandbox.
+- No prediction was written: in the sandbox the strings come from the code that made the records.
+- Not covered: the `build_de` job (no stored record to match) and the `drows` jobs' builds and rows; the Spark.
+- Cost: 21 s.
