@@ -4810,6 +4810,51 @@ kind; it is harmless only while W3c's entries are the journal's last. W3c2, W3c3
 left fits the sandbox (run 125's decision, with P_pwf's C4 build added in section 143). So this run took the one item
 that bears on W3c4 before it runs: the machines' arithmetic for set C4, whose records come from both (section 143).
 
+### Run 127 (2026-12-28, start 01:59 UTC): the slip of runs 5 to 126; nothing of the lead's seen
+
+Run 127 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd … && git log --oneline | head -20 && git status | head -20`, the slip of runs 5 to 126 (an unfiltered
+   `git log`). It printed 20 subjects, all W3c's own: the commits and log lines of W3c runs 122 to 126 (the session's
+   start-up context listed the last five), and a clean `git status`.
+2. `wc -l` of six top-level files (`JOURNAL.md` 6 847 lines, `helium/TASKS.md` 1 544, `CLAIMS.md` 215) and `ls`.
+3. `grep -n "^## " JOURNAL.md | tail -15`: the journal's last 15 headings, all W3c's (runs 119 to 126), and then
+   `sed -n 6663,6847p JOURNAL.md`, W3c's own entries of runs 121 to 126 by their line range (the range ends at the
+   file's last line; the last heading was W3c run 126's). No `tail` of the journal itself.
+4. `ls helium/checks/w3c/ | head -100`, `print_entry.py --help` (which printed only "0 headings for --help; nothing
+   printed") and `print_entry.py`'s first 60 lines.
+
+Then `print_entry.py W3c`: its size (405 093 characters), its first 30 000 characters (the status field, runs 126 back to
+116), and from a file each line's length and first 160 characters, the blind rule, Do and Done when lines in full, and
+the notes' first 6 000 and last 9 000 characters (runs 1 to 8 and 118 to 126). From there on the rule was kept. Also
+seen, all allowed: the task list's `### ` and `## ` headings; `print_entry.py W3c2`, `W3c3` and `W3c4` in full (all
+`todo`); the journal's headings with W3, W3b and W3c filtered out (the last were R3c's, R3d's, H5's and the owner's of
+2026-12-19 and 2026-12-21); `DEVIATIONS.md`'s last 8 lines cut at 200 characters (D-009 to D-016); `README.md`'s lines
+naming the OSF DOI; `nproc`, `free`, `df`, `lscpu`, the Python version; this file's size and last 30 `## ` headings, its
+first 30 lines, section 0's records of runs 124 (its end), 125 and 126, sections 127, 140 and 143 (lines cut at 1 800 to
+2 500 characters) and the cost lines of section 135; `tools/test_shards.py`. W3c's own code, in parts:
+`he_el1p_rule.py` (the sets, `bases`, the jobs and runners, `main`; `commands` and `sizes` run), `he_el1p_pwf_rows.py`
+(the docstring, `jobs`, `header`, `_parts`, `_row`, `run_rows`, `build`), `he_el1p_rows.fname`,
+`he_el1p_pwf.channel` and `attach`. From W3c's own records: `ls` of `he_el1p_rule_rows/`, the timing fields and each
+node's seconds of the seven `he_el1p_pwf_kinds/` records (no row value), and run 124's printout
+`he_el1p_rule_C4_verPe_output.txt` with its commit line (`git log` with a path). Of this run's own jobs (section 144):
+their printouts (P0's last line also showed the three basis limits, a header field), the time and memory figures, and
+from the records the header fields `k0`, `channels`, `N_dpsi`, `dpsi`, `others` and the seconds, the guard fields, and
+the 15 header fields of P0 and P2 compared by a script that printed only whether they agree; no row value. The fast tests ran from a copy made by `git archive HEAD` before any
+change of this run, with the `tests/test_w3_*` files deleted there by name, unprinted (34 before, 0 after); only the
+shards' file counts and their counts of `test_w3_` (0), the progress percentages, a count of lines holding "F" and
+pytest's summary lines were printed. When the journal entry was appended, `grep -n '^## ' JOURNAL.md | tail -2` and a
+`tail -c 400` of the journal (to check the appended text) showed only run 126's heading and this run's own entry.
+`tools/agent_preflight.py` was not run. Not opened: `helium/w3/`,
+`tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` (only its line count), W3's
+transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows of `helium/targets/reference_values.yaml`.
+
+**Decision for run 127.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87 to
+97, 99 to 101, 103 to 121 and 123 to 126: nothing of the lead's was seen. W3c2, W3c3 and W3c4 are still `todo`, and no
+whole job fits the sandbox. But P_pwf's jobs have no H_B, and run with one panel and one Φ the smallest of them was
+estimated at about 25 minutes here. So this run made one such piece of W3c4's list with the pushed code unchanged:
+`pwf SM4` panel P0, the first P_pwf job of rule HE2P-E1 at full size (section 144).
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -17328,3 +17373,84 @@ runner unless called an estimate.
     `he_el3p_rows.merge` takes the header from the file with k = 0 and sums the rows without comparing strings. So a
     machine difference there could move rows only at their last digits and would stop nothing.
 - Cost: the pre-check 32 s; its tests 33 s; the fast tests in three shards (see the journal).
+
+## 144. Run 127: rule HE2P-E1's job `pwf SM4` by panel in the sandbox (P0 and P2): the rule's first P_pwf rows at full size; time, memory and guards for W3c4's P_pwf jobs (blind; no row value read, no integral over k, no QED number)
+
+Written blind (section 0, run 127). No code file changed. The jobs ran the pushed code unchanged. Every time and memory
+figure is a measurement on this runner (4 logical CPUs on 2 cores, 15.6 GB) unless called an estimate.
+
+- **Why.** W3c2, W3c3 and W3c4 are still `todo`, and no whole P_ver job fits the sandbox (section 143). P_pwf's jobs
+  have no H_B. With one panel and one Φ, the smallest of them, set SM4's (³S 970, ³Pᵉ 546, ³Dᵉ 1 550 functions), was
+  estimated at about 25 minutes from run 119's ω_ch 3 times (section 135). No P_pwf job of the rule had run at full
+  size: the smoke (section 140) used C4's first 20, 10 and 10 functions. So this run made SM4's P_pwf panels P0 and P2
+  with 2 workers, `OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_rule.py pwf SM4 2 P0` (then `P2`). P2 holds
+  guard (e), which the rule's g3 tests. Records `he_el1p_rule_rows/SM4_pwf_phi7_P0.json` and `SM4_pwf_phi7_P2.json`,
+  printouts `he_el1p_rule_SM4_pwf_P0_output.txt` and `_P2_output.txt`. Memory was sampled every 5 s from
+  `/proc/PID/smaps_rollup` by a script in `/tmp` (not kept), with `/usr/bin/time -v` around each job. Only times,
+  memory, k₀, the guards and the header strings were read; no row value.
+- **P0** (12 nodes, k from 0.0012 to 0.97; guard (a) at index 6), alone on the runner: 15.8 minutes (950.8 s; user
+  CPU 1 357 s).
+  - The channel build took 222 s in one process (H, S and the 2³S state on the three channels). Φ(7) took 104 s and
+    attach 284 s (its q vectors on 2 workers, then about 230 s in one process). The 12 rows took about 340 s on 2
+    workers: 11 plain nodes of 38.9 to 41.7 s each, and the guard (a) node 220.7 s (plain ball solves of all three
+    channels).
+  - Memory: the largest process 6.53 GB resident. The parent held 5.05 GB just before the row workers were forked.
+    During the rows it kept 2.26 GB private and shared the rest; a row worker held 2.4 to 2.8 GB private at plain nodes
+    and 4.23 GB (6.52 GB resident) at the guard node. At most 11.74 GB in all (summed PSS); at least 3.48 GB stayed
+    available.
+  - k₀ = 0.042 065 188 837 185 879 361, inside g4's window (0.0420, 0.0421).
+  - **Guard (a): 5.1 × 10⁻³⁸ (B and A) and 6.8 × 10⁻³⁷ (Q).** The stored P_pwf records of sections 134 and 135 had
+    1.1 × 10⁻⁷⁸ (ω_ch 2), 3.4 × 10⁻⁸³ (ω_ch 2, extra 1) and 2.7 × 10⁻⁷⁷ (ω_ch 3), the same for every Φ and every
+    ³Pᵉ and ³Dᵉ kind on one ³S basis; so (a) follows the ³S basis. Their guards (e) were 10⁻¹⁰⁶ to 3 × 10⁻⁹⁶. The
+    rule prints guard (a) and does not test it (`he_el1p_rule.py`'s docstring, g3). It does test guard (e), at P2's
+    last node, below 10⁻⁴⁰. Hence P2.
+- **P2** (12 nodes, k from about 1 040 to 9 584; guard (a) at index 6, guard (e) at index 11), beside the fast tests in
+  two shards: 22.8 minutes (1 365.7 s; user CPU 1 874 s), slower than P0 because the fast tests shared its cores for its first 17 minutes.
+  - The build took 278 s, Φ(7) 144 s, attach 381 s and the rows about 563 s: plain nodes 39 to 57 s, the guard (a) node
+    237 s, the guard (e) node 221 s.
+  - Memory: the largest process 6.63 GB resident; at most 12.08 GB in all; at least 3.14 GB available.
+  - k₀ and all 15 header fields equal P0's at every digit, so panel files made on this kind of machine merge.
+  - **Guard (e): 6.5 × 10⁻⁶⁸ (B and A) and 2.6 × 10⁻⁶⁷ (Q), radius 1.9 × 10⁻⁶¹, no failed ball solve.** So g3 (below
+    10⁻⁴⁰) passes on this record, by 27 orders.
+  - Guard (a) at index 6 (k ≈ 1 334): 9.0 × 10⁻⁴² (B and A) and 7.7 × 10⁻⁴¹ (Q), 5 700 and 8 800 times below P0's at
+    k ≈ 0.21. The ratio of |k₀ − k| between the two nodes is 7 900: (a) × |k₀ − k| is 0.9 and 1.2 × 10⁻³⁸ in B, 1.1
+    and 1.0 × 10⁻³⁷ in Q. So guard (a)'s difference sits in the 2³S pole term residue/(k₀ − k), an error of about
+    10⁻³⁸ to 10⁻³⁷ in the residues, and not in the solves.
+- **Reading (a) and (e)** (the code, with P2's 1/|k₀ − k| above as the evidence). Guard (a) compares the split route
+  (the 2³S pole taken out with the state s, then the smooth solve) with the plain solve of every channel. The two
+  agree only as far as s is the exact lowest state of the ³S matrices, and an error in s shows first in the pole's
+  residues. `he_el1p_pwf.channel` refines s by two inverse iterations whose shift lies 10⁻³⁵ below E_s, by certified
+  solves at 384 bits (`he_2p_pwf.PREC`); such solves lose digits to the shift and to S's conditioning, a likely cause
+  (not measured). Why SM4's ³S keeps fewer digits of s than the ω_ch 2 and 3 bases (its size, or its c ≤ 4 steep
+  pairs) is not measured; C4's and M5's ³S have not been tried. Guard (e) compares the split's certified and
+  approximate solves, which share s, so it does not see s's error. An error of 10⁻³⁶ in s is far below any digit the
+  rule uses: k₀ is printed to 20 digits and g4 asks the two parts' k₀ to agree to 10⁻¹⁰. SM4's P_ver ³S job (on the
+  Spark) takes its s from the same kind of refinement, so its guard (a) may be as large; the rule prints it.
+- **For W3c4.**
+  - SM4's P_pwf needs only panel P1 now: `OMP_NUM_THREADS=1 python helium/checks/w3c/he_el1p_rule.py pwf SM4 WORKERS
+    P1`, then `python helium/checks/w3c/he_el1p_rule.py merge SM4 pwf 7`. Do not merge before P1 exists: `merge` joins
+    whatever panel files there are, and `load` would then take a record without P1's nodes. If `merge` stops on a
+    header field (P1 made on another machine), remake P0 and P2 there too. A later blind W3c run may instead make P1
+    here (about 16 minutes, like P0) and merge.
+  - P_pwf's memory, by the largest channel's N² (estimates): at ω_ch 5 (M5, ³Dᵉ 2 174) about 10 GB in the parent,
+    5 GB private per row worker at plain nodes and 8 GB at the guard nodes; at ω_ch 4 on r2xq (Q4, QL4, ³Dᵉ 1 982)
+    about 8, 4 and 7 GB. W3c4's "about 7 GB" per row worker at ω_ch 5 (section 133's P_ver figure) holds for P_pwf
+    too within that range.
+  - P_pwf's time per plain node, by the channels' N³ against SM4's 40 s on one core: about 100 s at M5 (2.5 times) and
+    55 to 75 s at Q4 and X4 (estimates).
+  - In the sandbox, the other single-Φ sets with C4's ³Pᵉ and ³Dᵉ (SC4, SP4; X4's channels are a little larger)
+    would take 16 to 20 minutes a panel by the same measure, so their P_pwf jobs could be made here three panels at a
+    time as well (estimates). This shortens W3c4's list but leaves all 16 P_ver builds, the largest share, to the
+    Spark.
+- **Predictions.** For P0, written at 02:07:12 UTC before it started: (1) 18 to 30 minutes in all, with the build 4 to 8,
+  Φ(7) 2.5 to 3.5, attach 6 to 10 and the rows 6 to 9: wrong in every part, all faster (15.8 minutes; 3.7, 1.7, 4.7
+  and 5.7). (2) the largest process 4 to 9 GB, summed PSS under 12 GB, at least 2 GB available: right (6.53, 11.74 and
+  3.48 GB). (3) guard (a) below 10⁻⁶⁰: wrong (6.8 × 10⁻³⁷). (4) k₀ in g4's window: right. (5) one record of 12 rows:
+  right. For P2, written at 02:26:02 UTC after P0's record and before P2 started, with the reading above as a
+  hypothesis: (1) 15 to 22 minutes: wrong (22.8). (2) guard (e) below 10⁻⁴⁰ with no
+  failed ball solve: right (2.6 × 10⁻⁶⁷; my guess, near 10⁻⁷⁰, was 400 times low). (3) guard (a) at index 6 between
+  10⁻³⁸ and 10⁻³⁵: wrong (7.7 × 10⁻⁴¹; I had not foreseen that it falls as 1/|k₀ − k|). (4) k₀ and every header field
+  equal to P0's: right. (5) the largest process within 10 % of P0's, at least 1.5 GB available: right (6.63 and 3.14
+  GB).
+- Not covered: panel P1; the other P_pwf jobs; any P_ver ³S record of SM4 (its guard (a)); the Spark.
+- Cost: P0 15.8 minutes and P2 22.8 minutes on 2 workers; the fast tests in two shards beside P2 (see the journal).

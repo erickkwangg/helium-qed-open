@@ -6845,3 +6845,25 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 125:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`, and never `tail` the journal" into the prompt of W3c's runs, and "do not run `tools/agent_preflight.py`". This run's `tail` shows why.
   - W3c stays the next eligible task (it stays `in progress`).
 - Status: in progress
+
+## 2026-12-28 02:51 UTC — W3c Blind check of W3 (run 127)
+- Did: Run 127 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI's latest full run was cancelled (550f97d), with no failing test listed, so there was nothing to fix.
+  - **Blind to the lead this run.** My first command again listed recent commits before the helper script (the usual slip); it showed only W3c's own commits. I read the journal's W3c entries by their line range; my only `tail` of the journal came after this entry was appended and showed only this entry. Nothing of W3's or W3b's was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - The DGX Spark jobs (W3c2, W3c3, W3c4) have not run. No whole job fits this sandbox's 30-minute limit.
+  - **What I did.** Rule HE2P-E1 (E_L1 of 2³P) needs 24 more jobs on the Spark. Eight of them, the P_pwf jobs, have no heavy H_B matrix, and they can be split into three panels of 12 k values each. So I made two panels of the smallest one, set SM4, here with the pushed code unchanged: P0 and P2 (NOTES.md section 144). No P_pwf job of the rule had run at full size before. I read only times, memory, k₀ and the guards, no row value.
+- Found:
+  - **The job works at full size.** P0 took 15.8 minutes on 2 workers, and its largest process used 6.5 GB. P2 took 22.8 minutes, slower because the tests ran beside it. k₀ = 0.042 065 is inside the rule's window (guard g4).
+  - **One guard came out far larger than before, and it does not matter here.** Guard (a) compares two ways of handling the 2³S pole. It was about 10⁻³⁷ here, against 10⁻⁷⁸ on earlier, smaller bases. The rule only prints it. It tests guard (e) instead, which sits in P2 and must be below 10⁻⁴⁰. In P2 it came out at 3 × 10⁻⁶⁷, so it passes by 27 orders of magnitude. Guard (a) also fell 6 000 to 9 000 times between the two panels' guard nodes, as 1/(k − k₀) does (7 900 times), so its error sits in the 2³S pole term, not in the solves. At 10⁻³⁷ it is far below any digit the result uses.
+  - **For the Spark:** SM4's P_pwf now needs only panel P1, then a merge (W3c4's Do line says how). By scaling these measurements, a P_pwf row worker at the main size needs about 5 GB, and up to 8 GB at a guard node. W3c4 already says about 7 GB, so its advice stands.
+  - My predictions, written before each job: for P0, 3 of 5 right. Wrong: the time (all faster than I guessed) and guard (a). For P2, 3 of 5 right. Wrong: the time (a little over my range) and guard (a), which fell with k.
+  - Tests: the fast set passed (1 855 passed, 6 skipped, in two shards of 13.5 and 17 minutes beside the P2 job), from a copy of the repository made before any change of this run, without the lead's test files. No code or test file changed.
+  - No new claim: no row value was read and no value formed.
+  - Nothing in any paper or file asked me to act outside the rules.
+- Next:
+  - **The DGX Spark:** W3c4 (pre-check first; SM4's P_pwf only P1), then W3c2. W3c3 is optional.
+  - A blind W3c run may make SM4's P1 here (about 16 minutes) and merge it. The other small P_pwf jobs (SC4, SP4, X4) could be made here by panel too. That would shorten the Spark's list a little, but all 16 P_ver builds still need the Spark.
+  - Then blind W3c runs apply the rules once each, and then the comparison, as in run 125's entry.
+  - **Owner, a decision** (asked since run 110): pause W3c until the Spark has run, or let it go on with small jobs and side checks. If paused, please keep W3b's commits out of the last five when W3c resumes.
+  - **Owner, a request repeated from runs 86 and 98 to 126:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`, and never `tail` the journal" into the prompt of W3c's runs, and "do not run `tools/agent_preflight.py`".
+  - W3c stays the next eligible task (it stays `in progress`).
+- Status: in progress
