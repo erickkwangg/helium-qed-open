@@ -1,0 +1,7 @@
+interpreter: CPython 3.15.3, default start method forkserver; this runner: 4 logical CPUs
+  spark_precheck: exit 0; last line passes its Do line's test: True; 49.0 s; pools and processes: none; not fork: none
+  w3c4_dryrun: exit 0; last line passes its Do line's test: True; 383.8 s; pools and processes: {'Pool fork': 75}; not fork: none
+  w3c2_dryrun: exit 0; last line passes its Do line's test: True; 61.0 s; pools and processes: {'Pool fork': 11}; not fork: none
+  w3c3_precheck: exit 0; last line passes its Do line's test: True; 20.6 s; pools and processes: none; not fork: none
+  w3c3_dryrun: exit 0; last line passes its Do line's test: True; 46.1 s; pools and processes: {'Pool fork': 5}; not fork: none
+every command exited with 0 and its last line passed: True; every pool and process took fork: True

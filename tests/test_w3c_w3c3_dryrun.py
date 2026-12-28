@@ -168,3 +168,23 @@ def test_one_drows_job_and_its_reader_through_the_command_line():
     assert any("4 r2x: De size the sample's True" in line for line in lines)
     assert {p: open(p, "rb").read() for p in D.OUTS} == before
     assert C.chan_for is vpv.ORIGINAL and (vl.OUT, tail.OUT) == D.OUTS
+
+
+def test_main_prints_its_lines_at_the_end(monkeypatch, capsys):
+    """W3c run 143 (NOTES.md section 162): main() prints the dry run's lines together at the end, so a run stopped
+    before its end leaves no line, not an earlier one that ends in True."""
+    def fake(workers, out):
+        out("records: True")
+        out("every job and reader ran and every check passed: True")
+        return True
+    monkeypatch.setattr(D, "dry_run", fake)
+    assert D.main(["2"]) == 0
+    assert capsys.readouterr().out == "records: True\nevery job and reader ran and every check passed: True\n"
+
+    def stopped(workers, out):
+        out("records: True")
+        raise KeyboardInterrupt
+    monkeypatch.setattr(D, "dry_run", stopped)
+    with pytest.raises(KeyboardInterrupt):
+        D.main(["2"])
+    assert capsys.readouterr().out == ""

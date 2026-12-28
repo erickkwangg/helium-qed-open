@@ -182,17 +182,27 @@ def full_size_keys(part):
     return sorted(job), sorted({k for r in rows["rows"] for k in r})
 
 
+def verdict(n_jobs, ok_all, seconds):
+    """The printout's last line. It ends in the verdict, as task W3c4's Do line reads it ("if its last line does not
+    end in True, stop"); up to W3c run 142 it ended in the seconds, so it never ended in True (NOTES.md section 162)."""
+    return f"all {n_jobs} commands ran and every sum composed ({round(seconds)} s in all): {ok_all}"
+
+
 def main(argv):
+    """The dry run; its lines are printed together at the end (W3c run 143), so that a run stopped before its end leaves
+    no line at all, not a last line that ends in True (ten lines above the verdict end in True)."""
     workers = int(argv[0]) if argv else 2
     t0 = time.time()
+    lines = []
     bases_of, info = samples()
-    print(f"W3c4 dry run (W3c run 134): every command of `he_el1p_rule.py commands` through he_el1p_rule.main on a "
-          f"sample of its set's own bases, Phi({OMEGA_DRY}), {workers} workers, records under /tmp. Never a rule row; "
-          f"no row value, I1 or guard value is printed.")
-    print(f"samples (sampled size, of it not in C4's basis of the channel, full size), built in "
-          f"{round(time.time() - t0)} s:")
+    lines.append(f"W3c4 dry run (W3c run 134): every command of `he_el1p_rule.py commands` through he_el1p_rule.main "
+                 f"on a sample of its set's own bases, Phi({OMEGA_DRY}), {workers} workers, records under /tmp. Never "
+                 f"a rule row; no row value, I1 or guard value is printed.")
+    lines.append(f"samples (sampled size, of it not in C4's basis of the channel, full size), built in "
+                 f"{round(time.time() - t0)} s:")
     for n, d in info.items():
-        print(f"  {n}: " + ", ".join(f"{L} {s} ({own} not in C4's) of {full}" for L, (s, own, full) in d.items()))
+        lines.append(f"  {n}: " + ", ".join(f"{L} {s} ({own} not in C4's) of {full}"
+                                            for L, (s, own, full) in d.items()))
     out_dir = tempfile.mkdtemp(prefix="w3c4_dryrun_")
     jobs = H.jobs()
     rep = run_jobs(jobs, bases_of, out_dir, workers)
@@ -200,7 +210,7 @@ def main(argv):
     for job, r in rep.items():
         if "error" in r:
             ok_all = False
-            print(f"  {' '.join(argv_of(job, 'WORKERS'))}: PROBLEM after {r['seconds']} s: {r['error']}")
+            lines.append(f"  {' '.join(argv_of(job, 'WORKERS'))}: PROBLEM after {r['seconds']} s: {r['error']}")
             continue
         pn = part_name(job)
         ref = full_size_keys(pn)
@@ -209,22 +219,23 @@ def main(argv):
         ok_all &= ok
         keys = (f"record and row keys equal to those of {FULL_SIZE[pn][0]} and {FULL_SIZE[pn][1]}: {same}"
                 if ref is not None else "no full-size record of this part made yet")
-        print(f"  {' '.join(argv_of(job, 'WORKERS'))}: {'ran' if ok else 'PROBLEM'} in {r['seconds']} s; "
-              f"{r['rows']} rows, on its panels' nodes once: {r['on nodes']}; header fields present: "
-              f"{r['header fields']}; {keys}; {r['lines printed']} driver lines")
-    print(f"files written: {len(files_written(out_dir))}: {' '.join(files_written(out_dir))}")
+        lines.append(f"  {' '.join(argv_of(job, 'WORKERS'))}: {'ran' if ok else 'PROBLEM'} in {r['seconds']} s; "
+                     f"{r['rows']} rows, on its panels' nodes once: {r['on nodes']}; header fields present: "
+                     f"{r['header fields']}; {keys}; {r['lines printed']} driver lines")
+    lines.append(f"files written: {len(files_written(out_dir))}: {' '.join(files_written(out_dir))}")
     s = sums(out_dir)
     for key, v in s.items():
         ok_all &= v is True
-        print(f"  sum {key}: records composed and check_inputs passed: {v}")
+        lines.append(f"  sum {key}: records composed and check_inputs passed: {v}")
     try:
         n_sums, u_names, g_names = value_runs(out_dir)
-        print(f"value() ran on these records (zero constants; nothing of it printed): {n_sums} sums, u terms "
-              f"{', '.join(u_names)}; guards {', '.join(g_names)}")
+        lines.append(f"value() ran on these records (zero constants; nothing of it printed): {n_sums} sums, u terms "
+                     f"{', '.join(u_names)}; guards {', '.join(g_names)}")
     except Exception as e:              # noqa: BLE001
         ok_all = False
-        print(f"value() failed: {type(e).__name__}: {e}")
-    print(f"all {len(jobs)} commands ran and every sum composed: {ok_all} ({round(time.time() - t0)} s in all)")
+        lines.append(f"value() failed: {type(e).__name__}: {e}")
+    lines.append(verdict(len(jobs), ok_all, time.time() - t0))
+    print("\n".join(lines), flush=True)
     return ok_all
 
 

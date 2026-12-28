@@ -77,3 +77,42 @@ def test_two_jobs_run_on_their_own_sets_samples(tmp_path):
         assert r["rows"] == 36 and r["on nodes"] and r["header fields"]
     assert rep[("QL4", "pwf", None)]["keys"] == D.full_size_keys("pwf")
     assert D.full_size_keys("verS") is None
+
+
+def test_verdict_line_ends_in_the_verdict():
+    """W3c run 143 (NOTES.md section 162): W3c4's Do line stops the Spark "if its last line does not end in True"; up
+    to run 142 the line ended in its seconds, so it never did."""
+    assert D.verdict(25, True, 281.4) == "all 25 commands ran and every sum composed (281 s in all): True"
+    assert D.verdict(25, False, 3).endswith("): False")
+
+
+def _stubs(monkeypatch, sums):
+    monkeypatch.setattr(D, "samples", lambda: ({}, {"C4": {"S": (3, 0, 10)}}))
+    monkeypatch.setattr(H, "jobs", lambda: [("C4", "ver", "S")])
+    monkeypatch.setattr(D, "run_jobs", lambda jobs, b, out, w: {
+        jobs[0]: {"seconds": 1, "rows": 36, "on nodes": True, "header fields": True, "keys": None,
+                  "lines printed": 3}})
+    monkeypatch.setattr(D, "full_size_keys", lambda part: None)
+    monkeypatch.setattr(D, "sums", lambda out: dict(sums))
+    monkeypatch.setattr(D, "value_runs", lambda out: (1, ["u_BC"], ["g1"]))
+
+
+def test_main_prints_its_lines_at_the_end_the_verdict_last(monkeypatch, capsys):
+    """main() on stubs (no job runs): its last line ends in True when all passed and in False when a sum failed; a run
+    stopped before its end prints nothing, so no earlier line ending in True (a sum's) can be read as the verdict."""
+    _stubs(monkeypatch, {"C4": True})
+    assert D.main(["2"]) is True
+    out = capsys.readouterr().out.splitlines()
+    assert out[-1].startswith("all 1 commands ran and every sum composed (") and out[-1].endswith("): True")
+    assert out[-3].endswith("check_inputs passed: True")
+    _stubs(monkeypatch, {"C4": "KeyError: 'S'"})
+    assert D.main(["2"]) is False
+    assert capsys.readouterr().out.splitlines()[-1].endswith("): False")
+    _stubs(monkeypatch, {"C4": True})
+
+    def stop(out):
+        raise KeyboardInterrupt
+    monkeypatch.setattr(D, "value_runs", stop)
+    with pytest.raises(KeyboardInterrupt):
+        D.main(["2"])
+    assert capsys.readouterr().out == ""

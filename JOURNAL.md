@@ -7280,3 +7280,24 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - No new claim.
 - Next: as in this run's first entry.
 - Status: in progress
+
+## 2026-12-28 14:13 UTC — W3c Blind check of W3 (run 143)
+- Did: Run 143 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI has no failure to fix: its last finished full run (on f6bb70d, run 141's code) passed, and the run on run 142's code was still going.
+  - **Blind to the lead this run.** My first command again listed recent commits before the helper script (the usual slip); it showed only W3c's own commits. One more slip: a search for a file name ran over all test files, the lead's too. It matched only W3c's own files, so nothing of the lead's was shown. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - The DGX Spark jobs (W3c2, W3c3, W3c4) have still not run, and none fits this sandbox. Their instructions allow "Python 3.12 or later". Python 3.14 changed how Linux starts the worker processes these jobs use. Before, each worker was a copy of the main process, with everything already built. Now, by default, a worker starts almost empty. No run had tried any Spark command under a Python newer than 3.12.
+  - New script `helium/checks/w3c/start_method.py`. It runs the Spark's five "before the jobs" commands under the real Python 3.14 and 3.15, with the pinned packages: two pre-checks, and three dry runs that run every Spark job's code on small samples. It records how each group of worker processes is started, and prints only yes/no answers, counts, times and names (NOTES.md section 162).
+- Found:
+  - **A bug in the Spark's stop test.** W3c4's instructions say to stop "if the dry run's last line does not end in True". But that line ended in the time taken, like "...: True (281 s in all)". So the Spark would have stopped there every time, even when everything passed.
+  - **Fixed in the script, not the instructions.** The last line now ends in its verdict: "... (281 s in all): True". The script also prints all its lines at the very end, so a run killed halfway cannot leave an earlier line ending in "True" that looks like a pass. W3c3's dry run now does the same; W3c2's already did.
+  - **Python 3.14 and 3.15 are fine.** Under both, all five commands ran and passed their instructions' tests. All 91 groups of workers started as copies, because the code asks for that by name. So the Spark can use any Python from 3.12 to 3.15.
+  - My predictions, written before the first run: 4 of 4 right.
+  - Tests: 8 new ones (5 in a new file, 3 added to two others). The three files pass in full, slow tests included (21 tests, about a minute). The fast set passed (1 908 passed, 6 skipped, in three parts of 10 to 14 minutes), from a copy made before any change and without the lead's tests.
+  - No new claim: no value.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **The DGX Spark:** W3c4 (the pre-check, then the dry run, then the jobs; `w3c4_left.py` gives the list), then W3c2 (its dry run first, then the jobs, then `parts` before the joins). W3c3 is optional (its pre-check, then its dry run, then the jobs). Any Python from 3.12 to 3.15 will do.
+  - Then blind W3c runs apply the rules once each, and then the comparison, as in run 125's entry.
+  - **Owner, a decision** (asked since run 110): pause W3c until the Spark has run? Until then its runs can do almost nothing. To pause, either add `paused` to W3c's heading or set its status to `blocked (until W3c2 and W3c4 are done on the DGX Spark)`. Undo it right after the Spark's commits, so that those are the last five commits a resumed W3c run sees, not W3b's.
+  - **Owner, a request repeated from runs 86 and 98 to 142:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`; never `grep` that file or `tail` the journal" into the prompt of W3c's runs, and "do not run `tools/agent_preflight.py`".
+  - W3c stays the next eligible task (it stays `in progress`).
+- Status: in progress

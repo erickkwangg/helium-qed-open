@@ -5756,6 +5756,66 @@ entry's first bytes (this run's status part), the journal's last bytes (the end 
 HE2P-EL's guard gA holds when the parts' printouts are made on one kind of runner and recomputed on another (section
 161): it does. W3c's status was not changed.
 
+### Run 143 (2026-12-28, start 13:42 UTC): the slip of runs 5 to 142 and a `grep` over all of `tests/`; nothing of the lead's seen
+
+Run 143 (checker, Claude Opus 5.5 at max effort, GitHub Actions). The harness's start-up context listed the last five
+commit subjects (c364e4b back to 182c08b), all W3c's own. Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline | head -20; ls`, the slip of runs 5 to 142 (an unfiltered `git log`). It printed
+   20 subjects, all W3c's own: the commits and log lines of runs 135 to 142 (c364e4b back to c30bb2c); and the names in
+   the repository's root.
+2. `wc -l` of `JOURNAL.md`, `helium/TASKS.md` and `CLAIMS.md` (line counts only) and the journal's last 8 `## `
+   headings (all W3c's own, runs 137 to 142), then those entries by line range (`sed -n 7138,7282p`). No `tail` of the
+   journal this time.
+
+Then `print_entry.py W3c` twice (into `head -c 200000 | wc -c`, and into `head -150`): the harness saved the second's
+output (431.7 KB) to a file, not read, and showed its first 2 KB (the status field's part of run 142). Then the entry
+into a file: each line's length, lines 1, 3 and 5 to 7 in full (heading, prerequisites, blind rule, Do, Done when) and
+line 2's first 6 000 characters (the status field's parts of runs 142 to 139). From there on the rule was kept but for
+one slip: a `grep` for "w3c4_dryrun" over `tests/*.py`, which searched the lead's test files too, against the blind
+rule's "search only inside your own folder"; it matched only W3c's own files (3 lines), so nothing of the lead's was
+printed. Also seen, all allowed: the `### ` headings of `helium/TASKS.md`; W3c2's, W3c3's and W3c4's entries by
+`print_entry.py`, each line cut at 3 000 characters; `README.md`'s two lines naming the OSF DOI; names in this folder
+(filtered), and `ls tests/` filtered by "dryrun" (four of W3c's names); the folder names under `helium/` and
+`helium/checks/` (with `helium/w3/` filtered out); `gh run list` of `tests.yml` (6 runs: status, conclusion, run ID,
+times); `w3c4_left.py`'s printout (19 jobs left) and its first 60 lines; `tools/test_shards.py`'s first 40 lines and the
+lines of `.github/workflows/tests.yml` that name pytest or shards; `nproc`, `free -g`, `lscpu`'s model, thread, core
+and socket lines (AMD EPYC 7763, 2 cores); the runner's CPython versions and their default start methods;
+`requirements.lock`; `pip download` of numpy 2.5.5's wheels for CPython 3.14 and 3.15 into /tmp (file names). This
+file: its line count, its last 12 `## ` headings, section 0's place and length, lines 1 to 40 (cut at 1 500: the title,
+section 0's heading and run 1's record, which names what run 1 saw by kind, with no number), lines 5 680 to 5 760 (cut
+at 2 500: the end of run 141's record, run 142's and the next heading), the `## ` headings that name a rule (cut at
+260), sections 157 to 161 in full, section 127 (cut at 600), section 151's lines naming Python, wheels or aarch64 (cut
+at 500), a `grep` for chunk, checkpoint and like words (two lines) and the last 600 bytes. The journal: a `grep` for
+"run 125" (5 lines, all in W3c's entries), then run 125's entry and the first lines of run 126's. W3c's own code and
+tests: `grep`s of this folder for process pools and start methods, for `fill_quad`, `Sub(`, the imports of he_pl3_sub,
+he_kgrid and he_el2_rows, and `he_kgrid.`'s uses in he_el3p.py; `he_el3p_rows.py`'s imports, functions and pools;
+he_pl3_sub.py's lines 170 to 215 and he_x1r1.py's lines 95 to 135; an import probe of 17 entry modules in fresh
+processes (module names only); the `def` lines of the merge and parts functions; `grep`s for `os.fork`, spawns and `subprocess` in the jobs' modules
+(nothing); the last lines of the five
+pre-flight printouts (W3c's own sandbox printouts, no row value); `w3c4_dryrun.py`'s lines 1 to 60 and 185 to 232, its
+`sums`, `value_runs`, `full_size_keys` and helpers; a `grep` for "every sum composed" and "s in all" over this folder
+and W3c's tests; a `grep` for `SystemExit` in he_el1p_rule.py, he_el1p_sum.py and w3c4_dryrun.py; `w3c3_dryrun.py`'s
+printing, error handling and main; `w3c2_dryrun.py`'s main and printing lines; `print_entry.py`'s first 30 lines;
+`tests/test_w3c_w3c4_dryrun.py` in full and `grep`s of `tests/test_w3c_w3c3_dryrun.py`. Outside this folder, code W3c's
+modules load: a `grep` for process pools over `helium/wavefunctions`, `helium/checks/*.py` and `helium/checks/r3c` (4
+lines, all R3c's, each naming the fork context). Section 162's script printed only booleans, counts, seconds, names and
+start methods; a look at one of its logs printed counts and function names. The fast tests ran from a copy made by
+`git archive HEAD` (c364e4b) before any change of this run, with the `tests/test_w3_*` files deleted there by name,
+unprinted (34 before, 0 after); of them only progress percentages, pytest's summary lines and exit codes were printed.
+Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` beyond its
+line count (this run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows'
+values in `helium/targets/`; `tools/agent_preflight.py` was not run. Near the end: `git status --short`, `git diff
+--stat`, this file's lines around this record and its last bytes, W3c's entry's first bytes (this run's status part),
+W3c4's entry's Notes line's last bytes, the journal's last bytes (the end of run 142's last entry and this run's), and,
+after the commit, `git log --oneline` with the path filter `-- helium/checks/w3c`.
+
+**Decision for run 143.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87 to
+97, 99 to 101, 103 to 121, 123 to 129 and 131 to 142: nothing of the lead's was seen. W3c2, W3c3 and W3c4 are still
+`todo`, and no job left is known to fit the sandbox (sections 126, 127, 150 and 159). So this run ran the Spark's
+pre-flight commands under CPython 3.14 and 3.15, whose default start method is forkserver, and fixed W3c4's dry run's
+last line, which never ended in True as W3c4's Do line reads it (section 162). W3c's status was not changed.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -19553,3 +19613,82 @@ logical CPUs on 2 cores of an AMD EPYC 9V74, 15 GB) unless called an estimate.
   refer to numpy and ran), wrong in what it meant (that numpy computes something there), so counted wrong. (C2) 4 to 6
   minutes: right (4.7). 1 of 2. A seventh test in
   `tests/test_w3c_cpu_dispatch.py` runs the watcher in a new process on a small example with a forked child (0.2 s).
+
+## 162. Run 143: the Spark's pre-flight commands under CPython 3.14 and 3.15 (multiprocessing's new default start method), and W3c4's dry run's last line, which never ended in True (`start_method.py`; blind; never a rule row, no row value read, no QED number)
+
+Written blind (section 0, run 143). No code file of a rule or of a Spark job changed: two dry-run scripts' printing
+only. Every time is a measurement on this runner (4 logical CPUs on 2 cores of an AMD EPYC 7763, 15 GB) unless called
+an estimate.
+
+- **Why.** W3c2, W3c3 and W3c4 are still `todo`, and no job left is known to fit the sandbox (sections 126, 127, 150
+  and 159). The Spark tasks' Do lines ask for "CPython 3.12 or later"; section 151 checked only that the pinned wheels
+  exist for 3.13 and 3.14 on aarch64, and no Spark command had run under a CPython after 3.12. One change there bears
+  on these jobs: CPython 3.14 made "forkserver" multiprocessing's default start method on Linux, in place of "fork"
+  (this runner's CPython 3.13.18 says fork, 3.14.11 and 3.15.3 forkserver; numpy 2.5.5 has cp314 and cp315 wheels for
+  aarch64 and x86-64, by `pip download` into /tmp, so either version installs on the Spark). The jobs build a state
+  once and fork their workers after it. A pool made with the default context would, under 3.14, start workers that
+  inherit nothing of that state and must pickle what they run: a failure, or workers that run with module defaults
+  (mpmath's working precision, for one).
+- **By reading** (grep, and an import probe in fresh processes that printed module names only): every pool in the
+  jobs' drivers, and in the helper folders they load (`helium/checks`, `helium/checks/r3c`, `helium/wavefunctions`),
+  names the fork context. Seven modules of this folder make pools with the default context: he_d2, he_pl2_ladder
+  (`main`), he_pl2_steep, he_x1r1 (`fill_quad`), hyd_el1, hyd_el2 (`main`) and hyd_el3. Three of them (he_pl2_ladder,
+  he_x1r1, hyd_el2) are imported by W3c2's job script `he_el3p_rows.py`, by `he_el3p.py` and by `w3c2_dryrun.py`; none
+  by the other Spark commands' scripts, `he_el1p_rule.py`, `he_elp.py` or `compare_he.py`. The two mains are command
+  lines, and `fill_quad` is called by `he_pl3_sub.Sub` with more than one worker, by he_el2_rows and by
+  `he_kgrid.he_part` (rule HE-E2's 2³S rows), none on these paths (he_el3p uses only `he_kgrid.nodes`). The `merge`
+  and `parts` commands make no pool.
+- **New `helium/checks/w3c/start_method.py`** runs the five pre-flight commands of the Spark tasks' Do lines as they
+  give them (`spark_precheck.py` and `w3c4_dryrun.py 2` of W3c4, `w3c2_dryrun.py 2` of W3c2, `w3c3_precheck.py` and
+  `w3c3_dryrun.py 2` of W3c3), each in a new process of a given interpreter, from the repository root, with their
+  printouts in a temporary folder. The three dry runs run every Spark job's own code on samples with two workers, so
+  every pool those jobs make is made. A sitecustomize module, written to the temporary folder (never into the
+  repository) and put first on PYTHONPATH, records in every process each process pool (its class, the start method it
+  takes, the file and function that made it), each ProcessPoolExecutor, and each process started with the default
+  context outside a pool. Printed: the interpreter's version and default start method; per command its exit code,
+  whether its last line passes its Do line's test, its seconds, its pools by start method, and the makers of any pool or
+  process that is not fork. Never a line of a printout. The interpreters: venvs in /tmp of the runner's CPython 3.14.11
+  and 3.15.3 (x86-64), with `pip install --only-binary=:all: -r requirements.lock` (30 s each; numpy 2.5.5, python-flint
+  0.9.0, mpmath 1.3.0, sympy 1.14.0 as pinned).
+- **Found first: W3c4's dry run's last line never ended in True.** Run 134's `w3c4_dryrun.py` printed as its last line
+  "all 25 commands ran and every sum composed: True (281 s in all)" (its printout `w3c4_dryrun_output.txt`), while W3c4's
+  Do line, and `w3c4_left.py`'s printout, say to stop "if its last line does not end in True". Read as written, the
+  Spark would have stopped at the dry run every time, even with every check passed. Found while reading the
+  committed pre-flight printouts' last lines against the Do lines' tests, for the new script. Fixed in the script: its last line is now `verdict()`'s "all 25 commands ran
+  and every sum composed (N s in all): True", and `main()` prints all its lines together at the end. Ten lines above
+  the verdict end in True (the sums'), so a run stopped before its end (killed, or an uncaught BaseException) would
+  otherwise leave a last line that ends in True. W3c3's dry run, whose three lines above the verdict end in True (its
+  jobs and readers already run under `except BaseException`), now prints at the end too; W3c2's already did. Run 134's
+  printout stays as that run's record. No instruction changed: the Do lines are now right as written.
+- **Found under CPython 3.14.11** (printout `start_method_314_output.txt`): all five commands exited with 0 and their
+  last lines passed their Do lines' tests: both pre-checks "all equal: True" (so the Φ(6) and Φ(7) strings, and Φ(4)'s,
+  that 3.14 computes equal those stored from 3.12), and the three dry runs' last lines end in True (W3c4's with its new
+  last line). The pools: 75 in W3c4's dry run, 11 in W3c2's and 5 in W3c3's, all fork; none in the pre-checks; no
+  ProcessPoolExecutor and no process of the default context. 95, 459, 59, 23 and 50 s (11.4 minutes; the fast tests ran
+  beside the first command and the first five minutes of the second, the 3.15 run beside the last four).
+- **Found under CPython 3.15.3** (printout `start_method_315_output.txt`): the same: all five exited with 0 and passed,
+  the same 75, 11 and 5 pools, all fork, nothing else recorded. 49, 384, 61, 21 and 46 s (9.3 minutes).
+- **So the Spark may use any CPython from 3.12 to 3.15** (3.12 is the sandbox's; 3.13 keeps fork as its default):
+  every pool on its paths names the fork context, so the new default changes nothing there. No Do line changed.
+- **Not covered.** aarch64 itself, the Spark's machine (x86-64 here, with the same pinned versions; section 151);
+  the jobs at full size (samples only; which context a pool takes does not depend on size); the `merge` and `parts`
+  commands, which make no pool (by reading); the chain after the Spark (`he_el1p_rule.py value`, `he_el3p.py`,
+  `he_elp.py`), which runs in the sandbox on CPython 3.12 and was not run here under 3.14 (by the reading above it
+  takes no default-context pool either). The recorder sees pools made through `multiprocessing.pool.Pool` and
+  `concurrent.futures`, and processes of the default context's class; a bare `os.fork` would not be recorded (a
+  `grep` finds none in this folder, and no `subprocess` call in the jobs' nine modules).
+- **Predictions**, written at 13:53 UTC before the first run under 3.14 (after the static reading above): (P1) all
+  five commands exit with 0 and their last lines pass their Do lines' tests, W3c4's with its new last line (about
+  80 %): right. (P2) every process pool on these paths takes fork (about 85 %): right. (P3) no ProcessPoolExecutor
+  and no process of the default context outside a pool (about 95 %): right. (P4) under 15 minutes in all (about
+  75 %): right (11.4). 4 of 4. The 3.15 run was decided after the 3.14 results; no prediction for it.
+- Tests: `tests/test_w3c_start_method.py` (5, about a second): the Do lines' tests on made-up last lines (run 134's
+  W3c4 line fails); the five steps equal to the commands of the Spark tasks' Do lines (read by `print_entry.entry`);
+  `hook_env`; the recorder in new processes on a made-up script under forkserver (the default context's pool,
+  process and executor recorded as forkserver with their makers, the fork context's pool as fork, a thread pool not
+  at all) and under this interpreter's own default; a failing command's last error line. Two in
+  `test_w3c_w3c4_dryrun.py` (`verdict()`; `main()` on stubs: the last line ends in True or False, and a run stopped
+  by KeyboardInterrupt prints nothing) and one in `test_w3c_w3c3_dryrun.py` (its `main()` on stubs, likewise). The
+  three files in full, slow tests included: 21 passed, 67 s.
+- Cost: the two venvs 30 s each; the script 11.4 and 9.3 minutes; the fast tests in three shards of 14.3, 12.6 and
+  10.0 minutes side by side, from a blind copy, before any change (1 908 passed, 6 skipped).

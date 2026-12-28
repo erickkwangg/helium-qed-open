@@ -280,7 +280,12 @@ def dry_run(workers="2", ladders=LADDERS, build=True, readers=READERS, out=print
 
 
 def main(argv):
-    return 0 if dry_run(argv[0] if argv else "2", out=lambda line: print(line, flush=True)) else 1
+    """The printout's lines together at the end (W3c run 143, NOTES.md section 162): W3c3's Do line stops unless the
+    last line ends in True, and three earlier lines end in True, so a run stopped before its end leaves no line."""
+    lines = []
+    ok = dry_run(argv[0] if argv else "2", out=lines.append)
+    print("\n".join(lines), flush=True)
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":
