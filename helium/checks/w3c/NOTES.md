@@ -5588,6 +5588,60 @@ found this CPU model 1.4 to 1.7 times slower than an EPYC 9V45). So this run ran
 picker check with the status `blocked` and with what the chain would take instead of W3c, and estimated the Spark's
 compute left (section 158). W3c's status was not changed.
 
+### Run 140 (2026-12-28, start 12:17 UTC): the slip of runs 5 to 139 and run 126's `tail`; nothing of the lead's seen
+
+Run 140 (checker, Claude Opus 5.5 at max effort, GitHub Actions). Its first commands came before `print_entry.py`:
+
+1. `date -u; cd … && git log --oneline | head -20 && git status | head -20`, the slip of runs 5 to 139 (an unfiltered
+   `git log`). It printed 20 subjects, all W3c's own: the commits and log lines of runs 132 to 139 (31d90db back to
+   e372ea3); the tree clean.
+2. `wc -l` of `JOURNAL.md`, `helium/TASKS.md` and `CLAIMS.md` (line counts only), then `tail -c 12000 JOURNAL.md`,
+   run 126's slip. It showed the end of run 136's entry, run 137's two entries and the entries of runs 138 and 139,
+   all W3c's own.
+3. `grep -n "^## \|^### " helium/TASKS.md | head -100`: the file's headings, the listing the blind rule allows (W3's
+   and W3b's headings among them, titles only; no line of their entries).
+
+Then `ls helium/checks/w3c/ | head -100 && print_entry.py W3c`: the harness saved its output (429.2 KB) to a file, not
+read, and showed its first 2 KB (file names of this folder). Then `print_entry.py W3c`'s byte count (437 344) and first
+6 000 bytes (the status field's parts of runs 139 to 137, cut with a BrokenPipeError); the entry into a file, each
+line's length and first 150 characters, lines 5 to 7 in full (blind rule, Do, Done when) and line 4's first 5 000
+characters (the Notes up to run 7). From there on the rule was kept. Also seen, all allowed: W3c2's, W3c3's and W3c4's
+entries by `print_entry.py` (each line's first 3 000 characters; W3c4's Notes, Do and Done when lines in full);
+`gh run list` of `tests.yml` (8 runs: status, conclusion, event, run ID and times; the titles are "tests") and `gh run
+view` of the full run on e7c0bf6 (head commit, status, jobs' names, conclusions and times; twice); `.github/workflows/
+tests.yml` in full; `tests/test_times.json`'s size, entry count and first 5 entries (file names and seconds), and its
+`git log` (two subjects, the owner's and R3 run 12's, the latter cut at 200 characters); `tools/test_shards.py` in full
+and its `git log` (one subject, the owner's); the count of test files; `nproc` (4), `free -g`, `lscpu`'s model, thread
+and core lines (AMD EPYC 9V45, 2 cores), `df` of /tmp. This file: its byte count, its last 30 and first 130 `## `
+headings (cut at 260 characters), a `grep` for run 139, lines 5 531 to 5 590 (section 0's record of run 139), sections
+157 and 158, section 150 with the first lines of section 151 (lines 18 614 to 18 740, cut at 400 characters), section
+140's set table and its record of the job `ver C4 Pe` (by a `grep` of its lines for job words, then its lines 43 to 60
+and 145 to 162 of that range), a `grep` for "EPYC" (cut at 330 characters), lines 18 326 to 18 335 and 18 348 to 18
+356, the `### Run 124` heading and run 124's record filtered by a `grep` for CPU words (two lines), lines 5 583 to 5
+592, and its last 600 bytes. W3c's own code: `he_el1p_rule.py` (its `def` lines, lines 120 to 250 and 511 to 538, a
+`grep` for `G12` and `OMEGA_PHI`), `he_el1p_rows.py` (a `grep` for its imports, prints and timers, lines 196 to 232),
+`he_el1p_pver.channel` (41 lines), `w3c4_left.py` in full, a `grep` of `tests/test_w3c_w3c4_left.py` for counts and of
+`tests/test_w3c_*.py` for "19" (six lines of other W3c tests), `spark_precheck.py` lines 1 to 60 and its sandbox
+printout, the listing of `he_el1p_rule_rows/` (23 names), and `he_el1p_rule_C4_verPe_output.txt` without its row lines
+(cut at 200 characters). The last two printed W3c's own numbers, not the lead's: Φ(6)'s and Φ(7)'s first-order values
+(⟨H_B⟩, its Breit part, ⟨H4⟩ less Breit, their difference, ⟨p⁴⟩ and ⟨δ(r₁)⟩) and C4's ³Pᵉ records' c_Pe and a_Pe; no
+row of a rule was read. This run's timing script (section 159) printed only sizes and seconds. The fast tests ran from
+a copy made by `git archive HEAD` (31d90db) before any change of this run, with the `tests/test_w3_*` files deleted
+there by name, unprinted (34 before, 0 after); only progress percentages, counts of lines holding "F", pytest's summary
+lines and exit codes were printed. Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal
+entries, `CLAIMS.md` beyond its line count (this run makes no claim), W3's transcripts, the `notes` of W3's rows in
+`runs/log.jsonl`, the E_L rows' values in `helium/targets/`. Near the end: `git diff --stat`, this file's lines around
+this record and its last 300 bytes, W3c's entry's first 1 500 bytes (this run's status part), the journal's last 200
+bytes (the end of run 139's entry) and the first 400 of its last 3 000 (this run's entry), `gh run view` of CI's run on
+31d90db (head commit, status, jobs' names), and, after the commit, `git log --oneline` with the path filter `--
+helium/checks/w3c`.
+
+**Decision for run 140.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87 to
+97, 99 to 101, 103 to 121, 123 to 129 and 131 to 139: nothing of the lead's was seen. W3c2, W3c3 and W3c4 are still
+`todo`. This runner is an EPYC 9V45, the faster kind (run 139 had noted that a 7763 is 1.4 to 1.7 times slower), so
+this run timed the build of the smallest P_ver job left, `ver X4 Pe`, on samples before choosing whether to run it
+(section 159). It does not fit, so no job was run. W3c's status was not changed.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -19217,3 +19271,46 @@ Written blind (section 0, run 139). No code file of a rule or of a Spark job cha
   available, not with `fable` skipped: right. (4) run 138's lines unchanged: right. 4 of 4.
 - Cost: the script under a second; the fast tests in three shards of 13.1, 14.7 and 13.3 minutes side by side, from
   a blind copy, before any change (1 898 passed, 6 skipped).
+
+## 159. Run 140: the smallest W3c4 job left, `ver X4 Pe`, timed on samples on an EPYC 9V45: it does not fit the sandbox either (blind; no job, no row read, no QED number)
+
+Written blind (section 0, run 140). No code file changed and no job of a rule run. Every time is a measurement on this
+runner (4 logical CPUs on 2 cores of an AMD EPYC 9V45, 15 GB) unless called an estimate.
+
+- **Why.** W3c2, W3c3 and W3c4 are still `todo`. Run 139 named X4's ³Pᵉ (579 functions, 167 910 elements of H_B
+  j ≥ i, Φ(7) only) as the smallest P_ver job left, at about 27 minutes of build at run 124's measured rate (C4's ³Pᵉ,
+  149 331 elements, built in 1 422 s on 4 workers; run 124 did not record its CPU), and recalled that runs 131 and 132
+  found an EPYC 7763 1.4 to 1.7 times slower than a 9V45. Those factors were measured on P_pwf's steps, which have no
+  H_B. This runner is a 9V45, so the open question was whether the job fits here.
+- **How.** A timing script in `/tmp` (not kept) called the job's own channel step, `he_el1p_pver.channel("Pe", 4,
+  "r2xa", he_el1p_rule.pd_words(spec)["Pe"], 4, basis=sub)` (he_el1p_rows.build's first call), with `sub` every 7th
+  or every 14th function of the set's ³Pᵉ basis (`he_el1p_rule.bases`, in order), 4 workers, `OMP_NUM_THREADS=1`,
+  alone, after the fast tests. It printed only sizes and seconds. Predictions and the decision rule were written
+  before it ran: run `ver X4 Pe 4` only if X4's build, extrapolated from the samples, is at most 1 350 s.
+
+  | set | sample | functions | elements | seconds |
+  |---|---|---|---|---|
+  | X4 | every 14th | 42 | 903 | 19.1 |
+  | X4 | every 7th | 83 | 3 486 | 48.9 |
+  | C4 | every 14th | 39 | 780 | 15.6 |
+  | C4 | every 7th | 78 | 3 081 | 43.6 |
+
+- **Estimates** (the two sample sizes fitted by a fixed cost plus a cost per element): X4 8.7 s + 11.5 ms per element,
+  so a full build of about 1 950 s (32 minutes); C4 6.1 s + 12.2 ms per element, about 1 820 s (30 minutes), against
+  the 1 422 s run 124 measured for C4's full build. So either the samples overstate a full build by about 1.28 times
+  (a full build may share work among pairs that a thin sample lacks) or this runner builds H_B more slowly than run
+  124's. Either way, X4 against C4 under the same conditions is 1.07 (fit) to 1.12 (every 7th alone), so X4's build
+  here is about 1 520 to 1 590 s (25 to 26.5 minutes) if this runner builds as fast as run 124's, and about 1 950 s by
+  the fit. Φ(7), its sources and the 36 rows took 2.4 minutes for C4 in run 124. **So the job would take about 28 to
+  35 minutes here**: over the sandbox's guideline and over the limit fixed before the timing. It was not run.
+- **For later blind runs:** the 9V45's lead over a 7763 on P_pwf's steps does not carry over to the H_B build: here
+  it ran at run 124's rate or slower. Run 124's runner (CPU not recorded) is the fastest seen for this step, and even
+  at its rate the job would take about 28 minutes, at the guideline's edge. So no W3c4 job left is known to fit the
+  sandbox, and timing this one again on another runner would gain little.
+- **Predictions**, written at 12:28 UTC before the timing: (T1) C4's sample extrapolates to a full build of 900 to 1
+  500 s, and X4's to 1.05 to 1.25 times C4's: the first clause wrong (2 113 s from every 7th, 1 820 s by the fit), the
+  second right (1.12 and 1.07). (T2) each sample build under 90 s: right (48.9 s at most). So 2 of 3.
+- **CI.** Its full run on e7c0bf6 (the first commit with the tests of runs 137 and 138) passed all four shards, in
+  30.4, 29.8, 56.4 and 66.7 minutes (limit 90), so the next run has nothing to fix there.
+- Cost: the timing 2.5 minutes; the fast tests in three shards of 6.8, 7.0 and 6.4 minutes side by side, from a blind
+  copy, before any change (1 901 passed, 6 skipped).
