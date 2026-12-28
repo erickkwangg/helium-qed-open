@@ -17307,6 +17307,12 @@ runner unless called an estimate.
 - **Predictions**, written at 01:41:42 UTC after the first run started and before any of its output was read: (1) all
   six strings equal: right. (2) Φ(6) 15 to 30 s and Φ(7) 20 to 40 s, under 2 minutes in all: the total right, both
   per-Φ times wrong (14.6 s and 17.0 s). (3) the largest process under 1.5 GB: right (0.21 GB).
+- **Also checked, by reading, after the commit:** every worker pool on the jobs' paths takes the fork context by name
+  (`he_el1p_rows`, `he_el1p_pwf_rows`, `he_2p_ver`'s H_B build, `he_2p_pwf`'s q vectors, `he_el3p_rows`, `he_kgrid`;
+  22 pool lines in the import closure of `he_el1p_rule`, `he_el3p_rows` and `spark_precheck`). The eight pool lines
+  without it are in E_L2's, D₂'s and the hydrogen code, which these jobs do not run. Python 3.14 changed the default
+  start method on Linux from fork to forkserver, and `requirements.lock` does not pin Python (the sandbox has 3.12.16).
+  With fork named, a newer Python on the Spark would still let the row workers share the built matrices.
 - Not covered:
   - The Spark itself; the check is to run there first.
   - P_pwf's strings: every P_pwf record is made on the Spark, beside its own set's ³S record, so the strings
