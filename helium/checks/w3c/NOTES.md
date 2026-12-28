@@ -4908,7 +4908,8 @@ the E_L rows of `helium/targets/reference_values.yaml`.
 **Decision for run 128.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87 to
 97, 99 to 101, 103 to 121 and 123 to 127: nothing of the lead's was seen. W3c2, W3c3 and W3c4 are still `todo`, and no
 whole P_ver job fits the sandbox. Run 127's next item was the other small P_pwf jobs, made here by panel; set SC4's is
-the smallest left. So this run made `pwf SC4` with the pushed code unchanged (section 145).
+the smallest left. So this run made `pwf SC4` with the pushed code unchanged (section 145). After the push, time was
+left, so it made set SP4's panels P0 and P1 too (section 145's last bullet; the same fields read, no row value).
 
 ## 1. Sources (read in run 1 unless marked)
 
@@ -17597,3 +17598,33 @@ figure is a measurement on this runner (4 logical CPUs on 2 cores, 15.6 GB) unle
 - Not covered: the other P_pwf jobs (SP4, X4, C4, Q4, QL4 and M5) and every P_ver job but `ver C4 Pe`; the ³S
   matrices' conditioning itself; the Spark.
 - Cost: 23.1 and 17.6 minutes on 2 workers; the fast tests in two shards of 11.3 and 9.7 minutes beside the first job.
+- **After the push: set SP4's P0 and P1, and a correction.** `pwf SP4 2 P0,P1` (SP4 is C4 with ³S's partner 5/2 added,
+  steep pairs to c ≤ 2: ³S 1 178, ³Pᵉ 546, ³Dᵉ 1 550), alone, with the pushed code unchanged: 23.4 minutes (1 402.3 s;
+  build 286 s, Φ(7) 98 s, attach 292 s, 24 rows 726 s: plain nodes 39.9 to 48.6 s, the guard (a) nodes 229.7 and 246.1
+  s). The largest process 6.97 GB resident; summed PSS at most 13.28 GB; at least 1.72 GB available. Record
+  `he_el1p_rule_rows/SP4_pwf_phi7_P0P1.json`, printout `he_el1p_rule_SP4_pwf_P0P1_output.txt`. k₀ = 0.042 065 188 838
+  808 459 741, inside g4's window, 6.0 × 10⁻¹³ above SC4's. Against SC4's merged record, 11 of 15 header fields equal,
+  and the same 4 differ (`channels`, `k0`, `residue`, `limit`).
+  - **Guard (a): 2.7 × 10⁻⁴⁵ (B and A) and 6.6 × 10⁻⁴⁵ (Q) at P0's node; 5.1 to 5.4 × 10⁻⁴⁹ and 5.7 × 10⁻⁴⁷ at
+    P1's.** That is 10¹⁴ times SC4's and 10⁷ below SM4's, on a ³S basis that keeps C4's c ≤ 2. In Q, (a) × |k₀ − k|
+    is 1.1 and 0.76 × 10⁻⁴⁵ at the two nodes, so Q's again sits in the 2³S pole term; B's falls faster.
+  - **Correction.** The guard bullet above says that SM4's c ≤ 4 pairs are, by elimination, the likely cause of its
+    large guard (a), and W3c4's entry added that C4's and M5's ³S "have C4's steep pairs" and so should give guards
+    near SC4's. The first still holds for SM4 against SC4, but the reason given for C4 and M5 is wrong: SP4 has C4's
+    steep pairs and its guard (a) is 10¹⁴ times SC4's. So each of the two additions, SM4's c ≤ 4 pairs and SP4's
+    partner 5/2, raises guard (a) by many orders, while SC4's higher cap does not; the basis's size does not order
+    them (SM4 970 functions, 10⁻³⁸; SC4 1 034, 10⁻⁵⁹; SP4 1 178, 10⁻⁴⁵, at P0's node). C4's and M5's ³S lack all
+    three additions, so their guards may still be near SC4's, but that is now a guess, not a reading. All these guards
+    stay far below any digit the rule uses, and the rule tests only (e).
+  - **For W3c4.** `pwf SP4` needs only panel P2 and then the merge: `OMP_NUM_THREADS=1 python
+    helium/checks/w3c/he_el1p_rule.py pwf SP4 WORKERS P2`, then `python helium/checks/w3c/he_el1p_rule.py merge SP4 pwf
+    7`. Do not merge before P2 exists (`merge` joins whatever panel files there are). If `merge` stops on a header field
+    (P2 made on another machine), run `pwf SP4 WORKERS P0,P1` there too and merge again. A later blind W3c run may
+    instead make P2 here (about 18 minutes, an estimate from SC4's P2).
+  - **Predictions**, written at 03:58:11 UTC before the job started: (1) 20 to 26 minutes in all: right (23.4; the
+    build, Φ(7), attach, rows and guard nodes inside my ranges, the plain nodes partly over: 39.9 to 48.6 s against 38
+    to 44). (2) the largest process 6.8 to 7.8 GB, summed PSS under 14 GB, at least 1 GB available: right (6.97, 13.28
+    and 1.72 GB). (3) k₀ inside g4's window and within 10⁻¹¹ of SC4's: right (6.0 × 10⁻¹³). (4) guard (a) at SC4's
+    level, between 10⁻⁶² and 10⁻⁵⁶, because SP4 keeps c ≤ 2: wrong (10⁻⁴⁹ to 10⁻⁴⁵; the reading behind it is the one
+    corrected above). (5) 11 header fields equal to SC4's and the 4 of ³S different: right. (6) one record of 24 rows:
+    right.

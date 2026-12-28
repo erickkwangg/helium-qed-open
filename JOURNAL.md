@@ -6901,3 +6901,14 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 127:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`, and never `tail` the journal" into the prompt of W3c's runs, and "do not run `tools/agent_preflight.py`".
   - W3c stays the next eligible task (it stays `in progress`).
 - Status: in progress
+
+## 2026-12-28 04:23 UTC — W3c Blind check of W3 (run 128, after the first push)
+- Did: Still run 128, still blind. Time was left, so I made set SP4's P_pwf panels P0 and P1 here in one job, with the pushed code unchanged, after writing down what I expected. SP4's ³S basis adds one more kind of function to C4's and keeps C4's steep pairs, so it also tested my guard (a) reading.
+- Found:
+  - **The job worked:** 23.4 minutes, at most 7.0 GB in one process. SP4's P_pwf now needs only panel P2 and a merge (W3c4's Do line says how), here or on the Spark.
+  - **A correction to my first entry.** I wrote that SM4's large guard (a) likely comes from its steeper ³S functions, by elimination. That still holds against SC4. But W3c4's note then said other sets with C4's steep pairs should have small guards. That reason was wrong. SP4 has C4's steep pairs, and its guard (a) is about 10⁻⁴⁵, 10¹⁴ times SC4's. So two different kinds of added function each raise it, and the basis's size does not explain the pattern. NOTES.md section 145 and W3c4's entry now say so.
+  - These guards are still far below any digit the rule uses; the rule only prints guard (a).
+  - My predictions: 5 of 6 right. Wrong: guard (a), which I expected at SC4's level.
+  - No new claim: no row value was read and no value formed.
+- Next: as in this run's first entry, plus SP4's panel P2 (about 18 minutes here) and its merge.
+- Status: in progress
