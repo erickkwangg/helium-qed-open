@@ -1,0 +1,8 @@
+w3c3_precheck.py (W3c run 135; NOTES.md section 154): Phi's strings and the k nodes of W3c3's drows jobs, made here, against the stored records they merge into. No row value read.
+machine aarch64, Linux 7.0.0-1024-azure, Python 3.12.16, python-flint 0.9.0, mpmath 1.3.0 (backend python)
+record 4 r2x (79.8 s): E equal True, <P^2> equal True, <H_B> equal True; k nodes equal True (16); entries to fill present True
+record 4 r2xa (26.4 s): E equal True, <P^2> equal True, <H_B> equal True; k nodes equal True (16); entries to fill present True
+record 4 r2xlo (26.1 s): E equal True, <P^2> equal True, <H_B> equal True; k nodes equal True (16); entries to fill present True
+record 4 halfx (25.7 s): E equal True, <P^2> equal True, <H_B> equal True; k nodes equal True (16); entries to fill present True
+seconds in all: 158.1
+all equal: True

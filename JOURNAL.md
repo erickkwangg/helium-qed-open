@@ -7301,3 +7301,24 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 142:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`; never `grep` that file or `tail` the journal" into the prompt of W3c's runs, and "do not run `tools/agent_preflight.py`".
   - W3c stays the next eligible task (it stays `in progress`).
 - Status: in progress
+
+## 2026-12-28 14:52 UTC — W3c Blind check of W3 (run 144)
+- Did: Run 144 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI has no failure to fix: its last finished full run (on f6bb70d, run 141's code) passed.
+  - **Blind to the lead this run.** My first command again listed recent commits before the helper script (the usual slip); it showed only W3c's own commits. One more slip: a search (`grep`) of the task list, which W3c's rules forbid. It matched only W3c's own heading and status line. Nothing of W3's or W3b's was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - The DGX Spark jobs (W3c2, W3c3, W3c4) have still not run, and none fits this sandbox. The Spark has a different kind of processor (ARM, "aarch64") from this sandbox (x86-64). Some of its results will be mixed with results made here, and the rules accept a mix only if certain long numbers agree to the last digit. Nobody had checked whether the ARM builds of the project's maths libraries give the same digits (section 151 left it open).
+  - So I emulated an ARM computer on this runner, with qemu, a standard emulator from Ubuntu, and the official Python image for ARM. I installed the project's pinned libraries in their ARM builds and ran the Spark's two pre-checks there. Then new script `helium/checks/w3c/arch_check.py` ran small samples of the Spark's jobs on both kinds of processor and compared every stored field. It also tried each mix the Spark's tasks will make. It prints only yes/no answers, counts and names (NOTES.md section 163).
+- Found:
+  - **Both pre-checks pass on ARM.** Every string they compare equals the one stored from this sandbox, and their printouts are identical line for line, apart from times.
+  - **Every field agrees.** On samples of W3c4's jobs (set C4) and of all W3c2's jobs, all 906 and 3 799 stored fields came out identical on ARM and on x86-64, not only the strings the rules compare. A second ARM model, with the short vector registers of the Spark's processor, gave the same for set C4. Every mix the Spark's tasks will make was accepted.
+  - So the Spark's pre-checks should pass, and its results should not depend on which machine made them. Not covered: the Spark's own processor (emulated, not the real chip) and the jobs at full size.
+  - My predictions, written before the first run: 4 of 4 right.
+  - Tests: 7 new ones (one slow, about 30 s), all pass. The fast set passed (1 916 passed, 6 skipped, in three parts of about 19 minutes, beside the emulation), from a copy made before any change and without the lead's tests. Again after the change: 1 922 passed, 6 skipped.
+  - No new claim: no value.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **The DGX Spark:** W3c4 (the pre-check, then the dry run, then the jobs; `w3c4_left.py` gives the list), then W3c2 (its dry run first, then the jobs, then `parts` before the joins). W3c3 is optional (its pre-check, then its dry run, then the jobs). Any Python from 3.12 to 3.15 will do.
+  - Then blind W3c runs apply the rules once each, and then the comparison, as in run 125's entry.
+  - **Owner, a decision** (asked since run 110): pause W3c until the Spark has run? Until then its runs can do almost nothing. To pause, either add `paused` to W3c's heading or set its status to `blocked (until W3c2 and W3c4 are done on the DGX Spark)`. Undo it right after the Spark's commits, so that those are the last five commits a resumed W3c run sees, not W3b's.
+  - **Owner, a request repeated from runs 86 and 98 to 143:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`; never `grep` that file or `tail` the journal" into the prompt of W3c's runs, and "do not run `tools/agent_preflight.py`".
+  - W3c stays the next eligible task (it stays `in progress`).
+- Status: in progress

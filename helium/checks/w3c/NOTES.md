@@ -5822,6 +5822,67 @@ commit, `git log --oneline` with the path filter `-- helium/checks/w3c` and the 
 pre-flight commands under CPython 3.14 and 3.15, whose default start method is forkserver, and fixed W3c4's dry run's
 last line, which never ended in True as W3c4's Do line reads it (section 162). W3c's status was not changed.
 
+### Run 144 (2026-12-28, start 14:18 UTC): the slip of runs 5 to 143 and a `grep` of the task list; nothing of the lead's seen
+
+Run 144 (checker, Claude Opus 5.5 at max effort, GitHub Actions). The harness's start-up context listed the last five
+commit subjects (65ac703 back to 69db25f), all W3c's own. Its first commands came before `print_entry.py`:
+
+1. `date -u; cd …; git log --oneline | head -20; ls`, the slip of runs 5 to 143 (an unfiltered `git log`). It printed
+   20 subjects, all W3c's own: the commits and log lines of runs 136 to 143 (65ac703 back to db935dd); and the names in
+   the repository's root.
+2. `wc -l` of `JOURNAL.md`, `helium/TASKS.md`, `CLAIMS.md`, `PREREGISTRATION.md`, `DEVIATIONS.md` and `README.md`
+   (line counts only) and the journal's last 15 `## ` headings (all W3c's own, runs 133 to 143), then the entries of
+   runs 136 to 143 by line range (`sed -n 7116,7303p`; the harness saved the output to a file, then read in full; all
+   W3c's own).
+
+Then `ls` of this folder (cut at 100 names), `print_entry.py W3c` into `head -c 200000 | wc -c` (a count), and the entry
+into a file: each line's length, the lines under 2 000 characters in full (heading, prerequisites, blind rule, Do, Done
+when), and the first 3 000 characters of line 2 (the status field: run 143's part and the start of run 142's) and of
+line 4 (the Notes field: runs 1 to 4's notes on their breaches, which name what was seen by kind, with no number). From
+there on the rule was kept but for one slip: a `grep -n` of `helium/TASKS.md` for two anchored patterns (`^### W3c ` and
+`^- Status: in progress (run 143`), cut at 80 characters, against run 2's "never `grep` this file"; it matched only
+W3c's heading and the start of W3c's own status line, so nothing of the lead's was printed. Also seen, all allowed:
+`print_entry.py`'s source; W3c2's, W3c3's and W3c4's entries by `print_entry.py`, in full. This file: its line and byte
+counts, its last 30 `## ` headings, section 0's place and length, the first 160 characters of section 0's last 30 lines,
+the line numbers of runs 140 to 143's records and decisions, lines 5 753 to 5 795 and 5 819 to 5 828 (run 142's
+decision, run 143's record and decision, the next heading; cut at 120 to 200), a `grep` for "qemu" and "emulat"
+(nothing), section 151 (cut at 2 500) and section 162 in full. W3c's own code and records: `spark_precheck.py` in full,
+`w3c3_precheck.py`'s first 40 lines, both pre-checks' sandbox printouts (cut at 300); `he_el1p_pver.py`'s imports, file
+writes and `phi`; `w3c2_dryrun.py`'s lines 1 to 60 and 142 to 260 with `part_files` and `patched`; `he_el3p_rows.py`'s
+lines 40 to 175; the keys and value types of `he_el3p_rows/r2_w7_even_P1.json` (no value); the `def` lines of
+`w3c3_dryrun.py` and `w3c4_dryrun.py`, and the latter's lines 41 to 135 and 185 to 243; the HEADER lines of
+`he_el1p_rows.py` and `he_el1p_pwf_rows.py`; `he_el1p_sum.py`'s `check_inputs` and constants; `he_el1p_rule.py`'s
+`jobs`, `load` and `records_of`; `w3c4_left.py`'s lines naming printouts; `tests/test_w3c_cpu_dispatch.py`'s first 30
+lines; `grep`s of W3c's two pre-check test files and `grep -l` over `tests/test_w3c_*.py` for printout names and folder
+listings (nothing); `ls tests/ | grep -c '^test_w3c_'` (a count). Elsewhere: `requirements.lock`;
+`tools/test_shards.py`'s first 40 lines and the lines of `.github/workflows/tests.yml` that name pytest or shards. The
+runner and the emulation: docker's and qemu's versions, binfmt's entries, sudo, `nproc`, `free -g`, `lscpu`'s model,
+thread, core and socket lines, `df`, `lsb_release`, apt's logs and `apt-cache policy` for the qemu packages; in the
+container the Python and glibc versions, `pip list`, the installed wheels' tags, numpy's CPU features and the SVE vector
+length. Section 163's printouts (pre-checks, sample runs and comparisons: booleans, counts, seconds and names; the
+pre-check printouts also hold `dp.first`'s lines of W3c's own Φ, which `spark_precheck_sandbox_output.txt` already
+holds), and the names of the sample records' keys that look like times (77 keys counted). The fast tests ran from a copy
+made by `git archive HEAD` (65ac703) before any change of this run, with the `tests/test_w3_*` files deleted there by
+name, unprinted (34 before, 0 after); of them only progress dots, pytest's summary lines and exit codes were printed.
+Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries, `CLAIMS.md` beyond its line
+count (this run makes no claim), W3's transcripts, the `notes` of W3's rows in `runs/log.jsonl`, the E_L rows' values in
+`helium/targets/`; `tools/agent_preflight.py` was not run. Near the end: `git status --short` and `git diff --stat`; the
+task-list edit's printout (line counts, a boolean and the four lines' growth), the first 400 characters of W3c's status
+line by `print_entry.py` (this run's part) and the last 400 of W3c4's Notes line (this run's sentence); the line numbers
+of this record's heading, section 1's and section 163's (a `grep -n` of this file); the journal's last 300 bytes (this
+run's entry); the key lines of `arch_check_output.txt` (a `grep`); `py_compile` and an `awk` for lines over 120
+characters on the new files; a `grep -c` for row keys and a `grep` for long decimals in `arch_check_output.txt` (0 and
+nothing); `docker ps -a` (nothing); `git check-ignore` for the run summary's path; the fast set again from a blind copy
+of the commit, made the same way (34 test files deleted by name, 0 left; only counts of progress characters, summary
+lines and exit codes printed); and, after the commit, `git log --oneline` with the path filter `-- helium/checks/w3c`
+and the push's output.
+
+**Decision for run 144.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87 to
+97, 99 to 101, 103 to 121, 123 to 129 and 131 to 143: nothing of the lead's was seen. W3c2, W3c3 and W3c4 are still
+`todo`, and no job left is known to fit the sandbox (sections 126, 127, 150 and 159). So this run ran the Spark's two
+pre-checks and samples of its jobs under qemu's emulation of aarch64 with the pinned aarch64 wheels, and compared
+every stored field with x86-64's (section 163). W3c's status was not changed.
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -19698,3 +19759,97 @@ an estimate.
   three files in full, slow tests included: 21 passed, 67 s.
 - Cost: the two venvs 30 s each; the script 11.4 and 9.3 minutes; the fast tests in three shards of 14.3, 12.6 and
   10.0 minutes side by side, from a blind copy, before any change (1 908 passed, 6 skipped).
+
+## 163. Run 144: the pinned wheels' aarch64 builds under qemu's emulation: both pre-checks, and the Spark jobs' records on samples against x86-64's at every field, with the mixes the Spark's tasks will make (`arch_check.py`; blind; never a rule row, no row value read, no QED number)
+
+Written blind (section 0, run 144). No code file of a rule or of a Spark job changed. Every time is a measurement on
+this runner (4 logical CPUs on 2 cores of an AMD EPYC 9V45, 15 GB), most of them beside other jobs, unless called an
+estimate.
+
+- **Why.** W3c2, W3c3 and W3c4 are still `todo`, and no job left is known to fit the sandbox (sections 126, 127, 150
+  and 159). Section 151 left one question open: whether the pinned wheels' aarch64 builds (the Spark's) give the same
+  digits as the x86-64 builds here. It matters where the Spark's tasks mix records of the two machines, each mix
+  guarded by an exact comparison of strings:
+  1. W3c4: set C4's ³Pᵉ records and the P_pwf records of SM4, SC4, SP4, X4 and C4 were made here; their other records
+     are to be made on the Spark. `he_el1p_sum.check_inputs` refuses a sum unless the P_ver records' "E" and "<P^2>"
+     are equal and P_pwf's "A1 direct" P2 equals P_ver's "<P^2>". The pre-check `spark_precheck.py` compares Φ(6)'s
+     and Φ(7)'s strings; if it fails on the Spark, six jobs made here must be made again there.
+  2. W3c2: r2_w7's even P1 was made here (run 110), its P0,P2 is to be made on the Spark; `w3c2_dryrun.py parts`
+     compares the part files' header fields (E and N to 60 digits, the A3_N part, the poles), and if they differ the
+     Spark makes P1 again (40 minutes here with one worker).
+  3. W3c3: its `drows` jobs merge a ³Dᵉ entry into four records made here; `w3c3_precheck.py` compares the strings,
+     and if they differ the jobs are not run.
+  Each pre-check runs on the Spark first, so a failure there would cost no wrong number, only Spark time and another
+  round of W3c runs. No run had executed aarch64 code.
+- **How.** qemu-user 10.2.1 (Ubuntu 26.04's `qemu-user-binfmt` 1:10.2.1+ds-1ubuntu3.4, installed with apt from
+  Ubuntu's archive on this runner; `qemu-user-static` is only a virtual package there), which registers an aarch64
+  binfmt handler (flags POF), so docker runs arm64 images under emulation. The image: python:3.12-slim (index digest
+  sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76), arm64: CPython 3.12.16 aarch64 on Debian
+  13's glibc 2.41. In it, a venv under /tmp on the host, filled by `pip install -r requirements.lock` (88 s; no
+  compiler): python-flint 0.9.0's `cp310-abi3-manylinux_2_27_aarch64.manylinux_2_28_aarch64` wheel (FLINT 3.6.0),
+  numpy 2.5.5's `cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64` wheel, the rest pure Python, mpmath with
+  its python backend: the wheels section 151 named. The repository: a copy of HEAD (65ac703) made by `git archive`
+  under /tmp, with this run's script copied in. qemu translates the aarch64 instructions and does their arithmetic in
+  software, IEEE-correct, fused multiply-adds included, so code compiled for aarch64 computes here what it computes
+  on an aarch64 CPU when it takes the same path. Two CPU models: qemu's default `max` (SVE vectors of 64 bytes) and
+  `neoverse-n2` (`QEMU_CPU=neoverse-n2`; 16 bytes, as the Spark's Cortex-X925 has). Under both, numpy saw ASIMD,
+  ASIMDDP, ASIMDFHM, ASIMDHP, FPHP, NEON, NEON_FP16, NEON_VFPV4 and SVE; its dispatch targets are ASIMDHP, ASIMDDP,
+  ASIMDFHM and SVE, all of which an Armv9.2-A core such as the X925 has (from Arm's published feature lists, not a
+  reading of the Spark).
+- **The pre-checks under `max`**, run as their Do lines give them (OMP_NUM_THREADS=1), printouts
+  `arch_check_spark_precheck_output.txt` and `arch_check_w3c3_precheck_output.txt`:
+  - `spark_precheck.py`: "all equal: True": E, <H_B> and <P^2> of Φ(6) and Φ(7) equal those of C4's ³Pᵉ records made
+    here. The whole printout (14 lines, with `dp.first`'s two lines of Φ(6)'s and Φ(7)'s first-order fields) is
+    identical line for line to `spark_precheck_sandbox_output.txt` once the times and the machine line are masked.
+    459 s, against that printout's 52.6 s on another runner.
+  - `w3c3_precheck.py`: "all equal: True" for the four records (E, <P^2>, <H_B>, the 16 k nodes, the entries to
+    fill); its 8 lines identical to `w3c3_precheck_sandbox_output.txt` once masked. 158 s, against 20.7 s.
+- **New `helium/checks/w3c/arch_check.py`.** `run w3c4 OUT` makes set C4's four jobs (ver S, ver Pe, ver De, pwf)
+  through `he_el1p_rule.main` on `w3c4_dryrun`'s samples (³S 23 of 842 functions, ³Pᵉ 13 of 546, ³Dᵉ 13 of 1 550) at
+  Φ(2), with 2 workers, records in OUT (`w3c4_dryrun.run_jobs`). `run w3c2 OUT` runs `w3c2_dryrun.dry_run` with its
+  records kept in OUT: all eleven W3c2 jobs on their samples at ω 2 (r2_w7's even group as P1 and P0,P2), the five
+  merges and the rule's last step. `compare A B` reads every JSON file of the two folders and compares every leaf
+  (header fields and every field of every row, guards (a) and (e) included), skipping only times (keys "seconds" and
+  "seconds …"); it prints counts, the paths of fields that differ and the size of a difference as a power of ten,
+  never a value. Then the mixes: C4's sum with ³Pᵉ and P_pwf from one folder and ³S and ³Dᵉ from the other (and the
+  reverse) through `check_inputs`, and r2_w7's even P1 from one folder with P0,P2 from the other (and the reverse)
+  through `w3c2_dryrun.parts_agree`. Printout `arch_check_output.txt`: the runs' printouts and the comparisons.
+- **Found.**
+  - Set C4's four jobs, x86-64 (31 s) against `max` (585 s): **906 fields, all equal**, and both mixes passed
+    `check_inputs`.
+  - W3c2's dry run, x86-64 (40 s) against `max` (721 s): every job ran, every set merged, the rule's last step ran;
+    **3 799 fields in 16 files (11 part files, 5 merged), all equal**; r2_w7's mixed part files' header fields equal
+    both ways.
+  - Set C4's four jobs under `neoverse-n2` (697 s, decided after the `max` results): **906 fields, all equal** to
+    x86-64's, and both mixes passed. So the SVE vector length, 64 or 16 bytes, changes nothing on these paths.
+  - So on these samples the Spark's builds of the pinned libraries make the same records as the sandbox's at every
+    stored digit, not only in the strings the guards compare. Which machine made a record should not matter. The
+    Spark's two pre-checks should pass (both were run here in full, at their own Φ), and so should W3c2's `parts`
+    (tried here on samples). If one fails on the Spark all the same, the cause is something emulation does not show
+    (next bullet), and the Do lines' fallbacks stand.
+- **Not covered.** The Spark's own cores: qemu emulates the instruction set, not the Cortex-X925 and A725. A library
+  that picks its code by CPU model may take another path there: OpenBLAS chooses its kernels by the CPU's ID, which
+  qemu's models report as their own; numpy's choice depends on the features listed above, the same under both models.
+  The full-size jobs, and Φ(6) and Φ(7) inside the jobs (Φ(2) on samples here; the pre-checks cover those Φ's
+  strings). W3c3's jobs and dry run (its pre-check only). The Spark's OS and Python build (Debian 13 and the python.org
+  build in the image here; DGX OS is based on Ubuntu). Nothing here measures the Spark's speed: emulation is 7 to 22
+  times slower than this runner, beside other jobs.
+- **Predictions**, written at 14:23 UTC before any run under emulation: (P1) `spark_precheck.py` ends "all equal:
+  True": right. (P2) `w3c3_precheck.py` ends "all equal: True": right. (P3) emulation 5 to 20 times slower: right
+  (7.6 and 8.7 for the pre-checks against their stored printouts, 18 and 19 for the sample runs under `max`, beside
+  other jobs; 22 for `neoverse-n2`'s run, decided later).
+  (P4) no difference at all, the strings coming from exact rationals and arb: right, and for every row field too,
+  which P4 did not claim. 4 of 4. The sample runs and `neoverse-n2` were decided after the pre-checks' results.
+- The emulated sample runs used `arch_check.py` as it stood before three edits that do not touch `run`: `compare` now
+  skips every key that starts with "seconds " (its first count had listed P_ver's "seconds phi" and four like keys as
+  the only fields that differ), `rel_exponent` keeps mpmath's precision local, and `c4_mixes` asks for C4's records in
+  both folders. So the records are those this version makes, and the committed comparisons are this version's.
+- Tests: `tests/test_w3c_arch_check.py` (7, one slow): leaves and times, the power of ten, two files and two folders
+  compared (no value in the printout), C4's mixes (a different E, <P^2> or P_pwf P2 in one folder is refused), r2_w7's
+  mixes (the differing header fields named), and, slow (about 30 s), `run w3c4` on x86-64 compared with itself.
+- Cost: qemu and the image about 2 minutes, the venv 88 s; the pre-checks 7.7 and 2.6 minutes side by side; the
+  sample runs 9.8 (C4) and 12 (W3c2) minutes under `max` and 11.7 (C4) under `neoverse-n2`, with the fast tests beside
+  them; the native sample runs 31 and 40 s. The fast tests in three shards of 19.2, 19.0 and 19.6 minutes beside the
+  emulation, from a blind copy, before any change (1 916 passed, 6 skipped); the new test file in full, 7 passed in
+  30 s. After the commit, the fast set again from a blind copy of it: 1 922 passed, 6 skipped (three shards of
+  8.4, 8.8 and 8.6 minutes).
