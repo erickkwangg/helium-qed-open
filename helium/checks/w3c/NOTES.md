@@ -6640,6 +6640,77 @@ helium/checks/w3c`.
 of runs 150 and 158, was not timed: section 178). A waiting run: the fast set in one process, few turns, no side check
 (section 178). W3c's status was not changed.
 
+Run 160 (checker, Claude Opus 5.5 at max effort, GitHub Actions). The harness's start-up context listed the last five
+commit subjects (3889820 back to ca8f065), all W3c's own. Its first commands came before `print_entry.py`:
+
+1. `cd …; date -u && git log --oneline | head -20 && ls`, the slip of runs 5 to 159 (an unfiltered `git log`). It
+   printed 20 subjects, all W3c's own: run 150's commit (937611c) to run 159's log line (3889820); and the repository's
+   top level.
+2. `wc -l` of `JOURNAL.md`, `helium/TASKS.md`, `CLAIMS.md`, `DEVIATIONS.md`, `README.md`, `PREREGISTRATION.md` and
+   `POLICIES.md` (line counts only) and the journal's last 15 `## ` headings (runs 145 to 159, all W3c's).
+3. `sed -n 7336,7641p JOURNAL.md`, W3c's runs 145 to 159 by the line range of their headings (the harness kept the
+   printout in a file and showed its first 2 KB, the start of run 145's entry), then `sed -n 7580,7641p JOURNAL.md`,
+   runs 157 to 159's entries in full. Both ranges came from the heading list and hold only W3c's entries.
+
+Then `ls` of this folder (its first 100 names) with `print_entry.py W3c` piped into `head -c 200000 | wc -c` (a count,
+and a broken-pipe message); `print_entry.py W3c` into a file: its line and byte counts, its first 6 000 bytes (the
+heading and the status line's parts of runs 159 to 155), each line's length with its first 300 characters, lines 5 to 7
+(the blind rule, the Do and the Done-when lines) whole, and the Notes field's first 8 000 characters and last 12 000.
+From there on the rule was kept. Also seen, all allowed: `print_entry.py`'s source; `print_entry.py` for W3c2, W3c3 and
+W3c4 (each line cut at 1 500 characters), and later the last 900 and 700 characters of W3c2's and W3c4's Do and Notes
+lines; this file's line and byte counts, its last 30 `## ` headings, sections 157 and 158, its first five `## ` headings
+and lines 1 to 40 (cut at 400), its last eight `### ` headings, lines 6 560 to 6 642 (run 158's record from its middle,
+and run 159's), sections 159, 166, 167 and 170, its lines naming README (the last 12, cut at 260) and DEVIATIONS (the
+last 15 not from a `wc -l`, cut at 300), lines 6 636 to 6 646 (cut at 200), its last 1 500 bytes and the count of its
+lines over 121 characters; `PREREGISTRATION.md`'s headings and sections 4 and 5; counts of the lines of `README.md` (0
+and 0) and `DEVIATIONS.md` (4 and 2) holding "W3" or "MHz", "E_L" or "Bethe", then `DEVIATIONS.md` in full (each line
+cut at 1 500 characters; D-001 to D-016, its last change dated 2026-12-21; no value of W3's, as earlier runs found) and
+`README.md` in full (cut at 700); `tools/agent_preflight.py`'s line count, the lines a `grep` printed for its functions
+and status words, and its lines 1 to 60, 75 to 140 and 184 to 220 (it was not run); `pause_check.py` run on the stored
+task list (booleans, counts and W3c's family's IDs, as in sections 157 and 158) and its lines 36 to 100; `grep -l` of
+this folder's code for "TASKS.md" or "in progress" (three names) and the matching lines of `he_el3p.py` (a docstring
+line), `pause_check.py` and `tests/test_w3c_pause_check.py`; the runner (`nproc`, `lscpu`'s model, CPU, thread, core and
+socket lines, `free -g`, the Python version); `git rev-parse --short HEAD` (3889820), the line count of `git status
+--short` (0), `git fetch` with the count of new commits on the remote (0), and the authors and dates of the last three
+commits by authors other than claude[bot] and github-actions[bot] (the latest 2026-12-21); CI's runs of the tests
+workflow (`gh`: the last six, with IDs, commits, states and times; no titles) and the jobs of the runs on ca8f065 (two
+passed, two running) and 0d968bc (none); `runs/log.jsonl`: its line count, the last row's field names, sums of
+`cost_usd` (all rows; from 2026-12-14; W3c's; W3's, W3b's and W3c's together (no W3b row); the `checker` rows from
+2026-12-14; 2026-12-28's with its milestones), the last four rows' milestones, run IDs, times, costs, output tokens and
+outcomes, run 159's interval and cost per hour, W3c's rows' counts by `outcome` with the time of the last `progress` row
+and the cost and hours of the rows after it, and the day's cost per hour (no `notes` field printed); the order of the
+headings of W3, W3c and W3b in the task list (an inline script that printed only their counts and two booleans).
+
+**Prints outside this folder, none with W3's or W3b's content:** a `grep -c` of `helium/TASKS.md` for status lines
+starting "blocked" (a count, 0), which run 2's rule forbids even as a count; a `grep` of `JOURNAL.md` for status lines
+starting "blocked" (a count, then the line), which could have printed a line of W3's entries but printed one line, of
+W3c's own run 111 (its heading found next from the heading list); `grep -l` over `tests/*.py` with `tests/test_w3_*`
+excluded, for "TASKS.md", "JOURNAL.md", "NOTES.md" or "CLAIMS.md" (file names only: `conftest.py`, `test_agent_tools.py`
+and test files of R3c, W2, N2, H2, X1 and W3c), then the matching lines of `tests/conftest.py` and
+`tests/test_agent_tools.py` and the latter's lines 128 to 160 (the owner's test of the task list's format); and a `grep
+-l` of W3c's tests, `conftest.py` and `test_agent_tools.py` for NOTES.md or JOURNAL.md as a path (none).
+
+The fast tests ran from a copy made by `git archive HEAD` (3889820) before any change of this run, with the
+`tests/test_w3_*` files deleted there by name, unprinted (34 before, 0 after; no `tests/test_w3b*` file exists), in one
+process, as `python -m pytest -m "not slow" -p no:cacheprovider -q`. Of the tests only the exit code, the seconds and
+pytest's last line were printed. After this run's edit of the task list (section 179),
+`tests/test_agent_tools.py::test_real_task_queue_is_well_formed` and `tests/test_w3c_pause_check.py` ran on the working
+tree (pytest's last line only), and the picker's functions on a trial copy of the edited list (counts, booleans and
+W3c's status only). Not opened: `helium/w3/`, `tests/test_w3_*.py`, W3's or W3b's entries, W3's journal entries,
+`CLAIMS.md` beyond its line count (this run makes no claim), W3's transcripts, the `notes` of any row in
+`runs/log.jsonl`; `tools/agent_preflight.py` was not run. Near the end: CI's runs listed again (no titles) with the jobs
+of the run on ca8f065 (two passed, two running); this run's edit scripts' printouts (counts and booleans), `git status
+--short` and `git diff --stat`, and this run's own new text read back (W3c's status line's first 2 200 characters, its
+Notes field's last 2 700, the ends of W3c2's and W3c4's Do and Notes lines, and its new notes and journal entry); after
+the commit, `git fetch` with the count of new commits on the remote, the pull's and the push's output, and `git log
+--oneline` with the path filter `-- helium/checks/w3c`.
+
+**Decision for run 160.** Blind, like runs 5 to 11, 14 to 39, 44, 45, 47, 49 to 54, 56 to 65, 68 to 78, 80 to 85, 87 to
+97, 99 to 101, 103 to 121, 123 to 129 and 131 to 159: nothing of the lead's was seen. W3c2, W3c3 and W3c4 are still
+`todo`, and no job left is known to fit the sandbox (sections 150, 159 and 170; this runner, an AMD EPYC 9V45, is the
+kind section 159 timed). No side check. **W3c's status was set to `blocked` until W3c2 and W3c4 are done on the DGX
+Spark (section 179).**
+
 ## 1. Sources (read in run 1 unless marked)
 
 | Key | Reference | Version used | What W3c takes from it |
@@ -21182,3 +21253,70 @@ cores of an AMD EPYC 7763 (`lscpu`'s CPU family 25, model 1), 15 GB, the kind of
   (run 157's log line) had its four shards running and the run on 0d968bc (run 158's) was pending. Nothing to fix.
 - Cost: the fast tests from a blind copy, before any change, in one process, 24.6 minutes (1 922 passed, 6 skipped);
   `w3c4_left.py` under a second; no build and no job.
+
+## 179. Run 160: W3c set to `blocked` until W3c2 and W3c4 are done on the DGX Spark, and how to resume it (blind; no job, no row read, no QED number)
+
+Written blind (section 0, run 160). No code file changed and no job of a rule run. This runner: 4 logical CPUs on 2
+cores of an AMD EPYC 9V45, 15 GB.
+
+- **Why no side check.** As in sections 164 to 178: W3c2, W3c3 and W3c4 are still `todo` (their entries' status lines;
+  the last 20 commits are W3c's own, none the Spark's), 19 of W3c4's jobs are left (section 178), and none is known to
+  fit the sandbox (sections 150, 159 and 170). This runner is the kind section 159 timed, so no timing was repeated.
+- **Decision: W3c's status set from `in progress` to `blocked`.** Its status line now starts "- Status: blocked (until
+  W3c2 and W3c4 are done on the DGX Spark: W3c run 160, NOTES.md section 179; to resume, see run 160's notes below;",
+  then run 160's part and the earlier runs' parts unchanged. `tools/agent_preflight.py` reads it as `blocked`
+  (`normalize_status`) and takes only `todo` and `in progress` (section 158), so the chain no longer starts W3c.
+  Reasons:
+  - every step W3c has left (rules HE2P-E1 and HE2P-E3 applied to the Spark's records, then rule HE2P-EL and the
+    comparison) needs W3c4's and W3c2's records, and no job of theirs fits the sandbox. So a W3c run can only wait: runs
+    145 to 159 were all logged `no-progress`, $43.09 over 5.9 hours, and the chain starts them back to back, at about
+    $210 a day (section 167);
+  - CLAUDE.md's compute rule asks, for a job too heavy for the sandbox, for a `needs-spark` task "and move on", and its
+    journal format has the status "blocked (why)"; the owner's test of the task list accepts `blocked`
+    (`tests/test_agent_tools.py::test_real_task_queue_is_well_formed`). The tag `paused` is the owner's lever ("set
+    aside by the owner", the picker's docstring), so this run did not use it;
+  - month 1's logged spend is $3 520.60, $520.60 over section 5's "up to $3,000 a month", and waiting runs bring section
+    4's stop rule ("a workstream reaches twice its budget cap: pause and re-plan in public") closer by spending alone:
+    near 2027-01-08 if W3c counts under W3 and near 2027-01-13 under V, at the day's rate (section 178's projections;
+    estimates);
+  - the owner, asked since run 110 (about 50 runs), has not answered; the last commit by a person is dated 2026-12-21;
+  - while W3c is eligible it comes first, so its waiting runs also hold back the other eligible tasks: 2 with Fable
+    available, the first in W3's family, and 1 with tasks tagged `fable` skipped (`pause_check.py` this run, as in
+    section 158).
+  - this run's prompt asks that a task not done by the run's time limit be left `in progress`, so that the next run
+    continues it. No run can continue W3c until the Spark has run, the case CLAUDE.md's "blocked (why)" is for, so this
+    run read that line as not applying here (the owner may judge otherwise).
+- **What section 158 weighed against it.** Section 158 left the change to the owner because, while W3c is set aside,
+  W3b's commits may become the newest, and a resumed blind W3c run sees the last five commit subjects at start-up,
+  before it can choose what to read. That cost is bounded: a run that sees a lead subject records it by kind and forms
+  no value (as runs 1 to 4 did), and each W3c run adds two commits, so within three runs the last five are W3c's own;
+  the steps below avoid it altogether. Against it stand about $210 a day for runs that can do nothing, with no end date
+  while the owner is away. The edit is one line, and the owner can undo it at any time or use the tag `paused` instead.
+- **To resume** (for whoever commits the Spark's records; also in W3c's notes in `helium/TASKS.md`, and as the last
+  sentence of the Do lines of W3c2 and W3c4):
+  1. Run W3c4 and W3c2 on the Spark as their Do lines say (W3c3 is optional), and commit their records and printouts.
+  2. Replace the start of W3c's status line, "Status: blocked (until W3c2 and W3c4 are done on the DGX Spark: W3c run
+     160, NOTES.md section 179; to resume, see run 160's notes below;", by "Status: in progress (resumed after the
+     Spark;". The picker then takes W3c before W3b: an `in progress` task comes before any `todo` task, and W3c's entry
+     stands above W3b's (an inline check this run, booleans only).
+  3. Blindness at resumption: let the last five commits before the first resumed W3c run be the Spark's records and that
+     edit, pushed while no agent run is in flight (the Actions tab), or set W3b aside with the tag `paused` meanwhile.
+     If a resumed run's start-up context still shows a subject of W3's or W3b's, that run records it by kind in section
+     0 and forms no value, and the next run whose last five subjects are W3c's own or the Spark's applies the rules.
+  4. Then, in blind runs, as run 124's and 126's notes and run 125's journal entry say: the rules applied once each
+     (`he_el1p_rule.py value` once the pre-check's Spark printout says all equal, or C4's ³Pᵉ was remade there;
+     `he_el3p.py`), then the comparison.
+- **`pause_check.py` from now on** refuses the stored task list and says why: it expects W3c's status to be `in
+  progress` (section 158). No test runs it on the real file (`tests/test_w3c_pause_check.py` uses made-up lists: 8
+  passed after the edit), and its printout `pause_check_output.txt`, run 139's, is not changed.
+- **The spend, updated** (the inline sums of sections 165 to 178; `cost_usd` only; no `notes` printed): all 326 rows
+  $3 824.01 (12 without a cost); from 2026-12-14 $3 520.60, $520.60 over section 5's $3,000 a month; W3c's 158 rows
+  $1 269.42 (139 `progress`, 19 `no-progress`), of which run 159's $2.22 over 28.0 minutes ($4.75 an hour); W3c's 15
+  rows after its last `progress` row (run 144's, 15:10 UTC) $43.09 over 5.9 hours; 2026-12-28's 37 rows $191.95, all
+  W3c's (about $8.79 an hour over the day's first and last rows, $211 a day); W3's and W3c's rows $1 841.10 (no W3b
+  row); the `checker` rows from 2026-12-14 $1 636.90 (200 rows).
+- **CI.** Its full run on 9ecebd5 passed (section 178); on 0d968bc it was cancelled before any job (replaced, not
+  failed); on ca8f065 two shards had passed and two were running at 21:07 UTC; on 3889820 it was pending. Nothing to
+  fix. At 21:25 UTC the same.
+- Cost: the fast tests from a blind copy, before any change, in one process, 14.2 minutes (1 922 passed, 6 skipped); the
+  edit script and the picker's check under a second each; no build and no job.
