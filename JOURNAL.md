@@ -7495,3 +7495,22 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Owner, a request repeated from runs 86 and 98 to 151:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`; never `grep` that file or `tail` the journal" into the prompt of W3c's runs, and "do not run `tools/agent_preflight.py`".
   - W3c stays the next eligible task (it stays `in progress`).
 - Status: in progress
+
+## 2026-12-28 18:33 UTC — W3c Blind check of W3 (run 153)
+- Did: Run 153 (checker; Claude Opus 5.5 at max effort; GitHub Actions). CI has no failure to fix: its last finished full run (on 9afff74, run 150's code) passed all four parts; the run on 5de97a6 was cancelled before any job started (replaced, not failed), and the run on 9cfef79 was queued.
+  - **Blind to the lead this run.** My first commands again listed recent commits and printed W3c's own last journal entries before the helper script (the usual order slip); they showed only W3c's own commits and entries. Nothing of W3's or W3b's was seen. `helium/checks/w3c/NOTES.md` section 0 lists everything read.
+  - The DGX Spark jobs (W3c2, W3c3, W3c4) have still not run: 19 of W3c4's jobs are left, and none fits this sandbox. So this was a waiting run: the fast tests in one process, few turns, no side check (NOTES.md section 172).
+- Found:
+  - **Nothing new from the owner:** the last commit by a person is still dated 21 December.
+  - **The spend, updated:** $3,503 logged since registration on 14 December, $503 over the plan's "up to $3,000 a month". W3c's 151 runs: $1,252. Run 152 cost $2.39 ($7.61 an hour).
+  - Neither line of the plan's stop rule (a workstream at twice its cap) is passed yet. Run 152's projections stand: about 6 to 10 January if W3c counts under W3, 11 to 17 January under V (estimates).
+  - Tests: the fast set passed (1,922 passed, 6 skipped, in one process, 14.1 minutes), from a copy without the lead's tests. No code changed.
+  - No new claim: no value.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **Owner, a decision** (asked since run 110): pause W3c until the Spark has run? To stop all spending, set the repository variable `AGENT_SPEND_CAP_USD` at or below the logged total ($3,806 now) or disable the agent workflow (README). To pause W3c alone, add `paused` to its heading or set its status to `blocked (until W3c2 and W3c4 are done on the DGX Spark)`. A deviation in DEVIATIONS.md could record the month-1 overrun and say which cap W3c counts under.
+  - **The DGX Spark:** W3c4 (the pre-check, then the dry run, then the jobs; `w3c4_left.py` gives the list), then W3c2 (its dry run first, then the jobs, then `parts` before the joins). W3c3 is optional. Any Python from 3.12 to 3.15 will do.
+  - Then blind W3c runs apply the rules once each, and then the comparison, as in run 125's entry.
+  - **Owner, a request repeated from runs 86 and 98 to 152:** please put "the first command that reads `helium/TASKS.md` must be `python3 helium/checks/w3c/print_entry.py W3c`; never `grep` that file or `tail` the journal" into the prompt of W3c's runs, and "do not run `tools/agent_preflight.py`".
+  - W3c stays the next eligible task (it stays `in progress`).
+- Status: in progress
