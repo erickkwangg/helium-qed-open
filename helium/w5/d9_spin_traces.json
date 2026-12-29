@@ -1,0 +1,14 @@
+{
+  "f_B": "2/3",
+  "f_C": "1/3",
+  "f_D": "1/3",
+  "cross_terms_vanish": true,
+  "Qprime_D_over_Q_D": "2",
+  "prefactor_alpha7_units": {
+    "B": "2/(3 pi)",
+    "C": "1/(3 pi)",
+    "D_in_QprimeD_QD": "1/(3 pi)",
+    "D_in_QD_QD": "2/(3 pi)"
+  },
+  "notes": "Exact. Spin factors (1/3)Tr_T over the triplet; cross terms vanish for a centroid. Operators H_B, H_C, H_D as printed in PYP21 lines 340-352 (transcribed); their kappa dependence is not derived here."
+}

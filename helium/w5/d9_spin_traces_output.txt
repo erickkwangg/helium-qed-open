@@ -1,0 +1,19 @@
+W5 stage D9, part 1: spin traces of 2 <H''(5) G' H''(4)> for a triplet fine-structure centroid
+(derived; operators in PYP21's basis H_B, H_C, H_D as printed; no second-order value used)
+
+(1/3) Tr_T(S^a S^b) = [[2/3, 0, 0], [0, 2/3, 0], [0, 0, 2/3]]  -> f_B = 2/3 delta^ab
+(1/3) Tr_T(A^a A^b) = [[1/3, 0, 0], [0, 1/3, 0], [0, 0, 1/3]]  -> f_C = 1/3 delta^ab
+   the same with the intermediate spin projected on the singlet: equal = True
+(1/3) Tr_T((E_m.T)(E_n.T)) over an orthonormal symmetric-traceless basis E_m: [[1/3, 0, 0, 0, 0], [0, 1/3, 0, 0, 0], [0, 0, 1/3, 0, 0], [0, 0, 0, 1/3, 0], [0, 0, 0, 0, 1/3]]
+   -> f_D = 1/3: (1/3) Tr_T((X'.T)(X.T)) = f_D X'^ab X^ab for symmetric traceless X', X
+   (H_D's symmetric traceless part maps triplets to triplets only: P_S (X.T) P_T = 0)
+cross terms vanish: {'BC': True, 'CB': True, 'BD': True, 'CD': True}
+
+So, for a triplet centroid (orbital average written <...>, i.e. <P^i|...|P^i> with <P^i|P^i> = 1 for 2^3P):
+  E_sec^spin = 2 kappa [f_B <Q'_B^a G' Q_B^a> + f_C <Q'_C^a G' Q_C^a> + f_D <Q'_D^ab G' Q_D^ab>]
+             = alpha * (1/pi) [ 2/3 <Q'_B G' Q_B> + 1/3 <Q'_C G' Q_C> + 1/3 <Q'_D G' Q_D> ]
+  i.e. in alpha^7 m units: (1/pi){(2/3)<Q'_B G' Q_B> + (1/3)<Q'_C G' Q_C> + (1/3)<Q'_D G' Q_D>}.
+  The 2 of second-order perturbation theory is inside 2 kappa = alpha/pi; nothing else doubles.
+
+Q'_D: H_D = (1/4)(sigma1.sigma2/r^3 - 3 sigma1.r sigma2.r/r^5)(1 + kappa)^2 (PYP21, as printed), so
+  (1 + kappa)^2 = kappa**2 + 2*kappa + 1: Q'_D = 2 Q_D, and (1/3)<Q'_D G' Q_D> = (2/3)<Q_D G' Q_D>.
