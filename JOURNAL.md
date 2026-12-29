@@ -7876,3 +7876,9 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Found: all ten printed prefactors equal the derived ones. So the prefactors are not where M3's factor 2 comes from. What is left of M3 is whether the printed values of the Q_B and Q_C rows are half the sums their labels state, and only our own values of those rows can test that. Claim P-186 now has this as item (f). Tests: the W5 test file's fast part, 14 passed (10 s).
 - Next: as above, without D9 part 2b.
 - Status: in progress
+
+## 2026-12-29 05:07 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 1, addendum 2)
+- Did: received the result of a helper agent that re-derived the VP3 coefficient from scratch in its own scripts.
+- Found: it also gets 26/63, with three numerical checks, two of them on exact Dirac wave functions. It was not blind: its starting context showed commit 31b1cbf's subject with both numbers. Its scripts are not in the repository, so it is a lead, not evidence (NOTES 10b). Final fast suite on the pushed tree: 2,421 passed, 7 skipped, none failed. Noticed in passing: claim P-184's row (task W3b) has unescaped bars in "ln|ω|", which split that table row into extra cells; I left it, as another task's text, for the owner.
+- Next: unchanged. A later run could review the helper's exact Dirac checks and add them as a second route.
+- Status: in progress
