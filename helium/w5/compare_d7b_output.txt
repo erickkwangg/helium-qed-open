@@ -1,0 +1,36 @@
+W5 stage D7 part 2a: hydrogenic nS expectation values, ours against PYP21r app:singular and app:hydr (arXiv:2012.00503v2)
+Ours: helium/w5/d7_hydrogen_ops.json (pushed in d0f7d70 before this script existed).
+Source lines checked: all fragments found
+
+  cutoff definition of <1/r^3> (line 2755), by reading: equal
+  cutoff definition of <1/r^4> (line 2760), by reading: equal
+  <p pi Z delta^d(r) p> = 0 (line 2786): equal
+
+  state  operator (line)          ours - printed   result
+  1s     Z^2/r^4 (2781)           0                equal
+  1s     Z^3/r^3 (2783)           0                equal
+  1s     Z^2/r^2 (2784)           0                equal
+  1s     p Z^2/r^2 p (2785)       0                equal
+  1s     pi Z delta^3(r) (2787)   0                equal
+  2s     Z^2/r^4 (2781)           0                equal
+  2s     Z^3/r^3 (2783)           0                equal
+  2s     Z^2/r^2 (2784)           0                equal
+  2s     p Z^2/r^2 p (2785)       0                equal
+  2s     pi Z delta^3(r) (2787)   0                equal
+  3s     Z^2/r^4 (2781)           0                equal
+  3s     Z^3/r^3 (2783)           0                equal
+  3s     Z^2/r^2 (2784)           0                equal
+  3s     p Z^2/r^2 p (2785)       0                equal
+  3s     pi Z delta^3(r) (2787)   0                equal
+  4s     Z^2/r^4 (2781)           0                equal
+  4s     Z^3/r^3 (2783)           0                equal
+  4s     Z^2/r^2 (2784)           0                equal
+  4s     p Z^2/r^2 p (2785)       0                equal
+  4s     pi Z delta^3(r) (2787)   0                equal
+  5s     Z^2/r^4 (2781)           0                equal
+  5s     Z^3/r^3 (2783)           0                equal
+  5s     Z^2/r^2 (2784)           0                equal
+  5s     p Z^2/r^2 p (2785)       0                equal
+  5s     pi Z delta^3(r) (2787)   0                equal
+
+28 of 28 rows equal.
