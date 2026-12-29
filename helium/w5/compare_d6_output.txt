@@ -1,0 +1,37 @@
+W5 stage D6 part 1: E_9, E_10, E_11, ours against PYP21r (arXiv:2012.00503v2, section sec:EH)
+Ours: helium/w5/d6_e9_e11.json (pushed before this script existed); its checks pass: True.
+Source lines checked: all fragments found
+
+1. Single-electron bilinears (ours recomputed in d = 3 by d6_e9_e11.bilinears; printed transcribed):
+  (ubar' gamma^0 u), line 1531                               ours computed                                     printed as printed                                   equal
+  (ubar' gamma^i u), line 1533                               ours computed                                     printed as printed                                   equal
+  (ubar' q^j [gamma^j, gamma^0] u), line 1535                ours computed                                     printed as printed                                   equal
+  (ubar' q^j [gamma^j, gamma^i] u), line 1537                ours computed                                     printed as printed                                   equal
+
+2. The kernel U / e^2, both diagrams (printed: the bracket of lines 1564-1570 doubled by its (1<->2)):
+  U: coefficient of const                                    ours -2*F1p                                       printed -2*F1p                                       equal
+  U: coefficient of q^2                                      ours F1p/2 + F1pp + F2p/2                         printed F1p/2 + F1pp + F2p/2                         equal
+  U: coefficient of P1.P2                                    ours 2*F1p                                        printed 2*F1p                                        equal
+  U: coefficient of sigma1^ik sigma2^jk q^i q^j              ours F1p/2 + F2p/2                                printed F1p/2 + F2p/2                                equal
+   (lines 1547-1552 give the same four coefficients: (2p1 + q).(2p2 - q)/4 = P1.P2 with P1 = p1 + q/2, P2 = p2 - q/2, and the spin term before its average)
+
+3. H_9 (alpha^2 units), through eps^0 (ours exact in eps; printed lines 1576-1579):
+  H_9: coefficient of q^2                                    ours -9/20 - 8/(15*epsilon)                       printed -9/20 - 8/(15*epsilon)                       equal
+  H_9: coefficient of P1.P2                                  ours -1 - 4/(3*epsilon)                           printed -1 - 4/(3*epsilon)                           equal
+  H_9: coefficient of sigma1.sigma2 q^2                      ours -11/108 - 1/(9*epsilon)                      printed -11/108 - 1/(9*epsilon)                      equal
+
+4. E_10 and E_11:
+  E_10 vertex: coefficient of nabla^4 V (line 1591)          ours F1p/8 + F1pp/2 + F2p/4                       printed F1p/8 + F1pp/2 + F2p/4                       equal
+  H_10: coefficient through eps^0 (lines 1599-1600)          ours -13/40 - 11/(30*epsilon)                     printed -13/40 - 11/(30*epsilon)                     equal
+     H_10's operator, ours: -2 (E0 - V - p2^2/2) Z delta^d(r_1) + p1 Z delta^d(r_1) p1 + (1<->2)  (the same operator as lines 1600-1602)
+  E_11 vertex: kappa part of {p^2, nabla^2 V} (line 1609)    ours -kappa/16                                    printed -kappa/16                                    equal
+  H_11: coefficient through eps^0 (line 1618)                ours -1/2                                         printed -1/2                                         equal
+     H_11's operator, ours: (E0 - V - p2^2/2) Z delta^d(r_1) + (1<->2)  (the same operator as line 1618)
+
+5. Convention: sigma1.sigma2 = sigma1^ij sigma2^ij = 2 vec sigma1 . vec sigma2 = 2 on a triplet in d = 3 (line 1950):
+  sigma1.sigma2 on the triplet, d = 3                        ours 2                                            printed 2                                            equal
+
+16 of 16 rows equal.
+Not compared (the paper drops them): our O(eps) terms, e.g. H_9's -eps q^2 - 4 eps P1.P2 - (10/81) eps sigma1.sigma2 q^2,
+H_10's -eps/2 and H_11's -2 eps. They matter only if the expectation value of the operator they multiply has a
+1/eps pole of its own; that is not tested here.

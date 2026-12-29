@@ -1,0 +1,102 @@
+{
+ "rows": [
+  {
+   "row": "(ubar' gamma^0 u), line 1531",
+   "ours": "computed",
+   "printed": "as printed",
+   "equal": true
+  },
+  {
+   "row": "(ubar' gamma^i u), line 1533",
+   "ours": "computed",
+   "printed": "as printed",
+   "equal": true
+  },
+  {
+   "row": "(ubar' q^j [gamma^j, gamma^0] u), line 1535",
+   "ours": "computed",
+   "printed": "as printed",
+   "equal": true
+  },
+  {
+   "row": "(ubar' q^j [gamma^j, gamma^i] u), line 1537",
+   "ours": "computed",
+   "printed": "as printed",
+   "equal": true
+  },
+  {
+   "row": "U: coefficient of const",
+   "ours": "-2*F1p",
+   "printed": "-2*F1p",
+   "equal": true
+  },
+  {
+   "row": "U: coefficient of q^2",
+   "ours": "F1p/2 + F1pp + F2p/2",
+   "printed": "F1p/2 + F1pp + F2p/2",
+   "equal": true
+  },
+  {
+   "row": "U: coefficient of P1.P2",
+   "ours": "2*F1p",
+   "printed": "2*F1p",
+   "equal": true
+  },
+  {
+   "row": "U: coefficient of sigma1^ik sigma2^jk q^i q^j",
+   "ours": "F1p/2 + F2p/2",
+   "printed": "F1p/2 + F2p/2",
+   "equal": true
+  },
+  {
+   "row": "H_9: coefficient of q^2",
+   "ours": "-9/20 - 8/(15*epsilon)",
+   "printed": "-9/20 - 8/(15*epsilon)",
+   "equal": true
+  },
+  {
+   "row": "H_9: coefficient of P1.P2",
+   "ours": "-1 - 4/(3*epsilon)",
+   "printed": "-1 - 4/(3*epsilon)",
+   "equal": true
+  },
+  {
+   "row": "H_9: coefficient of sigma1.sigma2 q^2",
+   "ours": "-11/108 - 1/(9*epsilon)",
+   "printed": "-11/108 - 1/(9*epsilon)",
+   "equal": true
+  },
+  {
+   "row": "E_10 vertex: coefficient of nabla^4 V (line 1591)",
+   "ours": "F1p/8 + F1pp/2 + F2p/4",
+   "printed": "F1p/8 + F1pp/2 + F2p/4",
+   "equal": true
+  },
+  {
+   "row": "H_10: coefficient through eps^0 (lines 1599-1600)",
+   "ours": "-13/40 - 11/(30*epsilon)",
+   "printed": "-13/40 - 11/(30*epsilon)",
+   "equal": true
+  },
+  {
+   "row": "E_11 vertex: kappa part of {p^2, nabla^2 V} (line 1609)",
+   "ours": "-kappa/16",
+   "printed": "-kappa/16",
+   "equal": true
+  },
+  {
+   "row": "H_11: coefficient through eps^0 (line 1618)",
+   "ours": "-1/2",
+   "printed": "-1/2",
+   "equal": true
+  },
+  {
+   "row": "sigma1.sigma2 on the triplet, d = 3",
+   "ours": "2",
+   "printed": "2",
+   "equal": true
+  }
+ ],
+ "n_equal": 16,
+ "n_rows": 16
+}
