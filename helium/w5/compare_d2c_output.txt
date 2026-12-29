@@ -1,0 +1,25 @@
+W5: delta H_1's one-photon vertices (PYP21r arXiv:2012.00503v2, trafo3) on the energy shell
+source-line check: 11 of 11 fragments found on their lines
+  info      d = 3: the literal term equals its Hermitian part: False
+  equal     d = 3, eta^1, both readings, tree part
+  equal     d = 3, eta^1, both readings, kappa-linear part
+  equal     d = 3, eta^1, both readings, whole amplitude
+  equal     d = 3, eta^3, Hermitian reading, tree part
+  equal     d = 3, eta^3, Hermitian reading, kappa-linear part
+  equal     d = 3, eta^3, Hermitian reading, whole amplitude
+  equal     d = 3, eta^3, literal reading, tree part   (info)
+  DIFFERENT d = 3, eta^3, literal reading, kappa-linear part   (info)
+  DIFFERENT d = 3, eta^3, literal reading, whole amplitude   (info)
+  equal     d = 3: E_4 is the same with either reading (the vertices differ: True)
+  info      d = 4: the literal term equals its Hermitian part: False
+  equal     d = 4, eta^1, both readings, tree part
+  equal     d = 4, eta^1, both readings, kappa-linear part
+  equal     d = 4, eta^1, both readings, whole amplitude
+  equal     d = 4, eta^3, Hermitian reading, tree part
+  equal     d = 4, eta^3, Hermitian reading, kappa-linear part
+  equal     d = 4, eta^3, Hermitian reading, whole amplitude
+  equal     d = 4, eta^3, literal reading, tree part   (info)
+  DIFFERENT d = 4, eta^3, literal reading, kappa-linear part   (info)
+  DIFFERENT d = 4, eta^3, literal reading, whole amplitude   (info)
+  equal     d = 4: E_4 is the same with either reading (the vertices differ: True)
+16 of 16 rows equal (Hermitian reading; the literal reading's rows are listed as info)

@@ -1,0 +1,106 @@
+{
+ "rows": [
+  {
+   "row": "d = 3, eta^1, both readings, tree part",
+   "result": "equal"
+  },
+  {
+   "row": "d = 3, eta^1, both readings, kappa-linear part",
+   "result": "equal"
+  },
+  {
+   "row": "d = 3, eta^1, both readings, whole amplitude",
+   "result": "equal"
+  },
+  {
+   "row": "d = 3, eta^3, Hermitian reading, tree part",
+   "result": "equal"
+  },
+  {
+   "row": "d = 3, eta^3, Hermitian reading, kappa-linear part",
+   "result": "equal"
+  },
+  {
+   "row": "d = 3, eta^3, Hermitian reading, whole amplitude",
+   "result": "equal"
+  },
+  {
+   "row": "d = 3: E_4 (D6 part 2's engine) the same with either reading",
+   "result": "equal"
+  },
+  {
+   "row": "d = 3: negative control, the two vertex readings differ",
+   "result": "equal"
+  },
+  {
+   "row": "d = 4, eta^1, both readings, tree part",
+   "result": "equal"
+  },
+  {
+   "row": "d = 4, eta^1, both readings, kappa-linear part",
+   "result": "equal"
+  },
+  {
+   "row": "d = 4, eta^1, both readings, whole amplitude",
+   "result": "equal"
+  },
+  {
+   "row": "d = 4, eta^3, Hermitian reading, tree part",
+   "result": "equal"
+  },
+  {
+   "row": "d = 4, eta^3, Hermitian reading, kappa-linear part",
+   "result": "equal"
+  },
+  {
+   "row": "d = 4, eta^3, Hermitian reading, whole amplitude",
+   "result": "equal"
+  },
+  {
+   "row": "d = 4: E_4 (D6 part 2's engine) the same with either reading",
+   "result": "equal"
+  },
+  {
+   "row": "d = 4: negative control, the two vertex readings differ",
+   "result": "equal"
+  }
+ ],
+ "n_equal": 16,
+ "n_rows": 16,
+ "info": [
+  {
+   "row": "d = 3: p'^k sigma^ki B^ij p^j (literal) equals its Hermitian part",
+   "result": "False"
+  },
+  {
+   "row": "d = 3, eta^3, literal reading, tree part",
+   "result": "equal"
+  },
+  {
+   "row": "d = 3, eta^3, literal reading, kappa-linear part",
+   "result": "DIFFERENT"
+  },
+  {
+   "row": "d = 3, eta^3, literal reading, whole amplitude",
+   "result": "DIFFERENT"
+  },
+  {
+   "row": "d = 4: p'^k sigma^ki B^ij p^j (literal) equals its Hermitian part",
+   "result": "False"
+  },
+  {
+   "row": "d = 4, eta^3, literal reading, tree part",
+   "result": "equal"
+  },
+  {
+   "row": "d = 4, eta^3, literal reading, kappa-linear part",
+   "result": "DIFFERENT"
+  },
+  {
+   "row": "d = 4, eta^3, literal reading, whole amplitude",
+   "result": "DIFFERENT"
+  }
+ ],
+ "source_check_missing": [],
+ "source": "PYP21r = arXiv:2012.00503v2, hela7rad_corrected2.tex, trafo3"
+}
