@@ -12,6 +12,8 @@ Run only after d9_spin_traces.json was pushed (commit 3969d55, before this scrip
    helium/checks/c0/), with the spin rows entering (a) as our derivation says, (b) all once,
    (c) all twice, against Table 5. This is arithmetic on published numbers, like C0's; it uses
    no value of ours. Exploratory (C0 saw (b) and (c) before registration).
+4. Stage D9 part 2a's kappa factors of H_B, H_C, H_D (d9_kappa_breit.json, pushed in e145880
+   before this part was added) against the printed ones (lines 342-352).
 
   python helium/w5/compare_d9.py [--sources DIR] > helium/w5/compare_d9_output.txt
 """
@@ -38,12 +40,20 @@ PRINTED = [  # (name, printed factor, line, fragment)
 ]
 OVERALL = (369, r"E(2^3S_1)^{\rm sec}_{\rm SE} &=& \frac{1}{\pi}\biggl\{")
 HD_LINE = (352, r"\right)\,(1+\kappa)^2")
+KAPPA_LINES = [  # the printed kappa factors of H_B, H_C (part 4 of the output)
+    ("H_B electron-nucleus", 342, r"\times\vec{ p}_2\biggr)\,(1+2\,\kappa)"),
+    ("H_B electron-electron", 343, r"\times(\vec{ p}_1-\vec{ p}_2)\,\biggl(1+\frac{4\,\kappa}{3}\biggr)\bigg]"),
+    ("H_C electron-nucleus", 346, r"\times\vec{ p}_2\biggr)\,(1+2\,\kappa)"),
+    ("H_C electron-electron", 347, r"+\frac{1}{4}\,\frac{\vec{ r}}{r^3}\times"),
+    ("H_C electron-electron, no kappa", 348, r"(\vec{ p}_1+\vec{ p}_2)\bigg]\,\frac{\vec{\sigma}_1-\vec{\sigma}_2}{2}"),
+]
 
 
 def check_sources(src):
     text = (Path(src) / "pyp21" / "hea7lamb_v2.tex").read_text().splitlines()
     bad = []
-    for name, _, line, frag in PRINTED + [("overall", None, *OVERALL), ("H_D", None, *HD_LINE)]:
+    for name, _, line, frag in (PRINTED + [("overall", None, *OVERALL), ("H_D", None, *HD_LINE)]
+                                + [(n, None, ln, f) for n, ln, f in KAPPA_LINES]):
         if frag.replace(" ", "") not in text[line - 1].replace(" ", ""):
             bad.append((name, line))
     return bad
@@ -97,6 +107,25 @@ def main():
     for st, (der, once, twice, pr, bc, rad) in summary.items():
         print(f"   {st}: Table 5 - (rows as derived) = {pr - der:+.6f}; the Q_B and Q_C rows sum to {bc:+.6f};"
               f" Table 5 - (all rows twice) = {pr - twice:+.6f}")
+    print("")
+    print("4. The kappa factors of H_B, H_C, H_D (d9_kappa_breit.json, pushed in e145880 before this part of the")
+    print("   script existed) against the printed ones (PYP21 lines 342-352):")
+    kb = json.loads((HERE / "d9_kappa_breit.json").read_text())
+    kap = sp.Symbol("kappa")
+    printed_factors = [
+        ("electron-nucleus spin-orbit (H_B, H_C)", 1 + 2 * kap, 342, "electron-nucleus spin-orbit"),
+        ("electron-electron part of H_B", 1 + sp.Rational(4, 3) * kap, 343, "H_B electron-electron"),
+        ("electron-electron part of H_C", sp.Integer(1), 347, "H_C electron-electron"),
+        ("H_D", sp.expand(sp.series((1 + kap) ** 2, kap, 0, 2).removeO()), 352, "H_D"),
+    ]
+    for label, pr_f, line, k in printed_factors:
+        o = sp.sympify(kb["factors_first_order"][k], locals={"kappa": kap})
+        print(f"   {label:<42} ours {str(o):<14} printed {str(pr_f):<14} {'equal' if sp.simplify(o - pr_f) == 0 else 'differ'}  (line {line})")
+    ratio = sp.sympify(kb["B_ee"], locals={"kappa": kap}).subs(kap, 0) / sp.sympify(kb["C_ee"], locals={"kappa": kap}).subs(kap, 0)
+    print(f"   ratio of the electron-electron structures of H_B and H_C at kappa = 0: ours {ratio}, printed (-3/4)/(1/4) = -3:"
+          f" {'equal' if ratio == -3 else 'differ'}")
+    print("   So Q'_B, Q'_C, Q'_D follow from the derivation: Q'_B = (Z/2)(nuclear part) - r/r^3 x (p1 - p2),")
+    print("   Q'_C = (Z/2)(nuclear part) with no electron-electron part, Q'_D = 2 Q_D.")
     print("")
     print("Reading (M3, formula side). The traced formula PYP21 prints is what second-order perturbation")
     print("theory gives. With the rows of Tables 2-3 taken as their labels state, it puts the Q_B and Q_C rows")

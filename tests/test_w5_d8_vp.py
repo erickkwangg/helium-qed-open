@@ -1,13 +1,15 @@
 """Tests for W5 stage D8, part 1 (helium/w5/d8_vp_lowenergy.py) and its comparison (compare_d8.py).
 
-Fast tests check the committed outputs and small pieces of the derivation; one slow test re-runs
-the whole derivation (about a minute) and checks that it reproduces the committed JSON exactly.
+Fast tests check the committed outputs and small pieces of the derivation; two slow tests re-run
+copies of the D8 and D9 part 2a derivations (about a minute and half a minute) in a temporary
+directory and check that they reproduce the committed JSON exactly. Also covers stage D9.
 Set W5_SOURCES to a directory with pyp21r/hela7rad_corrected2.tex and pyp21/hea7lamb_v2.tex to
 also check the cited source lines.
 """
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -95,16 +97,25 @@ def test_comparison_output():
 @pytest.mark.skipif(not os.environ.get("W5_SOURCES"), reason="needs the arXiv sources (W5_SOURCES)")
 def test_source_lines():
     import compare_d8
+    import compare_d9
     assert compare_d8.check_sources(os.environ["W5_SOURCES"]) == []
+    assert compare_d9.check_sources(os.environ["W5_SOURCES"]) == []
+
+
+def _rerun_in_copy(tmp_path, script, json_name):
+    """Run copies of the W5 scripts in tmp_path (they write next to themselves), return the new JSON."""
+    for f in ("d8_vp_lowenergy.py", script):
+        shutil.copy(W5 / f, tmp_path / f)
+    out = subprocess.run([sys.executable, str(tmp_path / script)], capture_output=True, text=True,
+                         timeout=900, cwd=tmp_path)
+    assert out.returncode == 0, out.stderr
+    return (tmp_path / json_name).read_text()
 
 
 @pytest.mark.slow
 def test_full_derivation_reproduces_committed_json(tmp_path):
-    committed = (W5 / "d8_vp_lowenergy.json").read_text()
-    out = subprocess.run([sys.executable, str(W5 / "d8_vp_lowenergy.py")], capture_output=True, text=True,
-                         timeout=900, cwd=tmp_path)
-    assert out.returncode == 0, out.stderr
-    assert (W5 / "d8_vp_lowenergy.json").read_text() == committed
+    new = _rerun_in_copy(tmp_path, "d8_vp_lowenergy.py", "d8_vp_lowenergy.json")
+    assert new == (W5 / "d8_vp_lowenergy.json").read_text()
 
 
 # ------------------------------------------------------------------------------------------------
@@ -128,3 +139,49 @@ def test_d9_committed_outputs():
     assert "perturbation theory gives: True" in text
     assert "2^3S: Table 5 - (rows as derived) = -0.004092; the Q_B and Q_C rows sum to -0.004063" in text
     assert "2^3P: Table 5 - (rows as derived) = -0.036749; the Q_B and Q_C rows sum to -0.037201" in text
+
+
+# ------------------------------------------------------------------------------------------------
+# Stage D9, part 2a (helium/w5/d9_kappa_breit.py): kappa-dependence of the spin-dependent Breit operator
+
+def test_d9_pauli_vertex():
+    import d9_kappa_breit as kb
+    p, pf = d8.vec("p"), d8.vec("pf")
+    q = [pf[k] - p[k] for k in range(3)]
+    P = [(p[k] + pf[k]) / 2 for k in range(3)]
+    G = kb.vertex_kappa(pf, p, 1)
+    # magnetic moment: J = P + (i/2)(1 + kappa) sigma x q, i.e. g = 2 + 2 kappa
+    for i in range(3):
+        first = G[i + 1].applyfunc(lambda x: sp.expand(x).coeff(kb.ETA, 1))
+        sxq = kb.SIG[(i + 1) % 3] * q[(i + 2) % 3] - kb.SIG[(i + 2) % 3] * q[(i + 1) % 3]
+        want = sp.eye(2) * P[i] + sp.I / 2 * (1 + kb.KAPPA) * sxq
+        assert (first - want).applyfunc(sp.expand) == sp.zeros(2)
+    # J^0: Darwin and spin-orbit terms both carry 1 + 2 kappa
+    pxp = kb.cross(pf, p)
+    q2 = sum(c ** 2 for c in q)
+    want0 = (-(1 + 2 * kb.KAPPA) / 8 * q2 * sp.eye(2)
+             + (1 + 2 * kb.KAPPA) * sp.I / 4 * sum((pxp[k] * kb.SIG[k] for k in range(3)), sp.zeros(2)))
+    got0 = G[0].applyfunc(lambda x: sp.expand(x).coeff(kb.ETA, 2))
+    assert (got0 - want0).applyfunc(sp.expand) == sp.zeros(2)
+
+
+def test_d9_kappa_committed_outputs():
+    res = json.loads((W5 / "d9_kappa_breit.json").read_text())
+    assert res["pauli_sign"] == 1
+    assert res["factors_first_order"] == {
+        "electron-nucleus spin-orbit": "2*kappa + 1",
+        "H_B electron-electron": "4*kappa/3 + 1",
+        "H_C electron-electron": "1",
+        "H_D": "2*kappa + 1",
+    }
+    assert res["Qprime_over_Q"]["H_D"] == "2"
+    text = (W5 / "compare_d9_output.txt").read_text()
+    sec4 = text.split("\n4. ")[1].split("\nReading")[0]
+    assert sec4.count(" equal  (line ") == 4 and "differ" not in sec4
+    assert "printed (-3/4)/(1/4) = -3: equal" in sec4
+
+
+@pytest.mark.slow
+def test_d9_kappa_derivation_reproduces_committed_json(tmp_path):
+    new = _rerun_in_copy(tmp_path, "d9_kappa_breit.py", "d9_kappa_breit.json")
+    assert new == (W5 / "d9_kappa_breit.json").read_text()

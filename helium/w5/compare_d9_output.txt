@@ -25,6 +25,16 @@ Source lines checked: all fragments found
    2^3S: Table 5 - (rows as derived) = -0.004092; the Q_B and Q_C rows sum to -0.004063; Table 5 - (all rows twice) = -0.000029
    2^3P: Table 5 - (rows as derived) = -0.036749; the Q_B and Q_C rows sum to -0.037201; Table 5 - (all rows twice) = +0.000452
 
+4. The kappa factors of H_B, H_C, H_D (d9_kappa_breit.json, pushed in e145880 before this part of the
+   script existed) against the printed ones (PYP21 lines 342-352):
+   electron-nucleus spin-orbit (H_B, H_C)     ours 2*kappa + 1    printed 2*kappa + 1    equal  (line 342)
+   electron-electron part of H_B              ours 4*kappa/3 + 1  printed 4*kappa/3 + 1  equal  (line 343)
+   electron-electron part of H_C              ours 1              printed 1              equal  (line 347)
+   H_D                                        ours 2*kappa + 1    printed 2*kappa + 1    equal  (line 352)
+   ratio of the electron-electron structures of H_B and H_C at kappa = 0: ours -3, printed (-3/4)/(1/4) = -3: equal
+   So Q'_B, Q'_C, Q'_D follow from the derivation: Q'_B = (Z/2)(nuclear part) - r/r^3 x (p1 - p2),
+   Q'_C = (Z/2)(nuclear part) with no electron-electron part, Q'_D = 2 Q_D.
+
 Reading (M3, formula side). The traced formula PYP21 prints is what second-order perturbation
 theory gives. With the rows of Tables 2-3 taken as their labels state, it puts the Q_B and Q_C rows
 in once and the Q_D rows twice. Table 5's E_SE matches instead the printed rows all counted twice;
