@@ -975,3 +975,9 @@ All were caught before a push of the affected file; no value changed.
 - A display label in the first comparison output read "H_7+E8"; fixed before that output was committed.
 
 Tests: `tests/test_w5_d6c.py`, 10 tests, one of them slow (the whole script re-run in a temporary directory). The fast part takes 10 s; the whole file, with the sources, 28 s (all 10 pass).
+
+### 21g. Stage D6, part 3: E₂ (`d6_e2.py`, 3 s), added after 21a–21f
+
+- Derived and pushed in 2d5daa5, before any comparison, by two methods: time-ordered perturbation theory in an explicit two-mode Fock space, and the static-field energy (e²/2)⟨A(r₂)²⟩. The two agree, at tree level too, and every built-in check passes: the spin trace, the projector contraction in d = 3 to 6, and the bubble integral at d = 3.
+- **Its comparison with the printed E₂ is not in the repository.** I wrote it and ran it in this run, but pushing it was blocked by the run's automated permission check as possibly sensitive. My reading: the check applies POLICIES.md's responsible-disclosure rule ("keep the affected files on a private branch until then") to a comparison with another group's published formula. I did not retry the push and did not publish the comparison another way. **The owner decides** whether and where it goes. Until then, later runs should not push a comparison of E₂ with the paper.
+- No claim row for this part yet, for the same reason; no tests for it are pushed yet.

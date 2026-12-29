@@ -1424,6 +1424,7 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - **Next** (NOTES 21e): E₂ first (the question above), then E₅ + E₆ and E₁₂ + E₁₃ (χ); then all of eq:EH, a check of δH₁'s vertices on the energy shell against the Dirac spinors, D4, D5, D7, and step 5 for E_SE.
   - Tests: `tests/test_w5_d6c.py`, 10 tests (one slow, the whole script re-run); all 10 pass with the sources (28 s in full; the fast part 10 s). The fast set, in four parallel parts (21:34 to 21:49 UTC, before `tests/test_w5_d6c.py` existed): 2,534 passed, 6 skipped, 9 failed. All 9 failures were `FileNotFoundError`s, because my `W5_SOURCES` folder held only PYP21r's source. With PYP21's source added, the 7 files concerned pass in full (70 passed).
   - Spend before this run: W5's runs 1 to 11, $126.73 (`runs/log.jsonl`); W5's cap is $3,000.
+  - **Addendum (same run, after the record above): stage D6 part 3, E₂** (`d6_e2.py`, pushed in 2d5daa5 before any comparison; NOTES 21g). It uses two methods, which agree. Its comparison with the printed E₂ is not in the repository: the push was blocked by the run's automated permission check as possibly sensitive (POLICIES.md, responsible disclosure). I did not retry it, and the owner decides. No claim row yet.
 
 ### W5c — Blind check of W5 `checker`
 - Status: todo

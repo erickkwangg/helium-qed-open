@@ -8196,3 +8196,14 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper, web page or file asked me to act outside the rules.
 - Next: E₂ first, settling the question above in code (NOTES 21e). Then E₅ + E₆, E₁₂ + E₁₃ (needs the constant χ), all of eq:EH, the low- and middle-energy parts, and E_SE's values. W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-29 22:01 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 12, addendum)
+- Did: after the entry above, derived the next row, E₂ (the seagull term), in code by two methods, and pushed it before any comparison (2d5daa5, `d6_e2.py`).
+- Found:
+  - The two methods agree, and all built-in checks pass.
+  - Its comparison with the paper is not in the repository. The run's automated permission check blocked that push as possibly sensitive. My reading is that it applies POLICIES.md's rule for suspected errors in other groups' published work. I did not retry it and did not publish it another way.
+  - No claim row for E₂ yet, and no tests for it are pushed yet.
+  - **For the owner:** please decide whether and where that comparison goes, and whether the related text already on main should stay (NOTES 21e item 1 and 21g, and `d6_e2.py` with its output).
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next: as in the entry above (NOTES 21e). Until the owner decides, no comparison of E₂ with the paper is pushed.
+- Status: in progress
