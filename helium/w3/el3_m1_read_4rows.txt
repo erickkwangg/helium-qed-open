@@ -1,0 +1,21 @@
+W3b item 1: the magnetic-dipole channel on exchange-symmetric P^e functions, 2^3S (ESTIMATES; a reading; no value)
+
+  state alone: <l1|l1> = 0.000802655, <l1|m1> = 0.002222639, <m1|m1> = 0.010360808; A_M1 = 0.005180404
+  predicted limit of y(k) = sqrt(k) [kPt_M1(k) - A_M1]:  -B_ee = -0.0070764
+
+             row     N   check1   check2  sum ll/t-1  sum lm/t-1  sum mm/t-1  omega_min  omega_max
+          S10_O6   118  1.3e-09  6.7e-16   -1.09e-04   -2.57e-03   -9.63e-02    1.60065  1.680e+02
+          S10_O8   235  2.2e-09  2.0e-15   -1.33e-05   -8.22e-04   -6.66e-02    1.59564  2.733e+02
+         S10_O10   411  1.8e-09  2.4e-15   -2.18e-06   -3.32e-04   -5.03e-02    1.59504  4.075e+02
+         S10_O12   658  2.8e-09  1.8e-15   +1.36e-06   -1.57e-04   -4.03e-02    1.59499  5.714e+02
+
+  y(k) with the state's A_M1 (and with the row's own closure in brackets):
+             row                    k = 3                   k = 10                   k = 30                  k = 100
+          S10_O6   -0.006034 (-0.005169)   -0.007404 (-0.005826)   -0.008140 (-0.005407)   -0.009121 (-0.004131)
+          S10_O8   -0.006027 (-0.005429)   -0.007362 (-0.006271)   -0.007950 (-0.006060)   -0.008376 (-0.004926)
+         S10_O10   -0.006025 (-0.005574)   -0.007352 (-0.006527)   -0.007898 (-0.006470)   -0.008116 (-0.005509)
+         S10_O12   -0.006025 (-0.005663)   -0.007349 (-0.006689)   -0.007882 (-0.006738)   -0.008019 (-0.005932)
+  predicted limit   -0.007076               -0.007076               -0.007076               -0.007076            
+
+  the reading fixed before the rows (y at k = 10 and 30, the two largest rows): in support
+    y/limit - 1 on the largest row: +3.9% (k = 10), +11.4% (k = 30); the two largest rows differ there by 0.0% and 0.2% of the limit

@@ -5,6 +5,12 @@ judgment from counting degrees; this script is the derivation. B_ee itself is co
 (none exists that I know of), and no table of E_L3's label pieces exists yet: THE CONSTANT IS DERIVED BUT NOT
 TESTED ON ROWS. The recipe is tested on a known case (below): at a nucleus it gives YPP18's published B_3.
 
+CORRECTION (run 4, 2026-12-29; el3_m1_form.py, NOTES.md 42): the "label-cross part" written below has two of its
+three channels. The third, the magnetic-dipole one, (k/2) <m_1|(X + k)^-1|m_1> with m_1 = -(r_1 x r_2) psi/r^3,
+carries -B_ee/sqrt(k). So B_ee is the constant of the two channels treated here, and the label-cross part of E_L3
+as a whole has NO B/sqrt(k) term from where the electrons meet; the paragraph "WHAT IT MEANS FOR ITEM 1" and the
+last sentence of part d of `derive`'s output do not hold. The code and its stored outputs are unchanged.
+
     python helium/w3/el3_tail_form.py derive            (about 10 s)
     python helium/w3/el3_tail_form.py number            (our own radial moment for 2^3S; an estimate)
     python helium/w3/el3_tail_form.py analog            (a numerical test of the recipe on one electron)

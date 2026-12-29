@@ -178,6 +178,26 @@ def closure_identities():
     }
 
 
+def phase_identity():
+    """Why the same-electron part of the k constant F_3 is the kinetic energy (added at 01:32 UTC, after `labels`'
+    first row showed F_3,direct = -E to nine digits). For a = b the photon's phases stand on both sides of the
+    resolvent: e^{-ik.r_a} (H - E) e^{ik.r_a} = (H - E) + k.p_a + k^2/2 (checked here on a generic f and V), so the
+    k^2 term of <p_a^i e^{-ik.r_a} (H - E) e^{ik.r_a} p_a^j> is <p_a^i p_a^j>/2, and with the transverse average
+    (2/3) delta^ij and the factor 3/2:  F_3(a, a) = <p_a^2>/2.  It holds for an exact eigenstate (the multipole form
+    reaches it through (H - E) psi = 0), so on our variational state it is a check to the state's accuracy."""
+    xs = sp.symbols("x y z", real=True)
+    ks = sp.symbols("k1 k2 k3", real=True)
+    f, V = sp.Function("f")(*xs), sp.Function("V")(*xs)
+    lap = lambda g: sum(sp.diff(g, v, 2) for v in xs)                                     # noqa: E731
+    phase = sp.exp(sp.I * sum(k * v for k, v in zip(ks, xs)))
+    lhs = sp.simplify((-lap(phase * f) / 2 + V * phase * f) / phase)
+    rhs = -lap(f) / 2 + V * f - sp.I * sum(k * sp.diff(f, v) for k, v in zip(ks, xs)) + sum(k**2 for k in ks) / 2 * f
+    avg = sphere_average()
+    return {"e^{-ik.r} H e^{ik.r} f = H f + k.p f + (k^2/2) f  (p = -i grad)": sp.simplify(sp.expand(lhs - rhs)) == 0,
+            "<delta^ij - khat^i khat^j> = (2/3) delta^ij, so (3/2)(2/3)(1/2) <p_a^2> = <p_a^2>/2":
+                all((1 if i == j else 0) - avg(i, j) == sp.Rational(2, 3) * (1 if i == j else 0) for i in range(3) for j in range(3))}
+
+
 def commutator():
     """[H, r_a x grad_a] f = -(r_a x grad_a V) f for a generic f and V of the six coordinates; then V = -Z/r1 - Z/r2 +
     1/r: r_1 x grad_1 V = +n/r^3 and r_2 x grad_2 V = -n/r^3 (n = r_1 x r_2), so m_1 = -n psi/r^3 = -m_2; and for a
@@ -256,6 +276,7 @@ def derive(args):
     ok = True
     for title, checks in (("a. the average over the photon's directions, for two labels", multipole_split()),
                           ("a'. the k^2 constant with every channel: no same-electron part, and r_1 - r_2 only", closure_identities()),
+                          ("a''. the k constant's same-electron part is the kinetic energy", phase_identity()),
                           ("b. the channel's source", commutator()),
                           ("c. its lead form where the electrons meet", lead_form())):
         lines.append(title)
@@ -407,12 +428,17 @@ def label_integrands(fields):
                                          ("F3", +1, (t1, t2), (S1, S2), (w1, w2), (v1, v2), (l1, l2), (m1, m2)),
                                          ("A3", -1, (S1, S2), (S1, S2), (u1, u2), (v1, v2), (m1, m2), (m1, m2))):
         # symmetrized in the two orders: <A_a|B_b> + <B_a|A_b> over 2, and <C_a|D_b> + <D_a|C_b>
-        pair = lambda a, b: (sign * (3 * (dot(A[a], B[b]) + dot(B[a], A[b])) / 2                 # noqa: E731
-                                     - (dot(C[a], D[b]) + dot(D[a], C[b]))) / 10)
+        e2 = lambda a, b: sign * 3 * (dot(A[a], B[b]) + dot(B[a], A[b])) / 20                   # noqa: E731
+        e1 = lambda a, b: -sign * (dot(C[a], D[b]) + dot(D[a], C[b])) / 10                       # noqa: E731
         mag = lambda a, b: sign * (dot(E[a], Fv[b]) + dot(Fv[a], E[b])) / 8                      # noqa: E731
+        pair = lambda a, b: e2(a, b) + e1(a, b)                                                  # noqa: E731
         out[key] = {"cross": pair(0, 1) + pair(1, 0) + mag(0, 1) + mag(1, 0),
                     "direct": pair(0, 0) + pair(1, 1) + mag(0, 0) + mag(1, 1),
-                    "cross M1": mag(0, 1) + mag(1, 0)}
+                    "cross M1": mag(0, 1) + mag(1, 0),
+                    # by channel (added at 01:38 UTC: the sum-rule targets of the other two channels' rows):
+                    # E2 = the tensor channel (t, S; D^e states), E1E3 = the vector channel (w, u, d, v; P^o states)
+                    "cross E2": e2(0, 1) + e2(1, 0), "direct E2": e2(0, 0) + e2(1, 1),
+                    "cross E1E3": e1(0, 1) + e1(1, 0), "direct E1E3": e1(0, 0) + e1(1, 1)}
     return out
 
 
@@ -424,8 +450,9 @@ def label_row(state, order, chunk=20000):
     from hessian import Evaluator2, cartesian_derivatives
     ev = Evaluator2(state.float_coefficients())
     r1, r2, r, wq, *_ = qd.symmetric_rule(order)
+    parts = ("cross", "direct", "cross M1", "cross E2", "direct E2", "cross E1E3", "direct E1E3")
     sums = {"norm": 0.0, "whole": dict.fromkeys(("G3", "F3", "A3"), 0.0),
-            "labels": {k: dict.fromkeys(("cross", "direct", "cross M1"), 0.0) for k in ("G3", "F3", "A3")}}
+            "labels": {k: dict.fromkeys(parts, 0.0) for k in ("G3", "F3", "A3")}}
     for s in range(0, r1.size, chunk):
         sl = slice(s, s + chunk)
         psi, grad, hess = cartesian_derivatives(ev, "S", r1[sl], r2[sl], r[sl])
@@ -451,8 +478,10 @@ def label_row(state, order, chunk=20000):
 def labels(args):
     from states import solve_state
     rows = []
+    if args.from_json:                                     # print again from stored rows (no computation)
+        rows = json.loads(pathlib.Path(args.from_json).read_text())["rows"]
     for om, order in ((8, 10), (10, 10), (10, 12)):
-        if args.quick and (om, order) != (8, 10):
+        if args.from_json or (args.quick and (om, order) != (8, 10)):
             continue
         rows.append(label_row(solve_state("2^3S", om), order))
         print(rows[-1], flush=True)
@@ -468,6 +497,17 @@ def labels(args):
             lines.append(f"        {r['omega']:5d} {r['order']:5d} {r[key]['cross']:16.10f} {r[key]['direct']:16.10f} {r[key]['cross M1']:16.10f} "
                          f"{r[key]['whole']:16.10f} {r[key]['cross + direct - whole']:13.1e} {d}")
         lines.append("")
+    lines += ["  by channel, the row of the largest (Omega, order): the share of each constant from the tensor channel (E2: t, S;",
+              "  D^e states), the vector channel (E1E3: w, u, d, v; P^o states) and the magnetic-dipole channel (M1; P^e states).",
+              "  Sum-rule targets for the rows still to build: a row of one channel on exchange-symmetric functions, with the",
+              "  difference sources f^- = f_1 - f_2 and the whole's prefactors, has <f^-|g^-> = <f_1|g_1> + <f_2|g_2> - <f_1|g_2> - <f_2|g_1>,",
+              "  so its closure for each constant is (direct share) - (cross share) of that channel; the row on antisymmetric",
+              "  functions has their sum.",
+              f"  {'':4s} {'cross E2':>16s} {'direct E2':>16s} {'cross E1E3':>16s} {'direct E1E3':>16s} {'cross M1':>16s}"]
+    for key in ("G3", "F3", "A3"):
+        r = rows[-1][key]
+        lines.append(f"  {key:4s} {r['cross E2']:16.10f} {r['direct E2']:16.10f} {r['cross E1E3']:16.10f} {r['direct E1E3']:16.10f} {r['cross M1']:16.10f}")
+    lines.append("")
     rec = {"rows": rows}
     if len(rows) == 3:
         rec["values"] = {}
@@ -483,6 +523,32 @@ def labels(args):
     if args.out:
         pathlib.Path(args.out).write_text(text + "\n")
         pathlib.Path(args.out).with_suffix(".json").write_text(json.dumps(rec, indent=1) + "\n")
+    return 0
+
+
+def labels_check(args):
+    """Two exact statements about the label split, beside the rows of `labels` (a reading of stored numbers and of
+    the state's own exact <T>): G_3,direct = 0 (`closure_identities`) and F_3,direct = <T> (`phase_identity`)."""
+    from states import solve_state
+    rec = json.loads((HERE / "el3_m1_labels.json").read_text())
+    lines = ["W3b item 1: two exact checks of the label split of 2^3S (ESTIMATES beside exact statements; exploratory)", "",
+             f"  {'Omega':>5s} {'order':>5s} {'G3 direct':>12s} {'F3 direct':>16s} {'<T> of the state':>18s} {'F3 direct - <T>':>16s} {'-E - <T>':>10s}"]
+    out = []
+    for r in rec["rows"]:
+        st = solve_state("2^3S", r["omega"])
+        T = float(st.exact["T"].mid())
+        E = float(st.energy.mid())
+        out.append({"omega": r["omega"], "order": r["order"], "G3 direct": r["G3"]["direct"], "F3 direct": r["F3"]["direct"],
+                    "T": T, "F3 direct - T": r["F3"]["direct"] - T, "-E - T": -E - T})
+        lines.append(f"  {r['omega']:5d} {r['order']:5d} {r['G3']['direct']:12.1e} {r['F3']['direct']:16.10f} {T:18.10f} "
+                     f"{r['F3']['direct'] - T:16.1e} {-E - T:10.1e}")
+    lines += ["", "  G_3 is all label-cross: its same-electron part vanishes at every point once the magnetic-dipole term is in.",
+              "  F_3's same-electron part is the kinetic energy, so F_3,cross = F_3 - <T>."]
+    text = "\n".join(lines)
+    print(text)
+    if args.out:
+        pathlib.Path(args.out).write_text(text + "\n")
+        pathlib.Path(args.out).with_suffix(".json").write_text(json.dumps({"rows": out}, indent=1) + "\n")
     return 0
 
 
@@ -688,6 +754,9 @@ def main():
     p.add_argument("--out")
     p = sub.add_parser("labels")
     p.add_argument("--quick", action="store_true")
+    p.add_argument("--from-json")
+    p.add_argument("--out")
+    p = sub.add_parser("labels-check")
     p.add_argument("--out")
     p = sub.add_parser("row")
     p.add_argument("--omega-s", type=int, default=8)
@@ -701,7 +770,7 @@ def main():
     p.add_argument("files", nargs="+")
     p.add_argument("--out")
     args = ap.parse_args()
-    return {"derive": derive, "number": number, "labels": labels, "row": row, "read": read}[args.cmd](args)
+    return {"derive": derive, "number": number, "labels": labels, "labels-check": labels_check, "row": row, "read": read}[args.cmd](args)
 
 
 if __name__ == "__main__":

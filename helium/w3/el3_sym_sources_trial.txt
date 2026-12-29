@@ -1,0 +1,16 @@
+W3b item 1, a brick: the difference sources of E_L3's tensor and vector channels on exchange-symmetric functions
+(ESTIMATES; sum rules only: no response and no value is formed)
+
+  2^3S Omega_S = 6, quadrature order 8; 1P^o-like functions: 60 (bulk sets to Omega = 3); 1D^e-like: 93 (to Omega = 3); no steep rungs
+  lowest levels above 2^3S: 0.05165 (P^o), 0.12552 (D^e)
+
+     closure              row      state alone  row/target - 1
+       G3 E2    -1.3877341550    -1.3896651239       -1.39e-03
+     G3 E1E3     1.3592457712     1.3578983665       +9.92e-04
+       F3 E2     2.9055825712     3.0448768895       -4.57e-02
+     F3 E1E3    -0.8941835427    -0.8182303758       +9.28e-02
+       A3 E2   -20.7886912992   -43.1829888468       -5.19e-01
+     A3 E1E3    -2.1666915761    -6.8749902763       -6.85e-01
+
+  G_3 and F_3 are sums of smooth weights and should be close; A_3's weights fall like omega^-3/2 and its nuclear
+  part needs steep rungs, which this trial has not: its sums are expected to fall well short.

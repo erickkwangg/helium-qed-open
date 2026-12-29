@@ -12,6 +12,10 @@ a'. the k^2 constant with every channel: no same-electron part, and r_1 - r_2 on
    OK   cross: with -(1/2) l_1.l_2 the integrand is (1/5)[2 r^2 g_1.g_2 - (r.g_1)(r.g_2)], r = r_1 - r_2
    OK   cross: without it the integrand is not a function of r_1 - r_2 alone
 
+a''. the k constant's same-electron part is the kinetic energy
+   OK   e^{-ik.r} H e^{ik.r} f = H f + k.p f + (k^2/2) f  (p = -i grad)
+   OK   <delta^ij - khat^i khat^j> = (2/3) delta^ij, so (3/2)(2/3)(1/2) <p_a^2> = <p_a^2>/2
+
 b. the channel's source
    OK   [H, r_1 x grad_1] f = -(r_1 x grad_1 V) f
    OK   [H, r_2 x grad_2] f = -(r_2 x grad_2 V) f

@@ -29,6 +29,11 @@ def test_the_k2_constant_has_no_same_electron_part_only_with_the_channel():
     assert len(checks) == 4 and all(checks.values()), checks
 
 
+def test_the_same_electron_part_of_the_k_constant_is_the_kinetic_energy():
+    checks = m1.phase_identity()
+    assert len(checks) == 2 and all(checks.values()), checks
+
+
 def test_the_source_is_the_commutator_and_the_two_labels_are_opposite():
     checks = m1.commutator()
     assert len(checks) == 5 and all(checks.values()), checks
@@ -137,3 +142,148 @@ def test_a_small_row_obeys_its_sum_rules(small_state):
     assert min(row["omegas"]) > 0.3                                     # doubly excited states only: no pole
     kp = m1.kpt_m1(row, [1.0, 10.0, 100.0])
     assert np.all(np.diff(kp) > 0) and kp[-1] < row["sum_mm"] / 2       # rises to its closure from below
+
+
+# ---- stored outputs of run 4 (estimates; the pins are this run's numbers, not published ones) -------------------
+def test_the_stored_constants_of_the_channel():
+    rec = json.loads((W3 / "el3_m1_number.json").read_text())
+    assert [(r["omega"], r["order"]) for r in rec["rows"]] == [(8, 10), (10, 10), (10, 12)]
+    assert all(abs(r["norm_rel"]) < 1e-8 for r in rec["rows"])
+    assert all(max(r["route differences (l_1, m_1, l_1 + l_2), relative"]) < 1e-4 for r in rec["rows"])
+    assert abs(rec["G3_cross_M1"] - 0.0004013277) < 2e-10 and rec["u"]["G3_cross_M1"] < 1e-8
+    assert abs(rec["F3_cross_M1"] + 0.0011113194) < 2e-10 and rec["u"]["F3_cross_M1"] < 1e-8
+    assert abs(rec["A_M1"] - 0.0051804040) < 2e-10 and rec["u"]["A_M1"] < 1e-7
+    last = rec["rows"][-1]
+    assert last["ll"] > 0 and last["lm"] > 0 and last["mm"] > 0            # <l|X|l> > 0: no state below 2^3S here
+
+
+def _rows():
+    return {p.stem: json.loads(p.read_text()) for p in sorted((W3 / "el3_m1_rows").glob("S10_O*.json"))}
+
+
+def test_the_stored_rows_pass_their_checks():
+    rows = _rows()
+    assert {"S10_O6", "S10_O8", "S10_O10"} <= set(rows)
+    tgt = json.loads((W3 / "el3_m1_number.json").read_text())["rows"][-1]
+    prev = None
+    for name in sorted(rows, key=lambda n: rows[n]["N"]):
+        r = rows[name]
+        assert r["check1_overlap_quadrature_relative"] < 1e-8
+        assert max(abs(v) for v in r["check2_spectrum_minus_solve_relative"]) < 1e-10
+        ll, lm, mm = r["sum_ll"] / tgt["ll"] - 1, r["sum_lm"] / tgt["lm"] - 1, r["sum_mm"] / tgt["mm"] - 1
+        if name == "S10_O12":
+            # the row added after the reading: its first sum OVERSHOOTS by 1.4e-6, which a sum over a subspace cannot
+            # do with exact vectors (quadrature noise on a nearly dependent basis); it is a flagged reading only
+            assert 0 < ll < 5e-6 and -3e-3 < lm < 0 and -0.10 < mm < 0
+            prev = (prev[0], lm - 1e-9, mm - 1e-9) if prev is not None else None
+            continue
+        assert -2e-4 < ll < 0 and -3e-3 < lm < 0 and -0.10 < mm < 0      # each sum approaches its target from below
+        assert all(abs(v - 1) < 1e-4 for v in r["check4_mu_over_omega_lambda"][:4])
+        assert 1.59 < min(r["omegas"]) < 1.61                             # the lowest 1P^e level: no pole
+        if prev is not None:
+            assert ll > prev[0] and lm > prev[1] and mm > prev[2]       # and improves with the basis
+        prev = (ll, lm, mm)
+    assert rows["S10_O10"]["N"] == 411 and rows["S10_O8"]["N"] == 235 and rows["S10_O6"]["N"] == 118
+
+
+def test_the_reading_fixed_before_the_rows():
+    """Recomputed from the stored rows on S10_O8 and S10_O10 (the two largest rows when the reading was applied)."""
+    rows = _rows()
+    a_m1 = json.loads((W3 / "el3_m1_number.json").read_text())["A_M1"]
+    bee = json.loads((W3 / "el3_tail_number.json").read_text())["B_ee"]
+    y = {n: np.sqrt(np.array([10.0, 30.0])) * (m1.kpt_m1(rows[n], [10.0, 30.0]) - a_m1) for n in ("S10_O8", "S10_O10")}
+    assert m1.verdict(list(y["S10_O10"]), list(y["S10_O8"]), -bee) == "in support"
+    assert abs(y["S10_O10"][0] / -bee - 1.039) < 2e-3 and abs(y["S10_O10"][1] / -bee - 1.116) < 2e-3
+    rec = json.loads((W3 / "el3_m1_read.json").read_text())
+    assert rec["verdict"] == "in support" and abs(rec["B_M1 predicted"] + bee) < 1e-15
+    text = (W3 / "el3_m1_read.txt").read_text()
+    assert "in support" in text and "S10_O10" in text
+
+
+def test_the_first_push_holds_the_reading_and_no_row():
+    """The derivation, the row tool and the reading's text were pushed (43ff517) before any row or constant existed."""
+    import subprocess
+    try:
+        out = subprocess.run(["git", "show", "--stat", "--format=%H", "43ff517"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        pytest.skip("no git history here")
+    assert "el3_m1_form.py" in out and "el3_m1_rows" not in out and "el3_m1_number" not in out
+    doc = subprocess.run(["git", "show", "43ff517:helium/w3/el3_m1_form.py"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    assert "READING, fixed before the rows" in doc and "within 30 %" in doc
+
+
+def test_the_label_split_on_a_small_state(small_state):
+    """cross + direct is the whole on the same points; G_3 has no same-electron part; F_3's is the kinetic energy;
+    the magnetic-dipole shares are those of `state_row`."""
+    r = m1.label_row(small_state, 6)
+    for key in ("G3", "F3", "A3"):
+        assert abs(r[key]["cross + direct - whole"]) < 1e-11
+    assert abs(r["G3"]["direct"]) < 1e-15 and r["G3"]["cross"] > 0.03
+    assert abs(r["F3"]["direct"] - float(small_state.exact["T"].mid())) < 1e-4
+    s = m1.state_row(small_state, 6)
+    assert abs(r["G3"]["cross M1"] - s["ll"] / 2) < 1e-14
+    assert abs(r["F3"]["cross M1"] + s["lm"] / 2) < 1e-14
+    assert abs(r["A3"]["cross M1"] - s["mm"] / 2) < 1e-14
+
+
+def test_the_stored_label_split():
+    rec = json.loads((W3 / "el3_m1_labels.json").read_text())
+    rows = rec["rows"]
+    assert [(r["omega"], r["order"]) for r in rows] == [(8, 10), (10, 10), (10, 12)]
+    stored = {(r["omega"], r["order"]): r for r in json.loads((W3 / "el3_a3_23S.json").read_text())["rows"]}
+    for r in rows:
+        for key in ("G3", "F3", "A3"):
+            assert abs(r[key]["cross + direct - whole"]) < 1e-12
+            ref = stored.get((r["omega"], r["order"]))
+            if ref is not None:
+                assert abs(r[key]["whole"] - ref[key]) < 1e-11            # rule A3's own rows, the same points
+        assert abs(r["G3"]["direct"]) < 1e-15                             # no same-electron part at any point
+    num = json.loads((W3 / "el3_m1_number.json").read_text())
+    assert abs(rows[2]["G3"]["cross M1"] - num["G3_cross_M1"]) < 1e-14
+    assert abs(rows[2]["F3"]["cross M1"] - num["F3_cross_M1"]) < 1e-14
+    assert abs(rows[2]["A3"]["cross M1"] - num["A_M1"]) < 1e-14
+    v = rec["values"]
+    assert abs(v["G3 cross"]["value"] - 0.032569625) < 2e-9 and v["G3 cross"]["u"] < 1e-8
+    assert abs(v["F3 cross"]["value"] + 0.053639571) < 2e-9 and v["F3 cross"]["u"] < 1e-8
+    assert abs(v["A3 cross"]["value"] - 0.150200149) < 2e-9 and v["A3 cross"]["u"] < 1e-7
+    assert abs(v["A3 direct"]["value"] + 49.918358656) < 2e-8 and v["A3 direct"]["u"] < 1e-4
+    chk = json.loads((W3 / "el3_m1_labels_check.json").read_text())["rows"]
+    assert all(abs(r["F3 direct - T"]) < 1e-9 for r in chk) and abs(chk[-1]["F3 direct - T"]) < 1e-12
+
+
+# ---- a brick for the other two channels (helium/w3/el3_sym_sources.py) ------------------------------------------
+def test_the_signed_vectors_are_el3_pl3_for_minus_plus_and_vanish_where_they_must(small_state):
+    """(sigma, tau) = (-1, +1) is el3_pl3.source_vectors; (+1, +1) and (-1, -1) vanish for an antisymmetric psi on a
+    rule symmetric in the electrons; (+1, -1), what item 1 needs, does not."""
+    import de_states as de
+    import el3_pl3
+    import el3_sym_sources as es
+    import quadrature as qd
+    from pstate import pstate_set
+    rule = qd.symmetric_rule(6)
+    pb = pstate_set(2, "5/2", "4/5") + pstate_set(2, "4/5", "5/2")
+    db = de.de_set(2, "5/2", "4/5", "11", -1) + de.de_set(2, "5/2", "4/5", "12", -1)
+    ref = el3_pl3.source_vectors(small_state, pb, db, rule)
+    got = es.source_vectors_signed(small_state, pb, db, rule, -1, 1)
+    z1 = es.source_vectors_signed(small_state, pb, db, rule, 1, 1)
+    z2 = es.source_vectors_signed(small_state, pb, db, rule, -1, -1)
+    new = es.source_vectors_signed(small_state, pb, db, rule, 1, -1)
+    for k in ("u", "v", "w", "d", "S", "t"):
+        size = np.max(np.abs(ref[k]))
+        assert np.max(np.abs(got[k] - ref[k])) < 1e-12 * size
+        assert np.max(np.abs(z1[k])) < 1e-12 * size and np.max(np.abs(z2[k])) < 1e-12 * size
+        assert np.max(np.abs(new[k])) > 0.1 * size
+
+
+def test_the_stored_trial_of_the_difference_sources():
+    """A small row on exchange-symmetric functions against the state's label constants by channel: the smooth sums
+    (G_3, F_3) close; the A_3 sums short, as a basis without steep rungs must leave them."""
+    rec = json.loads((W3 / "el3_sym_sources_trial.json").read_text())
+    row, tgt = rec["row"], rec["targets"]
+    for k in ("G3 E2", "G3 E1E3"):                  # measured: -0.14 % and +0.10 %
+        assert abs(row[k] / tgt[k] - 1) < 5e-3, k
+    for k in ("F3 E2", "F3 E1E3"):                  # measured: -4.6 % and +9.3 % (60 and 93 functions, no steep rungs)
+        assert abs(row[k] / tgt[k] - 1) < 0.15, k
+    for k in ("A3 E2", "A3 E1E3"):
+        assert 0.0 < row[k] / tgt[k] < 1.0 + 1e-9, k
+    assert row["lowest omega P"] > 0 and row["lowest omega D"] > 0

@@ -1,0 +1,9 @@
+W3b item 1: two exact checks of the label split of 2^3S (ESTIMATES beside exact statements; exploratory)
+
+  Omega order    G3 direct        F3 direct   <T> of the state  F3 direct - <T>   -E - <T>
+      8    10      5.5e-20     2.1752293784       2.1752293784          2.1e-11   -1.5e-10
+     10    10     -2.9e-18     2.1752293783       2.1752293782          2.2e-11    4.4e-14
+     10    12      3.7e-19     2.1752293782       2.1752293782         -3.6e-14    4.4e-14
+
+  G_3 is all label-cross: its same-electron part vanishes at every point once the magnetic-dipole term is in.
+  F_3's same-electron part is the kinetic energy, so F_3,cross = F_3 - <T>.

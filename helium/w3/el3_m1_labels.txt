@@ -1,0 +1,38 @@
+W3b item 1: G_3, F_3, A_3 of 2^3S by label, from the state alone (ESTIMATES; readings; exploratory)
+
+  cross: the photon leaves one electron and is absorbed by the other; direct: the same electron;
+  'cross M1': the magnetic-dipole channel's share of the cross part (the direct part has the opposite)
+
+  G3:  Omega order            cross           direct         cross M1            whole c + d - whole whole - rule A3 row
+            8    10     0.0325696244    -0.0000000000     0.0004013279     0.0325696244       0.0e+00             3.5e-17
+           10    10     0.0325696245    -0.0000000000     0.0004013277     0.0325696245       1.4e-17             3.5e-17
+           10    12     0.0325696246    -0.0000000000     0.0004013277     0.0325696246       0.0e+00     (no stored row)
+
+  F3:  Omega order            cross           direct         cross M1            whole c + d - whole whole - rule A3 row
+            8    10    -0.0536395711     2.1752293784    -0.0011113210     2.1215898073       0.0e+00             2.2e-15
+           10    10    -0.0536395711     2.1752293783    -0.0011113194     2.1215898072       3.6e-15            -1.8e-15
+           10    12    -0.0536395711     2.1752293782    -0.0011113194     2.1215898072       8.9e-16     (no stored row)
+
+  A3:  Omega order            cross           direct         cross M1            whole c + d - whole whole - rule A3 row
+            8    10     0.1502001448   -49.9183712905     0.0051804169   -49.7681711457       4.3e-14             0.0e+00
+           10    10     0.1502001490   -49.9183586561     0.0051804040   -49.7681585072       7.1e-15             2.8e-14
+           10    12     0.1502001490   -49.9183586558     0.0051804040   -49.7681585069       1.4e-14     (no stored row)
+
+  by channel, the row of the largest (Omega, order): the share of each constant from the tensor channel (E2: t, S;
+  D^e states), the vector channel (E1E3: w, u, d, v; P^o states) and the magnetic-dipole channel (M1; P^e states).
+  Sum-rule targets for the rows still to build: a row of one channel on exchange-symmetric functions, with the
+  difference sources f^- = f_1 - f_2 and the whole's prefactors, has <f^-|g^-> = <f_1|g_1> + <f_2|g_2> - <f_1|g_2> - <f_2|g_1>,
+  so its closure for each constant is (direct share) - (cross share) of that channel; the row on antisymmetric
+  functions has their sum.
+               cross E2        direct E2       cross E1E3      direct E1E3         cross M1
+  G3      -0.0012590877    -1.3909191528     0.0334273847     1.3913204804     0.0004013277
+  F3       0.0002222639     3.0450988656    -0.0527505155    -0.8709808068    -0.0011113194
+  A3       0.0070804566   -43.1761001485     0.1379392883    -6.7370781033     0.0051804040
+
+  readings (the row (10, 12); u: twice the state's step 8 -> 10 at order 10 plus the order's step 10 -> 12):
+    G3 cross  = +0.032569625  (u 3.9e-10)
+    G3 direct = -0.000000000  (u 5.5e-18)
+    F3 cross  = -0.053639571  (u 4.8e-11)
+    F3 direct = +2.175229378  (u 3.1e-10)
+    A3 cross  = +0.150200149  (u 8.3e-09)
+    A3 direct = -49.918358656  (u 2.5e-05)
