@@ -1,0 +1,131 @@
+{
+ "rows": [
+  {
+   "what": "E1 integrand (U/e^2) in d = 3",
+   "result": "equal"
+  },
+  {
+   "what": "E3 integrand (U/e^2) in d = 3",
+   "result": "equal"
+  },
+  {
+   "what": "E4 integrand (U/e^2) in d = 3",
+   "result": "equal"
+  },
+  {
+   "what": "E7+E8 integrand (U/e^2) in d = 3",
+   "result": "equal"
+  },
+  {
+   "what": "E15 integrand (U/e^2) in d = 3",
+   "result": "equal"
+  },
+  {
+   "what": "E16 integrand (U/e^2) in d = 3",
+   "result": "equal"
+  },
+  {
+   "what": "E1 integrand (U/e^2) in d = 4",
+   "result": "equal"
+  },
+  {
+   "what": "E3 integrand (U/e^2) in d = 4",
+   "result": "equal"
+  },
+  {
+   "what": "E4 integrand (U/e^2) in d = 4",
+   "result": "equal"
+  },
+  {
+   "what": "E7+E8 integrand (U/e^2) in d = 4",
+   "result": "equal"
+  },
+  {
+   "what": "E15 integrand (U/e^2) in d = 4",
+   "result": "equal"
+  },
+  {
+   "what": "E16 integrand (U/e^2) in d = 4",
+   "result": "equal"
+  },
+  {
+   "what": "E1 integrand (U/e^2) in d = 5",
+   "result": "equal"
+  },
+  {
+   "what": "E3 integrand (U/e^2) in d = 5",
+   "result": "equal"
+  },
+  {
+   "what": "E4 integrand (U/e^2) in d = 5",
+   "result": "equal"
+  },
+  {
+   "what": "E7+E8 integrand (U/e^2) in d = 5",
+   "result": "equal"
+  },
+  {
+   "what": "E15 integrand (U/e^2) in d = 5",
+   "result": "equal"
+  },
+  {
+   "what": "E16 integrand (U/e^2) in d = 5",
+   "result": "equal"
+  },
+  {
+   "what": "E1 integrand (U/e^2) in d = 6",
+   "result": "equal"
+  },
+  {
+   "what": "E3 integrand (U/e^2) in d = 6",
+   "result": "equal"
+  },
+  {
+   "what": "E4 integrand (U/e^2) in d = 6",
+   "result": "equal"
+  },
+  {
+   "what": "E7+E8 integrand (U/e^2) in d = 6",
+   "result": "equal"
+  },
+  {
+   "what": "E15 integrand (U/e^2) in d = 6",
+   "result": "equal"
+  },
+  {
+   "what": "E16 integrand (U/e^2) in d = 6",
+   "result": "equal"
+  },
+  {
+   "what": "H_1 at eps -> 0 (alpha^2 units)",
+   "result": "equal"
+  },
+  {
+   "what": "E3: proportional to sum_a {p_a^2, delta^d(r)} (printed: E_3 = 0 on triplets); ours c = 1/24",
+   "result": "equal"
+  },
+  {
+   "what": "H_4 at eps -> 0 (alpha^2 units)",
+   "result": "equal"
+  },
+  {
+   "what": "H_7 + H_8 at eps -> 0 (alpha^2 units)",
+   "result": "equal"
+  },
+  {
+   "what": "H_15 at eps -> 0 (alpha^2 units)",
+   "result": "equal"
+  },
+  {
+   "what": "H_16 at eps -> 0 (alpha^2 units)",
+   "result": "equal"
+  },
+  {
+   "what": "kappa to O(eps): ours 2*epsilon + 1/2 (alpha/pi) against 1/2 + 2 eps",
+   "result": "equal"
+  }
+ ],
+ "n_equal": 31,
+ "n_rows": 31,
+ "source_check": "all cited fragments found"
+}

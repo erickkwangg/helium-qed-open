@@ -1,0 +1,35 @@
+W5 stage D6 part 2: E_1, E_3, E_4, E_7 + E_8, E_15, E_16, ours against PYP21r (arXiv:2012.00503v2)
+our derivation's checks all pass: True
+  equal      E1 integrand (U/e^2) in d = 3
+  equal      E3 integrand (U/e^2) in d = 3
+  equal      E4 integrand (U/e^2) in d = 3
+  equal      E7+E8 integrand (U/e^2) in d = 3
+  equal      E15 integrand (U/e^2) in d = 3
+  equal      E16 integrand (U/e^2) in d = 3
+  equal      E1 integrand (U/e^2) in d = 4
+  equal      E3 integrand (U/e^2) in d = 4
+  equal      E4 integrand (U/e^2) in d = 4
+  equal      E7+E8 integrand (U/e^2) in d = 4
+  equal      E15 integrand (U/e^2) in d = 4
+  equal      E16 integrand (U/e^2) in d = 4
+  equal      E1 integrand (U/e^2) in d = 5
+  equal      E3 integrand (U/e^2) in d = 5
+  equal      E4 integrand (U/e^2) in d = 5
+  equal      E7+E8 integrand (U/e^2) in d = 5
+  equal      E15 integrand (U/e^2) in d = 5
+  equal      E16 integrand (U/e^2) in d = 5
+  equal      E1 integrand (U/e^2) in d = 6
+  equal      E3 integrand (U/e^2) in d = 6
+  equal      E4 integrand (U/e^2) in d = 6
+  equal      E7+E8 integrand (U/e^2) in d = 6
+  equal      E15 integrand (U/e^2) in d = 6
+  equal      E16 integrand (U/e^2) in d = 6
+  equal      H_1 at eps -> 0 (alpha^2 units)
+  equal      E3: proportional to sum_a {p_a^2, delta^d(r)} (printed: E_3 = 0 on triplets); ours c = 1/24
+  equal      H_4 at eps -> 0 (alpha^2 units)
+  equal      H_7 + H_8 at eps -> 0 (alpha^2 units)
+  equal      H_15 at eps -> 0 (alpha^2 units)
+  equal      H_16 at eps -> 0 (alpha^2 units)
+  equal      kappa to O(eps): ours 2*epsilon + 1/2 (alpha/pi) against 1/2 + 2 eps
+31 of 31 rows equal
+source lines: all cited fragments found
