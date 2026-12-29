@@ -1,0 +1,18 @@
+W5 stage D6, part 1b: E_14 (derived; the printed H_14 not used)
+python 3.12.16, sympy 1.14.0
+
+bilinears and the isotropic average of sigma1^ij sigma2^kl (d = 3, 4, 5): {'bilinears_d3': True, 'isotropic_average_d3': True, 'bilinears_d4': True, 'isotropic_average_d4': True, 'bilinears_d5': True, 'isotropic_average_d5': True}
+
+1. U_14 / e^2 times |q|^2 (numerator), d = 3:
+   spin-independent part: {'(q.q)(q.q)': kappa/16}
+   isotropic spin-spin part D^aa (multiplies sigma1.sigma2(3-vector)/3): {'(q.q)(P1.P2)': kappa/4, '(q.P1)(q.P2)': -kappa/4}
+
+2. H_14 (alpha^2 units; kappa from D1; spin part in PYP21r's sigma1.sigma2 = sigma1^ij sigma2^ij):
+   H_14 = sum over terms: coefficient x invariant / |q|^2
+   spin-independent  (q.q)(q.q) / q^2: exact -(2*epsilon + 1)/(8*(2*epsilon - 1)); eps -> 0: 1/8
+   sigma1.sigma2     (q.q)(P1.P2) / q^2: exact -(2*epsilon + 1)/(12*(2*epsilon - 1)); eps -> 0: 1/12
+   sigma1.sigma2     (q.P1)(q.P2) / q^2: exact (2*epsilon + 1)/(12*(2*epsilon - 1)); eps -> 0: -1/12
+
+checks: {'bilinears_d3': True, 'isotropic_average_d3': True, 'bilinears_d4': True, 'isotropic_average_d4': True, 'bilinears_d5': True, 'isotropic_average_d5': True, 'spin_independent_matched': True, 'spin_spin_trace_matched': True}
+all checks pass: True
+runtime 85.3 s

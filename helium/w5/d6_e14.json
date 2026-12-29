@@ -1,0 +1,47 @@
+{
+ "stage": "D6 part 1b",
+ "units": "alpha^2 times the momentum-space operator (m = 1, e^2 = 4 pi alpha); kappa in alpha/pi from d1_form_factors.json; d = 3 for the spin average",
+ "numerator_over_e2_kappa_symbolic": {
+  "spin_independent": {
+   "(q.q)(q.q)": "kappa/16"
+  },
+  "Daa_spin_spin_trace": {
+   "(q.q)(P1.P2)": "kappa/4",
+   "(q.P1)(q.P2)": "-kappa/4"
+  }
+ },
+ "H14_over_q2": {
+  "spin_independent": {
+   "(q.q)(q.q)": "-(2*epsilon + 1)/(8*(2*epsilon - 1))"
+  },
+  "sigma1.sigma2": {
+   "(q.q)(P1.P2)": "-(2*epsilon + 1)/(12*(2*epsilon - 1))",
+   "(q.P1)(q.P2)": "(2*epsilon + 1)/(12*(2*epsilon - 1))"
+  }
+ },
+ "H14_over_q2_eps0": {
+  "spin_independent": {
+   "(q.q)(q.q)": "1/8"
+  },
+  "sigma1.sigma2": {
+   "(q.q)(P1.P2)": "1/12",
+   "(q.P1)(q.P2)": "-1/12"
+  }
+ },
+ "checks": {
+  "bilinears_d3": true,
+  "isotropic_average_d3": true,
+  "bilinears_d4": true,
+  "isotropic_average_d4": true,
+  "bilinears_d5": true,
+  "isotropic_average_d5": true,
+  "spin_independent_matched": true,
+  "spin_spin_trace_matched": true
+ },
+ "all_checks_pass": true,
+ "inputs": [
+  "d1_form_factors.json (exact_in_eps)",
+  "d6_e9_e11.py (spinors and bilinears)"
+ ],
+ "notes": "Invariants are products of two of (q.q), (q.P1), (q.P2), (P1.P1), (P1.P2), (P2.P2); each term is divided by |q|^2. Single-spin terms dropped."
+}
