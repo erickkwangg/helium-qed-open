@@ -1,0 +1,3 @@
+W5 run 5: lowest 1D^o (sigma = +1) and 3D^o (sigma = -1) eigenvalues of small helium bases (exact matrices, mpmath eigenvalues; estimates)
+  2p3d-like, Omega 2 (N = 20): 1D^o -0.5636890348, 3D^o -0.5592639404
+  2p3d-like, Omega 3 (N = 40): 1D^o -0.5637791377, 3D^o -0.5593156574
