@@ -3509,11 +3509,11 @@ Task W3b, exploratory under D-007. Every number is an estimate unless a line say
 2. I saw the cancellation in the run's reasoning before the script ran; the SymPy script is the record and reproduces it.
 3. The reading's limits (30 % and 10 %) were my judgment from 41c. Before the rows I also estimated in reasoning, from 41n's one-electron numbers, that the next term could be as large as 30 to 40 % at k = 10 and 30; it came out at 4 % and 12 %. I did not change the pushed text.
 4. `labels`, `labels-check`, the three identities of 42b's second item, the row at Ω = 12 and `el3_sym_sources.py` were added after the first push. The docstring's READING paragraph is as pushed in 43ff517 (a test reads that commit). `labels` ran twice: the second time with the shares by channel added; the numbers of the first run did not change.
-5. My first limit for the quadrature's overlap in a test (10⁻⁸ at order 8) was a guess; the measured value is 1.9 × 10⁻⁸ and the test now asks 10⁻⁶ at that order. The stored rows (order 10) have 1.3 to 2.2 × 10⁻⁹.
+5. My first limit for the quadrature's overlap in a test (10⁻⁸ at order 8) was a guess; the measured value is 1.9 × 10⁻⁸ and the test now asks 10⁻⁶ at that order. The stored rows (order 10) have 1.3 to 2.8 × 10⁻⁹ (2.8 on the flagged fourth row; this line first said 2.2, the range of the first three).
 6. The rows, the constants and the fast tests ran side by side with numpy's threads oversubscribed (load 20 on four cores), so no timing of this run is clean: a row's vectors took 540 to 600 s and its matrices and spectrum 34 to 82 s.
 7. The fast test set started at 01:05 UTC, on the tree before this run's files; the new test file was run in full afterwards.
 
 **42i. What the next run does.**
 1. Item 1: the trial of 42f on families with steep rungs (`el3_pl3.d_family` and `el2_pl2.family_basis` with the signs of the symmetric kind), until F₃'s sums meet 42e's targets; then the rule for the sum of the three channels, pushed before its rows; then the rows. The label-cross D₃ needs YPP18's Z-free terms T₅ to T₇ evaluated for our state (38e has the Z part), and whether the label-cross part has a ln k/k term of its own is not derived.
 2. Item 3 as in 39f.
-Timings on this runner, alone: `derive` about 35 s; a row of `labels` 1 to 2 minutes; the row at Ω = 12 4.5 minutes on two workers; the test file about 2 minutes.
+Timings on this runner, alone: `derive` about 35 s; a row of `labels` 1 to 2 minutes; the row at Ω = 12 4.5 minutes on two workers; the test file 80 s (this line first said about 2 minutes, a time taken while other jobs ran).
