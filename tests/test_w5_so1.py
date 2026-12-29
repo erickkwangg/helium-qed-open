@@ -101,3 +101,14 @@ def test_stored_value_matches_rows():
         for k, v in value.items():
             if isinstance(v, float):
                 assert data["results"][key][k] == pytest.approx(v, rel=1e-12, abs=1e-15)
+
+
+def test_polarization_check_output():
+    """The committed output of so1_polarization_check.py (R3's own code on Q' and Q + Q'; 17 minutes,
+    so not re-run here): every difference is at the rounding of R3's 12-decimal strings."""
+    text = (ROOT / "helium" / "w5" / "so1_polarization_check_output.txt").read_text()
+    diffs = [float(line.rsplit("difference ", 1)[1]) for line in text.splitlines() if "difference " in line]
+    assert len(diffs) == 16
+    assert max(abs(d) for d in diffs) < 1e-12
+    worst = float(text.split("Largest relative difference: ")[1].split()[0])
+    assert worst < 1e-9

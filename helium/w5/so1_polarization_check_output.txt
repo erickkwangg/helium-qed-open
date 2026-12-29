@@ -1,0 +1,24 @@
+W5 run 2: rule SO1's bilinear forms against R3's own code on Q' and Q + Q' (estimates; a check)
+State 2^3S at Omega_S = 4; P^e bases Omega_P = (2, 3); quadrature log_rule, order 6.
+
+3Pe: x(Q_B) = ('1/2', '-3/4'), x(Q'_B) = ('1', '-1')
+   Omega_P = 2: T(Q'_B) so1 -0.04738668560601, R3's code -0.04738668560600, difference -9.7e-15
+   Omega_P = 2: T(Q_B + Q'_B) so1 -0.14762428023852, R3's code -0.14762428023900, difference +4.8e-13
+   Omega_P = 2: T(Q_B) so1 -0.02789054102659, R3's code -0.02789054102700, difference +4.1e-13
+   Omega_P = 2: T(Q'_B, Q_B) so1 -0.03617352680296; by polarization of R3's three runs -0.03617352680300; difference +4.3e-14
+   Omega_P = 3: T(Q'_B) so1 -0.04784678495528, R3's code -0.04784678495500, difference -2.8e-13
+   Omega_P = 3: T(Q_B + Q'_B) so1 -0.14894733822060, R3's code -0.14894733822100, difference +4.0e-13
+   Omega_P = 3: T(Q_B) so1 -0.02811351263828, R3's code -0.02811351263800, difference -2.8e-13
+   Omega_P = 3: T(Q'_B, Q_B) so1 -0.03649352031352; by polarization of R3's three runs -0.03649352031400; difference +4.8e-13
+
+1Pe: x(Q_C) = ('1/2', '1/4'), x(Q'_C) = ('1', '0')
+   Omega_P = 2: T(Q'_C) so1 -0.00444684703054, R3's code -0.00444684703100, difference +4.6e-13
+   Omega_P = 2: T(Q_C + Q'_C) so1 -0.01491752489649, R3's code -0.01491752489600, difference -4.9e-13
+   Omega_P = 2: T(Q_C) so1 -0.00328893054884, R3's code -0.00328893054900, difference +1.6e-13
+   Omega_P = 2: T(Q'_C, Q_C) so1 -0.00359087365856; by polarization of R3's three runs -0.00359087365800; difference -5.6e-13
+   Omega_P = 3: T(Q'_C) so1 -0.00456885727220, R3's code -0.00456885727200, difference -2.0e-13
+   Omega_P = 3: T(Q_C + Q'_C) so1 -0.01507244468271, R3's code -0.01507244468300, difference +2.9e-13
+   Omega_P = 3: T(Q_C) so1 -0.00329158215243, R3's code -0.00329158215200, difference -4.3e-13
+   Omega_P = 3: T(Q'_C, Q_C) so1 -0.00360600262904; by polarization of R3's three runs -0.00360600262950; difference +4.6e-13
+
+Largest relative difference: 1.3e-10 (1006 s)

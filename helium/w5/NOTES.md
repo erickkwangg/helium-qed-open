@@ -158,3 +158,66 @@ Tests: `tests/test_w5_d8_vp.py`: 14 fast tests (about 10 s) of the committed out
 - **Derived** (`d9_row_split.py`, exact, 2 s; pushed in 3e6aaa7 before `compare_d9b.py` existed). Each row of Tables 2–3 is one intermediate multiplet with its own Cartesian contraction, given in its label (PYP21 lines 505–590); Table 3's caption fixes the normalization of the components (⟨P^i|P^i⟩ = ⟨D^{ij}|D^{ij}⟩ = ⟨F^{ijk}|F^{ijk}⟩ = 1, summed). A Cartesian form of the Wigner–Eckart theorem gives, for each row, the ratio of its contraction to the traced sum of part 1 restricted to that multiplet. Multiplets are modelled as symmetric traceless tensors with exact projectors; the invariant tensor of each matrix element is checked to be unique up to a factor, so the ratio does not depend on the reduced amplitudes. The derived prefactors (times 1/π) are 2/3, 1/3, 1/3 for 2³S (³Pᵉ, ¹Pᵉ, ³Dᵉ) and 1/3, 2/3, 1/6, 1/3, 1/5, 2/9, 1/3 for 2³P (³Pᵒ and ³Dᵒ of Q_B, ¹Pᵒ and ¹Dᵒ of Q_C, ³Pᵒ, ³Dᵒ and ³Fᵒ of Q_D). Rotations alone would also let Q_B and Q_C reach L = 0 from 2³P; parity forbids it (a reading: a two-electron L = 0 state has l₁ = l₂ and so even parity), so the table's rows are all the multiplets there are.
 - **Comparison, after the push** (`compare_d9b_output.txt`): all ten equal the printed prefactors.
 - **For M3.** The prefactors are not where the factor 2 comes from. With the rows as their labels state, the Q_B and Q_C rows enter once and the Q_D rows twice, for 2³P as for 2³S; C0's assembly in `compare_d9.py` used exactly this. What is left of M3 is the size of the printed Q_B and Q_C row values, which only our own second-order sums (step 3) can test.
+
+## 11. Run 2 (2026-12-29, GitHub Actions run 52453784399; Claude Opus 5.5, max effort)
+
+### 11a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 6cb9084 | Rule SO1 in the docstring of `so1_spin_rows.py`, with the code, the unit terms (`so1_terms.json`) and tests (`tests/test_w5_so1.py`); pushed before any production row existed |
+| 02038c1 | The seven production rows (`so1_rows/`) and the rule applied once (`so1_value.json`, `so1_value_output.txt`); pushed before the comparison was run |
+| 868f411 | The comparison: `compare_so1.py` and `compare_so1_output.txt`, with a check of the cited source lines |
+
+Before writing the rule I noticed that R3's E_D divided by π equals the printed ³Dᵉ row to its digits. The rule's docstring says so.
+
+### 11b. What rule SO1 computes, and how
+
+- **The rows, as Table 2 labels them** (PYP21 lines 504–519): ³Pᵉ = (2/(3π))⟨Q′_B G Q_B⟩ and ¹Pᵉ = (1/(3π))⟨Q′_C G Q_C⟩, with G = (E₀ − H₀)⁻¹ (no state excluded: 2³S lies below every Pᵉ state); ³Dᵉ = (1/(3π))⟨Q_D G Q_D⟩, which is R3's E_D divided by π (`helium/w2/ed_23S.json`, R3's rule), with u = u(E_D)/π.
+- **Operators.** Q_B and Q_C are R3's (P06's), the same as PYP21 lines 342–348. Q′_B = (Z/2)N₊ − E₋ and Q′_C = (Z/2)N₋ are the κ coefficients. Their ratios to Q come from our D9 part 2a (`d9_kappa_breit.json`, read by the code).
+- **Method.** R3's transformed second-order sum (`helium/w2/spin_second_order.py`), made bilinear. Every quantity in it is linear in the operator's two coefficients (nuclear, electron–electron). So each family is computed for two unit operators, and T_cd = ⟨f_c − g_c|G|f_d − g_d⟩ − ⟨U_c|f_d⟩ − ⟨f_c|U_d⟩ + ⟨g_c|U_d⟩. This equals ⟨f_c|G|f_d⟩ for any U, since G g = −U. The diagonal form is R3's sum, so the same run gives R3's E_B and E_C back.
+- **Cost.** Three jobs side by side on the runner's four cores (not two, as section 8 assumed), about 8 minutes each: quadrature 2–4 minutes, exact matrices and the arb solves 3–4 minutes.
+
+### 11c. Values (estimates; rule SO1 applied once; every check passes)
+
+| Row (α⁷m) | Value | u | Parts of u |
+|---|---|---|---|
+| ³Pᵉ, (2/(3π))⟨Q′_B G Q_B⟩ | −0.007 736 863 | 1.4 × 10⁻⁷ | Ω_P step 3.5 × 10⁻⁸, Ω_S step 3.9 × 10⁻⁹, quadrature step 2.9 × 10⁻⁹ (each counted twice), noise 5.4 × 10⁻⁸ |
+| ¹Pᵉ, (1/(3π))⟨Q′_C G Q_C⟩ | −0.000 389 571 | 4.8 × 10⁻⁸ | Ω_P step 1.9 × 10⁻⁸, Ω_S step 5.3 × 10⁻⁹ (each twice); quadrature and noise below 10⁻¹⁰ |
+| ³Dᵉ, (1/(3π))⟨Q_D G Q_D⟩ = E_D(R3)/π | −0.001 224 717 | 8.0 × 10⁻⁸ | R3's u |
+| Spin part of E_SE^sec, ³Pᵉ + ¹Pᵉ + 2 × ³Dᵉ (the derived formula, 10c; Q′_D = 2Q_D) | −0.010 575 867 | 3.5 × 10⁻⁷ | linear sum |
+
+- **The checks.**
+  - Check 1: E_B and E_C from this code equal R3's twelve stored rows to 2.1 × 10⁻¹² or better.
+  - Check 2: the plain diagonal sums fall with Ω_P.
+  - Check 3: Cauchy–Schwarz holds. Q′ and Q are nearly parallel: a normalized overlap of 0.995 for B and 0.925 for C.
+  - Check 4: the noise and the asymmetry of ⟨g|U⟩ (at most 1.4 × 10⁻¹⁴) are far below 1 % of each value.
+- The transformed sums converge fast, as R3's did: the smallest bases are already within 3 × 10⁻⁷ of the value. The plain sums stay 3 to 4 % above them.
+- The factor 2 found in 11d does not come from the transformation: the plain sums, which use no U, give 1.95 and 1.92 times the printed rows at the value's basis, and they converge from above.
+- **A check by R3's own code** (`so1_polarization_check.py`, with its output). R3's unmodified code was run, with its own SymPy terms, on Q′ and Q + Q′ of each family (Ω_S = 4; Ω_P = 2 and 3; order 6). It gives the same sums as SO1's matrix to 5.6 × 10⁻¹³, which is the rounding of R3's 12-decimal output. T(Q′, Q) from R3's three runs by polarization equals SO1's to the same precision. With check 1, this tests all three entries of each family's matrix. It took 17 minutes, because it shared the cores with the test suite, so a fast test reads its committed output instead of re-running it.
+
+### 11d. The comparison (after the push), and M3
+
+- **Rows as printed** (`compare_so1_output.txt` part 1; u(ref) = half the last digit):
+  - The ³Dᵉ row agrees: ours − printed = +2.8 × 10⁻⁷, U = 5.8 × 10⁻⁷.
+  - The ³Pᵉ and ¹Pᵉ rows are twice the printed ones: ratios 2.0002 and 1.9978. Each is more than 3U from its printed value. Section 2 lets that be called "disagree" only after W5c and the expert confirm it, so it is not called that here.
+- **Rows as twice the printed values** (part 2): both agree, with differences −8.6 × 10⁻⁷ (U 1.1 × 10⁻⁶) and +4.3 × 10⁻⁷ (U 1.0 × 10⁻⁶).
+- **M3 is answered for 2³S.** The printed Q_B and Q_C rows of Table 2 are half the sums their labels state. Table 5 counts every row twice. For these two rows that gives the labelled sum the derived formula needs; for the ³Dᵉ row it gives the 2 × row that Q′_D = 2Q_D needs. So Table 5's E_SE(2³S) is right in this respect, and the 0.55 kHz that M3 put in doubt for 2³S is not there.
+  - With our three rows in C0's assembly (part 3; exploratory, since every other input is printed), E_SE(2³S) = −379.060 971 against Table 5's −379.061: they agree, U 8 × 10⁻⁴.
+  - What is left is a labelling slip in Table 2: two rows are half their labels. It changes no published energy. Under POLICIES.md it stays in this repository like any suspected error.
+- **One way the factor could arise** (a reading, not shown). The two rows would come out as printed if they were computed with Q′ taken as the coefficient of α/π (= 2κ) instead of κ. The ³Dᵉ row is labelled with Q_D twice, so it would not be affected, which fits.
+- **2³P is not answered.** C0's arithmetic (P-186 (e)) points the same way there: all rows counted twice reproduce Table 5 to +0.000 45. Only our own Table 3 rows can show it. There the gap would be 0.0372 α⁷m (5.07 kHz).
+- **Status.** Not blind: I knew the printed rows and M3, and the rule pushed first is the protection. Not checked by W5c or an expert. Our own sums of these rows did not exist at the registration commit, so these comparisons are not excluded from H1 (section 0). W5's preregistered row is its total, which does not exist yet.
+
+### 11e. Not done; next steps
+
+1. Table 3's seven spin rows for 2³P (M3 for 2³P). They need Q_B, Q_C and Q_D on the 2³P state, with intermediate families ³Pᵒ and ³Dᵒ (Q_B), ¹Pᵒ and ¹Dᵒ (Q_C), and ³Pᵒ, ³Dᵒ and ³Fᵒ (Q_D). W3 has exact matrices for the triplet odd families (`helium/w3/`, W3 runs 16–22); the singlet families and a U for a P-state reference are new. Write the rule first. If the bases do not fit the sandbox, add W5a (`needs-spark`).
+2. S_HR for both states (⟨H_R′ G H_R⟩; the largest second-order rows). R3's experience with E′_A (rounding noise in large bases; R3 NOTES 12a) applies.
+3. D8 part 2, D3 and the rest of section 3; review the helper's exact Dirac checks of VP3 (10b).
+4. As in 10d item 5: keep result numbers out of commit subjects.
+5. Step 4 (E_rad2, E_rad3). C8 has already checked both formulas against hydrogen sources by other authors (`helium/checks/c8/REPORT.md`): B₅₀; C₄₀, exactly; the scaling with the contact density 2Q₁; and the ℓ ≠ 0 part of C₄₀, which averages to zero over a centroid. H5 has compared their values with our Q₁. What W5 still owes is the argument, written as code, that no two-electron term survives at these orders on a triplet state. A reading, not yet code: at α⁷m the two- and three-loop electron–electron terms are contact terms δ³(r), and ⟨δ³(r)⟩ = 0 for a spatial function that is odd under exchange. Derivative terms such as p δ³(r) p carry two more powers of α, so with two loops they first appear at α⁸m.
+
+### 11f. Mistakes and corrections in run 2 (all before the rule was pushed)
+
+- The first draft of check 4 compared the noise term with a tenth of the Ω_P step. R3's E_B shows that the noise term can exceed that step (3.1 × 10⁻⁷ against 7.2 × 10⁻⁸), so this check would have rejected a sound basis. As pushed, the check asks for less than 1 % of the value.
+- The first draft of the noise baseline had a leftover placeholder line; it was removed.

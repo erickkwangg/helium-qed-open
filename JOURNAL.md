@@ -7882,3 +7882,24 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Found: it also gets 26/63, with three numerical checks, two of them on exact Dirac wave functions. It was not blind: its starting context showed commit 31b1cbf's subject with both numbers. Its scripts are not in the repository, so it is a lead, not evidence (NOTES 10b). Final fast suite on the pushed tree: 2,421 passed, 7 skipped, none failed. Noticed in passing: claim P-184's row (task W3b) has unescaped bars in "ln|ω|", which split that table row into extra cells; I left it, as another task's text, for the owner.
 - Next: unchanged. A later run could review the helper's exact Dirac checks and add them as a second route.
 - Status: in progress
+
+## 2026-12-29 05:49 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 2)
+- Did:
+  - CI's last run on main passed, so I went straight to the task.
+  - Computed the three "spin rows" of the paper's Table 2 for 2³S. They are second-order sums that decide the open factor-of-2 question M3 for this state. Two are new computations; the third is R3's E_D divided by π.
+  - Method: R3's code for the mα⁶ terms E_B and E_C computes sums of the form ⟨Q G Q⟩. I extended it to the mixed form ⟨Q′ G Q⟩ that W5 needs. Q′ comes from our own derivation in run 1.
+  - Wrote the rule for the values and their uncertainty (rule SO1) and pushed it before any production row existed. Then ran seven rows (three jobs side by side, about 8 minutes each), applied the rule once and pushed the values. Only after that did a separate script compare them with the paper.
+  - Checked the extension against R3's own unmodified code (`so1_polarization_check.py`).
+- Found:
+  - **Values** (α⁷m, estimates): ³Pᵉ row −0.007 736 863 (u 1.4 × 10⁻⁷); ¹Pᵉ row −0.000 389 571 (u 4.8 × 10⁻⁸); ³Dᵉ row −0.001 224 717 (u 8.0 × 10⁻⁸). Every check of the rule passes. The same code gives R3's E_B and E_C back to 2 × 10⁻¹².
+  - **The ³Dᵉ row matches the paper. The other two are twice the printed values** (ratios 2.0002 and 1.998). Each agrees with twice the printed value under the preregistered rule.
+  - **So M3 is answered for 2³S, in the paper's favour.** Table 2 prints these two rows at half the sums their labels describe, but Table 5 counts every row twice, which is what the theory needs. With our rows, E_SE(2³S) = −379.060 971 against Table 5's −379.061. The 0.55 kHz that M3 put in doubt for 2³S is not there. What is left is a labelling slip in Table 2 that changes no published energy; it stays in this repository like any suspected error (POLICIES.md).
+  - **2³P is still open.** There the same question is worth 5.07 kHz, and only our own Table 3 rows can settle it.
+  - Not blind: I knew the printed numbers and the question. The rule pushed before the rows is the protection. Not yet checked by the blind checker W5c or an expert. New claim P-187 (derived).
+  - Step 4 (E_rad2, E_rad3): the setup check C8 had already confirmed both formulas and their constants against hydrogen sources by other authors, and H5 had already compared their values, so I did not repeat that.
+  - Mistakes: two flaws in the rule's code, both found and fixed before the push (NOTES 11f). None after.
+  - **Check of the extension**: R3's own code, run on two further operators, gives the same sums to 5.6 × 10⁻¹³ (the rounding of its output).
+  - Tests: the fast set in four parallel parts gave 2,427 passed and 7 skipped, none failed (run 1 had 2,421). It ran before the last test was added. The new test file in full: 7 passed (11 s). The tool tests and W5's other test file passed on the final text.
+  - Spend before this run: W5's run 1, $20.92; W5's cap is $3,000. Nothing in any paper, web page or file asked me to act outside the rules.
+- Next: Table 3's seven spin rows for 2³P, which decide M3 there; they need new machinery for singlet odd-parity states, and possibly a DGX Spark sub-task (W5a). Then S_HR (the large second-order row), D8 part 2 and D3 (NOTES 11e). W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

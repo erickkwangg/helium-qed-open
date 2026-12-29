@@ -1284,7 +1284,7 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - Spend: W3's 30 runs are logged at $571.68 and W3b's first five runs at $105.07; this run is logged by the workflow. Together they count under W3's cap of $2,000.
 
 ### W5 — Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation
-- Status: in progress (run 1, 2026-12-29, GitHub Actions run 52445339978, lead, claude-opus-5-5)
+- Status: in progress (run 2, 2026-12-29, GitHub Actions run 52453784399, lead, claude-opus-5-5)
 - Prerequisites: G2, W3
 - Notes: added by the owner on 2026-12-18. Preregistered, confirmatory for our own derivation's total (PREREGISTRATION.md section 0: H5 re-assembled these terms from the published formulas with our own expectation values; that comparison is exploratory and is not repeated here). Runs on Claude Opus 5.5 at max effort (the default). Blind checker: W5c. May span many runs; sub-tasks W5a, W5b, … if useful.
 - Sources (record the versions): PYP21 = arXiv:2103.01037v2: E_SE (lines 294–384; second order 331–383, spin traces 369–382), E_VP (386–404), E_rad2 (eq:QED2, 406–415), E_rad3 (eq:QED3, 417–429), He⁺ (679–682), Tables 2–5. PYP21r = arXiv:2012.00503v2: the derivation of E_SE and E_VP, and He⁺'s E_VP (lines 2215, 2224; the missing 1/π of C0's M2). Open questions from the setup checks: M3 (Table 5 needs the spin-dependent second-order rows of E_SE counted twice; PYP21r's `total2`, line 1955, lacks that factor 2), A2's row VP3 (a possible double count in E_VP's electron–electron coefficient, 52/63 against 26/63), and M4 (some Table 5 entries look truncated, not rounded).
@@ -1302,6 +1302,19 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - **Next** (NOTES 10d): (1) D8 part 2: E_VP's second-order electron–nucleus term, E_H1, E_H2 and the hydrogenic check; (2) D9 part 2b is done (above); (3) D3, the second-order rewriting as operator identities; (4) the rules for the second-order sums, pushed before their rows, then the 2³S rows with R3's code (⟨Q′GQ⟩ by polarization, NOTES 10d item 4). Keep result numbers out of commit subjects: W5c sees them, and 31b1cbf's subject names the VP3 numbers (a slip that cannot be undone without a force-push).
   - Tests: `tests/test_w5_d8_vp.py` (14 fast tests in about 10 s; 2 slow; one more runs when `W5_SOURCES` points at the LaTeX sources).
   - Spend: W5's first run (the workflow logs it); W5's cap is $3,000.
+- Progress (2026-12-29, run 2, cloud): the three 2³S spin rows of Table 2 from our own second-order sums, and M3 answered for 2³S. Record: NOTES section 11; claim P-187 (derived). Estimates; not blind (the printed rows and M3 were known).
+  - **Rule SO1** (docstring of `helium/w5/so1_spin_rows.py`, pushed in 6cb9084 before any production row). It uses R3's transformed second-order sum, made bilinear: every part of it is linear in the operator's nuclear and electron–electron coefficients. Q′_B and Q′_C are read from D9 part 2a. The ³Dᵉ row is R3's E_D/π.
+  - **Applied once**, on seven rows (pushed in 02038c1; every check passes; E_B and E_C from the same code equal R3's twelve stored rows to 2 × 10⁻¹²): ³Pᵉ = (2/(3π))⟨Q′_B G Q_B⟩ = −0.007 736 863 (u 1.4 × 10⁻⁷); ¹Pᵉ = (1/(3π))⟨Q′_C G Q_C⟩ = −0.000 389 571 (u 4.8 × 10⁻⁸); ³Dᵉ = −0.001 224 717 (u 8.0 × 10⁻⁸). The spin part of E_SE^sec by the derived formula (³Pᵉ + ¹Pᵉ + 2 × ³Dᵉ) is −0.010 575 867 α⁷m (u 3.5 × 10⁻⁷).
+  - **Compared after the push** (`compare_so1.py`, 868f411):
+    - The ³Dᵉ row agrees with the printed −0.001 225.
+    - The ³Pᵉ and ¹Pᵉ rows are twice the printed −0.003 868 and −0.000 195 (ratios 2.0002 and 1.9978). Each agrees with twice the printed value under the section 2 rule.
+    - **So for 2³S the printed Q_B and Q_C rows are half the sums their labels state.** Table 5 counts all rows twice, and that is right. With our rows in C0's assembly (exploratory), E_SE(2³S) = −379.060 971 against Table 5's −379.061. The 0.55 kHz that M3 put in question for 2³S is not there. What remains is a labelling slip in Table 2, which changes no published energy.
+    - 2³P is still open: only our own Table 3 rows can decide it (a gap of 5.07 kHz if Table 5 were wrong).
+  - **A check by R3's own code** (`so1_polarization_check.py`; NOTES 11c): R3's unmodified code on Q′ and Q + Q′ of each family gives SO1's sums to 5.6 × 10⁻¹³. With check 1, this tests every entry of the matrix that SO1 builds.
+  - **Step 4 (E_rad2, E_rad3)**: C8 already checked both formulas' scaling and constants against hydrogen sources by other authors (`helium/checks/c8/REPORT.md`). H5 already compared their values with our Q₁, so this run did not repeat it. Still open: the note that no two-electron term survives at these orders on triplet states (NOTES 11e).
+  - **Next** (NOTES 11e): Table 3's seven spin rows for 2³P (singlet odd families and a U for a P-state reference are new; W5a `needs-spark` if the bases do not fit); S_HR for both states; D8 part 2; D3.
+  - Tests: `tests/test_w5_so1.py`, 7 tests in 11 s. They include a tiny end-to-end run that reproduces R3's sums, and a test that reads the committed output of the polarization check. The fast set passed: 2,427 passed, 7 skipped, none failed.
+  - Spend before this run: W5's run 1, $20.92 (`runs/log.jsonl`); W5's cap is $3,000.
 
 ### W5c — Blind check of W5 `checker`
 - Status: todo
