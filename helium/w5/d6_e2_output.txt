@@ -1,0 +1,11 @@
+W5 stage D6, part 3: E_2, the seagull with two transverse photons (derived; the printed E_2 not used)
+python 3.12.16, sympy 1.14.0
+(a) Fock space, kappa-linear part per unordered pair of modes: 2*e2*g**2*s12*u1*u2*w1*w2/(k1**2*k2**2)
+(a) Fock space, tree-level part: e2*g**2*s12*u1*u2*w1*w2/(k1**2*k2**2)
+(b) static field, kappa-linear part: 2*e2*g**2*s12*u1*u2*w1*w2/(k1**2*k2**2); tree-level part: e2*g**2*s12*u1*u2*w1*w2/(k1**2*k2**2)
+spin-traced, polarization-summed vertex product / (k1.k2), d = 3..6: {3: -2, 4: -3, 5: -4, 6: -5}
+coefficient C of kappa g^2 e^2 u1 u2 w1 w2 s12/(k1^2 k2^2) per unordered pair: 2
+one seagull assignment: H = -1/4 pi alpha^3 q;  with (1 <-> 2): H_2 = -1/2 pi alpha^3 q (d = 3, kappa = alpha/(2 pi))
+checks: {'fock_equals_static_kappa1': True, 'fock_equals_static_tree': True, 'kappa_linear_is_2kappa_times_tree': True, 'spin_trace_d3': True, 'contraction_is_-(d-1)': True, 'bubble_d3_is_1/(8q)': True, 'C_is_a_number': True}
+all checks pass: True
+runtime 2.6 s

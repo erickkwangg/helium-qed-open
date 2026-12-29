@@ -1,0 +1,29 @@
+{
+ "stage": "D6 part 3",
+ "fock_kappa_linear_per_pair": "2*e2*g**2*s12*u1*u2*w1*w2/(k1**2*k2**2)",
+ "fock_tree_per_pair": "e2*g**2*s12*u1*u2*w1*w2/(k1**2*k2**2)",
+ "static_kappa_linear": "2*e2*g**2*s12*u1*u2*w1*w2/(k1**2*k2**2)",
+ "contraction_over_k1k2": {
+  "3": "-2",
+  "4": "-3",
+  "5": "-4",
+  "6": "-5"
+ },
+ "H2_over_pi_alpha3_q_per_assignment": "-1/4",
+ "H2_over_pi_alpha3_q": "-1/2",
+ "checks": {
+  "fock_equals_static_kappa1": true,
+  "fock_equals_static_tree": true,
+  "kappa_linear_is_2kappa_times_tree": true,
+  "spin_trace_d3": true,
+  "contraction_is_-(d-1)": true,
+  "bubble_d3_is_1/(8q)": true,
+  "C_is_a_number": true
+ },
+ "all_checks_pass": true,
+ "units": "m = 1, e^2 = 4 pi alpha, kappa = alpha/(2 pi) (d = 3); H_2 in pi alpha^3 q (momentum space, q = |q|)",
+ "inputs": [
+  "PYP21r trafo3 line 289 (the magnetic vertex), pi^2/2 (the seagull)",
+  "d6_e9_e11.py (Clifford matrices, vectors)"
+ ]
+}
