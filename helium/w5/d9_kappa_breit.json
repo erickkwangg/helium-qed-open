@@ -1,0 +1,22 @@
+{
+  "pauli_sign": 1,
+  "J0_darwin": "-(2*kappa + 1)/8",
+  "en_spin_orbit_factor": "2*kappa + 1",
+  "ee_own_orbit": "(2*kappa + 1)/4",
+  "ee_other_orbit": "-(kappa + 1)/2",
+  "B_ee": "(4*kappa + 3)/4",
+  "C_ee": "-1/4",
+  "spin_spin": "-(kappa + 1)**2/4",
+  "factors_first_order": {
+    "electron-nucleus spin-orbit": "2*kappa + 1",
+    "H_B electron-electron": "4*kappa/3 + 1",
+    "H_C electron-electron": "1",
+    "H_D": "2*kappa + 1"
+  },
+  "Qprime_over_Q": {
+    "electron-nucleus (H_B and H_C)": "2",
+    "H_B electron-electron": "4/3",
+    "H_C electron-electron": "0",
+    "H_D": "2"
+  }
+}
