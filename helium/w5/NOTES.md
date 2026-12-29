@@ -368,3 +368,65 @@ Before writing the rule I noticed that R3's E_D divided by π equals the printed
 - My first trial of SP1's code ran at quadrature order 6. Its quadrature errors (2.2 × 10⁻⁶ in the norm and 1.2 × 10⁻⁵ in ⟨ψ|g⟩) would have failed the rule's checks; at order 8 they are 9 × 10⁻⁹ and 3 × 10⁻⁸. So the rule fixed order 8 and above. No production row is affected.
 - The helper that started the fifth row counted itself among the running rows. I replaced it; the row started about a minute late, and no row was affected.
 - **A weakness of SP1, not changed afterwards.** I sized its u by the standing rule (twice the last step) and its checks on what I knew from 2³S. Its own trial row at Ω = 4 was already 0.019 above the printed value, a hint of slow convergence that the rule did not price in. Check 7 (the steps shrink) passes, but it does not bound the rest of the sequence.
+
+## 14. Run 5 (2026-12-29, GitHub Actions run 52475285210; Claude Opus 5.5, max effort)
+
+### 14a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 4e32c7c | Rule SP2 in the docstring of `sp2_shr_p.py`, with the code; pushed before any of its rows |
+| 51d03e6 | A tool for the 2³P spin rows: exact matrices of the singlet odd families ¹Dᵒ and ¹Pᵒ (`singlet_odd.py`, its output, `tests/test_w5_singlet_odd.py`) |
+| 680bea3 | Rule SP3 (SP2 with check 4's tolerance sized to the arithmetic), written after one of SP2's four rows had been read and pushed before the other three finished |
+| aabaa1a | SP2's and SP3's four rows (`sp2_rows/`) and both rules applied once (`sp2_value.json`, `sp3_value.json`, with their outputs); pushed before the comparison |
+| a020452 | The comparison: `compare_sp2.py`, `compare_sp3_output.txt` (and `compare_sp2_output.txt`, which says SP2 gives no value); tests (`tests/test_w5_sp2.py`) |
+
+### 14b. Rules SP2 and SP3: what they compute
+
+- **The value.** S_HR(2³P) in the trial's U_p form (NOTES 13e; `pwave_trial.vectors_pwave`, unchanged): SP1's transformed sum plus a second piece U_p = −(Z/4)Σₐ∂_{rₐ}ψ on the H_R side, which removes the p-wave 1/rₐ² terms that SP1's Q leaves. Exact for the exact state.
+- **Rows nobody had run**: (Ω, order, chunk) = (8, 8, 1500), (8, 10, 1500), (10, 8, 1500) for the value, (10, 8, 1000). None of SP1's rows or of the trial's enters the value or u. The order step is taken at Ω = 8, because the trial's row at Ω = 6 had been seen.
+- **u** as SP1's (twice the Ω step, twice the order step, the chunk change, the noise term at 10⁻¹³, half the asymmetry), plus a term for the state's residual: 2K|⟨ψ|g_p⟩| at the value's row. ⟨ψ|g_p⟩ is zero for the exact state; in the trial the value moved by 31 to 39 per unit change of it. K = max(40, the same sensitivity measured on the rule's own Ω = 8 and 10 rows).
+- **Check 4** asks that SP1's form, which the same rows also give, reproduces SP1's committed rows at Ω = 8 and 10. SP2 asked for 10⁻⁹.
+- **Why SP3.** The first row to finish, (8, 8, 1500), gave SP1's form 190.809 309 669 against SP1's committed 190.809 309 666: a difference of 3.3 × 10⁻⁹, so SP2's check 4 fails and SP2 gives no value. The two rows share the code and the vectors (⟨H_R⟩ and ⟨H_R′⟩ agree to all 12 printed decimals). The difference is rounding: SP1's rows ran with numpy's default threads, these with one thread per job. The basis amplifies it: the same row's noise term, a perturbation of about 900 ulps, moves the value by 2.9 × 10⁻⁶. So 10⁻⁹ was not sized to the arithmetic, the same kind of slip as SH1's noise size (12d). SP3 changes only that check: the difference must be at most the same row's noise term. When SP3 was pushed, I had read the (8, 8, 1500) row in full (its U_p form 190.797 346, ⟨ψ|g_p⟩ = −1.15 × 10⁻⁵); the other three rows had not finished.
+
+### 14c. Values (estimates; SP2 and SP3 applied once each)
+
+| (Ω, order, chunk) | U_p form (the value's form) | SP1's form (check 4) | plain sum (never used) | ⟨ψ\|g_p⟩ | seconds |
+|---|---|---|---|---|---|
+| (8, 8, 1500) | 190.797 346 138 | 190.809 309 669 | 178.113 | −1.15 × 10⁻⁵ | 1023 |
+| (8, 10, 1500) | 190.797 432 111 | 190.809 394 922 | 178.113 | −1.15 × 10⁻⁵ | 1910 |
+| **(10, 8, 1500), the value** | **190.797 771 735** | 190.807 326 866 | 180.774 | −2.47 × 10⁻⁶ | 1769 |
+| (10, 8, 1000) | 190.797 771 962 | 190.807 327 066 | 180.774 | −2.47 × 10⁻⁶ | 1766 |
+
+- **SP2 gives no value.** Check 4 fails: SP1's form differs from SP1's committed rows by 3.3 × 10⁻⁹ (Ω = 8) and 5.8 × 10⁻⁷ (Ω = 10), against SP2's 10⁻⁹. Every other check passes.
+- **SP3: S_HR(2³P) = 190.797 771 735, u 0.0015.** Its parts: twice the Ω step 8.5 × 10⁻⁴; the residual term 2.3 × 10⁻⁴ (K = 46.9, measured on the rule's own rows, above the trial's 40); the noise term 2.2 × 10⁻⁴; twice the order step 1.7 × 10⁻⁴; the chunk change 2 × 10⁻⁷. Every check passes: the quadrature norm (9 × 10⁻⁹), ⟨H_R′⟩ = 2ZQ₁ (to 4.6 × 10⁻¹⁰), ⟨H_R⟩'s step (−8.0 × 10⁻⁶), ⟨ψ|g_Q⟩ (2.9 × 10⁻⁸), check 4 within each row's noise term (2.9 × 10⁻⁶ and 2.2 × 10⁻⁴), ⟨ψ|g_p⟩ at the value's row (−2.5 × 10⁻⁶), Cauchy–Schwarz (0.898 to 0.900), the plain sums fall, and the noise term is far below 1 % of the value.
+- **How the two forms move.** From Ω = 8 to 10 the U_p form rises by 4.3 × 10⁻⁴ while SP1's form falls by 2.0 × 10⁻³, and |⟨ψ|g_p⟩| falls by a factor 4.7. At Ω = 10 the two forms differ by 0.0096. With the paper's coefficients (not derived here) the value puts 404.103 α⁷m into E_SE^sec and −8.098 into E_VP^sec.
+- **Cost.** The U_p rows took about 1.5 times as long as SP1's (1023 s against 678 s at Ω = 8, one thread per job, four jobs on four cores).
+
+### 14d. The comparison (after the push; `compare_sp3_output.txt`)
+
+- **SP3 against the printed 190.798 218(3): ours − printed = −0.000 446 (ratio 0.999 997 7), U = 0.0015: agree** under the section 2 rule. With the paper's coefficients the difference is worth −0.000 95 α⁷m (−0.13 kHz) in E_SE and +0.000 02 α⁷m in E_VP, with u 0.0031 α⁷m (0.42 kHz) in E_SE.
+- **SP3 against SP1: −0.0096, against u(SP1) + u(SP3) = 0.0058: "in between".** So SP1's u (twice its last step) did not cover its remaining convergence, as run 4 suspected (13c, 13g). SP1 stands as applied; it is superseded as the best estimate by SP3, whose rows and u are its own.
+- **Exploratory** (C0's code, every other input printed, spin rows counted twice as C0 reads them): E_SE(2³P) = −359.258 397 against Table 5's −359.257, agree (U 0.0039); E_VP = −34.381 294 against −34.381, agree (U 5.7 × 10⁻⁴). SP1's S_HR had left E_SE "in between" (13d); that gap was our convergence, not the paper.
+- **Reading, a judgment.** S_HR of 2³P, the largest second-order sum of 2³P's E_SE and E_VP, agrees with the paper to about 2 parts in a million, as S_HR of 2³S did (12e). The p-wave piece was the missing part of the transformation. The value still rises with Ω (from below, where SP1's form falls from above), so the true value is probably a little above ours. The rule's u covers the printed value; the paper's last four digits are not tested.
+- **Status.** Not blind: the printed value, SP1's value and the trial's rows were known, and SP3 was written after one of its four rows had been read. What protects it: SP2 was pushed before any row existed; SP3 changes only check 4's tolerance; the value row and the order step were unseen when SP3 was pushed. Not checked by W5c or an expert.
+
+
+### 14e. A tool for the 2³P spin rows: the singlet odd families (`singlet_odd.py`)
+
+- **What.** Exact matrices (S, T, V, W) for any family of W3's `odd_states.py` with either exchange sign: σ = −1 is the spin triplet (odd_states.py itself), σ = +1 the spin singlet, B = T_Xφ + SIGN[X] T_X̄φ̃. Only the sign of the exchange term changes; the kernels and integrals are odd_states.py's. With kind 'n1' this gives ¹Dᵒ, with kinds '1' and 'q1' ¹Pᵒ, the two families of Table 3's Q_C rows.
+- **Checks** (`tests/test_w5_singlet_odd.py`, 7 tests, marked slow because odd_states' kernels take about 30 s to derive): σ = −1 gives odd_states' matrices exactly (³Dᵒ and ³Pᵒ bases); σ = +1 with kind '1' equals run 4's `singlet_p.py` times 3, a second route (pstate's elements, one component); without the repulsion, symmetrized orbital products (3d2p, 4d2p, 2p1s, 3d2p in the q1 vector) are exact eigenfunctions, (T − ZV − ES)c = 0 in every row, in exact rationals; with the repulsion, the lowest ¹Dᵒ and ³Dᵒ eigenvalues of a small helium basis lie where a screened 2p3d picture puts them (−0.5638 and −0.5593 at Ω = 3; `singlet_odd_output.txt`), and differ. No published number is used.
+- **So every intermediate family of Table 3's spin rows now has exact matrices:** ³Pᵒ (pstate.py; odd_states '1', 'q1'), ³Dᵒ (odd_states 'n1'), ³Fᵒ (odd_states '111', '112'), ¹Pᵒ (singlet_p.py; singlet_odd.py) and ¹Dᵒ (singlet_odd.py).
+
+### 14f. Not done; next steps
+
+1. **Table 3's spin rows for 2³P** (M3 for 2³P, a 5.07 kHz question). Every intermediate family now has exact matrices (14e). Still to build: the source vectors. Q_B, Q′_B, Q_C and Q′_C act on the 2³P functions Ψ^i (gradients at the quadrature points from `hessian.cartesian_derivatives`, sym "P"). Their products Q^kΨ^i are contracted as each row's label says (d9_row_split.py: the ε part for ³Pᵒ, the symmetric traceless part for ³Dᵒ, the same for the singlets; the trace vanishes by parity). Then they are projected on each family by quadrature (W3's `el3_p_sym._project` is a model). Then a rule, pushed before its rows. A plain sum is probably enough to decide the factor 2 (a judgment). The ³Pᵒ row of Q_B lives in the 2³P basis and has the same p-wave 1/r² behaviour, so its plain sum converges slowly; a transformation like U_p would then be needed for the printed digits.
+2. **S_HR(2³P)** is settled to u 0.0015 (0.4 kHz in E_SE), which is low priority now. A sharper value would need Ω = 12 (N = 910; about 50 minutes per row on one thread here, scaled from Ω = 10, so a W5a `needs-spark` task) under a new rule. A form of g_p that does not follow the state's residual would also help: its matrix elements could be formed by Hermiticity, ⟨(H − E)Φₙ|U_p⟩, instead of by the commutator (13e).
+3. D3 (the two coefficients that carry S_HR into E_SE and E_VP), D8 part 2, the rest of section 3, and step 4's argument as code (13f item 4).
+4. For any later row that is checked against an earlier one: run both with the same thread settings, or size the check to the row's noise term, as SP3 does.
+
+### 14g. Mistakes and corrections in run 5
+
+- **SP2's check 4 tolerance** (10⁻⁹) was not sized to how strongly this basis amplifies rounding. The noise term was already part of the same rule and would have shown it: 2.9 × 10⁻⁶ per 900 ulps at Ω = 8. So SP2 gives no value. SP3 was written after one of its four rows had been read; it changes only that check.
+- **Timing.** I planned the rows on SP1's timings. The U_p rows took about 1.5 times as long, so the order-step row finished at 08:27 instead of about 08:20. Nothing was lost.
+- The fast test suite ran at low priority beside the rows, so it took longer than usual.

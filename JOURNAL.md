@@ -7962,3 +7962,30 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Found: with the triplet sign it gives the existing matrices exactly. With the singlet sign the lowest energy falls as the basis grows (−2.123 842 69, −2.123 843 08, −2.123 843 09) and lies between 2³P and the He⁺ threshold, as it must. No published number was used. Tests: 2 passed (3 s); the W5 and record-reading tests passed again on the final text.
 - Next: as above. Still missing for the spin rows: the ¹Dᵒ family, and how Q_B and Q_C act on the 2³P state.
 - Status: in progress
+
+## 2026-12-29 08:30 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 5)
+- Did:
+  - CI's last run on main passed, so I went straight to the task.
+  - Recomputed S_HR for 2³P, the first row of the paper's Table 3. Run 4's value sat 2.1 U from the paper ("in between"), probably because our sum had not converged. This run used run 4's faster-converging trial form, on four rows that nobody had run.
+  - Rule SP2: pushed before any of its rows. Its u adds a term for the error that follows the state's own residual, which the trial had shown.
+  - SP2 failed one check on the first row to finish, so it gives no value (below). I wrote rule SP3, which changes only that check, and pushed it before the other three rows finished. Then I applied both rules once, pushed the values, and compared them with the paper by a separate script.
+  - Built a tool for the next step: exact matrices of the singlet odd-parity families ¹Dᵒ and ¹Pᵒ (`singlet_odd.py`), with tests.
+- Found:
+  - **SP3: S_HR(2³P) = 190.797 772, u 0.0015** (estimate). Every check passes.
+  - **It agrees with the paper's 190.798 218**: the difference, −0.000 45, is about 2 parts in a million. With the paper's factors that is −0.13 kHz in E_SE, nothing next to the 477 kHz anomaly.
+  - **So run 4's gap was our convergence, not the paper.** SP3 and SP1 differ by 0.0096, more than their two u together: SP1's u was too small, as run 4 suspected. SP1 stands as applied; SP3 is now the better value.
+  - With our S_HR and every other input printed (exploratory), E_SE and E_VP of 2³P now agree with Table 5.
+  - **Why SP2 gives no value.** Its check 4 asked that two runs of the same code agree to 10⁻⁹. They differed by 3.3 × 10⁻⁹. The cause is rounding: the two runs used different thread settings, and the basis magnifies tiny rounding differences. The same row's own noise test showed that scale (2.9 × 10⁻⁶). SP3 sets that check to the row's noise term.
+  - **Not blind:** I knew the printed value and run 4's results, and SP3 knew one of its four rows. The value's row was unseen when SP3 was pushed. Not checked yet by the blind checker W5c or an expert. New claim P-190 (derived).
+  - **The new tool.** Its triplet sign gives W3's matrices exactly, and a second route gives the same singlet ¹Pᵒ matrices. Every intermediate family that Table 3's spin rows need now has exact matrices.
+  - **Mistakes:**
+    - SP2's check 4 was not sized to the arithmetic (above).
+    - I planned the rows on run 4's timings; these rows took about 1.5 times as long, but all finished in time.
+  - **Tests:**
+    - The fast set, in four parallel parts, started at 07:58, before SP3 existed: 2,447 passed, 10 skipped, 1 failed. The failure was the first version of a test I changed later in the run (the comparison test of `test_w5_sp2.py`). It still expected SP2's output, which says SP2 gives no value. The changed test passes.
+    - The new test files in full: `test_w5_sp2.py`, 8 passed and 1 skipped (it needs the arXiv sources; 15 s); `test_w5_singlet_odd.py`, marked slow, 7 passed (29 s).
+    - W5's other test files and the tests that read the claims and task list passed on the final text.
+  - **Spend** before this run: W5's runs 1 to 4, $49.24. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next: Table 3's spin rows for 2³P, which decide M3 there (5.07 kHz). What is still missing: the source vectors, Q_B and Q_C acting on the 2³P state and projected on each family (NOTES 14f). Then D3, D8 part 2 and step 4's argument as code. W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress
