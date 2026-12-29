@@ -105,3 +105,26 @@ def test_full_derivation_reproduces_committed_json(tmp_path):
                          timeout=900, cwd=tmp_path)
     assert out.returncode == 0, out.stderr
     assert (W5 / "d8_vp_lowenergy.json").read_text() == committed
+
+
+# ------------------------------------------------------------------------------------------------
+# Stage D9, part 1 (helium/w5/d9_spin_traces.py) and its comparison (compare_d9.py)
+
+def test_d9_spin_factors_recomputed():
+    import d9_spin_traces as d9
+    assert d9.spin_factor(d9.S[0], d9.S[0]) == sp.Rational(2, 3)
+    assert d9.spin_factor(d9.A[1], d9.A[1]) == sp.Rational(1, 3)
+    assert d9.spin_factor(d9.S[0], d9.A[0]) == 0
+    E = d9.symmetric_traceless_basis()
+    XT = sum((E[4][a, b] * d9.T[a][b] for a in range(3) for b in range(3)), sp.zeros(4))
+    assert d9.spin_factor(XT, XT) == sp.Rational(1, 3)
+
+
+def test_d9_committed_outputs():
+    res = json.loads((W5 / "d9_spin_traces.json").read_text())
+    assert (res["f_B"], res["f_C"], res["f_D"], res["Qprime_D_over_Q_D"]) == ("2/3", "1/3", "1/3", "2")
+    text = (W5 / "compare_d9_output.txt").read_text()
+    assert "all fragments found" in text
+    assert "perturbation theory gives: True" in text
+    assert "2^3S: Table 5 - (rows as derived) = -0.004092; the Q_B and Q_C rows sum to -0.004063" in text
+    assert "2^3P: Table 5 - (rows as derived) = -0.036749; the Q_B and Q_C rows sum to -0.037201" in text

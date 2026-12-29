@@ -1,0 +1,34 @@
+W5 stage D9: spin factors against PYP21's traced formula; M3 read with them
+Ours: helium/w5/d9_spin_traces.json (pushed in 3969d55 before this script existed).
+Source lines checked: all fragments found
+
+1. Factors (each times 1/pi in alpha^7 m units; ours from 2 kappa = alpha/pi and the triplet traces)
+   f_B (2^3S)   ours  2/3  printed  2/3  equal  (PYP21 line 370)
+   f_C (2^3S)   ours  1/3  printed  1/3  equal  (PYP21 line 372)
+   f_D (2^3S)   ours  1/3  printed  1/3  equal  (PYP21 line 373)
+   f_B (2^3P)   ours  2/3  printed  2/3  equal  (PYP21 line 378)
+   f_C (2^3P)   ours  1/3  printed  1/3  equal  (PYP21 line 380)
+   f_D (2^3P)   ours  1/3  printed  1/3  equal  (PYP21 line 381)
+   Q'_D / Q_D: ours 2 (from the printed (1 + kappa)^2 of H_D, line 352)
+   -> the traced formula of lines 369-382 is what second-order perturbation theory gives: True
+
+2. How the rows of Tables 2-3 enter, by our derivation, if each row is the sum its label states:
+   Q_B and Q_C rows (labelled Q' x Q, prefactor 2/(3pi), 1/(3pi), ...): once.
+   Q_D rows (labelled Q_D x Q_D under the prefactor of Q'_D x Q_D): twice, since Q'_D = 2 Q_D.
+
+3. E_SE from the printed formulas and Tables 2-4 (C0's code), against Table 5 (alpha^7 m):
+   state   rows as derived (B,C once; D twice)   all rows once  all rows twice    Table 5
+   2^3S                            -379.056908     -379.055683     -379.060971   -379.061
+   2^3P                            -359.220251     -359.217312     -359.257452   -359.257
+   (each ours is a ball from the inputs' rounding; its radius is at most 3.0e-04; Table 5 is printed to 0.001)
+
+   2^3S: Table 5 - (rows as derived) = -0.004092; the Q_B and Q_C rows sum to -0.004063; Table 5 - (all rows twice) = -0.000029
+   2^3P: Table 5 - (rows as derived) = -0.036749; the Q_B and Q_C rows sum to -0.037201; Table 5 - (all rows twice) = +0.000452
+
+Reading (M3, formula side). The traced formula PYP21 prints is what second-order perturbation
+theory gives. With the rows of Tables 2-3 taken as their labels state, it puts the Q_B and Q_C rows
+in once and the Q_D rows twice. Table 5's E_SE matches instead the printed rows all counted twice;
+the difference from our reading is the Q_B and Q_C rows (within the rounding of the printed inputs).
+So either the Q_B and Q_C rows of Tables 2-3 are printed at half the sums their labels state
+(then Table 5 is right), or Table 5 counts them twice (then E_SE is too negative by the sum of those
+rows). Only our own evaluation of the rows (task step 3) can tell which. Not yet checked by W5c.
