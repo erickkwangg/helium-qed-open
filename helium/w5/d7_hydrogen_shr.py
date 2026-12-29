@@ -1,5 +1,5 @@
-"""W5 stage D7, part 1: the one-electron limit of S_HR = <H_R' G' H_R>, exactly, for the hydrogen-like
-1s and 2s states.
+"""W5 stage D7, parts 1 and 1b: the one-electron limit of S_HR = <H_R' G' H_R>, exactly, for the hydrogen-like
+1s and 2s states (part 1) and the 3s and 4s states (part 1b).
 
 Task W5 (helium/TASKS.md), plan in helium/w5/NOTES.md (section 3, stages D3 and D7). PYP21r fixes the
 electron-nucleus delta coefficient of E_SE by matching the one-electron (hydrogen-like) limit of its
@@ -21,8 +21,12 @@ for 1s and 2s by an ansatz psi1 = exp(-Z r/n) [P(r) + ln(r) R(r)] with polynomia
 coefficients solve a linear system exactly; the residual of the radial equation must vanish identically.
 The two routes must agree for 1s. Every integral is exact (SymPy).
 
+Part 1b (added later in run 7, after part 1's comparison with n = 1 and 2): the same for 3s and 4s (the
+hydrogen radial functions of sympy.physics.hydrogen), and the unique S_HR(nS)/Z^6 = sum_{k=3..6} c_k/n^k
+through n = 1 to 4. Four states fix those four constants.
+
 Output: helium/w5/d7_hydrogen_shr.json and d7_hydrogen_shr_output.txt.
-Run:  python helium/w5/d7_hydrogen_shr.py   (about 20 s)
+Run:  python helium/w5/d7_hydrogen_shr.py   (several minutes; 4s is the slow part)
 """
 
 import json
@@ -31,8 +35,10 @@ import time
 from pathlib import Path
 
 import sympy as sp
+from sympy.physics.hydrogen import R_nl
 
 HERE = Path(__file__).resolve().parent
+NS = (1, 2, 3, 4)   # run 7 part 1 had (1, 2); part 1b adds 3s and 4s and the fit (section D of the output)
 
 r = sp.symbols("r", positive=True)
 Z = sp.symbols("Z", positive=True)
@@ -108,8 +114,8 @@ def sources(n):
         phi = sp.exp(-Z * r)
     elif n == 2:
         phi = (1 - Z * r / 2) * sp.exp(-Z * r / 2)
-    else:
-        raise ValueError(n)
+    else:   # run 7, part 1b: the hydrogen radial function (normalization drops out of S_HR)
+        phi = sp.expand(sp.simplify(R_nl(n, 0, r, Z) * sp.exp(Z * r / n))) * sp.exp(-Z * r / n)
     assert sp.simplify(radial_op(phi, E0)) == 0
     dphi = sp.diff(phi, r)
     HRphi = -(E0 + Z / r) ** 2 * phi / 2 - (Z / 4) * dphi / r**2
@@ -173,15 +179,15 @@ def main():
         lines.append(s)
         sys.stdout.flush()
 
-    log("W5 stage D7, part 1: S_HR = <H_R' G' H_R> in the one-electron limit, hydrogen-like 1s and 2s (exact, SymPy)")
+    log("W5 stage D7, parts 1 and 1b: S_HR = <H_R' G' H_R> in the one-electron limit, hydrogen-like 1s to 4s (exact, SymPy)")
     log("Nothing here is compared with a printed number; compare_d7.py does that after this output is pushed.")
     log("")
     out = {"stage": "D7 part 1", "reduction": part_a(log), "states": {}}
     log("")
     Fp, S_dl = shr_dalgarno_lewis_1s()
     log(f"B.  1s, Dalgarno-Lewis: F'(r) = {Fp}; S_HR(1s) = {S_dl}")
-    for n in (1, 2):
-        res = shr_ansatz(n)
+    for n in NS:
+        res = shr_ansatz(n, K=4 if n <= 2 else n + 3)
         log(f"C.  {n}s, ansatz exp(-Z r/{n})[P + ln(r) R]: E0 = {res['E0']}, <H_R> = E^(4) = {res['E4']},"
             f" S_HR({n}s) = {res['S']}  (free homogeneous coefficients set by orthogonality: {res['free_homogeneous']})")
         log(f"    psi1 = {res['psi1']}")
@@ -190,11 +196,21 @@ def main():
     log(f"    1s: the two routes agree: {same}")
     assert same
     # Dirac check of E^(4): the Breit energy of an nS state is -(Z^4/(2 n^4))(n - 3/4) (j = 1/2)
-    for n in (1, 2):
+    for n in NS:
         e4 = sp.sympify(out["states"][f"{n}s"]["E4"], locals={"Z": Z})
         dirac = -(Z**4 / (2 * n**4)) * (n - sp.Rational(3, 4))
         log(f"    {n}s: <H_R> = {e4} equals the Dirac alpha^2 term {sp.simplify(dirac)}: {sp.simplify(e4 - dirac) == 0}")
         assert sp.simplify(e4 - dirac) == 0
+    # part 1b: the unique S_HR(nS)/Z^6 = sum_{k=3..6} c_k / n^k through the four states (a form with four
+    # constants, as a closed formula for nS states would have; four states fix it)
+    cs = sp.symbols("c3:7")
+    eqs = [sp.Eq(sum(c / sp.Integer(n) ** (k + 3) for k, c in enumerate(cs)),
+                 sp.sympify(out["states"][f"{n}s"]["S_HR"], locals={"Z": Z}) / Z**6) for n in NS]
+    sol = sp.solve(eqs, cs, dict=True)
+    assert len(sol) == 1
+    fit = {f"1/n^{k + 3}": str(sol[0][c]) for k, c in enumerate(cs)}
+    log(f"D.  the unique S_HR(nS)/Z^6 = c3/n^3 + c4/n^4 + c5/n^5 + c6/n^6 through n = 1 to 4: {fit}")
+    out["fit_n1_to_n4"] = fit
     log("")
     log(f"Runtime {time.time() - t0:.0f} s; sympy {sp.__version__}")
     (HERE / "d7_hydrogen_shr.json").write_text(json.dumps(out, indent=1) + "\n")

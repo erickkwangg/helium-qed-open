@@ -1,4 +1,4 @@
-W5 stage D7, part 1: S_HR = <H_R' G' H_R> in the one-electron limit, hydrogen-like 1s and 2s (exact, SymPy)
+W5 stage D7, parts 1 and 1b: S_HR = <H_R' G' H_R> in the one-electron limit, hydrogen-like 1s to 4s (exact, SymPy)
 Nothing here is compared with a printed number; compare_d7.py does that after this output is pushed.
 
 A.  one electron: trans:1 pointwise (a symbolic): True; trans:2 pointwise: True; no delta in H_R -> a = -1/4; no delta in H_R' -> a' = 2
@@ -9,8 +9,15 @@ C.  1s, ansatz exp(-Z r/1)[P + ln(r) R]: E0 = -Z**2/2, <H_R> = E^(4) = -Z**4/8, 
     psi1 = Z**2*(-log(4*Z**2*r**2) - 2*EulerGamma + 3)*exp(-Z*r)/4
 C.  2s, ansatz exp(-Z r/2)[P + ln(r) R]: E0 = -Z**2/8, <H_R> = E^(4) = -5*Z**4/128, S_HR(2s) = 27*Z**6/64  (free homogeneous coefficients set by orthogonality: ['a1'])
     psi1 = Z**2*(Z**2*r**2 + 2*(Z*r - 2)*(4*log(Z) - 11 + 4*EulerGamma) + 8*(Z*r - 2)*log(r) - 20)*exp(-Z*r/2)/32
+C.  3s, ansatz exp(-Z r/3)[P + ln(r) R]: E0 = -Z**2/18, <H_R> = E^(4) = -Z**4/72, S_HR(3s) = 85*Z**6/729  (free homogeneous coefficients set by orthogonality: ['a2'])
+    psi1 = sqrt(3)*Z**(7/2)*(-4*Z**3*r**3 + 648*Z*r - 3*(2*Z**2*r**2 - 18*Z*r + 27)*(log(512*Z**9/19683) - 32 + 9*EulerGamma) - log(r**(54*Z**2*r**2 - 486*Z*r + 729)) - 1782)*exp(-Z*r/3)/6561
+C.  4s, ansatz exp(-Z r/4)[P + ln(r) R]: E0 = -Z**2/32, <H_R> = E^(4) = -13*Z**4/2048, S_HR(4s) = 191*Z**6/4096  (free homogeneous coefficients set by orthogonality: ['a3'])
+    psi1 = Z**(7/2)*(9*Z**4*r**4 - 6768*Z**2*r**2 + 67392*Z*r + 4*(log(Z**48/281474976710656) - 205 + 48*EulerGamma)*(Z**3*r**3 - 24*Z**2*r**2 + 144*Z*r - 192) + log(r**(192*Z**3*r**3 - 4608*Z**2*r**2 + 27648*Z*r - 36864)) - 128256)*exp(-Z*r/4)/294912
     1s: the two routes agree: True
     1s: <H_R> = -Z**4/8 equals the Dirac alpha^2 term -Z**4/8: True
     2s: <H_R> = -5*Z**4/128 equals the Dirac alpha^2 term -5*Z**4/128: True
+    3s: <H_R> = -Z**4/72 equals the Dirac alpha^2 term -Z**4/72: True
+    4s: <H_R> = -13*Z**4/2048 equals the Dirac alpha^2 term -13*Z**4/2048: True
+D.  the unique S_HR(nS)/Z^6 = c3/n^3 + c4/n^4 + c5/n^5 + c6/n^6 through n = 1 to 4: {'1/n^3': '7/3', '1/n^4': '3', '1/n^5': '-4/3', '1/n^6': '-1'}
 
-Runtime 35 s; sympy 1.14.0
+Runtime 236 s; sympy 1.14.0
