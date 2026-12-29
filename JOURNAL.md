@@ -7989,3 +7989,29 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper, web page or file asked me to act outside the rules.
 - Next: Table 3's spin rows for 2³P, which decide M3 there (5.07 kHz). What is still missing: the source vectors, Q_B and Q_C acting on the 2³P state and projected on each family (NOTES 14f). Then D3, D8 part 2 and step 4's argument as code. W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-29 09:25 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 6)
+- Did:
+  - CI's last run on main passed, so I went straight to the task.
+  - Computed the seven "spin rows" of the paper's Table 3 for 2³P. Four of them decide the open factor-of-2 question M3 for this state, worth 5.07 kHz. Run 2 settled M3 for 2³S the same way.
+  - New code: the spin operators act on the 2³P state, and their output is projected on four families of intermediate states. Every family already had exact matrices from runs 4 and 5.
+  - Rule PS1 for the four Q_B and Q_C rows: pushed before any row. Four rows (3 to 13 minutes, side by side), applied once, pushed, then compared with the paper by a separate script.
+  - Then rule PS2 for the three Q_D rows, as a test of my normalization, in the same order: rule first, rows, push, compare.
+- Found:
+  - **PS1: the four Q_B and Q_C rows are 1.8 to 2.0 times the printed ones**, more than 3U away from them. Each row, and their sum, agrees with twice the printed value: the sum is −0.0723 (u 0.0026) against 2 × (−0.0372).
+  - **PS2: the three Q_D rows agree with the printed ones** and are more than 3U from twice them. So my normalization is not off by 2; the factor sits in the Q_B and Q_C rows only, exactly as for 2³S.
+  - **So M3 is answered for 2³P too, in the paper's favour.** Table 3 prints the Q_B and Q_C rows at half the sums their labels state. Table 5 counts every row twice, which restores them. The 5.07 kHz is not there, to within 0.35 kHz. With all seven of our rows (every other input printed), E_SE(2³P) = −359.2551 against Table 5's −359.257. They agree. What is left is a labelling slip in Tables 2 and 3 that changes no published energy.
+  - **Weak point:** these are plain sums. At the largest basis they are 1 to 17 % below the values they agree with and still growing. Their u rests on a term for the slow tail, which is a judgment. A sharper method was not needed to settle the factor 2.
+  - **Not blind:** I knew the printed sum of the four rows and M3's two readings, and PS1's result before PS2. Not checked yet by the blind checker W5c or an expert. New claim P-191 (derived).
+  - **Mistakes:**
+    - My first Q_D code took a direction from a length that differs in its last digits at the tiniest distances. It left a tiny trace, which a built-in check caught (2.4 × 10⁻³). Fixed before PS2 was pushed.
+    - One "check" in the code's notes, a trace that must vanish, is zero by construction in the frame used, so it tests nothing. Corrected in the notes.
+    - I expected the rows to take two to three times longer than they did, so the bases could have been larger.
+  - **Tests:**
+    - The fast set, in one process at low priority beside the rows (08:57 to 09:24, started before PS2 existed): 2,457 passed, 12 skipped, none failed.
+    - The new test file in full: 12 passed (14 s).
+    - The tests that read the claims and task list passed on the final text.
+  - **Spend** before this run: W5's runs 1 to 5, $57.56. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next: step 3 now has all of W5's second-order rows for both states. Next comes the derivation itself: D3 (the two coefficients that carry S_HR into E_SE and E_VP), D8 part 2, then D0–D7 and D10, and step 4's argument as code. W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

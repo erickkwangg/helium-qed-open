@@ -430,3 +430,71 @@ Before writing the rule I noticed that R3's E_D divided by π equals the printed
 - **SP2's check 4 tolerance** (10⁻⁹) was not sized to how strongly this basis amplifies rounding. The noise term was already part of the same rule and would have shown it: 2.9 × 10⁻⁶ per 900 ulps at Ω = 8. So SP2 gives no value. SP3 was written after one of its four rows had been read; it changes only that check.
 - **Timing.** I planned the rows on SP1's timings. The U_p rows took about 1.5 times as long, so the order-step row finished at 08:27 instead of about 08:20. Nothing was lost.
 - The fast test suite ran at low priority beside the rows, so it took longer than usual.
+
+## 15. Run 6 (2026-12-29, GitHub Actions run 52483231554; Claude Opus 5.5, max effort)
+
+### 15a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| c24bb2b | Rule PS1 in the docstring of `ps1_spin_rows_p.py`, with the source-vector code `ps_sources.py`; pushed before any production row |
+| 995edb2 | PS1's four rows (`ps1_rows/`) and the rule applied once (`ps1_value.json`, `ps1_value_output.txt`); pushed before the comparison |
+| a74dbbf | The comparison: `compare_ps1.py`, `compare_ps1_output.txt`, with a check of the cited source lines; tests (`tests/test_w5_ps1.py`) |
+| 6367808 | Rule PS2 for the Q_D rows (docstring of `ps2_qd_rows_p.py`), with its code added to `ps_sources.py`; pushed before any of its rows |
+| 3e7475c | PS2's four rows (`ps2_rows/`) and the rule applied once (`ps2_value.json`, `ps2_value_output.txt`); pushed before the comparison |
+| 89b510a | The comparison: `compare_ps2.py`, `compare_ps2_output.txt`, with a check of the cited source lines; tests |
+
+### 15b. What is computed, and how (rule PS1; the docstrings of `ps_sources.py` and `ps1_spin_rows_p.py`)
+
+- **The rows.** Table 3's four rows with Q_B and Q_C: ³Pᵒ and ³Dᵒ (Q′_B × Q_B), ¹Pᵒ and ¹Dᵒ (Q′_C × Q_C). By D9 parts 1 and 2b, each is (f/π) T_X, with f = 2/3 for Q_B and 1/3 for Q_C, and T_X the traced sum Σ_ji ⟨Q′^jΨ^i|G|Q^jΨ^i⟩ restricted to family X, normalized as Σ_i⟨Ψ^i|Ψ^i⟩ = 1 (G′ with 2³P removed for ³Pᵒ). Their sum is the Q_B and Q_C part of E_SE^sec in the derived formula, where each enters once.
+- **The sources.** Q acts on the 2³P state at the quadrature points as QΨ^i = −iF^{·i}, F built from the state's gradients (cross products with r₁/r₁³, r₂/r₂³ and r/r³; R3's operators and our D9 part 2a's Q′). The 3 × 3 tensor F^{ji} splits into an antisymmetric part (the vector a^k = ½ε^{kji}F^{ji}, L = 1) and a symmetric traceless part (L = 2); its trace vanishes (here identically in the quadrature's frame, so that is not a test). Each part is projected on its family's basis with the family's exchange sign: ³Pᵒ is the 2³P basis itself (pstate.py), ¹Pᵒ the same primitives with the singlet sign (singlet_p.py), ³Dᵒ and ¹Dᵒ W3's kind 'n1' on the state's two exponent pairs (singlet_odd.py). The sums use the families' exact matrices and arb solves.
+- **Plain sums.** No transformation removes the sources' 1/rₐ² behaviour at the nucleus (the 2p electron's) and 1/r² at the coalescence, so the sums converge slowly. That is why PS1's u has a term for a slow tail: the largest of twice the last step, the tail of a 1/Ω sequence (4 × the last step at Ω = 10) and a power-law tail fitted through Ω = 6, 8, 10. The 1/Ω term is a judgment from the plain sums of S_HR(2³S) (12c, 12e), whose gaps to SH2's value fall about as 1/Ω.
+- **Checks that use no printed number.** The quadrature gives the state's norm (9 × 10⁻⁹). The ³Pᵒ source vectors by a second route, by Hermiticity (⟨B|F[Ψ]⟩ = −⟨F[B]|Ψ⟩, with the operator acting on the basis functions instead), agree with the direct ones to 3 × 10⁻¹¹ relative at Ω = 6. Cauchy–Schwarz and the signs of the diagonal forms hold in every row. A unit test checks F on a function with a known answer.
+- **Cost.** 160 to 790 s per row, four side by side on four cores; the Hermiticity route is the slow part.
+
+### 15c. Rule PS1: values (estimates; applied once; every check passes)
+
+| Row (α⁷m) | Ω = 6 | Ω = 8 | Ω = 10, the value | u | Parts of u |
+|---|---|---|---|---|---|
+| ³Pᵒ (Q_B) | −0.013 581 929 | −0.014 140 143 | **−0.014 495 443** | 1.9 × 10⁻³ | power tail (p = 0.77) 1.9 × 10⁻³ |
+| ³Dᵒ (Q_B) | −0.000 964 830 | −0.001 008 678 | **−0.001 033 171** | 9.8 × 10⁻⁵ | 4 × the last step |
+| ¹Pᵒ (Q_C) | −0.056 297 858 | −0.056 456 779 | **−0.056 559 454** | 6.0 × 10⁻⁴ | power tail (p = 0.71) |
+| ¹Dᵒ (Q_C) | −0.000 189 244 | −0.000 195 434 | **−0.000 198 981** | 1.4 × 10⁻⁵ | 4 × the last step |
+| Sum (the Q_B and Q_C part of E_SE^sec) | | | **−0.072 287 049** | 2.6 × 10⁻³ | linear sum |
+
+- Ω is the state's basis (N = 168, 330, 572); the D families had Ω_D = 4, 6, 8 (N = 105, 252, 495). Quadrature order 8; order 10 at Ω = 6 changes no row by more than 5 × 10⁻¹⁰. The noise terms are at most 8 × 10⁻⁹.
+- Every row still grows in size with the basis, and its steps shrink slowly (ratios 0.64, 0.56, 0.65, 0.57).
+
+### 15d. PS1's comparison (after the push; `compare_ps1_output.txt`), and M3 for 2³P
+
+- **Against the printed rows** (u(ref) = half the last digit): every row is more than 3U away, at 1.81 (³Pᵒ), 1.86 (³Dᵒ), 1.98 (¹Pᵒ) and 1.88 (¹Dᵒ) times the printed value. Section 2 lets that be called "disagree" only after W5c and the expert confirm it.
+- **Against twice the printed rows: all four agree, and so does their sum**: −0.072 287 against 2 × (−0.037 201) = −0.074 402, a difference of +0.0021 (U = 0.0026; about +0.29 kHz).
+- **So, for 2³P as for 2³S (11d), the printed Q_B and Q_C rows are half the sums their labels state**, and Table 5's reading (every row counted twice) is the one the derived formula needs. Exploratory, with every other input printed (C0's code): E_SE(2³P) with our four rows, each entered once, is −359.255 337 against Table 5's −359.257 (agree, U = 0.0034); with the printed rows read as their labels state it would be −359.220 251. The 5.07 kHz that M3 put in doubt for 2³P is not there, within our u (0.35 kHz).
+- **The weak point.** These are plain sums. Every row is still below twice the printed one in size and still growing; the agreement under the second reading rests on PS1's tail term, which is a judgment (15b). A transformed sum, as SO1 had for 2³S, would test it more sharply. What does not rest on that judgment: at the largest basis the rows are already 1.8 to 2.0 times the printed ones, and each grew in size at every step.
+- **Two readings fit "about twice the printed rows"**: (H1) the table prints these rows at half their labelled sums; (H2) our normalization of 2³P rows is twice the paper's. PS2 (15e) tests H2 with the Q_D rows, which share the normalization but which the paper does not halve for 2³S.
+
+### 15e. Rule PS2: the Q_D rows, a test of the normalization (`ps2_qd_rows_p.py`; estimates; applied once; every check passes)
+
+- **Why.** Two readings fit PS1's result (15d): the printed Q_B and Q_C rows are halved (H1), or our normalization of 2³P rows is twice the paper's (H2). The three Q_D rows share PS1's normalization, quadrature and family conventions, but the paper does not halve its Q_D row for 2³S (R3's E_D/π equals it; 11c). So rows near the printed ones speak against H2, rows near twice them for it.
+- **What.** Q_D is multiplicative, so X^{ijk} = Q_D^{ij}Ψ^k needs no derivative of the state. W3's identity `30` (el3_p_sym.parts) splits it into ³Pᵒ, ³Dᵒ and ³Fᵒ parts with factors 20/3, 6 and 1; each row is (1/(3π)) T_X and enters E_SE^sec twice. ³Fᵒ uses W3's kinds '111' and '112' on the state's pairs. Rule form as PS1's; rows at (Ω, Ω_D, Ω_F) = (6, 4, 2), (8, 6, 3), (10, 8, 4), order 8, and (6, 4, 2) at order 10.
+- **Values**: ³Pᵒ −0.002 397 971 (u 3.7 × 10⁻⁵), ³Dᵒ −0.000 013 247 (u 2.5 × 10⁻⁶), ³Fᵒ −0.000 411 191 (u 1.8 × 10⁻⁴; its power tail has p = 0.39, so ³Fᵒ converges slowest). Checks: the norm, the split (to 6 × 10⁻¹⁶), the signs, the noise.
+- **Comparison, after the push** (`compare_ps2_output.txt`): **all three agree with the printed rows** (ratios 0.987, 0.883, 0.831; U covers each), and each is more than 3U from twice the printed row. So H2 is unlikely: the normalization that puts the Q_B and Q_C rows at twice the printed ones puts the Q_D rows at once. This is the same pattern as for 2³S (11d).
+- **Exploratory, all seven of our spin rows** (Q_B and Q_C rows once, Q_D rows twice; every other input printed, including S_HR; C0's code): E_SE(2³P) = −359.255 104 against Table 5's −359.257, agree (U = 0.0038). The spin part of E_SE^sec is −0.077 932 (ours, derived formula) against −0.080 280 (the printed rows all counted twice, Table 5's reading) and −0.043 079 (the printed rows read as labelled).
+
+### 15f. Status of M3 and of this run's claims
+
+- **M3 is answered for both states, in the paper's favour.** In Tables 2 and 3 the Q_B and Q_C rows are printed at half the sums their labels state, and the Q_D rows as labelled. Table 5 counts every row twice, which for the Q_B and Q_C rows restores their labelled sums and for the Q_D rows gives the 2 that Q′_D = 2Q_D needs. So the published E_SE is right in this respect for both states. What is left is a labelling slip in Tables 2 and 3 that changes no published energy. Under POLICIES.md it stays in this repository like any suspected error.
+- One reading of how the slip arose (11d): those rows would come out as printed if Q′ were taken as the coefficient of α/π (= 2κ) instead of κ; the Q_D rows are labelled with Q_D twice, so they would not be affected. Not shown.
+- Claim P-191 (derived). Not blind: the printed sum of the four Q_B and Q_C rows and M3's readings were known before PS1, and PS1's result before PS2. What protects them: each rule was pushed before any of its rows, and the comparisons are separate scripts run after the values were pushed. Not checked by W5c or an expert. Our own 2³P spin rows did not exist at the registration commit, so these comparisons are not excluded from H1 (section 0); W5's preregistered row is its total.
+
+### 15g. Not done; next steps
+
+1. **Sharper spin rows for 2³P** (low priority now that M3 is answered): a transformed sum, which needs a U for a P-state reference, as SO1 had for 2³S. The plain sums sit 1 to 17 % below the printed values (or twice them) at Ω = 10 and still grow in size. Their u rests on the tail term (15b), which is a judgment. ³Fᵒ (p = 0.39) and ³Pᵒ of Q_B (p = 0.77) converge slowest.
+2. D3 (the two coefficients that carry S_HR into E_SE and E_VP), D8 part 2, the rest of section 3 (D0 to D7, D10), and step 4's argument as code (13f item 4).
+3. Then step 5: assemble the four terms from our own pieces and compare per term.
+
+### 15h. Mistakes and corrections in run 6
+
+- **Q_D's direction** (before PS2 was pushed). The first trial of the Q_D code took the direction as xr/r12. At the log rule's smallest r12 (about 10⁻¹²), the frame's |xr| differs from r12 in its last digits, so Q_D kept a small trace, and the split's rebuild check showed an error of 2.4 × 10⁻³. Normalizing by |xr| brought it to 5 × 10⁻¹⁶ and changed no row in its first nine digits. PS1's electron–electron parts also use r12 for the size of r³; their effect is limited to the same few points with tiny weights, and PS1's Hermiticity check passed at 3 × 10⁻¹¹.
+- **A trivial check.** The trace of F vanishes identically in the quadrature's frame (every term is zero there), so it is recorded but tests nothing. The first version of `ps_sources.py`'s docstring called it a check; that text is corrected in this record's commit. Rule PS1's checks never used it.
+- **Timing.** I expected the rows to take two to three times longer than they did (160 to 790 s); the largest bases could have been bigger. Rules PS1 and PS2 stand as pushed.

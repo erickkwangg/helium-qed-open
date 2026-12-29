@@ -28,7 +28,9 @@ operator is a sum of two unit operators (nuclear 1, ee 0: "N"; nuclear 0, ee 1: 
 is computed once for each pair of units and the rows follow bilinearly.
 
 The 3 x 3 tensor F^{ji} splits into its trace (zero: an SO(3)-invariant function of two vectors is even
-under parity, and this one would be odd; a check, pointwise), its antisymmetric part, the vector
+under parity, and this one would be odd; in the quadrature's frame, r1 along z and r2 in the xz plane, every
+term of it is zero, so it is recorded but tests nothing: corrected in run 6's record, NOTES 15h), its
+antisymmetric part, the vector
 a^k = (1/2) eps^{kji} F^{ji} with sum_ji A'^{ji} A^{ji} = 2 a'.a (the L = 1 part: P^o families), and its
 symmetric traceless part S^{ji} (L = 2: D^o families). Families and their exact matrices:
 
@@ -45,7 +47,7 @@ with s_ref = x^T S x of one component of the state (so sum_i <Psi^i|Psi^i> = 2 p
     T_P = (2/9) s'^T (E S - H)^-1 s / s_ref    (one-component matrices; for 3P^o the reduced form)
     T_D = (1/3) s'^T (E S - H)^-1 s / s_ref    (nine-component matrices)
 
-Checks built in (no published number is used): the trace of F vanishes at every point; the quadrature
+Checks built in (no published number is used): the quadrature
 gives the state's exact norm; for 3P^o, the source vector by a second route, by Hermiticity
 (<B|F[Psi]> = -<F[B]|Psi>, with the operator acting on the basis functions, second_order.basis_fields),
 which tests the cross products, the index order and the antisymmetric part.
