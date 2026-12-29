@@ -1,0 +1,22 @@
+W5 stage D9 part 2b: the factor of each row of Tables 2-3, derived, against the printed prefactor
+Ours: helium/w5/d9_row_split.json (pushed in 3e6aaa7 before this script existed).
+Source lines checked: all fragments found
+
+   state  row            ours (x 1/pi)  printed (x 1/pi)  line
+   2^3S  3P^e (Q_B)         2/3             2/3          505  equal
+   2^3S  1P^e (Q_C)         1/3             1/3          511  equal
+   2^3S  3D^e (Q_D)         1/3             1/3          516  equal
+   2^3P  3P^o (Q_B)         1/3             1/3          552  equal
+   2^3P  3D^o (Q_B)         2/3             2/3          557  equal
+   2^3P  1P^o (Q_C)         1/6             1/6          564  equal
+   2^3P  1D^o (Q_C)         1/3             1/3          570  equal
+   2^3P  3P^o (Q_D)         1/5             1/5          577  equal
+   2^3P  3D^o (Q_D)         2/9             2/9          583  equal
+   2^3P  3F^o (Q_D)         1/3             1/3          589  equal
+
+10 of 10 prefactors equal.
+Reading. With the normalizations of Table 3's caption, each row's printed prefactor is the factor that
+makes the rows of one term add up to that term of the traced formula (part 1), when the rows are
+the sums their labels state. So the prefactors are not where M3's factor 2 comes from: the Q_B and
+Q_C rows enter once and the Q_D rows twice (Q'_D = 2 Q_D), for 2^3P as for 2^3S. What is left of
+M3 is the size of the printed row values, which only our own second-order sums (task step 3) can test.

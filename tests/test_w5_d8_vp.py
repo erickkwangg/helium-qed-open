@@ -98,8 +98,10 @@ def test_comparison_output():
 def test_source_lines():
     import compare_d8
     import compare_d9
+    import compare_d9b
     assert compare_d8.check_sources(os.environ["W5_SOURCES"]) == []
     assert compare_d9.check_sources(os.environ["W5_SOURCES"]) == []
+    assert compare_d9b.check_sources(os.environ["W5_SOURCES"]) == []
 
 
 def _rerun_in_copy(tmp_path, script, json_name):
@@ -205,3 +207,9 @@ def test_d9_row_split_reproduces_committed_json():
         got.append((state, label, str(rs.F_TERM[term] / ratio)))
     res = json.loads((W5 / "d9_row_split.json").read_text())
     assert got == [(x["state"], x["row"], x["derived_prefactor_over_1_over_pi"]) for x in res["rows"]]
+
+
+def test_d9_row_split_comparison_output():
+    text = (W5 / "compare_d9b_output.txt").read_text()
+    assert "all fragments found" in text
+    assert "10 of 10 prefactors equal." in text and "differ" not in text
