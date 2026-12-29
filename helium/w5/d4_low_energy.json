@@ -1,0 +1,88 @@
+{
+ "stage": "D4 part 1",
+ "units": "m = 1; alpha^2 or alpha/pi times operators as in PYP21r; electron-electron operators as momentum-space kernels (q = p1' - p1, P_a = (p_a + p_a')/2); (4 pi)^eps Gamma(1 + eps) pulled out per loop; lnLambda_eps = 1/eps + 2 ln(alpha^-2) - 2 ln(2 lambda)",
+ "H_L1": {
+  "en_nabla2delta": {
+   "operator": "alpha^2 Z [nabla_1^2 delta^d(r_1) + nabla_2^2 delta^d(r_2)]",
+   "finite": "5/36",
+   "lnLambda_eps": "1/12"
+  },
+  "en_rewritten": {
+   "Zdelta(r1)(E0-V-p2^2/2)": {
+    "finite": "-5/9",
+    "lnLambda_eps": "-1/3"
+   },
+   "p1 Zdelta(r1) p1": {
+    "finite": "5/18",
+    "lnLambda_eps": "1/6"
+   },
+   "note": "plus (1<->2); alpha^2 times these"
+  },
+  "ee_sigma1.sigma2_q^2": {
+   "finite": "7/27",
+   "lnLambda_eps": "1/9"
+  },
+  "ee_[q^2+4P1.P2-4(P1.q)(P2.q)/q^2]": {
+   "finite": "5/9",
+   "lnLambda_eps": "1/3"
+  },
+  "ee_exact_in_d_over_alpha2_I_eps": "8*P1P2 - 8*P1q*P2q/qq + 2*qq + 2*qq*s1s2/d"
+ },
+ "E_L2_A": {
+  "operator": "(alpha/pi) <[V,[p1^2,[Z alpha/r1]_eps]] - 8 pi Z alpha delta^d(r1)(E0 - V) + p2 4 pi Z alpha delta^d(r1) p2> + (1<->2)",
+  "finite": "5/18",
+  "lnLambda_eps": "1/6",
+  "from": "(alpha/pi) I_eps <[p1^i p1^2, [[Z alpha/r1]_eps, p1^i]]> + (1<->2), identity (b)"
+ },
+ "E_L2_B": {
+  "kernel_over_alpha2_I_eps": "4*P1P1 + 8*P1q**2/qq + 4*P2P2 + 8*P2q**2/qq + 2*qq",
+  "finite_alpha2": "10*P1P1/9 + 20*P1q**2/(9*qq) + 10*P2P2/9 + 20*P2q**2/(9*qq) + 5*qq/9",
+  "lnLambda_eps_alpha2": "2*P1P1/3 + 4*P1q**2/(3*qq) + 2*P2P2/3 + 4*P2q**2/(3*qq) + qq/3",
+  "from": "(2 alpha/pi) I_eps sum_a <[-(1/2) p_a^i p_a^2, [[alpha/r]_eps, p_a^i]]>"
+ },
+ "not_derived": [
+  "E_L2^C",
+  "identity 2ph:to:3ph",
+  "H_L2 assembled",
+  "E_L3"
+ ],
+ "notes": [
+  "dj_1's orbit-orbit part with the nuclear part of V gives no term: p2 commutes with V_en(r1)",
+  "E_L2^C = (2 alpha/pi) I_eps <-(alpha/2) W^{ij} [p2^j, [[alpha/r]_eps, p1^i]]> + (1<->2) is not evaluated here (it needs the d-dimensional convolution of two electron-electron kernels)",
+  "the alpha5 check uses the same prefactor and [p,[V,p]] = nabla^2 V; it shows that the input E_L0^Lambda of stage D2 part 1 follows from these steps, and is not independent of them"
+ ],
+ "checks": {
+  "resolvent_series_-1/k_+x/k^2_-x^2/k^3_+x^3/k^4": true,
+  "angular_average_delta_perp_d3_(2/3,0)": true,
+  "angular_average_delta_perp_d4_3/4": true,
+  "<A(H-E)A> = (1/2)<[A,[H-E,A]]> on eigenvectors": true,
+  "prefactor_E_L1_is_alpha/pi_I_eps": true,
+  "prefactor_E_L2_is_2alpha/pi_I_eps": true,
+  "rule_c(eps)I_eps = c0(5/18 + lnL/6) + c1/6": true,
+  "I_eps = 5/18 + lnL/6 + O(eps)": true,
+  "alpha5: E_L0^Lambda = (alpha/pi) I_eps sum nabla_a^2 V (same steps, D2 part 1's input)": true,
+  "[p^i,[f,p^i]] = nabla^2 f (d=3, pointwise)": true,
+  "[p^i,[f,p^i]] = nabla^2 f (d=2, pointwise)": true,
+  "identity 14 operator form (d=3, pointwise)": true,
+  "delta j: i[-p^4/8, r^k] = -(1/2) p^k p^2 (d=3)": true,
+  "delta j: i[orbit-orbit, r1^k] = -(alpha/2) W^{kj} p2^j (d=3)": true,
+  "E_L2^A eigenstate identity (d=2, pointwise)": true,
+  "E_L2^A eigenstate identity (d=3, pointwise)": true,
+  "negative control: E_L2^A identity with the p2 term's sign flipped fails (d=2)": true,
+  "[V,[p1^2,h]] = 2 grad h . grad V (d=3)": true,
+  "H4 delta terms from D2's Darwin 1/8: pi Z alpha/2 and -pi alpha": true,
+  "H4 orbit-orbit and Fermi terms reproduced by stage D6 (flags)": true,
+  "spin-spin tensor term averages to zero in d": true,
+  "[p_a,[K,p_a]] -> -q^2 K for both electrons": true,
+  "E_L1 ee spin-independent part has no d": true,
+  "E_L1 ee spin-independent part is proportional to q^2 + 4P1.P2 - 4(P1.q)(P2.q)/q^2": true
+ },
+ "all_checks_pass": true,
+ "inputs": [
+  "PYP21r eq:hbreit (H^(4) in d dimensions, lines 205-227), as printed",
+  "d3_second_order.json (I_eps_closed)",
+  "d2_h5_se.json (tree_Darwin)",
+  "d6_e1_e16.json, d6_e5_e6.json (check flags only)",
+  "PYP21r line 432 (the definition of ln Lambda_eps)"
+ ]
+}
