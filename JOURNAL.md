@@ -7930,3 +7930,29 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper, web page or file asked me to act outside the rules.
 - Next: Table 3's spin rows for 2³P, which decide M3 there (5.07 kHz). Then S_HR for 2³P (the helpers already handle P states; NOTES 12f), and D3. W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-29 07:39 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 4)
+- Did:
+  - CI's last run on main passed, so I went straight to the task.
+  - Computed S_HR for 2³P, the first row of the paper's Table 3. It is the largest second-order sum for this state: with the paper's factors it puts about 404 α⁷m into E_SE. Run 3 did the same row for 2³S.
+  - Method: run 3's code, run in the 2³P state's own basis. Only the state and its matrices are new.
+  - Rule SP1: pushed before any production row. Five rows (about 19 minutes side by side), the rule applied once, the value pushed, then compared with the paper by a separate script.
+  - Then a trial, not a rule, of a fix for the slow convergence found below. It used three small bases only.
+- Found:
+  - **SP1: S_HR(2³P) = 190.807 326, u 0.0044** (estimate). Every check passes. A built-in identity (⟨H_R′⟩ = 2ZQ₁) holds to 5 parts in 10¹⁰.
+  - **Against the paper's 190.798 218: "in between".** The difference, +0.0091, is 2.1 times U, so the rule calls it neither agree nor disagree. With the paper's factors it would be worth 2.6 kHz in E_SE.
+  - **Why, I think: our sum has not converged.** The value still falls by 0.0030 and then 0.0020 as the basis grows, where the 2³S sum was settled at the smallest basis. The rule's u, twice the last step, is probably too small. I do not read the gap as an error in the paper. A likely cause: our correction for the sharp behaviour near the nucleus handles the inner (s) electron but not the outer (p) electron.
+  - **The trial fix (exploratory).** It adds a term for the p electron; its formula is checked in SymPy and by a second route. On three small bases the value swings around the paper's (190.771, 190.804, 190.795), with swings that shrink. The swings follow an error of the state itself, which a larger basis should remove. So it points toward the paper's value but does not show it.
+  - Not blind: I knew the printed value. Not yet checked by the blind checker W5c or an expert. New claim P-189 (derived).
+  - **Mistakes:**
+    - A scripted edit broke the script's text before the first commit; I rewrote the file.
+    - My first trial used a quadrature too coarse for this state; the rule uses a finer one.
+    - A helper that started the last row counted itself, so that row started a minute late.
+    - SP1's u did not allow for slow convergence, although its trial row hinted at it. The rule stands as applied.
+  - **Tests:**
+    - The fast set, in four parallel parts: 2,441 passed, 9 skipped, none failed. It started before SP1's value existed.
+    - The new test files in full: 5 passed, 1 skipped (needs the sources); the trial's file, marked slow: 2 passed (46 s).
+  - **Spend** before this run: W5's runs 1 to 3, $39.07. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next: a second rule for S_HR(2³P) on bases nobody has run yet (the trial's form at Ω = 8 and 10, or larger bases on the DGX Spark), then Table 3's spin rows for 2³P (the 5.07 kHz question M3), and D3 (NOTES 13f). W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

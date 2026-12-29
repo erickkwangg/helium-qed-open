@@ -301,3 +301,70 @@ Before writing the rule I noticed that R3's E_D divided by π equals the printed
 - The first run of the SymPy test failed: λ was declared positive, so λ′ = −4Z² had no solution. Fixed (λ real) before the push.
 - The first draft of `compare_sh1.py` cited line 401 for E_VP^sec; the formula starts on line 402. Fixed before its output was committed.
 - I started SH2's rows on R3's timings from another runner without timing a long-double row here first. They took 18 to 27 minutes instead of the 6 to 10 I expected and finished with 30 minutes of the run left, so the record above was first written as if they would not finish, then corrected before the commit.
+
+## 13. Run 4 (2026-12-29, GitHub Actions run 52467175864; Claude Opus 5.5, max effort)
+
+### 13a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| ea16bbc | Rule SP1 in the docstring of `sp1_shr_p.py`, with the code; pushed before any production row |
+| 6215dea | SP1's five production rows (`sp1_rows/`) and the rule applied once (`sp1_value.json`, `sp1_value_output.txt`); pushed before the comparison |
+| 14bf883 | The comparison: `compare_sp1.py`, `compare_sp1_output.txt`, with a check of the cited source lines; tests (`tests/test_w5_sp1.py`) |
+| b4aa707 | A trial of a second transformation (exploratory, not a rule): `pwave_trial.py`, its rows on Ω = 4 to 6 (`pwave_trial_rows/`) and its tests (`tests/test_w5_pwave_trial.py`, slow) |
+
+### 13b. What is computed, and how
+
+- **The row.** S_HR(2³P) = Σ′ₙ (1/(E₀ − Eₙ)) ⟨³P^i|H_R′|n³P^i⟩⟨n³P^k|H_R|³P^k⟩, PYP21 Table 3's first row (printed 190.798 218(3), line 543), with the caption's normalization ⟨P^i|P^i⟩ = 1 (line 528). H_R and H_R′ are scalars, so each index sum gives the reduced matrix element, and the row is the second-order form of one normalized Cartesian component. It enters E_SE^sec with 2.118 and E_VP^sec with −0.0424, as for 2³S (the paper's coefficients; D3 not done): about 404 and −8.1 α⁷m.
+- **Method.** SH1's (12b), unchanged: R3's transformed sum made bilinear, with Q = (Z²/2)(ln r₁ + ln r₂) on the H_R side and Q′ = −8Q on the H_R′ side. The intermediate states ³Pᵒ have the state's own symmetry, so G′ is built in the 2³P basis itself (`pstate.py`, N = 168, 330, 572 at Ω = 6, 8, 10), with the reference removed by R3's rank-one term. SH1's quadrature already sums the three Cartesian components and divides by 3, which is the per-component normalization of the solver's matrices. Only the state, its basis and its exact matrices are new.
+- **Checks that use no printed number.** ⟨H_R′⟩ = 2ZQ₁ (by parts) against H3's exact Q₁ of 2³P: −4.6 × 10⁻¹⁰ relative at Ω = 10. The quadrature reproduces the state's exact norm to 9 × 10⁻⁹. SH1's check against R3's E′_A rows has no 2³P counterpart (R3 never computed E′_A for 2³P); SH1's check 1 already tested the shared code on 2³S.
+- **Cost.** About 19 minutes for the two Ω = 10 rows, side by side with three others (four cores); 11 to 12 minutes for (8, 8) and (6, 10).
+
+### 13c. Rule SP1: values (estimates; applied once; every check passes)
+
+| (Ω, order, chunk) | S_HR, transformed | plain sum (never used) |
+|---|---|---|
+| (6, 8, 1500) | 190.812 273 429 | 173.948 |
+| (6, 10, 1500) | 190.812 358 726 | 173.948 |
+| (8, 8, 1500) | 190.809 309 666 | 178.113 |
+| **(10, 8, 1500), the value** | **190.807 326 286** | 180.774 |
+| (10, 8, 1000) | 190.807 326 317 | 180.774 |
+
+- **S_HR(2³P) = 190.807 326, u 0.0044.** Its parts: twice the Ω step 0.0040; twice the order step 1.7 × 10⁻⁴; the noise term at 10⁻¹³, 2.1 × 10⁻⁴; the rounding term 3 × 10⁻⁸.
+- **Checks.** The quadrature norm (9.2 × 10⁻⁹), ⟨H_R′⟩/(2ZQ₁) − 1 (at most 4.8 × 10⁻¹⁰), ⟨H_R⟩ stable from Ω = 8 to 10 (8 × 10⁻⁶), ⟨ψ|g⟩ (2.9 × 10⁻⁸), Cauchy–Schwarz (0.89 to 0.90), the plain sums fall with Ω, the noise term far below 1 % of the value, and the steps shrink (−0.0030, then −0.0020).
+- **The convergence is slow.** For 2³S the transformed sum was within 10⁻⁶ of its value at Ω = 6. For 2³P it moves by −0.0030 and then −0.0020: the ratio of the steps is 0.67. If the steps kept shrinking at that ratio, the rest would add about −0.004 (a reading, not part of the rule). So SP1's u, twice the last step, may be too small here.
+- **A reading of why** (the docstring says so; not yet shown): Q removes the 1/rₐ² terms that the s-wave part of the state gives at a nucleus. It does not remove those of a p-wave part, −(Z/4)(1/rₐ²)∂_{rₐ}ψ in H_Rψ and −2Z(1/rₐ²)∂_{rₐ}ψ in H_R′ψ. In 2³S such parts come only from correlation; in 2³P the 2p electron's own wave function has one.
+
+### 13d. The comparison (after the push)
+
+- **ours − printed = +0.009 108 (ratio 1.000 047 7); U = 0.0044: "in between"** (2.1 U) under the section 2 rule. With the paper's coefficients the difference would be worth +0.019 α⁷m (+2.6 kHz) in E_SE and −0.000 39 α⁷m in E_VP.
+- Exploratory, every other input printed (C0's code, spin rows counted twice as C0 reads them): E_SE(2³P) = −359.238 161 against Table 5's −359.257 ("in between", the same gap); E_VP = −34.381 699 against −34.381 ("in between"; with the printed S_HR, C0's code gives −34.381 313, so part of that gap is C0's M4).
+- **Reading, a judgment.** The sign and size of the gap fit SP1's slow convergence (13c): our value lies above the printed one and is still falling. I do not read it as a sign that the paper's value is off. Testing that needs a rule whose u covers the convergence, or a method that converges faster (13e and 13f).
+
+### 13e. A trial of a second transformation (exploratory; not a rule; written after 13c and 13d were seen)
+
+- **What** (`pwave_trial.py`, its docstring). A second, non-multiplicative piece of U on the H_R side only: U_p = μ Σₐ ∂_{rₐ}ψ with ∂_r = r̂·∇ and μ = −Z/4, and g_p = μ Σₐ [H, ∂_{rₐ}]ψ, where [H₀, ∂_{r₁}]ψ = (1/r₁²)∂_{r₁}ψ + (∂²_{r₁}ψ − ∇₁²ψ)/r₁ − (Z/r₁²)ψ + (r̂₁·(r₁ − r₂)/r₁₂³)ψ, and the same with 1 ↔ 2 (with the sign of the last term reversed). Near a nucleus its 1/rₐ² part is zero on the s-wave part (cusp −Z) and equals (1/rₐ²)∂_{rₐ}ψ on a p-wave part, so f − g_Q − g_p has no 1/rₐ² term of either kind. The H_R′ side keeps SP1's Q′ only: transforming it too would need ⟨∂_rψ|∇₁²∇₂²ψ⟩, that is third derivatives of ψ.
+- **Checks.** The commutator formula holds exactly in SymPy on four test functions of s, p and d character. The g_p vector equals the same matrix elements formed by Hermiticity, ⟨(H − E)Φₙ|U_p⟩ plus μ Σₐ⟨∂_{rₐ}Φₙ + (2/rₐ)Φₙ|(H − E)ψ⟩, to 5.8 × 10⁻², 6.0 × 10⁻⁴ and 2.3 × 10⁻⁶ at quadrature orders 4, 6 and 8 (Ω = 2): the gap is the quadrature's. The same run gives SP1's form too, and at Ω = 6 it equals SP1's production row (190.812 273 429).
+- **Trial rows** (order 8, chunk 1500; exploratory; `pwave_trial_rows/`):
+
+| Ω (N) | SP1's form | with U_p | ⟨ψ\|g_p⟩ (0 for the exact state) |
+|---|---|---|---|
+| 4 (70) | 190.816 866 | 190.770 804 | −6.4 × 10⁻⁴ |
+| 5 (112) | 190.815 135 | 190.803 773 | +2.1 × 10⁻⁴ |
+| 6 (168) | 190.812 273 | 190.795 450 | −6.2 × 10⁻⁵ |
+
+- **Reading, a judgment.** With U_p the value swings around the printed 190.798 218 and the swings shrink (−0.027, +0.006, −0.003). They follow ⟨ψ|g_p⟩, which changes sign with it and falls by about 3 per step. For comparison, SP1's ⟨ψ|g⟩ is 3 × 10⁻⁸. The reason: g_p = [H, ∂_r]ψ equals (H − E)U_p only when (H − E)ψ = 0. The gap is μ Σₐ ∂_{rₐ}(H − E)ψ, a derivative of the state's residual, where R3's Q leaves only Q(H − E)ψ. So on these bases the piece trades the p-wave error for a larger sensitivity to the state's own error. It points toward the printed value, but these small bases do not show that. A test needs Ω ≥ 8, where ⟨ψ|g_p⟩ should be near 10⁻⁶, under a rule pushed first. Rows at Ω = 8 and 10 of this form have not been computed by anyone, so such a rule can still be written.
+
+### 13f. Not done; next steps
+
+1. **A rule SP2 for S_HR(2³P)**, to test the paper's digits. Option A: the trial's U_p form (13e) on rows nobody has seen (Ω = 8, 10 and, on the DGX Spark, 12), with a check that |⟨ψ|g_p⟩| is small at the value's row and a u that includes the change of the value with ⟨ψ|g_p⟩. Option B: SP1's form on larger bases (Ω = 12, 14; N = 910, 1360), with u from an extrapolation in Ω as section 2 allows; this needs W5a (`needs-spark`): at Ω = 10 the rows took 19 minutes here. The two together would bracket the value. One Ω = 10 row of either form fits the sandbox.
+2. **Table 3's spin rows for 2³P** (M3 for 2³P, a 5.07 kHz question), as in 11e item 1. Found in this run: the singlet ¹Pᵒ family needs only the other exchange sign in `pstate.build_components_p`, which forms `x − y` from the direct and exchange pairs; a singlet would use `x + y` (Φ_m = r1_m φ + r2_m φ̃). The ³Pᵒ row of Q_B lives in the 2³P basis itself, like S_HR. Q_B acting on the 2p electron's l = 1 part gives the same p-wave 1/r² behaviour, so a plain sum of that row will converge slowly. To decide the factor 2 a plain sum is still enough (a judgment).
+3. D3 for the two coefficients that carry S_HR into E_SE and E_VP; D8 part 2; the rest of section 3.
+4. Step 4 (E_rad2, E_rad3): PYP21 says (lines 406–409) that the electron–electron contact terms vanish because the nonrelativistic wave function is antisymmetric. W5 still owes that argument as code (11e item 5).
+
+### 13g. Mistakes and corrections in run 4
+
+- A scripted edit of SP1's docstring replaced every triple quote in the file. I caught it before the first commit and rewrote the file whole.
+- My first trial of SP1's code ran at quadrature order 6. Its quadrature errors (2.2 × 10⁻⁶ in the norm and 1.2 × 10⁻⁵ in ⟨ψ|g⟩) would have failed the rule's checks; at order 8 they are 9 × 10⁻⁹ and 3 × 10⁻⁸. So the rule fixed order 8 and above. No production row is affected.
+- The helper that started the fifth row counted itself among the running rows. I replaced it; the row started about a minute late, and no row was affected.
+- **A weakness of SP1, not changed afterwards.** I sized its u by the standing rule (twice the last step) and its checks on what I knew from 2³S. Its own trial row at Ω = 4 was already 0.019 above the printed value, a hint of slow convergence that the rule did not price in. Check 7 (the steps shrink) passes, but it does not bound the rest of the sequence.
