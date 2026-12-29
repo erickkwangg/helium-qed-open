@@ -7767,3 +7767,15 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Tests: this run's two test files in full after the last change (18 passed), and the tool and smoke tests (21 passed).
 - Next: as in the entry above. **For the owner:** if a sharper K part is wanted, the next run can write this recipe as a rule that says it is not blind; it would cut the K part's u from 0.016 to a few 0.001.
 - Status: in progress
+
+## 2026-12-29 00:53 UTC — W3b The rest of W3's step 6: the cross part of E_L beyond the two-electron term (run 3, second addendum)
+- Did: Run 3, a second addendum, with the time that was left. The first step of item 1 (the part of the reviewer's model that comes from the term E_L3). No table was built. I derived, in SymPy, one term of how E_L3's "cross part" behaves at high photon energy, checked the method on a case with a published answer, and computed the one number it needs from our own 2³S state (`helium/w3/el3_tail_form.py`; NOTES.md 41m; claim P-181).
+- Found:
+  - **The cross part of E_L3 has a term of its own that the whole of E_L3 does not have.** It comes from where the two electrons meet. The piece "one electron emits, the other absorbs" has it with one sign, the piece "the same electron emits and absorbs" with the other, and they cancel in the sum. The note I wrote at 00:42 said this from counting powers; now it is derived.
+  - **Its size is fixed by the state:** for 2³S it is 4/15 of one expectation value, a contact term of the two electrons weighted with the square of their distance from the nucleus. Our own value: 0.026 537, so the constant is 0.007 076 (an estimate from our state; its u is tiny, 2 × 10⁻⁸).
+  - **Check on a known case:** the same recipe applied where an electron meets the nucleus gives exactly the published constant B₃ of the paper (8√2 Z⁵ for a one-electron ion).
+  - **Why it matters:** E_L3 is defined by cutting the photon energy at K and subtracting known growing terms. For the cross part alone one more term must be subtracted: 0.078 at K = 30, growing like √K to 1.4 at K = 10⁴. Without it the cross part's value would drift with the cut. The reviewer's model (RV5) has no such term, so the comparison in item 5 needs this subtraction agreed first.
+  - **Limits.** Not tested on tables: none exist yet for these pieces. The terms after this one are not derived. I had the factor 4/15 from reasoning before the script ran; the script reproduces it.
+  - Tests: the new test file in full (8 passed, 33 s, marked slow), and the tool and smoke tests (21 passed). The fast set was not run again: it passed at 00:05 UTC (2,360), and this addendum adds new files only.
+- Next: item 1 as before (two builders to write, then its rule and tables; more than one run), now with this term in its rule and a test of the constant on its own tables. Item 3 as in NOTES.md 39f. W3b stays the next eligible task (in progress), so the queue is not at its end.
+- Status: in progress
