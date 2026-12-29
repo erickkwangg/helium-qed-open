@@ -3517,3 +3517,135 @@ Task W3b, exploratory under D-007. Every number is an estimate unless a line say
 1. Item 1: the trial of 42f on families with steep rungs (`el3_pl3.d_family` and `el2_pl2.family_basis` with the signs of the symmetric kind), until F₃'s sums meet 42e's targets; then the rule for the sum of the three channels, pushed before its rows; then the rows. The label-cross D₃ needs YPP18's Z-free terms T₅ to T₇ evaluated for our state (38e has the Z part), and whether the label-cross part has a ln k/k term of its own is not derived.
 2. Item 3 as in 39f.
 Timings on this runner, alone: `derive` about 35 s; a row of `labels` 1 to 2 minutes; the row at Ω = 12 4.5 minutes on two workers; the test file 80 s (this line first said about 2 minutes, a time taken while other jobs ran).
+
+## 43. W3b run 5 (2026-12-29, GitHub Actions run 52428439464): item 1: the other two channels as rows matched to W3's; the label-cross response at fixed photon energies (three readings, all as fixed beforehand); rule FK3, which gives no value, and why; rule FK4, which gives E_L3's label-cross part of 2³S; item 5
+
+Task W3b, exploratory under D-007. Every number is an estimate. **Nothing here changes a value or a verdict of W3.** No published number exists for anything computed here, and nothing was compared with one. Rule FK3 gave no value. Rule FK4, written after FK3's rows were read and pushed before the two rows of its own value's triple were, gives **E_L3,cross(2³S) = 0.9468, u 0.0695** (α⁷m). Tables and rows: `el3_cross_rows/`, `el3_cross_study.txt`, `el3_cross_bands.txt`, `el3_cross_23S.txt`, `el3_cross_diagnose.txt`, `el3_cross_cuts.txt`, `el3_cross_23S_b.txt`.
+
+**43a. The choice.** 42i's first step was the trial of 42f on families with steep rungs. I folded it into production rows: each new row takes the primitives, the state and the quadrature rule of a stored row of `el3_pl3.py` (W3's rows, "the whole"), turns the exchange sign of the functions and takes the difference sources f₁ − f₂ (42f's brick). A whole row and its partner are then a matched pair, as item 2's were (40c), and
+  kPt_cross(k) = ½[kPt₋(k) − kPt₊(k)] + kPt_M1(k)
+with kPt₋ = direct + cross (whole), kPt₊ = direct − cross (partner; the tensor and vector channels, here called E2 and E1E3 as in 42e) and the magnetic-dipole channel of 42d. What the nuclei put into the direct part (A₃'s −49.9, B₃, C₃, D₃) drops out of the difference row by row.
+
+**43b. The tool, and three readings fixed before any row** (`el3_cross_rows.py`; commit 63c718c, pushed before any row with the difference sources and steep rungs existed). `build --whole NAME` rebuilds the family of a stored row from its options (a test rebuilds all 39 stored rows to their sizes), the exact matrices with the exchange term added (`sym_p.components_p_signed`; W2's D elements with a sign, on several cores, equal to `de_states.build_components_de` entry by entry for both signs), the six source vectors by quadrature on W3's steep rule on several cores (equal to 42f's serial brick to 10⁻¹⁵; with the triplet's signs equal to `el3_pl3.source_vectors`), and `el3_pl3`'s checks for the other sign: check 1 (the difference gradient by quadrature against `sym_p`'s exact vector), check 2, check 3 (512-bit solves), and the six closure sums by channel against 42e's shares of the state alone, (direct) − (cross). The docstring fixed three readings, as judgments, before the first row:
+ (a) the brick: G₃ and F₃ sums within 10⁻³ of their targets, A₃ sums within 2 × 10⁻³, checks 1 and 2 at most 10⁻⁸, check 3 at most 10⁻⁶;
+ (b) the pair's label-cross sums (with the M1 row's): G₃,cross within 1 %, F₃,cross within 3 %, A_cross within 3 % of the state's;
+ (c) the task's sum check: y(k) = k[kPt_cross(k) − A], with the pair's own closure for A, negative and between 0.6 and 1.4 times D_Z = −1.236 233 (38e) at k = 100 and 300.
+
+**43c. The first matched row and the study** (`el3_cross_rows/S10_P5_D5_plus.json`, the partner of W3's S10_P5_D5: 528 ¹Pᵒ-like and 584 ¹Dᵉ-like functions, Ω_S = 10, order 8, the ladder 5 to 20480; 4 minutes on three cores; `study`, `el3_cross_study.txt`, `.json`; the readings applied once).
+- Checks: check 1 at most 1.8 × 10⁻¹¹, check 2 at most 2.6 × 10⁻¹¹, check 3 at most 5.3 × 10⁻⁹; the Thomas–Reiche–Kuhn sum of r⃗₁ − r⃗₂ is 1.999 981 (2 is exact; from below); the lowest levels lie 0.0514 (Pᵒ) and 0.1204 hartree (Dᵉ) above 2³S, so no pole.
+
+| closure | row | state alone (direct − cross) | row/target − 1 |
+|---|---|---|---|
+| G₃, vector | +1.357 892 692 | +1.357 893 096 | −3.0 × 10⁻⁷ |
+| F₃, vector | −0.818 453 139 | −0.818 230 291 | +2.7 × 10⁻⁴ |
+| A₃, vector | −6.878 391 021 | −6.875 017 392 | +4.9 × 10⁻⁴ |
+| G₃, tensor | −1.389 659 013 | −1.389 660 065 | −7.6 × 10⁻⁷ |
+| F₃, tensor | +3.044 847 439 | +3.044 876 602 | −9.6 × 10⁻⁶ |
+| A₃, tensor | −43.176 543 739 | −43.183 180 605 | −1.5 × 10⁻⁴ |
+
+- **Reading (a): met.** 42f's trial without steep rungs had F₃ off by 5 and 9 % and A₃ by half; with W3's rungs the worst is 4.9 × 10⁻⁴. So 42f's vectors u, v and S are now tested near the nuclei in the combination item 1 needs.
+- The pair's label-cross sums beside the state alone (the M1 row is 42d's S10_O10):
+
+| | tensor | vector | M1 | cross, rows | cross, state | rows/state − 1 |
+|---|---|---|---|---|---|---|
+| G₃ | −0.001 259 380 | +0.033 428 001 | +0.000 401 327 | 0.032 569 948 | 0.032 569 625 | +9.9 × 10⁻⁶ |
+| F₃ | +0.000 232 314 | −0.052 804 631 | −0.001 110 950 | −0.053 683 267 | −0.053 639 571 | +8.2 × 10⁻⁴ |
+| A₃ | +0.005 994 007 | +0.140 014 829 | +0.004 919 655 | 0.150 928 492 | 0.150 200 149 | +4.8 × 10⁻³ |
+| A₃, state alone | +0.007 080 457 | +0.137 939 288 | +0.005 180 404 | | | |
+
+- **Reading (b): in support.** The three label-cross constants of 42e (G₃ = 0.032 57, F₃,cross = −0.053 64, A_cross = +0.150 20) are met by sums over pseudostates to 10⁻⁵, 8 × 10⁻⁴ and 0.5 %. That is the first check of 42e's label constants by a second route, and of the whole construction (signs, the factors 3 and −2 and ½, the M1 channel's weight).
+- The response at fixed photon energies (no integral formed):
+
+| k | tensor | vector | M1 | kPt_cross | y, pair's A | y/D_Z | y, state's A |
+|---|---|---|---|---|---|---|---|
+| 1 | 0.000 456 | 0.033 567 | 0.000 828 | 0.034 852 | −0.116 | 0.094 | −0.115 |
+| 3 | 0.001 781 | 0.063 920 | 0.001 702 | 0.067 403 | −0.251 | 0.203 | −0.248 |
+| 10 | 0.003 790 | 0.098 405 | 0.002 855 | 0.105 050 | −0.459 | 0.371 | −0.452 |
+| 30 | 0.005 044 | 0.119 985 | 0.003 738 | 0.128 767 | −0.665 | 0.538 | −0.643 |
+| 100 | 0.005 670 | 0.132 152 | 0.004 369 | 0.142 191 | −0.874 | 0.707 | −0.801 |
+| 300 | 0.005 881 | 0.136 922 | 0.004 682 | 0.147 485 | −1.033 | 0.836 | −0.815 |
+| 1000 | 0.005 960 | 0.138 954 | 0.004 837 | 0.149 751 | −1.178 | 0.953 | −0.449 |
+| 3000 | 0.005 982 | 0.139 614 | 0.004 891 | 0.150 487 | −1.324 | 1.071 | +0.861 |
+
+- **Reading (c): in support** (0.707 and 0.836 at k = 100 and 300). The label-cross response of the atom is positive, rises from 0.035 at k = 1 to its closure near 0.150, and approaches it from below at a rate of the size of N2's operator constant. **Neither column of y is right at large k**, as 43d shows: the pair's own closure is 0.000 73 above the state's for a reason, so the first column overstates |y| by up to 0.000 73 k and the second understates it by what is left.
+
+**43d. Where the closure sums sit, and a first sign on rows of 42b's cancellation** (`bands`, `el3_cross_bands.txt`, `.json`; added after the readings were applied; sums only).
+- Cumulative sums over the pseudostates below an edge: the tensor channel's cross sum is 0.005 977 below 10⁴ hartree and 0.005 994 in all; the vector channel's is 0.139 97 to 0.139 99 from 10² to 10⁸ and 0.140 015 in all; the M1 channel's is 0.004 920 from 300 on. So the three sums settle below about 10³ hartree and then move by 5 × 10⁻⁵ at most (unmatched nuclear weight at the top of the ladder).
+- **They settle off the state's shares, each in the direction its own tail constant says.** A channel with a term B_ch/√k has weights that fall like w ω^(−3/2) with w = −B_ch/π; rows that stop resolving where the electrons meet at some energy ω_ch lack the closure 2w/√ω_ch. 41m's two densities, for an S state, give by channel (a test reads them from `el3_tail_form.txt`): **B_E2 = −(26/75)Q₆T(b²) = −0.009 199, B_E1E3 = +(46/75)Q₆T(b²) = +0.016 276**, and 42b has B_M1 = −(4/15)Q₆T(b²) = −0.007 076; their sum is zero. The rows: tensor 0.001 086 short, vector 0.002 03 over, M1 0.000 261 short. The signs are the predicted ones in all three channels, and the sizes give **ω_ch = 29 (tensor), 26 (vector) and 300 hartree (M1)**: the two families with bulk sets to Ω = 5 stop at the same energy within 10 %, from two different constants, and the M1 row with bulk sets to Ω = 10 stops at its own top (its highest level is 408). The ratio of the tensor's defect to the vector's is −0.54 where the ratio of the constants is −0.57.
+- That is the first sign on rows of what 42b derived: the three channels carry 1/√k terms of opposite signs that add up to zero, and what a finite basis leaves of the pair's total closure (+0.000 73) is what the unequal cuts leave. It is a reading (I had the constants before I looked), and it rests on the leading term of each tail only.
+
+**43e. The 1/k constant of the label-cross part, with its Z-free terms** (`el3_cross_rule.constants`; tests). N2's P-043 gives D₃,cross = (3/4)(T₂ + T₄ + T₅ + T₆ + T₇) over the a ≠ b terms; T₁, T₃ and T₈ vanish there. Its Z part is 38e's D_Z = −1.236 233. The Z-free part: (i) the 1/r⁴ part of (3/4)(T₂ + T₄) is +Q₁₀/5 (N2's stored exact values at its first check point, −4/(15r⁴) and +8/(15r⁴) with r = 23; a test reads them) = +0.005 313; (ii) N2's reading of YPP18's T₅ to T₇ (P-045 (c); read, not re-derived) is −(7/15)Q₆T + ⟨p⃗₁·T·p⃗₁⟩ with T = δ/r³ − 3r⃗r⃗/r⁵; −(7/15)Q₆T = −0.013 113. **⟨p⃗₁·T·p⃗₁⟩ is not evaluated for our state.** As a bracket, a judgment: between 0 and its leading-order value in 1/Z, 32(Q₁₈,₀ − 1/486) = −0.012 32 (P-045), which overstates what happens near the other electron as Q₆T does (0.028 against 0.198). With the midpoint: **D_cross = −1.2502 (u 0.0062)**. The leading order in 1/Z had suggested a Z-free part of 5.4 % of D_Z (38e's "about 0.013" in c₃D); for the atom it is 1.1 %, because the outer electron's density at the core is a seventh of the unscreened one.
+
+**43f. Rule FK3** (`el3_cross_rule.py`; commit 2f46bda, pushed after the study and before any integral over the photon energy had been formed; its docstring says what I had seen). The quantity is I = lim_K {∫₀^K kPt_cross dk − A_cross K − D_cross ln K} and E_L3,cross = (2/(3π)) I. Steps: (1) each channel's rows are completed where the electrons meet, with 43d's recipe: the missing closure δ_ch = A_ch(state) − A_ch(rows below 10⁶ hartree) is put into a tail w ω^(−3/2) above ω_ch = (2w/δ_ch)², which adds w[2/√ω_ch − (2/√k) arctan √(k/ω_ch)] to the response; (2) F(K) in closed form for the rows and the completion; (3) form Q, F = I − p x − q x² with x = K^(−1/2), on K = 100 to 1000 (seven points). Value from the triple V (W3's rule-E3b value rows S10_P5_pb5 and S10_D7_r5_b6 with their partners, and S10_O10); u as a linear sum of eight differences (the D family, the (4, 4) sets, the state, the M1 row, forms and grids, half the completion's effect, D_cross, the place of the closure cut); four guards, the fourth being the task's sum check (a fit with D free within 0.15 of D_cross).
+- A known-answer case (tests): three synthetic channels with weights like ω^(−3/2) above ω = 4 that cancel pole by pole in the sum, plus "nuclear" weights that give A + D/k + E/k^(3/2). With all weights, form Q on the grid is 0.039 from the exact answer −24.838 (0.16 %; the slope p is −63 there). With the three channels cut at 29, 25 and 300 as on the rows, the completion returns the uncut answer to 10⁻⁵ and finds the three cuts to 3 %; without it the answer is off by 0.23. A closure defect of the wrong sign is caught.
+
+**43g. Rule FK3 applied once: NO VALUE** (02:20 UTC; `el3_cross_23S.txt`, `.json`). Guard G4 failed: on V the fit with D free gives −1.4065 where the operators give −1.2502 (limit 0.15). The other guards pass (all rows' built-in checks; ω_ch between 26 and 300 with the right signs; residuals at most 6 × 10⁻³). What the rule would have given is a reading and not a value: est(V) = 4.350 (0.923 in α⁷m), with est(W) = 4.343, est(T1) = est(T8) = 4.4845 and a u of 0.154 that already said the forms disagreed (form Q on the high grid 4.17, with a linear term 4.51).
+
+**43h. Why, in three steps** (readings, all after the outcome; `diagnose`, `el3_cross_diagnose.txt`; `el3_cross_rule_b.py cuts`, `el3_cross_cuts.txt`).
+- By triple. The fitted D on the grids lo, GK, hi: V −1.30, −1.41, −1.59 (W the same); T1 −1.215, −1.220, −1.207. So the triple without (4, 4) sets has a steady constant near the operators' and the value's triple does not.
+- A check with its reading fixed before its rows (commit d9cb464): the triple U = (S10_P6, S10_D6, S10_O10), W3's rule-E3a rows one step above T1, no (4, 4) set. The reading: U's fitted D within 0.05 of T1's on all three grids means the (4, 4)-set rows are the cause; a run of more than 0.1 from lo to hi means the completion is; else undecided. Outcome: U gives −1.2335, −1.2587, −1.2850. It is within 0.05 of T1's on lo and GK and 0.078 away on hi, and its run is 0.052. **By its own wording: undecided.**
+- The cumulative closure of the vector channel's cross part minus the state's share, times 10⁵, below the edges 10³, 10⁴, 3 × 10⁴, 3 × 10⁵, 10⁶, 10⁷, 10⁸ and in all:
+
+| rows | 10³ | 10⁴ | 3 × 10⁴ | 3 × 10⁵ | 10⁶ | 10⁷ | 10⁸ | all |
+|---|---|---|---|---|---|---|---|---|
+| S10_P5_pb5 pair (V, W) | 158.8 | 155.7 | 135.4 | 135.9 | 153.8 | 136.0 | 151.7 | 113.1 |
+| S10_P5_D5 pair (T1) | 203.7 | 202.9 | 205.3 | 204.9 | 202.7 | 204.8 | 202.9 | 207.6 |
+| S10_P6 pair (U) | 179.8 | 176.9 | 174.7 | 174.5 | 176.3 | 174.5 | 176.1 | 172.1 |
+
+ The rows with the (4, 4) set swing by 2 × 10⁻⁴ between edges where the others move by 2 to 5 × 10⁻⁵: weight of the whole row that its partner does not match (the two rows of a pair have the same primitives but not the same spectrum, and a (4, 4) function's weight at 10⁴ to 10⁸ hartree is nuclear weight of the direct part, which must cancel in the difference). **Rule FK3's form Q has no term for a constant left in the response, which is linear in K**, so its answer follows the place of the cut: for V, form Q on GK gives 4.353, 4.688, 4.350, 4.685, 4.390 and 5.103 with the cut at 10⁴, 3 × 10⁵, 10⁶, 10⁷, 10⁸ and none, and the fitted D −1.40, −1.04, −1.41, −1.04, −1.36, −0.57. For T1 the same six give 4.39 to 4.51, for U 4.45 to 4.53.
+- **A fitted linear term removes the dependence.** Form QW (form Q plus m K/1000) on GK over the six cuts: T1 4.452 to 4.460, U 4.453 to 4.459; V 4.42 to 4.51, W 4.41 to 4.50. By grid, T1 and U both give 4.43 (lo), 4.45 to 4.46 (GK) and 4.47 (hi). The fitted m is +0.014 (T1), −0.004 (U) and −0.074 (V) per 1000.
+- So the cause of rule FK3's failure is the rule (no linear term; a sharp closure cut that the result follows), met with rows that have unmatched weight. I had put form QW into FK3's u as one of five forms and not into its value; that was the wrong way round.
+
+**43i. Rule FK4** (`el3_cross_rule_b.py`; commit 7da26dd, pushed before the two rows of its value's triple were read; it is NOT blind to our rows, and its docstring says that I expected a value near 4.46 if the new rows behave as T1's and U's do). FK3's steps 1 and 2 unchanged; form QW on GK; value from X = (S10_P7, S10_D7, S10_O10), W3's rule-E3a value rows, whose partners were built outside the repository while the rule was written; u as a linear sum of eight differences: (a) 2|X − U|, (b) 2|T1 − T8|, (c) the M1 row one step down, doubled, (d) the spread of form QW on three grids and a form with x² ln K, (e) half the completion's effect, (f) D_cross moved by its u plus half of G5's difference, (g) the spread over five closure cuts, (h) form QW's error on the known-answer case (0.086 at p = −62), scaled by p. Guards: the rows' checks; the completion's signs and range; residuals below 0.01; |m| at most 0.1; and G5, the task's sum check: a fit with five free numbers (I, p, q, m, D) on the eleven points 50 to 2000 gives D within 0.08 of D_cross.
+- **G5 as first written was circular** (a fit of D to F after taking form QW's m out; it can only return the D put in: it gave −1.2494 and −1.2497 for every triple). Found on the seen triples before the push and replaced; a test shows the new one does not read D_cross.
+- The five-number fit on the seen triples: D = −1.222 (T1), −1.221 (U), −1.204 (V), −1.205 (W), the same within 0.005 for every closure cut. On the known-answer case it returns 5.99 where 6.117 is exact, a bias of −0.13 at p = −56; scaled to p = 11 that is +0.02. So the rows' 1/k constant agrees with 43e's −1.2502 to about 0.03 with the bias of the fit as the likely reason for most of it, which is the best check of D_cross by rows so far; and the fit with all five free is no route to the value (I moves by −8 per unit of D).
+
+**43j. Rule FK4 applied once: a value** (02:39 UTC; `el3_cross_23S_b.txt`, `.json`; commit 309737d holds the rows and the result). The two new rows, built outside the repository and moved in after the rule's push: S10_P7_plus (864 ¹Pᵒ-like functions; check 1 at most 2.6 × 10⁻¹¹, check 3 at most 9.3 × 10⁻⁹; closures −1.5 × 10⁻⁷, −2.2 × 10⁻⁵, +3.2 × 10⁻⁴ from their targets) and S10_D7_plus (984 ¹Dᵉ-like functions; check 3 at most 3.1 × 10⁻¹⁰; closures −1.5 × 10⁻⁷, −4.0 × 10⁻⁶, −1.4 × 10⁻⁴). (The builder prints those closing lines; I saw them in its log before the rule ran. They are guard G1's inputs and say nothing about the fit.) All nine matched rows of this run pass their built-in checks.
+- All five guards pass. The fit for X: I = 4.4618, p = 10.95, q = −14.1, m = −0.008 per 1000, residuals at most 1.4 × 10⁻⁴; the sum check G5 gives D = −1.2206 beside −1.2502 (limit 0.08). ω_ch for X is 44.5 (vector) and 47.7 (tensor): the two families again stop resolving where the electrons meet at the same energy, now higher with the bulk sets to Ω = 7 (26 and 29 at Ω = 5, 34.5 and 37.6 at Ω = 6).
+- By triple: X 4.4618, U 4.4592, T1 4.4542, T8 4.4542 (the state's step moves it by 2 × 10⁻⁶), X with the smaller M1 row 4.4621. The rows with the (4, 4) set, reported and not used: V 4.5078, W 4.5013 (m = −0.074 for both).
+
+| u, in units of I | |
+|---|---|
+| (a) the bulk sets of both families, 2\|X − U\| | 0.0053 |
+| (b) the state | 0.0000 |
+| (c) the M1 row | 0.0005 |
+| (d) forms and grids (QW on lo 4.4331, on hi 4.4741; with x² ln K 4.5080) | 0.0749 |
+| (e) half the completion's effect (without it 4.3334) | 0.0642 |
+| (f) D_cross, moved by 0.0062 + 0.0148 | 0.1628 |
+| (g) the closure cut at five places (4.4573 to 4.4618) | 0.0045 |
+| (h) the form on the known-answer case, scaled | 0.0152 |
+| sum | 0.3273 |
+
+- **I = 4.4618, u 0.3273; E_L3,cross(2³S) = (2/(3π)) I = 0.9468, u 0.0695** (α⁷m; an estimate; exploratory). It is the label-cross part of E_L3 as 42b defines it, with A_cross K and D_cross ln K removed; the rule is not blind to our rows (43i), and no published number exists for this part.
+- What limits it is the fit and not the rows. Three steps of the bulk sets (Ω = 5, 6, 7) give 4.4542, 4.4592, 4.4618, steps of 0.0050 and 0.0026; the rows' part of u is 0.010 of the 0.327. Half of u is line (f): the rows' own 1/k constant by the five-number fit sits 0.030 from the operators', I counted half of that as if it were real, and I moves by −7.8 per unit of D. The next quarter is the forms: p is fitted, not derived.
+
+**43k. Item 5: the split of the cross part of 2³S beside RV5's model** (the model: RV1's frozen-core formula with our inputs, split 10 : 1 between P_L2's part and E_L3's, 40h; no published number is used; ours are estimates):
+
+| part | the atom | u | RV5's model | atom − model |
+|---|---|---|---|---|
+| P_L2, label-cross (item 2; 41g) | 9.6373 | 0.0194 | 9.6736 (10/11) | −0.036 (−0.38 %; 1.9 u) |
+| E_L3, label-cross (item 1; rule FK4) | 0.9468 | 0.0695 | 0.9674 (1/11) | −0.021 (−2.1 %; 0.30 u) |
+| both | 10.5841 | 0.0889 (added) | 10.6410 | −0.057 (−0.53 %; 0.64 u) |
+
+- E_L3's share of the two is 0.0895 (u 0.006) beside the model's 1/11 = 0.0909. **The split agrees with the model within our u**: the share, the sum and E_L3's part all do. Both parts lie below the model, by 0.4 % and 2 %; for E_L3's part that is well inside u, for P_L2's part alone it is 1.9 u, as 41g found (one row's u decides it).
+- N2's leading-order number for E_L3's part, 0.0292 Z⁵ = 0.934 (P-045), is 0.012 below ours (0.18 u).
+- Limits of this answer: it is for 2³S only (2³P has its strengths, item 4, and its K part); item 2's value carries 41's caveats; item 3 (RV1's limit test on a product state) is not done; and everything in 43l.
+
+**43l. Mistakes and limits.**
+1. A key collision in the row files: `build` stored the two sign labels under the names `sigma` and `tau` and then overwrote them with the D channel's projection vectors of the same names. A test caught it on the first full run. The labels are now `exchange_sign` and `source_sign`; no number changed.
+2. Rule FK3 was written with the linear term among its u's forms and not in its estimator, and with a closure cut that its answer follows. It gave no value. I did not test it against a row with unmatched weight before pushing it; the known-answer case had none. (It has now: `tests/test_w3b_el3_cross_rule_b.py`.)
+3. The check on triple U came out "undecided" by the reading I had fixed, because that reading compared fitted constants that themselves move with the closure cut by ±0.04. The cumulative sums, looked at afterwards, show the cause directly. They are a reading made after the fact.
+4. Rule FK4's guard G5 was circular as first written. Found before the push, on rows I had seen.
+5. **Rule FK4 is not blind.** I had formed its estimator on T1, U, V and W for six closure cuts before writing it and expected a value near 4.46; only the two rows of X were unseen, and they could have moved the value by what the bulk-set steps suggest (0.003). Its u is what guards the value, not the blinding.
+6. **⟨p⃗₁·T·p⃗₁⟩ is not evaluated** (43e); D_cross carries a bracket for it. N2's reading of YPP18's T₅ to T₇ is not re-derived. A ln k/k term of the label-cross part is not derived (N2's judgment at leading order is all there is); if it exists, I has a ln²K term that no form here has.
+7. The completion uses the first term of each channel's tail, with a sharp cut. Line (e) charges half its effect.
+8. Why the P rows with the (4, 4) set carry unmatched weight is a guess (43h), not a finding. V and W lie 0.04 to 0.05 above X; that is inside u, and they are not used.
+9. The five-number fit's bias was measured on one synthetic case and scaled by p. That scaling is a judgment.
+10. Quadrature order 8 throughout; one direction at a time; double-precision spectra checked by 512-bit solves at three photon energies only.
+
+**43m. Next.**
+1. Item 3 (39f): RV1's limit test on a product state. It is the only item without a number or a documented reason.
+2. To shrink item 1's u, in order of effect: evaluate ⟨p⃗₁·T·p⃗₁⟩ on our state (an identity in SymPy first; the integrand is singular like 1/r²); derive the nuclei's next term of the label-cross tail so that p is not fitted (the fit has p = 10.95; y(k) of 43c approaches D like 5/√k); settle the ln k/k term. Each is derivation, not rows.
+3. W3c (the blind checker) is still blocked on the DGX Spark jobs; it must not read this section.
+
+Timings on this runner, three workers: the source vectors of a row 50 s; the exact matrices and spectrum of a P row of 528 to 864 functions 80 to 160 s, of a D row of 584 to 984 functions 85 to 250 s; `study`, `bands`, `apply`, `diagnose` and `cuts` a few seconds each; the three test files 36 s, 1 s and 1 s.

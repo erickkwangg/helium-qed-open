@@ -127,7 +127,11 @@ def test_every_stored_matched_row_passes_its_built_in_checks():
         g = cr.guards(row)
         assert g["check1"] <= cr.LIMITS["check1"] and g["check2"] <= cr.LIMITS["check2"] and g["check3"] <= cr.LIMITS["check3"], path.name
         # no pole: the lowest symmetric levels lie above 2^3S
-        assert min(row["omegas_P"]) > 0.05 and min(row["omegas_D"]) > 0.1
+        assert row["N_P"] + row["N_D"] > 0
+        if row["N_P"]:
+            assert min(row["omegas_P"]) > 0.05, path.name
+        if row["N_D"]:
+            assert min(row["omegas_D"]) > 0.1, path.name
         # the stored closures are the stored vectors' sums
         c = cr.channel_closures(row)
         for k, v in row["closures"].items():
