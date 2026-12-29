@@ -8070,3 +8070,12 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper, web page or file asked me to act outside the rules.
 - Next: E_VP's last piece, the second-order term's first-order leftovers in d dimensions (shared with E_SE's D3 part 2; their 1/ε must cancel the high-energy one). Then E_VP's hydrogen limit from our own operators against the known hydrogen result (NOTES 17f). W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-29 11:30 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 8, addendum)
+- Did: one more derivation after the entry above (stage D3, part 2a), pushed before its comparison. It writes the d-dimensional singular operator [Z²/r⁴]_ε, left over by the second-order terms of E_SE and E_VP, as the ordinary cutoff operator plus δ terms. Method: split the integral at a small radius, using the d-dimensional Coulomb potential and the shape of an S wave near the nucleus.
+- Found:
+  - [Z²/r⁴]_ε = Z²/r⁴ + (−2/ε + 8)Z²πZδ, when two loop factors are pulled out, the same two as for the high-energy part (the only choice that leaves no ln 4π and no γ). The change to atomic units adds 8 ln α.
+  - In E_VP this gives the printed δ terms Z²/(2ε) − 2Z² − 2Z² ln α (6 of 6 rows equal), and the 1/ε cancels the high-energy part's exactly. So the printed input of the entry above is now ours in its d-dimensional part. Still not in code: X₃'s share of the bookkeeping, the regular leftovers, and the Wichmann–Kroll constant (a hydrogen input).
+  - Not blind: I knew the printed terms. New claim P-196 (derived). Tests: `tests/test_w5_d8b.py`, 20 of 20 pass with the sources (32 s); the fast set ran before this part existed.
+- Next: X₃ in code, E_VP's regular leftovers, then E_VP's hydrogen limit from our own operators (NOTES 17h).
+- Status: in progress

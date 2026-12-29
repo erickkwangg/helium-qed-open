@@ -649,3 +649,24 @@ Exact (SymPy, with mpmath only for checks); nothing here is an estimate. Not bli
 - **A wrong cited line in a pushed script.** `d8_vp_en_assembly.py`, as pushed in 2804753, cited its printed input as "PYP21r line 2117"; that is the first line of the E_sec^en equation, and the δ coefficient is on lines 2121–2122. Corrected in 893c2c2, where `compare_d8c.py`'s source check confirms the transcription. No value changed.
 - **A divergent test case**, before the push: the first numerical check of the one-loop bubble used exponents (1, 1/2), for which the d = 3 integral diverges (Γ(0)). It now uses (1, 3/4).
 - **A test that failed for SymPy's reasons**, before its commit: SymPy's direct limit of the 1/r⁴ definition for 1s carries a spurious −8iπZ⁴ (its exponential integral on the principal branch) in a real integral. The test now checks that this constant is all of the imaginary part and that the real part equals ours.
+
+### 17h. Stage D3, part 2a: the d-dimensional [Z²/r⁴]_ε as the cutoff operator plus δ terms (added after 17a–17g were written; `d3_ddim_r4.py`, 4 s)
+
+| Commit | What |
+|---|---|
+| c806c83 | Stage D3, part 2a, derived: `d3_ddim_r4.py` with its output (`d3_ddim_r4.json`, `_output.txt`); pushed before its comparison |
+| f9e5ae5 | Its comparison: `compare_d3b.py`, `compare_d3b_output.txt`, with a check of the cited source lines; tests |
+
+- **What it is for.** 17e and 17f item 1: the one piece of E_VP^en's derivation that was not ours, the d-dimensional part of E_sec^en's first-order δ coefficient (Z²/(2ε) − 2Z², and the −2Z² ln α). It comes from the singular operator [(Zα)²/r₁⁴]_ε ≡ [∇(Zα/r₁)]²_ε (PYP21r line 608).
+- **Method** (exact):
+  - The d-dimensional Coulomb potential of a point charge, [Z/r]_ε = ZC/r^(1−2ε) with C = (4π)^ε Γ(1 − 2ε)/Γ(1 − ε), from the d-dimensional Fourier transform of 4π/q² (checked equal to that form, symbolically and at three values of ε).
+  - Near r = 0 an S-wave function goes as φ(0)[1 − ZC r^(1+2ε)/(1 + 2ε)], from the radial equation (as in 17c).
+  - D = ⟨[Z²/r⁴]_ε⟩ − ⟨Z²/r⁴⟩_cutoff: split ∫d^dr at a small radius a. Outside, d → 3 and the integral is the cutoff one. Inside, two powers of r integrate in closed form (continued in ε). The 1/a and ln a terms cancel against the cutoff definition's counterterms (checked).
+  - With L factors (4π)^ε Γ(1 + ε) pulled out, only **L = 2** leaves no ln 4π and no Euler γ: the same two loops as E_H (17b). Then **D = (−2/ε + 8) Z²⟨πZδ(r)⟩**.
+  - Change of units: in natural units the cutoff operator is α⁴[⟨Z²/r⁴⟩_au − Z²f′(0) ln α], and f′(0) = −2Zf(0) for an S state, so **+8 ln α Z²⟨πZδ⟩**. Checked on 17c's exact 1s values, where Z → λZ is a change of length unit.
+- **Consequence for E_VP.** With c_X2 = −¼, the total coefficient of [Z²/r₁⁴]_ε in E_sec^en (X₂'s −¼ from D3 part 1; that X₃ adds +½ − ½ is read from PYP21r lines 625 and 635–636, not derived), E_sec^en's δ coefficient gains **Z²/(2ε) − 2Z² − 2Z² ln α**, and the pole cancels E_H2's exactly (sum 0).
+- **Compared after the push** (`compare_d3b_output.txt`): 6 of 6 rows equal: the 1/(2ε) and the −2 of line 2122, the −2 ln α of line 2188 and the ln α⁻² of line 2289, the remaining −¼Z²/r₁⁴ of line 2124, and the remark of line 2199 that the ln α comes from the change of units (by reading).
+- **What this changes in 17e.** Part 2b's printed input, (2E₀ − 2/r₂ + ⟨1/r⟩ + Z²/(2ε) − 2Z²), now has its d-dimensional part, Z²/(2ε) − 2Z², and the ln α from our own derivation. Its rest, 2E₀ − 2/r₂ + ⟨1/r⟩, should be D3 part 1's third term (ours) plus X₃'s Darwin term times Q′, −πZ²δ³(r₁)/r₂ (a reading of PYP21r line 612; that sum is not yet checked in code). So what is not ours in E_VP^en: X₃'s bookkeeping (its share of [Z²/r⁴]_ε and its Darwin term), the regular operators of lines 2125–2131, and the Wichmann–Kroll constant (a hydrogenic input).
+- **Not blind:** I had read the printed δ coefficient and had seen in my head, while writing 17f, that −¼ × (−2/ε + 8) gives it. The derivation of record is the script, pushed before its comparison.
+- **Next** (replaces 17f item 1): X₃ in code (its [Z²/r⁴]_ε share, its Darwin term, Y₁), then E_sec^en's regular leftovers, then E_VP^en's one-electron limit from our own operators against the hydrogenic Uehling α(Zα)⁶ result (17f item 2). The same conversion serves E_SE (D3 part 2), where the coefficient of [Z²/r⁴]_ε also carries O(ε) terms (stage D1).
+- Tests: `tests/test_w5_d8b.py`, now 20 tests (one slow); all 20 pass with the sources (32 s). The fast set (17a) ran before this part existed.
