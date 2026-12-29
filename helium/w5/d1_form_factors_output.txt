@@ -1,0 +1,15 @@
+W5 stage D1: one-loop F1, F2 to q^4 with 1/eps and O(eps) terms, D = 4 - 2 eps, (4 pi)^eps Gamma(1+eps) pulled out,
+mu = m = 1; units alpha/pi; Q = q^2 (Lorentz square). Derived from the Feynman rules (d1_form_factors.py).
+
+Checks (none uses a printed form-factor expansion): 1_traces_vs_4x4_matrices: pass, denominators_l_and_Delta: pass, const_vertex_is_-i_e^2: pass, 2_q_mu_projection_vanishes: pass, 3_F2(0)_eps0_is_1/2: pass, 4_F1(0)_is_-dZ2_onshell: pass, 5_F2_no_pole: pass, 6_F1_slope_pole_is_-1/6: pass, 7_F2_eps0_vs_4D_form: pass
+All checks pass: True
+
+F1(Q) - F1(0) = (alpha/pi) [ Q * (-epsilon/2 - 1/8 - 1/(6*epsilon)) + Q^2 * (-5*epsilon/48 - 11/240 - 1/(40*epsilon)) ]
+F2(Q)         = (alpha/pi) [ 2*epsilon + 1/2 + Q * (5*epsilon/12 + 1/12) + Q^2 * (11*epsilon/120 + 1/60) ]
+F1(0) unrenormalized = (alpha/pi) (1 + 3/(4*epsilon))  [= -delta Z2 on shell]
+Exact in eps (before expansion):
+  F1 coefficient of Q^1: (6*epsilon**2 - 5*epsilon + 4)/(24*epsilon*(2*epsilon - 1))
+  F1 coefficient of Q^2: (epsilon + 1)*(10*epsilon**2 - 7*epsilon + 6)/(240*epsilon*(2*epsilon - 1))
+  F2 coefficient of Q^0: -(2*epsilon + 1)/(2*(2*epsilon - 1))
+  F2 coefficient of Q^1: -(epsilon + 1)*(2*epsilon + 1)/(12*(2*epsilon - 1))
+  F2 coefficient of Q^2: -(epsilon + 1)*(epsilon + 2)*(2*epsilon + 1)/(120*(2*epsilon - 1))
