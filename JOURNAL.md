@@ -7870,3 +7870,9 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Spend: W5's first run (the workflow logs it); W5's cap is $3,000. Nothing in the papers asked me to act outside the rules.
 - Next: the rest of E_VP (D8 part 2), the split of the spin sums into Table 3's rows (D9 part 2b), the second-order rewriting (D3), then rules for the second-order sums, pushed before computing the 2³S rows with R3's code. W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-29 04:48 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 1, addendum)
+- Did: one more small derivation after the entry above (stage D9, part 2b): the factor each row of the paper's Tables 2–3 should carry, worked out from the spin formula and the normalization stated in Table 3's caption. Pushed before the comparison.
+- Found: all ten printed prefactors equal the derived ones. So the prefactors are not where M3's factor 2 comes from. What is left of M3 is whether the printed values of the Q_B and Q_C rows are half the sums their labels state, and only our own values of those rows can test that. Claim P-186 now has this as item (f). Tests: the W5 test file's fast part, 14 passed (10 s).
+- Next: as above, without D9 part 2b.
+- Status: in progress

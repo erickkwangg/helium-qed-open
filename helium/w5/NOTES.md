@@ -114,8 +114,11 @@ Run 1 (2026-12-29): this plan, pushed first. Later sections record each run's wo
 | c89dc04 | Its comparison: `compare_d9.py`, `compare_d9_output.txt` (M3, formula side) |
 | e145880 | Stage D9, part 2a, derived: `d9_kappa_breit.py` with its output (`d9_kappa_breit.json`, `_output.txt`) |
 | 47f5717 | Its comparison: part 4 of `compare_d9.py` and its output, with a check of the cited lines; tests |
+| d496631 | This section (10a–10e), the task notes, claims P-185 and P-186, the journal entry |
+| 3e6aaa7 | Stage D9, part 2b, derived: `d9_row_split.py` with its output (`d9_row_split.json`, `_output.txt`) |
+| fb39e10 | Its comparison: `compare_d9b.py`, `compare_d9b_output.txt`; tests |
 
-Tests: `tests/test_w5_d8_vp.py`: 11 fast tests (under 10 s) of the committed outputs and of small pieces of the derivations (the Breit vertex, the reduction rules, the triplet projector, the spin factors, the vertex with a Pauli term); two slow tests re-run copies of D8 and D9 part 2a in a temporary directory and check that they reproduce the committed JSON; one test re-checks the cited source lines of `compare_d8.py` and `compare_d9.py` when `W5_SOURCES` points at the LaTeX files. The whole file, with the sources: 13 passed in 78 s. The fast suite (`-m "not slow"`, in four parallel parts, before 47f5717): 2414 passed, 7 skipped, none failed.
+Tests: `tests/test_w5_d8_vp.py`: 14 fast tests (about 10 s) of the committed outputs and of small pieces of the derivations (the Breit vertex, the reduction rules, the triplet projector, the spin factors, the vertex with a Pauli term, the row split); two slow tests re-run copies of D8 and D9 part 2a in a temporary directory and check that they reproduce the committed JSON; one test re-checks the cited source lines of `compare_d8.py`, `compare_d9.py` and `compare_d9b.py` when `W5_SOURCES` points at the LaTeX files. The whole file, with the sources: 13 passed in 78 s. The fast suite (`-m "not slow"`, in four parallel parts, before 47f5717): 2414 passed, 7 skipped, none failed.
 
 ### 10b. VP3: the electron–electron vacuum polarization (stage D8, part 1)
 
@@ -137,7 +140,7 @@ Tests: `tests/test_w5_d8_vp.py`: 11 fast tests (under 10 s) of the committed out
 ### 10d. Not done; next steps
 
 1. D8, part 2: the electron–nucleus second-order term E_sec^en (with D3), the high-energy terms E_H1, E_H2 (formula `a8`), and the hydrogenic nS check of the whole E_VP.
-2. D9, part 2b: the Cartesian split of the traced sums into Table 3's rows (prefactors 1/(3π), 2/(3π), 1/(6π), 1/(3π), 1/(5π), 2/(9π), 1/(3π)). It needs the definition of each row's sum (the tables' captions and PYP21's text) before any algebra. The κ part (part 2a) is done.
+2. D9, part 2b: done later in run 1 (section 10f). The κ part (part 2a) is done too.
 3. D3: the second-order rewriting (Q, Q′, H_R, H_R′, X₁–X₃, Y₁) checked as operator identities.
 4. Section 4: the rules for the second-order sums (S_HR and the spin rows), pushed before their rows; the 2³S rows in the sandbox. R3's code (`helium/w2/spin_second_order.py`) evaluates b^T(ES − H)⁻¹b for operators of the form nuclear·(r₁/r₁³ × p₁ ± r₂/r₂³ × p₂) + ee·(r/r³) × (p₁ ∓ p₂), which covers Q_B, Q_C, Q′_B and Q′_C. A row ⟨Q′GQ⟩ then follows by polarization from two runs, with the coefficients of Q + Q′ and of Q − Q′. Check first that its "transformed" form (smooth − 2F_u + g_u) is a quadratic form in the operator, so that polarization holds for it too. R3's own E_B, E_C are (2/3)⟨Q_B G Q_B⟩ and (1/3)⟨Q_C G Q_C⟩ (mα⁶), not the rows of Table 2.
 5. **For every later W5 run: keep result numbers out of commit subjects.** W5c's runs see recent commit subjects; run 1's commit 31b1cbf names the VP3 result in its subject (a slip; it cannot be changed without a force-push).
@@ -148,3 +151,9 @@ Tests: `tests/test_w5_d8_vp.py`: 11 fast tests (under 10 s) of the committed out
 - The first draft of `compare_d8.py` read the reference file with PyYAML, which is not pinned; it now uses C0's reader.
 - The slow test of D8, as pushed in 31b1cbf, re-ran the script in place, which would have rewritten the committed output's runtime line. It had not been run; since 47f5717 both slow tests run copies of the scripts in a temporary directory.
 - The first draft of `d9_kappa_breit.py` had a malformed `sp.solve` call; it failed with an error and was fixed before the push.
+
+### 10f. Stage D9, part 2b: the factor of each row of Tables 2–3 (added after 10a–10e were written)
+
+- **Derived** (`d9_row_split.py`, exact, 2 s; pushed in 3e6aaa7 before `compare_d9b.py` existed). Each row of Tables 2–3 is one intermediate multiplet with its own Cartesian contraction, given in its label (PYP21 lines 505–590); Table 3's caption fixes the normalization of the components (⟨P^i|P^i⟩ = ⟨D^{ij}|D^{ij}⟩ = ⟨F^{ijk}|F^{ijk}⟩ = 1, summed). A Cartesian form of the Wigner–Eckart theorem gives, for each row, the ratio of its contraction to the traced sum of part 1 restricted to that multiplet. Multiplets are modelled as symmetric traceless tensors with exact projectors; the invariant tensor of each matrix element is checked to be unique up to a factor, so the ratio does not depend on the reduced amplitudes. The derived prefactors (times 1/π) are 2/3, 1/3, 1/3 for 2³S (³Pᵉ, ¹Pᵉ, ³Dᵉ) and 1/3, 2/3, 1/6, 1/3, 1/5, 2/9, 1/3 for 2³P (³Pᵒ and ³Dᵒ of Q_B, ¹Pᵒ and ¹Dᵒ of Q_C, ³Pᵒ, ³Dᵒ and ³Fᵒ of Q_D). Rotations alone would also let Q_B and Q_C reach L = 0 from 2³P; parity forbids it (a reading: a two-electron L = 0 state has l₁ = l₂ and so even parity), so the table's rows are all the multiplets there are.
+- **Comparison, after the push** (`compare_d9b_output.txt`): all ten equal the printed prefactors.
+- **For M3.** The prefactors are not where the factor 2 comes from. With the rows as their labels state, the Q_B and Q_C rows enter once and the Q_D rows twice, for 2³P as for 2³S; C0's assembly in `compare_d9.py` used exactly this. What is left of M3 is the size of the printed Q_B and Q_C row values, which only our own second-order sums (step 3) can test.
