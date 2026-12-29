@@ -1,0 +1,35 @@
+W5 stage D9 part 3: E_VP of the triplet states in PYP21's Q basis, ours against PYP21 (arXiv:2103.01037v2)
+Ours: helium/w5/d9_vp_qbasis.json (pushed in 5b80c7d before this script existed).
+Source lines checked: all fragments found
+Coefficients of (1/pi){...} in alpha^7 m; Q7 = <1/r>; E4 = E^(4).
+
+  coefficient of (PYP21 line)              ours                                                        printed                                                     result
+  E0 E4 (389)                              8/15                                                        8/15                                                        equal
+  Q1 (389)                                 -E0*Z/105 - Q7*Z/15 + 2*Z**3*log(alpha)/15 - pi**2*Z**3/54 + 137*Z**3/1050  Z*(-E0/105 - Q7/15 - Z**2*log(alpha**(-2))/15 - pi**2*Z**2/54 + 137*Z**2/1050)  equal
+  Q3 (390)                                 13*Z**2/105 + Z/105                                         Z*(13*Z/105 + 1/105)                                        equal
+  Q4 (390)                                 -13*Z/210                                                   -13*Z/210                                                   equal
+  Q6T (391)                                13/126                                                      13/63                                                       DIFFER
+  E4 Q7 (391)                              -4/15                                                       -4/15                                                       equal
+  Q11 (391)                                -4*E0*Z**2/15                                               -4*E0*Z**2/15                                               equal
+  Q12 (391)                                -8*E0*Z**2/15                                               -8*E0*Z**2/15                                               equal
+  Q13 (392)                                8*E0*Z/15                                                   8*E0*Z/15                                                   equal
+  Q14 (392)                                8*Z**2/15                                                   8*Z**2/15                                                   equal
+  Q15 (392)                                -8*Z**3/15                                                  -8*Z**3/15                                                  equal
+  Q16 (392)                                4*Z**2/15                                                   4*Z**2/15                                                   equal
+  Q17 (393)                                -4*Z/15                                                     -4*Z/15                                                     equal
+  Q21 (393)                                -2*Z**2/15                                                  -2*Z**2/15                                                  equal
+  Q22 (394)                                -2*Z**2/15                                                  -2*Z**2/15                                                  equal
+  Q24 (394)                                -4*Z/15                                                     -4*Z/15                                                     equal
+  Q28 (394)                                2*Z/15                                                      2*Z/15                                                      equal
+  Q51 (395)                                -13*Z/210                                                   -13*Z/210                                                   equal
+  Q53 (395)                                -4*E0**2*Z/15                                               -4*E0**2*Z/15                                               equal
+  Q57 (395)                                Z**2/15                                                     Z**2/15                                                     equal
+  E_VP^sec: S_HR prefactor times pi (402)  -2/15                                                       -2/15                                                       equal
+  operators of ours not printed            0                                                           0                                                           equal
+
+21 of 22 rows equal.
+DIFFER: Q6T (391): ours 13/126, printed 13/63, ratio printed/ours = 2
+The Q6T row is the electron-electron term of stage D8 part 1 (VP3, claim P-185): ours (26/63) <p delta^3(r) p>
+is half the printed (52/63); in this basis 13/126 against 13/63. Every other coefficient, the delta terms and
+the ln alpha included, is now from our own derivation, except the Wichmann-Kroll constant (a hydrogenic input,
+C8). This compares operator coefficients only; no energy is evaluated here.
