@@ -1,0 +1,42 @@
+W5 stage D7 part 2a: hydrogenic nS expectation values of the first-order operators (exact, Z symbolic)
+No printed value is used. Cutoff definitions of <1/r^3> and <1/r^4> as in the docstring.
+
+1s:
+   <Z^2/r^4> = 8*Z**6*log(Z) - 8*Z**6 + 8*Z**6*log(2)
+   <Z^3/r^3> = -4*Z**6*log(Z) - 4*Z**6*log(2)
+   <Z^2/r^2> = 2*Z**4
+   <p Z^2/r^2 p> = 2*Z**6
+   <pi Z delta^3(r)> = Z**4
+   numerical check of the two limits at a = 1e-25 (Z = 2): |diff| = 1.3e-23 (1/r^3), 2.6e-23 (1/r^4)
+2s:
+   <Z^2/r^4> = Z**6*log(Z) - 3*Z**6/8
+   <Z^3/r^3> = -Z**6*log(Z)/2 - 3*Z**6/8
+   <Z^2/r^2> = Z**4/4
+   <p Z^2/r^2 p> = 5*Z**6/16
+   <pi Z delta^3(r)> = Z**4/8
+   numerical check of the two limits at a = 1e-25 (Z = 2): |diff| = 1.6e-24 (1/r^3), 2.8e-24 (1/r^4)
+3s:
+   <Z^2/r^4> = 8*Z**6*log(Z)/27 - 8*Z**6*log(3)/27 + 4*Z**6/729 + 8*Z**6*log(2)/27
+   <Z^3/r^3> = -4*Z**6*log(Z)/27 - 14*Z**6/81 - 4*Z**6*log(2)/27 + 4*Z**6*log(3)/27
+   <Z^2/r^2> = 2*Z**4/27
+   <p Z^2/r^2 p> = 70*Z**6/729
+   <pi Z delta^3(r)> = Z**4/27
+   numerical check of the two limits at a = 1e-25 (Z = 2): |diff| = 4.7e-25 (1/r^3), 8.1e-25 (1/r^4)
+4s:
+   <Z^2/r^4> = Z**6*log(Z)/8 - Z**6*log(2)/8 + 29*Z**6/768
+   <Z^3/r^3> = -Z**6*log(Z)/16 - 35*Z**6/384 + Z**6*log(2)/16
+   <Z^2/r^2> = Z**4/32
+   <p Z^2/r^2 p> = 21*Z**6/512
+   <pi Z delta^3(r)> = Z**4/64
+   numerical check of the two limits at a = 1e-25 (Z = 2): |diff| = 2.0e-25 (1/r^3), 3.4e-25 (1/r^4)
+5s:
+   <Z^2/r^4> = 8*Z**6*log(Z)/125 - 8*Z**6*log(5)/125 + 314*Z**6/9375 + 8*Z**6*log(2)/125
+   <Z^3/r^3> = -4*Z**6*log(Z)/125 - 101*Z**6/1875 - 4*Z**6*log(2)/125 + 4*Z**6*log(5)/125
+   <Z^2/r^2> = 2*Z**4/125
+   <p Z^2/r^2 p> = 66*Z**6/3125
+   <pi Z delta^3(r)> = Z**4/125
+   numerical check of the two limits at a = 1e-25 (Z = 2): |diff| = 1.0e-25 (1/r^3), 1.7e-25 (1/r^4)
+
+d = 3 - 2 eps near r = 0: phi'(r) = -Z*c*phi0*r**(2*epsilon)  (-> 0 as r -> 0 for eps > 0), so <p pi Z delta^d(r) p> = 0
+
+runtime 6.4 s
