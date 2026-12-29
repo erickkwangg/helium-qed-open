@@ -91,6 +91,21 @@ WHAT THIS RULE'S u DOES NOT COVER (known gaps)
 
 THEN: item 5 of the task reads the value beside reviewer RV5's model number for this part (1/11 of its cross
 part, with our own inputs: el_cross_strengths.json and el2_fk_item5.txt).
+
+AFTER THE RULE WAS APPLIED (02:20 UTC; everything below was added then; the text above is as pushed in 2f46bda).
+OUTCOME: NO VALUE. Guard G4 failed: on triple V the fit with D free gives -1.4065 where D_cross = -1.2502 (limit
+0.15). The other guards pass. The unguarded numbers are stored as readings (el3_cross_23S.txt).
+`diagnose` (readings; no value): y(k) by channel with the completion, and the fit with D free on three grids, for
+V and T1. Seen with it at 02:22 UTC: on T1 the fitted D is steady (-1.215, -1.220, -1.207 on lo, GK, hi) and near
+the operators' -1.250; on V it runs away with the grid (-1.30, -1.41, -1.59), which is what a constant of about
+-7e-5 left in V's completed response would do (form QW's fitted m). The channel that differs is E1E3, whose rows
+in V carry the (4, 4) set.
+A CHECK WITH ITS READING FIXED BEFORE ITS ROWS (pushed while they were being built): the triple
+    U = (S10_P6, S10_D6, S10_O10), W3's rule E3a rows one step above T1 in the bulk sets, with NO (4, 4) set.
+If U's fitted D is within 0.05 of T1's on all three grids, the (4, 4)-set rows of the P family are what disturbs
+V (their closure or their completion), and the next rule should not rest on them. If U's fitted D runs with the
+grid by more than 0.1 between lo and hi, as V's does, the completion's form at higher resolution is the cause.
+Anything in between: undecided.
 """
 import argparse
 import json
@@ -315,12 +330,61 @@ def report(res):
     return "\n".join(L)
 
 
+DIAG_TRIPLES = dict(TRIPLES, U=("S10_P6", "S10_D6", "S10_O10"))
+DIAG_K = [10, 30, 100, 200, 300, 500, 700, 1000, 1500, 2000, 3000]
+
+
+def diagnose(args):
+    """Readings added after the rule was applied: y(k) by channel with the completion; the fit with D free (form QD)
+    and form QW's linear term on three grids. No value."""
+    ks = np.array(DIAG_K, float)
+    L = ["W3b item 1, after rule FK3 gave no value: readings by triple (ESTIMATES; no value)", ""]
+    store = {}
+    for name in args.triples:
+        try:
+            rows, ch = load_triple(DIAG_TRIPLES[name])
+        except FileNotFoundError as e:
+            L.append(f"{name}: missing {pathlib.Path(e.filename).name}")
+            continue
+        c = constants(rows["whole P"]["omega_s"])
+        comp = completion(ch, c)
+        L += [f"{name} = {DIAG_TRIPLES[name]}:  omega_ch " + ", ".join(f"{k} {v['omega_ch']:.1f}" for k, v in comp.items()),
+              "  y_ch(k) = k [kPt_ch - A_ch], completed; and less B_ch sqrt(k)", "       k " + " ".join(f"{k:9g}" for k in ks)]
+        tot, store[name] = 0.0, {"omega_ch": {k: v["omega_ch"] for k, v in comp.items()}}
+        for chn, (om, w) in ch.items():
+            y = ks * (cr.kpt(om, w, ks) + comp_response(ks, comp[chn]["w"], comp[chn]["omega_ch"]) - c["A"][chn])
+            tot = tot + y
+            L.append(f"  {chn:>6s} " + " ".join(f"{v:9.4f}" for v in y))
+            L.append(f"  {'':>6s} " + " ".join(f"{v:9.4f}" for v in y - c["B"][chn] * np.sqrt(ks)))
+        L.append(f"  {'sum':>6s} " + " ".join(f"{v:9.4f}" for v in tot))
+        store[name]["y"] = [float(v) for v in tot]
+        for g in ("lo", "GK", "hi"):
+            qd = fit_form(GRIDS[g], [big_f(ch, comp, K, c["A_cross"], 0.0) for K in GRIDS[g]], "QD")
+            qw = est(ch, c, grid=g, form="QW")
+            q = est(ch, c, grid=g)
+            L.append(f"  grid {g:>2s}: form Q: I {q[0]:.4f} | D free: D {qd[1][3]:.4f} (I {qd[0]:.3f}) | form QW: I {qw[0]:.4f}, m {qw[1][3]:+.4f} per 1000")
+            store[name][g] = {"Q": q[0], "D free": qd[1][3], "QW": qw[0], "m": qw[1][3]}
+        L.append("")
+    L.append(f"D_cross of the operators: {constants()['D']:.4f} (u {constants()['u_D']:.4f}; one term a bracket)")
+    text = "\n".join(L)
+    print(text)
+    if args.out:
+        pathlib.Path(args.out).write_text(text + "\n")
+        pathlib.Path(args.out).with_suffix(".json").write_text(json.dumps(store, indent=1) + "\n")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("apply")
     a.add_argument("--out")
+    d = sub.add_parser("diagnose")
+    d.add_argument("--triples", nargs="+", default=["V", "W", "T1", "T8"])
+    d.add_argument("--out")
     args = ap.parse_args()
+    if args.cmd == "diagnose":
+        return diagnose(args)
     res = apply_rule()
     text = report(res)
     print(text)

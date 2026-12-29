@@ -254,7 +254,7 @@ def build(args):
     print(f"partner of {args.whole}: 2^3S Omega_S = {whole['omega_s']}; exchange-symmetric functions, difference sources; "
           f"N_P = {len(pb) if pb else 0}, N_D = {len(db) if db else 0}; order {whole['order']}", flush=True)
     row = {"label": "convergence data (estimates); the difference sources on exchange-symmetric functions; no value of E_L3",
-           "partner_of": args.whole, "sigma": 1, "tau": -1,
+           "partner_of": args.whole, "exchange_sign": 1, "source_sign": -1,      # ("sigma", "tau" name the D vectors below)
            **{k: whole.get(k) for k in ("omega_s", "N_S", "E", "s", "omega_p", "omega_d", "ladder", "amax", "cmax", "xchannel", "xpart",
                                         "rung_omega", "bulk44", "bulk44_p", "xrungs", "spectator4", "order", "reach", "N_P", "N_D")},
            "kgrid": KGRID, "seconds": {}}

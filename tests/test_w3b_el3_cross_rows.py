@@ -121,7 +121,7 @@ def test_every_stored_matched_row_passes_its_built_in_checks():
     for path in PLUS:
         row = json.loads(path.read_text())
         whole = json.loads((W3 / "el3_pl3_rows" / f"{row['partner_of']}.json").read_text())
-        assert (row["sigma"], row["tau"]) == (1, -1)
+        assert (row["exchange_sign"], row["source_sign"]) == (1, -1)
         for k in ("omega_s", "N_P", "N_D", "order", "ladder", "points"):
             assert row[k] == whole[k], (path.name, k)
         g = cr.guards(row)
