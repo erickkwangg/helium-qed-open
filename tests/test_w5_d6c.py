@@ -101,3 +101,26 @@ def test_whole_script_rerun(tmp_path):
     old = json.loads((W5 / "d6_e1_e16.json").read_text())
     assert new["per_row_over_e2_kappa_in_d"] == old["per_row_over_e2_kappa_in_d"]
     assert new["H_alpha2"] == old["H_alpha2"]
+
+
+def test_eq_EH_blocks_from_the_sum_of_our_rows():
+    import compare_d6d
+    acc, rows, (P1, P2, q) = compare_d6d.our_alpha2_block()
+    (psp, psf), (pssp, pssf) = compare_d6d.printed_alpha2_block(P1, P2, q)
+    for o, p in ((acc["si"][0], psp), (acc["si"][1], psf), (acc["ss"][0], pssp), (acc["ss"][1], pssf)):
+        assert sp.simplify(sp.cancel(o - p)) == 0
+    # negative control: leaving out H_15 + H_16 breaks the spin-independent finite part
+    new = json.loads((W5 / "d6_e1_e16.json").read_text())["H_alpha2"]
+    drop = 0
+    for name in ("E15", "E16"):
+        a, _ = compare_d6c.ours_kernel({k: v["eps0"] for k, v in new[name].items()}, 3)
+        drop += a
+    assert sp.simplify(sp.cancel(acc["si"][1] - drop - psf)) != 0
+    res = json.loads((W5 / "compare_d6d.json").read_text())
+    assert res["n_equal"] == res["n_rows"] == 8
+
+
+@pytest.mark.skipif(not os.environ.get("W5_SOURCES"), reason="W5_SOURCES (the LaTeX sources) not set")
+def test_cited_source_lines_of_eq_EH():
+    import compare_d6d
+    assert compare_d6d.check_sources(os.environ["W5_SOURCES"]) == []

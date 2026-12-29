@@ -1,0 +1,39 @@
+{
+ "rows": [
+  {
+   "what": "alpha^2 block, spin-independent, 1/eps (sum of H_9, H_14, H_1, H_4, H_7 + H_8, H_15, H_16)",
+   "result": "equal"
+  },
+  {
+   "what": "alpha^2 block, spin-independent, eps^0 (sum of H_9, H_14, H_1, H_4, H_7 + H_8, H_15, H_16)",
+   "result": "equal"
+  },
+  {
+   "what": "alpha^2 block, sigma1.sigma2, 1/eps (sum of H_9, H_14, H_1, H_4, H_7 + H_8, H_15, H_16)",
+   "result": "equal"
+  },
+  {
+   "what": "alpha^2 block, sigma1.sigma2, eps^0 (sum of H_9, H_14, H_1, H_4, H_7 + H_8, H_15, H_16)",
+   "result": "equal"
+  },
+  {
+   "what": "delta block, p1 Z delta p1, 1/eps (H_10 + H_11): ours -11/30, printed -11/30",
+   "result": "equal"
+  },
+  {
+   "what": "delta block, p1 Z delta p1, eps^0 (H_10 + H_11): ours -13/40, printed -13/40",
+   "result": "equal"
+  },
+  {
+   "what": "delta block, (E0 - V - p2^2/2) Z delta, 1/eps (H_10 + H_11): ours 11/15, printed 11/15",
+   "result": "equal"
+  },
+  {
+   "what": "delta block, (E0 - V - p2^2/2) Z delta, eps^0 (H_10 + H_11): ours 3/20, printed 3/20",
+   "result": "equal"
+  }
+ ],
+ "n_equal": 8,
+ "n_rows": 8,
+ "source_check": "all cited fragments found"
+}
