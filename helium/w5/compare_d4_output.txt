@@ -1,0 +1,26 @@
+W5 stage D4 part 1 compared with PYP21r (arXiv:2012.00503v2): E_L1^Lambda, E_L2^A, E_L2^B
+source-line check: 26 of 26 fragments found on their lines
+  equal     E_L1 prefactor (eq:L:1 with eq:L:2's 1/(2k^2)), units (alpha/pi) I_eps: printed 1; ours 1
+  equal     E_L2 prefactor (line 809), units (alpha/pi) I_eps: printed 2; ours 2
+  equal     E_L2^A prefactor of <[p1^i p1^2, [[Z alpha/r1]_eps, p1^i]]>, units (alpha/pi) I_eps: printed 1; ours 1
+  equal     H_L1 en: Z[nabla^2 delta(r1) + nabla^2 delta(r2)], finite: printed 5/36; ours 5/36
+  equal     H_L1 en: Z[nabla^2 delta(r1) + nabla^2 delta(r2)], lnLambda_eps: printed 1/12; ours 1/12
+  equal     H_L1 ee: s1s2 q^2, finite (first form, -(-7/27)): printed 7/27; ours 7/27
+  equal     H_L1 ee: s1s2 q^2, lnLambda_eps (first form, -(-1/9)): printed 1/9; ours 1/9
+  equal     H_L1 ee: [q^2 + 4P1.P2 - 4(P1.q)(P2.q)/q^2], finite (first form, -(-5/9)): printed 5/9; ours 5/9
+  equal     H_L1 ee: [q^2 + 4P1.P2 - 4(P1.q)(P2.q)/q^2], lnLambda_eps (first form, -(-1/3)): printed 1/3; ours 1/3
+  equal     H_L1 ee spin-independent kernel, the whole (finite + lnL): printed 4*P1P2*lnLambda_eps/3 + 20*P1P2/9 - 4*P1q*P2q*lnLambda_eps/(3*qq) - 20*P1q*P2q/(9*qq) + lnLambda_eps*qq/3 + 5*qq/9; ours 4*P1P2*lnLambda_eps/3 + 20*P1P2/9 - 4*P1q*P2q*lnLambda_eps/(3*qq) - 20*P1q*P2q/(9*qq) + lnLambda_eps*qq/3 + 5*qq/9
+  equal     H_L1 final: Z delta(r1)(E0 - V - p2^2/2), finite: printed -5/9; ours -5/9
+  equal     H_L1 final: Z delta(r1)(E0 - V - p2^2/2), lnLambda_eps: printed -1/3; ours -1/3
+  equal     H_L1 final: p1 Z delta(r1) p1, finite: printed 5/18; ours 5/18
+  equal     H_L1 final: p1 Z delta(r1) p1, lnLambda_eps: printed 1/6; ours 1/6
+  equal     H_L1 final: s1s2 q^2 (finite, lnL) as in the first form: printed lnLambda_eps/9 + 7/27; ours lnLambda_eps/9 + 7/27
+  equal     H_L1 final: [q^2 + 4P1.P2 - ...] (finite, lnL) as in the first form: printed lnLambda_eps/3 + 5/9; ours lnLambda_eps/3 + 5/9
+  note: delta j_1 (line 798) is the form our script checked pointwise as i[H^(4), r_1]: True
+  equal     E_L2^A: (alpha/pi) x [V,[p1^2,[Z alpha/r1]_eps]]: printed lnLambda_eps/6 + 5/18; ours lnLambda_eps/6 + 5/18
+  equal     E_L2^A: (alpha/pi) x Z alpha delta^d(r1)(E0 - V): printed -4*pi*lnLambda_eps/3 - 20*pi/9; ours -4*pi*lnLambda_eps/3 - 20*pi/9
+  equal     E_L2^A: (alpha/pi) x p2 Z alpha delta^d(r1) p2: printed 2*pi*lnLambda_eps/3 + 10*pi/9; ours 2*pi*lnLambda_eps/3 + 10*pi/9
+  equal     E_L2^B kernel, finite part (alpha^2): printed 10*P1P1/9 + 20*P1q**2/(9*qq) + 10*P2P2/9 + 20*P2q**2/(9*qq) + 5*qq/9; ours 10*P1P1/9 + 20*P1q**2/(9*qq) + 10*P2P2/9 + 20*P2q**2/(9*qq) + 5*qq/9
+  equal     E_L2^B kernel, lnLambda_eps part (alpha^2): printed 2*P1P1/3 + 4*P1q**2/(3*qq) + 2*P2P2/3 + 4*P2q**2/(3*qq) + qq/3; ours 2*P1P1/3 + 4*P1q**2/(3*qq) + 2*P2P2/3 + 4*P2q**2/(3*qq) + qq/3
+21 of 21 rows equal
+Not compared (not derived yet): E_L2^C (lines 841-848), the identity 2ph:to:3ph (lines 853-858), H_L2 (lines 861-871), E_L3 (lines 873-1045), LEtot2 (lines 1050-1075).
