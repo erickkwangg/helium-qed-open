@@ -511,10 +511,13 @@ Before writing the rule I noticed that R3's E_D divided by π equals the printed
 | b5e37de | Its comparison: `compare_d7.py`, `compare_d7_output.txt`, with a check of the cited source lines |
 | ed2c7f1 | Stage D7, part 1b, derived: the same for 3s and 4s, and the unique four-term formula through n = 1 to 4 (`d7_hydrogen_shr.py` and its output); pushed before its comparison |
 | e7ec029 | Its comparison: `compare_d7.py` extended to the new rows; tests |
+| 3d3f425 | The record (this section, the task entry, claims P-192 and P-193, the journal entry) |
+| fca2bd9 | Stage D7, part 1c, derived: the same for 5s, and the check that the fit through n = 1 to 4 predicts it; pushed before its comparison |
+| c91692a | Its comparison: `compare_d7.py` extended to the 5s row; the D7 tests cover it |
 
-Tests: `tests/test_w5_d3.py`, 12 tests (one slow: the 2s and 3s ansatz). With the sources, all 12 pass (124 s); the fast part takes about 19 s. The fast set, in four parallel parts, started at 09:58, before the D7 tests existed: 2,466 passed, 13 skipped, none failed.
+Tests: `tests/test_w5_d3.py`, 12 tests (one slow: the 2s and 3s ansatz). With the sources, all 12 pass (124 s; 129 s after part 1c); the fast part takes about 19 s. The fast set, in four parallel parts, started at 09:58, before the D7 tests existed: 2,466 passed, 13 skipped, none failed.
 
-Exact (SymPy); nothing here is an estimate. Not blind: I had read every printed expression these scripts re-derive. Before D7 I had evaluated the printed hydrogenic formula at n = 1 and 2, and at n = 3 right after our 3s value appeared in a timing trial, but not at n = 4. The protection is the order of work: each derivation was pushed before the script that compares it existed.
+Exact (SymPy); nothing here is an estimate. Not blind: I had read every printed expression these scripts re-derive. Before D7 I had evaluated the printed hydrogenic formula at n = 1 and 2, and at n = 3 right after our 3s value appeared in a timing trial, but not at n = 4 or 5. The protection is the order of work: each derivation was pushed before the script that compares it existed.
 
 ### 16b. Stage D3, part 1: the second-order rewriting (`d3_second_order.py`, 9 s)
 
@@ -540,7 +543,7 @@ Exact (SymPy); nothing here is an estimate. Not blind: I had read every printed 
 - **Compared after the push** (`compare_d3_output.txt`): 14 of 14 rows equal the printed expressions: Q, Q′, H_R and H_R′ (pointwise against a transcription of the printed operators), the rewriting (by reading), the third term, X₁, X₂, I_ε (closed form; pole and finite part), the coefficient of H′⁽⁵⁾ (PYP21r line 483), and the coefficient of S_HR in E_SE^sec (PYP21r 649–651, with λ; PYP21 333–334) and in E_VP^sec (PYP21 402–403; PYP21r 2283–2284). **So the two coefficients that carry S_HR into E_SE and E_VP are now ours, and they equal the printed ones.** The S_HR parts of E_SE and E_VP that runs 3–5 computed with the printed coefficients do not change.
 - **Not checked yet.** PYP21r line 532 writes H′⁽⁵⁾ = (α/π)(I_ε − 1/(6ε))[P,[V,P]] in d dimensions, which needs F₁′(0) + κ/4 = −(α/π)/(6ε) to all orders in ε. We have its pole (from finiteness) and its finite part (zero), but not its O(ε) terms. Only the first-order terms need those (stage D1).
 
-### 16c. Stage D7, parts 1 and 1b: the one-electron limit of S_HR (`d7_hydrogen_shr.py`; 35 s for 1s and 2s, several minutes with 3s and 4s)
+### 16c. Stage D7, parts 1 to 1c: the one-electron limit of S_HR (`d7_hydrogen_shr.py`; 35 s for 1s and 2s, several minutes with 3s and 4s, 11 minutes with 5s)
 
 - **Why.** PYP21r fixes E_SE's electron–nucleus δ coefficient by matching the one-electron limit of its helium formula to the hydrogen 1S result (Appendix app:hydr), and for that it needs the hydrogenic value of S_HR. Plan section 3, D7: hydrogenic expectation values from our own derivation.
 - **What.** First, the one-electron reduction of D3's identities, the same pointwise test on a generic f(x, y, z): a = −1/4, a′ = 2, so H_R = −½(E₀ + Z/r)² − (Z/4) r·∇/r³ and H_R′ = −2Z r·∇/r³. Then the first-order equation (E₀ − H₀)ψ₁ = (H_R − ⟨H_R⟩)φ, solved exactly for nS: for 1s by the Dalgarno–Lewis form (F′ = −Z²/(2r)), and for 1s and 2s by an ansatz e^(−Zr/n)[P(r) + ln(r) R(r)] whose residual vanishes identically. ψ₁ ⊥ φ is fixed by orthogonality.
@@ -548,16 +551,18 @@ Exact (SymPy); nothing here is an estimate. Not blind: I had read every printed 
 - **Compared after the push** (b5e37de): 7 of 7 rows equal PYP21r's formulas: the one-electron operators (lines 2802–2804), E₀ (2779), E⁽⁴⁾ (2780) and the closed formula Z⁶(−1/n⁶ − 4/(3n⁵) + 3/n⁴ + 7/(3n³)) at n = 1 and 2 (line 2797). Two values of n test that formula's four terms only in part.
 - **Part 1b** (added after that comparison). The same ansatz for 3s and 4s, with the hydrogen radial functions of `sympy.physics.hydrogen`: **S_HR(3s) = 85Z⁶/729, S_HR(4s) = 191Z⁶/4096**. ⟨H_R⟩ = −Z⁴/72 and −13Z⁴/2048, the Dirac α² terms. Then the unique S_HR(nS)/Z⁶ = c₃/n³ + c₄/n⁴ + c₅/n⁵ + c₆/n⁶ through n = 1 to 4: c₃ = 7/3, c₄ = 3, c₅ = −4/3, c₆ = −1. Part 1's values are reproduced exactly.
 - **Compared after the push** (e7ec029; `compare_d7_output.txt`): 17 of 17 rows equal. Four states fix the four constants of a formula of the printed form, so the printed formula is right for every n, given that form. The form itself (powers 1/n³ to 1/n⁶ only) is the paper's; a fifth state would test it.
+- **Part 1c** (added after that comparison). The same for 5s: **S_HR(5s) = 359Z⁶/15625**, with ⟨H_R⟩ = −17Z⁴/5000, the Dirac α² term. The fit through n = 1 to 4 does not use 5s, and it predicts the same value exactly (section E of the output).
+- **Compared after the push** (c91692a): 20 of 20 rows equal; the printed formula at n = 5 gives our value. So the form of the formula holds at a state it was not fitted to. I had not evaluated the printed formula at n = 5 before our value existed.
 
 ### 16d. Status of the claims
 
-- Claims P-192 (D3 part 1) and P-193 (D7 part 1), both at `derived`. Not checked by W5c or an expert.
+- Claims P-192 (D3 part 1) and P-193 (D7 parts 1 to 1c), both at `derived`. Not checked by W5c or an expert.
 - Neither comparison is a preregistered test on its own. The coefficients compared here did not exist as our own derivation at the registration commit, so they are not excluded from H1 (section 0). W5's preregistered row is its total, which does not exist yet.
 
 ### 16e. Not done; next steps
 
 1. **D3 part 2.** X₃'s d-dimensional rewriting and Y₁ (PYP21r lines 609–642), then the first-order sum of E_sec,SE (`Eseco:tot`, from line 645). This needs the O(ε) parts of the coefficient, so stage D1 (F₁ and F₂ to O(q⁴) with O(ε) terms) comes first, or together.
-2. **D7 part 2.** A fifth state (5s) would test the form of the hydrogenic S_HR formula, not only its constants. Then the other hydrogenic expectation values of Appendix app:hydr (lines 2779–2788: Z²/r⁴, Z³/r³ and p Z²/r² p in d dimensions), and the matching itself.
+2. **D7 part 2.** (The fifth state, 5s, which this item first listed, is done: part 1c, 16c.) The other hydrogenic expectation values of Appendix app:hydr (lines 2779–2788: Z²/r⁴, Z³/r³ and p Z²/r² p in d dimensions), and the matching itself.
 3. **D8 part 2.** E_VP's first-order electron–nucleus terms: the rewriting's leftovers with −2/15, H_L^en and E_H1, E_H2. It is regular in d = 3, so it can be done before D1.
 4. **Step 4's argument as code.** In a triplet state, no two- or three-loop electron–electron term survives at α⁷m: contact terms vanish, spin-dependent terms average to zero over a centroid, and second-order terms start at α⁸m. C8 already checked B₅₀, C₄₀ and the scaling with the contact density.
 5. Sharper 2³P spin rows (15g item 1), low priority.

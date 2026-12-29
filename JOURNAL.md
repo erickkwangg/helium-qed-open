@@ -8039,3 +8039,10 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper, web page or file asked me to act outside the rules.
 - Next: D3 part 2 with stage D1 (the form factors in d dimensions), D8 part 2 (E_VP's first-order terms), the rest of D7, and step 4's argument as code (NOTES 16e). W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+
+## 2026-12-29 10:43 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 7, addendum)
+- Did: one more state for the hydrogen check after the entry above (stage D7, part 1c): S_HR exactly for 5s. The four-term fit through 1s to 4s does not use it, so 5s tests the form of the paper's hydrogen formula, not only its constants. Pushed before the comparison. I had not evaluated the printed formula at n = 5 before our value existed.
+- Found: S_HR(5s) = 359Z⁶/15625. It equals both our own fit's prediction and the printed formula at n = 5, so the formula's form holds at a state it was not fitted to. Claim P-193 now includes this. Tests: `tests/test_w5_d3.py` 12 of 12 pass with the sources (129 s).
+- Next: unchanged (NOTES 16e).
+- Status: in progress
