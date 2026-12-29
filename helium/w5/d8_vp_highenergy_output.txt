@@ -1,0 +1,45 @@
+W5 stage D8 part 2a: the high-energy electron-nucleus vacuum polarization (E_H1, E_H2) in d = 3 - 2 eps
+Exact (SymPy); no printed helium coefficient is used. Units m = 1; coefficients of alpha^4 Z^3 phi^2(0).
+
+1. The forward amplitude (explicit Dirac matrices, d = 3 components):
+   G(q) = (pslash + 1) gamma0/(p^2 - 1) inverts E - alpha.q - beta at E = 1: True
+   spin-averaged u^dag (pslash2 + 1) g0 (pslash1 + 1) g0 u = q1x*q2x + q1y*q2y + q1z*q2z + 4
+   the same as Tr[(pslash2 + 1) g0 (pslash1 + 1)(g0 + 1)]/4: True
+   T - (4 + q1.q2) = 0
+   Clifford rules (any D, Tr 1 = 4): T = q1q2 + 4  (q1q2 = q1.q2)
+   Sign: (-4 pi Z alpha)^3 from the three potentials, (-q1^2)(-q2^2) from p_i^2 - 1, and -omega from
+   [1 - omega]: E_H = +(4 pi Z alpha)^3 phi^2(0) int int T [omega_1 + omega_2 + omega_12]/(q1^4 q2^4 q12^2).
+
+2. M(s) = int_4^oo dt u(t) t^s, closed form against direct integration:
+   s = -2: closed 1/15, direct 1/15, equal: True
+   s = -3: closed 1/140, direct 1/140, equal: True
+   s = -4: closed 1/945, direct 1/945, equal: True
+
+3. The two-loop formula A(n1, n2, n3) from the bubble inside the tadpole:
+   nested / closed = 1  (symbolic n1, n2, n3, d)
+   one-loop formula vs numerical integral, bubble(1,1), d=3, q^2=1: relative difference 2.0e-31
+   one-loop formula vs numerical integral, bubble(1,3/4), d=3, q^2=1: relative difference 4.5e-18
+   one-loop formula vs numerical integral, tadpole(1/2,2), d=3, m=1: relative difference 1.3e-30
+   one-loop formula vs numerical integral, tadpole(-1/4,3), d=3, m=1: relative difference 1.2e-30
+
+4. Partial fractions to one massive line, then A(n1, n2, 1; t), then the t integral, then eps:
+  E_H1 (the 4 of T):
+    X = q1^2 massive, exponents {'1': 1, '2': 2, '12': 1}: -4 * t^-1 * A(2,1,1; t)
+    X = q2^2 massive, exponents {'1': 2, '2': 1, '12': 1}: -4 * t^-1 * A(2,1,1; t)
+    X = q12^2 massive, exponents {'1': 2, '2': 2, '12': 0}: 4 * t^0 * A(2,2,1; t)
+  E_H2 (the q1.q2 of T):
+    X = q1^2 massive, exponents {'1': 0, '2': 2, '12': 1}: 1/2 * t^0 * A(2,1,1; t)
+    X = q1^2 massive, exponents {'1': 1, '2': 1, '12': 1}: -1/2 * t^-1 * A(1,1,1; t)
+    X = q2^2 massive, exponents {'1': 1, '2': 1, '12': 1}: -1/2 * t^-1 * A(1,1,1; t)
+    X = q2^2 massive, exponents {'1': 2, '2': 0, '12': 1}: 1/2 * t^0 * A(2,1,1; t)
+    X = q12^2 massive, exponents {'1': 1, '2': 2, '12': 0}: 1/2 * t^0 * A(1,2,1; t)
+    X = q12^2 massive, exponents {'1': 2, '2': 1, '12': 0}: 1/2 * t^0 * A(2,1,1; t)
+    X = q12^2 massive, exponents {'1': 2, '2': 2, '12': -1}: 1/2 * t^1 * A(2,2,1; t)
+
+Results (coefficients of alpha^4 <Z^3 delta^d(r_1) + Z^3 delta^d(r_2)>, [(4 pi)^eps Gamma(1+eps)]^2 pulled out):
+   E_H1 = -2/7  + (0)/eps
+   E_H2 = -32/225  + (1/15)/eps
+   pole of E_H2 / the leading Uehling moment m1 = 1  (m1 = 1/15)
+   E_H1 / the second moment m2 = -40  (m2 = 1/140)
+
+runtime 19.1 s
