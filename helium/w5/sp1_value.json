@@ -1,0 +1,43 @@
+{
+ "rule": "SP1",
+ "state": "2^3P",
+ "value_row": [
+  10,
+  8,
+  1500
+ ],
+ "checks": {
+  "1_quadrature_norm": true,
+  "2_expectation_values": true,
+  "3_psi_g": true,
+  "4_cauchy_schwarz": true,
+  "5_plain_falls": true,
+  "6_noise_asymmetry": true,
+  "7_converges": true
+ },
+ "all_checks_pass": true,
+ "S_HR": "190.807326286",
+ "u": "4.35e-03",
+ "u_parts": {
+  "omega_step_x2": "3.97e-03",
+  "order_step_x2": "1.71e-04",
+  "rounding": "3.04e-08",
+  "noise": "2.11e-04",
+  "half_asymmetry": "0.00e+00"
+ },
+ "steps": {
+  "omega_6_to_8": -0.0029637628669831884,
+  "omega_8_to_10": -0.001983379685015052,
+  "order_8_to_10_at_omega_6": 8.529732400575085e-05,
+  "chunk_1500_to_1000_at_omega_10": 3.044800678253523e-08
+ },
+ "plain_at_value_row": 180.774012438839,
+ "printed_coefficients_terms_alpha7m": {
+  "E_SE_sec_term": "404.1231798",
+  "E_SE_sec_term_u": "9.2e-03",
+  "E_VP_sec_term": "-8.0981144",
+  "E_VP_sec_term_u": "1.8e-04",
+  "note": "coefficients (1/pi)(5/9 + (2/3) ln(alpha^-2/2)) and -2/(15 pi) are PYP21's (lines 333, 403), not derived here (stage D3); alpha^-1 = 137.035999084"
+ },
+ "label": "estimates (double-precision quadrature, convergence with the basis); rule SP1 applied once"
+}
