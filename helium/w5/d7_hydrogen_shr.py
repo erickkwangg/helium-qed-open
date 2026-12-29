@@ -38,7 +38,7 @@ import sympy as sp
 from sympy.physics.hydrogen import R_nl
 
 HERE = Path(__file__).resolve().parent
-NS = (1, 2, 3, 4)   # run 7 part 1 had (1, 2); part 1b adds 3s and 4s and the fit (section D of the output)
+NS = (1, 2, 3, 4, 5)   # run 7 part 1 had (1, 2); part 1b adds 3s and 4s and the fit (section D); part 1c adds 5s
 
 r = sp.symbols("r", positive=True)
 Z = sp.symbols("Z", positive=True)
@@ -179,7 +179,7 @@ def main():
         lines.append(s)
         sys.stdout.flush()
 
-    log("W5 stage D7, parts 1 and 1b: S_HR = <H_R' G' H_R> in the one-electron limit, hydrogen-like 1s to 4s (exact, SymPy)")
+    log("W5 stage D7, parts 1 to 1c: S_HR = <H_R' G' H_R> in the one-electron limit, hydrogen-like 1s to 5s (exact, SymPy)")
     log("Nothing here is compared with a printed number; compare_d7.py does that after this output is pushed.")
     log("")
     out = {"stage": "D7 part 1", "reduction": part_a(log), "states": {}}
@@ -205,12 +205,18 @@ def main():
     # constants, as a closed formula for nS states would have; four states fix it)
     cs = sp.symbols("c3:7")
     eqs = [sp.Eq(sum(c / sp.Integer(n) ** (k + 3) for k, c in enumerate(cs)),
-                 sp.sympify(out["states"][f"{n}s"]["S_HR"], locals={"Z": Z}) / Z**6) for n in NS]
+                 sp.sympify(out["states"][f"{n}s"]["S_HR"], locals={"Z": Z}) / Z**6) for n in NS[:4]]
     sol = sp.solve(eqs, cs, dict=True)
     assert len(sol) == 1
     fit = {f"1/n^{k + 3}": str(sol[0][c]) for k, c in enumerate(cs)}
     log(f"D.  the unique S_HR(nS)/Z^6 = c3/n^3 + c4/n^4 + c5/n^5 + c6/n^6 through n = 1 to 4: {fit}")
     out["fit_n1_to_n4"] = fit
+    # part 1c: the fit through n = 1 to 4, evaluated at n = 5, against the direct 5s value (a test of the form)
+    pred5 = sum(sol[0][c] / sp.Integer(5) ** (k + 3) for k, c in enumerate(cs)) * Z**6
+    s5 = sp.sympify(out["states"]["5s"]["S_HR"], locals={"Z": Z})
+    same5 = sp.simplify(pred5 - s5) == 0
+    log(f"E.  the fit through n = 1 to 4 predicts S_HR(5s) = {pred5}; the direct 5s value is {s5}: {'equal' if same5 else 'DIFFER'}")
+    out["fit_predicts_5s"] = {"predicted": str(pred5), "direct": str(s5), "equal": same5}
     log("")
     log(f"Runtime {time.time() - t0:.0f} s; sympy {sp.__version__}")
     (HERE / "d7_hydrogen_shr.json").write_text(json.dumps(out, indent=1) + "\n")

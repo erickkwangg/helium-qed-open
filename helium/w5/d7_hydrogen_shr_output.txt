@@ -1,4 +1,4 @@
-W5 stage D7, parts 1 and 1b: S_HR = <H_R' G' H_R> in the one-electron limit, hydrogen-like 1s to 4s (exact, SymPy)
+W5 stage D7, parts 1 to 1c: S_HR = <H_R' G' H_R> in the one-electron limit, hydrogen-like 1s to 5s (exact, SymPy)
 Nothing here is compared with a printed number; compare_d7.py does that after this output is pushed.
 
 A.  one electron: trans:1 pointwise (a symbolic): True; trans:2 pointwise: True; no delta in H_R -> a = -1/4; no delta in H_R' -> a' = 2
@@ -13,11 +13,15 @@ C.  3s, ansatz exp(-Z r/3)[P + ln(r) R]: E0 = -Z**2/18, <H_R> = E^(4) = -Z**4/72
     psi1 = sqrt(3)*Z**(7/2)*(-4*Z**3*r**3 + 648*Z*r - 3*(2*Z**2*r**2 - 18*Z*r + 27)*(log(512*Z**9/19683) - 32 + 9*EulerGamma) - log(r**(54*Z**2*r**2 - 486*Z*r + 729)) - 1782)*exp(-Z*r/3)/6561
 C.  4s, ansatz exp(-Z r/4)[P + ln(r) R]: E0 = -Z**2/32, <H_R> = E^(4) = -13*Z**4/2048, S_HR(4s) = 191*Z**6/4096  (free homogeneous coefficients set by orthogonality: ['a3'])
     psi1 = Z**(7/2)*(9*Z**4*r**4 - 6768*Z**2*r**2 + 67392*Z*r + 4*(log(Z**48/281474976710656) - 205 + 48*EulerGamma)*(Z**3*r**3 - 24*Z**2*r**2 + 144*Z*r - 192) + log(r**(192*Z**3*r**3 - 4608*Z**2*r**2 + 27648*Z*r - 36864)) - 128256)*exp(-Z*r/4)/294912
+C.  5s, ansatz exp(-Z r/5)[P + ln(r) R]: E0 = -Z**2/50, <H_R> = E^(4) = -17*Z**4/5000, S_HR(5s) = 359*Z**6/15625  (free homogeneous coefficients set by orthogonality: ['a4'])
+    psi1 = sqrt(5)*Z**(7/2)*(-96*Z**5*r**5 + 246000*Z**3*r**3 - 5760000*Z**2*r**2 + 38325000*Z*r - 5*(log(2037035976334486086268445688409378161051468393665936250636140449354381299763336706183397376*Z**300/490909346529772655309577195498627564297521551249944956511154911718710525472171585646009788403733195227718357156513187851316791861042471890280751482410896345225310546445986192853894181098439730703830718994140625) - 1483 + 300*EulerGamma)*(2*Z**4*r**4 - 100*Z**3*r**3 + 1500*Z**2*r**2 - 7500*Z*r + 9375) - log(r**(3000*Z**4*r**4 - 150000*Z**3*r**3 + 2250000*Z**2*r**2 - 11250000*Z*r + 14062500)) - 61968750)*exp(-Z*r/5)/351562500
     1s: the two routes agree: True
     1s: <H_R> = -Z**4/8 equals the Dirac alpha^2 term -Z**4/8: True
     2s: <H_R> = -5*Z**4/128 equals the Dirac alpha^2 term -5*Z**4/128: True
     3s: <H_R> = -Z**4/72 equals the Dirac alpha^2 term -Z**4/72: True
     4s: <H_R> = -13*Z**4/2048 equals the Dirac alpha^2 term -13*Z**4/2048: True
+    5s: <H_R> = -17*Z**4/5000 equals the Dirac alpha^2 term -17*Z**4/5000: True
 D.  the unique S_HR(nS)/Z^6 = c3/n^3 + c4/n^4 + c5/n^5 + c6/n^6 through n = 1 to 4: {'1/n^3': '7/3', '1/n^4': '3', '1/n^5': '-4/3', '1/n^6': '-1'}
+E.  the fit through n = 1 to 4 predicts S_HR(5s) = 359*Z**6/15625; the direct 5s value is 359*Z**6/15625: equal
 
-Runtime 236 s; sympy 1.14.0
+Runtime 653 s; sympy 1.14.0
