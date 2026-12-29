@@ -1,0 +1,13 @@
+W5 step 4: the operator forms of E_rad2 and E_rad3, ours against PYP21 (arXiv:2103.01037v2)
+Ours: helium/w5/d11_rad23.json (pushed in 4af784b before this script existed).
+Source lines checked: all fragments found
+
+  row (PYP21 line)                                           ours                      printed                   result
+  E_rad2 = (Z^2/(2 pi^2)) Q1 B50 (412)                       B50*Q1*Z**2/(2*pi**2)     B50*Q1*Z**2/(2*pi**2)     equal
+  E_rad3 = (Z/(2 pi^3)) Q1 C40 (418; bracket = C40 by C8)    C40*Q1*Z/(2*pi**3)        C40*Q1*Z/(2*pi**3)        equal
+  electron-electron terms on triplets (406-409, by reading)  0                         0                         equal
+
+3 of 3 rows equal.
+The third row compares a reason, not a number: PYP21 says the electron-electron contact terms vanish because the
+wave function is antisymmetric; ours adds the power counting that at this order every such term is delta^3(r)
+times a function regular at r = 0 (no derivative terms), which is what makes the antisymmetry enough.
