@@ -1,0 +1,44 @@
+W5 stage D3 part 2b: X3, Y1 and the first-order leftover, ours against PYP21r (arXiv:2012.00503v2)
+Ours: helium/w5/d3_x3.json (pushed in a6a83ce before this script existed).
+Source lines checked: all fragments found
+Atomic units, per electron with +(1<->2); u1 = E0 + Z/r2 - 1/r; Ev_inv_r = <1/r>; E4 = E^(4).
+
+  row (PYP21r line)                                    ours                    printed                 result
+  X3: pi Z delta(r1)/r2 (612)                          -Z                      -Z                      equal
+  X3: p1^i (Z/r1) X^ij p2^j (613)                      1                       1                       equal
+  X3: (E0 - V)^2 (Z/r1 + Z/r2) (624)                   1                       1                       equal
+  X3: [Z^2/r1^4]_eps in the p^4 term (625)             1/2                     1/2                     equal
+  X3: Z r1.r/(r1^3 r^3) (626)                          -1/2                    -1/2                    equal
+  X3: p1^2 (Z/r1) p2^2 (628)                           -1/2                    -1/2                    equal
+  Y1 identity: k_r3 (636)                              -2                      -2                      equal
+  Y1 identity: k_Y (636)                               -2                      -2                      equal
+  Eseco:tot: X1 (654)                                  -4*E0*E4 + 2*E4*Ev_inv_r  E4*(-4*E0 + 2*Ev_inv_r)  equal
+  Eseco:tot: pi Z delta(r1) (656)                      2*E0 + Ev_inv_r         2*E0 + Ev_inv_r         equal
+  Eseco:tot: u1^2 Z/r1 (657)                           1                       1                       equal
+  Eseco:tot: u1 Z^2/r1^2 (658)                         2                       2                       equal
+  Eseco:tot: Y1 (659)                                  -1                      -1                      equal
+  Eseco:tot: p1^2 (Z/r1) p2^2 (660)                    -1/2                    -1/2                    equal
+  Eseco:tot: [Z^2/r1^4]_eps (661)                      -1/4                    -1/4                    equal
+  Eseco:tot: pi Z delta(r1)/r2 (663)                   -2                      -2                      equal
+  Eseco:tot: p1^i (Z/r1) X^ij p2^j (665)               1                       1                       equal
+  Eseco:tot: operators of ours not printed (654-666)   0                       0                       equal
+  E_sec^en: pi Z delta(r1) (2121)                      2*E0 + Ev_inv_r         2*E0 + Ev_inv_r         equal
+  E_sec^en: pi Z delta(r1)/r2 (2121)                   -2                      -2                      equal
+  E_sec^en: Z^2 pi Z delta(r1) (2122)                  -2 + 1/(2*epsilon)      -2 + 1/(2*epsilon)      equal
+  E_sec^en: Z^2/r1^4 (cutoff) (2124)                   -1/4                    -1/4                    equal
+  E_sec^en: u1^2 Z/r1 (2125)                           1                       1                       equal
+  E_sec^en: u1 Z^2/r1^2 (2126)                         2                       2                       equal
+  E_sec^en: Y1 (2127)                                  -1                      -1                      equal
+  E_sec^en: p1^2 (Z/r1) p2^2 (2129)                    -1/2                    -1/2                    equal
+  E_sec^en: p1^i (Z/r1) X^ij p2^j (2130)               1                       1                       equal
+  E_sec^en: operators of ours not printed (2117-2131)  0                       0                       equal
+  one electron: X1 (2205)                              -4*E0*E4                -4*E0*E4                equal
+  one electron: E0^2 Z/r (2205)                        1                       1                       equal
+  one electron: [Z^2/r^4] (2209)                       -1/4                    -1/4                    equal
+  one electron: E0 Z^2/r^2 (2210)                      1                       1                       equal
+  one electron: p Z^2/r^2 p (2210)                     1/2                     1/2                     equal
+
+33 of 33 rows equal.
+Readings (not computed): line 614 prints r^i r^j/q^2 in X3's Breit term; the derivation (part C) and lines 665
+and 2130 have r^i r^j/r^2, so q^2 there reads as a misprint of r^2 with no consequence downstream.
+The one-electron pi Z delta coefficient (line 2206) holds H_L^en and E_H^en as well; stage D8 part 2c compares it.
