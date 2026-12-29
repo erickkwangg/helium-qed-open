@@ -40,7 +40,8 @@ def main():
     ours = json.loads((HERE / "d7_hydrogen_shr.json").read_text())
     print("W5 stage D7 part 1: the one-electron limit of S_HR, ours against PYP21r Appendix app:hydr (arXiv:2012.00503v2)")
     print("Ours: helium/w5/d7_hydrogen_shr.json (part 1 pushed in 711d4ef before this script existed; part 1b, the 3s and 4s")
-    print("rows and the fit, pushed in ed2c7f1 before this script compared them).")
+    print("rows and the fit, pushed in ed2c7f1 before this script compared them; part 1c, the 5s row, pushed in fca2bd9")
+    print("before this script compared it).")
     if args.sources:
         bad = check_sources(args.sources)
         print("Source lines checked: " + ("all fragments found" if not bad else f"NOT FOUND: {bad}"))
@@ -87,12 +88,16 @@ def main():
         if "fit_n1_to_n4" in ours:
             print("Four states fix the four constants of a formula of the printed form, so equal fit coefficients mean the")
             print("printed formula is right for every n, given that form (a sum of 1/n^3 to 1/n^6).")
+        if "5s" in ours["states"]:
+            print("The fifth state (5s) is not used by the fit, so its row tests the form itself: our exact 5s value equals")
+            print("the printed formula at n = 5" + (" and our own fit's prediction." if ours.get("fit_predicts_5s", {}).get("equal")
+                                                  else ", but NOT our own fit's prediction."))
         else:
             print("Two values of n test the formula's four terms only in part.")
     else:
         print(f"Reading. {n_all - n_eq} row(s) differ; see above.")
     print("Not blind: before deriving them I had evaluated the printed formula at n = 1 and 2 (3 Z^6 and 27 Z^6/64), and at")
-    print("n = 3 (85 Z^6/729) right after our 3s value appeared in a timing trial; not at n = 4.")
+    print("n = 3 (85 Z^6/729) right after our 3s value appeared in a timing trial; not at n = 4 or 5.")
 
 
 if __name__ == "__main__":

@@ -87,9 +87,12 @@ def test_d7_committed_values():
     assert res["states"]["3s"] == {"E0": "-Z**2/18", "E4": "-Z**4/72", "S_HR": "85*Z**6/729"}
     assert res["states"]["4s"] == {"E0": "-Z**2/32", "E4": "-13*Z**4/2048", "S_HR": "191*Z**6/4096"}
     assert res["fit_n1_to_n4"] == {"1/n^3": "7/3", "1/n^4": "3", "1/n^5": "-4/3", "1/n^6": "-1"}
+    # part 1c
+    assert res["states"]["5s"] == {"E0": "-Z**2/50", "E4": "-17*Z**4/5000", "S_HR": "359*Z**6/15625"}
+    assert res["fit_predicts_5s"]["equal"] is True
 
 
-def test_d7_fit_reproduces_the_four_states():
+def test_d7_fit_reproduces_every_state():
     res = json.loads((W5 / "d7_hydrogen_shr.json").read_text())
     n = sp.Symbol("n")
     fit = sum(sp.Rational(v) / n**int(k.split("^")[1]) for k, v in res["fit_n1_to_n4"].items())
@@ -117,7 +120,7 @@ def test_d7_comparison_is_reproduced():
     committed = (W5 / "compare_d7_output.txt").read_text().splitlines()
     produced = res.stdout.splitlines()
     assert [x for x in committed if not x.startswith("Source lines")] == [x for x in produced if not x.startswith("Source lines")]
-    assert "17 of 17 rows equal." in res.stdout
+    assert "20 of 20 rows equal." in res.stdout
 
 
 @pytest.mark.skipif(not os.environ.get("W5_SOURCES"), reason="W5_SOURCES (the LaTeX sources) not set")

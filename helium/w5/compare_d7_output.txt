@@ -1,6 +1,7 @@
 W5 stage D7 part 1: the one-electron limit of S_HR, ours against PYP21r Appendix app:hydr (arXiv:2012.00503v2)
 Ours: helium/w5/d7_hydrogen_shr.json (part 1 pushed in 711d4ef before this script existed; part 1b, the 3s and 4s
-rows and the fit, pushed in ed2c7f1 before this script compared them).
+rows and the fit, pushed in ed2c7f1 before this script compared them; part 1c, the 5s row, pushed in fca2bd9
+before this script compared it).
 Source lines checked: all fragments found
 
   one-electron H_R, H_R' (lines 2802-2804): ours -(1/2)(E0 + Z/r)^2 - (Z/4) r.nabla/r^3 and -2 Z r.nabla/r^3: equal
@@ -18,6 +19,9 @@ Source lines checked: all fragments found
    4s     E0        -Z**2/32        -Z**2/32        (2779)  equal
    4s     E4        -13*Z**4/2048   -13*Z**4/2048   (2780)  equal
    4s     S_HR      191*Z**6/4096   191*Z**6/4096   (2797)  equal
+   5s     E0        -Z**2/50        -Z**2/50        (2779)  equal
+   5s     E4        -17*Z**4/5000   -17*Z**4/5000   (2780)  equal
+   5s     S_HR      359*Z**6/15625  359*Z**6/15625  (2797)  equal
 
    the unique S_HR(nS)/Z^6 = sum c_k/n^k (k = 3..6) through our n = 1 to 4, against the printed coefficients (2797)
    c(1/n^3): ours 7/3    printed 7/3    equal
@@ -25,12 +29,14 @@ Source lines checked: all fragments found
    c(1/n^5): ours -4/3   printed -4/3   equal
    c(1/n^6): ours -1     printed -1     equal
 
-17 of 17 rows equal.
-Reading. Our one-electron S_HR (1s, 2s, 3s, 4s), from our own H_R and H_R' (stage D3 part 1) and an exact solution of
+20 of 20 rows equal.
+Reading. Our one-electron S_HR (1s, 2s, 3s, 4s, 5s), from our own H_R and H_R' (stage D3 part 1) and an exact solution of
 the first-order equation, equals PYP21r's closed formula, and our <H_R> equals the printed Breit energy.
 This is the hydrogenic value PYP21r uses to fix E_SE's electron-nucleus delta coefficient (its matching to the
 hydrogen 1S result).
 Four states fix the four constants of a formula of the printed form, so equal fit coefficients mean the
 printed formula is right for every n, given that form (a sum of 1/n^3 to 1/n^6).
+The fifth state (5s) is not used by the fit, so its row tests the form itself: our exact 5s value equals
+the printed formula at n = 5 and our own fit's prediction.
 Not blind: before deriving them I had evaluated the printed formula at n = 1 and 2 (3 Z^6 and 27 Z^6/64), and at
-n = 3 (85 Z^6/729) right after our 3s value appeared in a timing trial; not at n = 4.
+n = 3 (85 Z^6/729) right after our 3s value appeared in a timing trial; not at n = 4 or 5.
