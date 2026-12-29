@@ -765,3 +765,74 @@ Done after this section was first committed (af610d2).
   - With a symbol for every one-orbital value, the difference is −4(e_b K_a + e_a K_b), K = E⁽⁴⁾ − ⟨πZδ⟩/2 − (3/2)e² + ⟨Z²/r²⟩/2. K = 0 is E⁽⁴⁾ = ⟨−p⁴/8 + (πZ/2)δ⟩ with ⟨p⁴⟩ = 4(⟨Z²/r²⟩ − 3e²), true for every nS orbital (checked for 1s to 5s). So the cross terms cancel exactly as they must.
   - Six deliberate errors in the cross terms each give a nonzero difference: X₁ without its cross term; 2e₁ in place of 2E₀ in the δ(r₁) coefficient; u₁ without Z/r₂; Y₁ without p₂²; −½p₁²(Z/r₁)p₂² dropped; the Darwin cross term counted twice.
 - **Not tested here:** the electron–electron pieces (⟨1/r⟩, the 1/r in u₁ and Y₁, the Breit term, Q's b/r term), which are off. Only the comparison with PYP21r (18b) covers them.
+
+## 19. Run 10 (2026-12-29, GitHub Actions run 52521642505; Claude Opus 5.5, max effort)
+
+### 19a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 5a6c753 | Rule S5 (docstring of `s5_vp_rad.py`), task step 5 part 1, pushed before any value (a dry run on made-up inputs tested the code; it printed no helium or He⁺ value) |
+| 0a92b13 | Rule S5 applied once: `s5_values.json`, `_output.txt` |
+| 4684014 | Its comparison with PYP21 Table 5: `compare_s5.py`, `_output.txt`, `compare_s5.json` (with a check of the cited source lines) |
+| f9376e5 | Tests: `tests/test_w5_s5.py` |
+| 9021a59 | Stage D1 derived: `d1_form_factors.py` with its output (`d1_form_factors.json`, `_output.txt`); pushed before its comparison |
+| ee189a9 | Its comparison: `compare_d1.py`, `_output.txt`, `compare_d1.json` |
+| b1f7fcd | Tests: `tests/test_w5_d1.py` |
+| 2d17ffd | Stage D2 part 1 derived: `d2_h5_se.py` with its output (`d2_h5_se.json`, `_output.txt`); pushed before its comparison |
+| 6d4b7ab | Its comparison: `compare_d2.py`, `_output.txt`, `compare_d2.json` |
+| 4f7bdef | Tests of D2 part 1 (same file as D1's) |
+
+Rule S5's values are estimates; D1 and D2 part 1 are exact (SymPy). Not blind: I had read Table 5, H5's assembly of these three terms with the printed coefficients, run 1's VP3 shift, PYP21r Appendix A and eq:30 and eq:hma5a. The protection is the order of work: S5's rule before its values, each derivation before the script that compares it.
+
+### 19b. Task step 5, part 1: E_VP, E_rad2, E_rad3 with u (rule S5; `s5_vp_rad.py`, under 1 s)
+
+- **Inputs** (named in the rule before any value): our operators (D9 part 3 for E_VP, with VP3's 13/126 and the Wichmann–Kroll constant; step 4 for E_rad2, E_rad3; D8 part 2c plus Wichmann–Kroll for He⁺'s E_VP); our S_HR (SH2, SP3); H3's and H5's Q_k (`assemble_h5.json`, "ours" and "u"); E₀ at Ω = 18 with u = 2|E(18) − E(16)|; E⁽⁴⁾ from R3 (2³S) and W3's rule D1P (2³P); α and R∞ from PYP21 Table 6's caption; B₅₀ and C₄₀ as C8 transcribed and checked them.
+- **u**: u_num = Σ|∂E/∂x| u(x) over the Q_k, S_HR, E₀, E⁽⁴⁾ (exact derivatives). u_B50 is listed apart: PYP21 uses the same B₅₀, so it moves both sides alike and is not in U. All guards pass (among them: the D9 file minus its bare entry is exactly the Wichmann–Kroll and VP3 terms; E₀ and E⁽⁴⁾ are the entries meant).
+- **Values** (α⁷m):
+
+| term | 2³S | 2³P | He⁺(1s) (exact) |
+|---|---|---|---|
+| E_VP | −36.095 750 (u 2.4 × 10⁻⁵) | −34.383 835 (u 9.6 × 10⁻⁵) | −34.716 004 |
+| E_rad2 | −72.471 659 (u 4 × 10⁻¹⁰; u_B50 4.4 × 10⁻⁴) | −69.096 350 (u 1.2 × 10⁻⁷; u_B50 4.2 × 10⁻⁴) | −69.885 581 (u_B50 4.2 × 10⁻⁴) |
+| E_rad3 | 0.223 415 | 0.213 009 | 0.215 442 |
+
+  E_VP's u is mostly S_HR's (2.1 × 10⁻⁵ and 6.2 × 10⁻⁵), then Q₅₇'s (3.6 × 10⁻⁶ and 2.6 × 10⁻⁵).
+- **Compared after the push** (`compare_s5_output.txt`; U = u_num + half a unit of the printed last digit):
+  - E_rad3: agree in all three columns. E_rad2: 2³P agrees; 2³S (1.3U) and He⁺ (1.2U) are "in between", and both agree when Table 5 is read as truncated (C0's M4 names exactly these two entries). He⁺'s E_VP agrees.
+  - **E_VP of 2³S: −0.001 75 from Table 5's −36.094, 3.3U; of 2³P: −0.002 84 from −34.381, 4.8U. Both "disagree (unconfirmed)"** under the section 2 rule, which needs the checker W5c and the expert before it is called a disagreement.
+  - Where it comes from: ours minus PYP21's printed formula at our same inputs is exactly (13/126 − 13/63)Q₆T/π, VP3's factor 2 (P-185): −0.000 923 (2³S, −0.126 kHz) and −0.002 546 (2³P, −0.347 kHz). Every other row differs from the printed formula by less than 3 × 10⁻¹⁴. For 2³S the remaining −0.000 82 is Table 5's last digit (the printed formula itself gives −36.094 83, C0's M4); read as truncated, 2³S is "in between".
+  - So the three terms add nothing new beyond VP3: the derivation and the numbers agree with the paper except in VP3's electron–electron coefficient. VP3 raises the 2³S ionization energy by 0.126 kHz, about 0.03 % of the anomaly.
+- Not part of S5: E_SE (its first-order part is not derived yet), so no total of the four terms, which is W5's preregistered row.
+
+### 19c. Stage D1: the one-loop form factors with their O(ε) terms (`d1_form_factors.py`, 25 s)
+
+- **Method.** The one-loop vertex from its Feynman rules (Feynman gauge, massless photon, on-shell electrons, D = 4 − 2ε, the constant (−ie)³ i i (−i) computed in code); Feynman parameters, with l and Δ = (1 − z)² − xyQ derived from the denominators; the D-dimensional l integrals; a D-dimensional Dirac-trace routine written here (Tr 1 = 4, g^μ_μ = D, contracted indices substituted recursively); projection on γ^μ, P^μ/2m and q^μ/2m by traces. With x = (1 − z)u, y = (1 − z)(1 − u), Δ = (1 − z)²[1 − u(1 − u)Q], so every integral is a Beta function: the results are rational in ε. (4π)^ε Γ(1 + ε) is pulled out per loop, μ = m; F₁ is renormalized on shell.
+- **A snag, fixed before the push:** the 2 × 2 projection block has det = 2Q(D − 2)(Q − 4)², because γ^μ and P^μ/2m coincide on shell at q = 0. The code now works with Q·A⁻¹, one more order in Q, and requires the 1/Q term to integrate to zero (it does).
+- **Results** (α/π, Q = q² the Lorentz square): F₁(Q) − F₁(0) = Q(−1/8 − 1/(6ε) − ε/2) + Q²(−11/240 − 1/(40ε) − 5ε/48); F₂(Q) = 1/2 + 2ε + Q(1/12 + 5ε/12) + Q²(1/60 + 11ε/120). Exact in ε, for example F₂(0) = (1 + 2ε)/(2(1 − 2ε)) and F₁′(0) = (6ε² − 5ε + 4)/(24ε(2ε − 1)).
+- **Built-in checks** (no printed expansion used; all pass): the trace routine against explicit 4 × 4 Dirac matrices; the denominators; current conservation (the q^μ projection integrates to 0); F₂(0) = 1/2 at ε = 0 (Schwinger); F₁(0) = 3/(4ε) + 1 = −δZ₂ on shell; no pole in F₂; F₁′(0)'s pole −1/6 against I_ε's +1/6 (D3 part 1); F₂'s ε⁰ terms against the textbook four-dimensional Feynman-parameter form (numerically).
+- **Compared after the push** (`compare_d1_output.txt`): **5 of 5 rows equal** PYP21r lines 2501–2511 (cited there to Bonciani, Mastrolia and Remiddi 2003). A remark in the output: a different per-loop factor (e^(−γε) or 1/Γ(1 − ε)) would put a π² into the O(ε) terms of the rows with a pole; the printed rows have none, which fits our factor.
+- Not done in D1: χ of δH₃ (a separate low-energy Compton-type amplitude, PYP21r line 336, from Jentschura et al. 2005).
+
+### 19d. Stage D2, part 1: the spin-independent H′⁽⁵⁾_SE in d dimensions (`d2_h5_se.py`, 5 s)
+
+- **Method.** The spin-independent part of the high-energy term E_H0: the static-potential vertex V(q)ū(p′)Γ⁰u(p), normalized Dirac spinors, Breit frame, spin-averaged, to O(q²). Result: 1 − |q|²(1/8 + F₁′(0) + κ/4), the 1/8 being the Darwin term of H⁽⁴⁾; so E_H0's spin-independent coefficient of ∇²V is F₁′(0) + κ/4 (the same for three directions of q; only Tr(σʲσᵏ)/Tr 1 = δʲᵏ is used, true in any d). With D1's exact values, **F₁′(0) + F₂(0)/4 = −1/(6ε) exactly, to all orders in ε.** Adding E_L0^Λ = (α/π)I_ε∇²V (D3 part 1's closed form): H′⁽⁵⁾_SE (spin-independent) = (α/π)(I_ε − 1/(6ε))Σₐ∇ₐ²V, exact in ε; so only I_ε carries O(ε) terms. Its d → 3 limit at Λ = α²λ is 5/18 + (1/3) ln α⁻² − (1/3) ln 2λ, with no pole.
+- **What this changes.** D3 part 1 fixed that number, c₀, by matching to CODATA 2022's hydrogen α(Zα)⁴ self-energy (A₄₁ = 4/3, A₄₀ = −(4/3) ln k₀ + 10/9), and noted that D1 would have to give F₁′(0) + κ/4 with no finite part. It now does, so c₀ (and the S_HR coefficient of E_SE, P-192) follows from the Feynman rules, and the CODATA match becomes a check.
+- **Compared after the push** (`compare_d2_output.txt`): **4 of 4 rows equal** (PYP21r eq:30, line 466; eq:hma5a, lines 479 and 483).
+- Not done: the spin-dependent parts of H⁽⁵⁾_SE (E_H0^A, the σ{∇V, p} term, H″⁽⁵⁾_SE); D9 part 2a had derived their κ factors.
+
+### 19e. Status of the claims
+
+New claims P-202 (rule S5's values and their comparison), P-203 (D1) and P-204 (D2 part 1), all at `derived`. Not checked by W5c or an expert. P-202's "disagree" rows are VP3 (P-185), which is still unconfirmed.
+
+### 19f. Not done; next steps
+
+1. **E_SE's first-order part** (the bulk of W5): the NRQED Hamiltonian δH₁ + δH₂ in d dimensions (the Foldy–Wouthuysen transformation of PYP21r eq. HDirac with F₁, F₂; D1 now supplies F₁′(0), F₂′(0), F₁″(0) = 2 × the Q² coefficient of F₁, with their O(ε) terms); χ of δH₃; then D4 (low-energy E_L^Λ), D5 (middle-energy, Appendix B), D6 (E₁ … E₁₆), D7 (the matching of E_SE's δ term).
+2. Then step 5 for E_SE and the total of the four terms (the preregistered row), with the per-term table extended to E_SE; step 5's rule for E_SE should name its inputs as S5 did.
+3. D10 (a second scheme for the two-electron contact operators). Sharper 2³P spin rows (low priority).
+
+### 19g. Mistakes and corrections in run 10
+
+- None in a pushed file's values. Caught before a push: D1's first version truncated a Laurent series in Q as if it were a Taylor series (the 1/Q of the projection block, 19c), and its linearity test in l² compared rational functions term by term; both stopped the script before any output existed. In `compare_d2.py`, SymPy could not parse the name `lambda` in our stored string; the script renames it before parsing (fixed before its commit).
+
+Tests: `tests/test_w5_s5.py` (7 tests, under 1 s, all pass with the sources) and `tests/test_w5_d1.py` (12 tests, 30 s in full with the slow one, 16 s without; all pass with the sources). The fast set, in four parallel parts (12:44 to 12:59 UTC, started after S5's tests and before D1 existed): 2,506 passed, 17 skipped, none failed.

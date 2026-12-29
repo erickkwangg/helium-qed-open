@@ -8108,3 +8108,29 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper, web page or file asked me to act outside the rules.
 - Next: E_SE's first-order part, the bulk of W5: the form factors F₁, F₂ with their O(ε) terms, then the low-, middle- and high-energy parts and the hydrogen matching (NOTES 18g). Then step 5: values with u and the per-term comparison with Table 5. W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-29 13:04 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 10)
+- Did:
+  - CI's last run on main passed, so I went straight to the task.
+  - Computed three of W5's four radiative terms, E_VP, E_rad2 and E_rad3, for 2³S, 2³P and He⁺, from our own derived formulas, our own second-order sums and our own expectation values (task step 5, part 1). The rule for the values and their u was pushed first; the values were pushed before the comparison with the paper's Table 5.
+  - Derived, in SymPy, the electron's one-loop form factors F₁ and F₂ with their O(ε) terms (stage D1). This is the first piece of E_SE's large first-order part. I wrote my own D-dimensional Dirac-trace code for it.
+  - Derived the spin-independent α⁵ self-energy operator in d dimensions from those form factors (stage D2, part 1).
+  - Each derivation was pushed before a separate script compared it with the paper.
+- Found:
+  - **E_rad2, E_rad3 and He⁺'s E_VP agree with Table 5.** Two E_rad2 entries are "in between", only because Table 5 cuts off its last digit instead of rounding it (C0's M4). Read that way, they agree.
+  - **E_VP disagrees for both helium states (unconfirmed):** by 3.3U for 2³S and 4.8U for 2³P. The whole difference from the paper's formula is the known factor 2 in its electron–electron term (VP3, run 1): −0.126 kHz for 2³S and −0.347 kHz for 2³P. Nothing new besides that. The rule needs the blind checker W5c and an expert before this can be called a disagreement. The 2³S ionization energy would rise by 0.126 kHz, about 0.03 % of the anomaly.
+  - **Form factors:** all 5 compared rows equal the paper's (PYP21r, which cites Bonciani et al. 2003). Nine built-in checks pass without the paper, including Schwinger's α/2π. The results are exact in ε.
+  - **α⁵ operator:** F₁′(0) + κ/4 comes out as exactly −1/(6ε), to all orders in ε. So the number that run 7 had to fix by matching to the known hydrogen result (CODATA) now follows from first principles, and the match becomes a check. 4 of 4 rows equal the paper's.
+  - Not blind: I had read Table 5 and every printed expression re-derived here. New claims P-202 to P-204 (derived). Not checked by W5c or an expert. The preregistered row, the total of all four terms, still needs E_SE.
+  - **Mistakes**, all caught before a push:
+    - A series in q was cut as if it had no 1/q term.
+    - A linearity test compared fractions term by term.
+    - A comparison script could not parse the name `lambda`.
+  - **Tests:**
+    - The fast set, in four parallel parts (12:44 to 12:59, before the D1 code existed): 2,506 passed, 17 skipped, none failed.
+    - The new files in full, with the sources: `tests/test_w5_s5.py` 7 passed (under 1 s); `tests/test_w5_d1.py` 12 passed (30 s).
+    - The tests that read the claims and the task list passed on the final text.
+  - **Spend** before this run: W5's runs 1 to 9, $107.07. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next: the rest of E_SE's first-order part: the NRQED Hamiltonian in d dimensions (now with our own form factors), χ, then the low-, middle- and high-energy parts and the hydrogen matching (NOTES 19f). Then E_SE's values and the total of the four terms. W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress
