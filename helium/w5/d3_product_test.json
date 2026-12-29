@@ -1,0 +1,47 @@
+{
+ "stage": "D3 part 2c",
+ "what": "X1 + leftover of d3_x3.json, electron-electron interaction off, on products of hydrogenic nS orbitals, minus the sum of the one-electron forms (d3_x3.json one_electron); must vanish",
+ "hr_cross_cancels": true,
+ "Q_b_removed": "1/2",
+ "ee_off": {
+  "X1": "-4*E0*E4",
+  "leftover": {
+   "pi Z delta(r1)": "2*E0",
+   "pi Z delta(r1)/r2": "0",
+   "u1^2 Z/r1": "1",
+   "u1 Z^2/r1^2": "2",
+   "[Z^2/r1^4]_eps": "-1/4",
+   "Y1": "-1",
+   "p1^2 (Z/r1) p2^2": "-1/2"
+  }
+ },
+ "delta_r1_over_r2_cancels": true,
+ "symbolic_difference": "2*(D_a*e_b + D_b*e_a - 2*E4_a*e_b - 2*E4_b*e_a - S_a*e_b - S_b*e_a + 3*e_a**2*e_b + 3*e_a*e_b**2)",
+ "symbolic_difference_is_minus4_eb_Ka_plus_ea_Kb": true,
+ "K_hydrogenic": {
+  "1s": "0",
+  "2s": "0",
+  "3s": "0",
+  "4s": "0",
+  "5s": "0"
+ },
+ "pairs": {
+  "1s 1s": "0",
+  "1s 2s": "0",
+  "2s 1s": "0",
+  "2s 2s": "0",
+  "2s 3s": "0",
+  "1s 4s": "0",
+  "3s 5s": "0",
+  "4s 5s": "0"
+ },
+ "negative_controls_1s_2s": {
+  "X1 without its cross term": "9*Z**6/64",
+  "delta(r1) coefficient 2 e_1 instead of 2 E0": "3*Z**6/8",
+  "u1 without its Z/r2": "-13*Z**6/8",
+  "Y1 without its p2^2": "-3*Z**6/8",
+  "p1^2 (Z/r1) p2^2 dropped": "19*Z**6/32",
+  "delta(r1)/r2 coefficient -Z (Darwin cross term twice)": "-3*Z**6/8"
+ },
+ "all_pass": true
+}

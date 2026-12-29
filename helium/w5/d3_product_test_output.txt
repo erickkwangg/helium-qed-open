@@ -1,0 +1,29 @@
+W5 stage D3 part 2c: the product-state test of the two-electron bookkeeping in the second-order leftover
+(exact, SymPy; internal, no printed value used)
+
+1. On a product of hydrogenic orbitals, H_R phi = (h_R(1) + h_R(2)) phi: True  (so S_HR is additive)
+   X1 + leftover with the electron-electron interaction off (from d3_x3.json; Q's b = 1/2 removed):
+   X1 = -4*E0*E4;  pi Z delta(r1): 2*E0; pi Z delta(r1)/r2: 0; u1^2 Z/r1: 1; u1 Z^2/r1^2: 2; [Z^2/r1^4]_eps: -1/4; Y1: -1; p1^2 (Z/r1) p2^2: -1/2
+   the delta(r1)/r2 coefficient is 0 (the third term's +Z and the Darwin term's -Z cancel): True
+2. With a symbol for each one-orbital value, (two-electron form) - (sum of one-electron forms) =
+   2*(D_a*e_b + D_b*e_a - 2*E4_a*e_b - 2*E4_b*e_a - S_a*e_b - S_b*e_a + 3*e_a**2*e_b + 3*e_a*e_b**2)
+   = -4 (e_b K_a + e_a K_b) with K = E4 - <pi Z delta>/2 - (3/2) e^2 + <Z^2/r^2>/2: True
+   K = 0 says E4 = <-p^4/8 + (pi Z/2) delta>, with <p^4> = 4 <(e + Z/r)^2> = 4 (<Z^2/r^2> - 3 e^2).
+   K for the five D7 orbitals: {'1s': '0', '2s': '0', '3s': '0', '4s': '0', '5s': '0'}: all zero: True
+3. product 1s x 1s: (two-electron form) - (sum of one-electron forms) = 0
+3. product 1s x 2s: (two-electron form) - (sum of one-electron forms) = 0
+3. product 2s x 1s: (two-electron form) - (sum of one-electron forms) = 0
+3. product 2s x 2s: (two-electron form) - (sum of one-electron forms) = 0
+3. product 2s x 3s: (two-electron form) - (sum of one-electron forms) = 0
+3. product 1s x 4s: (two-electron form) - (sum of one-electron forms) = 0
+3. product 3s x 5s: (two-electron form) - (sum of one-electron forms) = 0
+3. product 4s x 5s: (two-electron form) - (sum of one-electron forms) = 0
+   negative control (X1 without its cross term), 1s x 2s: difference 9*Z**6/64
+   negative control (delta(r1) coefficient 2 e_1 instead of 2 E0), 1s x 2s: difference 3*Z**6/8
+   negative control (u1 without its Z/r2), 1s x 2s: difference -13*Z**6/8
+   negative control (Y1 without its p2^2), 1s x 2s: difference -3*Z**6/8
+   negative control (p1^2 (Z/r1) p2^2 dropped), 1s x 2s: difference 19*Z**6/32
+   negative control (delta(r1)/r2 coefficient -Z (Darwin cross term twice)), 1s x 2s: difference -3*Z**6/8
+   every negative control gives a nonzero difference: True
+
+All checks pass: True
