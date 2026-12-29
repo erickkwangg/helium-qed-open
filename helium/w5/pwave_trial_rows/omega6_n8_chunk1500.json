@@ -1,0 +1,18 @@
+{
+ "omega": 6,
+ "N": 168,
+ "quadrature_n": 8,
+ "chunk": 1500,
+ "S_HR_SP1_form": "190.812273428755",
+ "S_HR_pwave": "190.795449661148",
+ "S_HR_plain": "173.947637523596",
+ "asymmetry_pwave": 0.0,
+ "psi_gp": -6.249335026363733e-05,
+ "U_p_mean": 1.133242431914484,
+ "p_fp": 0.3212586667684292,
+ "p_g": 0.027796347439750818,
+ "H_R_prime": 63.27780084523881,
+ "ortho_check": 1.4241241866234546e-24,
+ "seconds": 212,
+ "label": "TRIAL (exploratory, not a rule): S_HR of 2^3P with the p-wave piece U_p on the H_R side"
+}

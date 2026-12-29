@@ -75,3 +75,4 @@ def test_compare_output_is_reproduced():
 def test_source_lines():
     import compare_sp1
     assert compare_sp1.check_sources(os.environ["W5_SOURCES"]) == []
+
