@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""W5 run 3: compare rule SH1's S_HR of 2^3S (sh1_value.json) with PYP21 Table 2.
+"""W5 run 3: compare rule SH1's S_HR of 2^3S (sh1_value.json), or rule SH2's (--value sh2_value.json),
+with PYP21 Table 2.
 
-Run only after sh1_value.json was pushed. Exploratory parts are marked.
+Run only after the value file was pushed. Exploratory parts are marked.
 
 PYP21 = arXiv:2103.01037v2, hea7lamb_v2.tex, Table 2 (tab:sec:2S1), first row (value at line 495),
 and Table 5's E_SE and E_VP for 2^3S (lines 847, 848). The printed values are read from
@@ -10,6 +11,7 @@ a unit of the last printed digit (the project's convention for a printed number 
 uncertainty; R3 run 1, still to be confirmed by the owner).
 
   python helium/w5/compare_sh1.py > helium/w5/compare_sh1_output.txt
+  python helium/w5/compare_sh1.py --value sh2_value.json > helium/w5/compare_sh2_output.txt
   python helium/w5/compare_sh1.py --sources DIR      # also check the cited source lines
 """
 
@@ -49,21 +51,22 @@ def verdict(diff, U):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sources", default=None)
+    ap.add_argument("--value", default="sh1_value.json")
     args = ap.parse_args()
-    ours = json.loads((HERE / "sh1_value.json").read_text())
+    ours = json.loads((HERE / args.value).read_text())
     records = c0.load_records()
     rec = [r for r in c0.pyp21(records, 2) if r["state"] == "2^3S" and FRAGMENT in r["quantity"]]
     assert len(rec) == 1
     printed = rec[0]["value"]
     p, uref = float(printed), float(c0.half_ulp(printed))
-    print("W5 run 3: rule SH1's S_HR of 2^3S against PYP21 Table 2 (first row)")
-    print("Ours: helium/w5/sh1_value.json (pushed before this script was run). Estimates.")
+    print(f"W5 run 3: rule {ours['rule']}'s S_HR of 2^3S against PYP21 Table 2 (first row)")
+    print(f"Ours: helium/w5/{args.value} (pushed before this script was run). Estimates.")
     if args.sources:
         bad = check_sources(args.sources)
         print(f"Source lines checked: {'all fragments found' if not bad else bad}")
     print("")
     if ours["S_HR"] is None:
-        print("Rule SH1 gives no value; nothing to compare.")
+        print(f"Rule {ours['rule']} gives no value; nothing to compare.")
         return
     o, u = float(ours["S_HR"]), float(ours["u"])
     d = o - p
@@ -103,6 +106,8 @@ def main():
     print("Status: not blind (the printed S_HR was known; the rule pushed first is the protection); not checked by W5c")
     print("or an expert. Our own S_HR did not exist at the registration commit, so this comparison is not excluded")
     print("from H1 (PREREGISTRATION.md section 0); W5's preregistered row is its total. Reading: NOTES.md section 12.")
+    if ours["rule"] != "SH1":
+        print(f"Rule {ours['rule']} was written after rule SH1's value and its comparison above were seen: its rows were new.")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,24 @@
+W5 run 3: rule SH2's S_HR of 2^3S against PYP21 Table 2 (first row)
+Ours: helium/w5/sh2_value.json (pushed before this script was run). Estimates.
+
+1. S_HR = sum'_n <3S|H_R'|n><n|H_R|3S>/(E_0 - E_n), section 2 rule, u(ref) = half the last digit
+   ours     203.051122898  u 4.9e-04
+   printed     203.050945  u(ref) 5.0e-07
+   ours - printed = +0.000177898, U = 4.9e-04: agree  (ours/printed = 1.000000876)
+   plain sum at the value's basis (never used): 196.611978
+
+2. What the difference does, with the paper's coefficients (lines 333 and 402-403; not yet derived here,
+   stage D3): E_SE^sec gets (1/pi)(5/9 + (2/3) ln(alpha^-2/2)) S_HR = 2.117965 S_HR, E_VP^sec gets
+   -2/(15 pi) S_HR = -0.042441 S_HR. 1 alpha^7 m = 136.1544 kHz (PYP21 Table 6's R_inf c and alpha).
+   Delta E_SE = +0.0003768 alpha^7 m (+0.0513 kHz), u 1.0e-03
+   Delta E_VP = -0.0000076 alpha^7 m (-0.0010 kHz), u 2.1e-05
+
+3. Exploratory: E_SE and E_VP of 2^3S by C0's code on the printed formulas and Tables 2-4, with the printed
+   S_HR replaced by ours (every other input printed; C0's reading of the spin rows, all counted twice):
+   E_SE: with our S_HR -379.060595, with the printed one -379.060971, Table 5 -379.061; ours - Table 5 = +0.000405, U = 1.8e-03: agree
+   E_VP: with our S_HR -36.094825, with the printed one -36.094817, Table 5 -36.094; ours - Table 5 = -0.000825, U = 5.3e-04: in between
+
+Status: not blind (the printed S_HR was known; the rule pushed first is the protection); not checked by W5c
+or an expert. Our own S_HR did not exist at the registration commit, so this comparison is not excluded
+from H1 (PREREGISTRATION.md section 0); W5's preregistered row is its total. Reading: NOTES.md section 12.
+Rule SH2 was written after rule SH1's value and its comparison above were seen: its rows were new.
