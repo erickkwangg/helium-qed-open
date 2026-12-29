@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """W5: compare stage D7 part 1 (d7_hydrogen_shr.json) with PYP21r's hydrogenic formulas (Appendix app:hydr).
 
-Run only after d7_hydrogen_shr.json was pushed (commit 711d4ef, before this script existed).
+Run only after d7_hydrogen_shr.json was pushed (commit 711d4ef, before this script existed). Part 1b (3s, 4s and
+the fit through n = 1 to 4) was pushed in ed2c7f1, before this script compared it (the 3s and 4s rows and
+the fit rows below).
 
 PYP21r = arXiv:2012.00503v2, hela7rad_corrected2.tex: E_0 (line 2779), E^(4) (2780), the hydrogenic limit
 of <H_R' G' H_R> (2797) and the one-electron H_R, H_R' (2802-2804).
@@ -37,7 +39,8 @@ def main():
     args = ap.parse_args()
     ours = json.loads((HERE / "d7_hydrogen_shr.json").read_text())
     print("W5 stage D7 part 1: the one-electron limit of S_HR, ours against PYP21r Appendix app:hydr (arXiv:2012.00503v2)")
-    print("Ours: helium/w5/d7_hydrogen_shr.json (pushed in 711d4ef before this script existed).")
+    print("Ours: helium/w5/d7_hydrogen_shr.json (part 1 pushed in 711d4ef before this script existed; part 1b, the 3s and 4s")
+    print("rows and the fit, pushed in ed2c7f1 before this script compared them).")
     if args.sources:
         bad = check_sources(args.sources)
         print("Source lines checked: " + ("all fragments found" if not bad else f"NOT FOUND: {bad}"))
@@ -54,7 +57,8 @@ def main():
     n_eq, n_all = int(ok_ops), 1
     print("")
     print("   state  quantity  ours            printed (line)            ")
-    for st, nn in (("1s", 1), ("2s", 2)):
+    for st in sorted(ours["states"], key=lambda k: int(k[:-1])):
+        nn = int(st[:-1])
         for key, line in (("E0", 2779), ("E4", 2780), ("S_HR", 2797)):
             o = sp.sympify(ours["states"][st][key if key != "S_HR" else "S_HR"], locals={"Z": Z})
             p = sp.simplify(printed[key].subs(n, nn))
@@ -62,13 +66,33 @@ def main():
             n_eq += eq
             n_all += 1
             print(f"   {st}     {key:<8}  {str(o):<15} {str(p):<15} ({line})  {'equal' if eq else 'DIFFER'}")
+    if "fit_n1_to_n4" in ours:
+        print("")
+        print("   the unique S_HR(nS)/Z^6 = sum c_k/n^k (k = 3..6) through our n = 1 to 4, against the printed coefficients (2797)")
+        printed_c = {"1/n^3": sp.Rational(7, 3), "1/n^4": sp.Integer(3), "1/n^5": sp.Rational(-4, 3), "1/n^6": sp.Integer(-1)}
+        for key, val in ours["fit_n1_to_n4"].items():
+            o = sp.Rational(val)
+            eq = o == printed_c[key]
+            n_eq += eq
+            n_all += 1
+            print(f"   c({key}): ours {str(o):<6} printed {str(printed_c[key]):<6} {'equal' if eq else 'DIFFER'}")
     print("")
     print(f"{n_eq} of {n_all} rows equal.")
-    print("Reading. Our one-electron S_HR, from our own H_R and H_R' (stage D3 part 1) and an exact solution of the")
-    print("first-order equation, equals PYP21r's closed formula at n = 1 and n = 2, and our <H_R> equals the Breit energy.")
-    print("This is the hydrogenic value PYP21r uses to fix E_SE's electron-nucleus delta coefficient (its matching to the")
-    print("hydrogen 1S result). Two values of n test the formula's four terms only in part.")
-    print("Not blind: before deriving them I had evaluated the printed formula at n = 1 and 2 (3 Z^6 and 27 Z^6/64).")
+    ns = ", ".join(sorted(ours["states"], key=lambda k: int(k[:-1])))
+    if n_eq == n_all:
+        print(f"Reading. Our one-electron S_HR ({ns}), from our own H_R and H_R' (stage D3 part 1) and an exact solution of")
+        print("the first-order equation, equals PYP21r's closed formula, and our <H_R> equals the printed Breit energy.")
+        print("This is the hydrogenic value PYP21r uses to fix E_SE's electron-nucleus delta coefficient (its matching to the")
+        print("hydrogen 1S result).")
+        if "fit_n1_to_n4" in ours:
+            print("Four states fix the four constants of a formula of the printed form, so equal fit coefficients mean the")
+            print("printed formula is right for every n, given that form (a sum of 1/n^3 to 1/n^6).")
+        else:
+            print("Two values of n test the formula's four terms only in part.")
+    else:
+        print(f"Reading. {n_all - n_eq} row(s) differ; see above.")
+    print("Not blind: before deriving them I had evaluated the printed formula at n = 1 and 2 (3 Z^6 and 27 Z^6/64), and at")
+    print("n = 3 (85 Z^6/729) right after our 3s value appeared in a timing trial; not at n = 4.")
 
 
 if __name__ == "__main__":
