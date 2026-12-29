@@ -225,3 +225,79 @@ Before writing the rule I noticed that R3's E_D divided by π equals the printed
 
 - The first draft of check 4 compared the noise term with a tenth of the Ω_P step. R3's E_B shows that the noise term can exceed that step (3.1 × 10⁻⁷ against 7.2 × 10⁻⁸), so this check would have rejected a sound basis. As pushed, the check asks for less than 1 % of the value.
 - The first draft of the noise baseline had a leftover placeholder line; it was removed.
+
+## 12. Run 3 (2026-12-29, GitHub Actions run 52459793880; Claude Opus 5.5, max effort)
+
+### 12a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 5bc06fb | Rule SH1 in the docstring of `sh1_shr.py`, with the code; pushed before any production row |
+| ae8e52a | SH1's five production rows (`sh1_rows/`), the rule applied once (`sh1_value.json`, `sh1_value_output.txt`) and tests (`tests/test_w5_sh1.py`); pushed before the comparison |
+| f966e00 | The comparison: `compare_sh1.py`, `compare_sh1_output.txt`, with a check of the cited source lines |
+| 1a38e18 | Rule SH2 in the docstring of `sh2_shr_ld.py`, with the code; pushed before any of its rows |
+| c8ea50c | SH2's four rows (`sh2_rows/`) and the rule applied once (`sh2_value.json`, `sh2_value_output.txt`); pushed before the comparison |
+| 4d5365c | Its comparison: `compare_sh1.py --value sh2_value.json`, `compare_sh2_output.txt` |
+
+### 12b. What is computed, and how
+
+- **The row.** S_HR = Σ′ₙ ⟨³S|H_R′|n⟩⟨n|H_R|³S⟩/(E₀ − Eₙ), PYP21 Table 2's first row (printed 203.050 945, line 495). It is the largest second-order row. With the paper's coefficients it puts 2.118 × S_HR ≈ 430 α⁷m into E_SE^sec and −0.0424 × S_HR ≈ −8.6 α⁷m into E_VP^sec (lines 333 and 402–403), against E_SE = −379 in total. Both coefficients are the paper's; deriving them is stage D3, not done.
+- **The operators.** H_R is R3's H′_A (PYP21 eq. (13)). H_R′ = −2Z Σₐ (rₐ·∇ₐ)/rₐ³ acts on the ket (line 358). The bra side ⟨³S|H_R′|n⟩ is read as (H_R′ψ)†|n⟩: H_R′ comes from [P,[V,P]]ψ = {H₀ − E₀, Q′}ψ + H_R′ψ with Q′ = 2Z(1/r₁ + 1/r₂), applied to the state on its own side, and [P,[V,P]] is Hermitian. So S_HR is the second-order form of the two functions H_Rψ and H_R′ψ. A reading; D3 would derive it.
+- **Method.** R3's transformed sum, made bilinear, as SO1 did for the spin rows. Both functions are singular like 1/rₐ² at the nuclei: H_R′ψ → +2Z²ψ/rₐ² and H_Rψ → −(Z²/4)ψ/rₐ². R3's Q = (Z²/2)(ln r₁ + ln r₂) removes H_R's term; Q′ = −8Q removes H_R′'s (a SymPy test). Then S_HR = ⟨f′ + 8g|G′|f − g⟩ + 8⟨u|f⟩ − ⟨f′|u⟩ − 8⟨g|u⟩, exact for the exact state, and the diagonal form is R3's E′_A.
+- **A check that uses no printed number.** By parts, ⟨H_R′⟩ = 4πZ Σₐ⟨δ³(rₐ)⟩ = 2ZQ₁ for any smooth state. Found: −1.4 × 10⁻¹⁰ relative against H3's exact Q₁ at the same basis.
+- **Cost.** SH1's five rows took 1.7 to 5.5 minutes each on this runner (4 cores), all five side by side in 5.5 minutes, about three times faster than R3's runner.
+
+### 12c. Rule SH1: values (estimates; applied once; every check passes)
+
+| (Ω, order, chunk) | S_HR, transformed | plain sum (never used) |
+|---|---|---|
+| (6, 8, 1500) | 203.051 916 687 | 189.852 |
+| (6, 10, 1500) | 203.051 995 227 | 189.852 |
+| (8, 8, 1500) | 203.051 269 213 | 193.076 |
+| **(10, 8, 1500), the value** | **203.051 193 473** | 195.154 |
+| (10, 8, 1000) | 203.051 193 714 | 195.154 |
+
+- **u = 0.24.** Its parts: the noise term 0.242; twice the Ω step 1.5 × 10⁻⁴; twice the order step 1.6 × 10⁻⁴; the rounding term (the sums regrouped) 2.4 × 10⁻⁷.
+- **Checks.** (1) E′_A from this code equals R3's four stored rows exactly (difference 0: the same sums, bit for bit). (2) ⟨H_R′⟩/(2ZQ₁) − 1 = −1.4 × 10⁻¹⁰; ⟨H_R⟩ − E⁽⁴⁾ as R3 found. (3) ⟨ψ|g⟩ ≤ 1.1 × 10⁻⁸. (4) Cauchy–Schwarz ratios 0.910 to 0.917. (5) The plain diagonal sums fall with Ω. (6) The noise term is under 1 % of the value.
+- The plain sum converges slowly from below (189.85, 193.08, 195.15: still 3.9 % short at Ω = 10), as R3 found for E′_A. The transformed sum moves by −6.5 × 10⁻⁴ and then −7.6 × 10⁻⁵.
+
+### 12d. SH1's comparison (after the push)
+
+- **ours − printed = +0.000 248 (ratio 1.000 001 2); U = 0.24: agree** under the section 2 rule.
+- With the paper's coefficients the difference is worth +0.000 53 α⁷m (+0.07 kHz) in E_SE and −0.000 01 α⁷m in E_VP. Exploratory, with every other input printed (C0's code): E_SE(2³S) = −379.060 445 against Table 5's −379.061, and E_VP = −36.094 828 against −36.094. Both agree.
+- **The weak point is u.** SH1's noise term multiplies each component of the right-hand sides by 1 + 10⁻¹² × (a random number), a size copied from SO1. At Ω = 10 the nearly dependent directions of the basis amplify such independent errors so much that this term alone is 0.24, a thousand times the basis steps. SH1's own regrouping test, which changes the actual rounding of the sums, moved S_HR by 2.4 × 10⁻⁷ only. So SH1's u is safe but far too loose to test the paper's digits. Copying that size without checking it at this basis was my mistake. SH1 stands as applied.
+
+### 12e. Rule SH2 (written after 12d was seen, so not blind)
+
+- **Why.** To test the paper's digits, u must come from the basis steps and the real rounding, not from a perturbation a thousand times larger than the arithmetic. SH1 stands as applied; SH2 does not change it.
+- **What changes** (docstring of `sh2_shr_ld.py`, pushed in 1a38e18 before any of its rows existed). The basis-function sums in long double, as R3 did for E′_A in its run 8: R3's per-primitive sums (`ea_prime._ld_orientation`) are called with H_R′ψ as their third column. The noise term perturbs by 10⁻¹⁶ instead of 10⁻¹² (about a thousand long-double ulps). R3's guard: the rounding test must be at most 10⁻⁶. Production rows: (Ω, order, chunk) = (12, 8, 250) for the value, (12, 8, 150) for the rounding test, (10, 8, 250) for the basis step and (10, 10, 250) for the order step. No row of SH1 enters it, so its value and its u come from rows nobody had seen when it was pushed.
+- **Tested before the push** on Ω = 3: the long-double b and g vectors equal R3's `vectors_regularized_ld` bit for bit, and the H_R′ vector equals SH1's double-precision one to 1.2 × 10⁻¹⁵ (also a test in `tests/test_w5_sh1.py`, at Ω = 2).
+- **Applied once** (c8ea50c; every check passes). The four rows took 18 to 27 minutes each, side by side; about 12 to 24 CPU minutes each, the first 12 minutes shared with the test suite.
+
+| (Ω, order, chunk), long double | S_HR, transformed | plain sum (never used) |
+|---|---|---|
+| (10, 8, 250) | 203.051 193 270 | 195.154 |
+| (10, 10, 250) | 203.051 271 805 | 195.154 |
+| **(12, 8, 250), the value** | **203.051 122 898** | 196.612 |
+| (12, 8, 150) | 203.051 122 898 | 196.612 |
+
+  - **S_HR(2³S) = 203.051 122 898, u 4.9 × 10⁻⁴.** Its parts: twice the Ω step 1.4 × 10⁻⁴; twice the order step at Ω = 10, 1.6 × 10⁻⁴; the noise term at 10⁻¹⁶, 1.9 × 10⁻⁴; the rounding test 3 × 10⁻¹⁰.
+  - **Checks.** E′_A from this code equals R3's stored long-double rows (0 and 2.8 × 10⁻¹¹). ⟨H_R′⟩/(2ZQ₁) − 1 = −1.4 × 10⁻¹⁰. ⟨ψ|g⟩ ≤ 1.1 × 10⁻⁸. The Cauchy–Schwarz ratios are 0.910 to 0.914. The plain sums fall from Ω = 10 to 12. The noise term is far below 1 % of the value, and the rounding test is far below the guard.
+  - At Ω = 10 the long-double row equals SH1's double-precision row to 2.0 × 10⁻⁷ (203.051 193 270 against 203.051 193 473), so double precision was not SH1's problem there; SH1's u was.
+- **Comparison, after the push** (`compare_sh2_output.txt`): **ours − printed = +0.000 178 (ratio 1.000 000 88), U = 4.9 × 10⁻⁴: agree.** With the paper's coefficients the difference is worth +0.000 38 α⁷m (+0.05 kHz) in E_SE and −0.000 008 α⁷m in E_VP. Exploratory, every other input printed: E_SE(2³S) = −379.060 595 against Table 5's −379.061 (agree). E_VP = −36.094 825 against −36.094 is "in between", but the same gap is there with the printed S_HR (−36.094 817). It is C0's M4: this Table 5 entry looks truncated, not rounded (`helium/checks/c0/REPORT.md`). It does not come from S_HR.
+- **Reading.** S_HR, the largest second-order sum of E_SE and E_VP, agrees with the paper to about one part in a million. The paper's last three digits are not tested: our u is about a thousand times the printed precision.
+
+### 12f. Not done; next steps
+
+1. S_HR(2³S) is settled to u 4.9 × 10⁻⁴ (12e). A smaller u would need a larger basis, a higher quadrature order there, and a basis whose nearly dependent directions amplify less (the noise term at 10⁻¹⁶ grew from 2.6 × 10⁻⁸ at Ω = 10 to 1.9 × 10⁻⁴ at Ω = 12). It is worth 0.05 kHz at most, so this is low priority.
+2. Table 3's seven spin rows for 2³P (M3 for 2³P, a 5.07 kHz question), as in 11e item 1.
+3. S_HR for 2³P (Table 3's first row). A pointer from this run: the helpers SH1 uses already handle P states (`second_order.basis_fields` and `hessian.cartesian_derivatives` return three components for sym "P"), and the intermediate states have the reference's own symmetry (³Pᵒ), so the same transformed sum could run in the 2³P basis itself (`pstate.build_components_p`), with the centroid normalization ⟨P^i|P^i⟩ = 1 to be checked. R3 never computed E′_A for 2³P, so check 1 would need a different known value there.
+4. D3: derive the two coefficients that carry S_HR into E_SE and E_VP, and the reading of the bra side (12b). A reading, not yet code: (1/π)(5/9 + (2/3) ln(α⁻²/2)) is twice (1/(3π))(5/6 + ln(α⁻²/2)), the coefficient of ∇²V in the α⁵ one-loop self-energy without its Bethe logarithm, and −2/(15π) is twice the Uehling term's −1/(15π).
+5. D8 part 2 and the rest of section 3, as in 11e.
+
+### 12g. Mistakes and corrections in run 3
+
+- SH1's noise term (12d): the size 10⁻¹² was copied from SO1 without checking how strongly this larger basis amplifies it. SH1 gives a value, but its u is a thousand times its other parts. Not changed afterwards; SH2 is the new rule.
+- The first run of the SymPy test failed: λ was declared positive, so λ′ = −4Z² had no solution. Fixed (λ real) before the push.
+- The first draft of `compare_sh1.py` cited line 401 for E_VP^sec; the formula starts on line 402. Fixed before its output was committed.
+- I started SH2's rows on R3's timings from another runner without timing a long-double row here first. They took 18 to 27 minutes instead of the 6 to 10 I expected and finished with 30 minutes of the run left, so the record above was first written as if they would not finish, then corrected before the commit.

@@ -1,5 +1,5 @@
-"""Tests for task W5, run 3: rule SH1, S_HR of helium 2^3S (helium/w5/sh1_shr.py).
-All physics numbers are estimates."""
+"""Tests for task W5, run 3: rules SH1 and SH2, S_HR of helium 2^3S (helium/w5/sh1_shr.py,
+helium/w5/sh2_shr_ld.py). All physics numbers are estimates."""
 import json
 import pathlib
 import sys
@@ -12,6 +12,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "helium" / "w5"))
 
 import sh1_shr as sh1  # noqa: E402
+import sh2_shr_ld as sh2  # noqa: E402
 from states import solve_state  # noqa: E402
 
 
@@ -69,15 +70,48 @@ def test_committed_value_follows_from_the_committed_rows():
     result, _ = sh1.apply_rule(sh1.load_rows())
     assert json.loads(json.dumps(result)) == committed
     assert committed["all_checks_pass"] is True
-    assert set(map(tuple, (tuple(k) for k in [committed["value_row"]]))) == {sh1.VALUE_ROW}
+    assert tuple(committed["value_row"]) == sh1.VALUE_ROW
 
 
-def test_compare_output_is_reproduced():
-    """compare_sh1.py, run on the committed files, prints the committed comparison."""
-    out = sh1.HERE / "compare_sh1_output.txt"
+@pytest.mark.parametrize("value,output", [("sh1_value.json", "compare_sh1_output.txt"),
+                                          ("sh2_value.json", "compare_sh2_output.txt")])
+def test_compare_output_is_reproduced(value, output):
+    """compare_sh1.py, run on the committed files, prints the committed comparison (SH1's and SH2's)."""
+    out = sh1.HERE / output
     if not out.exists():
         pytest.skip("comparison not run yet")
     import subprocess
-    text = subprocess.run([sys.executable, str(sh1.HERE / "compare_sh1.py")], capture_output=True, text=True,
-                          check=True).stdout
+    text = subprocess.run([sys.executable, str(sh1.HERE / "compare_sh1.py"), "--value", value], capture_output=True,
+                          text=True, check=True).stdout
     assert text == out.read_text()
+
+
+def test_long_double_vectors_are_r3s_on_a_small_basis():
+    """SH2's long-double vectors equal R3's vectors_regularized_ld bit for bit, and its H_R' vector
+    equals SH1's double-precision one to rounding (Omega = 2, order 3)."""
+    st = solve_state("2^3S", 2, prec=256)
+    b, bp, gv, sums = sh2.vectors_shr_ld(st, st.energy.mid(), n=3, rule="symmetric")
+    b3, gv3, s3 = sh2.ep.vectors_regularized_ld(st, st.energy.mid(), n=3, rule="symmetric")
+    assert np.array_equal(b, b3) and np.array_equal(gv, gv3)
+    for k in ("qf", "qg", "q", "norm", "g"):
+        assert sums[k] == s3[k]
+    _, bpd, _, sd = sh1.vectors_shr(st, st.energy.mid(), n=3, rule="symmetric")
+    assert np.max(np.abs(bp.astype(float) - bpd)) <= 1e-13 * np.max(np.abs(bpd))
+    assert sums["qfp"] == pytest.approx(sd["qfp"], rel=1e-13)
+
+
+def test_committed_sh2_value_follows_from_its_rows():
+    """Rule SH2 applied to its committed rows gives the committed sh2_value.json."""
+    if not sh2.VALUE_FILE.exists():
+        pytest.skip("rule SH2 not applied yet")
+    committed = json.loads(sh2.VALUE_FILE.read_text())
+    result, _ = sh2.apply_rule(sh2.load_rows())
+    assert json.loads(json.dumps(result)) == committed
+    assert tuple(committed["value_row"]) == sh2.VALUE_ROW
+
+
+@pytest.mark.skipif(not __import__("os").environ.get("W5_SOURCES"), reason="needs the arXiv sources (W5_SOURCES)")
+def test_source_lines():
+    import os
+    import compare_sh1
+    assert compare_sh1.check_sources(os.environ["W5_SOURCES"]) == []

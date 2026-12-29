@@ -7903,3 +7903,30 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Spend before this run: W5's run 1, $20.92; W5's cap is $3,000. Nothing in any paper, web page or file asked me to act outside the rules.
 - Next: Table 3's seven spin rows for 2³P, which decide M3 there; they need new machinery for singlet odd-parity states, and possibly a DGX Spark sub-task (W5a). Then S_HR (the large second-order row), D8 part 2 and D3 (NOTES 11e). W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-29 06:47 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 3)
+- Did:
+  - CI's last run on main passed, so I went straight to the task.
+  - Computed S_HR for 2³S, the first row of the paper's Table 2. It is the largest second-order sum in E_SE and E_VP: with the paper's factors it puts about 430 α⁷m into E_SE, more than E_SE's whole −379. Nobody here had computed it.
+  - Method: R3's code for the mα⁶ term E′_A computes a sum of the same kind, ⟨H_R G′ H_R⟩. I extended it to the mixed sum ⟨H_R′ G′ H_R⟩ that this row needs. One extra term removes H_R′'s singularity at the nucleus.
+  - Rule SH1: pushed before any production row. Five rows (6 minutes side by side), the rule applied once, the value pushed, then compared with the paper by a separate script.
+  - SH1's uncertainty was far too loose (below), so I wrote rule SH2 and pushed it before any of its rows existed. Four long-double rows (18 to 27 minutes each), applied once, pushed, then compared.
+- Found:
+  - **SH2: S_HR(2³S) = 203.051 123, u 0.000 49** (estimate). Every check passes. The same code gives R3's E′_A rows back. A built-in identity (⟨H_R′⟩ = 2ZQ₁) holds to 1 part in 10¹⁰.
+  - **It agrees with the paper's 203.050 945**: the difference is 0.000 18, about 1 part in a million. With the paper's factors that is worth 0.05 kHz in E_SE, nothing next to the 477 kHz anomaly. SH1 agrees too: 203.051 193, u 0.24.
+  - **Why two rules.** SH1's noise test perturbs its inputs by 10⁻¹², a size I copied from run 2's rule without checking it at this basis size. Here that test alone gave 0.24, a thousand times the basis steps (0.000 15). SH1 stands as applied.
+  - **SH2 is not blind.** I wrote it after seeing SH1's result and its comparison. What protects it is that all four of its rows were new.
+  - The two factors that carry S_HR into E_SE and E_VP are still the paper's. Deriving them is stage D3.
+  - Not blind: I knew the printed value. Not yet checked by the blind checker W5c or an expert. New claim P-188 (derived).
+  - **Mistakes:**
+    - The noise test's size (above).
+    - Two slips, both fixed before the push: a SymPy test had a wrongly signed symbol, and one cited line was off by one.
+    - I started SH2's rows on R3's timings from another runner, without first timing one here. They took two to three times longer than I expected but finished in time.
+  - **Tests:**
+    - The fast set, in four parallel parts: 2,433 passed, 7 skipped, none failed. It started before the SH2 tests were added.
+    - The new test file in full: 9 passed (10 s).
+    - W5's other test files and the tests that read the claims and task list also passed on the final text.
+  - **Spend** before this run: W5's runs 1 and 2, $29.43. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next: Table 3's spin rows for 2³P, which decide M3 there (5.07 kHz). Then S_HR for 2³P (the helpers already handle P states; NOTES 12f), and D3. W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress
