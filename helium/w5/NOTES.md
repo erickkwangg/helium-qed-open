@@ -100,3 +100,51 @@ Checker: W5c (blind) must not read this folder, `tests/test_w5_*.py`, W5's task 
 ## 9. Run log
 
 Run 1 (2026-12-29): this plan, pushed first. Later sections record each run's work.
+
+## 10. Run 1 (2026-12-29, GitHub Actions run 52445339978; Claude Opus 5.5, max effort)
+
+### 10a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 0d083ab | This plan (sections 0–8) |
+| 180f2cf | Stage D8, part 1, derived: `d8_vp_lowenergy.py` with its output (`d8_vp_lowenergy.json`, `_output.txt`) |
+| 31b1cbf | Its comparison with the printed coefficients: `compare_d8.py`, `compare_d8_output.txt` (VP3) |
+| 3969d55 | Stage D9, part 1, derived: `d9_spin_traces.py` with its output |
+| c89dc04 | Its comparison: `compare_d9.py`, `compare_d9_output.txt` (M3, formula side) |
+| e145880 | Stage D9, part 2a, derived: `d9_kappa_breit.py` with its output (`d9_kappa_breit.json`, `_output.txt`) |
+| 47f5717 | Its comparison: part 4 of `compare_d9.py` and its output, with a check of the cited lines; tests |
+
+Tests: `tests/test_w5_d8_vp.py`: 11 fast tests (under 10 s) of the committed outputs and of small pieces of the derivations (the Breit vertex, the reduction rules, the triplet projector, the spin factors, the vertex with a Pauli term); two slow tests re-run copies of D8 and D9 part 2a in a temporary directory and check that they reproduce the committed JSON; one test re-checks the cited source lines of `compare_d8.py` and `compare_d9.py` when `W5_SOURCES` points at the LaTeX files. The whole file, with the sources: 13 passed in 78 s. The fast suite (`-m "not slow"`, in four parallel parts, before 47f5717): 2414 passed, 7 skipped, none failed.
+
+### 10b. VP3: the electron–electron vacuum polarization (stage D8, part 1)
+
+- **Method.** The one-photon exchange between the two electrons with one Uehling insertion, δD_μν = g_μν ω(t)/t with ω(t)/t = (α/π)(m₁ + m₂t + …), t = q₀² − q⃗². The moments come from the one-loop spectral function: m₁ = 1/15, m₂ = 1/140 (m₃ = 1/945). Because ω(t)/t is a polynomial in t, the interaction is local in space and time; q₀ is of order α² and is dropped. Feynman gauge. Free Dirac spinors normalized to u†u = 1, expanded to second order in the momenta (the Breit reduction). The two-spin kernel is reduced to a triplet centroid by an exact rule: for a spatial wave function odd under r₁ ↔ r₂, only the bilinear p′ⁱpʲ terms of a local kernel survive (constants and P, p², p′² terms leave φ(R, 0) = 0); the centroid makes the spatial and spin tensors isotropic (spin average Tr(P_T X)/3).
+- **Checks that use no printed helium coefficient.** The leading term is (4/15)α²δ³(r), exactly once (the Uehling contact term of one photon). The vertex expansion gives Γ⁰ = 1 − q²/8 + (i/4)σ·(p′ × p) and Γ = P + (i/2)σ × q (a test). The spin–spin term has the sign and size of the Breit contact term. The same code with a static nucleus gives −(13/210)α²∇²Zδ³(r_a) per electron, which is the Uehling q⁴ moment (Z/35) plus the Darwin term of the leading moment (Z/30). A second route on the same kernel (spin-independent part plus a third of the spin–spin trace) and PYP21r's own substitution rules (q² → −2p·p′, P²δ → 0, σ₁·σ₂ → 1) both give the same number.
+- **Result (exact):** H_VP^ee = (26/63) α⁷m ⟨p δ³(r) p⟩ on triplet states, with p = (p₁ − p₂)/2: 16/45 from the leading moment's Breit-type terms and 2/35 from the q⁴ moment.
+- **Comparison, after the push.** The Uehling moments, the electron–nucleus leading and low-energy operators, and the leading electron–electron term are as printed. Both electron–electron α⁷ parts are exactly half the printed ones: 2/35 against 4/35 (PYP21r line 2237) and 16/45 against 32/45 (line 2267); total 26/63 against 52/63 (lines 2273, 2299; PYP21 line 391 as (13/63)Q₆T/π). Each printed part carries a "+(1↔2)" (lines 2236 and 2254). In our derivation the amplitude already holds both electrons' vertex expansions (its q²/4 is the two Darwin terms together, P₁·P₂ the current–current term), and there is one photon with one insertion; so the "+(1↔2)" counts it twice. A reading, a judgment: the printed text treats the insertion like a vertex correction, where the "+(1↔2)" is right (the self-energy's E₉), and keeps it here.
+- **Size** (`compare_d8_output.txt`): ΔE_VP = −(26/63)Q₆T/(4π) = −0.000923 α⁷m (−0.126 kHz) for 2³S and −0.002546 α⁷m (−0.347 kHz) for 2³P, with our Q₆T (H3's); 0 for He⁺. The 2³S ionization energy would rise by 0.126 kHz, 0.03 % of the 477 kHz anomaly. Table 5's E_VP changes by less than one unit of its last digit for 2³S and by about 2.5 units for 2³P.
+- **Status.** Exact and derived; not blind (I knew the printed value and A2's question). Not yet checked by the blind checker W5c or by an expert. Under POLICIES.md it is a suspected error in a published formula, to be confirmed before any use outside this repository.
+
+### 10c. M3: the formula side (stage D9, part 1)
+
+- **Derived:** for a triplet fine-structure centroid, 2⟨H″⁽⁵⁾G′H″⁽⁴⁾⟩ = (1/π){(2/3)⟨Q′_B G′ Q_B⟩ + (1/3)⟨Q′_C G′ Q_C⟩ + (1/3)⟨Q′_D G′ Q_D⟩}. The factor 2 of second-order perturbation theory sits in 2κ = α/π; the spin cross terms vanish; the triplet traces give 2/3, 1/3, 1/3 (explicit Pauli matrices). This equals PYP21's traced formula (lines 369–382). H_D's printed (1 + κ)² gives Q′_D = 2Q_D.
+- **Consequence for the rows as labelled.** The Q_B and Q_C rows of Tables 2–3 are labelled Q′ × Q under the formula's own prefactors, so they enter once. The Q_D rows are labelled Q_D × Q_D under the prefactor of Q′_D × Q_D, so they enter twice.
+- **Arithmetic on published numbers** (C0's code; exploratory, C0 saw these variants): Table 5's E_SE matches the printed rows all counted twice (residuals −0.00003 and +0.00045, within the inputs' rounding). It differs from our reading by −0.004092 (2³S) and −0.036749 (2³P) α⁷m, which is the sum of the Q_B and Q_C rows (−0.004063, −0.037201) within that rounding.
+- **So M3 is narrowed.** Either the Q_B and Q_C rows are printed at half the sums their labels state (then Table 5 is right), or Table 5 counts them twice (then E_SE is too negative by 0.0041 α⁷m = 0.55 kHz for 2³S and 0.0372 α⁷m = 5.07 kHz for 2³P). C0 had the D rows once in its reading; with Q′_D = 2Q_D they are consistent with Table 5. Our own rows (task step 3) decide it.
+- **The κ-dependence, derived (stage D9, part 2a; `d9_kappa_breit.py`, exact, pushed in e145880 before its comparison).** The one-photon exchange with a Pauli term F₂(0) = κ at each vertex, Γ^μ = γ^μ + (iκ/2)σ^{μν}q_ν (Dirac spinors to second order in the momenta; Coulomb gauge, static photon). The sign of the Pauli term is fixed in the code by g = 2 + 2κ, that is J = P + (i/2)(1 + κ)σ × q. Then J⁰ = 1 − (1 + 2κ)q²/8 + (1 + 2κ)(i/4)σ·(p′ × p), so the electron–nucleus spin–orbit term has 1 + 2κ. Electron–electron: the spin–own-orbit term has (1 + 2κ)/4 and the spin–other-orbit term −(1 + κ)/2. Their difference, (3/4)(1 + 4κ/3), is H_B's electron–electron part; their sum, −1/4, is H_C's, whose κ pieces cancel. The spin–spin term has (1 + κ)². **Comparison, after the push** (`compare_d9_output.txt` part 4): all four factors equal the printed ones (PYP21 lines 342, 343, 346–348, 352), and the ratio −3 of the two electron–electron parts is as printed. So Q′_B = (Z/2)(r₁/r₁³ × p₁ + r₂/r₂³ × p₂) − (r/r³) × (p₁ − p₂), Q′_C = (Z/2)(r₁/r₁³ × p₁ − r₂/r₂³ × p₂) with no electron–electron part, and Q′_D = 2Q_D, now from the derivation rather than from the printed H_D.
+
+### 10d. Not done; next steps
+
+1. D8, part 2: the electron–nucleus second-order term E_sec^en (with D3), the high-energy terms E_H1, E_H2 (formula `a8`), and the hydrogenic nS check of the whole E_VP.
+2. D9, part 2b: the Cartesian split of the traced sums into Table 3's rows (prefactors 1/(3π), 2/(3π), 1/(6π), 1/(3π), 1/(5π), 2/(9π), 1/(3π)). It needs the definition of each row's sum (the tables' captions and PYP21's text) before any algebra. The κ part (part 2a) is done.
+3. D3: the second-order rewriting (Q, Q′, H_R, H_R′, X₁–X₃, Y₁) checked as operator identities.
+4. Section 4: the rules for the second-order sums (S_HR and the spin rows), pushed before their rows; the 2³S rows in the sandbox. R3's code (`helium/w2/spin_second_order.py`) evaluates b^T(ES − H)⁻¹b for operators of the form nuclear·(r₁/r₁³ × p₁ ± r₂/r₂³ × p₂) + ee·(r/r³) × (p₁ ∓ p₂), which covers Q_B, Q_C, Q′_B and Q′_C. A row ⟨Q′GQ⟩ then follows by polarization from two runs, with the coefficients of Q + Q′ and of Q − Q′. Check first that its "transformed" form (smooth − 2F_u + g_u) is a quadratic form in the operator, so that polarization holds for it too. R3's own E_B, E_C are (2/3)⟨Q_B G Q_B⟩ and (1/3)⟨Q_C G Q_C⟩ (mα⁶), not the rows of Table 2.
+5. **For every later W5 run: keep result numbers out of commit subjects.** W5c's runs see recent commit subjects; run 1's commit 31b1cbf names the VP3 result in its subject (a slip; it cannot be changed without a force-push).
+
+### 10e. Mistakes and corrections in run 1
+
+- The first draft of `compare_d8.py` cited six source lines one to five lines off; the `--sources` check caught them before the output was committed.
+- The first draft of `compare_d8.py` read the reference file with PyYAML, which is not pinned; it now uses C0's reader.
+- The slow test of D8, as pushed in 31b1cbf, re-ran the script in place, which would have rewritten the committed output's runtime line. It had not been run; since 47f5717 both slow tests run copies of the scripts in a temporary directory.
+- The first draft of `d9_kappa_breit.py` had a malformed `sp.solve` call; it failed with an error and was fixed before the push.

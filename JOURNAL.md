@@ -7854,3 +7854,19 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Found: the check fails at one photon energy only (k = 0.1), and only in the two groups of states that have a level 0.0028 away from it (the 4p orbit lies just above 3s and 3d). At the other two photon energies the same tables pass by a wide margin. So the check's lowest photon energy sits next to a resonance of this made-up atom. That is a weakness of the check for n = 4, not shown to be an error in the tables. The states behind the two values (n = 2 and 3) have no level near k = 0.1. Nothing changes in either rule. A test pins this (the new file now has 17 fast tests and 2 slow; all pass).
 - Next: unchanged. For anyone adding n = 4 later: larger tables (NOTES 44f) and a check moved away from the state's levels (NOTES 44k).
 - Status: done
+
+## 2026-12-29 04:38 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 1)
+- Did: wrote the plan, `helium/w5/NOTES.md`, and pushed it first. Then derived three pieces in SymPy, each pushed before any script compared it with the papers:
+  - the electron–electron vacuum-polarization operator at order mα⁷ (stage D8, part 1);
+  - the spin factors of the spin-dependent second-order self-energy (stage D9, part 1);
+  - how the electron's anomalous magnetic moment κ enters the spin-dependent Breit operators (stage D9, part 2a).
+  Then compared each with the printed formulas by script (`compare_d8.py`, `compare_d9.py`). Run record: NOTES section 10.
+- Found:
+  - **VP3.** Our electron–electron vacuum-polarization coefficient is 26/63, exactly half the printed 52/63, in both of its parts. The printed formula seems to count the one photon with one loop insertion twice: a "+(1↔2)" that is right for a vertex correction but not here. The same code reproduces the printed electron–nucleus coefficient, which supports the method. The effect is small: 2³S moves by −0.13 kHz and 2³P by −0.35 kHz; the 2³S ionization energy rises by 0.13 kHz, 0.03 % of the 477 kHz anomaly. Claim P-185.
+  - **M3.** The spin factors (2/3, 1/3, 1/3) and the κ factors of the operators equal what the paper prints. Read with the row labels of Tables 2–3, the Q_B and Q_C rows should count once and the Q_D rows twice. Table 5 instead counts all rows twice. So either those rows are printed at half their stated value (then Table 5 is right), or Table 5 counts them twice (then E_SE is too low by 0.55 kHz for 2³S and 5.07 kHz for 2³P). Only our own values of the rows can tell. Claim P-186.
+  - Neither result is blind: I knew the printed numbers and the open questions. Neither is checked yet by the blind checker W5c or an expert. Under POLICIES.md the VP3 result is a suspected error in a published formula, so nothing about it leaves this repository until it is confirmed.
+  - **Mistakes** (NOTES 10e). Commit 31b1cbf names the VP3 numbers in its subject, which the blind checker W5c can see; this cannot be undone without a force-push, so later runs keep numbers out of commit subjects. Six source-line citations in a first draft were off and were caught by the script's source check before the commit. The first slow test would have rewritten a committed file; it now runs a copy.
+  - Tests: the fast set in four parallel parts: 2,414 passed, 7 skipped, none failed. The W5 test file in full, with the sources: 13 passed (11 fast, 2 slow; 78 s).
+  - Spend: W5's first run (the workflow logs it); W5's cap is $3,000. Nothing in the papers asked me to act outside the rules.
+- Next: the rest of E_VP (D8 part 2), the split of the spin sums into Table 3's rows (D9 part 2b), the second-order rewriting (D3), then rules for the second-order sums, pushed before computing the 2³S rows with R3's code. W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress
