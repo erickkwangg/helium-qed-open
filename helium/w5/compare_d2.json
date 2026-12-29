@@ -1,0 +1,30 @@
+{
+ "rows": [
+  {
+   "row": "E_H0^B: coefficient of nabla_1^2 V (eq:30, 466)",
+   "ours": "F1p + kappa/4",
+   "printed": "F1p + kappa/4",
+   "equal": true
+  },
+  {
+   "row": "eq:30's coefficient with D1's F1'(0), kappa = -1/(6 eps) of eq:hma5a (479)",
+   "ours": "-1/(6*epsilon)",
+   "printed": "-1/(6*epsilon)",
+   "equal": true
+  },
+  {
+   "row": "the same against eq:hma5a's -1/(6 eps), all orders in eps (479)",
+   "ours": "-1/(6*epsilon)",
+   "printed": "-1/(6*epsilon)",
+   "equal": true
+  },
+  {
+   "row": "H'^(5)_SE at d = 3, Lambda = alpha^2 lambda (483)",
+   "ours": "-2*log(alpha)/3 - log(lambda)/3 - log(2)/3 + 5/18",
+   "printed": "log(alpha**(-2))/3 - log(2*lambda)/3 + 5/18",
+   "equal": true
+  }
+ ],
+ "n_equal": 4,
+ "n_rows": 4
+}

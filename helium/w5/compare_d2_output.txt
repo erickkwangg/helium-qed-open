@@ -1,0 +1,14 @@
+W5 stage D2 part 1: the spin-independent alpha^5 self-energy operator, ours against PYP21r (arXiv:2012.00503v2)
+Ours: helium/w5/d2_h5_se.json (pushed in 2d17ffd before this script existed); its checks pass: True.
+Source lines checked: all fragments found
+
+  row (PYP21r line)                                                           ours                                          printed                                       result
+  E_H0^B: coefficient of nabla_1^2 V (eq:30, 466)                             F1p + kappa/4                                 F1p + kappa/4                                 equal
+  eq:30's coefficient with D1's F1'(0), kappa = -1/(6 eps) of eq:hma5a (479)  -1/(6*epsilon)                                -1/(6*epsilon)                                equal
+  the same against eq:hma5a's -1/(6 eps), all orders in eps (479)             -1/(6*epsilon)                                -1/(6*epsilon)                                equal
+  H'^(5)_SE at d = 3, Lambda = alpha^2 lambda (483)                           -2*log(alpha)/3 - log(lambda)/3 - log(2)/3 + 5/18  log(alpha**(-2))/3 - log(2*lambda)/3 + 5/18   equal
+
+4 of 4 rows equal.
+Not compared: the spin-dependent parts of H^(5)_SE (the sigma1.sigma2 delta term of eq:hma5a, E_H0^A of eq:29 and
+H''^(5)_SE of eq:hma5b). The kappa factors of the spin-dependent operators that task step 3 used were derived
+separately (stage D9 part 2a, d9_kappa_breit.py).
