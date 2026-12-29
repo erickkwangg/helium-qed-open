@@ -1,0 +1,30 @@
+W5 stage D9 part 3: E_VP of helium triplet states from our own operators, in PYP21's Q basis (exact)
+Nothing here is compared with a printed coefficient; compare_d9c.py does that after this output is pushed.
+
+delta coefficient X (per electron): sec 2*E0 + Q7 - 2*Z**2*log(alpha) - 2*Z**2 + Z**2/(2*epsilon) - 2*s2; H_L -13*E0/7 - 13*Z*s2/7 + 13*p2sq/14 + 13*s2/7; H_E 337*Z**2/105 - Z**2/(2*epsilon)
+  sum X = E0/7 + Q7 - 2*Z**2*log(alpha) + 127*Z**2/105 - 13*Z*s2/7 + 13*p2sq/14 - s2/7; its 1/eps part: 0
+
+E_VP = (1/pi) { sum of the terms below } + E_VP^sec, E_VP^sec = (-2/15/pi) S_HR
+  8/15                                                         E0 E4   (scalar)
+  -E0*Z/105 - Q7*Z/15 + 2*Z**3*log(alpha)/15 - pi**2*Z**3/54 + 137*Z**3/1050 Q1   (4 pi delta^3(r1))
+  Z*(13*Z + 1)/105                                             Q3   (4 pi delta^3(r1)/r2)
+  -13*Z/210                                                    Q4   (4 pi delta^3(r1) p2^2)
+  13/126                                                       Q6T   (4 pi p delta^3(r) p)
+  -4/15                                                        E4 Q7   (1/r)
+  -4*E0*Z**2/15                                                Q11   (1/r1^2)
+  -8*E0*Z**2/15                                                Q12   (1/(r1 r2))
+  8*E0*Z/15                                                    Q13   (1/(r1 r))
+  8*Z**2/15                                                    Q14   (1/(r1 r2 r))
+  -8*Z**3/15                                                   Q15   (1/(r1^2 r2))
+  4*Z**2/15                                                    Q16   (1/(r1^2 r))
+  -4*Z/15                                                      Q17   (1/(r1 r^2))
+  -2*Z**2/15                                                   Q21   (p2^2/r1^2)
+  -2*Z**2/15                                                   Q22   (p1 (1/r1^2) p1)
+  -4*Z/15                                                      Q24   (p1^i (r^i r^j + delta^ij r^2)/(r1 r^3) p2^j)
+  2*Z/15                                                       Q28   (p1^2 (1/r1) p2^2)
+  -13*Z/210                                                    Q51   (4 pi p1 delta^3(r1) p1)
+  -4*E0**2*Z/15                                                Q53   (1/r1)
+  Z**2/15                                                      Q57   (1/r1^4)
+  Q1 as (..) Z Q1: -E0/105 - Q7/15 + 2*Z**2*log(alpha)/15 - pi**2*Z**2/54 + 137*Z**2/1050
+
+Pieces: the S_HR prefactor -2/15/pi (D3 part 1); the e-e coefficient 26/63 (D8 part 1, VP3); the WK constant 19/45 - pi**2/27 (hydrogenic input, C8).
