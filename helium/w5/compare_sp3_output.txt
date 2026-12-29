@@ -1,0 +1,28 @@
+W5 run 5: rule SP3's S_HR of 2^3P against PYP21 Table 3 (first row), and against rule SP1's
+Ours: helium/w5/sp3_value.json (pushed before this script was run). Estimates.
+
+1. S_HR = sum'_n <3P^i|H_R'|n 3P^i><n 3P^k|H_R|3P^k>/(E_0 - E_n), section 2 rule, u(ref) = the printed (3)
+   ours (SP3) 190.797771735  u 1.5e-03
+   printed       190.798218  u(ref) 3.0e-06
+   ours - printed = -0.000446265, U = 1.5e-03: agree  (ours/printed = 0.999997661)
+   at the value's basis (never used): SP1's form 190.807326866, plain sum 180.774012
+
+2. SP3 against SP1 (SP1 = the same code without U_p, on its own rows):
+   SP1 190.807326286 (u 4.3e-03); SP3 - SP1 = -0.009554551, u(SP1) + u(SP3) = 5.8e-03: in between
+
+3. What the difference from the printed row does, with the paper's coefficients (lines 333 and 402-403;
+   not yet derived here, stage D3): E_SE^sec gets 2.117965 S_HR, E_VP^sec gets -0.042441 S_HR.
+   1 alpha^7 m = 136.1544 kHz.
+   Delta E_SE = -0.0009452 alpha^7 m (-0.1287 kHz), u 3.1e-03
+   Delta E_VP = +0.0000189 alpha^7 m (+0.0026 kHz), u 6.3e-05
+
+4. Exploratory: E_SE and E_VP of 2^3P by C0's code on the printed formulas and Tables 3-4, with the printed
+   S_HR replaced by SP3's (every other input printed; C0's reading of the spin rows, all counted twice,
+   which M3 has not yet tested for 2^3P):
+   E_SE: with our S_HR -359.258397, with the printed one -359.257452, Table 5 -359.257; ours - Table 5 = -0.001397, U = 3.9e-03: agree
+   E_VP: with our S_HR -34.381294, with the printed one -34.381313, Table 5 -34.381; ours - Table 5 = -0.000294, U = 5.7e-04: agree
+
+Status: not blind (the printed S_HR, SP1's value and the trial's rows were known; the rule pushed before
+its rows is the protection); not checked by W5c or an expert. Our own S_HR did not exist at the registration
+commit, so this comparison is not excluded from H1 (PREREGISTRATION.md section 0); W5's preregistered row
+is its total. Reading: NOTES.md section 14.

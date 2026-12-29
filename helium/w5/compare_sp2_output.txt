@@ -1,0 +1,4 @@
+W5 run 5: rule SP2's S_HR of 2^3P against PYP21 Table 3 (first row), and against rule SP1's
+Ours: helium/w5/sp2_value.json (pushed before this script was run). Estimates.
+
+Rule SP2 gives no value; nothing to compare.
