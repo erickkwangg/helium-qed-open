@@ -5,7 +5,7 @@ part). Derived here without using any printed coefficient of E_9, E_10 or E_11:
 
   E_9   The one-photon exchange between the two electrons, Feynman gauge, with one vertex carrying
         the form-factor slopes F1'(0), F1''(0), F2'(0) (the anomalous moment kappa = F2(0) is not
-        part of E_9: it enters E_1 ... E_8, E_11, E_12 in Coulomb gauge). The vertex is the
+        part of E_9: it enters E_1 ... E_8, E_11, E_12 and E_14 ... E_16 in Coulomb gauge). The vertex is the
         standard Gamma^mu = gamma^mu (1 + F1(t)) + (i/2) F2(t) (i/2) [gamma^mu, qslash],
         q = p' - p the momentum flowing into the electron line, t = q0^2 - |q|^2. Its slope part
         is proportional to t, which cancels the Feynman propagator g_mu nu / t exactly, so the

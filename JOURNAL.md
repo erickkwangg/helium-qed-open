@@ -8145,3 +8145,29 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - The fast set again, after D1 and D2 part 1 existed (13:00 to 13:16, with `tests/test_w5_d1.py` added to each of the four parts): 2,546 passed, 21 skipped, none failed.
 - Next: unchanged (NOTES 19f and 19h).
 - Status: in progress
+
+## 2026-12-29 13:57 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 11)
+- Did:
+  - CI's last run on main passed, so I went straight to the task.
+  - Derived, in SymPy, four of the sixteen rows of E_SE's "high-energy" part (stage D6, parts 1 and 1b). Each was pushed before a separate script compared it with the paper (PYP21r):
+    - E₉: the photon exchanged between the two electrons, with one end carrying the slopes of the electron's form factors (run 10's D1). Done from the Dirac spinors. The spin algebra uses explicit matrices in 3, 4 and 5 space dimensions, so the dependence on the dimension is computed, not assumed.
+    - E₁₀ and E₁₁: two electron–nucleus rows that follow from run 10's static Hamiltonian (D2 part 2).
+    - E₁₄: the Coulomb exchange between the electrons with the Darwin and spin–orbit terms at both ends, the anomalous moment at one.
+- Found:
+  - **All 20 compared rows equal the paper's**, the 1/ε terms included (16 for E₉ to E₁₁, 4 for E₁₄). For example H₉ = α²[(−9/20 − 8/(15ε))q² + (−1 − 4/(3ε))P₁·P₂ + σ₁·σ₂(−11/108 − 1/(9ε))q²], and H₁₄ = α²[q²/8 + σ₁·σ₂(P₁·P₂ − (P₁·q)(P₂·q)/q²)/12].
+  - Checks without the paper: the three dimensions give the same coefficients; the leading term of E₉ is run 10's α⁵ contact term; the same vertex on a nucleus gives run 10's Darwin coefficient, and a deliberately flipped sign fails that check.
+  - **In E₉ and E₁₄ the paper's "+(1↔2)" is right**: either electron can carry the correction, so it is a second diagram. In VP3 it counted one insertion twice.
+  - No new error found. Not blind: I had read these rows, and before writing code I had worked out in my head that the printed formulas give the printed results. Not checked yet by the blind checker W5c or an expert. New claims P-206 and P-207 (derived).
+  - **Not done:** the other 12 rows of the high-energy part (two need the constant χ, not derived), the check that all poles cancel, the low- and middle-energy parts, and E_SE's values. So the preregistered total of the four terms is still open.
+  - **Mistakes**, none affecting a value:
+    - A docstring first gave the wrong runtime; fixed before its push.
+    - A pushed docstring missed three rows where the anomalous moment enters; corrected.
+    - Two built-in checks are weaker than their names; NOTES 20e says which and why the result does not rest on them.
+  - **Tests:**
+    - The fast set, in four parallel parts (13:40 to 13:55, after the E₉ to E₁₁ tests existed and before E₁₄'s): 2,538 passed, 6 skipped, none failed.
+    - The new files in full, with the sources: `tests/test_w5_d6.py` 9 passed (548 s, beside the fast set); `tests/test_w5_d6b.py` 6 passed (89 s).
+    - The tests that read the claims and the task list passed on the final text.
+  - **Spend** before this run: W5's runs 1 to 10, $118.40. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next: the rest of E_SE's high-energy part: E₁ to E₈, E₁₅, E₁₆, χ with E₁₂ and E₁₃, then the sum against the paper's eq:EH. After that the low- and middle-energy parts and the matching (NOTES 20d). W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

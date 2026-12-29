@@ -848,3 +848,58 @@ Done after 19a–19g were committed (98479585). Pushed in 138abb8 before its com
 - **Compared after the push** (`compare_d2b_output.txt`): **3 of 3 rows equal** PYP21r's δH₁ + δH₂ (trafo3 lines 288, 291–292, 300–302; trafo3b lines 307 and 311). Our result has no ∇⁴V term at tree level, which fits the printed commutator term of line 302 vanishing on the shell.
 - **Limits.** This tests only the terms linear in a static A⁰ and independent of the spin. The terms with the vector potential, B, the spin, E² and p⁶ are not tested. χ of δH₃ is not derived. E_SE's high-energy part E₁ … E₁₆ also needs the electron–electron amplitudes in Feynman gauge (PYP21r says the form-factor Hamiltonian does not hold there).
 - New claim P-205 (derived). Not checked by W5c or an expert.
+
+## 20. Run 11 (2026-12-29, GitHub Actions run 52529057026; Claude Opus 5.5, max effort)
+
+### 20a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| ae75ce4 | Stage D6 part 1 derived: `d6_e9_e11.py` with its output (`d6_e9_e11.json`, `_output.txt`); pushed before its comparison |
+| dee1e8e | Its comparison: `compare_d6.py`, `_output.txt`, `compare_d6.json` (with a check of the cited source lines); tests `tests/test_w5_d6.py` |
+| 6e45c5c | Stage D6 part 1b derived: `d6_e14.py` with its output (`d6_e14.json`, `_output.txt`); pushed before its comparison |
+| 6eedf4b | Its comparison: `compare_d6b.py`, `_output.txt`, `compare_d6b.json` (with a check of the cited source lines); tests `tests/test_w5_d6b.py` |
+
+Exact (SymPy). Not blind: I had read PYP21r's section sec:EH (E₁ to E₁₆, U, H₉, H₁₀, H₁₁, H₁₄), and before writing the scripts I had worked out, in my reasoning and not in code, that the printed U with D1's form factors gives the printed H₉ and H₁₀ coefficients, and that the printed E₁₄ integrand gives the printed H₁₄. The protection is the order of work: each derivation was pushed before the script that compares it.
+
+### 20b. Stage D6, part 1: E₉, E₁₀ and E₁₁ (`d6_e9_e11.py`, 5 minutes)
+
+- **E₉, method.** The one-photon exchange between the two electrons in Feynman gauge, with one vertex carrying the slopes F₁′(0), F₁″(0), F₂′(0). κ = F₂(0) is not part of E₉: in PYP21r's split it enters E₁ to E₈, E₁₁, E₁₂ and E₁₄ to E₁₆ in Coulomb gauge. The vertex is Γ^μ = γ^μ(1 + F₁(t)) − (F₂(t)/4)q^j[γ^j, γ^μ], with q = p′ − p and q₀ dropped. Its slope part carries t = q₀² − |q|², which cancels the propagator, so the interaction is local. Free Dirac spinors normalized u†u = 1, expanded to second order in the momenta; both diagrams (the slopes on either electron); U = −M.
+- **In d dimensions.** The Dirac algebra is done with explicit Euclidean Clifford matrices σ¹ … σ^d in d = 3 (Pauli), 4 and 5 (4 × 4). In each, the kernel equals exactly a₀ + a₁|q|² + a₂P₁·P₂ + c σ₁^{ik}σ₂^{jk}q^iq^j plus single-spin (fine-structure) terms, with P₁ = p₁ + q/2 and P₂ = p₂ − q/2. The same a₀, a₁, a₂, c come out in all three dimensions. The isotropic average in d dimensions turns the last term into c(σ₁·σ₂)|q|²/d, with σ₁·σ₂ = σ₁^{ij}σ₂^{ij} (= 2 on a triplet in d = 3, checked).
+- **Kernel** (U/e², F's symbolic): a₀ = −2F₁′, a₁ = F₁′/2 + F₁″ + F₂′/2, a₂ = 2F₁′, c = (F₁′ + F₂′)/2.
+- **H₉** (α² units, with D1's F's, d = 3 − 2ε; exact rational functions of ε in the JSON): q²: −9/20 − 8/(15ε) − ε + O(ε²); P₁·P₂: −1 − 4/(3ε) − 4ε + O(ε²); σ₁·σ₂ q²: −11/108 − 1/(9ε) − (10/81)ε + O(ε²).
+- **E₁₀.** D2 part 2's ∇⁴V coefficient F₁′/8 + F₁″/2 + F₂′/4 on the nucleus, ∇²[−Z/r]_ε = 4πZδ^d(r), and ⟨∇₁²δ^d(r₁)⟩ = 2⟨−2(E₀ − V − p₂²/2)δ^d(r₁) + p₁δ^d(r₁)p₁⟩ on an eigenstate give H₁₀ = (F₁′ + 4F₁″ + 2F₂′)α²{−2(E₀ − V − p₂²/2)Zδ^d(r₁) + p₁Zδ^d(r₁)p₁ + (1↔2)}, coefficient −13/40 − 11/(30ε) − ε/2 + O(ε²). Its electron–electron part is in E₉.
+- **E₁₁.** The κ part of D2 part 2's {p², ∇²V} coefficient, −κ/16, gives H₁₁ = −κ̃α²{(E₀ − V − p₂²/2)Zδ^d(r₁) + (1↔2)}, κ̃ = (1 + 2ε)/(2(1 − 2ε)) = 1/2 + 2ε + O(ε²). The electron–electron part, {p², δ^d(r)}, vanishes on triplets.
+- **Built-in checks** (all pass; none uses a printed E₉, E₁₀ or E₁₁): the Clifford and Dirac algebras; the bilinears in their d-general form in d = 3, 4, 5; u†u = 1; the kernel's form, with the same coefficients in d = 3, 4, 5; the isotropic average; σ₁·σ₂ = 2 on the triplet; the leading term a₀ = −2F₁′ equals the F₁′ part of D2 part 1's α⁵ contact term (F₁′Σₐ∇ₐ²(α/r) = −8παF₁′δ^d(r)); the same vertex on a static nucleus gives D2 part 2's ∇²V coefficient 1/8 + κ/4 + F₁′, which tests the vertex's sign conventions (a test with the Pauli term's sign flipped fails it); the eigenstate rewriting identity on a test function.
+- **Compared after the push** (`compare_d6_output.txt`): **16 of 16 rows equal** PYP21r: the four bilinears (lines 1531–1537), U's four coefficients (lines 1547–1552 and 1564–1570), H₉ (lines 1576–1579), E₁₀'s vertex (line 1591) and H₁₀ (lines 1598–1602), E₁₁'s vertex (line 1609) and H₁₁ (line 1618), and σ₁·σ₂ = 2 (line 1950). The paper drops the O(ε) terms; ours are in the output. They would matter only where the expectation value of their operator has a 1/ε pole of its own, which is not tested here.
+- **The (1↔2) here.** In E₉ the slopes sit on a vertex, and either electron's vertex can carry them, so the (1↔2) is a second diagram. In VP3 (P-185) the one insertion sits on the photon, which is why the (1↔2) there counts it twice. Our code computes the two E₉ diagrams separately and gets the printed sum.
+- **Limits.** E₁₀ and E₁₁ rest on D2 part 2's on-shell Hamiltonian (terms linear in a static A⁰). Off the shell that Hamiltonian is not unique; a term [H₀ − E₀, X] does not change a first-order expectation value, but this is an argument, not a check in code. E₉'s single-spin terms are dropped as fine structure, as the paper does (they average to zero on a centroid; not checked in code).
+
+### 20b2. Stage D6, part 1b: E₁₄ (`d6_e14.py`, 1.5 minutes)
+
+- **Method.** The instantaneous Coulomb exchange between the electrons (Coulomb gauge, D₀₀ = 1/|q|²) with the charge vertex Γ⁰ = J⁰ − (κ/4)T⁰ of free Dirac spinors (the bilinears of part 1). E₁₄ is the part linear in κ that is a product of two second-order vertex pieces: U₁₄ = (e²/|q|²)(−κ/4)[T₁⁰J₂⁰₍₂₎ + J₁⁰₍₂₎T₂⁰], both diagrams. The other κ-linear pieces of the same exchange (T⁰ at fourth order times 1) are single-vertex 1/m⁴ terms; they belong to E₁₁ and to terms that vanish on the energy shell (a reading of PYP21r's split, not checked in code), and are not part of this row.
+- **Reduction** (d = 3, Pauli matrices): the spin-independent part and the isotropic spin–spin part (D^{aa}/3)σ⃗₁·σ⃗₂ = (D^{aa}/6)σ₁·σ₂, each times |q|² matched exactly to the 21 quartic invariants of q, P₁, P₂. The d-dimensional average, σ₁·σ₂(δ^{ik}δ^{jl} − δ^{il}δ^{jk})/(d(d − 1)), is checked by its trace formula in d = 3, 4, 5; H₁₄ has no 1/ε, so only d → 3 enters.
+- **Result** (κ from D1): **H₁₄ = α²[q²/8 + σ₁·σ₂(P₁·P₂/12 − (P₁·q)(P₂·q)/(12q²))]** at ε → 0, κ's O(ε) terms in the output. No other invariant appears.
+- **Compared after the push** (`compare_d6b_output.txt`): **4 of 4 rows equal** PYP21r: the integrand of lines 1656–1660 as a 4 × 4 spin matrix (both diagrams, exactly), and H₁₄'s three coefficients (lines 1664–1665). Here too the (1↔2) is a second diagram (κ on either electron); a test with one diagram gives half the spin-independent term.
+- **Limit.** Which κ-linear pieces of the Coulomb exchange make up E₁₄ follows PYP21r's split of the vertices (Table tab:Ei1); this run does not derive the split, so the comparison tests our arithmetic of the row, not the bookkeeping across rows. That is tested only when all sixteen rows are summed and the poles cancel.
+
+### 20c. Status of the claims
+
+New claims P-206 (D6 part 1) and P-207 (D6 part 1b), at `derived`. Not checked by W5c or an expert.
+
+### 20d. Not done; next steps
+
+1. The rest of E_H: E₁ to E₈ (κ with transverse photons in Coulomb gauge, with retardation), E₁₂ + E₁₃ (they need χ of δH₃, from Jentschura et al. 2005, not derived here; deriving χ is a separate low-energy amplitude), E₁₅ and E₁₆ (with the photon's energy ω, so not instantaneous); then the sum of all sixteen against eq:EH (PYP21r lines 1736–1757), where the poles must cancel. E₁ to E₈ need the large-k expansion of the resolvent; the spinor code of `d6_e9_e11.py` covers only instantaneous exchanges.
+2. D4 (low-energy E_L^Λ), D5 (middle-energy), D7 (the matching of E_SE's δ term).
+3. Step 5 for E_SE and the total of the four terms (the preregistered row); D10.
+
+### 20e. Mistakes and corrections in run 11
+
+- The first version of the script's docstring said it runs in about 1 minute; it takes 5 (d = 5 is the slow part). Corrected, and one output line reworded, before the push; the script was then re-run, so the pushed output is that of the pushed code.
+- The pushed docstring of `d6_e9_e11.py` listed the rows where κ enters as E₁ to E₈, E₁₁ and E₁₂; PYP21r's Table tab:Ei1 also has it in E₁₄ to E₁₆. Corrected in the docstring (no code or value changed).
+- Two built-in checks are weaker than their names (found on reading the pushed code; not changed, since the values do not depend on them):
+  - `single_spin_terms_start_at_first_order_and_are_traceless`: the "traceless" half is true by construction (K₁ − A·1 has trace zero for any K), so it tests nothing. The other half, no single-spin term at zeroth order, is a real check.
+  - `leading_term_equals_D2_part1_F1p_ee_contact`: it compares a₀ with −2F₁′, a number written in the code from F₁′Σₐ∇ₐ²(α/r) = −8παF₁′δ^d(r) and e² = 4πα; from D2 part 1's file it reads only that its vertex coefficient contains F₁′.
+  The checks that carry the result are the exact kernel forms in d = 3, 4, 5, the static-nucleus check against D2 part 2 and its negative control.
+
+Tests: `tests/test_w5_d6.py` (9 tests, one slow; all pass with the sources, 548 s in full beside the fast set) and `tests/test_w5_d6b.py` (6 tests, one slow; all pass with the sources, 89 s). The fast set, in four parallel parts (13:40 to 13:55 UTC, after `tests/test_w5_d6.py` existed and before `tests/test_w5_d6b.py`): 2,538 passed, 6 skipped, none failed.
