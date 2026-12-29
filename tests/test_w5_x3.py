@@ -120,3 +120,37 @@ def test_comparisons_reproduced():
 def test_cited_source_lines():
     assert compare_d3c.check_sources(os.environ["W5_SOURCES"]) == []
     assert compare_d8d.check_sources(os.environ["W5_SOURCES"]) == []
+
+
+# ---------------------------------------------------------------------------------------------- D9 part 3
+
+def test_vp_qbasis_committed_and_reproduced(tmp_path):
+    import compare_d9c  # noqa: E402
+    res = json.loads((W5 / "d9_vp_qbasis.json").read_text())
+    assert res["coefficients"]["Q6T"] == "13/126"           # VP3: half the printed 13/63
+    assert res["pref_SHR_times_pi"] == "-2/15"
+    w5 = tmp_path / "helium" / "w5"          # the script finds C8's module at <root>/helium/checks/c8
+    c8 = tmp_path / "helium" / "checks" / "c8"
+    w5.mkdir(parents=True)
+    c8.mkdir(parents=True)
+    shutil.copy(ROOT / "helium" / "checks" / "c8" / "c8_hydrogenic.py", c8 / "c8_hydrogenic.py")
+    for n in ["d3_second_order.json", "d3_x3.json", "d8_vp_en_assembly.json", "d8_vp_highenergy.json",
+              "d8_vp_lowenergy.json", "d9_vp_qbasis.py"]:
+        shutil.copy(W5 / n, w5 / n)
+    subprocess.run([sys.executable, str(w5 / "d9_vp_qbasis.py")], check=True, capture_output=True, cwd=tmp_path)
+    assert json.loads((w5 / "d9_vp_qbasis.json").read_text()) == res
+    r = subprocess.run([sys.executable, str(W5 / "compare_d9c.py")], check=True, capture_output=True, text=True)
+    assert "21 of 22 rows equal." in r.stdout and "DIFFER: Q6T (391)" in r.stdout
+    assert r.stdout.count("DIFFER") == 2       # the Q6T row and its summary line
+    assert "21 of 22 rows equal." in (W5 / "compare_d9c_output.txt").read_text()
+    if os.environ.get("W5_SOURCES"):
+        assert compare_d9c.check_sources(os.environ["W5_SOURCES"]) == []
+
+
+def test_vp_qbasis_monomial_map():
+    import d9_vp_qbasis as d9
+    s1, s2, s12 = d9.s1, d9.s2, d9.s12
+    assert d9.mono_to_Q(s1 * s2**2) == {"Q15": 1}            # 1/(r1 r2^2) -> Q15 by 1 <-> 2 symmetry
+    assert d9.mono_to_Q(3 * s2 * s12 + s1 * s12) == {"Q13": 4}
+    with pytest.raises(KeyError):
+        d9.mono_to_Q(s1**3)                                   # no Table 4 operator used here for 1/r1^3
