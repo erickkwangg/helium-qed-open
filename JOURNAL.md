@@ -7756,3 +7756,14 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **For the owner:** item 2 now rests on a derived shape, tested twice. Its numbers are still not blind (rule FK2 was written with the tables in hand). W3c stays blocked until the DGX Spark jobs run (its run 160).
   - W3b stays the next eligible task (in progress), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-29 00:38 UTC — W3b The rest of W3's step 6: the cross part of E_L beyond the two-electron term (run 3, addendum)
+- Did: Run 3, an addendum after the entry above was pushed. No table was built and no value formed. One more reading from stored tables (`helium/w3/el2_tail_form.py kpart`): the new recipe of this run (add up to a fixed photon energy, then use the derived shape for the rest) applied to the main piece itself, the "K part", on every table W3 stored for it.
+- Found:
+  - **For 2³S the five tables then agree to 0.0004**, where their plain sums differ by 0.027. They settle at about 9.6255. W3's run 29 had 9.6227 with u 0.0159, so this is inside its u; most of that u came from one table.
+  - For 2³P the four tables agree to 0.002 and point to about 9.04, where W3's run 30 had 9.018 with u 0.063. Run 30 had itself said its value leans low by about 0.02.
+  - With 9.6255 the cross part of this term for 2³S would be 9.6401, and the reviewer's model (9.6736) would be 0.034 above it (0.35 %).
+  - **This is a reading, not a new value.** Every number in it was seen before a rule for it could be written. The claim P-180 has one more item, (g).
+  - Tests: this run's two test files in full after the last change (18 passed), and the tool and smoke tests (21 passed).
+- Next: as in the entry above. **For the owner:** if a sharper K part is wanted, the next run can write this recipe as a rule that says it is not blind; it would cut the K part's u from 0.016 to a few 0.001.
+- Status: in progress

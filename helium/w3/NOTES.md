@@ -3360,3 +3360,20 @@ Applied once (commit 98f417d; `el2_fk2_23S.txt`, `.json`). All guards pass.
 2. Item 3 as in 39f.
 3. Optional, small: C′ derived in code (41f's argument made exact for the two-body Coulomb problem), which would replace term (e1).
 Timings on this runner (four cores, shared with the fast tests): `derive` 71 s alone, of which the model of the coalescence is 60 s (230 s beside the tests); the one-electron test 13 s alone (33 s beside the tests); `read`, `apply` and `logreading` a few seconds each.
+
+**41k. Addendum (00:36 UTC, after the record above was pushed): the same estimator on the K part itself** (`el2_tail_form.py kpart`, `el2_tail_kpart.txt`, `.json`; a reading; it forms no value and no u and changes no rule). Rule FK2's estimator, with the derived E of the K part, on every stored row on antisymmetric functions, beside each row's plain sum and ratio form (37c, 38c).
+
+| 2³S row | D_N/D − 1 | plain sum | ratio form (run 29) | est2, K = 300 | K = 1000 | K = 3000 | K = 10⁴ |
+|---|---|---|---|---|---|---|---|
+| W10 | −3.7 × 10⁻⁵ | 9.622 379 | 9.622 731 | 9.631 734 | 9.626 510 | 9.625 536 | 9.625 566 |
+| W8 | −3.3 × 10⁻⁵ | 9.622 534 | 9.622 856 | 9.631 741 | 9.626 516 | 9.625 541 | 9.625 563 |
+| H8 (half-step ladder) | +1.0 × 10⁻⁴ | 9.630 415 | 9.629 431 | 9.631 748 | 9.626 537 | 9.625 598 | 9.625 747 |
+| V10 | −3.5 × 10⁻⁵ | 9.622 485 | 9.622 820 | 9.631 733 | 9.626 492 | 9.625 468 | 9.625 319 |
+| P5 | +5.1 × 10⁻⁴ | 9.649 688 | 9.644 739 | 9.631 686 | 9.626 380 | 9.625 185 | 9.624 457 |
+| the five rows' spread | | 0.0273 | 0.0220 | 0.000 06 | 0.000 16 | 0.000 41 | 0.001 29 |
+
+- **The five rows agree to 0.0002 at K = 1000 and 0.0004 at K = 3000, where their plain sums differ by 0.027.** The plain sum is high on the rows with surplus strength and low on the rows that are short of it: what 40f found for the small pieces, a row's error in strength at the top of the ladder weighed with ln ω of about 20.
+- est2 falls with the cut while its own model settles (9.6512, 9.6317, 9.6265, 9.6255 at K = 100, 300, 1000, 3000) and then stays within 0.0003 of 9.6255 at K = 10⁴ on the four rows of run 29's rule. **So by this reading the K part of 2³S is about 9.6255**: 0.003 above run 29's 9.6227 and well inside its u of 0.0159, most of which was the half-step ladder's row.
+- **For 2³P** (the four rows of 38c; E = 32.808): est2 = 9.0641, 9.0455, 9.0389 at K = 100, 300, 1000 on W10, with the rows agreeing to 0.0001, 0.0003 and 0.0016; at K = 3000 they part (9.032 to 9.038; this ladder ends at 5120). The row with the larger bulk sets has 9.0404 at K = 1000. est2 is still falling there (by 0.0066 from 300 to 1000, where 2³S fell by 0.0052 and then by 0.0010). **So about 9.04**, some 0.02 above run 30's 9.0183 and inside its u of 0.0630; run 30's own reading had put the limit 0.019 to 0.023 above its value (38c).
+- **What it would mean for item 5** (not a value): with 9.6255 the label-cross part of P_L2 of 2³S would be 9.6401, 0.034 below the model's 9.6736 (−0.35 %), and the K part alone 0.048 below the frozen-core formula (−0.50 %; run 29 had −0.53 %). For 2³P the K part would be about 0.012 below its formula (9.0515) where run 30 had 0.033.
+- **Why this is only a reading.** Every row and every number of this table was seen before any rule for it could be written. A rule of FK2's kind for the K part (value at K = 3000, say; the cut, the rows and the fitted logarithm as its u) would bring its u from 0.016 to a few 0.001, and could only say plainly that it is not blind. The known case of rule FK2's term (e2) took the plain sum of W10 as the answer; with 9.6255 in its place the estimator's error at K = 30 is 2.9 % of its remainder where (e2) used 3.0 %.

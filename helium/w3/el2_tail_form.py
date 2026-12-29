@@ -624,6 +624,75 @@ def logreading(args):
         pathlib.Path(args.out).write_text(json.dumps(out, indent=1) + "\n")
 
 
+KPART_CUTS = (100.0, 300.0, 1e3, 3e3, 1e4, 3e4)
+
+
+def kpart_estimate(kp, integral, A, D, E, K):
+    """Rule FK2's estimator for a K part given callables kp(k) = k P_K(k) and integral(K) = int_0^K k P_K dk of one row
+    (a principal value below a pole), with A and D of the state alone."""
+    import math
+    f_s = lambda cut: (integral(cut) - A * cut - D * math.log(cut), cut * (kp(cut) - A))    # noqa: E731
+    (F, S), (_, S3) = f_s(K), f_s(K / 3)
+    rem, c, _, _ = remainder_two_points(K, S, S3, D, E)
+    return (4 / (3 * math.pi)) * (F + rem), c
+
+
+def kpart(args):
+    """ADDED AFTER THE RUN'S RECORD WAS PUSHED (a reading; it forms no value and no u, and changes no rule). Rule FK2's
+    estimator applied to the K part AS A WHOLE on every stored row on antisymmetric functions, at six cuts, for 2^3S and
+    2^3P, beside each row's plain sum and ratio form (runs 29 and 30; P-167, P-168). For the plain sums a row's missing or
+    surplus strength at the top of the ladder is weighed with ln(omega) of about 20; this estimator uses the row up to K only."""
+    import math
+
+    import numpy as np
+    kd, fk, es, eps = _mods()
+    L = ["W3b run 3, EXPLORATORY (D-007): a reading added after the run's record was pushed (el2_tail_form.py kpart). No value, no u.",
+         "Rule FK2's estimator on the K part as a whole of each stored row, at six cuts K (hartree); units alpha^7 m.", ""]
+    out = {"label": "W3b run 3, exploratory (D-007); a reading; no value", "states": {}}
+    # 2^3S: the rows of el2_split_rows, A_K and D_K2 of the state from the label rows (cross + direct)
+    rows_s = {n: json.loads((es.ROWS / f"{f}.json").read_text()) for n, f in
+              (("W10", "S10_P6_low_r12"), ("W8", "S8_P6_low_r12"), ("H8", "S8_P6_low_r12_half"), ("V10", "S10_P7_low_r12"),
+               ("P5", "S8_P5_low_r12"))}
+    direct_p = {(r["omega"], r["order"]): r for r in json.loads((HERE / "el2_p_split_direct.json").read_text())["rows"]}
+    rows_p = {n: json.loads((eps.ROWS / f"{f}.json").read_text()) for n, f in eps.NAMES.items()}
+    for state, rows in (("23S", rows_s), ("23P", rows_p)):
+        E = numbers(state)[0]["K_all"]
+        L += [f"{state[0]}^{state[1]}{state[2]}: derived E = {E:.4f}",
+              "   row    plain sum   ratio form   D_N/D - 1  | est2 at K = " + "".join("%11g" % K for K in KPART_CUTS)]
+        rec = {}
+        for n, row in rows.items():
+            if state == "23S":
+                tg = kd.targets(kd.label_strengths(row["omega_s"], 10))
+                A, D = tg["A_minus"], tg["D_minus"]
+                sums = es.k_sums(row)
+                kp = lambda k, row=row: float(es.kp_k(row, [k])[0])                       # noqa: E731
+                integral = lambda K, row=row: fk.integral_part(row, K, "K")                 # noqa: E731
+            else:
+                d = direct_p[(10 if n == "W10" else 8, 10)]
+                A, D = d["A_K"], d["D_K2"]
+                sums = eps.k_sums(row)
+                om, t = eps.k_terms(row)
+                kp = lambda k, row=row: float(eps.kp_k(row, [k])[0])                      # noqa: E731
+                integral = lambda K, om=om, t=t: -float(np.sum(t * (K - om * np.log(np.abs(1 + K / om)))))   # noqa: E731
+            ests = [kpart_estimate(kp, integral, A, D, E, K)[0] for K in KPART_CUTS]
+            ratio = -(4 / (3 * math.pi)) * D * sums["ratio"]
+            rec[n] = {"plain": sums["pure"], "ratio_form": ratio, "D_rel": sums["D_K_N"] / D - 1, "est2": dict(zip(map(str, KPART_CUTS), ests))}
+            L.append(f"   {n:4s}   {sums['pure']:.6f}    {ratio:.6f}   {sums['D_K_N'] / D - 1:+.2e}  |              " + "".join("%11.6f" % v for v in ests))
+        spread = {str(K): max(r["est2"][str(K)] for r in rec.values()) - min(r["est2"][str(K)] for r in rec.values()) for K in KPART_CUTS}
+        plain = [r["plain"] for r in rec.values()]
+        ratio_forms = [r["ratio_form"] for r in rec.values()]
+        L += ["   the rows' spread:  plain sums %.6f, ratio forms %.6f  |  est2:   " % (max(plain) - min(plain), max(ratio_forms) - min(ratio_forms))
+              + "".join("%11.6f" % spread[str(K)] for K in KPART_CUTS), ""]
+        out["states"][state] = {"E_derived": E, "rows": rec, "spread_est2": spread, "spread_plain": max(plain) - min(plain),
+                                "spread_ratio_form": max(ratio_forms) - min(ratio_forms)}
+    text = "\n".join(L) + "\n"
+    print(text)
+    if args.text:
+        pathlib.Path(args.text).write_text(text)
+    if args.out:
+        pathlib.Path(args.out).write_text(json.dumps(out, indent=1) + "\n")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -631,7 +700,7 @@ def main():
     p.add_argument("--text")
     p.add_argument("--out")
     p.set_defaults(fn=derive)
-    for name, fn in (("read", read), ("apply", apply), ("logreading", logreading)):
+    for name, fn in (("read", read), ("apply", apply), ("logreading", logreading), ("kpart", kpart)):
         p = sub.add_parser(name)
         p.add_argument("--text")
         p.add_argument("--out")

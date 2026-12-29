@@ -162,3 +162,28 @@ def test_logreading_record_is_reproduced_and_inside_the_rule_u():
         est3 = kd.C2 * (r["F"] + 2 * num[which] / math.sqrt(30.0) + (r["G"] + row["C_analog"]) / 30.0)
         assert abs(est3 - row["est3"]) < 1e-10 and abs(r["est"] - row["est2"]) < 1e-10
         assert abs(row["shift"]) < 0.1 * rec[which]["u_of_rule_FK2"]
+
+
+def test_kpart_reading_is_reproduced_and_the_rows_agree():
+    """The reading added after the run's record: rule FK2's estimator on the K part as a whole of each stored row."""
+    import el2_split as es
+    rec = json.loads((W3 / "el2_tail_kpart.json").read_text())["states"]
+    s = rec["23S"]
+    # the five rows agree far better than their plain sums or ratio forms do
+    assert s["spread_est2"]["1000.0"] < 2e-4 and s["spread_est2"]["3000.0"] < 5e-4
+    assert s["spread_plain"] > 0.02 and s["spread_ratio_form"] > 0.02
+    # every row's est2 at K = 3000 lies inside run 29's u of run 29's value
+    run29 = json.loads((W3 / "el2_split_23S.json").read_text())["value"]
+    for row in s["rows"].values():
+        assert abs(row["est2"]["3000.0"] - run29["E_L2_K"]) < run29["u"]
+    # one cell recomputed
+    row = kd.load_minus("W10")
+    tg = kd.targets(kd.label_strengths(10, 10))
+    est, _ = tf.kpart_estimate(lambda k: float(es.kp_k(row, [k])[0]), lambda K: fk.integral_part(row, K, "K"),
+                               tg["A_minus"], tg["D_minus"], tf.numbers("23S")[0]["K_all"], 3000.0)
+    assert abs(est - s["rows"]["W10"]["est2"]["3000.0"]) < 1e-9
+    # 2^3P: the rows agree to 2e-3 at K = 1000 and lie above run 30's value there (its own reading said it leans low)
+    p = rec["23P"]
+    run30 = json.loads((W3 / "el2_p_split_23P.json").read_text())["rule"]
+    assert p["spread_est2"]["1000.0"] < 2e-3
+    assert all(run30["value"] < r["est2"]["1000.0"] < run30["value"] + run30["u"] for r in p["rows"].values())

@@ -1243,8 +1243,9 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - As a reading: the finite part of the label-cross part of P_L2 of 2³S is **9.6373** (the three u added: 0.0194, of which 0.0159 is the K part's own, from W3's run 29).
   - **Item 5, as far as it goes**: RV5's model has 9.6736 for this part; the atom is 0.036 below (−0.38 %; 1.9 times the added u). The two small pieces no longer limit that reading; the K part's own u does. E_L3's cross part (item 1) is still missing.
   - A reading, used by no rule (NOTES 41f): the coefficient of the next term's logarithm, from the one-electron test (the same for a 2p and a 3p state) and an argument that is not coded, would move the two values by −0.000 13 and −0.000 03.
+  - Addendum (run 3, after the notes above were pushed; NOTES 41k; `el2_tail_form.py kpart`; a reading, no value): the same estimator on the K part itself makes W3's five stored rows of 2³S agree to 0.0002 at K = 1000 and 0.0004 at K = 3000, where their plain sums differ by 0.027. By this reading the K part of 2³S is about 9.6255 (run 29: 9.6227, u 0.0159) and that of 2³P about 9.04 (run 30: 9.0183, u 0.0630); the label-cross part of P_L2 of 2³S would be 9.6401, 0.034 below the model's number. A rule of this kind for the K part would cut its u to a few 0.001 but could not be blind; say so if it is wanted.
   - **Next** (NOTES 41j): (1) item 1, with the tails of E_L3's label pieces derived the same way before its rule is written (the ¹Dᵉ- and ¹Pᵉ-like symmetric builders are still to write; more than one run); (2) item 3 as in NOTES 39f.
-  - Tests: `tests/test_w3b_el2_tail_form.py` (11 fast, 1 slow) and `tests/test_w3b_el2_tail_hydrogen.py` (5 fast); both files' fast tests take about 10 s.
+  - Tests: `tests/test_w3b_el2_tail_form.py` (12 fast, 1 slow) and `tests/test_w3b_el2_tail_hydrogen.py` (5 fast); both files' fast tests take about 10 s.
   - Spend: W3's 30 runs are logged at $571.68 and W3b's first two runs at $39.57; this run is logged by the workflow. Together they count under W3's cap of $2,000.
 
 ### W5 — Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation
