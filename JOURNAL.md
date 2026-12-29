@@ -8171,3 +8171,28 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper, web page or file asked me to act outside the rules.
 - Next: the rest of E_SE's high-energy part: E₁ to E₈, E₁₅, E₁₆, χ with E₁₂ and E₁₃, then the sum against the paper's eq:EH. After that the low- and middle-energy parts and the matching (NOTES 20d). W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-29 21:54 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 12)
+- Did:
+  - CI's last run on main passed, so I went straight to the task.
+  - Derived, in SymPy, six more of the sixteen rows of E_SE's "high-energy" part (stage D6, part 2): E₁, E₃, E₄, E₇ + E₈, E₁₅ and E₁₆. Each is one photon exchanged between the two electrons, with the electron's anomalous magnetic moment at one end. Pushed before any comparison.
+  - Four rows come from time-ordered perturbation theory with one transverse photon. E₁₅ and E₁₆ come by a different route from the paper's: Maxwell's equations turn their vertex into a contact term with the other electron's current.
+  - Then summed our rows from runs 11 and 12 and compared the sum with two blocks of the paper's total (PYP21r's eq:EH).
+- Found:
+  - **All 31 compared rows equal the paper's.** The paper's intermediate formulas keep the space dimension d, and ours equal them exactly in d = 3, 4, 5 and 6. For example H₁ = −(α²/3)σ₁·σ₂(P₁·q)(P₂·q)/q², H₁₅ + H₁₆ = (α²/2)P₁·P₂, and E₃ is zero on triplet states.
+  - **Two of the five blocks of the paper's total high-energy part are now wholly ours**: the α² momentum block and the δ-function block, 8 of 8 rows equal. This checks how the rows add up, which single rows cannot.
+  - Checks without the paper: the same code reproduces two textbook terms, the Breit orbit–orbit interaction and the Fermi contact spin–spin term.
+  - **Limit:** the electron's vertices were taken from the paper's Hamiltonian (δH₁) as printed. Only its static part is derived here (run 10). So these rows check the exchange step, not those vertices.
+  - **A question, not a finding:** in the next row, E₂, both magnetic vertices sit on one electron. My reasoning (no code yet) gives twice the anomalous-moment factor that the paper prints. If that holds, one coefficient of the total changes. I have not worked out its size. The next run derives E₂ in code by two methods.
+  - No new error found. Not blind: I had read these rows before writing code. Not checked by the blind checker W5c or an expert. New claims P-208 and P-209 (derived).
+  - **Mistakes**, all caught before the affected file was pushed:
+    - A symmetry test failed because a symbol was not declared real.
+    - A first version of the sum check reported a false difference: SymPy's series of a large sum dropped a 1/ε term. Expanding term by term fixed it; the per-row results never used that route.
+  - **Tests:**
+    - The fast set, in four parallel parts (21:34 to 21:49): 2,534 passed, 6 skipped, 9 failed. All 9 failures came from my setup: the sources folder held only one of the two papers. With both, the 7 files concerned pass (70 passed).
+    - The new file `tests/test_w5_d6c.py` in full, with the sources: 10 passed (28 s). `tests/test_w5_d6b.py`'s fast part also passed again.
+    - The tests that read the claims and the task list passed on the final text.
+  - **Spend** before this run: W5's runs 1 to 11, $126.73. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next: E₂ first, settling the question above in code (NOTES 21e). Then E₅ + E₆, E₁₂ + E₁₃ (needs the constant χ), all of eq:EH, the low- and middle-energy parts, and E_SE's values. W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

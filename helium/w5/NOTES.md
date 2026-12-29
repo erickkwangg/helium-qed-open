@@ -903,3 +903,75 @@ New claims P-206 (D6 part 1) and P-207 (D6 part 1b), at `derived`. Not checked b
   The checks that carry the result are the exact kernel forms in d = 3, 4, 5, the static-nucleus check against D2 part 2 and its negative control.
 
 Tests: `tests/test_w5_d6.py` (9 tests, one slow; all pass with the sources, 548 s in full beside the fast set) and `tests/test_w5_d6b.py` (6 tests, one slow; all pass with the sources, 89 s). The fast set, in four parallel parts (13:40 to 13:55 UTC, after `tests/test_w5_d6.py` existed and before `tests/test_w5_d6b.py`): 2,538 passed, 6 skipped, none failed.
+
+## 21. Run 12 (2026-12-29, GitHub Actions run 52615567708; Claude Opus 5.5, max effort)
+
+### 21a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| feefed4 | Stage D6 part 2 derived: `d6_e1_e16.py` with its output (`d6_e1_e16.json`, `_output.txt`); pushed before its comparison |
+| 1d4e6fa | Its comparison: `compare_d6c.py`, `_output.txt`, `compare_d6c.json` (with a check of the cited source lines); tests `tests/test_w5_d6c.py` |
+| 64a8c35 | Two blocks of eq:EH against the sum of our rows: `compare_d6d.py`, `_output.txt`, `compare_d6d.json` (with its source-line check); its tests |
+
+Exact (SymPy). Not blind: I had read PYP21r's section sec:EH (E₁ to E₁₆ and eq:EH) before writing code. While planning, in my reasoning and not in code, I had also checked that the printed E₁ integrand gives the printed H₁, and that a contact term from Maxwell's equations gives the printed H₁₅ and H₁₆. The protection is the order of work: the derivation was pushed before either comparison script existed.
+
+### 21b. Stage D6, part 2: E₁, E₃, E₄, E₇ + E₈, E₁₅, E₁₆ (`d6_e1_e16.py`, 25 s)
+
+- **Input.** The one-photon vertices of PYP21r's δH₁ (eq. trafo3, lines 289, 291–292, 295–296, 303–304), as printed: the magnetic term −(e/4)(1 + κ)σ^{ij}B^{ij}; the p²-magnetic terms (e/16)[(1 + κ/2){p², σ·B} + 4κ p^kσ^{ki}B^{ij}p^j + κ p σ·B p]; the spin–orbit term −(e/8)(1 + 2κ)σ^{ij}{E^i, p^j} with E_⊥ = −∂_tA; the convection term; and −(eκ/16){p^k, ∂_tE^k + ∇^iB^{ik}}. Which vertex pair forms which row follows Table tab:Ei1. **The vertices themselves are not derived here.** Only their static spin-independent part is ours (D2 part 2), so these rows test the exchange step, not the Foldy–Wouthuysen Hamiltonian's magnetic terms.
+- **E₁, E₃, E₄, E₇ + E₈: method.** Time-ordered perturbation theory with one transverse photon in Coulomb gauge:
+  - both time orderings, the mode factor 1/√(2|k|), the polarization sum δ⊥^{ij};
+  - the resolvent expanded at large |k|, −Σₙ(−1)ⁿ(H₀ − E₀)ⁿ/|k|ⁿ⁺¹;
+  - the factors (H₀ − E₀) moved onto the vertex that depends on positions only (σ·B), with (H₀ − E₀)|φ⟩ = 0. This gives ⟨A(H₀ − E₀)B⟩ = ⟨A[T, B]⟩ and ⟨A(H₀ − E₀)²B⟩ = ⟨[A, T][T, B]⟩. Both are exact, because the potential commutes with such a vertex; in momentum space they become kinetic-energy differences.
+  - E_⊥ gives +i|k| at an absorbing vertex and −i|k| at an emitting one. The order in the momenta fixes n: 2 for E₁, 0 for E₃ and E₄, 1 for E₇ + E₈.
+  - The tensors are explicit in d = 3, 4, 5, 6, with the spin average σ₁^{ab}σ₂^{cd} → σ₁·σ₂(δ^{ac}δ^{bd} − δ^{ad}δ^{bc})/(d(d − 1)). Each coefficient is fitted as a quadratic in d over d(d − 1) on d = 3, 4, 5 and checked on d = 6.
+- **E₁₅, E₁₆: a different route from the paper's ω integrals.** By Maxwell's equations, ∂_tE^k + ∇^iB^{ik} = −j^k exactly, so the time-derivative vertex is a contact interaction with the other electron's current, j = (e/2){p₂, δ^d(r₁ − r₂)}. Its transverse part is E₁₅. Its longitudinal part is E₁₆, since ∂_tE_∥ = −j_∥ by charge conservation. The identity is checked in Fourier space with the Coulomb-gauge field equations.
+- **Results** (U/e² with κ symbolic, exact in d; then α² units at ε → 0, with κ from D1 and d = 3 − 2ε; the O(ε) terms are in the JSON):
+  - E₁: −(κ/(2d))σ₁·σ₂(P₁·q)(P₂·q)/q², so **H₁ = −(α²/3)σ₁·σ₂(P₁·q)(P₂·q)/q²** (to O(ε): −1/3 − 14ε/9).
+  - E₃: (κ/(16d))σ₁·σ₂Σₐ(pₐ² + pₐ′²), i.e. (1/24)α²σ₁·σ₂Σₐ{pₐ², δ^d(r)}. This **vanishes on triplets** (the script checks the form exactly).
+  - E₄: σ₁·σ₂κ[(d − 2)/(8d(d − 1))(P₁² + P₂² − ((P₁·q)² + (P₂·q)²)/q²) + q²/(16d)], so **H₄ = (α²/24)σ₁·σ₂[q² + P₁² + P₂² − ((P₁·q)² + (P₂·q)²)/q²]**.
+  - E₇ + E₈: (3κ/(4d))σ₁·σ₂(P₁·q)(P₂·q)/q², so **H₇ + H₈ = (α²/2)σ₁·σ₂(P₁·q)(P₂·q)/q²**.
+  - **H₁₅ = α²[P₁·P₂/2 − (P₁·q)(P₂·q)/(2q²)]** and **H₁₆ = (α²/2)(P₁·q)(P₂·q)/q²**. Their sum is the contact term (α²/2)P₁·P₂.
+- **Built-in checks** (all pass; none uses a printed row):
+  - with two convection vertices, the same engine gives the Breit orbit–orbit kernel −e²[P₁·P₂ − (P₁·q)(P₂·q)/q²]/q²;
+  - with two tree magnetic vertices, it gives the Fermi contact term −(e²/(4d))σ₁·σ₂ = −(2πα/3)σ⃗₁·σ⃗₂δ(r) at d = 3. These two checks fix the engine's signs and normalization against textbook results;
+  - the n = 1 term of the magnetic–magnetic exchange and the n = 0 term of the spin-orbit–magnetic exchange cancel between the time orderings;
+  - every kernel is Hermitian, K(P₁, P₂, q)* = K(P₁, P₂, −q), and a real kernel odd in q fails this test;
+  - the Maxwell identity holds;
+  - the d-fits hold on a fourth dimension;
+  - E₃ has the exact Σₐ{pₐ², δ} form.
+- **Compared after the push** (`compare_d6c_output.txt`): **31 of 31 rows equal**:
+  - the printed integrands, as kernels, against ours, exactly in d = 3, 4, 5 and 6. The paper keeps an explicit d in E₁ (σ₁·σ₂/d, line 1300), E₃ (lines 1371–1373), E₄ (with δ⊥/(d − 1), lines 1401–1405) and E₇ + E₈ (lines 1458–1461), and E₁₅ (lines 1691–1693) and E₁₆ (lines 1723–1725) have none. So the O(ε) terms from d agree as well. These are 24 rows;
+  - the results H₁ (line 1311), H₄ (lines 1409–1411), H₇ + H₈ (line 1465), H₁₅ (line 1694) and H₁₆ (line 1726) at ε → 0;
+  - E₃'s {p², δ} form (lines 1376–1377);
+  - κ (line 1306).
+
+### 21c. Two blocks of eq:EH from the sum of our rows (`compare_d6d.py`)
+
+- **The α² momentum-space block** of eq:EH (lines 1750–1756) is the sum H₁ + H₄ + H₇ + H₈ + H₉ + H₁₄ + H₁₅ + H₁₆; E₃ vanishes on triplets. All of these are now ours (runs 11 and 12). In the spin part, the (P₁·q)(P₂·q)/q² terms of H₁, H₄, H₇ + H₈ and H₁₄ cancel: −1/3 − 1/12 + 1/2 − 1/12 = 0. **4 of 4 rows equal**: the spin-independent and the σ₁·σ₂ parts, each at 1/ε and at ε⁰.
+- **The δ block** of eq:EH (lines 1741, 1745–1748) is H₁₀ + H₁₁. **4 of 4 rows equal**: p₁Zδp₁ with −13/40 and −11/(30ε), and (E₀ − V − p₂²/2)Zδ with 3/20 and 11/(15ε).
+- So two of eq:EH's five blocks are now wholly ours, and this tests the bookkeeping across these rows within the paper's split. Still to derive: the [Z²/r₁⁴]_ε terms, the cross term [Zαr₁/r₁³]_ε·[αr/r³]_ε (with its σ₁·σ₂/16) and the πα³q block. These come from E₂, E₅ + E₆ and E₁₂ + E₁₃.
+
+### 21d. Status of the claims
+
+New claims P-208 (D6 part 2 with its comparison) and P-209 (the two blocks of eq:EH), at `derived`. Not checked by W5c or an expert.
+
+### 21e. Not done; next steps
+
+1. The rest of E_H:
+   - E₂, the seagull with two transverse photons. It needs the time-ordering count of the three vertices and the d-dimensional bubble integral. **A question to settle first, from my reasoning only (no code; not a claim; size not evaluated).** Both magnetic vertices of E₂ sit on the same electron and each is −(e/4)(1 + κ)σ·B, so the κ-linear part of (1 + κ)² is 2κ times the tree-level seagull term. By the same reasoning, the static-field picture gives (e²/2)⟨A(r₂)²⟩ with A ∝ (1 + κ). The printed E₂ (lines 1322–1336) has e⁴κ: one κ assignment, with the three placements of the seagull. Its expanded form (line 1347), −(e⁴/8)κ∫∫…, is κ times the tree-level (e²/2)A². If two assignments are needed, H₂ would be −πα³q/2, not the printed −πα³q/4 (line 1356), and eq:EH's −17/24 would change. Derive it in code by two methods before reading anything into this: (a) all six time orderings explicitly (three placements of the seagull, times which magnetic vertex acts first, with κ on either), the photon normalization and the large-k denominators; (b) the static-field energy as a second route. Check the tree-level part against an independent source for the mα⁶ seagull term (Pachucki 2006, if it lists it; S3b's transcription does not have it).
+   - E₅ + E₆: the vertex e²σ^{ij}E_∥^iA^j in a Coulomb field. It gives the cross term and a πα³q term by a convolution.
+   - E₁₂ = (κ/8)⟨(∇V)²⟩ and E₁₃ with χ (Jentschura et al. 2005, an external input; deriving χ is a separate low-energy amplitude).
+   - Then the whole eq:EH, where the poles must cancel against E_L and E_M (C1).
+2. Check the δH₁ vertices used here (magnetic, p²-magnetic, spin–orbit with E_⊥) on the energy shell against free Dirac spinors with the Pauli term, with the bilinears of `d6_e9_e11.py` taken to third order in the momenta. On the energy shell the photon energy is ω = E(p′) − E(p).
+3. D4 (low-energy E_L^Λ), D5 (middle-energy), D7 (the matching of E_SE's δ term); then step 5 for E_SE and the total of the four terms (the preregistered row); D10.
+
+### 21f. Mistakes and corrections in run 12
+
+All were caught before a push of the affected file; no value changed.
+- The first Hermiticity test failed for every row because the symbol κ was not declared real, so conj(κ) ≠ κ. It now substitutes a real symbol. My first negative control, i q·P₁, is in fact Hermitian; it was replaced by q·P₁ (real and odd in q), which the test rejects.
+- The engine first asserted that the power of |q| is even, which is false for the n = 1 magnetic–magnetic term (the one that cancels). Odd powers now keep a symbol |q|.
+- **The first version of `compare_d6d.py` reported one row "DIFFERENT"**: the 1/ε part of the spin-independent α² block. It had expanded the whole kernel sum in ε with SymPy's `series` after `together()`, and that dropped the −4P₁·P₂/(3ε) term, which the same function finds in H₉ alone. Expanding each scalar coefficient before it multiplies its invariant gives "equal". `d6.laurent` already does that for every per-row output of D6 parts 1, 1b and 2, so those are not affected. Rule for later scripts: expand coefficients, never a large rational sum.
+- A display label in the first comparison output read "H_7+E8"; fixed before that output was committed.
+
+Tests: `tests/test_w5_d6c.py`, 10 tests, one of them slow (the whole script re-run in a temporary directory). The fast part takes 10 s; the whole file, with the sources, 28 s (all 10 pass).
