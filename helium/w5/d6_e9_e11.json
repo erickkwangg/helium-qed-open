@@ -1,0 +1,65 @@
+{
+ "stage": "D6 part 1",
+ "units": "alpha^2 times the operator (m = 1, e^2 = 4 pi alpha); d = 3 - 2 eps; F's in alpha/pi from d1_form_factors.json; (4 pi)^eps Gamma(1 + eps) per loop",
+ "ee_kernel_over_e2": {
+  "const": "-2*F1p",
+  "q^2": "F1p/2 + F1pp + F2p/2",
+  "P1.P2": "2*F1p",
+  "sigma1^ik sigma2^jk q^i q^j": "F1p/2 + F2p/2"
+ },
+ "H9_exact": {
+  "q^2": "(6*epsilon**2 - 37*epsilon + 32)/(60*epsilon*(2*epsilon - 1))",
+  "P1.P2": "(6*epsilon**2 - 5*epsilon + 4)/(3*epsilon*(2*epsilon - 1))",
+  "sigma1.sigma2 q^2": "(2*epsilon**2 + epsilon + 4)/(12*epsilon*(2*epsilon - 3))"
+ },
+ "H9_laurent_eps1": {
+  "q^2": "-epsilon - 9/20 - 8/(15*epsilon)",
+  "P1.P2": "-4*epsilon - 1 - 4/(3*epsilon)",
+  "sigma1.sigma2 q^2": "-10*epsilon/81 - 11/108 - 1/(9*epsilon)"
+ },
+ "H10": {
+  "operator": "-2 (E0 - V - p2^2/2) Z delta^d(r_1) + p1 Z delta^d(r_1) p1 + (1<->2)",
+  "coefficient_general": "F1p + 4*F1pp + 2*F2p",
+  "coefficient_exact": "-(18*epsilon**2 + 49*epsilon - 44)/(120*epsilon*(2*epsilon - 1))",
+  "laurent_eps1": "-epsilon/2 - 13/40 - 11/(30*epsilon)"
+ },
+ "H11": {
+  "operator": "(E0 - V - p2^2/2) Z delta^d(r_1) + (1<->2)",
+  "coefficient_general": "-kappa",
+  "coefficient_exact": "(2*epsilon + 1)/(2*(2*epsilon - 1))",
+  "laurent_eps1": "-2*epsilon - 1/2"
+ },
+ "checks": {
+  "bilinears_d3": true,
+  "spin_spin_is_c_S_d3": true,
+  "c_momentum_free_d3": true,
+  "spin_independent_is_a1_q2_plus_a2_P1P2_d3": true,
+  "single_spin_terms_start_at_first_order_and_are_traceless_d3": true,
+  "isotropy_d3": true,
+  "sigma1.sigma2_triplet_d3_is_2": true,
+  "bilinears_d4": true,
+  "spin_spin_is_c_S_d4": true,
+  "c_momentum_free_d4": true,
+  "spin_independent_is_a1_q2_plus_a2_P1P2_d4": true,
+  "single_spin_terms_start_at_first_order_and_are_traceless_d4": true,
+  "isotropy_d4": true,
+  "bilinears_d5": true,
+  "spin_spin_is_c_S_d5": true,
+  "c_momentum_free_d5": true,
+  "spin_independent_is_a1_q2_plus_a2_P1P2_d5": true,
+  "single_spin_terms_start_at_first_order_and_are_traceless_d5": true,
+  "isotropy_d5": true,
+  "same_coefficients_in_d_3_4_5": true,
+  "leading_term_equals_D2_part1_F1p_ee_contact": true,
+  "D2_part1_vertex_has_F1p": true,
+  "en_q2_term_equals_D2_part2_nabla2V": true,
+  "rewrite_identity_nabla2_f2": true
+ },
+ "all_checks_pass": true,
+ "inputs": [
+  "d1_form_factors.json (exact_in_eps)",
+  "d2_static_p4.json (general)",
+  "d2_h5_se.json (vertex coefficient, for the leading-term check)"
+ ],
+ "notes": "Single-spin (fine-structure) terms dropped; sigma1.sigma2 = sigma1^ij sigma2^ij (2 on a triplet in d = 3). Exact rational functions of eps; the Laurent forms are truncated at eps^1."
+}
