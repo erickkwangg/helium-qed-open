@@ -1,0 +1,36 @@
+W5 run 6: rule PS1's Q_B and Q_C spin rows of 2^3P against PYP21 Table 3 (alpha^7 m); M3 read with them
+Ours: helium/w5/ps1_value.json (pushed before this script was run). Estimates (plain sums).
+Source lines checked: all fragments found
+
+1. Each row as its label states, against the printed row (section 2 rule; u(ref) = half the last digit)
+   row            ours         u    printed   u(ref)  ours - printed         U  ours/printed  verdict
+   3Po    -0.014495443   1.9e-03  -0.008025  5.0e-07    -0.006470443   1.9e-03        1.8063  more than 3U apart ("disagree" needs W5c and the expert)
+   3Do    -0.001033171   9.8e-05  -0.000555  5.0e-07    -0.000478171   9.8e-05        1.8616  more than 3U apart ("disagree" needs W5c and the expert)
+   1Po    -0.056559454   6.0e-04  -0.028515  5.0e-07    -0.028044454   6.0e-04        1.9835  more than 3U apart ("disagree" needs W5c and the expert)
+   1Do    -0.000198981   1.4e-05  -0.000106  5.0e-07    -0.000092981   1.5e-05        1.8772  more than 3U apart ("disagree" needs W5c and the expert)
+
+2. M3: the two readings of the printed rows, tested on each row and on their sum (section 2 rule)
+   (a) every row is printed as its label states: ours = printed;
+   (b) the rows are printed at half their labelled sums: ours = 2 x printed (u(ref) doubles).
+   3Po   (a): ours - printed = -0.006470443, U = 1.9e-03: more than 3U apart ("disagree" needs W5c and the expert)
+         (b): ours - 2 x printed = +0.001554557, U = 1.9e-03: agree
+   3Do   (a): ours - printed = -0.000478171, U = 9.8e-05: more than 3U apart ("disagree" needs W5c and the expert)
+         (b): ours - 2 x printed = +0.000076829, U = 9.9e-05: agree
+   1Po   (a): ours - printed = -0.028044454, U = 6.0e-04: more than 3U apart ("disagree" needs W5c and the expert)
+         (b): ours - 2 x printed = +0.000470546, U = 6.0e-04: agree
+   1Do   (a): ours - printed = -0.000092981, U = 1.5e-05: more than 3U apart ("disagree" needs W5c and the expert)
+         (b): ours - 2 x printed = +0.000013019, U = 1.5e-05: agree
+   sum   ours -0.072287049 (u 2.6e-03); printed sum -0.037201 (u(ref) 2.0e-06); ours/printed 1.9431
+         (a): ours - printed = -0.035086049, U = 2.6e-03: more than 3U apart ("disagree" needs W5c and the expert)
+         (b): ours - 2 x printed = +0.002114951, U = 2.6e-03: agree
+
+3. Exploratory: E_SE(2^3P) by C0's code on the printed formula and Tables 2-4, with the four printed Q_B
+   and Q_C rows replaced by ours, entered as the derived formula says (each once; the printed Q_D rows
+   twice, Q'_D = 2 Q_D; NOTES 10c, 10f). Every other input is printed, including S_HR.
+   with our rows:                              -359.255337 (u 2.6e-03 from our rows, + 3.0e-04 from the printed inputs' rounding)
+   with the printed rows, as derived:          -359.220251
+   with the printed rows all counted twice:    -359.257452
+   Table 5:                                    -359.257
+   ours - Table 5 = +0.001663, U = 3.4e-03: agree (exploratory: every other input is printed)
+
+Reading. See helium/w5/NOTES.md section 15 (written after this output). Not blind; not checked by W5c.
