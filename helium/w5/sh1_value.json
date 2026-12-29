@@ -1,0 +1,40 @@
+{
+ "rule": "SH1",
+ "value_row": [
+  10,
+  8,
+  1500
+ ],
+ "checks": {
+  "1_R3_rows": true,
+  "2_expectation_values": true,
+  "3_psi_g": true,
+  "4_cauchy_schwarz": true,
+  "5_plain_falls": true,
+  "6_noise_asymmetry": true
+ },
+ "all_checks_pass": true,
+ "S_HR": "203.051193473",
+ "u": "2.42e-01",
+ "u_parts": {
+  "omega_step_x2": "1.51e-04",
+  "order_step_x2": "1.57e-04",
+  "rounding": "2.41e-07",
+  "noise": "2.42e-01",
+  "half_asymmetry": "0.00e+00"
+ },
+ "steps": {
+  "omega_8_to_10": -7.574041799784936e-05,
+  "order_8_to_10_at_omega_6": 7.853917000488764e-05,
+  "chunk_1500_to_1000_at_omega_10": 2.4149198907252867e-07
+ },
+ "plain_at_value_row": 195.153989052295,
+ "printed_coefficients_terms_alpha7m": {
+  "E_SE_sec_term": "430.0552582",
+  "E_SE_sec_term_u": "5.1e-01",
+  "E_VP_sec_term": "-8.6177603",
+  "E_VP_sec_term_u": "1.0e-02",
+  "note": "coefficients (1/pi)(5/9 + (2/3) ln(alpha^-2/2)) and -2/(15 pi) are PYP21's (lines 333, 403), not derived here (stage D3); alpha^-1 = 137.035999084"
+ },
+ "label": "estimates (double-precision quadrature, convergence with the basis); rule SH1 applied once"
+}
