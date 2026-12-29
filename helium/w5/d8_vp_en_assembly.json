@@ -1,0 +1,16 @@
+{
+  "double_commutator_identity": true,
+  "c_L": "-13/210",
+  "H_L_en": {
+    "delta(r_1) coefficient": "26*E0*Z/105 + 26*Z**2*inv_r2/105 - 26*Z*inv_r2/105 - 13*Z*p2sq/105",
+    "p1 delta(r_1) p1 coefficient": "-13*Z/105"
+  },
+  "X_L": "-13*E0/7 - 13*Z*inv_r2/7 + 13*inv_r2/7 + 13*p2sq/14",
+  "Y_L": "13/14",
+  "X_H": "337*Z**2/105 - Z**2/(2*epsilon)",
+  "X_sec_input_as_printed": "2*E0 - 2*Z**2 + Z**2/(2*epsilon) - 2*inv_r2 + inv_r_avg",
+  "X_total": "E0/7 + 127*Z**2/105 - 13*Z*inv_r2/7 - inv_r2/7 + inv_r_avg + 13*p2sq/14",
+  "X_total_pole": "0",
+  "symbols": "inv_r2 = 1/r_2, p2sq = p_2^2, inv_r_avg = <1/r>, E0 = E_0; per electron, (1<->2) added",
+  "not_included": "the ln alpha from rescaling (Z alpha)^2/r_1^4 to atomic units; E_sec^en's other leftovers; WK"
+}
