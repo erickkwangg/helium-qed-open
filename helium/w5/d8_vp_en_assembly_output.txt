@@ -7,7 +7,7 @@ W5 stage D8 part 2b: H_L^en rewritten, and the delta-type terms of E_VP^en assem
           = [26*E0*Z/105 + 26*Z**2*inv_r2/105 - 26*Z*inv_r2/105 - 13*Z*p2sq/105] delta^3(r_1) + [-13*Z/105] p_1 delta^3(r_1) p_1 + (1<->2)
    in -(2/(15 pi)){X pi Z delta(r_1) + Y p_1 pi Z delta(r_1) p_1}: X_L = -13*E0/7 - 13*Z*inv_r2/7 + 13*inv_r2/7 + 13*p2sq/14, Y_L = 13/14
 3. E_H = E_H1 + E_H2 = -674/1575 + 1/(15*epsilon) (part 2a) -> X_H = 337*Z**2/105 - Z**2/(2*epsilon)
-4. Input, as printed (PYP21r line 2117): X_sec = 2*E0 - 2*Z**2 + Z**2/(2*epsilon) - 2*inv_r2 + inv_r_avg
+4. Input, as printed (PYP21r lines 2121-2122): X_sec = 2*E0 - 2*Z**2 + Z**2/(2*epsilon) - 2*inv_r2 + inv_r_avg
 
 Sum X_sec + X_L + X_H = E0/7 + 127*Z**2/105 - 13*Z*inv_r2/7 - inv_r2/7 + inv_r_avg + 13*p2sq/14
    its 1/eps part: 0

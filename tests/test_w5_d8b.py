@@ -1,6 +1,7 @@
 """Tests of W5 run 8: stage D8 part 2a, the high-energy electron-nucleus vacuum polarization in d dimensions
-(helium/w5/d8_vp_highenergy.py), and stage D7 part 2a, the hydrogenic nS expectation values of the
-first-order operators (helium/w5/d7_hydrogen_ops.py), with their comparisons (compare_d8b.py, compare_d7b.py)."""
+(helium/w5/d8_vp_highenergy.py); stage D7 part 2a, the hydrogenic nS expectation values of the first-order
+operators (helium/w5/d7_hydrogen_ops.py); and stage D8 part 2b, H_L^en rewritten and the delta terms of E_VP^en
+assembled (helium/w5/d8_vp_en_assembly.py); with their comparisons (compare_d8b.py, compare_d7b.py, compare_d8c.py)."""
 
 import json
 import os
@@ -18,6 +19,7 @@ W5 = ROOT / "helium" / "w5"
 sys.path.insert(0, str(W5))
 
 import d7_hydrogen_ops as d7b  # noqa: E402
+import d8_vp_en_assembly as d8c  # noqa: E402
 import d8_vp_highenergy as d8b  # noqa: E402
 
 
@@ -132,9 +134,40 @@ def test_comparison_d7b_is_reproduced():
     assert "28 of 28 rows equal." in res.stdout
 
 
+# ---------------------------------------------------------------------------------------------- D8 part 2b
+
+def test_committed_values_d8c():
+    res = json.loads((W5 / "d8_vp_en_assembly.json").read_text())
+    assert res["c_L"] == "-13/210"
+    assert res["Y_L"] == "13/14"
+    assert res["X_total_pole"] == "0"
+    assert "127*Z**2/105" in res["X_total"]
+
+
+def test_double_commutator_identity():
+    assert d8c.double_commutator_check()
+
+
+def test_d8c_script_reproduces_the_committed_json(tmp_path):
+    for name in ("d8_vp_en_assembly.py", "d8_vp_lowenergy.json", "d8_vp_highenergy.json"):
+        shutil.copy(W5 / name, tmp_path)
+    subprocess.run([sys.executable, str(tmp_path / "d8_vp_en_assembly.py")], capture_output=True, text=True, check=True)
+    assert json.loads((tmp_path / "d8_vp_en_assembly.json").read_text()) == json.loads((W5 / "d8_vp_en_assembly.json").read_text())
+
+
+def test_comparison_d8c_is_reproduced():
+    res = subprocess.run([sys.executable, str(W5 / "compare_d8c.py")], capture_output=True, text=True, check=True)
+    committed = (W5 / "compare_d8c_output.txt").read_text().splitlines()
+    produced = res.stdout.splitlines()
+    assert [x for x in committed if not x.startswith("Source lines")] == [x for x in produced if not x.startswith("Source lines")]
+    assert "7 of 7 rows equal." in res.stdout
+
+
 @pytest.mark.skipif(not os.environ.get("W5_SOURCES"), reason="W5_SOURCES (the LaTeX sources) not set")
 def test_cited_source_lines():
     import compare_d7b
     import compare_d8b
+    import compare_d8c
     assert compare_d8b.check_sources(os.environ["W5_SOURCES"]) == []
     assert compare_d7b.check_sources(os.environ["W5_SOURCES"]) == []
+    assert compare_d8c.check_sources(os.environ["W5_SOURCES"]) == []

@@ -1,0 +1,19 @@
+W5 stage D8 part 2b: H_L^en and the delta terms of E_VP^en, ours against PYP21r (arXiv:2012.00503v2)
+Ours: helium/w5/d8_vp_en_assembly.json (pushed in 2804753 before this script existed; its cited input line
+was corrected from 2117 to 2121-2122 in the commit of this script, no value changed).
+Source lines checked: all fragments found
+
+  row (PYP21r line)                                         ours - printed   result
+  H_L^en, delta(r_1) term (2099)                            0                equal
+  H_L^en, p_1 delta(r_1) p_1 term (2100)                    0                equal
+  input: E_sec^en delta coefficient (2121-2122)             0                equal
+  E_Ue^en delta coefficient (2187-2188), without ln alpha   0                equal
+    its 1/eps part                                          0                equal
+  E_Ue^en p_1 pi Z delta p_1 (2192)                         0                equal
+  VP:total delta coefficient (2288-2289), without ln alpha  0                equal
+
+7 of 7 rows equal.
+Not compared: the ln alpha term (-2 Z^2 ln alpha in line 2188, Z^2 ln alpha^-2 in line 2289), which the
+assembly does not include, and E_sec^en's input (row 3 checks only that it is transcribed as printed).
+So rows 4, 5 and 7 test our H_L^en (part 1's coefficient, part 2b's rewriting) and E_H (part 2a) in
+combination with that printed input; they do not test the input itself.

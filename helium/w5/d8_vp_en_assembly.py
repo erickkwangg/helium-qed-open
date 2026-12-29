@@ -14,7 +14,7 @@ Exact (SymPy). What is ours and what is not:
         - E_H = E_H1 + E_H2 = (-2/7 - 32/225 + 1/(15 eps)) alpha^4 <Z^3 delta^d(r_a)>: stage D8 part 2a
           (d8_vp_highenergy.json).
   input - the delta coefficient of the first-order leftovers of E_sec^en, taken AS PRINTED (PYP21r
-          line 2117): (2 E_0 - 2/r_2 + <1/r> + Z^2/(2 eps) - 2 Z^2), in E_sec^en = -(2/(15 pi)){ ...
+          lines 2121-2122): (2 E_0 - 2/r_2 + <1/r> + Z^2/(2 eps) - 2 Z^2), in E_sec^en = -(2/(15 pi)){ ...
           pi Z delta^3(r_1) ... }. Its d-dimensional derivation (the Z^2/(2 eps) - 2 Z^2, from the
           singular operators X_2 and X_3) is not done; it is the part of E_VP^en that is not ours yet.
 
@@ -102,7 +102,7 @@ def main():
     log(f"3. E_H = E_H1 + E_H2 = {EH} (part 2a) -> X_H = {X_H}")
     # E_sec^en's leftover delta coefficient, as printed (input)
     X_sec_printed = 2 * E0 - 2 * inv_r2 + inv_r_avg + Z ** 2 / (2 * eps) - 2 * Z ** 2
-    log(f"4. Input, as printed (PYP21r line 2117): X_sec = {X_sec_printed}")
+    log(f"4. Input, as printed (PYP21r lines 2121-2122): X_sec = {X_sec_printed}")
     X_tot = sp.expand(X_sec_printed + X_L + X_H)
     log("")
     log(f"Sum X_sec + X_L + X_H = {X_tot}")
