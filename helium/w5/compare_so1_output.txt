@@ -1,0 +1,32 @@
+W5 run 2: rule SO1's spin rows of 2^3S against PYP21 Table 2 (alpha^7 m); M3 read with them
+Ours: helium/w5/so1_value.json (pushed before this script was run). Estimates.
+Source lines checked: all fragments found
+
+1. Each row as its label states, against the printed row (section 2 rule; u(ref) = half the last digit)
+   row                ours         u    printed   u(ref)  ours - printed         U  verdict           ours/printed
+   3Pe row    -0.007736863   1.4e-07  -0.003868  5.0e-07    -0.003868863   6.4e-07  disagree (needs W5c and the expert before it is called that) 2.0002
+   1Pe row    -0.000389571   4.8e-08  -0.000195  5.0e-07    -0.000194571   5.5e-07  disagree (needs W5c and the expert before it is called that) 1.9978
+   3De row    -0.001224717   8.0e-08  -0.001225  5.0e-07    +0.000000283   5.8e-07  agree             0.9998
+
+2. M3: the two readings of the printed rows, tested on each row (section 2 rule)
+   (a) every row is printed as its label states: ours = printed;
+   (b) the Q_B and Q_C rows are printed at half their labelled sums (the 3D^e row as labelled):
+       ours = 2 x printed for 3P^e and 1P^e, ours = printed for 3D^e. Under (b), u(ref) doubles.
+   3Pe row  (a): ours - printed = -0.003868863, U = 6.4e-07: disagree (needs W5c and the expert before it is called that)
+            (b): ours - 2 x printed = -0.000000863, U = 1.1e-06: agree
+   1Pe row  (a): ours - printed = -0.000194571, U = 5.5e-07: disagree (needs W5c and the expert before it is called that)
+            (b): ours - 2 x printed = +0.000000429, U = 1.0e-06: agree
+   3De row  (a): ours - printed = +0.000000283, U = 5.8e-07: agree
+            (b): ours - 1 x printed = +0.000000283, U = 5.8e-07: agree
+
+3. Exploratory: E_SE(2^3S) by C0's code on the printed formula and Tables 2-4, with the three printed spin
+   rows replaced by ours and entered as the derived formula says (3P^e + 1P^e + 2 x 3D^e; NOTES 10c, 10f):
+   with our rows:                          -379.060971 (u 3.5e-07 from our rows, + 3.0e-04 from the printed inputs' rounding)
+   with the printed rows, as derived:      -379.056908
+   with the printed rows all counted twice: -379.060971
+   Table 5:                                -379.061
+   ours - Table 5 = +0.000029, U = 8.0e-04: agree (exploratory: every other input is printed)
+
+   The Q_B and Q_C rows of ours add up to -0.008126 alpha^7 m; the printed ones to -0.004063.
+
+Reading. See helium/w5/NOTES.md section 11 (written after this output). Not blind; not checked by W5c.
