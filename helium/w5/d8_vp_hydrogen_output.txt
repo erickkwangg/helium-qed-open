@@ -1,0 +1,16 @@
+W5 stage D8 part 2c: the hydrogen-like limit of E_Ue^en (Uehling, electron-nucleus) from our own operators (exact)
+Nothing here is compared with a printed or known value; compare_d8d.py does that after this output is pushed.
+
+Prefactor of [S_HR + X1 + leftover]: -2/(15*pi)  (D3 part 1)
+One-electron leftover (D3 part 2b): X1 = -4*E0*E4; {'pi Z delta(r)': 2*E0, '[Z^2/r^4]': -1/4, 'E0^2 Z/r': 1, 'E0 Z^2/r^2': 1, 'p Z^2/r^2 p': 1/2}
+[Z^2/r^4]_eps = Z^2/r^4 (cutoff) + (8*log(alpha) + 8 - 2/epsilon) Z^2 pi Z delta  (D3 part 2a, two loop factors)
+H_L^en, one electron (D8 part 2b): X_L = -13*E0/7, Y_L = 13/14 times <p pi Z delta^d p> = 0 (D7 part 2a)
+E_H^en (D8 part 2a): (-674/1575 + 1/(15*epsilon)) alpha^4 <Z^3 delta(r)> = pref x X_H <pi Z delta>, X_H = 337*Z**2/105 - Z**2/(2*epsilon)
+
+1s: pole 0; ln Z and ln alpha in the combination ln(Z alpha): True; V61 = -2/15; V60 = -1289/1575 + 4*log(2)/15 = -0.633573450263380
+2s: pole 0; ln Z and ln alpha in the combination ln(Z alpha): True; V61 = -2/15; V60 = -743/900 = -0.825555555555556
+3s: pole 0; ln Z and ln alpha in the combination ln(Z alpha): True; V61 = -2/15; V60 = -1139/1575 - 4*log(3)/15 + 4*log(2)/15 = -0.831298632003447
+4s: pole 0; ln Z and ln alpha in the combination ln(Z alpha): True; V61 = -2/15; V60 = -5363/8400 - 4*log(2)/15 = -0.823291629101700
+5s: pole 0; ln Z and ln alpha in the combination ln(Z alpha): True; V61 = -2/15; V60 = -214/375 - 4*log(5)/15 + 4*log(2)/15 = -0.815010861833108
+
+E_Ue^en(nS) = alpha (Z alpha)^6/(pi n^3) m [V61 ln((Z alpha)^-2) + V60(nS)] (infinite nuclear mass).
