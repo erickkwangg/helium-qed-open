@@ -8142,5 +8142,6 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Not tested: the terms with magnetic fields, the spin, E² and the constant χ.
   - New claim P-205 (derived). Not blind. Not checked by W5c or an expert.
   - Tests: `tests/test_w5_d1.py`, 14 of 14 pass with the sources (49 s, beside a second fast-set run).
+  - The fast set again, after D1 and D2 part 1 existed (13:00 to 13:16, with `tests/test_w5_d1.py` added to each of the four parts): 2,546 passed, 21 skipped, none failed.
 - Next: unchanged (NOTES 19f and 19h).
 - Status: in progress
