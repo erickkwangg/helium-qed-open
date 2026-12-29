@@ -1,0 +1,17 @@
+{
+  "uehling_moments": [
+    "1/15",
+    "1/140",
+    "1/945"
+  ],
+  "ee_leading_delta_coefficient_alpha2": "4/15",
+  "ee_pdp_coefficient_alpha2_total": "26/63",
+  "ee_pdp_coefficient_parts": {
+    "m1 (Darwin, current-current, spin-spin of the leading moment)": "16/45",
+    "m2 (the q^4 moment, -|q|^2 term)": "2/35"
+  },
+  "en_leading_kernel_alpha2": "-4*Z/15",
+  "en_q2_kernel_coefficient_alpha2": "13*Z/210",
+  "en_operator": "-(13*Z/210) alpha^2 nabla^2 delta^3(r_a), per electron",
+  "notes": "Exact. Triplet centroid; d = 3 (these terms carry no 1/epsilon). Units: alpha^2 times the operator, m = 1."
+}

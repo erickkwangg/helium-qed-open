@@ -1,0 +1,31 @@
+W5 stage D8, part 1: low-energy alpha^7 m vacuum-polarization operators (derived; no printed helium coefficient used)
+python 3.12.16, sympy 1.14.0
+
+1. Uehling moments m_n = int_4^oo dt u(t)/t^(n+1):
+   m1 = 1/15, m2 = 1/140, m3 = 1/945
+   so omega(t)/t = (alpha/pi)(m1 + m2 t + m3 t^2 + ...).
+
+2. Electron-electron, leading order (eta^0), triplet spin average, / alpha^2:
+   kernel = 4/15  (a constant kernel c is c delta^3(r) in coordinate space)
+   expected from the moment alone, once: e^2 alpha m1/pi / alpha^2 = 4 m1 = 4/15
+   check passed: the leading term is (4/15) alpha^2 delta^3(r), counted once.
+
+   order eta^1 (triplet average): 0
+3. Electron-electron, second order in the momenta, triplet centroid:
+   from m1 (Darwin, current-current, spin-spin of the leading moment): 16/45 <p delta^3(r) p>
+   from m2 (the q^4 moment, -|q|^2 term): 2/35 <p delta^3(r) p>
+   total: H_VP^ee = 26/63 alpha^2 <p delta^3(r) p>   [= 26/63 = 0.412698412698]
+
+4. Cross-check of the triplet reduction (a second route on the same kernel):
+   spin-independent part + (1/3) trace of the spin-spin part, then the bilinear rule: 26/63
+   the kernel equals 4 m1 (-q^2/4 - P1.P2 - (1/6) s1.s2 q^2) - 4 m2 q^2 with s1.s2 -> 1: True
+   with PYP21r's substitutions on that form: 26/63 <p delta p>; equal: True
+
+5. Electron-nucleus (static point nucleus), spin-averaged, / alpha^2 (check of the method):
+   leading kernel: -4*Z/15   (= -4 Z m1: delta V^(1) = -(4/15) Z alpha^2 delta^3(r_a))
+   second-order kernel: 13*Z*pfx**2/210 - 13*Z*pfx*px/105 + 13*Z*pfy**2/210 - 13*Z*pfy*py/105 + 13*Z*pfz**2/210 - 13*Z*pfz*pz/105 + 13*Z*px**2/210 + 13*Z*py**2/210 + 13*Z*pz**2/210
+   = (13*Z/210) |q|^2, i.e. the operator -(13*Z/210) alpha^2 nabla^2 delta^3(r_a) (since |q|^2 <-> -nabla^2 on a local kernel)
+   split: Darwin term of the leading moment +Z/30 |q|^2, q^4 moment +Z/35 |q|^2
+   (the spin-orbit term of J^0 averages to zero over spin and is not kept)
+
+runtime 50.6 s
