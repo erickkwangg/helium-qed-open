@@ -1,0 +1,40 @@
+{
+ "rule": "SH2",
+ "value_row": [
+  12,
+  8,
+  250
+ ],
+ "checks": {
+  "1_R3_ld_rows": true,
+  "2_expectation_values": true,
+  "3_psi_g": true,
+  "4_cauchy_schwarz": true,
+  "5_plain_falls": true,
+  "6_noise_asymmetry_rounding": true
+ },
+ "all_checks_pass": true,
+ "S_HR": "203.051122898",
+ "u": "4.88e-04",
+ "u_parts": {
+  "omega_step_x2": "1.41e-04",
+  "order_step_x2": "1.57e-04",
+  "rounding": "3.00e-10",
+  "noise": "1.90e-04",
+  "half_asymmetry": "0.00e+00"
+ },
+ "steps": {
+  "omega_10_to_12": -7.037168799683968e-05,
+  "order_8_to_10_at_omega_10": 7.853481901065607e-05,
+  "chunk_250_to_150_at_omega_12": 2.999911430379143e-10
+ },
+ "plain_at_value_row": 196.611977584132,
+ "printed_coefficients_terms_alpha7m": {
+  "E_SE_sec_term": "430.0551087",
+  "E_SE_sec_term_u": "1.0e-03",
+  "E_VP_sec_term": "-8.6177573",
+  "E_VP_sec_term_u": "2.1e-05",
+  "note": "coefficients are PYP21's (lines 333, 402-403), not derived here (stage D3)"
+ },
+ "label": "estimates (long-double basis sums, convergence with the basis); rule SH2 applied once; not blind"
+}

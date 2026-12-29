@@ -1,0 +1,17 @@
+W5 run 3: S_HR of 2^3S by rule SH2 (helium/w5/sh2_shr_ld.py); estimates; not blind; no comparison here
+check 1, E'_A transformed from this code minus R3's stored long-double rows: (10, 8, 250): +0.00e+00, (12, 8, 250): +2.80e-11
+check 2, <H_R'>/(2 Z Q1) - 1 and <H_R> - E4: (12, 8, 250): -1.40e-10, +4.75e-08; (12, 8, 150): -1.40e-10, +4.75e-08; (10, 8, 250): -1.40e-10, +1.55e-08; (10, 10, 250): +1.76e-13, -2.93e-09
+check 3, <psi|g>: (12, 8, 250): +1.1e-08, (12, 8, 150): +1.1e-08, (10, 8, 250): +1.1e-08, (10, 10, 250): +1.8e-11
+check 4, Cauchy-Schwarz ratios: (12, 8, 250) plain 0.913322904; (12, 8, 150) plain 0.913322904; (10, 8, 250) plain 0.914077519; (10, 10, 250) plain 0.914077354; (12, 8, 250) transformed 0.910391173
+check 5, plain <f|G'|f>, <f'|G'|f'> at Omega 10 and 12: -16.203564, -2571.350660; -16.385830, -2583.016272
+check 6, noise term 1.90e-04, half asymmetry 0.00e+00 (each below 1 % of |value|), rounding term 3.00e-10 (at most 1e-06)
+checks: 1_R3_ld_rows pass, 2_expectation_values pass, 3_psi_g pass, 4_cauchy_schwarz pass, 5_plain_falls pass, 6_noise_asymmetry_rounding pass
+
+rows (Omega, order, chunk), long double: S_HR transformed, plain; E'_A transformed
+  (12, 8, 250): 203.051122898, 196.611977584; -17.189740996
+  (12, 8, 150): 203.051122898, 196.611977470; -17.189740995
+  (10, 8, 250): 203.051193270, 195.153993986; -17.189725013
+  (10, 10, 250): 203.051271805, 195.154119131; -17.189736431
+
+S_HR(2^3S) = 203.051122898, u = 4.88e-04 (rule SH2; estimate; not blind)
+  u parts: omega_step_x2 1.41e-04, order_step_x2 1.57e-04, rounding 3.00e-10, noise 1.90e-04, half_asymmetry 0.00e+00
