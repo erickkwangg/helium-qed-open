@@ -1,5 +1,6 @@
 """Tests of W5 run 10, stage D1: the one-loop form factors F1, F2 to q^4 with their 1/eps and O(eps) terms
-(helium/w5/d1_form_factors.py), and their comparison with PYP21r Appendix A (helium/w5/compare_d1.py)."""
+(helium/w5/d1_form_factors.py), and their comparison with PYP21r Appendix A (helium/w5/compare_d1.py); and stage D2
+part 1, the spin-independent alpha^5 self-energy operator in d dimensions (helium/w5/d2_h5_se.py, compare_d2.py)."""
 
 import json
 import os
@@ -16,7 +17,9 @@ W5 = ROOT / "helium" / "w5"
 sys.path.insert(0, str(W5))
 
 import compare_d1  # noqa: E402
+import compare_d2  # noqa: E402
 import d1_form_factors as d1  # noqa: E402
+import d2_h5_se as d2  # noqa: E402
 
 eps = d1.eps
 
@@ -86,6 +89,45 @@ def test_comparison_reproduced():
         assert sp.simplify(o - printed) == 0
 
 
+def test_static_vertex_reduction():
+    """Spin-averaged ubar' Gamma^0 u in the Breit frame: 1 - |q|^2 (1/8 + F1'(0) + kappa/4) + O(|q|^4)."""
+    ser, qq, F1, F2 = d2.spin_independent_vertex((0, 1, 1))
+    F1p, kap = sp.symbols("F1p kappa")
+    full = sp.expand(sp.series(sp.expand(ser.subs({F1: 1 - F1p * qq**2, F2: kap})), qq, 0, 3).removeO())
+    assert sp.simplify(full.coeff(qq, 0) - 1) == 0
+    assert sp.simplify(full.coeff(qq, 2) + sp.Rational(1, 8) + F1p + kap / 4) == 0
+
+
+def test_d2_committed_and_rederived(tmp_path):
+    res = json.loads((W5 / "d2_h5_se.json").read_text())
+    assert res["all_checks_pass"] is True and all(res["checks"].values())
+    assert res["E_H0_spin_independent_exact"] == "-1/(6*epsilon)"
+    for name in ("d2_h5_se.py",):
+        shutil.copy(W5 / name, tmp_path / name)
+    for name in ("d1_form_factors.json", "d3_second_order.json"):
+        shutil.copy(W5 / name, tmp_path / name)
+    subprocess.run([sys.executable, "-I", str(tmp_path / "d2_h5_se.py")], check=True, capture_output=True)
+    assert json.loads((tmp_path / "d2_h5_se.json").read_text()) == res
+
+
+def test_d2_sensitive_to_the_form_factors(tmp_path):
+    """A wrong O(eps) term in F2(0) leaves an O(eps) remainder in E_H0's coefficient: the exact -1/(6 eps) is a test."""
+    shutil.copy(W5 / "d2_h5_se.py", tmp_path / "d2_h5_se.py")
+    shutil.copy(W5 / "d3_second_order.json", tmp_path / "d3_second_order.json")
+    d1j = json.loads((W5 / "d1_form_factors.json").read_text())
+    d1j["exact_in_eps"]["F2"]["Q^0"] = "1/2"  # drop F2(0)'s eps dependence
+    (tmp_path / "d1_form_factors.json").write_text(json.dumps(d1j))
+    subprocess.run([sys.executable, "-I", str(tmp_path / "d2_h5_se.py")], capture_output=True)
+    res = json.loads((tmp_path / "d2_h5_se.json").read_text())
+    assert res["E_H0_spin_independent_exact"] != "-1/(6*epsilon)"
+
+
+def test_d2_comparison_reproduced():
+    stored = json.loads((W5 / "compare_d2.json").read_text())
+    assert stored["n_equal"] == stored["n_rows"] == 4
+
+
 @pytest.mark.skipif(not os.environ.get("W5_SOURCES"), reason="W5_SOURCES (the LaTeX sources) not set")
 def test_cited_source_lines():
     assert compare_d1.check_sources(os.environ["W5_SOURCES"]) == []
+    assert compare_d2.check_sources(os.environ["W5_SOURCES"]) == []
