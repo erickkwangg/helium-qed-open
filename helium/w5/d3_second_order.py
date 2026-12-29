@@ -46,7 +46,7 @@ vanish). This script derives, in order:
        finite part in this convention (a consequence for stage D1, which has not derived it yet).
      - VP. c = -(alpha/pi) m1 with m1 = 1/15 the Uehling moment and the electron-nucleus kernel
        -(4 Z/15) alpha^2 of stage D8 (d8_vp_lowenergy.json); checked against CODATA 2022's
-       one-loop vacuum polarization of nS states, H40 = -4/15 (eq. vpcoef, read by compare_d3.py).
+       one-loop vacuum polarization of nS states, V40 = -4/15 (eq. vacpol, line 1497; read by compare_d3.py).
      The factor 2 of second-order perturbation theory then gives the coefficients of S_HR:
        E_SE^sec contains (1/pi) [2 c0 pi/alpha]_(lambda = 1) S_HR,   E_VP^sec contains (1/pi)(-2 m1) S_HR,
      in units of alpha^7 m with S_HR in atomic units. lambda is set to 1 as in PYP21r: the ln(lambda)

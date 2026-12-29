@@ -8015,3 +8015,27 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper, web page or file asked me to act outside the rules.
 - Next: step 3 now has all of W5's second-order rows for both states. Next comes the derivation itself: D3 (the two coefficients that carry S_HR into E_SE and E_VP), D8 part 2, then D0–D7 and D10, and step 4's argument as code. W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-29 10:26 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 7)
+- Did:
+  - CI's last run on main passed, so I went straight to the task.
+  - Derived, in SymPy, the step that turns the paper's second-order sums into the largest row S_HR (stage D3, part 1). This step supplies the two factors that carry S_HR into E_SE and E_VP. Runs 3 to 5 computed S_HR itself but used the paper's factors.
+  - Checked the same step in the one-electron (hydrogen-like) limit (stage D7, parts 1 and 1b): S_HR exactly for the 1s to 4s states.
+  - Each derivation was pushed before a separate script compared it with the papers.
+- Found:
+  - **The two factors are now ours, and they equal the printed ones**: (1/π)(5/9 + (2/3) ln(α⁻²/2)) in E_SE and −2/(15π) in E_VP. All 14 compared expressions are equal, including the operators H_R and H_R′ and the identities that make the sum finite. So the S_HR parts of E_SE and E_VP from runs 3 to 5 stand unchanged.
+  - How the E_SE factor was fixed: by matching to the known hydrogen self-energy (CODATA 2022). A second route through the d-dimensional photon integral gives the same value. The energy unit of the Bethe logarithm, on which a ln 2 depends, is confirmed by this project's own hydrogen value (R3).
+  - **The one-electron S_HR** comes out exactly 3Z⁶ for 1s, 27Z⁶/64 for 2s, 85Z⁶/729 for 3s and 191Z⁶/4096 for 4s. These four values fix all four constants of the paper's hydrogen formula, and all four equal the printed ones. This hydrogen value is what the paper uses to fix one coefficient of E_SE.
+  - These checks find no error. They are not blind: I had read every printed expression, and I had worked out the printed hydrogen formula for n = 1 to 3 before or during the derivation (not for n = 4).
+  - Not done: the d-dimensional part of the step (it needs the one-loop form factors, stage D1), the first-order terms of E_SE and E_VP, and step 4's argument as code. Not checked yet by the blind checker W5c or an expert. New claims P-192 and P-193 (derived).
+  - **Mistakes**, all caught before a push, except one naming slip in a pushed docstring:
+    - The pushed docstring named a CODATA constant wrongly ("H40", not V₄₀); corrected.
+    - Three cited line numbers were off; the script's source check caught them.
+    - A helper dropped a factor, so ⟨H_R⟩ came out 0; fixed before the push.
+  - **Tests:**
+    - The fast set, in four parallel parts: 2,466 passed, 13 skipped, none failed (started at 09:58, before the D7 tests existed).
+    - The new test file `tests/test_w5_d3.py` in full, with the sources: 12 passed (124 s); its fast part takes about 19 s.
+  - **Spend** before this run: W5's runs 1 to 6, $68.17. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next: D3 part 2 with stage D1 (the form factors in d dimensions), D8 part 2 (E_VP's first-order terms), the rest of D7, and step 4's argument as code (NOTES 16e). W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress
