@@ -1,0 +1,31 @@
+{
+ "stage": "step 4 (E_rad2, E_rad3)",
+ "per_electron_coefficient": {
+  "rad2": "B50*Z**2/pi",
+  "rad3": "C40*Z/pi**2"
+ },
+ "helium_operator": {
+  "rad2": "B50*Q1*Z**2/(2*pi**2)",
+  "rad3": "C40*Q1*Z/(2*pi**3)"
+ },
+ "He+_1s": {
+  "rad2": "32*B50/pi**2",
+  "rad3": "16*C40/pi**3"
+ },
+ "ee_power_counting": {
+  "2": [
+   [
+    1,
+    0
+   ]
+  ],
+  "3": [
+   [
+    0,
+    0
+   ]
+  ]
+ },
+ "ee_terms_on_triplets": "0 (only delta^3(r) times regular functions at this order; psi(r, r) = 0)",
+ "units": "alpha^7 m, atomic units; Q1 = 4 pi <delta^3(r1)>; B50, C40 the hydrogenic constants (C8)"
+}

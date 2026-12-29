@@ -1,0 +1,11 @@
+W5 step 4: the operator forms of E_rad2 and E_rad3 (exact, SymPy)
+Nothing here is compared with a printed formula; compare_d11.py does that after this output is pushed.
+
+1. rad2: hydrogenic nS term B50*Z**5/pi**2/n^3 = c <delta^3(r)>, one c for n = 1..6: c = B50*Z**2/pi
+1. rad3: hydrogenic nS term C40*Z**4/pi**3/n^3 = c <delta^3(r)>, one c for n = 1..6: c = C40*Z/pi**2
+   l = 1: R_n1(0) = 0 for n = 2..6 (all zero: True), so the contact operator gives nothing for a p electron, as the S-state terms require
+2. rad2, helium: sum_a c <delta^3(r_a)> = B50*Q1*Z**2/(2*pi**2)  (Q1 = 4 pi <delta^3(r1)>)
+2. rad3, helium: sum_a c <delta^3(r_a)> = C40*Q1*Z/(2*pi**3)  (Q1 = 4 pi <delta^3(r1)>)
+   He+ (1s, Z = 2): E_rad2 = 32*B50/pi**2, E_rad3 = 16*C40/pi**3 (alpha^7 m)
+3. electron-electron operators at alpha^7 m, (k extra exchanges, j derivative pairs): two loops [(1, 0)], three loops [(0, 0)]; derivative pairs needed: [0]
+   a spatial function odd under 1 <-> 2 at r1 = r2: 0, so <delta^3(r) F> = 0 for F regular at r = 0
