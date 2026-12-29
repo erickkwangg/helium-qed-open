@@ -1,0 +1,17 @@
+W5 run 6: rule PS1, the Q_B and Q_C spin rows of PYP21 Table 3 for 2^3P (plain sums; estimates)
+rows (alpha^7 m, each as its label states, with the derived prefactor (f/pi)):
+  Omega 6 (N 168), Omega_D 4 (N 105), order 8: 3Po -0.013581929, 3Do -0.000964830, 1Po -0.056297858, 1Do -0.000189244  (790 s)
+  Omega 8 (N 330), Omega_D 6 (N 252), order 8: 3Po -0.014140143, 3Do -0.001008678, 1Po -0.056456779, 1Do -0.000195434  (242 s)
+  Omega 10 (N 572), Omega_D 8 (N 495), order 8: 3Po -0.014495443, 3Do -0.001033171, 1Po -0.056559454, 1Do -0.000198981  (712 s)
+  Omega 6 (N 168), Omega_D 4 (N 105), order 10: 3Po -0.013581929, 3Do -0.000964830, 1Po -0.056297858, 1Do -0.000189244  (160 s)
+checks: 1_quadrature_norm pass, 2_hermiticity pass, 3_cauchy_schwarz pass, 4_negative_diagonals pass, 5_noise_and_asymmetry_small pass
+  3Po: value -0.014495443, u 1.89e-03
+      steps D8 -5.582e-04, D10 -3.553e-04; basis term 1.89e-03 (2|D10| 7.11e-04, 4|D10| 1.42e-03, power tail 1.89e-03 at p = 0.77); order 4.12e-11; noise 8.1e-09; half asymmetry 0.0e+00
+  3Do: value -0.001033171, u 9.80e-05
+      steps D8 -4.385e-05, D10 -2.449e-05; basis term 9.80e-05 (2|D10| 4.90e-05, 4|D10| 9.80e-05, power tail 7.43e-05 at p = 1.28); order 3.46e-12; noise 3.3e-11; half asymmetry 0.0e+00
+  1Po: value -0.056559454, u 5.95e-04
+      steps D8 -1.589e-04, D10 -1.027e-04; basis term 5.95e-04 (2|D10| 2.05e-04, 4|D10| 4.11e-04, power tail 5.95e-04 at p = 0.71); order 4.77e-10; noise 3.8e-10; half asymmetry 0.0e+00
+  1Do: value -0.000198981, u 1.42e-05
+      steps D8 -6.190e-06, D10 -3.548e-06; basis term 1.42e-05 (2|D10| 7.10e-06, 4|D10| 1.42e-05, power tail 1.18e-05 at p = 1.18); order 3.11e-13; noise 2.5e-13; half asymmetry 0.0e+00
+  sum of the four rows (the Q_B and Q_C part of E_SE^sec by the derived formula): -0.072287049, u 2.60e-03
+Every number here is an estimate. Not compared with any printed value here (compare_ps1.py does that, after the push).
