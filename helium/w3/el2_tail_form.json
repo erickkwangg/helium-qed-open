@@ -1,0 +1,61 @@
+{
+ "label": "W3b run 3, exploratory (D-007); derived coefficients, evaluated with our own Q_3 and Q_6T",
+ "checks": {
+  "[H, d] psi = -(dV) psi": true,
+  "(1/2)[V, d lap] psi in three terms": true,
+  "K = 2 delta/r - dd r": true,
+  "r (a.r)/r^3 = (delta/r - dd r) a": true,
+  "(a.r)/r^3 = -a.grad(1/r)": true,
+  "tr K = 4/r": true,
+  "K transverse": true,
+  "cusp: (-lap + 1/r)[(a.r)(1 + r/4)] = (a.r)/4": true,
+  "K_direct: X f - lead has no part of degree -3": true,
+  "K_direct: lead is of degree -3 and not zero": true,
+  "p3_cross: X f - lead has no part of degree -3": true,
+  "p3_cross: lead is of degree -3 and not zero": true,
+  "X g - r (a.r)/r^3 has no part of degree -1": true,
+  "p3_cross: the commutator route gives the same leading form": true
+ },
+ "base_transforms": {
+  "F[1/r] q^2/(4 pi)": "1",
+  "F[r] q^4/(-8 pi)": "1"
+ },
+ "q_integrals": {
+  "K_direct, one pairing, per |a|^2": "8*pi/3",
+  "p3_cross, one pairing, per |a|^2": "4*pi/3",
+  "K_all, one nucleus-electron pair, per Z^2 psi0^2 tr M": "-2*sqrt(2)*pi/3"
+ },
+ "E": {
+  "K_direct": "-4*Q6T/3",
+  "p3_cross": "-2*Q6T/3",
+  "K_all": "4*sqrt(2)*Q3*Z**2/3"
+ },
+ "numbers": {
+  "23S": {
+   "inputs": {
+    "omega": 18,
+    "N": 1945,
+    "Q3": 4.648724406680198,
+    "Q6T": 0.028099074954980492
+   },
+   "E": {
+    "K_direct": -0.03746543327330732,
+    "p3_cross": -0.01873271663665366,
+    "K_all": 35.062875219530426
+   }
+  },
+  "23P": {
+   "inputs": {
+    "omega": 18,
+    "N": 2660,
+    "Q3": 4.34976620818279,
+    "Q6T": 0.0775252322651027
+   },
+   "E": {
+    "K_direct": -0.10336697635347027,
+    "p3_cross": -0.05168348817673513,
+    "K_all": 32.80799127874289
+   }
+  }
+ }
+}
