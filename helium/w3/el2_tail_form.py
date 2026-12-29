@@ -585,6 +585,45 @@ def apply(args):
 
 
 
+def logreading(args):
+    """ADDED AFTER RULE FK2 WAS APPLIED (a reading; it forms no value and changes no rule). The coefficient C' of
+    ln k/k in S - D, which rule FK2 fits from two k, is read off the one-electron analog (el2_tail_hydrogen.py: gamma
+    from its last free fit; C' = -E gamma/2 under the map to two electrons, IF the logarithm comes from the
+    coalescence alone). est3 = rule FK2's est2 with that C' in the remainder, and D' = G(k) - C' ln k at K/3 and K,
+    which would be one number if nothing beyond (C' ln k + D')/k mattered there."""
+    import math
+    kd, fk, _, _ = _mods()
+    num = numbers("23S")[0]
+    analog = json.loads((HERE / "el2_tail_hydrogen.json").read_text())["logarithm"]
+    stored = json.loads((HERE / "el2_fk2_23S.json").read_text())["pieces"]
+    L = ["W3b run 3, EXPLORATORY (D-007): a reading added after rule FK2 was applied (el2_tail_form.py logreading). No value.",
+         "C' of the analog (el2_tail_hydrogen.json) in rule FK2's remainder, on W10:", ""]
+    out = {"label": "W3b run 3, exploratory (D-007); a reading; no value", "pieces": {}}
+    minus, plus = kd.load_minus("W10"), kd.load_plus("W10")
+    lab = kd.label_strengths(minus["omega_s"], 10)
+    for which in fk.PIECES:
+        E, c_an = num[which], analog[which]["C_prime_from_last_fit"]
+        rows = {}
+        for K in (K_STEPS[0], K_VALUE):
+            r = estimate2(minus, plus, lab, which, K, E)
+            g3 = (K / 3) * (fk.piece_estimate(minus, plus, lab, which, K / 3)["S"] - r["D"]) - E * math.sqrt(K / 3)
+            est3 = kd.C2 * (r["F"] + 2 * E / math.sqrt(K) + (r["G"] + c_an) / K)
+            rows[str(int(K))] = {"C_fit": r["C_log"], "C_analog": c_an, "est2": r["est"], "est3": est3, "shift": est3 - r["est"],
+                                 "D_prime_at_K": r["G"] - c_an * math.log(K), "D_prime_at_K_over_3": g3 - c_an * math.log(K / 3)}
+        e1 = [v for k, v in stored[which]["rule"]["terms"].items() if k.startswith("(e1)")][0]
+        out["pieces"][which] = {"rows": rows, "e1_of_rule_FK2": e1, "u_of_rule_FK2": stored[which]["rule"]["u"]}
+        L += [f"{which}: C' of the analog = {c_an:+.6f}"]
+        L += [f"   K = {K:>3s}: the rule's fitted C' = {r['C_fit']:+.6f};  est2 = {r['est2']:+.6f}, est3 = {r['est3']:+.6f}, est3 - est2 = {r['shift']:+.6f};  "
+              f"D' at K/3 and K: {r['D_prime_at_K_over_3']:+.5f}, {r['D_prime_at_K']:+.5f}" for K, r in rows.items()]
+        L += [f"   rule FK2's term (e1) is {e1:.5f} and its u {stored[which]['rule']['u']:.5f}", ""]
+    text = "\n".join(L) + "\n"
+    print(text)
+    if args.text:
+        pathlib.Path(args.text).write_text(text)
+    if args.out:
+        pathlib.Path(args.out).write_text(json.dumps(out, indent=1) + "\n")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -592,7 +631,7 @@ def main():
     p.add_argument("--text")
     p.add_argument("--out")
     p.set_defaults(fn=derive)
-    for name, fn in (("read", read), ("apply", apply)):
+    for name, fn in (("read", read), ("apply", apply), ("logreading", logreading)):
         p = sub.add_parser(name)
         p.add_argument("--text")
         p.add_argument("--out")

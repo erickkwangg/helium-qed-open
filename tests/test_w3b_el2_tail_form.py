@@ -147,3 +147,18 @@ def test_free_fit_of_the_known_case_brackets_the_derived_coefficient():
 @pytest.mark.slow
 def test_leading_forms_on_the_model():
     assert all(tf.leading_forms_on_the_model().values())
+
+
+def test_logreading_record_is_reproduced_and_inside_the_rule_u():
+    rec = json.loads((W3 / "el2_fk2_logreading.json").read_text())["pieces"]
+    analog = json.loads((W3 / "el2_tail_hydrogen.json").read_text())["logarithm"]
+    num = tf.numbers("23S")[0]
+    minus, plus = kd.load_minus("W10"), kd.load_plus("W10")
+    lab = kd.label_strengths(10, 10)
+    for which in fk.PIECES:
+        row = rec[which]["rows"]["30"]
+        assert abs(row["C_analog"] - analog[which]["C_prime_from_last_fit"]) < 1e-12
+        r = tf.estimate2(minus, plus, lab, which, 30.0, num[which])
+        est3 = kd.C2 * (r["F"] + 2 * num[which] / math.sqrt(30.0) + (r["G"] + row["C_analog"]) / 30.0)
+        assert abs(est3 - row["est3"]) < 1e-10 and abs(r["est"] - row["est2"]) < 1e-10
+        assert abs(row["shift"]) < 0.1 * rec[which]["u_of_rule_FK2"]

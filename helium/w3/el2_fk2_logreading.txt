@@ -1,0 +1,13 @@
+W3b run 3, EXPLORATORY (D-007): a reading added after rule FK2 was applied (el2_tail_form.py logreading). No value.
+C' of the analog (el2_tail_hydrogen.json) in rule FK2's remainder, on W10:
+
+K_direct: C' of the analog = -0.027893
+   K =  10: the rule's fitted C' = -0.013895;  est2 = -0.029183, est3 = -0.029777, est3 - est2 = -0.000594;  D' at K/3 and K: +0.03931, +0.05469
+   K =  30: the rule's fitted C' = -0.018542;  est2 = -0.029377, est3 = -0.029510, est3 - est2 = -0.000132;  D' at K/3 and K: +0.05469, +0.06496
+   rule FK2's term (e1) is 0.00026 and its u 0.00161
+
+p3_cross: C' of the analog = -0.004671
+   K =  10: the rule's fitted C' = +0.001518;  est2 = -0.014673, est3 = -0.014936, est3 - est2 = -0.000263;  D' at K/3 and K: +0.01074, +0.01754
+   K =  30: the rule's fitted C' = -0.002345;  est2 = -0.014839, est3 = -0.014872, est3 - est2 = -0.000033;  D' at K/3 and K: +0.01754, +0.02010
+   rule FK2's term (e1) is 0.00003 and its u 0.00192
+
