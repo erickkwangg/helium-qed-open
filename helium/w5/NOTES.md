@@ -688,6 +688,8 @@ Exact (SymPy, with mpmath only for checks); nothing here is an estimate. Not bli
 | 4af784b | Task step 4 derived: `d11_rad23.py` with its output (`d11_rad23.json`, `_output.txt`); pushed before its comparison |
 | 890b7b8 | Its comparison: `compare_d11.py`, `compare_d11_output.txt`, with a check of the cited source lines |
 | f23652e | Tests of step 4 (same file) |
+| 4aeeba6 | Stage D3, part 2c: `d3_product_test.py` with its output (`d3_product_test.json`, `_output.txt`), a product-state test of 18b's two-electron bookkeeping (18i); internal, compared with no paper |
+| 2f2c34f | Its tests (same file) |
 
 Exact (SymPy); nothing here is an estimate, and no energy of helium is evaluated. Not blind: I had read every printed expression these scripts re-derive (PYP21r's X₃, Y₁, `Eseco:tot`, E_sec^en, its hydrogenic limit, and PYP21's E_VP), and C8's report, which names the 1S and 2S Uehling constants. The protection is the order of work: each derivation was pushed before the script that compares it existed.
 
@@ -730,7 +732,7 @@ Exact (SymPy); nothing here is an estimate, and no energy of helium is evaluated
 
 ### 18f. Status of the claims
 
-- New claims P-197 (D3 part 2b), P-198 (D8 part 2c), P-199 (D9 part 3) and P-200 (step 4), all at `derived`. Not checked by W5c or an expert.
+- New claims P-197 (D3 part 2b), P-198 (D8 part 2c), P-199 (D9 part 3), P-200 (step 4) and P-201 (D3 part 2c, 18i), all at `derived`. Not checked by W5c or an expert.
 - As in 16d and 17e, none of these comparisons is a preregistered test on its own; W5's preregistered row is the total of the four terms, which does not exist yet.
 
 ### 18g. Not done; next steps
@@ -738,7 +740,7 @@ Exact (SymPy); nothing here is an estimate, and no energy of helium is evaluated
 1. **E_SE's first-order part**, the bulk of W5 (D0–D2, D4–D7): the one-loop form factors F₁, F₂ with their O(ε) terms (D1, also needed because the coefficient of [Z²/r⁴]_ε in E_SE carries O(ε) terms that multiply its pole), H⁽⁵⁾_SE in d dimensions (D2), the low-energy part E_L^Λ (D4), the middle-energy part (D5), the high-energy part E₁ … E₁₆ (D6), and the hydrogenic matching that fixes E_SE's δ coefficient (D7). The second-order leftover of 18b is shared and done.
    D1's target is PYP21r lines 2501–2511 (F₁⁽¹⁾ and F₂⁽¹⁾ to q⁴, each with its 1/ε and O(ε) terms, in D = 4 − 2ε, cited to Bonciani et al. 2003); nobody here has checked them (plan section 1). Route: the one-loop vertex with Feynman parameters, D-dimensional Dirac traces with projectors, expanded in q²; a check without the printed answer: F₂(0) = 1/2 (κ = α/(2π)) and F₁′(0)'s IR pole against the low-energy part's UV pole (D3 part 1's I_ε).
 2. Step 5 for E_VP: E_VP(2³S), E_VP(2³P) and E_VP(He⁺) from 18d's coefficients, our S_HR (SH2, SP3) and H5's expectation values, with u, then the per-term comparison with Table 5. He⁺'s E_VP is 18c's 1S result at Z = 2 plus Wichmann–Kroll. First a rule for u, pushed before any value, which also names the sources of E₀ and E⁽⁴⁾ (R3 has ℰ⁽⁴⁾ for 2³S, `helium/w2/NOTES.md`; H5 used PYP16's E⁽⁴⁾ and Aznabaev et al.'s E₀). Expected from the coefficients alone (a reading, not a result): E_VP(ours) − H5's printed-formula E_VP = VP3's shift plus the small S_HR differences.
-   A test of 18b's two-electron bookkeeping that the hydrogen limit cannot give: with every electron–electron interaction switched off, the helium formula on a product of two hydrogenic orbitals must equal the sum of the two one-electron results (the cross terms of S_HR are one-electron second-order sums times one-electron expectation values).
+   The product-state test of 18b's two-electron bookkeeping, listed here when this section was first committed, was done later in the run: see 18i. (The reason first given for it here was wrong: on a product state S_HR has no cross terms at all.)
 3. Step 5 for E_rad2 and E_rad3: their values from 18e's operators, H5's Q₁ and C8's B₅₀ and C₄₀.
 4. D10 (a second scheme for the two-electron contact operators). Sharper 2³P spin rows (low priority).
 
@@ -748,4 +750,18 @@ Exact (SymPy); nothing here is an estimate, and no energy of helium is evaluated
 - **A wrong pointer in a pushed docstring.** `d11_rad23.py`, as pushed in 4af784b, cited "NOTES 18f item 2", a list item of my draft of this section that was renumbered before the section was committed. It now cites section 18e. No code or value changed.
 - **A test that ran the D9 script outside the repository layout.** The first version of the D9 test copied `d9_vp_qbasis.py` into a flat temporary folder, where it cannot find C8's module. The test now builds the folder layout the script expects. The pushed script is unchanged.
 
-Tests: `tests/test_w5_x3.py`, 11 tests in 8 s (the committed outputs; parts A–D of D3 part 2b on exact points, with their negative controls; a wrong Y₁ identity that no divergence closes; both derivations and D9 part 3 re-run in a temporary folder and equal to the committed JSON; the hydrogen values, and a wrong leftover that changes them; step 4's operators and counting; the four comparisons reproduced; the cited source lines when `W5_SOURCES` is set). All 11 pass with the sources. The fast set, in four parallel parts (11:36:43 to 11:46:34 UTC, started before this run's code existed): 2,488 passed, 15 skipped, none failed.
+Tests: `tests/test_w5_x3.py`, 13 tests in 9 s (the product-state test of 18i re-run and equal to its committed JSON, and a changed leftover coefficient that breaks it; the committed outputs; parts A–D of D3 part 2b on exact points, with their negative controls; a wrong Y₁ identity that no divergence closes; both derivations and D9 part 3 re-run in a temporary folder and equal to the committed JSON; the hydrogen values, and a wrong leftover that changes them; step 4's operators and counting; the four comparisons reproduced; the cited source lines when `W5_SOURCES` is set). All 13 pass with the sources. The fast set, in four parallel parts (11:36:43 to 11:46:34 UTC, started before this run's code existed): 2,488 passed, 15 skipped, none failed. Again after all of this run's code, with the sources (12:14 to 12:24 UTC): 2,510 passed, 6 skipped, none failed.
+
+### 18i. Stage D3, part 2c: a product-state test of the leftover's two-electron bookkeeping (`d3_product_test.py`, under 1 s)
+
+Done after this section was first committed (af610d2).
+
+- **Why.** The hydrogen limit (18c) tests 18b's leftover with one electron only. The terms that couple the two electrons need a two-electron state with a known answer: X₁ = E⁽⁴⁾⟨Q′⟩ with the total E₀ and E⁽⁴⁾, the E₀ in the δ(r₁) coefficient, the Z/r₂ in u₁, the p₂² in Y₁, −½p₁²(Z/r₁)p₂², and the δ(r₁)/r₂ term.
+- **The test** (exact, internal; no printed value used). Switch the electron–electron interaction off: V = −Z/r₁ − Z/r₂, no Breit term, and Q's b = 0. Then H₀ = h₁ + h₂, and a product of two hydrogenic nS orbitals is an eigenstate. On it ⟨A G′ B⟩ and S_HR are sums of one-electron terms, because the operators are one-body (on the product, H_Rφ = (h_R(1) + h_R(2))φ; checked). So X₁ + leftover must equal the sum of the one-electron forms (18b's separate one-electron pass).
+  - The electron–electron pieces removed from 18b's result: ⟨1/r⟩ → 0, the 1/r in u₁ and in Y₁, the Breit term, and the −2 that Q's b/r term gives the δ(r₁)/r₂ coefficient (−4b, b = ½).
+  - What is left of that coefficient is 0: the third term's +Z and the Darwin term's −Z cancel.
+- **Result.**
+  - For 8 pairs (1s1s, 1s2s, 2s1s, 2s2s, 2s3s, 1s4s, 3s5s, 4s5s), with D7's hydrogenic values, the difference is exactly 0.
+  - With a symbol for every one-orbital value, the difference is −4(e_b K_a + e_a K_b), K = E⁽⁴⁾ − ⟨πZδ⟩/2 − (3/2)e² + ⟨Z²/r²⟩/2. K = 0 is E⁽⁴⁾ = ⟨−p⁴/8 + (πZ/2)δ⟩ with ⟨p⁴⟩ = 4(⟨Z²/r²⟩ − 3e²), true for every nS orbital (checked for 1s to 5s). So the cross terms cancel exactly as they must.
+  - Six deliberate errors in the cross terms each give a nonzero difference: X₁ without its cross term; 2e₁ in place of 2E₀ in the δ(r₁) coefficient; u₁ without Z/r₂; Y₁ without p₂²; −½p₁²(Z/r₁)p₂² dropped; the Darwin cross term counted twice.
+- **Not tested here:** the electron–electron pieces (⟨1/r⟩, the 1/r in u₁ and Y₁, the Breit term, Q's b/r term), which are off. Only the comparison with PYP21r (18b) covers them.

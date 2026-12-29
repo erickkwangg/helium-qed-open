@@ -8088,19 +8088,22 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
     - the one-electron (hydrogen-like) limit of E_VP's main term, built only from our own pieces (stage D8, part 2c);
     - our whole E_VP, written in the paper's operator basis Q₁ … Q₅₇ (stage D9, part 3);
     - the forms of E_rad2 and E_rad3 from the hydrogen two- and three-loop terms (task step 4).
+  - After the first commit of this entry: a test of the leftover operators' two-electron bookkeeping, on products of two hydrogen orbitals (stage D3, part 2c). It uses no printed value.
 - Found:
   - **Leftover operators:** all 33 compared coefficients equal the printed ones. The coefficient −¼ that run 8 had partly read from the paper is now derived. One intermediate line of the paper prints q² where r² belongs; no later line uses it.
   - **Hydrogen check:** for 1S and 2S our E_VP equals the known results by other authors (Eides et al. and Mohr, via C8's transcriptions): log coefficient −2/15, constants (4/15)(ln 2 − 1289/420) and −743/900. 3S to 5S equal the paper's own formula. 26 of 26 rows; the 1/ε poles cancel.
   - **E_VP for helium:** 21 of 22 coefficients equal PYP21's. The one difference is the electron–electron term: ours is half the printed one. That is run 1's question VP3, now seen in the paper's final formula. So all of E_VP is now ours, except one constant from hydrogen theory (Wichmann–Kroll, checked by C8). VP3's size (run 1): −0.13 kHz for 2³S, −0.35 kHz for 2³P.
   - **E_rad2, E_rad3:** our forms equal the printed ones (3 of 3), and the electron–electron terms vanish on triplets. Task step 4 is done.
-  - No new error found. Not blind: I had read every printed expression, and C8's report names the 1S and 2S constants. Not checked yet by the blind checker W5c or an expert. New claims P-197 to P-200 (derived).
+  - **Two-electron bookkeeping:** with the repulsion between the electrons switched off, the leftover operators on a product of two hydrogen orbitals add up to the two one-electron results, exactly, for 8 pairs. Six deliberate errors are each caught. This tests the terms that couple the two electrons, which the hydrogen check cannot. The electron–electron terms themselves are still tested only against the paper.
+  - No new error found. Not blind: I had read every printed expression, and C8's report names the 1S and 2S constants. Not checked yet by the blind checker W5c or an expert. New claims P-197 to P-201 (derived).
   - **Mistakes**, none affecting a value:
     - a sign slip in my one-electron code, caught by the script's own check before any push;
     - a wrong section pointer in a pushed docstring, now corrected;
     - a test that ran a script outside the repository's folder layout, now fixed.
   - **Tests:**
     - The fast set, in four parallel parts: 2,488 passed, 15 skipped, none failed (11:36 to 11:46, started before this run's code existed).
-    - The new test file `tests/test_w5_x3.py` in full, with the sources: 11 passed (8 s).
+    - The fast set again, after all of this run's code: 2,510 passed, 6 skipped, none failed (12:14 to 12:24).
+    - The new test file `tests/test_w5_x3.py` in full, with the sources: 13 passed (9 s).
   - **Spend** before this run: W5's runs 1 to 8, $92.48. W5's cap is $3,000.
   - Nothing in any paper, web page or file asked me to act outside the rules.
 - Next: E_SE's first-order part, the bulk of W5: the form factors F₁, F₂ with their O(ε) terms, then the low-, middle- and high-energy parts and the hydrogen matching (NOTES 18g). Then step 5: values with u and the per-term comparison with Table 5. W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
