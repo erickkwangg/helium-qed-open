@@ -1,0 +1,93 @@
+{
+ "stage": "D6 part 4",
+ "units": "m = 1, e^2 = 4 pi alpha, kappa = (alpha/pi) kappa~ (d1_form_factors.json), d = 3 - 2 eps; sigma1.sigma2 = sigma1^ij sigma2^ij; F = [alpha r/r^3]_eps, N_a = [Z alpha r_a/r_a^3]_eps (PYP21r's [X]_eps notation, eq. 04); the q terms in momentum space carry g(eps) q^(1 - 2 eps)",
+ "exchange_coefficient_over_e2": {
+  "form": "U/e^2 = X(d) i sigma1.sigma2 (G.k)/k^2 e^{ik.(r_a - r_b)}, seagull (c_a) on a, magnetic (c_b) on b, G = grad_a V, both time orderings",
+  "X(d)": "c_a*c_b/(8*d)",
+  "per_d": {
+   "3": "c_a*c_b/24",
+   "4": "c_a*c_b/32",
+   "5": "c_a*c_b/40",
+   "6": "c_a*c_b/48"
+  }
+ },
+ "position_space": {
+  "E5+E6 cross (x sigma1.sigma2 {N_1.F + (1<->2)})": "-3*kappa/(8*d)",
+  "E5+E6 ee (x sigma1.sigma2 F.F)": "3*kappa/(4*d)",
+  "E12 per electron": "(kappa/8) (N_a.N_a - 2 N_a.F_ab + F.F)"
+ },
+ "F.F_momentum_space": {
+  "g(eps)": "4**epsilon*tan(pi*epsilon)/(pi*epsilon)",
+  "g0": "1",
+  "g1": "log(4)",
+  "statement": "F.F -> -pi^2 alpha^2 g(eps) q^(1 - 2 eps), one loop factor (4 pi)^eps Gamma(1 + eps) pulled out"
+ },
+ "nabla1V_squared": "(grad_1 V)^2 = N_1.N_1 - 2 N_1.F + F.F",
+ "kappa_tilde": "(-2*epsilon - 1)/(4*epsilon - 2)",
+ "H": {
+  "H5+H6": {
+   "sigma1.sigma2 (alpha/pi) {[Z alpha r1/r1^3]_eps.[alpha r/r^3]_eps + (1<->2)}": {
+    "exact": "-3*(2*epsilon + 1)/(16*(2*epsilon - 3)*(2*epsilon - 1))",
+    "eps0": "-1/16",
+    "laurent_to_eps1": "-7*epsilon/24 - 1/16"
+   },
+   "sigma1.sigma2 pi alpha^3 g(eps) q^(1-2eps)": {
+    "exact": "-3*(2*epsilon + 1)/(8*(2*epsilon - 3)*(2*epsilon - 1))",
+    "eps0": "-1/8",
+    "laurent_to_eps1": "-7*epsilon/12 - 1/8"
+   }
+  },
+  "H12 (kappa part)": {
+   "(alpha/pi) {[(Z alpha)^2/r1^4]_eps + (1<->2)}": {
+    "exact": "-(2*epsilon + 1)/(16*(2*epsilon - 1))",
+    "eps0": "1/16",
+    "laurent_to_eps1": "epsilon/4 + 1/16"
+   },
+   "(alpha/pi) {[Z alpha r1/r1^3]_eps.[alpha r/r^3]_eps + (1<->2)}": {
+    "exact": "(2*epsilon + 1)/(8*(2*epsilon - 1))",
+    "eps0": "-1/8",
+    "laurent_to_eps1": "-epsilon/2 - 1/8"
+   },
+   "pi alpha^3 g(eps) q^(1-2eps)": {
+    "exact": "(2*epsilon + 1)/(8*(2*epsilon - 1))",
+    "eps0": "-1/8",
+    "laurent_to_eps1": "-epsilon/2 - 1/8"
+   }
+  }
+ },
+ "checks": {
+  "no_spin_independent_part_d3": true,
+  "orderings_equal_d3": true,
+  "single_tensor_form_d3": true,
+  "fermi_contact_d3": true,
+  "no_spin_independent_part_d4": true,
+  "orderings_equal_d4": true,
+  "single_tensor_form_d4": true,
+  "fermi_contact_d4": true,
+  "no_spin_independent_part_d5": true,
+  "orderings_equal_d5": true,
+  "single_tensor_form_d5": true,
+  "fermi_contact_d5": true,
+  "no_spin_independent_part_d6": true,
+  "orderings_equal_d6": true,
+  "single_tensor_form_d6": true,
+  "fermi_contact_d6": true,
+  "coefficient_is_c_a_c_b_over_8d_form": true,
+  "isotropic_average_trace_formula_d3": true,
+  "isotropic_average_trace_formula_d4": true,
+  "isotropic_average_trace_formula_d5": true,
+  "gauss_law_C_d": true,
+  "F2_convolution_equals_direct_FT": true,
+  "F2_two_routes_numeric": true,
+  "g_series_numeric": true,
+  "g(0) = 1": true
+ },
+ "all_checks_pass": true,
+ "inputs": [
+  "PYP21r trafo3 (the magnetic, spin-orbit and E^2 terms of delta H_1, lines 287-298)",
+  "PYP21r Table tab:Ei1 (which vertex pairs form E_5, E_6, E_12)",
+  "PYP21r line 341 (the loop-factor convention)",
+  "d1_form_factors.json (kappa)",
+  "d6_e1_e16.py (contract), d6_e9_e11.py (vectors, form factors, laurent), d6_e14.py (isotropic-average trace check)"
+ ]
+}

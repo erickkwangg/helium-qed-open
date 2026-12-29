@@ -1,0 +1,34 @@
+W5 stage D6, part 4: E_5 + E_6 and the kappa part of E_12 (derived; the printed rows not used)
+python 3.12.16, sympy 1.14.0
+
+1. One transverse photon, order zero, seagull (c_a) on electron a, magnetic vertex (c_b) on b:
+   sigma1.sigma2 coefficient of U/e^2 multiplying e^{ik.(r_a - r_b)}, divided by i (G.k)/k^2
+   d = 3: c_a*c_b/24
+   d = 4: c_a*c_b/32
+   d = 5: c_a*c_b/40
+   d = 6: c_a*c_b/48
+   all d: c_a*c_b/(8*d)   (the Fermi-contact check gives -sigma1.sigma2/(4d) in d = 3..6)
+
+2. Position space: U(a, b) = -[c_a*c_b/(8*d)] sigma1.sigma2 G_a.F_ab, G_a = grad_a V = N_a - F_ab;
+   summed over (a, b) = (1, 2), (2, 1):  X_cross {N_1.F + (1<->2)} + X_ee F.F  (F = [alpha r/r^3]_eps,
+   N_1 = [Z alpha r_1/r_1^3]_eps; N_2.F_21 is the (1<->2) image of N_1.F)
+   (1 + 2 kappa)(1 + kappa) -> kappa-linear part 3*kappa/(8*d), tree part 1/(8*d)
+   E_5 + E_6: X_cross = -3*kappa/(8*d),  X_ee = 3*kappa/(4*d)
+
+3. F.F in momentum space (one loop factor (4 pi)^eps Gamma(1 + eps) pulled out):
+   F.F -> -pi^2 alpha^2 g(eps) q^(1 - 2 eps),  g(eps) = 4**epsilon*tan(pi*epsilon)/(pi*epsilon)
+   g = 1 + (log(4)) eps + O(eps^2);  so F.F -> -pi^2 alpha^2 [1 + eps (log(4) - 2 ln q)] q + O(eps^2)
+   (grad_1 V)^2 = N_1.N_1 - 2 N_1.F + F.F   (N_1.N_1 = [(Z alpha)^2/r_1^4]_eps)
+
+4. Results, kappa = (alpha/pi) kappa~ from D1 (exact in eps), d = 3 - 2 eps:
+   kappa~ = (-2*epsilon - 1)/(4*epsilon - 2)
+   H5+H6             sigma1.sigma2 (alpha/pi) {[Z alpha r1/r1^3]_eps.[alpha r/r^3]_eps + (1<->2)} eps->0: -1/16;  to O(eps): -7*epsilon/24 - 1/16
+   H5+H6             sigma1.sigma2 pi alpha^3 g(eps) q^(1-2eps)                                  eps->0: -1/8;  to O(eps): -7*epsilon/12 - 1/8
+   H12 (kappa part)  (alpha/pi) {[(Z alpha)^2/r1^4]_eps + (1<->2)}                               eps->0: 1/16;  to O(eps): epsilon/4 + 1/16
+   H12 (kappa part)  (alpha/pi) {[Z alpha r1/r1^3]_eps.[alpha r/r^3]_eps + (1<->2)}              eps->0: -1/8;  to O(eps): -epsilon/2 - 1/8
+   H12 (kappa part)  pi alpha^3 g(eps) q^(1-2eps)                                                eps->0: -1/8;  to O(eps): -epsilon/2 - 1/8
+   (the q terms: multiply by g(eps) q^(-2 eps) = 1 + eps (log(4) - 2 ln q) + O(eps^2))
+
+checks: {'no_spin_independent_part_d3': True, 'orderings_equal_d3': True, 'single_tensor_form_d3': True, 'fermi_contact_d3': True, 'no_spin_independent_part_d4': True, 'orderings_equal_d4': True, 'single_tensor_form_d4': True, 'fermi_contact_d4': True, 'no_spin_independent_part_d5': True, 'orderings_equal_d5': True, 'single_tensor_form_d5': True, 'fermi_contact_d5': True, 'no_spin_independent_part_d6': True, 'orderings_equal_d6': True, 'single_tensor_form_d6': True, 'fermi_contact_d6': True, 'coefficient_is_c_a_c_b_over_8d_form': True, 'isotropic_average_trace_formula_d3': True, 'isotropic_average_trace_formula_d4': True, 'isotropic_average_trace_formula_d5': True, 'gauss_law_C_d': True, 'F2_convolution_equals_direct_FT': True, 'F2_two_routes_numeric': True, 'g_series_numeric': True, 'g(0) = 1': True}
+all checks pass: True
+runtime 6.1 s
