@@ -1,0 +1,59 @@
+W5 stage D3 part 1 against the printed expressions (PYP21r arXiv:2012.00503v2, PYP21 arXiv:2103.01037v2)
+Ours: helium/w5/d3_second_order.json (pushed in d6f4870 before this script existed).
+Source lines checked: all fragments found
+
+  Q = a Z (1/r1 + 1/r2) + b/r                  equal   [PYP21r 550]
+      ours:    a = -1/4, b = 1/2
+      printed: a = -1/4, b = 1/2
+  Q' = a' Z (1/r1 + 1/r2) + b'/r               equal   [PYP21r 551]
+      ours:    a' = 2, b' = 0
+      printed: a' = 2, b' = 0
+  H_R on a ket (pointwise, generic f)          equal   [PYP21r 555-559; PYP21 279-281]
+      ours:    -(1/2)(E0 - V)^2 - (Z/4)(r1.nabla1/r1^3 + r2.nabla2/r2^3) + (1/4) nabla1^2 nabla2^2 + nabla1^i (1/(2r))(delta^ij + r^i r^j/r^2) nabla2^j
+      printed: the printed operator, transcribed in this script
+  H_R' on a ket (pointwise, generic f)         equal   [PYP21r 561-562; PYP21 358]
+      ours:    -2 Z (r1.nabla1/r1^3 + r2.nabla2/r2^3)
+      printed: -2 Z (r1.nabla1/r1^3 + r2.nabla2/r2^3)
+  rewriting of <[P,[V,P]] G' H'(4)> (by reading) equal   [PYP21r 568-574]
+      ours:    <A G' B> = <H_R' G' H_R> + <H_R (<Q'> - Q')> + <(<Q> - Q) A>
+      printed: <H_R' G' H_R> + <H_R(<Q'> - Q')> + <(<Q> - Q)[P,[V,P]]>
+  third term: factor of 4 pi Z delta^3(r1)     equal   [PYP21r 582-583]
+      ours:    E0/2 + Ev_inv_r/4 + Z/(4*r2) - 1/(2*r2)
+      printed: E0/2 + Ev_inv_r/4 + (Z - 2)/(4*r2)
+  X1                                           equal   [PYP21r 598]
+      ours:    -4*E0*E4 + 2*E4*Ev_inv_r
+      printed: E4 (2 <1/r> - 4 E0)
+  X2 = k1 (Z^2/r1^4 + Z^2/r2^4) + k2 Z (r1/r1^3 - r2/r2^3).r/r^3 equal   [PYP21r 605-606]
+      ours:    k1 = -1/4, k2 = 1/2
+      printed: k1 = -1/4, k2 = 1/2
+  I_eps, closed form (Lambda = alpha^2 lambda) equal   [PYP21r 426-427]
+      ours:    pi**(2 - d/2)*Lambda**(d - 3)*(1 - d)/(2**d*(d - 3)*gamma(d/2 + 1))
+      printed: -pi**(2 - d/2)*Lambda**(d - 3)*(d - 1)/(2**d*(d - 3)*gamma(d/2 + 1))
+  I_eps: pole and finite part                  equal   [PYP21r 428, 432]
+      ours:    pole 1/6/eps, finite -2*log(alpha)/3 - log(lambda)/3 - log(2)/3 + 5/18
+      printed: pole 1/(6 eps), finite log(alpha**(-2))/3 - log(2*lambda)/3 + 5/18
+  H'(5)_SE: coefficient of [P,[V,P]] / (alpha/pi), d = 3 equal   [PYP21r 483]
+      ours:    log(alpha**(-2))/3 - log(2*lambda)/3 + 5/18
+      printed: log(alpha**(-2))/3 - log(2*lambda)/3 + 5/18
+  E_SE^sec: coefficient of S_HR x pi, with lambda equal   [PYP21r 649-651]
+      ours:    2*log(alpha**(-2))/3 - 2*log(2*lambda)/3 + 5/9
+      printed: 2*log(alpha**(-2))/3 - 2*log(2*lambda)/3 + 5/9
+  E_SE^sec: coefficient of S_HR x pi (lambda = 1) equal   [PYP21 333-334]
+      ours:    2*log(1/(2*alpha**2))/3 + 5/9
+      printed: 2*log(1/(2*alpha**2))/3 + 5/9
+  E_VP^sec: coefficient of S_HR x pi           equal   [PYP21 402-403; PYP21r 2283-2284]
+      ours:    -2/15
+      printed: -2/15
+
+Checks of the derivation's hydrogen inputs (not printed helium coefficients):
+  hydrogen nS, one-loop VP at alpha (Z alpha)^4: ours -4/15; CODATA22 V40 = -4/15 (line 1497, eq. vacpol): equal
+  (the docstring of d3_second_order.py, as pushed in d6f4870, names it 'H40 (eq. vpcoef)'; CODATA22 calls it V40, in eq. vacpol)
+
+14 of 14 rows equal.
+Reading. Every part of D3 part 1 equals what PYP21r and PYP21 print: Q, Q', H_R, H_R', the rewriting, the third
+term, X1, X2, I_eps, and the two coefficients that carry S_HR = <H_R' G' H_R> into E_SE and E_VP. So these two
+coefficients are now ours. With our S_HR (SH2 for 2^3S, SP3 for 2^3P) they give the S_HR parts of E_SE^sec and
+E_VP^sec that runs 3 to 5 computed with the printed coefficients; those numbers do not change.
+Not checked here: PYP21r line 532 states H'(5) = (alpha/pi)(I_eps - 1/(6 eps)) [P,[V,P]] in d dimensions, which
+needs F1'(0) + kappa/4 = -(alpha/pi)/(6 eps) to all orders in eps. Our derivation gives its pole (finiteness) and
+its finite part (zero, from D2 and D3) but not its O(eps) terms, which only first-order terms need (stage D1).
