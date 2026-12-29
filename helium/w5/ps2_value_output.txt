@@ -1,0 +1,14 @@
+W5 run 6: rule PS2, the Q_D spin rows of PYP21 Table 3 for 2^3P (plain sums; estimates)
+rows (alpha^7 m, each as its label states, (1/(3 pi)) T_X; each enters E_SE^sec twice):
+  Omega 6 (N 168), Omega_D 4 (N 105), Omega_F 2 (N 60), order 8: 3Po -0.002378000, 3Do -0.000011553, 3Fo -0.000372092  (121 s)
+  Omega 8 (N 330), Omega_D 6 (N 252), Omega_F 3 (N 120), order 8: 3Po -0.002390285, 3Do -0.000012621, 3Fo -0.000395075  (208 s)
+  Omega 10 (N 572), Omega_D 8 (N 495), Omega_F 4 (N 210), order 8: 3Po -0.002397971, 3Do -0.000013247, 3Fo -0.000411191  (383 s)
+  Omega 6 (N 168), Omega_D 4 (N 105), Omega_F 2 (N 60), order 10: 3Po -0.002378000, 3Do -0.000011553, 3Fo -0.000372092  (181 s)
+checks: 1_quadrature_norm pass, 2_split pass, 3_negative pass, 4_noise_small pass
+  3Po: value -0.002397971, u 3.74e-05
+      steps D8 -1.228e-05, D10 -7.686e-06; basis term 3.74e-05 (2|D10| 1.54e-05, 4|D10| 3.07e-05, power tail 3.74e-05 at p = 0.84); order 1.77e-11; noise 2.9e-10
+  3Do: value -0.000013247, u 2.51e-06
+      steps D8 -1.068e-06, D10 -6.263e-07; basis term 2.51e-06 (2|D10| 1.25e-06, 4|D10| 2.51e-06, power tail 2.28e-06 at p = 1.09); order 4.14e-15; noise 1.7e-14
+  3Fo: value -0.000411191, u 1.75e-04
+      steps D8 -2.298e-05, D10 -1.612e-05; basis term 1.75e-04 (2|D10| 3.22e-05, 4|D10| 6.45e-05, power tail 1.75e-04 at p = 0.39); order 1.61e-12; noise 4.1e-15
+Every number here is an estimate. Not compared with any printed value here (compare_ps2.py does that, after the push).
