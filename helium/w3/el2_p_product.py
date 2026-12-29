@@ -78,6 +78,25 @@ logarithmic sum.
       Whatever the outcome, say whether a slip of ln 2 is excluded: | |L_inf - T| - ln 2 | > 3 u and |L_inf - T| < (ln 2)/2.
   NOT measured, and said in the record: the powers a and c of the steep sets, the cross channel, the ladder's
   two ends, the state's quadrature beyond the norm guard. An s-wave outer electron is not run (39f).
+
+RULE PS2, WRITTEN AFTER RULE PS WAS APPLIED ONCE AND PUSHED BEFORE ITS ONE NEW ROW EXISTS. NOT BLIND: I know
+every row of rule PS and its outcome. Rule PS used its fallback (n = 4 fails check 3, and at Omega = 3 its
+closures) and gave L_inf = 3.6705 with u = 1.43, 'undecided': L(2) = 3.748 061 at Omega = 4 (Omega = 3:
+3.748 278), L(3) = 3.723 006 at Omega = 4 (Omega = 3: 3.936 240), and 1.32 of the 1.43 is the step of n = 3
+from Omega = 3 to 4 times its weight 3.09. Why that step is large (a reading of the families, after the
+outcome): the steep sets have a + b + c <= Omega - 1, and two p electrons coupled to 3S^e are r1.r2 =
+(r1^2 + r2^2 - r12^2)/2 times the spectator's own powers, so an np spectator needs the power n on r2: Omega >=
+n + 1. Omega = 3 holds that for n = 2 and not for n = 3 (R(3, 3) misses 1.8 % of the strength where R(3, 4)
+misses 0.03 %), and Omega = 4 does not hold it for n = 4. So R(3, 3) is not a row of the sequence that R(3, 4)
+starts, and rule PS's step for n = 3 measured the wrong thing. I expect the step from Omega = 4 to 5 to be far
+smaller and the outcome to lie near 3.67; that expectation is why this rule is not blind.
+  rows: n = 2: value R(2, 4), step R(2, 3) (both exist and are known).
+        n = 3: value R(3, 5) (NEW; `build --n 3 --omega 5`), step R(3, 4) (exists and is known).
+  Everything else is rule PS's fallback, unchanged: L_inf = the two-point formula on n = 2 and 3;
+  u(n) = 2 |L(value row) - L(step row)| + the value row's missing-weight term; u = |w_2| u(2) + |w_3| u(3) +
+  2 |L_inf - L_inf'|; the same guards on the four rows; the same reading and the same sentence on a slip of ln 2.
+  n = 4 is not in this rule: its first adequate row would be R(4, 5) with a step to R(4, 6), and its check 3
+  fails for a reason not yet looked at.
 """
 import argparse
 import json
@@ -281,21 +300,22 @@ def three_point(L, x, ns=NS):
     return float(sol[0]), float(sol[1]), float(sol[2] / sol[1])
 
 
-def apply_rule(rows, direct_rows, T):
+def apply_rule(rows, direct_rows, T, levels=None, name="rule PS"):
     """The docstring's rule PS with its fallback. rows: {(n, Omega): row}; direct_rows: rows of `direct_row`
     (order 10). Returns a dict whose 'value' is None when neither the rule nor its fallback can be formed."""
+    levels = levels or {n: (OMEGA_VALUE, OMEGA_STEP) for n in NS}        # {n: (Omega of the value row, of the step row)}
     dk = {(r["n"], r["order"]): r for r in direct_rows}
-    out = {"rows": {}, "guards": {}, "why": {}, "target": T}
-    why = {n: [] for n in NS}
+    out = {"rows": {}, "guards": {}, "why": {}, "target": T, "levels": {str(n): list(v) for n, v in levels.items()}}
+    why = {n: [] for n in levels}
     L, Lstep, u_n, x = {}, {}, {}, {}
-    for n in NS:
+    for n in levels:
         if (n, 10) not in dk:
             why[n].append(f"direct row n = {n}, order 10 missing")
             continue
         d = dk[(n, 10)]
         if not abs(d["norm_rel"]) <= LIMITS["norm"]:
             why[n].append(f"direct row n = {n}: norm guard {d['norm_rel']:.1e}")
-        for om in (OMEGA_VALUE, OMEGA_STEP):
+        for om in levels[n]:
             if (n, om) not in rows:
                 why[n].append(f"row n = {n}, Omega = {om} missing")
                 continue
@@ -312,24 +332,26 @@ def apply_rule(rows, direct_rows, T):
             if not all(math.isfinite(s[k]) for k in ("num", "ratio", "A_K_N", "D_K_N")):
                 why[n].append(f"row n = {n}, Omega = {om}: a sum is not finite")
             out["rows"][f"n{n}_O{om}"] = dict(s, N=[p["N"] for p in row["families"].values()], n=n, omega=om)
-            if om == OMEGA_VALUE:
+            if om == levels[n][0]:
                 L[n] = s["ratio"]
                 u_n[n] = abs(1 - s["D_K_N"] / d["D_K2"]) * abs(math.log(s["omega_max"]) - s["ratio"])
                 x[n] = d["x"]
             else:
                 Lstep[n] = s["ratio"]
     out["why"] = {str(n): v for n, v in why.items() if v}
-    have = [n for n in NS if n in L and n in Lstep]
+    have = [n for n in levels if n in L and n in Lstep]
     out["u_missing_weight"] = {str(n): u_n[n] for n in have}
     out["u_step"] = {str(n): 2 * abs(L[n] - Lstep[n]) for n in have}
     for n in have:
         u_n[n] += 2 * abs(L[n] - Lstep[n])
     out.update(L={str(n): L[n] for n in have}, L_step={str(n): Lstep[n] for n in have},
                u_n={str(n): u_n[n] for n in have}, x={str(n): x[n] for n in have})
-    good = [n for n in NS if not why[n]]
+    good = [n for n in levels if not why[n]]
     xs = {n: (n * n - 1) / n**3 for n in NS}
     if good == [2, 3, 4]:
-        pair, out["used"] = (3, 4), "rule PS (n = 3, 4; three-point for the law)"
+        pair, out["used"] = (3, 4), f"{name} (n = 3, 4; three-point for the law)"
+    elif 2 in good and 3 in good and 4 not in levels:
+        pair, out["used"] = (2, 3), f"{name} (n = 2, 3; rule PS's fallback formula)"
     elif 2 in good and 3 in good:
         pair, out["used"] = (2, 3), "FALLBACK (n = 2, 3): a row of n = 4 is missing or fails a guard"
     else:
@@ -359,10 +381,14 @@ def apply_rule(rows, direct_rows, T):
     return out
 
 
-def load_rows():
+PS2_LEVELS = {2: (4, 3), 3: (5, 4)}
+
+
+def load_rows(levels=None):
+    levels = levels or {n: (OMEGA_VALUE, OMEGA_STEP) for n in NS}
     rows = {}
-    for n in NS:
-        for om in (OMEGA_VALUE, OMEGA_STEP):
+    for n, oms in levels.items():
+        for om in oms:
             p = ROWS / f"n{n}_O{om}.json"
             if p.exists():
                 rows[(n, om)] = json.loads(p.read_text())
@@ -372,8 +398,9 @@ def load_rows():
 def read(args):
     direct_rows = json.loads((HERE / "el2_p_product_direct.json").read_text())["rows"]
     T = target()
-    res = apply_rule(load_rows(), direct_rows, T)
-    lines = ["W3b item 3 (exploratory; estimates): RV1's limit test of N4 on the product state 1s.np, Z = 2, no repulsion",
+    levels = PS2_LEVELS if args.rule == "PS2" else None
+    res = apply_rule(load_rows(levels), direct_rows, T, levels=levels, name="rule " + args.rule)
+    lines = [f"W3b item 3 (exploratory; estimates), rule {args.rule}: RV1's limit test of N4 on the product state 1s.np, Z = 2, no repulsion",
              f"target T = ln(Z^2 k_0/2) = {T:.9f} (our own ln k_0)", ""]
     if res["rows"]:
         lines.append("row      N (S, Pe, D)       A_K,N        D_K,N        mean logarithm L   checks 1, 2, 3; A_K, D_K against direct")
@@ -384,7 +411,8 @@ def read(args):
                          f"{g['check1']:.1e}, {g['check2']:.1e}, {c3}; {g['AK']:.1e}, {g['DK']:.1e}")
         lines.append("")
     for k in res.get("L", {}):
-        lines.append(f"n = {k}: x = {res['x'][k]:+.6f}; L = {res['L'][k]:.6f} (Omega 3: {res['L_step'][k]:.6f}); "
+        lines.append(f"n = {k}: x = {res['x'][k]:+.6f}; L = {res['L'][k]:.6f} at Omega {res['levels'][k][0]} "
+                     f"(Omega {res['levels'][k][1]}: {res['L_step'][k]:.6f}); "
                      f"L - T = {res['L'][k] - T:+.6f}; u(n) = {res['u_n'][k]:.6f} "
                      f"(step {res['u_step'][k]:.6f}, missing weight {res['u_missing_weight'][k]:.6f})")
     lines += ["", "guards: " + ("all pass" if not res["why"] else "; ".join(w for v in res["why"].values() for w in v)),
@@ -424,6 +452,7 @@ def main():
     b.add_argument("--check3-prec", type=int, default=512)
     b.add_argument("--out")
     r = sub.add_parser("read")
+    r.add_argument("--rule", choices=["PS", "PS2"], default="PS")
     r.add_argument("--out")
     r.add_argument("--text")
     args = ap.parse_args()
