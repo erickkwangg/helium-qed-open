@@ -1,0 +1,65 @@
+W3b run 3, EXPLORATORY (D-007): rule FK2, the two small label pieces of E_L2 of helium 2^3S from the matched pairs of
+rule KD, by the integral to a fixed k with the DERIVED tail (el2_tail_form.py's docstring). Estimates. NOT blind to the
+rows or to rule FK's values. Nothing here changes E_L2, E_L or a verdict of W3. Units: alpha^7 m.
+
+K_direct: derived E = -0.037465; A, D of the state alone (Omega = 10, order 10)
+   pair    K      F(K)          G(K)         C'           remainder     est2          rule FK's est   est2 with C' = 0
+   W10     10   -0.0427230    -0.009535    -0.013895    -0.0260383    -0.029183     -0.028998       -0.028593
+   W10     30   -0.0539234    -0.029906    -0.018542    -0.0152954    -0.029377     -0.029538       -0.029115
+   W10    100   -0.0608381    -0.003536    +0.025593    -0.0072725    -0.028907     -0.029031       -0.029016
+   W8      10   -0.0427230    -0.009535    -0.013896    -0.0260383    -0.029183     -0.028998       -0.028593
+   W8      30   -0.0539235    -0.029907    -0.018543    -0.0152954    -0.029377     -0.029538       -0.029115
+   W8     100   -0.0608383    -0.003544    +0.025587    -0.0072727    -0.028907     -0.029031       -0.029016
+   H8      10   -0.0427231    -0.009540    -0.013900    -0.0260392    -0.029184     -0.028999       -0.028594
+   H8      30   -0.0539256    -0.030029    -0.018650    -0.0153031    -0.029382     -0.029543       -0.029118
+   H8     100   -0.0608529    -0.005543    +0.023913    -0.0073094    -0.028929     -0.029054       -0.029030
+   V10     10   -0.0427239    -0.009555    -0.013913    -0.0260420    -0.029185     -0.029000       -0.028595
+   V10     30   -0.0539336    -0.030580    -0.019138    -0.0153377    -0.029400     -0.029562       -0.029129
+   V10    100   -0.0609616    -0.026516    +0.005533    -0.0077029    -0.029142     -0.029278       -0.029166
+   VALUE (rule FK2, W10 at K = 30): -0.02938, u = 0.00161   (exploratory estimate; all guards pass)
+      (a) the state, 2 |est2(W10) - est2(W8)|                        0.00000
+      (b) Omega_P, 2 |est2(V10) - est2(W10)|                         0.00004
+      (c) the ladder's density, 2 |est2(H8) - est2(W8)|              0.00001
+      (d) the cut, K = 10 and 100 against 30                         0.00047
+      (e1) the logarithm of the next term, |est2 - est2 with C' = 0| 0.00026
+      (e2) the known case's relative error times this remainder      0.00020
+      (e3) u of the derived E (Q_6T)                                 0.00000
+      (f) the closure offset, (4/3 pi) 3 K |A_N - A|                 0.00063
+      (g) the quadrature order of A and D, 10 against 8              0.00000
+
+p3_cross: derived E = -0.018733; A, D of the state alone (Omega = 10, order 10)
+   pair    K      F(K)          G(K)         C'           remainder     est2          rule FK's est   est2 with C' = 0
+   W10     10   -0.0235565    +0.006789    +0.001518    -0.0110169    -0.014673     -0.014450       -0.014738
+   W10     30   -0.0281850    +0.004212    -0.002345    -0.0067780    -0.014839     -0.014746       -0.014806
+   W10    100   -0.0308745    +0.083500    +0.071883    -0.0021927    -0.014034     -0.013985       -0.014339
+   W8      10   -0.0235559    +0.006791    +0.001520    -0.0110165    -0.014673     -0.014449       -0.014737
+   W8      30   -0.0281842    +0.004216    -0.002344    -0.0067778    -0.014838     -0.014746       -0.014805
+   W8     100   -0.0308738    +0.083464    +0.071848    -0.0021934    -0.014034     -0.013985       -0.014339
+   H8      10   -0.0235565    +0.006779    +0.001509    -0.0110187    -0.014674     -0.014451       -0.014738
+   H8      30   -0.0281887    +0.003986    -0.002543    -0.0067921    -0.014846     -0.014754       -0.014810
+   H8     100   -0.0309025    +0.079484    +0.068498    -0.0022667    -0.014077     -0.014031       -0.014368
+   V10     10   -0.0235589    +0.006735    +0.001471    -0.0110271    -0.014679     -0.014455       -0.014741
+   V10     30   -0.0282112    +0.002620    -0.003746    -0.0068778    -0.014892     -0.014802       -0.014839
+   V10    100   -0.0311026    +0.047657    +0.041211    -0.0028579    -0.014413     -0.014386       -0.014588
+   VALUE (rule FK2, W10 at K = 30): -0.01484, u = 0.00192   (exploratory estimate; all guards pass)
+      (a) the state, 2 |est2(W10) - est2(W8)|                        0.00000
+      (b) Omega_P, 2 |est2(V10) - est2(W10)|                         0.00011
+      (c) the ladder's density, 2 |est2(H8) - est2(W8)|              0.00002
+      (d) the cut, K = 10 and 100 against 30                         0.00080
+      (e1) the logarithm of the next term, |est2 - est2 with C' = 0| 0.00003
+      (e2) the known case's relative error times this remainder      0.00009
+      (e3) u of the derived E (Q_6T)                                 0.00000
+      (f) the closure offset, (4/3 pi) 3 K |A_N - A|                 0.00087
+      (g) the quadrature order of A and D, 10 against 8              0.00000
+
+readings (no u of their own):
+   the known case (K part as a whole, W10's row on antisymmetric functions; plain sum 9.622379): est2 - plain sum, as a fraction of its
+   remainder, and rule FK's error beside:
+      K =     10: +0.3515 (+6.4%);  rule FK: -1.7635;  C' = -21.12
+      K =     30: +0.1095 (+3.0%);  rule FK: -0.9322;  C' = -27.18
+      K =    100: +0.0288 (+1.3%);  rule FK: -0.4266;  C' = -33.47
+      K =   1000: +0.0041 (+0.5%);  rule FK: -0.0771;  C' = -42.36
+      K =  10000: +0.0032 (+1.1%);  rule FK: -0.0092;  C' = -44.22
+   the extra pair C8 at K = 30: K_direct -0.029377, p3_cross -0.014859
+   rule FK had: K_direct -0.02954 (u 0.00455), p3_cross -0.01475 (u 0.00315)
+   the finite part of the label-cross part of P_L2: E_L2,K (run 29: 9.6227, u 0.0159) - K_direct + p3_cross = 9.6373, the three u added: 0.0194
