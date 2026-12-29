@@ -1,0 +1,30 @@
+check 1 E_B check (8, 6, 8): ours - R3's = +2.59e-13 ok
+check 1 E_B check (8, 8, 8): ours - R3's = +2.16e-13 ok
+check 1 E_B check (8, 10, 8): ours - R3's = +2.14e-12 ok
+check 1 E_B check (10, 6, 8): ours - R3's = -4.52e-13 ok
+check 1 E_B check (10, 8, 8): ours - R3's = -4.90e-14 ok
+check 1 E_B check (10, 10, 8): ours - R3's = +7.77e-13 ok
+check 1 E_B check (10, 10, 6): no R3 row at this basis (not tested)
+check 1 E_C check (8, 6, 8): ours - R3's = +1.89e-13 ok
+check 1 E_C check (8, 8, 8): ours - R3's = -1.32e-13 ok
+check 1 E_C check (8, 10, 8): ours - R3's = +2.89e-13 ok
+check 1 E_C check (10, 6, 8): ours - R3's = -3.22e-14 ok
+check 1 E_C check (10, 8, 8): ours - R3's = +4.65e-13 ok
+check 1 E_C check (10, 10, 8): ours - R3's = +7.75e-14 ok
+check 1 E_C check (10, 10, 6): no R3 row at this basis (not tested)
+check 2 E_B check Omega_S = 8: plain -0.017862836 > -0.018109028 > -0.018247707 ok
+check 2 E_B check Omega_S = 10: plain -0.017862828 > -0.018109016 > -0.018247693 ok
+check 2 E_C check Omega_S = 8: plain -0.001066780 > -0.001077421 > -0.001084070 ok
+check 2 E_C check Omega_S = 10: plain -0.001066784 > -0.001077427 > -0.001084076 ok
+check 2 Q'_B diagonal Omega_S = 8: plain -0.045254070 > -0.045981987 > -0.046396760 ok
+check 2 Q'_B diagonal Omega_S = 10: plain -0.045254064 > -0.045981973 > -0.046396745 ok
+check 2 Q'_C diagonal Omega_S = 8: plain -0.004254137 > -0.004379155 > -0.004458297 ok
+check 2 Q'_C diagonal Omega_S = 10: plain -0.004254184 > -0.004379209 > -0.004458357 ok
+check 3 3Pe row: T(Q',Q)^2 = 1.329266e-03 <= T(Q,Q) T(Q',Q') = 1.342944e-03 ok
+check 4 3Pe row: noise 5.44e-08, half asymmetry 1.45e-14, 1 % of |value| 7.74e-05 ok
+check 3 1Pe row: T(Q',Q)^2 = 1.348076e-05 <= T(Q,Q) T(Q',Q') = 1.575717e-05 ok
+check 4 1Pe row: noise 7.41e-11, half asymmetry 0.00e+00, 1 % of |value| 3.90e-06 ok
+3Pe row: value = -0.007736862778925239, u = 1.382224799586533e-07, value_if_checks_ignored = -0.007736862778925239, u_if_checks_ignored = 1.382224799586533e-07, step_omega_p = -3.514161190428661e-08, step_omega_s = 3.927694977416685e-09, step_order = 2.8652039837928633e-09, noise = 5.435344376217091e-08, half_asymmetry = 1.4465490087803e-14, plain_at_value_basis = -0.007525430285621512, checks_pass = True
+1Pe row: value = -0.0003895705494620641, u = 4.782056594505608e-08, value_if_checks_ignored = -0.0003895705494620641, u_if_checks_ignored = 4.782056594505608e-08, step_omega_p = -1.8543874157582463e-08, step_omega_s = -5.31819337960121e-09, step_order = -1.1182145162082213e-11, noise = 7.406658036456843e-11, half_asymmetry = 0.0, plain_at_value_basis = -0.0003745234092634968, checks_pass = True
+3De row: value = -0.001224716924583943, u = 8.021409131831525e-08, from = R3's E_D = (1/3)<Q_D G Q_D> (helium/w2/ed_23S.json), divided by pi
+spin part of E_SE^sec (derived formula): value = -0.01057586717755519, u = 3.464712285403399e-07, formula = (1/pi)[(2/3)<Q'_B G Q_B> + (1/3)<Q'_C G Q_C> + (1/3)<Q'_D G Q_D>], Q'_D = 2 Q_D: 3Pe row + 1Pe row + 2 x 3De row
