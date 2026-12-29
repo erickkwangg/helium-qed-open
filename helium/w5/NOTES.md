@@ -212,6 +212,10 @@ Before writing the rule I noticed that R3's E_D divided by π equals the printed
 ### 11e. Not done; next steps
 
 1. Table 3's seven spin rows for 2³P (M3 for 2³P). They need Q_B, Q_C and Q_D on the 2³P state, with intermediate families ³Pᵒ and ³Dᵒ (Q_B), ¹Pᵒ and ¹Dᵒ (Q_C), and ³Pᵒ, ³Dᵒ and ³Fᵒ (Q_D). W3 has exact matrices for the triplet odd families (`helium/w3/`, W3 runs 16–22); the singlet families and a U for a P-state reference are new. Write the rule first. If the bases do not fit the sandbox, add W5a (`needs-spark`).
+   Pointers from a survey at the end of run 2 (nothing built yet):
+   - `helium/w3/odd_states.py` builds exact S, T, V, W for ³Pᵒ (kinds '1' and 'q1'), ³Dᵒ ('n1') and ³Fᵒ ('111', '112'). It uses the triplet combination B = T_X φ − SIGN[X] T_X̄ φ̃ and the exchange formula ⟨B_f|O|B_g⟩ = 2[K_XY(f, g) − SIGN[Y] K_XȲ(f, g̃)]. The singlet families ¹Pᵒ and ¹Dᵒ need the other sign there. Test that change on product states, as W3 run 16 did.
+   - `helium/w3/el3_p_sym.py` (`_project`, `source_rows`) projects a tensor-valued source, given at quadrature points, onto these families. The same can be done for Q_B, Q_C and Q_D acting on the 2³P functions of `pstate.py` (r₁ⁱφ − r₂ⁱφ̃). Those actions are new and should be derived in SymPy, as R3's `derive_scalar_terms` does for S states.
+   - A plain sum is probably enough to decide the factor 2 (a judgment: for 2³S it gave 1.95 and 1.92 times the printed rows). A comparison at the printed precision needs a transformed sum, with a U for a P-state reference.
 2. S_HR for both states (⟨H_R′ G H_R⟩; the largest second-order rows). R3's experience with E′_A (rounding noise in large bases; R3 NOTES 12a) applies.
 3. D8 part 2, D3 and the rest of section 3; review the helper's exact Dirac checks of VP3 (10b).
 4. As in 10d item 5: keep result numbers out of commit subjects.
