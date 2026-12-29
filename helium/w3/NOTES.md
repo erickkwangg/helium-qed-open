@@ -3649,3 +3649,101 @@ with kPt₋ = direct + cross (whole), kPt₊ = direct − cross (partner; the te
 3. W3c (the blind checker) is still blocked on the DGX Spark jobs; it must not read this section.
 
 Timings on this runner, three workers: the source vectors of a row 50 s; the exact matrices and spectrum of a P row of 528 to 864 functions 80 to 160 s, of a D row of 584 to 984 functions 85 to 250 s; `study`, `bands`, `apply`, `diagnose` and `cuts` a few seconds each; the three test files 36 s, 1 s and 1 s.
+
+## 44. W3b run 6 (2026-12-29, GitHub Actions run 52438146992): item 3: RV1's limit test of N4 as a run of W3's code on a product state 1s·np without repulsion; how the limit is approached (numbers of the state alone); rule PS, which resolves nothing, and why; rule PS2
+
+Task W3b, exploratory under D-007. Every number is an estimate unless it says exact. **Nothing here changes a value or a verdict of W3.** No published number exists for anything computed here, and nothing was compared with one. Tables and rows: `el2_p_product_direct.json`, `el2_p_product_rows/`, `el2_p_product.txt` (rule PS), `el2_p_product_ps2.txt` (rule PS2).
+
+**44a. The choice and the test.** Item 3 was the only item without a number (43m). RV1's proposal N4 (`reviews/RV1/REPORT.md` section 6): for a 1s core and a distant outer electron the two-electron (K) part of E_L2 must tend to (8Z/(9π))Q₃ ln(Z²k₀/2). In two factors (37b, 38b), E_L2,K = −(4/3π) D_K2 L with the strength D_K2 = Σtω and the mean logarithm L = Σtω ln|ω|/Σtω. The strength half is settled exactly (38e). What a product state can still test is
+  L → T = ln(Z²k₀/2) = ln 2 + ln k₀ = 3.677 275 770  (Z = 2; our own ln k₀ of hydrogen 1s, `el2_split.own_lnk0`).
+A slip of ln 2 in the K part's photon cutoff, the worry behind the proposal (RV1 section 5, item 2), would move L by 0.693.
+
+**44b. The state and the run** (`el2_p_product.py`; 39f's plan, second remark).
+- The state is exact. The antisymmetrized product of a hydrogen-like 1s and np orbital, both at the full charge Z = 2, without repulsion, is an eigenvector of T − ZV in `pstate_set(n − 2, Z/n, Z)`. Tests for n = 2 to 5: E = −(Z²/2)(1 + 1/n²) to 10⁻³⁰; the coefficients are the confluent series (2 − n)_k/((4)_k k!)(2Z/n)^k, and nothing sits on the 1s electron's powers or on r₁₂ (below 10⁻²⁰); ⟨T⟩ = −E; Q₁ = 16 and Q₃ = 32/n² to 10⁻²⁵.
+- The run is W3's code. `build` is `el2_p_split.build` (W3's ³Pᵒ row builder with the K part of the source projected as well, 38b) with three things swapped in while it runs and restored afterwards: the state; the exact matrices with W − W in place of W, so that H = T − ZV; the families with the outer exponent 3/5 of the real 2³P replaced by Z/n wherever it stands (a test puts 3/5 back and gets `el2_p_pl2.families`). The source Dψ with the true K of the two electrons, the quadrature, the exact dipole vector, the spectrum and checks 1 to 3 are untouched. The sum rules hold as they stand: [H₀, d₁ + d₂] has no electron–electron term either way.
+- That the repulsion is off shows in the rows: the lowest ³Sᵉ level is degenerate with 1s2p (|ω| < 10⁻⁹; with repulsion 2³S lies 0.042 below 2³P); the lowest ³Dᵉ level sits at (Z²/2)(1/4 − 1/9) = 0.277 778 (row: 0.277 778) and the lowest ³Pᵉ level at 3/2 (row: 1.500 015); for n = 3 and 4 the negative ω are −0.277 778, −0.375 000 and −0.097 222, the hydrogenic differences. Thomas–Reiche–Kuhn: 2 to 5 × 10⁻¹⁰ (n = 2), to 1.7 × 10⁻⁶ (n = 3 at Ω = 4) and 3 × 10⁻⁹ (n = 3 at Ω = 5).
+
+**44c. How the limit is approached: numbers of the state alone, seen before the rule was fixed** (`direct`; quadrature on the exact state, order 12; order 10 agrees to 2 × 10⁻⁷ or better). D_fc = −(2Z/3)Q₃ = −128/(3n²) is the frozen core's strength (exact); x = 1 − D_fc/D_K2 is the share of the true strength that the frozen core does not describe. It is negative: the frozen core's strength is the larger in size.
+
+| n | A_K | D_K2 | D_fc | x | x n³/(n² − 1) |
+|---|---|---|---|---|---|
+| 2 | 1.294 048 400 | −10.380 453 106 | −10.666 666 667 | −0.027 572 | −0.073 526 |
+| 3 | 0.636 248 074 | −4.653 882 325 | −4.740 740 741 | −0.018 664 | −0.062 990 |
+| 4 | 0.362 852 474 | −2.629 707 491 | −2.666 666 667 | −0.014 054 | −0.059 966 |
+| 5 | 0.231 795 454 | −1.687 666 941 | −1.706 666 667 | −0.011 258 | −0.058 635 |
+| 6 | 0.160 111 418 | −1.174 165 580 | −1.185 185 185 | −0.009 385 | −0.057 919 |
+
+- **39f's judgment needs a correction.** It chose an outer p electron because it has no density at the nucleus (right: Q₁ and Q₃ have no term from it) and proposed n = 2 and 3. But the p electron's density near the nucleus still falls only like (n² − 1)/n⁵, against 1/n² for Q₃, so the frozen core's strength is off by a share that falls only like 1/n: 2.8 %, 1.9 %, 1.4 %, 1.1 %, 0.9 % of the strength for n = 2 to 6. The last column settles like c(1 + e/n²) with e near 1 (the fit of n = 5 and 6 gives n = 3 and 4 back to 1 % and n = 2 to 4 %; test). **No product state of this kind at a reachable n is "at the limit": the limit has to be extrapolated**, and that is what the rule does. (In the real 2³P the same share is −0.90 %, 38e.)
+- The law used (a judgment, stated in the script before any row): if the share x has a mean logarithm of its own and the frozen core's share has T, then L(n) = L∞ + c x(n)[1 + e/n²], with e for the change of the outer orbital's shape near the core.
+- The plain quadrature's norm guard at order 10 is 2 × 10⁻¹¹, 6 × 10⁻¹¹, 6 × 10⁻⁹, 6 × 10⁻⁸, 1.4 × 10⁻⁷ for n = 2 to 6 (order 12: 2 × 10⁻⁹ at worst): the quadrature rule was made for the real atoms and loses accuracy on the more diffuse states from n = 4 on, which is why rule PS stopped at n = 4.
+
+**44d. Rule PS** (the script's docstring; pushed in 45dc730 at 03:23:04 UTC; the six rows were started at 03:23:12). Not blind in one respect: T is known, and so are the real atoms' L (3.668 and 3.697). Seen before it was fixed: 44c's table, and smoke rows on a tiny basis of which only checks and closures were printed.
+- Rows R(n, Ω): the families of 44b with bulk sets to Ω, ladder 5 to 5120, order 8, check 3 at 512 bits. Value rows at Ω = 4 (375, 189 and 417 functions, the sizes of W3's S10_O4), step rows at Ω = 3 (235, 121, 263), for n = 2, 3, 4.
+- Per n: L(n) from the value row; u(n) = 2|L(Ω 4) − L(Ω 3)| + |1 − D_K,N/D_K2| |ln ω_max − L| (missing weight put at the ladder's top).
+- Value: L∞ from n = 3 and 4 with e = 0; u = the rows' u with the formula's weights, plus the distance to the three-point solve with e free, plus the distance to the same formula with (n² − 1)/n³ for x.
+- **Fallback, fixed with the rule**: if a row of n = 4 fails a guard, the same formula on n = 2 and 3, with the last term doubled in place of the three-point term.
+- Guards: checks 1 to 3 at rule E2P's limits; A_K,N and D_K,N within 10⁻³ and 2 × 10⁻² of the direct ones; the state's energy; every sum finite.
+- Reading: "passes" if |L∞ − T| ≤ u and u ≤ (ln 2)/3; "fails" if |L∞ − T| > 3u; otherwise "undecided"; and a sentence on whether a slip of ln 2 is excluded (||L∞ − T| − ln 2| > 3u and |L∞ − T| < (ln 2)/2).
+- On synthetic rows with a known answer (tests): the rule returns the limit when the law holds, charges a planted next term, reads a planted slip of ln 2 as "fails", and takes the fallback when n = 4 fails a guard.
+
+**44e. Rule PS, applied once: the fallback; L∞ = 3.6705 with u = 1.43; "undecided"** (`el2_p_product.txt`, `.json`).
+
+| row | N (³Sᵉ, ³Pᵉ, ³Dᵉ) | A_K,N/A_K − 1 | D_K,N/D_K2 − 1 | L | checks 1, 2, 3 |
+|---|---|---|---|---|---|
+| R(2, 4) | 375, 189, 417 | 1.2 × 10⁻⁸ | −3.9 × 10⁻⁴ | 3.748 061 | 1.8 × 10⁻¹⁰, 9.2 × 10⁻¹¹, 1.2 × 10⁻⁹ |
+| R(2, 3) | 235, 121, 263 | 1.0 × 10⁻⁸ | −3.6 × 10⁻⁴ | 3.748 278 | 2.2 × 10⁻¹⁰, 9.2 × 10⁻¹¹, 1.9 × 10⁻⁹ |
+| R(3, 4) | 375, 189, 417 | −4.6 × 10⁻⁸ | −3.2 × 10⁻⁴ | 3.723 006 | 9.7 × 10⁻¹², 6.2 × 10⁻¹⁰, 3.5 × 10⁻⁹ |
+| R(3, 3) | 235, 121, 263 | −3.5 × 10⁻⁵ | +1.8 × 10⁻² | 3.936 240 | 4.2 × 10⁻¹², 6.2 × 10⁻¹⁰, 6.5 × 10⁻⁹ |
+| R(4, 4) | 375, 189, 417 | +4.5 × 10⁻⁵ | −1.7 × 10⁻² | 3.494 630 | 7.6 × 10⁻¹², 1.7 × 10⁻¹⁰, **5.9 × 10⁻⁶** |
+| R(4, 3) | 235, 121, 263 | **−5.1 × 10⁻³** | **+1.3 × 10⁻¹** | 5.471 755 | 1.5 × 10⁻¹¹, 7.5 × 10⁻¹¹, **5.6 × 10⁻⁶** |
+
+- n = 4 fails check 3 on both rows (limit 10⁻⁷) and both closures at Ω = 3, so the **fallback** applies: n = 2 and 3, weights −2.095 and +3.095.
+- n = 2: L = 3.748 061, L − T = +0.0708, u(2) = 0.0063 (step 0.0004, missing weight 0.0058). n = 3: L = 3.723 006, L − T = +0.0457, **u(3) = 0.431** (step 0.426, missing weight 0.0048).
+- **L∞ = 3.670 517, u = 1.432** (the rows 1.348, of which 1.32 is n = 3's step times its weight; the law's variable, doubled, 0.084). L∞ − T = −0.0068. **Reading, by the rule's wording: undecided** (u is above (ln 2)/3 = 0.231); a slip of ln 2 is not excluded by this rule.
+- So the rule pushed before its rows gives item 3 a number that resolves nothing, as rule KD did for item 2 (40c).
+
+**44f. Why, read after the outcome; rule PS2.**
+- By family (a reading): for n = 3 the ³Pᵉ and ³Dᵉ families' mean logarithms move by 0.016 and 0.009 from Ω = 3 to 4, the ³Sᵉ family's from 5.016 to 3.860. For n = 2 the three move by 0.006, 0.005 and 0.004.
+- The cause is in the families, and I could have worked it out before fixing the rule: the steep sets have a + b + c ≤ Ω − 1, and two p electrons coupled to ³Sᵉ are r⃗₁·r⃗₂ = (r₁² + r₂² − r₁₂²)/2 times the spectator's own powers, so an np spectator needs the power n on r₂: Ω ≥ n + 1. Ω = 3 holds that for n = 2 and not for n = 3; Ω = 4 does not hold it for n = 4 (whose ³Sᵉ family reads 2.45 at Ω = 4 and 10.3 at Ω = 3). So R(3, 3) is not a row of the sequence that R(3, 4) starts, and rule PS's step for n = 3 measured the wrong thing. R(3, 3) passed its strength guard at 1.8 % against a limit of 2 %.
+- **Rule PS2** (docstring; pushed in 2af6ebc at 03:42:01 UTC, before its one new row existed; the row was started at 03:42:02). The fallback's formula unchanged, with n = 3's value row at Ω = 5 (new) and its step row at Ω = 4 (known); n = 2's rows as before. **Not blind**: I knew every row of rule PS and its outcome, and wrote down that I expected a far smaller step and an outcome near 3.67.
+
+**44g. Rule PS2, applied once: L∞ = 3.6767 with u = 0.111; "the limit test passes"; a slip of ln 2 is excluded** (`el2_p_product_ps2.txt`, `.json`).
+
+| row | N (³Sᵉ, ³Pᵉ, ³Dᵉ) | A_K,N/A_K − 1 | D_K,N/D_K2 − 1 | L | checks 1, 2, 3 |
+|---|---|---|---|---|---|
+| R(3, 5), new | 525, 266, 598 | +6.0 × 10⁻⁸ | −1.9 × 10⁻⁴ | 3.725 016 | 7.9 × 10⁻¹², 6.2 × 10⁻¹⁰, 5.8 × 10⁻¹⁰ |
+| R(3, 4) | 375, 189, 417 | −4.6 × 10⁻⁸ | −3.2 × 10⁻⁴ | 3.723 006 | as in 44e |
+
+- All guards pass on the four rows. n = 3: L = 3.725 016, L − T = +0.0477, u(3) = 0.0068 (step 0.0040, missing weight 0.0028). The three families moved by +0.004, +0.004 and +0.001 from Ω = 4 to 5. n = 2 as in 44e: L = 3.748 061, u(2) = 0.0063.
+- **L∞ = 3.676 736, u = 0.111** (the rows with their weights 0.034; the law's variable, doubled, 0.077). **L∞ − T = −0.000 54.**
+- **Reading, by the rule's wording: the limit test passes** (|L∞ − T| ≤ u, and u ≤ (ln 2)/3 = 0.231). **A slip of ln 2 is excluded**: it would put L∞ 0.693 from T, more than six u away.
+- What carries the u: not the rows (0.034) but the law. The rule charges twice the distance to the same extrapolation with (n² − 1)/n³ in place of x (3.6383). 44c shows that x itself does not follow (n² − 1)/n³ at n = 2 and 3 (its e is near 1), so this term is generous; it stands as fixed.
+- Both of this rule's steps are between rows that hold the spectator's powers (44f), which rule PS's step for n = 3 was not. But the rule is **not blind** (44f), and its value rests on two values of n and a law with one fitted number.
+
+**44h. What this says, and what it does not** (readings after both outcomes; they form no value).
+- **The code's logarithm has the cutoff the formula assumes.** On a product state the K part of W3's code gives a mean logarithm of 3.7481 (n = 2) and 3.7250 (n = 3), 0.071 and 0.048 above T, where the frozen core's strength is off by 2.76 % and 1.87 %. The two differences are in the ratio of the two shares to 0.4 %: (L − T)/x = −2.567 and −2.558. That is the law with e = 0.03, and it is why the extrapolation lands 0.0005 from T. So the K part computed by this code tends to (8Z/(9π))Q₃ ln(Z²k₀/2) with the cut at 1 hartree, as 37d read from the real atom to 0.05 α⁷m.
+- As energies (value rows; −(4/3π)D_K2 L): the K part of the product states is 16.512 (n = 2) and 7.358 (n = 3) against the formula's 16.647 and 7.399 with the states' own Q₃: −0.81 % and −0.56 %. The strength (−2.7 % and −1.8 % against the frozen core's) and the logarithm (+1.9 %, +1.3 %) pull opposite ways. In the real atoms the same difference was −0.53 % (2³S) and −0.37 % (2³P).
+- The share the frozen core does not describe has a mean logarithm about 2.6 below T: it sits at low energy, the outer electron's scale. Its strength has the opposite sign, so it raises L. The real 2³P shows the same sign and size: (3.696 735 − T)/x = −2.16 with x = −0.0090 (38d, 38e). The real 2³S has +3.10 with x = −0.0029: an outer s electron reaches the nucleus (39f), a different mechanism, not tested here.
+- By family the product states look like the real 2³P: shares of the strength 16.0 %, 26.5 %, 57.5 % (n = 3) against 16.3 %, 25.5 %, 58.1 % (38d).
+- **What it does not say.** (i) It is a test of the K part's logarithm on a state without correlation; it says nothing about the one-electron current, E_L1 or E_L3, nor about whether E_exch assumes the same cutoff (37d). (ii) It is an extrapolation from two states, not a comparison at fixed n: 39f's first remark, the same sum from one-electron resolvents at any n, is not done and would be the sharp form of the test. (iii) n = 4 is not in the value.
+
+**44i. Mistakes, and what to distrust.**
+1. Rule PS's step rows. I fixed Ω = 3 for the step without working out which powers an np spectator needs in the ³Sᵉ family (44f). The rule's u for n = 3 then measured a row outside the sequence, and the rule resolved nothing. The fallback and the guards worked as written; the choice of rows was the mistake.
+2. n = 4 in rule PS. Its smoke row had not printed when I fixed the rule. R(4, 4) lacks the powers (44f), and both rows of n = 4 fail check 3 at 6 × 10⁻⁶. I have not looked at why; a guess, not tested: k = 0.1 lies 0.003 from the pole at ω = −0.0972 (4p above 3s and 3d).
+3. Rule PS2 is not blind: one new row, an expectation written down beforehand, and the outcome I expected.
+4. A label bug: in rule PS2's first print the line "used" began with the word "energy", because a loop variable had overwritten the rule's name. Fixed; the stored files were printed again; a script confirmed that only that label differs.
+5. The six rows of rule PS ran four at a time on four cores with threaded linear algebra, so their stored timings (179 to 704 s) are upper limits. R(3, 5) alone on four workers took 301 s.
+6. Not measured: the powers a and c of the steep sets, the cross channel, the ladder's two ends, the quadrature order of the rows (8) beyond checks 1 and 2.
+7. The law is a judgment. Its support is the strength half (44c) and the constancy of (L − T)/x at two values of n, which assumes the answer.
+
+**44j. The task's "Done when", and what is left.**
+- Items 1 to 4 each have a number with u under an estimator pushed before its rows: item 1, rule FK4 (43j); item 2, rule KD, and rules FK and FK2 (40, 41); item 3, rule PS, and rule PS2 (this section); item 4, rule LP (39). Item 5 is answered for 2³S in claim P-183 and the journal (43k). So **W3b's "Done when" passes and the task is closed in this run.**
+- What the owner should know before relying on it. Two of the four rules pushed before all their rows resolve nothing (KD: u 1.7 times the value; PS: u 1.43), and the sharper numbers beside them (FK2, PS2) are not blind; FK4 was blind to two rows only. Item 5 is answered for 2³S; for 2³P only the strengths exist (39).
+- Left open, for a later task if the owner wants it (none is needed by W3's values):
+  1. Item 3 at fixed n: the product state's K part from one-electron resolvents (39f), which needs the matrix elements of K between orbital products by a second route.
+  2. Item 3 with a third state: R(4, 5) and R(4, 6) (Ω ≥ n + 1), after check 3's failure for n = 4 is understood; then rule PS's three-point form can replace the doubled term that makes 0.077 of the 0.111.
+  3. Item 1's u (43m, item 2): ⟨p⃗₁·T·p⃗₁⟩, the tail's next term, the ln k/k term.
+  4. Item 5 for 2³P: the finite parts of items 1 and 2 on the P state.
+- W3c (the blind checker) is still blocked on the DGX Spark jobs; it must not read this section.
+
+Timings on this runner: the ten direct rows (n = 2 to 6, orders 10 and 12) 7 minutes together; a value row at Ω = 4 about 700 s on one core beside three others; R(3, 5) 301 s on four workers; `read` 10 to 30 s (it recomputes our own ln k₀); the test file's fast tests 6 s, its two slow tests 129 s.
