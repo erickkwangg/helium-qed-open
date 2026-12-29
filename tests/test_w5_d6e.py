@@ -103,3 +103,22 @@ def test_whole_script_rerun(tmp_path):
     new = json.loads((tmp_path / "d6_e5_e6.json").read_text())
     old = json.loads((W5 / "d6_e5_e6.json").read_text())
     assert new["H"] == old["H"] and new["exchange_coefficient_over_e2"] == old["exchange_coefficient_over_e2"]
+
+
+def test_eq_EH_Z2r4_and_cross_blocks_from_our_rows():
+    import compare_d6f
+    n2, cr, ss = compare_d6f.our_blocks()
+    eps = compare_d6f.EPS
+    assert sp.simplify(n2 - (R(11, 48) - 1 / (3 * eps))) == 0
+    assert sp.simplify(cr - (R(-11, 24) + 2 / (3 * eps))) == 0
+    assert ss == R(-1, 16)
+    # negative control: without E_5 + E_6 the sigma1.sigma2 part of the cross block would be 0, not -1/16
+    assert ss != 0
+    res = json.loads((W5 / "compare_d6f.json").read_text())
+    assert res["n_equal"] == res["n_rows"] == 6
+
+
+@pytest.mark.skipif(not os.environ.get("W5_SOURCES"), reason="W5_SOURCES (the LaTeX sources) not set")
+def test_cited_source_lines_of_the_block_check():
+    import compare_d6f
+    assert compare_d6f.check_sources(os.environ["W5_SOURCES"]) == []
