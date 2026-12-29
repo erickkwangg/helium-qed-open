@@ -1,0 +1,39 @@
+W5 stage D3, part 1: the second-order rewriting and the coefficients of S_HR in E_SE and E_VP (exact, SymPy)
+Nothing here is compared with a printed helium coefficient; compare_d3.py does that after this output is pushed.
+
+A1. trans:1 pointwise on a generic f (a, b symbolic), residual linear in rho: holds at 3 exact points (12 distinct derivatives of f)
+A2. trans:2 pointwise on a generic f (a', b' symbolic), residual -2 Q' rho: holds at 3 exact points (12 distinct derivatives of f)
+    (nabla1 + nabla2)^2 (1/r) = 0: True;  d1_i X^ij = 0 pointwise: True
+    negative control, H_R with 1/5 instead of 1/4 in front of nabla1^2 nabla2^2: fails, as it must
+    negative control, H_R with -(1/3)(E0 - V)^2 instead of -(1/2): fails, as it must
+    negative control, H_R without its electron-electron Breit term: fails, as it must
+    negative control, trans:1 residual without its -2 Q rho: fails, as it must
+    negative control, H_R' with -a' Z replaced by -(a' + 1) Z: fails, as it must
+A3. delta^3(r_a) in H_R: (-pi*Z*(4*a + 1)/2) per nucleus -> a = -1/4; in H_R': (-2*pi*Z*(ap - 2)) -> a' = 2
+    no electron-electron gradient term in H_R -> b = 1/2; no electron-electron term in H_R' -> b' = 0
+    left in H_R: -pi*D12*Sss - pi*D12 ; in H_R': 0  (delta^3(r) terms: zero on triplet states)
+    H_R = -(1/2)(E0 - V)^2 - (Z/4) sum_a r_a.nabla_a/r_a^3 + (1/4) nabla1^2 nabla2^2 + (1/2) d1_i X^ij d2_j: True
+    H_R' = -2 Z sum_a r_a.nabla_a/r_a^3: True
+
+B.  <A G' B> = <H_R' G' H_R> + <H_R(<Q'> - Q')> + <(<Q> - Q) A> on an exact 6 x 6 rational model: difference 0 (holds); LHS = 2247811270817065403077618344711273837/279452559847129440171687487578125000
+
+C1. Q = (1/4) V + (1/4)/r, so <Q> = E0/2 + Ev_inv_r/4;  Q' = (-2) V + (2)/r, so <Q'> = -4*E0 + 2*Ev_inv_r  (virial theorem <V> = 2 E0)
+    X1 = E^(4) <Q'> = -4*E0*E4 + 2*E4*Ev_inv_r
+    third term: < (E0/2 + Ev_inv_r/4 + Z/(4*r2) - 1/(2*r2)) 4 pi Z delta^3(r1) + (1<->2) >   (delta(r1)/r1 dropped, r -> r2)
+    X2 = (1/2) sum_a nabla_a Q . nabla_a Q' = (-1/4) (Z^2/r1^4 + Z^2/r2^4) + (1/2) Z (r1/r1^3 - r2/r2^3).r/r^3: holds at 4 exact points
+    phi Q'[T,Q] phi - (1/2) phi^2 nabla Q.nabla Q' = -(1/2) div(phi^2 Q' nabla Q): holds  (so <H_R(<Q'> - Q')> = X1 + X2 + X3 with X3 = -<H'^(4) Q'>)
+    (X2 and X3 are d-dimensional expectation values: in 3D <Z^2/r_a^4> diverges for an s electron, and so does the surface term of the divergence; dimensional regularization drops it)
+
+D1. (2 e^2/3) int d^3k/((2 pi)^3 2k) = (2/(3*pi)) alpha int k dk;  int_0^Lambda k dk/(E - H - k) -> -Lambda + w*log(Lambda) - w*log(w)  (w = H - E; the term -1*Lambda is mass renormalization)
+    [p^i,[V,p^i]] = nabla^2 V on a generic function: True; so <p (H - E) p> = (1/2) <nabla^2 V> on an eigenstate
+D2. matching to hydrogen nS: c0 = (alpha/pi) gamma, gamma = -2*log(alpha)/3 - log(lambda)/3 - log(2)/3 + 5/18
+    = 5/18 + (1/3) ln(alpha^-2) - (1/3) ln(2 lambda): True
+D3. I_eps closed form: pi**(2 - d/2)*Lambda**(d - 3)*(1 - d)/(2**d*(d - 3)*gamma(d/2 + 1))
+    with (4 pi)^eps Gamma(1 + eps) pulled out, d = 3 - 2 eps: pole 1/6/eps, finite part -log(Lambda)/3 - log(2)/3 + 5/18
+    finite part at Lambda = alpha^2 lambda equals gamma (D2): True  -> so F1'(0) + kappa/4 has no finite part in this convention (a consequence; stage D1 has not derived it)
+D4. VP: D8's electron-nucleus kernel -4*Z/15 alpha^2 = c [P,[V,P]] with c = (-1/15) alpha/pi; -m1 = -1/15: True
+    hydrogen nS: <H_VP^(5)> = (alpha/pi)(Z alpha)^4/n^3 x (-4/15)  (compare_d3.py checks CODATA's H40)
+D5. E_SE^sec contains (1/pi) [-4*log(alpha)/3 - 2*log(2)/3 + 5/9] S_HR = (1/pi)(5/9 + (2/3) ln(alpha^-2/2)) S_HR: True
+    E_VP^sec contains (1/pi) (-2/15) S_HR
+
+Runtime 9 s; sympy 1.14.0
