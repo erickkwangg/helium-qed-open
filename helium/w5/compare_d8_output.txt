@@ -1,0 +1,33 @@
+W5 stage D8: our derived vacuum-polarization coefficients against the printed ones (VP3)
+Ours: helium/w5/d8_vp_lowenergy.json (pushed in 180f2cf before this script existed).
+Source lines checked against the LaTeX files: all fragments found
+
+quantity                                                             ours    printed  ours/printed  outcome   source
+uehling m1                                                           1/15       1/15             1  equal     pyp21r line 2066
+uehling m2                                                          1/140      1/140             1  equal     pyp21r line 2066
+en leading kernel / Z                                               -4/15      -4/15             1  equal     pyp21r line 2072
+en q^2 kernel / Z                                                  13/210     13/210             1  equal     pyp21r line 2098
+ee pdp from the q^4 moment (H_L1^ee)                                 2/35       4/35           1/2  differ    pyp21r line 2237
+ee pdp from the leading moment (H_L2^ee)                            16/45      32/45           1/2  differ    pyp21r line 2267
+ee pdp total (H_VP^ee)                                              26/63      52/63           1/2  differ    pyp21r line 2273
+ee pdp total in VP:total                                            26/63      52/63           1/2  differ    pyp21r line 2299
+ee pdp total in PYP21 (13/63 Q_6T / pi, Q_6T = 4 pi <p delta p>)      26/63      52/63           1/2  differ    pyp21 line 391
+
+Reading: the Uehling moments, the electron-nucleus operators (leading and low-energy) and the
+leading electron-electron term (4/15) delta^3(r), counted once, are as printed. Both
+electron-electron alpha^7 parts are exactly half the printed ones, so the total is 26/63, not 52/63.
+The printed parts each carry a '+(1<->2)' (PYP21r lines 2236 and 2254) on an amplitude that,
+in our derivation, already holds both electrons' vertex expansions: one photon, one insertion.
+
+Size of the difference in E_VP: Delta E_VP = (26/63 - 52/63) <p delta^3(r) p> = -(26/63) Q_6T/(4 pi)
+(1 alpha^7 m = 136.1544 kHz with PYP21 Table 6's R_inf c and alpha)
+  2^3S: Q_6T = 0.028099 (Table 4), 0.028099075 (ours, u 1.6e-10); Delta E_VP = -0.000923 alpha^7 m (Table 4's Q_6T), -0.000923 (ours) = -0.1256 kHz
+  2^3P: Q_6T = 0.077524 (Table 4), 0.077525232 (ours, u 7.8e-07); Delta E_VP = -0.002546 alpha^7 m (Table 4's Q_6T), -0.002546 (ours) = -0.3467 kHz
+  He+(1S): no electron-electron term, Delta = 0.
+  2^3S-2^3P transition (E(2^3P) - E(2^3S)): -0.001623 alpha^7 m = -0.2210 kHz
+  2^3S ionization energy (E_I = E(He+) - E(2^3S) moves by -Delta): +0.1256 kHz, against the 477(52) kHz anomaly: 0.026 % of it
+
+Status: our coefficient is exact and derived; not yet checked by the blind checker W5c or an expert.
+Under POLICIES.md this is a suspected error in a published formula, to be confirmed before any
+use outside this repository. It changes Table 5's E_VP by less than one unit of its last printed
+digit for 2^3S (0.001) and by about 2.5 units for 2^3P.
