@@ -1,0 +1,14 @@
+{
+ "c(m, m)": {
+  "alpha": "44*pi/15",
+  "beta": "-4*pi/5"
+ },
+ "B_ee density": {
+  "alpha": "22*pi/15",
+  "beta": "-2*pi/5"
+ },
+ "cancel": true,
+ "S state: B_M1 / Q_6T(b^2)": "-4/15",
+ "all checks pass": true,
+ "status": "derived in SymPy; exploratory (D-007); corrects NOTES 41m and claim P-181"
+}

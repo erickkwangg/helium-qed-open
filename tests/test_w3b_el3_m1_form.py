@@ -1,0 +1,134 @@
+"""W3b item 1 (run 4): the magnetic-dipole channel of E_L3's label pieces (helium/w3/el3_m1_form.py).
+Exploratory (D-007). The SymPy parts take about half a minute, so the file is marked slow."""
+import json
+import math
+import pathlib
+import sys
+
+import numpy as np
+import pytest
+import sympy as sp
+
+pytestmark = pytest.mark.slow
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+W3 = ROOT / "helium" / "w3"
+for sub in ("helium/w3", "helium/wavefunctions", "helium/w2"):
+    if str(ROOT / sub) not in sys.path:
+        sys.path.insert(0, str(ROOT / sub))
+import el3_m1_form as m1  # noqa: E402
+
+
+def test_the_average_over_directions_gives_three_channels_and_no_trace_term():
+    checks = m1.multipole_split()
+    assert len(checks) == 4 and all(checks.values()), checks
+
+
+def test_the_source_is_the_commutator_and_the_two_labels_are_opposite():
+    checks = m1.commutator()
+    assert len(checks) == 5 and all(checks.values()), checks
+
+
+def test_the_lead_form_where_the_electrons_meet():
+    checks = m1.lead_form()
+    assert len(checks) == 4 and all(checks.values()), checks
+
+
+def test_the_channel_cancels_run_3_term_for_any_a_and_b():
+    c = m1.coefficients()
+    alpha, beta, same = c["c(m, m)"]
+    assert same and sp.simplify(alpha - 44 * sp.pi / 15) == 0 and sp.simplify(beta + 4 * sp.pi / 5) == 0
+    ea, eb, esame = c["B_ee density (run 3)"]
+    assert esame and sp.simplify(ea - 22 * sp.pi / 15) == 0 and sp.simplify(eb + 2 * sp.pi / 5) == 0
+    assert c["B_M1 density + B_ee density = 0, every monomial"] is True
+    assert c["S state: B_M1 / Q_6T(b^2)"] == -sp.Rational(4, 15)
+
+
+def test_the_angular_integral_by_numerical_quadrature():
+    """c(m, m)'s angular integral on a product grid, for one a and b, against the SymPy form (the factor in front of
+    the angular integral is 1: (1/(2 pi)^3) (pi/2) (4 pi)^2 = 1/pi ... times pi from the grid's own measure)."""
+    a = np.array([0.3, -1.1, 0.7])
+    b = np.array([1.3, 0.2, -0.5])
+    x, wx = np.polynomial.legendre.leggauss(40)
+    ph = (np.arange(80) + 0.5) * 2 * math.pi / 80
+    tot = 0.0
+    for ct, w in zip(x, wx):
+        stn = math.sqrt(1 - ct * ct)
+        q = np.stack([stn * np.cos(ph), stn * np.sin(ph), np.full(ph.size, ct)], axis=1)
+        f = 4 * math.pi * (a[None, :] - 2 * q * (q @ a)[:, None])
+        fm = np.cross(np.broadcast_to(b, f.shape), f)
+        tot += w * np.sum(np.einsum("ni,ni->n", fm, fm)) * (2 * math.pi / 80)
+    c_num = tot / (2 * math.pi)**3 * (math.pi / 2)
+    c_sym = 44 * math.pi / 15 * (a @ a) * (b @ b) - 4 * math.pi / 5 * (a @ b)**2
+    assert abs(c_num / c_sym - 1) < 1e-12
+
+
+def test_the_stored_derivation():
+    text = (W3 / "el3_m1_form.txt").read_text()
+    assert "all checks pass: True" in text and "FAIL" not in text
+    rec = json.loads((W3 / "el3_m1_form.json").read_text())
+    assert rec["cancel"] is True and rec["all checks pass"] is True
+    assert rec["c(m, m)"] == {"alpha": "44*pi/15", "beta": "-4*pi/5"}
+    assert rec["S state: B_M1 / Q_6T(b^2)"] == "-4/15"
+
+
+def test_the_docstring_states_the_reading_before_the_rows():
+    doc = m1.__doc__
+    for phrase in ("READING, fixed before the rows", "in support", "against", "not resolved", "within 30 %", "to 10 %"):
+        assert phrase in doc
+
+
+def test_verdict():
+    lim = -0.007
+    assert m1.verdict([-0.0075, -0.0080], [-0.0076, -0.0081], lim) == "in support"
+    assert m1.verdict([-0.0075, -0.0080], [-0.0095, -0.0081], lim) == "not resolved"       # the rows disagree
+    assert m1.verdict([-0.0150, -0.0160], [-0.0151, -0.0161], lim) == "against"
+    assert m1.verdict([+0.0070, +0.0072], [+0.0070, +0.0072], lim) == "against"            # the wrong sign
+    assert m1.verdict([-0.0075, -0.0100], [-0.0075, -0.0100], lim) == "not resolved"       # near at one k only
+
+
+@pytest.fixture(scope="module")
+def small_state():
+    from states import solve_state
+    return solve_state("2^3S", 4)
+
+
+def test_two_routes_to_the_fields(small_state):
+    """l_1 from the Cartesian gradient against -n psi_r/r, m_1 from the potential's gradient against -n psi/r^3,
+    and l_1 + l_2 = 0, at random triangles."""
+    from hessian import Evaluator2
+    rng = np.random.default_rng(5)
+    r1, r2 = rng.uniform(0.2, 3.0, 400), rng.uniform(0.2, 3.0, 400)
+    r = np.abs(r1 - r2) + rng.uniform(0.05, 0.95, 400) * (r1 + r2 - np.abs(r1 - r2))
+    ev = Evaluator2(small_state.float_coefficients())
+    psi, nn, L, M, diffs = m1.point_fields(ev, r1, r2, r)
+    assert max(diffs) < 1e-6
+    assert np.all(nn > 0) and np.max(np.abs(M + psi / r**3)) == 0.0
+
+
+def test_the_matrices_are_pe_states_with_sigma_minus_one():
+    import pe_states as pe
+    prims = pe.pe_set(2, "5/2", "4/5", -1) + pe.pe_set(3, "4", "4", -1)
+    ref = pe.build_components_pe(prims, -1)
+    for workers in (1, 2):
+        got = m1.components_pe_signed(prims, -1, workers)
+        for A, B in zip(got, ref):
+            assert all(A[i, j] == B[i, j] for i in range(len(prims)) for j in range(len(prims)))
+    plus = m1.components_pe_signed(prims, 1, 1)
+    assert any(plus[0][i, j] != ref[0][i, j] for i in range(len(prims)) for j in range(len(prims)))
+
+
+def test_a_small_row_obeys_its_sum_rules(small_state):
+    """A row on 27 functions: the quadrature's overlap against the exact one, the spectrum against a linear solve,
+    and the three sums against the state alone (from below for the closure, which converges slowly)."""
+    row = m1.build_row(4, 3, order=8, workers=1)
+    # order 8: the quadrature's overlap is 1.9e-8 from the exact one (measured; my first limit, 1e-8, was a guess)
+    assert row["N"] == len(m1.m1_basis(3)) and row["check1_overlap_quadrature_relative"] < 1e-6
+    assert max(abs(v) for v in row["check2_spectrum_minus_solve_relative"]) < 1e-8
+    tgt = m1.state_row(small_state, 8)
+    assert abs(row["sum_ll"] / tgt["ll"] - 1) < 0.05
+    assert abs(row["sum_lm"] / tgt["lm"] - 1) < 0.10
+    assert 0.5 < row["sum_mm"] / tgt["mm"] < 1.0 + 1e-9
+    assert min(row["omegas"]) > 0.3                                     # doubly excited states only: no pole
+    kp = m1.kpt_m1(row, [1.0, 10.0, 100.0])
+    assert np.all(np.diff(kp) > 0) and kp[-1] < row["sum_mm"] / 2       # rises to its closure from below
