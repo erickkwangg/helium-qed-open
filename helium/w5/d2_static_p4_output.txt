@@ -1,0 +1,8 @@
+W5 stage D2, part 2: the spin-independent static NRQED Hamiltonian through 1/m^4 on the energy shell (d2_static_p4.py)
+H_static = V + (F1p + kappa/4 + 1/8) nabla^2 V + (F1p/8 + F1pp/2 + F2p/4) nabla^4 V + (-kappa/16 - 3/64) {p^2, nabla^2 V} + O(1/m^6)
+  radiative coefficient of nabla^2 V (alpha/pi units, D1's exact form factors): -1/(6*epsilon)  = -1/(6*epsilon) + O(eps^2)
+  radiative coefficient of nabla^4 V (alpha/pi units, D1's exact form factors): -(18*epsilon**2 + 49*epsilon - 44)/(960*epsilon*(2*epsilon - 1))  = -epsilon/16 - 13/320 - 11/(240*epsilon) + O(eps^2)
+  radiative coefficient of {p^2, nabla^2 V} (alpha/pi units, D1's exact form factors): (2*epsilon + 1)/(32*(2*epsilon - 1))  = -epsilon/8 - 1/32 + O(eps^2)
+
+Checks: 1_form_fits: pass, 2_tree_equals_closed_form: pass, 2_tree_Darwin_1/8: pass, 3_equals_part_1: pass
+All checks pass: True
