@@ -1,0 +1,21 @@
+{
+ "stage": "D2 part 1",
+ "units": "alpha/pi times nabla^2 V per electron; m = 1; (4 pi)^eps Gamma(1 + eps) pulled out per loop",
+ "vertex_coefficient_of_nabla2V": "F1p + kappa/4 + 1/8",
+ "tree_Darwin": "1/8",
+ "radiative": "F1p + kappa/4",
+ "E_H0_spin_independent_exact": "-1/(6*epsilon)",
+ "H5_SE_spin_independent_exact": "I_eps + (-1/(6*epsilon))",
+ "d3_limit_at_Lambda_alpha2_lambda": "-2*log(alpha)/3 - log(lambda)/3 - log(2)/3 + 5/18",
+ "checks": {
+  "2_same_for_three_directions": true,
+  "1_tree_is_Darwin_1/8": true,
+  "3_no_pole": true,
+  "4_equals_D3_c0_matched_to_CODATA": true
+ },
+ "all_checks_pass": true,
+ "inputs": [
+  "d1_form_factors.json (exact_in_eps)",
+  "d3_second_order.json (I_eps_closed, c0 for check 4)"
+ ]
+}

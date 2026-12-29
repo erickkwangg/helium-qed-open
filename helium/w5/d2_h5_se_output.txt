@@ -1,0 +1,11 @@
+W5 stage D2, part 1: the spin-independent H'^(5)_SE in d dimensions from our own pieces (d2_h5_se.py)
+  q along (0, 0, 1): spin-averaged ubar' Gamma^0 u = 1 + |q|^2 x (-F1p - kappa/4 - 1/8) + O(|q|^4)
+  q along (1, 0, 0): spin-averaged ubar' Gamma^0 u = 1 + |q|^2 x (-F1p - kappa/4 - 1/8) + O(|q|^4)
+  q along (1, 2, 2): spin-averaged ubar' Gamma^0 u = 1 + |q|^2 x (-F1p - kappa/4 - 1/8) + O(|q|^4)
+Coefficient of nabla^2 V from the vertex: F1p + kappa/4 + 1/8; tree (Darwin) 1/8; radiative F1p + kappa/4
+E_H0's spin-independent coefficient (alpha/pi units) with D1's exact F1'(0), F2(0): -1/(6*epsilon)
+H'^(5)_SE (spin-independent) = (alpha/pi) [I_eps + (-1/(6*epsilon))] sum_a nabla_a^2 V, exact in eps
+  d -> 3 at Lambda = alpha^2 lambda: pole 0, finite part -2*log(alpha)/3 - log(lambda)/3 - log(2)/3 + 5/18
+
+Checks: 2_same_for_three_directions: pass, 1_tree_is_Darwin_1/8: pass, 3_no_pole: pass, 4_equals_D3_c0_matched_to_CODATA: pass
+All checks pass: True
