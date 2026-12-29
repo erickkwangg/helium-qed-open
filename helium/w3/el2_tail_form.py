@@ -257,6 +257,16 @@ def transforms():
     return ft_K, ft_rar, ft_grad_ar
 
 
+_CACHE = {}
+
+
+def cached_coefficients():
+    """`coefficients`, computed once per process (the sphere integrals take a few seconds)."""
+    if "c" not in _CACHE:
+        _CACHE["c"] = coefficients()
+    return _CACHE["c"]
+
+
 def coefficients():
     """sqrt(k) T(k) for one label pairing, as a multiple of |a|^2 (pieces 1, 2) or of Z^2 psi_0^2 tr K (piece 3)."""
     ft_K, ft_rar, ft_grad_ar = transforms()
@@ -279,7 +289,7 @@ def tail_coefficients():
     """E in S(k) - D -> E/sqrt(k) = -sqrt(k) T(k), in the operators of PYP21's Table 4:
     int d^3R |a|^2 = Q_6T/(4 pi) (C4a: Q_6T = 4 pi int |A|^2 for psi ~ r.A), two label pairings;
     int d^3r_2 psi(0, r_2)^2 tr K(r_2) = 4 <delta^3(r_1)/r_2> = Q_3/pi, two nucleus-electron pairs."""
-    c = coefficients()
+    c = cached_coefficients()
     q3, q6t, zz = sp.symbols("Q3 Q6T Z", positive=True)
     return {"K_direct": sp.simplify(-2 * c["K_direct, one pairing, per |a|^2"] * q6t / (4 * sp.pi)),
             "p3_cross": sp.simplify(-2 * c["p3_cross, one pairing, per |a|^2"] * q6t / (4 * sp.pi)),
