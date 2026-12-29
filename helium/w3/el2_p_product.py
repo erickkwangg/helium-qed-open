@@ -326,9 +326,9 @@ def apply_rule(rows, direct_rows, T, levels=None, name="rule PS"):
             g["DK"] = abs(s["D_K_N"] / d["D_K2"] - 1)
             g["energy"] = abs(row["E"] - float(exact_energy(n)))
             out["guards"][f"n{n}_O{om}"] = g
-            for name, v in g.items():
-                if v is None or not v <= LIMITS[name]:
-                    why[n].append(f"row n = {n}, Omega = {om}: guard {name} = {v}")
+            for guard, v in g.items():                 # (a loop variable called `name` overwrote the rule's name
+                if v is None or not v <= LIMITS[guard]:  # in the 'used' label of rule PS2's first print; no number changed)
+                    why[n].append(f"row n = {n}, Omega = {om}: guard {guard} = {v}")
             if not all(math.isfinite(s[k]) for k in ("num", "ratio", "A_K_N", "D_K_N")):
                 why[n].append(f"row n = {n}, Omega = {om}: a sum is not finite")
             out["rows"][f"n{n}_O{om}"] = dict(s, N=[p["N"] for p in row["families"].values()], n=n, omega=om)

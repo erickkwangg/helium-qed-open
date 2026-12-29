@@ -1,0 +1,20 @@
+W3b item 3 (exploratory; estimates), rule PS2: RV1's limit test of N4 on the product state 1s.np, Z = 2, no repulsion
+target T = ln(Z^2 k_0/2) = 3.677275770 (our own ln k_0)
+
+row      N (S, Pe, D)       A_K,N        D_K,N        mean logarithm L   checks 1, 2, 3; A_K, D_K against direct
+n2_O4    [375, 189, 417]    1.294048415  -10.376369  3.748061           1.8e-10, 9.2e-11, 1.2e-09; 1.2e-08, 3.9e-04
+n2_O3    [235, 121, 263]    1.294048414  -10.376667  3.748278           2.2e-10, 9.2e-11, 1.9e-09; 1.0e-08, 3.6e-04
+n3_O5    [525, 266, 598]    0.636248112  -4.653008  3.725016           7.9e-12, 6.2e-10, 5.8e-10; 6.0e-08, 1.9e-04
+n3_O4    [375, 189, 417]    0.636248045  -4.652374  3.723006           9.7e-12, 6.2e-10, 3.5e-09; 4.6e-08, 3.2e-04
+
+n = 2: x = -0.027572; L = 3.748061 at Omega 4 (Omega 3: 3.748278); L - T = +0.070785; u(n) = 0.006261 (step 0.000434, missing weight 0.005826)
+n = 3: x = -0.018664; L = 3.725016 at Omega 5 (Omega 4: 3.723006); L - T = +0.047740; u(n) = 0.006806 (step 0.004019, missing weight 0.002788)
+
+guards: all pass
+used: rule PS2 (n = 2, 3; rule PS's fallback formula)
+two-point on n = [2, 3]: L_inf = 3.676736, weights {'2': -2.0949885350672757, '3': 3.0949885350672757}, c = -2.5868
+the same with (n^2 - 1)/n^3 for x: L_inf = 3.638257
+u: a_rows 0.034182, c_variable_doubled 0.076958; sum 0.111140
+L_inf - T = -0.000540;  ln 2 = 0.693147;  (ln 2)/3 = 0.231049
+VALUE: L_inf = 3.676736, u = 0.111140
+READING: the limit test passes; a slip of ln 2 excluded: True

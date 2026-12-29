@@ -195,6 +195,33 @@ def test_stored_result_is_the_rule_on_the_stored_rows():
         assert row["trk"] == pytest.approx(2.0, abs=1e-5)              # Thomas-Reiche-Kuhn holds without W
 
 
+def test_stored_ps2_result_is_the_fallback_formula_with_the_new_row():
+    path = W3 / "el2_p_product_ps2.json"
+    if not path.exists():
+        pytest.skip("rule PS2 has not been applied yet")
+    stored = json.loads(path.read_text())
+    direct = json.loads((W3 / "el2_p_product_direct.json").read_text())["rows"]
+    rows = pp.load_rows(pp.PS2_LEVELS)
+    assert set(rows) == {(2, 4), (2, 3), (3, 5), (3, 4)}
+    res = pp.apply_rule(rows, direct, stored["target"], levels=pp.PS2_LEVELS, name="rule PS2")
+    assert res["used"] == stored["used"] == "rule PS2 (n = 2, 3; rule PS's fallback formula)"
+    assert not res["why"] and res["pair"] == [2, 3] and set(res["u_terms"]) == {"a_rows", "c_variable_doubled"}
+    assert res["value"] == pytest.approx(stored["value"], abs=1e-12) and res["u"] == pytest.approx(stored["u"], abs=1e-12)
+    assert res["reading"] == stored["reading"] and res["ln2_slip_excluded"] == stored["ln2_slip_excluded"]
+    # the formula, by hand: the two-point extrapolation in x and its u
+    L, Ls, x = res["L"], res["L_step"], res["x"]
+    w3 = x["2"] / (x["2"] - x["3"])
+    assert res["value"] == pytest.approx((1 - w3) * L["2"] + w3 * L["3"], abs=1e-12)
+    for k in ("2", "3"):
+        assert res["u_n"][k] == pytest.approx(2 * abs(L[k] - Ls[k]) + res["u_missing_weight"][k], abs=1e-12)
+    assert res["u_terms"]["a_rows"] == pytest.approx(abs(1 - w3) * res["u_n"]["2"] + abs(w3) * res["u_n"]["3"], abs=1e-12)
+    assert res["u_terms"]["c_variable_doubled"] == pytest.approx(2 * abs(res["value"] - res["L_inf_alt"]), abs=1e-12)
+    # the two rules share n = 2's rows and n = 3's row at Omega = 4
+    ps = json.loads((W3 / "el2_p_product.json").read_text())
+    assert ps["L"]["2"] == pytest.approx(L["2"], abs=1e-12) and ps["L"]["3"] == pytest.approx(Ls["3"], abs=1e-12)
+    assert ps["used"].startswith("FALLBACK") and ps["reading"] == "undecided" and ps["u"] > 1
+
+
 @pytest.mark.slow
 def test_target_is_our_own_lnk0_plus_ln2():
     assert pp.target() == pytest.approx(T, abs=1e-12)
