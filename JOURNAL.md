@@ -8046,3 +8046,27 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Found: S_HR(5s) = 359Z⁶/15625. It equals both our own fit's prediction and the printed formula at n = 5, so the formula's form holds at a state it was not fitted to. Claim P-193 now includes this. Tests: `tests/test_w5_d3.py` 12 of 12 pass with the sources (129 s).
 - Next: unchanged (NOTES 16e).
 - Status: in progress
+
+## 2026-12-29 11:22 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 8)
+- Did:
+  - CI's last run on main passed, so I went straight to the task.
+  - Derived, in SymPy, three more pieces of the vacuum-polarization term E_VP. Each was pushed before a separate script compared it with the paper:
+    - its "high-energy" electron–nucleus part (stage D8, part 2a): three photons between the electron and the nucleus, one with a vacuum-polarization loop, in d dimensions;
+    - our own hydrogen values of the singular operators the paper uses for its hydrogen check (stage D7, part 2a);
+    - the low-energy operator H_L^en rewritten, and the δ-type terms of E_VP added up (stage D8, part 2b).
+- Found:
+  - **High-energy part:** −2/7 and −32/225 + 1/(15ε), in units of α⁴⟨Z³δ³⟩. Both equal the printed values (9 of 9 rows). The 1/ε is the leading vacuum-polarization moment over ε, as it must be to cancel against the second-order term.
+  - **Hydrogen values:** for example ⟨Z³/r³⟩ = −4Z⁶ ln 2Z for 1s. All five operators at five states equal the paper's closed forms (28 of 28 rows).
+  - **The sum:** our H_L^en and high-energy part, with one printed input (a δ coefficient of the second-order term), give the paper's final δ terms, 127Z²/105 included, and the 1/ε cancels (7 of 7 rows). This does not test the printed input.
+  - **So E_VP's derivation is now ours except one piece:** the first-order leftovers of its second-order term in d dimensions (among them a 1/ε, a −2Z² and a ln α). The Wichmann–Kroll constant is a hydrogen input that C8 checked.
+  - These checks find no error. Not blind: I had read every printed expression. Not checked yet by the blind checker W5c or an expert. New claims P-194 and P-195 (derived).
+  - **Mistakes:**
+    - A pushed script cited its printed input as line 2117; it is on lines 2121–2122. Corrected; no value changed.
+    - Two slips caught before a push or commit: a numerical test case that diverges in three dimensions, and a test that tripped over SymPy's branch of the exponential integral.
+  - **Tests:**
+    - The fast set, in four parallel parts: 2,481 passed, 15 skipped, none failed (started at 11:02, before the part 2b tests existed; run 7 had 2,466 and 13).
+    - The new test file `tests/test_w5_d8b.py` in full, with the sources: 17 passed (72 s, beside the fast set).
+  - **Spend** before this run: W5's runs 1 to 7, $81.77. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next: E_VP's last piece, the second-order term's first-order leftovers in d dimensions (shared with E_SE's D3 part 2; their 1/ε must cancel the high-energy one). Then E_VP's hydrogen limit from our own operators against the known hydrogen result (NOTES 17f). W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

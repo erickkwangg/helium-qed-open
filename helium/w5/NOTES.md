@@ -574,3 +574,78 @@ Exact (SymPy); nothing here is an estimate. Not blind: I had read every printed 
 - **A bug in a helper**, before D7 was pushed. The first version of `d7_hydrogen_shr.py`'s `expect()` dropped one factor of φ, so ⟨H_R⟩ came out 0. Fixed before the push; the Dirac check of ⟨H_R⟩ now guards it.
 - **The D7 output's first line** said "1s and 2s" after part 1b had added 3s and 4s. Corrected in the script, and the output re-made before the push; the values were identical.
 - **A test filter.** The first version of `test_w5_d3.py`'s comparison test filtered the "Source lines" line from the committed output only. Fixed before the commit.
+
+## 17. Run 8 (2026-12-29, GitHub Actions run 52503650888; Claude Opus 5.5, max effort)
+
+### 17a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 8b8d1d2 | Stage D8, part 2a, derived: `d8_vp_highenergy.py` with its output (`d8_vp_highenergy.json`, `_output.txt`); pushed before its comparison |
+| e1b0a63 | Its comparison: `compare_d8b.py`, `compare_d8b_output.txt`, with a check of the cited source lines |
+| d0f7d70 | Stage D7, part 2a, derived: `d7_hydrogen_ops.py` with its output (`d7_hydrogen_ops.json`, `_output.txt`); pushed before its comparison |
+| bdc6d88 | Its comparison: `compare_d7b.py`, `compare_d7b_output.txt`, with a check of the cited source lines |
+| 2ca507c | Tests: `tests/test_w5_d8b.py` |
+| 2804753 | Stage D8, part 2b, derived: `d8_vp_en_assembly.py` with its output (`d8_vp_en_assembly.json`, `_output.txt`); pushed before its comparison |
+| 893c2c2 | Its comparison: `compare_d8c.py`, `compare_d8c_output.txt`; the cited line of its printed input corrected (17g); tests |
+
+Tests: `tests/test_w5_d8b.py`, 17 tests (one slow: the D8 part 2a script re-run in a temporary directory, about 20 s). With the sources, all 17 pass (72 s while the fast set ran beside it; 27 s for the first 13 alone). The fast set, in four parallel parts (11:02 to 11:20, started before the part 2b tests existed): 2,481 passed, 15 skipped, none failed.
+
+Exact (SymPy, with mpmath only for checks); nothing here is an estimate. Not blind: I had read every printed expression these scripts re-derive, including E_H1, E_H2, the formula a8 and the hydrogenic values, before writing the code. The protection is the order of work: each derivation was pushed before the script that compares it existed.
+
+### 17b. Stage D8, part 2a: the high-energy electron–nucleus vacuum polarization in d dimensions (`d8_vp_highenergy.py`, 19 s)
+
+- **Where it sits.** PYP21r splits E_VP^en into E_sec^en + E_L^en + E_H^en + E_WK^en (section 9). E_H^en is the hard part: exchanged momenta of order m. Plan section 3, D8: "E_H1, E_H2 (formula `a8`)".
+- **The amplitude, from its Feynman rules.** φ²(0) times the forward amplitude of a free electron at rest (E = m = 1), scattered three times by the static Coulomb field, with one Uehling insertion on one of the three photons: u†V(−q₂)G(q₂)V(q₂ − q₁)G(q₁)V(q₁)u, V(q) = −(4πZα/q²)[1 − ω(−q²)].
+  - G(q) = (p̸ + 1)γ⁰/(p² − 1), p = (1, q), is checked to invert E − α·q − β with explicit Dirac matrices.
+  - Averaged over the two rest spinors, the numerator is T = 4 + q₁·q₂. The same comes from the trace form Tr[(p̸₂ + 1)γ⁰(p̸₁ + 1)(γ⁰ + 1)]/4 and from the Clifford trace rules alone (valid in any dimension, Tr 1 = 4).
+  - Signs: (−4πZα)³ from the potentials, (−q₁²)(−q₂²) from p² − 1, and −ω from [1 − ω]. So E_H = +(4πZα)³φ²(0)∫∫T[ω(−q₁²) + ω(−q₂²) + ω(−q₁₂²)]/(q₁⁴q₂⁴q₁₂²).
+- **The integrals.**
+  - ω(−Q²) = −(α/π)∫₄^∞dt (u(t)/t) Q²/(t + Q²), with the one-loop spectral function of part 1.
+  - q₁·q₂ = (q₁² + q₂² − q₁₂²)/2; partial fractions leave one massive line 1/(q_X² + t). Massless two-loop and massless one-loop factors have no scale and are set to zero (dimensional regularization).
+  - Each surviving term is A(n₁, n₂, 1; t) = ∫∫1/[k²]^{n₁}[(k − q)²]^{n₂}[q² + t]. Its closed form is derived as the massless bubble inside the massive tadpole (a symbolic identity in n₁, n₂, n₃ and d). Both one-loop formulas are checked by numerical integration in d = 3 (four cases, relative differences 5 × 10⁻¹⁸ or smaller).
+  - The t integrals in closed form: M(s) = ∫₄^∞dt u(t)t^s = (4^(1+s)/3)[B(−1 − s, 3/2) + B(−s, 3/2)/2], checked against direct integration (1/15, 1/140, 1/945).
+  - Laurent series in ε with [(4π)^ε Γ(1 + ε)]² pulled out (two loops), the convention of PYP21r line 341 and NOTES section 0.
+  - The spectral function u(t) is the four-dimensional one, as in part 1 and in PYP21r. That is a consistent choice as long as the low-energy terms (δV⁽¹⁾, δV⁽²⁾ and E_sec^en) use the same u, since the regions then split one and the same integrand.
+- **Results (exact):** E_H1 = −(2/7)α⁴⟨Z³δ^d(r₁) + Z³δ^d(r₂)⟩, finite (it is −40 times the second Uehling moment 1/140); **E_H2 = (−32/225 + 1/(15ε))α⁴⟨Z³δ^d(r₁) + Z³δ^d(r₂)⟩**. The pole is exactly the leading moment m₁ = 1/15 over ε. It comes from splitting a UV-finite integrand, so it is infrared and must cancel against the ultraviolet pole of E_sec^en's first-order leftovers.
+- **Compared after the push** (`compare_d8b_output.txt`): 9 of 9 rows equal PYP21r: the integral form of E_H^en (lines 2137–2141), the trace eq:169 (2146), the integral form of E_H1 (2151–2154), the formula a8 (2159–2165), the vanishing at m = 0 (2167), E_H1 (2170) and both parts of E_H2 (2175). Three of the nine rows are compared by reading (structure, not a number).
+
+### 17c. Stage D7, part 2a: hydrogenic nS expectation values of the first-order operators (`d7_hydrogen_ops.py`, 6 s)
+
+- **Why.** PYP21r's one-electron limits of E_SE and E_VP (its Appendix app:hydr; for E_VP lines 2202–2215) need, besides S_HR (part 1), the hydrogenic values of the first-order operators. 16e item 2.
+- **What.** For nS, n = 1 to 5, Z symbolic, from `sympy.physics.hydrogen`:
+  - Z²/r⁴ and Z³/r³, singular, by the cutoff definitions ⟨1/r³⟩ = lim[∫_a^∞dr f/r + f(0)(γ + ln a)] and ⟨1/r⁴⟩ = lim[∫_a^∞dr f/r² − f(0)/a + f′(0)(γ + ln a)], f = ∫dΩ|φ|² = R². The limits are taken in closed form from the small-a expansion of ∫_a^∞r^m e^(−βr)dr. A numerical check (mpmath, 60 digits, a = 10⁻²⁵, Z = 2) agrees to 3 × 10⁻²³ or better, the size of the O(a ln a) remainder. For 1s, SymPy's own limit of the definition gives the same real part (a test; 17g).
+  - Z²/r², p(Z²/r²)p = Z²∫R′²dr and πZδ³(r), regular.
+  - ⟨p πZδ^d(r) p⟩ = 0 in dimensional regularization: near r = 0 the d-dimensional potential goes as r^(−1+2ε), and the radial equation gives φ′(r) = −Zcφ(0)r^(2ε) → 0 (SymPy).
+- **Values** (exact), e.g. 1s: ⟨Z²/r⁴⟩ = 8Z⁶(ln 2Z − 1), ⟨Z³/r³⟩ = −4Z⁶ ln 2Z, ⟨p Z²/r² p⟩ = 2Z⁶; 2s: ⟨Z²/r⁴⟩ = Z⁶(ln Z − 3/8). The ln Z comes out of the cutoff definitions directly (β = 2Z/n). All values: `d7_hydrogen_ops_output.txt`.
+- **Compared after the push** (`compare_d7b_output.txt`): 28 of 28 rows equal: the two cutoff definitions (lines 2755, 2760, by reading), ⟨p πZδ^d p⟩ = 0 (2786), and the printed closed forms of Z²/r⁴ (2781), Z³/r³ (2783), Z²/r² (2784), p Z²/r² p (2785) and πZδ (2787) at n = 1 to 5. Each printed form has at most four constants of its own shape, so five states test the shape as well.
+
+### 17d. Stage D8, part 2b: H_L^en rewritten, and the δ terms of E_VP^en assembled (`d8_vp_en_assembly.py`, 2 s)
+
+- **H_L^en.** Part 1 gave H_L^en = −(13/210)Z∇₁²δ^d(r₁) + (1↔2) (α²; the Uehling q⁴ moment plus the Darwin term of the leading moment). On an eigenstate of H₀: ∇²f = −[p,[p,f]] (checked on generic f and g), p₁²φ = [2(E₀ − V) − p₂²]φ, and V δ^d(r₁) = (1 − Z)δ^d(r₁)/r₂ (using [Z/r₁]_ε δ^d(r₁) = 0, as D3 did). So **H_L^en = (13/105)[2(E₀ + (Z − 1)/r₂ − p₂²/2)Zδ³(r₁) − p₁Zδ³(r₁)p₁] + (1↔2)**.
+- **Assembly** in PYP21r's normalization E = −(2/(15π)){X πZδ³(r₁) + Y p₁πZδ³(r₁)p₁ + …}: X_L = −(13/7)(E₀ + (Z − 1)/r₂ − p₂²/2), Y_L = 13/14, and from part 2a X_H = (337/105 − 1/(2ε))Z².
+- **One input is printed, not ours:** E_sec^en's first-order δ coefficient, (2E₀ − 2/r₂ + ⟨1/r⟩ + Z²/(2ε) − 2Z²) (PYP21r lines 2121–2122). Its d-dimensional part (the Z²/(2ε) − 2Z², from the singular operators X₂ and X₃, and the ln α of the rescaling) is not derived yet.
+- **Sum:** X = E₀/7 − 1/(7r₂) − 13Z/(7r₂) + 13p₂²/14 + ⟨1/r⟩ + 127Z²/105, with no 1/ε: the pole of E_H2 cancels the printed pole of E_sec^en.
+- **Compared after the push** (`compare_d8c_output.txt`): 7 of 7 rows equal: H_L^en's two terms (lines 2099–2100), the transcription of the input (2121–2122), the δ coefficient of E_Ue^en (2187–2188) and of VP:total (2288–2289) without their ln α term, its 1/ε part (zero), and the p₁πZδp₁ term 13/14 (2192).
+- **What this shows, and what not.** Our H_L^en and E_H combine with the printed E_sec^en leftover into the printed final δ terms, and the poles cancel. It does not test that leftover. While planning this step I had added these three pieces in my head and seen 127/105; the script is the derivation of record.
+
+### 17e. Status of the claims
+
+- Claims P-194 (D8 parts 2a and 2b) and P-195 (D7 part 2a), both at `derived`. Not checked by W5c or an expert.
+- As in 16d, neither comparison is a preregistered test on its own; W5's preregistered row is its total, which does not exist yet.
+- **What of E_VP is now ours:** the electron–electron part (part 1; VP3), the S_HR coefficient −2/(15π) (D3), S_HR itself (SH2, SP3), E_H1, E_H2 and H_L^en (this run). **Not ours yet:** E_sec^en's first-order leftovers in d dimensions (their δ coefficient Z²/(2ε) − 2Z², the ln α, and the regular operators of lines 2123–2131, which D3 part 1's X₁, X₂ and third term cover in part), and the Wichmann–Kroll constant (hydrogenic input; C8 checked it).
+
+### 17f. Not done; next steps
+
+1. **E_sec^en's first-order leftovers in d dimensions** (shared with E_SE's D3 part 2). The singular operators (−¼Z²/r₁⁴ from X₂, the Z³/r³-type terms of X₃ = −⟨H_Rφ|Q′φ⟩) must be written as their cutoff-regularized 3D forms (17c's definitions) plus δ terms with a 1/ε and a finite part. One route: the difference between the d-dimensional and the cutoff operator acts only at r = 0, so it can be computed on any function regular there, for example the hydrogenic 1s state in d dimensions near the origin, or in momentum space. The check without the printed answer: the pole must cancel E_H2's 1/(15ε) exactly (17b).
+   - PYP21r does not print this conversion; it keeps [(Zα)²/r₁⁴]_ε ≡ [∇(Zα/r₁)]²_ε (lines 605 and 608) and turns [Z³/r³]_ε into it with the identity of lines 635–641 (Y₁). A reading of its E_sec^en (lines 2121–2124; not derived, not to be used as input): −¼[Z²/r₁⁴]_ε appears as −¼Z²/r₁⁴ (17c's cutoff form) plus (Z²/(2ε) − 2Z²)πZδ³(r₁), that is [Z²/r⁴]_ε = Z²/r⁴ + (−2/ε + 8)Z²πZδ³(r), with the ln α of line 2199 from the change of units. Deriving the −2/ε, the 8 and the ln α is the task.
+   - The near-origin form of the d-dimensional S state (17c: φ′ = −Zcφ(0)r^(2ε) at small r, with c from the d-dimensional Coulomb potential, PYP21r eq. 04) is what makes the d-dimensional integral differ from the cutoff one, so the difference can be computed by splitting ∫d^dr at a small radius a.
+2. Then the one-electron limit of E_VP^en from our own operators and 17c's values, against the hydrogenic Uehling α(Zα)⁶ nS result (EGS01, which C8 used), and the conversion to PYP21's Q basis (D9's `ident`) for the helium assembly.
+3. D7 part 2, the rest: the matching that fixes E_SE's electron–nucleus δ coefficient.
+4. D1 (F₁, F₂ with O(ε) terms) and D3 part 2 for E_SE; step 4's argument as code; sharper 2³P spin rows (low priority).
+
+### 17g. Mistakes and corrections in run 8
+
+- **A wrong cited line in a pushed script.** `d8_vp_en_assembly.py`, as pushed in 2804753, cited its printed input as "PYP21r line 2117"; that is the first line of the E_sec^en equation, and the δ coefficient is on lines 2121–2122. Corrected in 893c2c2, where `compare_d8c.py`'s source check confirms the transcription. No value changed.
+- **A divergent test case**, before the push: the first numerical check of the one-loop bubble used exponents (1, 1/2), for which the d = 3 integral diverges (Γ(0)). It now uses (1, 3/4).
+- **A test that failed for SymPy's reasons**, before its commit: SymPy's direct limit of the 1/r⁴ definition for 1s carries a spurious −8iπZ⁴ (its exponential integral on the principal branch) in a real integral. The test now checks that this constant is all of the imaginary part and that the real part equals ours.
