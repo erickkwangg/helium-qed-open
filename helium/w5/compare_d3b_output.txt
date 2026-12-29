@@ -1,0 +1,14 @@
+W5 stage D3 part 2a: the d-dimensional [Z^2/r^4]_eps in E_VP, ours against PYP21r (arXiv:2012.00503v2)
+Ours: helium/w5/d3_ddim_r4.json (pushed in c806c83 before this script existed).
+Source lines checked: all fragments found
+
+  row (PYP21r line), in units of Z^2             ours   printed  result
+  E_sec^en delta coefficient, 1/eps part (2122)  1/2    1/2      equal
+  E_sec^en delta coefficient, constant (2122)    -2     -2       equal
+  E_Ue^en, ln alpha (2188)                       -2     -2       equal
+  VP:total, ln alpha^-2 (2289)                   1      1        equal
+  the 3D operator left, -(1/4) Z^2/r_1^4 (2124); ours: X2 of D3 part 1  -1/4   -1/4     equal
+  the ln alpha comes from the change of units of Z^2/r_1^4 (2199)  yes    yes      equal
+
+6 of 6 rows equal.
+The pole of these terms plus E_H2's (stage D8 part 2a) is 0; PYP21r's E_Ue^en has no 1/eps (lines 2187-2188).
