@@ -7,6 +7,7 @@ TESTED ON ROWS. The recipe is tested on a known case (below): at a nucleus it gi
 
     python helium/w3/el3_tail_form.py derive            (about 10 s)
     python helium/w3/el3_tail_form.py number            (our own radial moment for 2^3S; an estimate)
+    python helium/w3/el3_tail_form.py analog            (a numerical test of the recipe on one electron)
 
 WHAT IS DERIVED. E_L3's response is (el3_pl3.py, el3_a3.py; YPP18 = arXiv:1808.00806v3, label `eq:PL3c`)
     kPt(k) = (k/10) [3 <S|G|S> - 2 <u|G|v>],   G = 1/(E - H - k) = -(X + k)^-1,   X = H - E,
@@ -42,8 +43,12 @@ KNOWN CASE (`known_case_nuclei`): the same recipe where one electron meets the n
 B_3 = 2 sqrt(2) Z^2 (2 Q_1) exactly (8 sqrt(2) Z^5 for a hydrogen-like 1s state). That tests the recipe; the
 leading forms where the electrons meet are checked on the model of the coalescence (`leading_forms`).
 
-NOT DONE HERE: (i) no test on rows (none exist) and no numerical one-electron analog (NOTES 41d's method would do:
-sources of degree -1 on both sides); (ii) the terms after B_ee/sqrt(k); (iii) the nuclei's part of the label-cross piece
+NUMERICAL TEST ON ONE ELECTRON (`analog`, about 6 s): for a hydrogen-like p state psi = (a.r) h(r) and the source
+w = -(grad V) psi = -Z r (a.r) h/r^3 on both sides (the lead form of every label source where the electrons meet),
+the recipe with m = 1/2 predicts sqrt(k) [<w|w> - k <w|(X + k)^-1|w>] -> 2 sqrt(2) pi Z^2 |a|^2; the radial solver of
+el2_tail_hydrogen.py finds it to 0.0003 % (2p, Z = 1), 0.001 % (2p, Z = 2) and 0.0003 % (3p), by free fits to k = 1e7.
+
+NOT DONE HERE: (i) no test on rows (none exist); (ii) the terms after B_ee/sqrt(k); (iii) the nuclei's part of the label-cross piece
 (by the same counting it starts at (C ln k + D)/k: one source is of degree -1 at a nucleus, the other is smooth
 there apart from the cusp; a judgment, not derived); (iv) the general state (2^3P needs both structures of the
 quadratic form; printed).
@@ -226,6 +231,79 @@ def known_case_nuclei():
             "B_3 per pair": b3, "B_3 of a hydrogen-like 1s state": sp.simplify(b3.subs(PSI0, sp.sqrt(ZS**3 / sp.pi)))}
 
 
+ANALOG_KS = (1e2, 1e3, 1e4, 1e5, 1e6, 1e7)
+ANALOG_TRIPLES = ((1e2, 1e3, 1e4), (1e3, 1e4, 1e5), (1e4, 1e5, 1e6), (1e5, 1e6, 1e7))
+
+
+def analog_prediction():
+    """The recipe for ONE electron (m = 1/2) and the source w = -(grad V) psi = -Z r (a.r) h/r^3 of a hydrogen-like
+    p state psi = (a.r) h(r), h(0) = 1, on both sides: sqrt(k) [<w|w> - k <w|(X + k)^-1|w>] -> c(w, w) per |a|^2.
+    The lead form r (a.r)/r^3 is the one of every label source where the electrons meet (s, U and w above)."""
+    _, ft, _ = tf.transforms()
+    pref = 1 / (2 * sp.pi)**3
+    rad = sp.simplify(sp.Rational(1, 2) * tf.radial(sp.Rational(1, 2)) * sp.sqrt(tf.KK))
+    c = sp.simplify(pref * tf.sphere(sp.expand((ft.T * ft)[0])) * rad / (AV.T * AV)[0])
+    return c * ZS**2
+
+
+def one_electron_analog(ks=ANALOG_KS, Z=1.0, n=40000, state="2p"):
+    """NUMERICAL TEST of the recipe on a hydrogen-like p state (el2_tail_hydrogen.py's radial solver: second-order
+    finite differences on a logarithmic grid, s and d channels): y(k) = sqrt(k) [<w|w> - k <w|(X + k)^-1|w>]/N^2
+    with w = X grad psi = -(grad V) psi, against `analog_prediction`. The closure <w|w> is exact (SymPy). An
+    ESTIMATE in floating point; the grid error is read from halving the grid."""
+    import math
+    import numpy as np
+    import el2_tail_hydrogen as th
+    ch = th.channels("p3", state)
+    energy = float(th.STATES[state][1].subs(th.Zs, Z))
+    rmax = 80.0 if state == "2p" else 160.0
+    num = lambda e: sp.lambdify(th.r, e.subs(th.Zs, Z), "numpy")                        # noqa: E731
+    angs = ((0, 4 * sp.pi), (2, 8 * sp.pi / 9))
+    closure = float(sum(ang * sp.integrate(sp.simplify(th.r**2 * ch["xg"][l // 2]**2), (th.r, 0, sp.oo))
+                        for l, ang in angs).subs(th.Zs, Z))
+    ys = []
+    for k in ks:
+        w_k = 0.0
+        for l, ang in angs:
+            src = num(ch["xg"][l // 2])
+            rr, u, hh = th.solve_channel(l, src, k, Z, n, rmax=rmax, energy=energy)
+            integrand = rr**3 * src(rr) * u                                             # r^2 dr = r^3 dt
+            w_k += float(ang) * float(np.sum(integrand) - 0.5 * (integrand[0] + integrand[-1])) * hh
+        ys.append(math.sqrt(k) * (closure - k * w_k))
+    return closure, ys
+
+
+def analog(args):
+    pred_form = analog_prediction()
+    lines = ["W3b item 1, first step: a numerical test of the recipe on one electron (ESTIMATES; floating point)", "",
+             f"  predicted limit of y(k) = sqrt(k) [<w|w> - k <w|(X + k)^-1|w>]/N^2:  {pred_form}", ""]
+    record = {"prediction": str(pred_form), "states": {}}
+    ok = True
+    for state, Z in (("2p", 1.0), ("2p", 2.0), ("3p", 1.0)):
+        pred = float(pred_form.subs(ZS, Z))
+        closure, ys = one_electron_analog(Z=Z, state=state)
+        _, ys_half = one_electron_analog(Z=Z, state=state, n=20000)
+        grid = max(abs(a - b) for a, b in zip(ys, ys_half))
+        fits = [tf.free_fit(tr, [ys[ANALOG_KS.index(k)] for k in tr])[0] for tr in ANALOG_TRIPLES]
+        lines += [f"  state {state}, Z = {Z:g}:  <w|w>/N^2 = {closure:.9f};  predicted limit {pred:.6f}",
+                  "    k:    " + "  ".join(f"{k:9.0e}" for k in ANALOG_KS),
+                  "    y(k): " + "  ".join(f"{v:9.5f}" for v in ys),
+                  f"    largest change of y when the grid is halved (40000 -> 20000 points): {grid:.1e}",
+                  "    free fits y = E + (C ln k + D)/sqrt(k) on three points: " + "  ".join(f"{e:.5f}" for e in fits),
+                  "    against the prediction: " + "  ".join(f"{100 * (e / pred - 1):+.3f} %" for e in fits), ""]
+        record["states"][f"{state}, Z = {Z:g}"] = {"closure": closure, "predicted": pred, "ks": list(ANALOG_KS), "y": ys,
+                                                   "grid": grid, "fits": fits}
+        ok = ok and abs(fits[-1] / pred - 1) < 2e-3
+    lines.append(f"the last free fit of each state is within 0.2 % of the prediction: {ok}")
+    text = "\n".join(lines)
+    print(text)
+    if args.out:
+        pathlib.Path(args.out).write_text(text + "\n")
+        record["ok"] = bool(ok)
+        pathlib.Path(args.out).with_suffix(".json").write_text(json.dumps(record, indent=1) + "\n")
+    return 0 if ok else 1
+
+
 def derive(args):
     lines = ["W3b item 1, first step: the B/sqrt(k) term of E_L3's label pieces from where the electrons meet (SymPy)", ""]
     checks = leading_forms()
@@ -323,8 +401,10 @@ def main():
     p = sub.add_parser("number")
     p.add_argument("--omegas", type=int, nargs="+", default=[8, 10, 12])
     p.add_argument("--out")
+    p = sub.add_parser("analog")
+    p.add_argument("--out")
     args = ap.parse_args()
-    return {"derive": derive, "number": number}[args.cmd](args)
+    return {"derive": derive, "number": number, "analog": analog}[args.cmd](args)
 
 
 if __name__ == "__main__":

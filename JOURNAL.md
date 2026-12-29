@@ -7779,3 +7779,12 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Tests: the new test file in full (8 passed, 33 s, marked slow), and the tool and smoke tests (21 passed). The fast set was not run again: it passed at 00:05 UTC (2,360), and this addendum adds new files only.
 - Next: item 1 as before (two builders to write, then its rule and tables; more than one run), now with this term in its rule and a test of the constant on its own tables. Item 3 as in NOTES.md 39f. W3b stays the next eligible task (in progress), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-29 00:57 UTC — W3b The rest of W3's step 6: the cross part of E_L beyond the two-electron term (run 3, third addendum)
+- Did: Run 3, a last short addendum. One more test of the formula of the entry above, this time numerical (`helium/w3/el3_tail_form.py analog`; NOTES.md 41n). No table of helium was built and no value formed.
+- Found:
+  - The entry above said the new term was not tested numerically. **Now it is, on one electron:** for an exactly known one-electron state with the same kind of source, the formula predicts a limit of 8.885 766, and the computed response gives 8.885 74 (0.0003 % away). A second state and a second nuclear charge agree as well (0.0003 % and 0.001 %).
+  - So the recipe has two tests: the published constant B₃ (exact) and this one (numerical). **Still open:** a test on helium tables of these pieces, which do not exist yet, and the terms after this one.
+  - Tests: the new test file in full (9 passed, 37 s, marked slow), and the tool and smoke tests (21 passed). The claim P-181 and the task entry now say that this test exists.
+- Next: as in the two entries above.
+- Status: in progress

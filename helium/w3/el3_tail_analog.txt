@@ -1,0 +1,26 @@
+W3b item 1, first step: a numerical test of the recipe on one electron (ESTIMATES; floating point)
+
+  predicted limit of y(k) = sqrt(k) [<w|w> - k <w|(X + k)^-1|w>]/N^2:  2*sqrt(2)*pi*Z**2
+
+  state 2p, Z = 1:  <w|w>/N^2 = 4.188790205;  predicted limit 8.885766
+    k:        1e+02      1e+03      1e+04      1e+05      1e+06      1e+07
+    y(k):   6.31501    7.66007    8.35857    8.67384    8.80434    8.85545
+    largest change of y when the grid is halved (40000 -> 20000 points): 5.8e-08
+    free fits y = E + (C ln k + D)/sqrt(k) on three points: 8.86637  8.88348  8.88552  8.88574
+    against the prediction: -0.218 %  -0.026 %  -0.003 %  -0.000 %
+
+  state 2p, Z = 2:  <w|w>/N^2 = 8.377580410;  predicted limit 35.543064
+    k:        1e+02      1e+03      1e+04      1e+05      1e+06      1e+07
+    y(k):  20.55228   27.76786   32.00315   34.06601   34.96111   35.32252
+    largest change of y when the grid is halved (40000 -> 20000 points): 1.3e-07
+    free fits y = E + (C ln k + D)/sqrt(k) on three points: 35.28315  35.50941  35.53927  35.54266
+    against the prediction: -0.731 %  -0.095 %  -0.011 %  -0.001 %
+
+  state 3p, Z = 1:  <w|w>/N^2 = 3.926990817;  predicted limit 8.885766
+    k:        1e+02      1e+03      1e+04      1e+05      1e+06      1e+07
+    y(k):   6.28572    7.64908    8.35487    8.67264    8.80396    8.85533
+    largest change of y when the grid is halved (40000 -> 20000 points): 3.1e-08
+    free fits y = E + (C ln k + D)/sqrt(k) on three points: 8.86705  8.88358  8.88553  8.88574
+    against the prediction: -0.211 %  -0.025 %  -0.003 %  -0.000 %
+
+the last free fit of each state is within 0.2 % of the prediction: True

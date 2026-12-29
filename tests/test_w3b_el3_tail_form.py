@@ -98,6 +98,25 @@ def test_known_case_at_a_nucleus():
     assert sp.simplify(kc["c(S, S)"] - 64 * unit / 3) == 0 and sp.simplify(kc["c(u, v)"] + 8 * unit) == 0
 
 
+def test_one_electron_analog():
+    """A numerical test of the recipe for two sources of degree -1: hydrogen-like 2p, w = -(grad V) psi on both
+    sides; the response's term in k^(-3/2) against the predicted 2 sqrt(2) pi Z^2 (free fit on k = 1e5, 1e6, 1e7)."""
+    pred = e3.analog_prediction()
+    assert sp.simplify(pred - 2 * sp.sqrt(2) * sp.pi * e3.ZS**2) == 0
+    closure, ys = e3.one_electron_analog(ks=(1e5, 1e6, 1e7), Z=1.0, state="2p")
+    assert abs(closure - 4 * math.pi / 3) < 1e-12
+    fit = e3.tf.free_fit((1e5, 1e6, 1e7), ys)[0]
+    assert abs(fit / float(pred.subs(e3.ZS, 1)) - 1) < 2e-5
+    # two electrons (m = 1) have sqrt(2) times the one-electron factor: c(w, w) = 4 pi |a|^2, and c(U, w), c(s, s)
+    # above are its contractions with b
+    assert sp.simplify(sp.pi / 2 - sp.sqrt(2) * sp.sqrt(2) * sp.pi / 4) == 0
+    rec = json.loads((ROOT / "helium/w3/el3_tail_analog.json").read_text())
+    assert rec["ok"] is True and len(rec["states"]) == 3
+    for row in rec["states"].values():
+        assert abs(row["fits"][-1] / row["predicted"] - 1) < 2e-5 and row["grid"] < 1e-6
+        assert all(a < b < row["predicted"] for a, b in zip(row["y"], row["y"][1:]))
+
+
 def test_radial_moment_of_a_small_state():
     """Q_6T by the radial sum equals the state's own Q6T(); Q_6T(b^2) and B_ee at Omega = 6 are pinned."""
     row = e3.radial_moments("2^3S", (6,))[0]
