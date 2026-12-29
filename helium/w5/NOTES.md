@@ -1149,5 +1149,5 @@ New claims P-213 (D4 part 1 with its comparison) and P-214 (D4 part 1b with its 
 ### 23g. Not done; next steps
 
 1. E₂ waits for the owner (21g).
-2. **E_L3^Λ**, the retardation part of the low-energy part (lines 873–1045): the resolvent to 1/k⁴, the exponentials to k², and the angular integrals of PYP20's Appendix C. Then LEtot2 (lines 1050–1075) as the sum of our H_L1, H_L2 and H_L3.
+2. **E_L3^Λ**, the retardation part of the low-energy part (lines 873–1045): the resolvent to 1/k⁴, the exponentials to k², and the angular integrals of PYP20's Appendix C. Then LEtot2 (lines 1050–1075) as the sum of our H_L1, H_L2 and H_L3. PYP21r's `patkos:20` is PYP20 = arXiv:2004.12728v2 (Phys. Rev. A 101, 062516 (2020)). Task X1 already read its LaTeX source (`heliuma7v13.tex`, helium/derivation/a7-nonradiative/x1/NOTES.md). X1's `seagull_integrals.py` treats PYP20's single-seagull retardation term and may help D5's H_M2. Read, not trusted: X1 is exploratory.
 3. D5 (the middle-energy part E_M), χ of E₁₃ (22f item 2), the on-shell check of the two-field vertices (22f item 3), D7 (matching and the Fourier transform), step 5 for E_SE and the total of the four terms, D10.
