@@ -1,0 +1,21 @@
+W5 task step 5, part 1 (rule S5, s5_vp_rad.py): E_VP, E_rad2, E_rad3 from our own coefficients and values
+Units alpha^7 m. Estimates (u_num: numerical u of our inputs, combined linearly); He+ exact.
+alpha^-1 = 137.035999206, R_inf c = 3.2898419602508e15 Hz (PYP21 Table 6 caption); 1 alpha^7 m = 0.1361543989 MHz
+B50 = -21.55447(13), C40 = 0.41750376958 (C8)
+Guards: d9_minus_bare_is_WK_and_ee: pass, He+_rad2_from_helium_form: pass, He+_rad3_from_helium_form: pass, 2^3S: S_HR_rule: pass, 2^3S: E0_vs_Aznabaev: pass, 2^3S: E4_vs_PYP16: pass, 2^3S: finite: pass, 2^3P: E4_rule_guards: pass, 2^3P: S_HR_rule: pass, 2^3P: E0_vs_Aznabaev: pass, 2^3P: E4_vs_PYP16: pass, 2^3P: finite: pass, He+_Ue_equals_V61_V60_form: pass
+All guards pass: True
+
+term    state                 value     u_num     u_B50            kHz
+E_VP    2^3S      -36.0957497378472  2.44e-05  0.00e+00   -4914.595107
+E_rad2  2^3S      -72.4716592187208  4.37e-10  4.37e-04   -9867.335195
+E_rad3  2^3S      0.223414516694189  1.35e-12  0.00e+00    30.41886922
+E_VP    2^3P      -34.3838347552363  9.59e-05  0.00e+00   -4681.510352
+E_rad2  2^3P       -69.096349846342  1.21e-07  4.17e-04   -9407.771977
+E_rad3  2^3P      0.213009164860757  3.73e-10  0.00e+00    29.00213479
+E_VP    He+(1S)   -34.7160039603045         0  0.00e+00    -4726.73665
+E_rad2  He+(1S)   -69.8855812218643         0  4.21e-04     -9515.2293
+E_rad3  He+(1S)   0.215442195209767         0  0.00e+00    29.33340258
+2^3S: E_VP's VP3 term (13/126) Q6T/pi = 0.000922815663177, S_HR term -(2/(15 pi)) S_HR = -8.61775730922
+2^3S: E_VP's largest u parts: S_HR 2.1e-05, Q57 3.6e-06, Q22 2.7e-08, Q28 2.6e-08
+2^3P: E_VP's VP3 term (13/126) Q6T/pi = 0.00254604462034, S_HR term -(2/(15 pi)) S_HR = -8.09770893401
+2^3P: E_VP's largest u parts: S_HR 6.2e-05, Q57 2.6e-05, E4 6.2e-06, Q28 5.1e-07
