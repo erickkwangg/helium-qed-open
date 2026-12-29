@@ -1,0 +1,12 @@
+W5 stage D6 part 1b: E_14, ours against PYP21r (arXiv:2012.00503v2, section sec:EH)
+Ours: helium/w5/d6_e14.json (pushed in 6e45c5c before this script existed); its checks pass: True.
+Source lines checked: all fragments found
+
+  integrand (lines 1656-1660) as a 4x4 spin matrix, k = q        ours computed       printed as printed     equal
+  H_14 (spin_independent): coefficient of (q.q)(q.q)/q^2, eps -> 0 ours 1/8            printed 1/8            equal
+  H_14 (sigma1.sigma2): coefficient of (q.q)(P1.P2)/q^2, eps -> 0 ours 1/12           printed 1/12           equal
+  H_14 (sigma1.sigma2): coefficient of (q.P1)(q.P2)/q^2, eps -> 0 ours -1/12          printed -1/12          equal
+  terms of ours not in the printed H_14: none
+
+4 of 4 rows equal.
+Not compared: our O(eps) terms of kappa (H_14 has no pole, so they drop out at d = 3).

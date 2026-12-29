@@ -1,0 +1,31 @@
+{
+ "rows": [
+  {
+   "row": "integrand (lines 1656-1660) as a 4x4 spin matrix, k = q",
+   "ours": "computed",
+   "printed": "as printed",
+   "equal": true
+  },
+  {
+   "row": "H_14 (spin_independent): coefficient of (q.q)(q.q)/q^2, eps -> 0",
+   "ours": "1/8",
+   "printed": "1/8",
+   "equal": true
+  },
+  {
+   "row": "H_14 (sigma1.sigma2): coefficient of (q.q)(P1.P2)/q^2, eps -> 0",
+   "ours": "1/12",
+   "printed": "1/12",
+   "equal": true
+  },
+  {
+   "row": "H_14 (sigma1.sigma2): coefficient of (q.P1)(q.P2)/q^2, eps -> 0",
+   "ours": "-1/12",
+   "printed": "-1/12",
+   "equal": true
+  }
+ ],
+ "n_equal": 4,
+ "n_rows": 4,
+ "extra_terms": []
+}
