@@ -1,0 +1,11 @@
+W5 stage D2 part 2: the static spin-independent NRQED Hamiltonian through 1/m^4 on the energy shell,
+ours against PYP21r's delta H_1 + delta H_2 (arXiv:2012.00503v2, eqs. trafo3 and trafo3b)
+Ours: helium/w5/d2_static_p4.json (pushed in 138abb8 before this script existed); its checks pass: True.
+Source lines checked: all fragments found
+
+  coefficient of nabla^2 V          ours F1p + kappa/4 + 1/8               printed F1p + kappa/4 + 1/8               equal
+  coefficient of nabla^4 V          ours F1p/8 + F1pp/2 + F2p/4            printed F1p/8 + F1pp/2 + F2p/4            equal
+  coefficient of {p^2, nabla^2 V}   ours -kappa/16 - 3/64                  printed -kappa/16 - 3/64                  equal
+
+3 of 3 rows equal (the line-302 commutator term is zero on the energy shell, as ours has no
+other operator).

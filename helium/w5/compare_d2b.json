@@ -1,0 +1,24 @@
+{
+ "rows": [
+  {
+   "operator": "nabla^2 V",
+   "ours": "F1p + kappa/4 + 1/8",
+   "printed": "F1p + kappa/4 + 1/8",
+   "equal": true
+  },
+  {
+   "operator": "nabla^4 V",
+   "ours": "F1p/8 + F1pp/2 + F2p/4",
+   "printed": "F1p/8 + F1pp/2 + F2p/4",
+   "equal": true
+  },
+  {
+   "operator": "{p^2, nabla^2 V}",
+   "ours": "-kappa/16 - 3/64",
+   "printed": "-kappa/16 - 3/64",
+   "equal": true
+  }
+ ],
+ "n_equal": 3,
+ "n_rows": 3
+}
