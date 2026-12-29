@@ -8207,3 +8207,30 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper, web page or file asked me to act outside the rules.
 - Next: as in the entry above (NOTES 21e). Until the owner decides, no comparison of E₂ with the paper is pushed.
 - Status: in progress
+
+## 2026-12-29 22:40 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 13)
+- Did:
+  - CI's last run on main passed, so I went straight to the task.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂ and compared nothing that contains it.
+  - Derived, in SymPy, three more rows of E_SE's "high-energy" part (stage D6, part 4): E₅ + E₆ and the anomalous-moment part of E₁₂. In E₅ + E₆ one transverse photon is exchanged between the electrons. On one side it couples through the spin–orbit term, on the other through the magnetic moment. E₁₂ is the anomalous-moment part of the electron's E² term. Pushed before any comparison.
+  - Then checked two more blocks of the paper's total (PYP21r's eq:EH) against the sum of our rows.
+  - Then checked the electron's one-photon couplings that runs 12 and 13 took from the paper (its δH₁) against the Dirac equation with an anomalous moment, on the energy shell (stage D2, part 3). Also pushed before its comparison was run.
+- Found:
+  - **E₅ + E₆ and E₁₂: all 17 compared rows equal the paper's**, the pole and log terms of H₁₂ + H₁₃ included. For example H₅ + H₆ = σ₁·σ₂[−(α/16π){[Zαr₁/r₁³]·[αr/r³] + (1↔2)} − (πα³/8)q].
+  - **Four of the five blocks of the paper's total high-energy part now equal the sum of our rows** (6 of 6 rows equal in the two new ones). Two of them use the paper's constant χ, which is not derived here. The fifth block contains E₂, so it waits for the owner.
+  - **The paper's one-photon couplings agree with the Dirac equation on the energy shell**: 16 of 16 rows, in 3 and 4 space dimensions, with one term read as Hermitian. As printed, that term (4κp^kσ^{ki}B^{ij}p^j) is not Hermitian. Read literally, it is off by its non-Hermitian part. This changes no result: the only row that uses it, E₄, comes out the same either way (checked in code). This is a necessary check only: the rows use these couplings inside second-order sums.
+  - No new error found. Not blind: I had read these parts of the paper before writing code. Not checked by the blind checker W5c or an expert. New claims P-210 to P-212 (derived).
+  - **Mistakes**, none affecting a value, all caught before the affected file was pushed:
+    - one of my own checks first divided zero by zero;
+    - a comparison script could not read our output's operator names;
+    - a test passed an integer where SymPy needed an exact number;
+    - the first version of the Dirac script was too slow.
+  - I wrote the first version of the Dirac comparison while the derivation was running, before its output existed. It ran only after the push (NOTES 22g).
+  - **Tests:**
+    - The fast set, in four parallel parts (22:17 to 22:37): 2,561 passed, 6 skipped, none failed.
+    - The new files in full, with the sources: `tests/test_w5_d6e.py` 11 passed (9 s alone); `tests/test_w5_d2c.py` 7 passed (71 s).
+    - The tests that read the claims and the task list passed on the final text.
+  - **Spend** before this run: W5's runs 1 to 12, $137.82. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next: E₂ waits for the owner. Then E₁₃'s constant χ (derive it, or keep it as an input that W5c re-transcribes blind), the on-shell check of the two-photon couplings, the low- and middle-energy parts, and E_SE's values (NOTES 22f). W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

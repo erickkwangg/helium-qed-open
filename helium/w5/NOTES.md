@@ -981,3 +981,87 @@ Tests: `tests/test_w5_d6c.py`, 10 tests, one of them slow (the whole script re-r
 - Derived and pushed in 2d5daa5, before any comparison, by two methods: time-ordered perturbation theory in an explicit two-mode Fock space, and the static-field energy (e²/2)⟨A(r₂)²⟩. The two agree, at tree level too, and every built-in check passes: the spin trace, the projector contraction in d = 3 to 6, and the bubble integral at d = 3.
 - **Its comparison with the printed E₂ is not in the repository.** I wrote it and ran it in this run, but pushing it was blocked by the run's automated permission check as possibly sensitive. My reading: the check applies POLICIES.md's responsible-disclosure rule ("keep the affected files on a private branch until then") to a comparison with another group's published formula. I did not retry the push and did not publish the comparison another way. **The owner decides** whether and where it goes. Until then, later runs should not push a comparison of E₂ with the paper.
 - No claim row for this part yet, for the same reason; no tests for it are pushed yet.
+
+## 22. Run 13 (2026-12-29, GitHub Actions run 52623128395; Claude Opus 5.5, max effort)
+
+### 22a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| c61f633 | Stage D6 part 4 derived: `d6_e5_e6.py` with its output (`d6_e5_e6.json`, `_output.txt`); pushed before its comparison |
+| d8d272f | Its comparison: `compare_d6e.py`, `_output.txt`, `compare_d6e.json` (with a check of the cited source lines); tests `tests/test_w5_d6e.py` |
+| 5c58753 | Two more blocks of eq:EH against the sum of our rows: `compare_d6f.py`, `_output.txt`, `compare_d6f.json`; its tests |
+| 91d72cc | Stage D2 part 3 derived: `d2_onshell_photon.py` with its output (`d2_onshell_photon.json`, `_output.txt`); pushed before its comparison was run |
+| 4fee5a6 | Its comparison with δH₁'s one-photon vertices: `compare_d2c.py`, `_output.txt`, `compare_d2c.json` (with its source-line check); tests `tests/test_w5_d2c.py` |
+
+Exact (SymPy). Not blind: I had read PYP21r's sections on E₅ + E₆ and E₁₂ + E₁₃ (lines 1415–1437 and 1622–1646) before writing code. While planning, in my reasoning and not in code, I had also checked that the printed E₅ + E₆ integrand gives the printed H₅ + H₆, and that the bubble integral with the loop factor gives eq. nabla1V's 2 ln 2. The protection is the order of work: the derivation was pushed before either comparison script existed.
+
+The owner's decision on E₂ (21g) is still pending. This run does not touch E₂ and compares no block that contains it.
+
+### 22b. Stage D6, part 4: E₅ + E₆ and the κ part of E₁₂ (`d6_e5_e6.py`, 6 s)
+
+- **Input.** Three terms of PYP21r's δH₁ (eq. trafo3), as printed: the magnetic term −(e/4)(1 + κ)σ^{ij}B^{ij} (line 289), the spin–orbit term −(e/8)(1 + 2κ)σ^{ij}{E^i, π^j} (lines 291–292) and the E² term (κ² + κ + 1)e²E²/8 (line 298). Which pairs form E₅, E₆ and E₁₂ follows Table tab:Ei1. Only the seagull part of the spin–orbit term enters: with π = p − eA it is (e²/4)(1 + 2κ)σ^{ij}E^iA^j, and with eE = −∇ₐV its coefficient of eA^j is −(1/4)(1 + 2κ)σₐ^{ij}∇ₐ^iV.
+- **Method.** Time-ordered perturbation theory with one transverse photon at retardation order zero (both vertices depend on positions and spins only): both time orderings, both assignments of the two vertices to the electrons, the tensors explicit in d = 3, 4, 5, 6 with symbolic k and field G = ∇ₐV.
+  - In every d: U/e² = [cₐc_b/(8d)] i σ₁·σ₂ (G·k)/k² e^{ik·(rₐ − r_b)}, with cₐ the seagull's factor and c_b the magnetic one.
+  - In position space, U(a, b) = −[cₐc_b/(8d)] σ₁·σ₂ ∇ₐV·[αr_ab/r_ab³]_ε. The κ-linear part of (1 + 2κ)(1 + κ) is 3κ.
+  - ∇ₐV contains the nucleus' field and the other electron's. The latter gives the square F·F of the electron–electron field, F = [αr/r³]_ε. In momentum space, by the convolution with the bubble integral, F·F → −π²α² g(ε) q^{1−2ε}, with one loop factor (4π)^εΓ(1 + ε) pulled out (PYP21r's convention, line 341) and g(ε) = 4^ε tan(πε)/(πε) = 1 + 2 ln 2 ε + O(ε²).
+- **Results** (κ from D1, d = 3 − 2ε; exact in ε in the JSON):
+  - **H₅ + H₆ = σ₁·σ₂[−(α/16π){[Zαr₁/r₁³]_ε·[αr/r³]_ε + (1↔2)} − (πα³/8)q]** at ε → 0. No pole multiplies them.
+  - **(∇₁V)² = [(Zα)²/r₁⁴]_ε − 2[Zαr₁/r₁³]_ε·[αr/r³]_ε − π²α²{1 + ε(2 ln 2 − 2 ln q)}q + O(ε²).**
+  - **H₁₂ (κ part) = (κ/8)Σₐ(∇ₐV)²**, with κ = (α/π)(1/2 + 2ε + …): (α/π)(1/16 + ε/4){[(Zα)²/r₁⁴]_ε − 2[Zαr₁/r₁³]_ε·[αr/r³]_ε + (1↔2)}, and −(πα³/8)q at ε → 0.
+- **Built-in checks** (all pass; none uses a printed row):
+  - the same exchange code with two tree magnetic vertices gives the Fermi contact term −(e²/(4d))σ₁·σ₂, in d = 3 to 6;
+  - the two time orderings are equal; each d has the single tensor form cₐc_b/(8d) and no spin-independent part;
+  - the isotropic-average trace formula (d6_e14) in d = 3, 4, 5;
+  - Gauss' law for the d-dimensional Coulomb Green's function;
+  - F·F's Fourier transform by two routes, exactly in d: the convolution with Feynman parameters, and the direct transform of r^{−2(d−1)};
+  - g's series against its value at a small ε.
+- **Not derived:** χ of E₁₃ (PYP21r lines 324–340: a low-energy limit of the electron's scattering amplitude off the Coulomb field, from Jentschura et al. 2005, one-loop part only), and the vertices of δH₁ beyond their static spin-independent part (D2 part 2).
+
+### 22c. Compared after the push (`compare_d6e_output.txt`): 17 of 17 rows equal
+
+- Table tab:Ei1's vertex pairs for E₅ and E₆ (lines 1250–1253) and E₁₂'s vertex (line 1262), against our split of the seagull, magnetic and E² terms: 3 rows.
+- The printed integrand of E₅ + E₆ (lines 1422–1425), with its h.c., as a spin-averaged kernel in d = 3, 4, 5, 6. The spin average is written out in the comparison script, apart from the derivation's code: 4 rows. Its second form (lines 1426–1429) in symbolic d: 1 row.
+- H₅ + H₆ (lines 1434–1437): the cross term −1/16 and the q term −1/8: 2 rows.
+- eq. nabla1V (lines 1633–1636): the coefficients 1 and −2, and the q term at ε⁰ and at ε¹: 4 rows.
+- H₁₂ + H₁₃ (lines 1640–1646), from our E₁₂ plus the printed χ (line 339): the [(Zα)²/r₁⁴]_ε and cross coefficients through ε¹, and the q term through ε⁰ with its ln 2 and ln q: 3 rows. These test κ's O(ε) term and nabla1V's O(ε) term, which meet χ's pole; χ itself is the paper's.
+- The source-line check finds all 35 cited fragments on their lines.
+
+### 22d. Two more blocks of eq:EH (`compare_d6f.py`)
+
+- By the paper's own rows, eq:EH's [(Zα)²/r₁⁴]_ε block and its cross-term block come only from E₁₂ + E₁₃ and E₅ + E₆. With χ as printed, **6 of 6 rows equal**: 11/48 and −1/(3ε) for [(Zα)²/r₁⁴]_ε; −11/24 and 2/(3ε) for the cross term; −σ₁·σ₂/16 for its spin part, with no pole (lines 1738–1740, 1742, 1744, 1748).
+- So four of eq:EH's five blocks now equal the sum of our rows; these two use the printed χ. The fifth, the πα³q block (line 1749), contains E₂ and is not compared, pending the owner's decision (21g).
+
+### 22e. Status of the claims
+
+New claims P-210 (D6 part 4 with its comparison), P-211 (the two blocks) and P-212 (D2 part 3 with its comparison, 22h), at `derived`. Not checked by W5c or an expert.
+
+### 22f. Not done; next steps
+
+1. E₂ waits for the owner (21g).
+2. χ of E₁₃: derive the one-loop coefficient of E² from the electron's low-energy scattering amplitude off a Coulomb field, or keep it as an external input with its source and have W5c re-transcribe it blind.
+3. 21e item 2 is done for δH₁'s one-photon vertices (22h). Still open: the two-field vertices (the seagull of 22b, A², E²), whose on-shell check needs the Dirac second-order amplitude with the negative-energy intermediate states.
+4. D4 (low-energy E_L^Λ), D5 (middle-energy), D7 (the matching of E_SE's δ term); then step 5 for E_SE and the total of the four terms (the preregistered row); D10.
+
+### 22g. Mistakes and corrections in run 13
+
+All were caught before a push of the affected file; no value changed.
+- The first run of `d6_e5_e6.py` failed its own check g(0) = 1: putting ε = 0 into g(ε) = 4^ε tan(πε)/(πε) gives 0/0. It now takes the series.
+- `compare_d6e.py` first failed to read our JSON's "N_1.N_1 - 2 N_1.F + F.F": implicit multiplication, then SymPy's own name FF (a finite field). It now uses explicit symbols.
+- A test first called `f2_convolution(3)` with a Python integer, so d/2 became a float; SymPy then left beta(1/2, 1/2) = π unevaluated. Fixed with sp.Integer and expand_func.
+- `d2_onshell_photon.py` first multiplied whole spinor products before truncating them, which was too slow. I stopped that run and made it truncate after each product, which is exact through η³.
+- I wrote the first version of `compare_d2c.py` while `d2_onshell_photon.py` was running, before its output existed. It was run only after that output was pushed (91d72cc). Its second version, which adds the Hermitian reading and the E₄ check, was written after the first comparison had run.
+
+Tests: `tests/test_w5_d6e.py`, 11 tests, all pass with the sources (9 s alone, the whole-script re-run included; 22 s beside the fast set).
+`tests/test_w5_d2c.py`, 7 tests, one of them slow (the whole script re-run); all 7 pass with the sources (71 s in full; the fast part 10 s).
+
+### 22h. Stage D2, part 3: δH₁'s one-photon vertices on the energy shell (`d2_onshell_photon.py`, 25 s for d = 3, 2.5 minutes with d = 4)
+
+- **Why.** D6 parts 2 and 4 took δH₁'s vertices as printed (21b, 22b). On the energy shell, the first-order matrix element of a Foldy–Wouthuysen Hamiltonian between free states does not depend on the version of the transformation: the generator's part is iS(E − E′ + ω), which vanishes there. So it must equal the Dirac matrix element. This is a necessary condition only: the rows use the vertices inside second-order sums, where versions that agree on the shell can still differ term by term.
+- **Derived** (pushed in 91d72cc): a transverse external field A = ε e^{iq·x − iωt}, ε·q = 0, absorbed by a free electron, p → p + q, with ω = E(p + q) − E(p). The vertex is γ^μ + (iκ/2)σ^{μν}q_ν (F₁ = 1, F₂ = κ; the slopes belong to δH₂). The spinors are normalized to u†u = 1. Expanded through third order in the momenta, in d = 3 and d = 4. Built-in checks: current conservation on the shell, no even orders, and the first order is the Pauli coupling with g = 2(1 + κ).
+- **Compared after the push** (`compare_d2c_output.txt`). δH₁'s terms linear in A through 1/m³ (lines 287–304) give the same amplitude:
+  - at first order in the momenta, exactly, in both dimensions;
+  - at third order, exactly, in both dimensions, tree and κ parts, provided one term is read as its Hermitian part: **16 of 16 rows equal**, the E₄ check below included.
+- **The term.** As printed, 4κp^kσ^{ki}B^{ij}p^j (line 296) has p′ on the left and p on the right, and that operator is not Hermitian (the script tests it). Read literally, it differs from the Dirac amplitude by its anti-Hermitian part, which at d = 3 is (iκ/8)(σ·q) ε·(p × q). Its Hermitian part, (1/2)[p′^kσ^{ki}B^{ij}p^j + p′^jσ^{ki}B^{ij}p^k] in the matrix element, gives the Dirac result exactly.
+- **This changes no row.** The only row that uses this vertex is E₄. Its printed integrand carries "+ h.c.". With D6 part 2's engine, E₄ comes out the same with either reading, in d = 3 and 4, although the two vertices differ (a negative control). So P-208's E₄ stands as it was.
+- So δH₁'s one-photon vertices, with κ, are now checked against the Dirac theory on the shell. The two-field vertices (the seagull in E₅ + E₆, A² in E₂, E² in E₁₂) are not checked this way (22f item 3).
