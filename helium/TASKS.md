@@ -1280,6 +1280,7 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - **Mistakes** (NOTES 44i): rule PS's step rows; n = 4 put into the rule before I knew its rows could hold the state; a label bug in rule PS2's first print (no number changed).
   - **The task's "Done when" passes and W3b is closed** (NOTES 44j). Left open, for a later task if the owner wants it: item 3 at fixed n by one-electron resolvents, or with a third state (n = 4 at Ω = 5 and 6); item 1's u (NOTES 43m); item 5 for 2³P.
   - Tests: `tests/test_w3b_el2_p_product.py` (16 fast, 2 slow; the fast ones take 6 s).
+  - Addendum (run 6, after the notes above were pushed; NOTES 44k; a reading of the stored rows, with a test, so the file now has 17 fast tests): check 3 of the n = 4 rows fails at k = 0.1 only, in the two families that have a level 0.0028 from that photon energy (4p lies above 3s and 3d). A weakness of the check on this state, not shown to be a fault of the spectrum. Neither rule's value changes.
   - Spend: W3's 30 runs are logged at $571.68 and W3b's first five runs at $105.07; this run is logged by the workflow. Together they count under W3's cap of $2,000.
 
 ### W5 — Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation

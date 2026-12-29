@@ -222,6 +222,27 @@ def test_stored_ps2_result_is_the_fallback_formula_with_the_new_row():
     assert ps["used"].startswith("FALLBACK") and ps["reading"] == "undecided" and ps["u"] > 1
 
 
+def test_check3_of_n4_fails_only_at_the_photon_energy_next_to_its_pole():
+    """NOTES 44k (an addendum): 4p lies (Z^2/2)(1/9 - 1/16) above 3s and 3d, so the 3S^e and 3D^e families have a
+    level 0.0028 from check 3's lowest photon energy, k = 0.1. The check fails there and nowhere else."""
+    gap = 0.1 - 2 * (1 / 9 - 1 / 16)
+    for om in (4, 3):
+        row = json.loads((W3 / "el2_p_product_rows" / f"n4_O{om}.json").read_text())
+        assert row["kcheck"] == [0.1, 100.0, 1e4]
+        c3 = {f: p["check3_J_spectrum_minus_solve_relative"] for f, p in row["families"].items()}
+        for fam in ("S", "D"):
+            assert min(abs(w + 0.1) for w in row["families"][fam]["omegas"]) == pytest.approx(gap, abs=1e-5)
+            assert abs(c3[fam][1]) < 1e-9 and abs(c3[fam][2]) < 1e-11
+        assert abs(c3["S"][0]) > 1e-6                                   # the failure rule PS's guard saw
+        assert all(abs(v) < 1e-8 for v in c3["Pe"])                     # no such level in 3P^e
+        assert min(abs(w + 0.1) for w in row["families"]["Pe"]["omegas"]) > 1.0
+    for key in ("n2_O4", "n3_O4", "n3_O5"):                             # the states of the values: no level near k = 0.1
+        row = json.loads((W3 / "el2_p_product_rows" / f"{key}.json").read_text())
+        for p in row["families"].values():
+            assert min(abs(w + 0.1) for w in p["omegas"]) > 0.09
+            assert all(abs(v) < 1e-8 for v in p["check3_J_spectrum_minus_solve_relative"])
+
+
 @pytest.mark.slow
 def test_target_is_our_own_lnk0_plus_ln2():
     assert pp.target() == pytest.approx(T, abs=1e-12)
