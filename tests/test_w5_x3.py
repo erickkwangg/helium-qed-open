@@ -1,7 +1,8 @@
 """Tests of W5 run 9: stage D3 part 2b, X3 = -<H'^(4) Q'>, the Y1 identity and the first-order leftover of the
 second-order terms (helium/w5/d3_x3.py), and stage D8 part 2c, the hydrogen-like nS limit of E_VP's Uehling
 electron-nucleus term from our own operators (helium/w5/d8_vp_hydrogen.py); with their comparisons (compare_d3c.py,
-compare_d8d.py)."""
+compare_d8d.py). Also stage D9 part 3 (d9_vp_qbasis.py, compare_d9c.py), task step 4 (d11_rad23.py, compare_d11.py) and
+stage D3 part 2c, the product-state test of the leftover's two-electron bookkeeping (d3_product_test.py)."""
 
 import json
 import os
@@ -171,3 +172,32 @@ def test_rad23_committed_and_reproduced(tmp_path):
     assert "3 of 3 rows equal." in r.stdout and "DIFFER" not in r.stdout
     if os.environ.get("W5_SOURCES"):
         assert compare_d11.check_sources(os.environ["W5_SOURCES"]) == []
+
+
+# ---------------------------------------------------------------------------------------------- stage D3 part 2c
+
+def test_product_state_additivity_committed_and_reproduced(tmp_path):
+    res = json.loads((W5 / "d3_product_test.json").read_text())
+    assert res["all_pass"] is True and res["hr_cross_cancels"] is True and res["delta_r1_over_r2_cancels"] is True
+    assert len(res["pairs"]) == 8 and set(res["pairs"].values()) == {"0"}
+    assert set(res["K_hydrogenic"].values()) == {"0"}
+    assert res["symbolic_difference_is_minus4_eb_Ka_plus_ea_Kb"] is True
+    assert len(res["negative_controls_1s_2s"]) == 6 and "0" not in res["negative_controls_1s_2s"].values()
+    for n in ["d3_x3.json", "d7_hydrogen_ops.json", "d3_second_order.json", "d3_product_test.py"]:
+        shutil.copy(W5 / n, tmp_path / n)
+    subprocess.run([sys.executable, str(tmp_path / "d3_product_test.py")], check=True, capture_output=True, cwd=tmp_path)
+    assert json.loads((tmp_path / "d3_product_test.json").read_text()) == res
+
+
+def test_product_state_test_catches_a_changed_leftover():
+    """A coefficient of the committed leftover changed by 1/3 must break the product identity."""
+    import d3_product_test as pt
+    x3 = json.loads((W5 / "d3_x3.json").read_text())
+    ops = json.loads((W5 / "d7_hydrogen_ops.json").read_text())
+    x1, L = pt.ee_off(x3, sp.Rational(1, 2))
+    a, b = pt.orbital("1s", ops), pt.orbital("3s", ops)
+    assert sp.simplify(pt.two_electron(x1, L, a, b) - pt.one_electron(x3, a) - pt.one_electron(x3, b)) == 0
+    for k in ("p1^2 (Z/r1) p2^2", "u1^2 Z/r1", "u1 Z^2/r1^2", "Y1", "pi Z delta(r1)/r2"):
+        bad = dict(L)
+        bad[k] = bad[k] + sp.Rational(1, 3)
+        assert sp.simplify(pt.two_electron(x1, bad, a, b) - pt.one_electron(x3, a) - pt.one_electron(x3, b)) != 0, k
