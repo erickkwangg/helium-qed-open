@@ -1,7 +1,7 @@
 """W5 task step 4: the operator forms of E_rad2 and E_rad3 for helium triplet states, from the hydrogenic two- and
 three-loop results.
 
-Task W5 (helium/TASKS.md), plan in helium/w5/NOTES.md (section 5; 11e; 18f item 2). Exact (SymPy). The hydrogenic
+Task W5 (helium/TASKS.md), plan in helium/w5/NOTES.md (section 5; 11e; the record of this step is section 18e). Exact (SymPy). The hydrogenic
 constants B50 and C40 stay symbols: task C8 checked their values and the forms of the hydrogenic terms against sources
 by other authors (helium/checks/c8/REPORT.md, rows B50, "Three-loop bracket" and "E_rad3 for the 2^3P centroid").
 compare_d11.py compares the result with PYP21's eq:QED2 and eq:QED3 after this output is pushed.

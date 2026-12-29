@@ -670,3 +670,82 @@ Exact (SymPy, with mpmath only for checks); nothing here is an estimate. Not bli
 - **Not blind:** I had read the printed δ coefficient and had seen in my head, while writing 17f, that −¼ × (−2/ε + 8) gives it. The derivation of record is the script, pushed before its comparison.
 - **Next** (replaces 17f item 1): X₃ in code (its [Z²/r⁴]_ε share, its Darwin term, Y₁), then E_sec^en's regular leftovers, then E_VP^en's one-electron limit from our own operators against the hydrogenic Uehling α(Zα)⁶ result (17f item 2). The same conversion serves E_SE (D3 part 2), where the coefficient of [Z²/r⁴]_ε also carries O(ε) terms (stage D1).
 - Tests: `tests/test_w5_d8b.py`, now 20 tests (one slow); all 20 pass with the sources (32 s). The fast set (17a) ran before this part existed.
+
+## 18. Run 9 (2026-12-29, GitHub Actions run 52511006445; Claude Opus 5.5, max effort)
+
+### 18a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| a6a83ce | Stage D3, part 2b, derived: `d3_x3.py` with its output (`d3_x3.json`, `_output.txt`); pushed before its comparison |
+| 19cc9e0 | Its comparison: `compare_d3c.py`, `compare_d3c_output.txt`, with a check of the cited source lines |
+| 675c4f6 | Stage D8, part 2c, derived: `d8_vp_hydrogen.py` with its output (`d8_vp_hydrogen.json`, `_output.txt`); pushed before its comparison |
+| 61ef47c | Its comparison: `compare_d8d.py`, `compare_d8d_output.txt` (C8's transcriptions, imported; PYP21r's source lines checked) |
+| 7653e3d | Tests: `tests/test_w5_x3.py` |
+| 5b80c7d | Stage D9, part 3, derived: `d9_vp_qbasis.py` with its output (`d9_vp_qbasis.json`, `_output.txt`); pushed before its comparison |
+| 1a317a1 | Its comparison: `compare_d9c.py`, `compare_d9c_output.txt`, with a check of the cited source lines |
+| 3e3a95c | Tests of D9 part 3 (same file) |
+| 4af784b | Task step 4 derived: `d11_rad23.py` with its output (`d11_rad23.json`, `_output.txt`); pushed before its comparison |
+| 890b7b8 | Its comparison: `compare_d11.py`, `compare_d11_output.txt`, with a check of the cited source lines |
+| f23652e | Tests of step 4 (same file) |
+
+Exact (SymPy); nothing here is an estimate, and no energy of helium is evaluated. Not blind: I had read every printed expression these scripts re-derive (PYP21r's X₃, Y₁, `Eseco:tot`, E_sec^en, its hydrogenic limit, and PYP21's E_VP), and C8's report, which names the 1S and 2S Uehling constants. The protection is the order of work: each derivation was pushed before the script that compares it existed.
+
+### 18b. Stage D3, part 2b: X₃, the Y₁ identity and the whole first-order leftover (`d3_x3.py`, 3 s)
+
+- **Where it sits.** D3 part 1 left X₃ = −⟨H′⁽⁴⁾Q′⟩ as a definition, and D3 part 2a took the total coefficient −¼ of [Z²/r₁⁴]_ε partly from reading (17h). This part derives both, in d dimensions, using D3 part 1's generic function and exact rational points (`d3_second_order.py`, imported).
+- **The steps** (each checked exactly):
+  - The p⁴ term: with A = p₁² + p₂² and Aφ = 2(E₀ − V)φ, ⟨A²Q′⟩ = 4⟨(E₀ − V)²Q′⟩ − 2⟨Σₐ∇ₐV·∇ₐQ′⟩. The integrand identity behind the second term is checked pointwise as "2(E₀ − V)f[A, Q′]f = c ∇V·∇Q′ f² + a divergence", which fixes c = −2 (c = −1 fails). The δ terms of ∇²Q′ appear on both sides alike, so they cancel as distributions. Then ⟨p₁²p₂²Q′⟩ = ⟨p₁²φ|Q′|p₂²φ⟩ for a real state.
+  - Σₐ∇ₐV·∇ₐQ′ = −2(Z²/r₁⁴ + Z²/r₂⁴) + 2Z(r₁/r₁³ − r₂/r₂³)·r/r³ (fit at three points, checked at a fourth); ½(E₀ − V)²Q′ = Σₐ[uₐ²Z/rₐ + 2uₐZ²/rₐ² + [Z/rₐ]³], u₁ = E₀ + Z/r₂ − 1/r (an algebraic identity of the d-dimensional functions; unique).
+  - The Darwin term: −(πZ/2)δ^d(r₁)Q′ = −Z·πZδ(r₁)/r₂ (δ^d[1/r]_ε = 0).
+  - The Breit term: ½⟨p₁Xp₂Q′⟩ = ½∫(∂₁φ)Q′X(∂₂φ). The integrand difference is a divergence, because ∂₁ᵢX^ij = 0 and ∂₁∂₂Q′ = 0 (both checked; X's Fourier transform is transverse, so the first holds at r = 0 too). A current without its f² part fails.
+  - The Y₁ identity: ⟨[Z²/r₁⁴]_ε⟩ = −2⟨[Z/r₁]³_ε⟩ − 2⟨Y₁⟩, Y₁ = (E₀ + Z/r₂ − 1/r − p₂²/2)Z²/r₁² − ½p₁(Z²/r₁²)p₁. With the form of Y₁ given, the code solves for both coefficients and the divergence currents (unique solution; residual −2(Z²/r₁²)fρ, which vanishes on the eigenstate). With −1 in front of Y₁ no divergence closes it. In d dimensions ∇²[Z/r]²_ε = 2[Z²/r⁴]_ε + 2[Z/r]_ε∇²[Z/r]_ε, and the last term is δ^d[1/r]_ε = 0.
+- **The assembly** X₁ + X₂ + X₃ + third term, by linear algebra on named operators (X₁, X₂ and the third term read from `d3_second_order.json`). Per electron, with (1↔2):
+  - X₁ = E⁽⁴⁾(2⟨1/r⟩ − 4E₀);
+  - (2E₀ + ⟨1/r⟩)πZδ(r₁) − 2πZδ(r₁)/r₂ + u₁²Z/r₁ + 2u₁Z²/r₁² − Y₁ − ½p₁²(Z/r₁)p₂² − ¼[Z²/r₁⁴]_ε + p₁ⁱ(Z/r₁)X^ij p₂ʲ.
+  - X₃'s share of [Z²/r⁴]_ε is +½ − ½ = 0, so the total −¼ is X₂'s; the electron–electron gradient terms of X₂ and X₃ cancel exactly; no [Z/r]³_ε is left. So D3 part 2a's −¼ is now derived, not read, and its δ coefficient Z²(1/(2ε) − 2 − 2 ln α) follows unchanged.
+- **One electron**, done by a separate pass of the same steps (V = −Z/r, Q = −Z/(4r), Q′ = 2Z/r): X₁ = −4E₀E⁽⁴⁾ and 2E₀πZδ − ¼[Z²/r⁴]_ε + E₀²Z/r + E₀Z²/r² + ½pZ²/r²p. It equals the helium result with electron 2 and the electron–electron terms dropped (a check that caught a sign slip of mine, 18h).
+- **Compared after the push** (`compare_d3c_output.txt`): **33 of 33 rows equal**: X₃'s printed terms (PYP21r lines 612–614 and 624–628), the Y₁ identity (636), every coefficient of `Eseco:tot`'s first-order bracket (654–666), every coefficient of E_sec^en (2121–2131), and the leftover terms of the one-electron limit (2205–2210). Neither result has an operator the other lacks. A reading: line 614 prints r^i r^j/q² in X₃'s Breit term; our derivation and lines 665 and 2130 have r^i r^j/r², so line 614's q² is a misprint with no effect on any later line.
+
+### 18c. Stage D8, part 2c: the hydrogen-like limit of E_Ue^en (`d8_vp_hydrogen.py`, 1 s)
+
+- **What.** Plan section 3, D8's check: E_Ue^en = E_sec^en + ⟨H_L^en⟩ + E_H^en for one electron in nS, n = 1 to 5, from our own pieces only: the prefactor −2/(15π) and S_HR(nS) (D3 part 1, D7 part 1), X₁ and the one-electron leftover (D3 part 2b), the conversion of [Z²/r⁴]_ε (D3 part 2a), H_L^en (D8 part 2b, with ⟨pπZδ^d p⟩ = 0, D7 part 2a), E_H^en (D8 part 2a), and D7 part 2a's hydrogenic values; ⟨Z/r⟩ from `sympy.physics.hydrogen` (equal to −2E₀).
+- **Results (exact).** At every n the 1/ε poles cancel, and ln Z and ln α come only as ln(Zα). In units of α(Zα)⁶m/(πn³): V₆₁ = −2/15 for all five states; V₆₀(1S) = (4/15)(ln 2 − 1289/420), V₆₀(2S) = −743/900, V₆₀(3S) = −1139/1575 − (4/15) ln(3/2), V₆₀(4S) = −5363/8400 − (4/15) ln 2, V₆₀(5S) = −214/375 − (4/15) ln(5/2).
+- **Compared after the push** (`compare_d8d_output.txt`): **26 of 26 rows equal.** V₆₁ against CODATA 2022 and EGS01; the 1S and 2S constants against EGS01 (Mohr's 1S result) and YPP19, as C8 transcribed them (C8's constants imported, not retyped); n = 3 to 5 against PYP21r's own formula (line 2215, with the 1/π that C8 found missing restored).
+- **What this shows.** The 1S and 2S rows test the whole one-electron chain of E_VP^en against results by other authors: S_HR, the rewriting (D3 parts 1, 2a, 2b), H_L^en, E_H^en (D8 parts 1, 2a, 2b) and the hydrogenic values (D7). The n = 3 to 5 rows test it only against the paper. A test (`test_hydrogen_limit_is_sensitive_to_the_leftover`) shows that a wrong leftover coefficient changes V₆₀(2S). The electron–electron and two-electron terms of the helium operator are not tested by this limit.
+
+### 18d. Stage D9, part 3: E_VP in PYP21's Q basis (`d9_vp_qbasis.py`, under 1 s)
+
+- **What.** Our whole E_VP for the triplet states: E_Ue^en from 18b and 18c's pieces (the δ coefficient X = X_sec + X_L + X_H, with X_sec now ours from 18b instead of the printed input that D8 part 2b used), the electron–electron term (26/63)⟨pδ³(r)p⟩ from D8 part 1 (VP3), and the Wichmann–Kroll constant 19/45 − π²/27 as a hydrogenic input (C8's checked value, imported). Written as (1/π){Σ c_k Q_k} + E_VP^sec using only Table 4's definitions (PYP21 lines 754–826) and the 1↔2 symmetry of |ψ|². The 1/ε poles cancel in X.
+- **Compared after the push** (`compare_d9c_output.txt`): **21 of 22 rows equal**: every coefficient of PYP21's E_VP (lines 389–395) and the S_HR prefactor of E_VP^sec (402), including (−E₀/105 + 137Z²/1050 − π²Z²/54 − Q₇/15 − (Z²/15) ln α⁻²)ZQ₁, except **Q₆T: ours 13/126, printed 13/63**, the VP3 factor 2 of run 1 (P-185), now seen in the paper's final helium formula. Neither has an operator the other lacks.
+- **So E_VP's operator is now ours, except the Wichmann–Kroll constant** (a hydrogenic input, checked by C8). Its value for 2³S and 2³P is the printed formula's value plus VP3's shift: run 1 computed that shift with H3's Q₆T, −0.000 923 α⁷m (2³S) and −0.002 546 α⁷m (2³P). This run evaluated no energy. Step 5's assembly and comparison, with u, is still to do.
+
+### 18e. Task step 4: the operator forms of E_rad2 and E_rad3 (`d11_rad23.py`, under 1 s)
+
+- **What.** Plan section 5 and 11e: that PYP21's eq:QED2 and eq:QED3 follow from the hydrogenic two- and three-loop terms, and that no electron–electron term survives on triplet states. B₅₀ and C₄₀ stay symbols: C8 checked their values, the forms of the hydrogenic terms and the 2³P centroid (C₄₀'s l ≥ 1 part is the anomalous-moment spin term, which averages to zero over the centroid).
+- **Steps** (exact): the hydrogenic nS terms Z⁵B₅₀/(π²n³) and Z⁴C₄₀/(π³n³) (α⁷m, atomic units) are matched to a contact operator c δ³(rₐ) with ⟨δ³(r)⟩ = |R_n0(0)|²/(4π). One c serves n = 1 to 6: (Z²/π)B₅₀ and (Z/π²)C₄₀. R_n1(0) = 0, so the contact operator gives nothing for a p electron, as an S-state term must. Summed over both electrons, with Q₁ = 4π⟨δ³(r₁)⟩: **E_rad2 = (Z²/(2π²))Q₁B₅₀, E_rad3 = (Z/(2π³))Q₁C₄₀**; for He⁺, 32B₅₀/π² and 16C₄₀/π³.
+- **The electron–electron terms.** Power counting at α⁷m (loops L, the interaction vertex, the contact density α³, k extra exchanges, j derivative pairs: L + 1 + 3 + k + 2j = 7) leaves j = 0 for L = 2 and L = 3. So every such term is δ³(r) times a function regular at r = 0, and a spatial function odd under 1 ↔ 2 vanishes at r₁ = r₂ (checked on a generic antisymmetrized product). They all vanish on the triplets.
+- **Compared after the push** (`compare_d11_output.txt`): **3 of 3 rows equal**: eq:QED2 (PYP21 line 412), eq:QED3's prefactor (418; its bracket equals C₄₀ by C8's exact check) and the paper's reason for dropping the electron–electron terms (406–409, by reading). Our counting adds why the antisymmetry is enough at this order.
+- So task step 4 is done.
+
+### 18f. Status of the claims
+
+- New claims P-197 (D3 part 2b), P-198 (D8 part 2c), P-199 (D9 part 3) and P-200 (step 4), all at `derived`. Not checked by W5c or an expert.
+- As in 16d and 17e, none of these comparisons is a preregistered test on its own; W5's preregistered row is the total of the four terms, which does not exist yet.
+
+### 18g. Not done; next steps
+
+1. **E_SE's first-order part**, the bulk of W5 (D0–D2, D4–D7): the one-loop form factors F₁, F₂ with their O(ε) terms (D1, also needed because the coefficient of [Z²/r⁴]_ε in E_SE carries O(ε) terms that multiply its pole), H⁽⁵⁾_SE in d dimensions (D2), the low-energy part E_L^Λ (D4), the middle-energy part (D5), the high-energy part E₁ … E₁₆ (D6), and the hydrogenic matching that fixes E_SE's δ coefficient (D7). The second-order leftover of 18b is shared and done.
+   D1's target is PYP21r lines 2501–2511 (F₁⁽¹⁾ and F₂⁽¹⁾ to q⁴, each with its 1/ε and O(ε) terms, in D = 4 − 2ε, cited to Bonciani et al. 2003); nobody here has checked them (plan section 1). Route: the one-loop vertex with Feynman parameters, D-dimensional Dirac traces with projectors, expanded in q²; a check without the printed answer: F₂(0) = 1/2 (κ = α/(2π)) and F₁′(0)'s IR pole against the low-energy part's UV pole (D3 part 1's I_ε).
+2. Step 5 for E_VP: E_VP(2³S), E_VP(2³P) and E_VP(He⁺) from 18d's coefficients, our S_HR (SH2, SP3) and H5's expectation values, with u, then the per-term comparison with Table 5. He⁺'s E_VP is 18c's 1S result at Z = 2 plus Wichmann–Kroll. First a rule for u, pushed before any value, which also names the sources of E₀ and E⁽⁴⁾ (R3 has ℰ⁽⁴⁾ for 2³S, `helium/w2/NOTES.md`; H5 used PYP16's E⁽⁴⁾ and Aznabaev et al.'s E₀). Expected from the coefficients alone (a reading, not a result): E_VP(ours) − H5's printed-formula E_VP = VP3's shift plus the small S_HR differences.
+   A test of 18b's two-electron bookkeeping that the hydrogen limit cannot give: with every electron–electron interaction switched off, the helium formula on a product of two hydrogenic orbitals must equal the sum of the two one-electron results (the cross terms of S_HR are one-electron second-order sums times one-electron expectation values).
+3. Step 5 for E_rad2 and E_rad3: their values from 18e's operators, H5's Q₁ and C8's B₅₀ and C₄₀.
+4. D10 (a second scheme for the two-electron contact operators). Sharper 2³P spin rows (low priority).
+
+### 18h. Mistakes and corrections in run 9
+
+- **A sign slip, caught by a built-in check before any push.** In the separate one-electron pass of `d3_x3.py` I first expanded y·Y₁ with the wrong sign of its ½pZ²/r²p part (−y·(−½) instead of y·(−½)). The check that the one-electron pass equals the reduced helium result failed, and the script stopped. Fixed before the commit.
+- **A wrong pointer in a pushed docstring.** `d11_rad23.py`, as pushed in 4af784b, cited "NOTES 18f item 2", a list item of my draft of this section that was renumbered before the section was committed. It now cites section 18e. No code or value changed.
+- **A test that ran the D9 script outside the repository layout.** The first version of the D9 test copied `d9_vp_qbasis.py` into a flat temporary folder, where it cannot find C8's module. The test now builds the folder layout the script expects. The pushed script is unchanged.
+
+Tests: `tests/test_w5_x3.py`, 11 tests in 8 s (the committed outputs; parts A–D of D3 part 2b on exact points, with their negative controls; a wrong Y₁ identity that no divergence closes; both derivations and D9 part 3 re-run in a temporary folder and equal to the committed JSON; the hydrogen values, and a wrong leftover that changes them; step 4's operators and counting; the four comparisons reproduced; the cited source lines when `W5_SOURCES` is set). All 11 pass with the sources. The fast set, in four parallel parts (11:36:43 to 11:46:34 UTC, started before this run's code existed): 2,488 passed, 15 skipped, none failed.
