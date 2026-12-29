@@ -1,0 +1,180 @@
+{
+ "stage": "D6 part 2",
+ "units": "U/e^2 per row in section 1 (kappa symbolic, d explicit); H in alpha^2 units in section 2 (m = 1, e^2 = 4 pi alpha, kappa = (alpha/pi) kappa~ from d1_form_factors.json, d = 3 - 2 eps); spin part in PYP21r's sigma1.sigma2 = sigma1^ij sigma2^ij",
+ "per_row_over_e2_kappa_in_d": {
+  "E1": {
+   "sigma1.sigma2: (q.P1)(q.P2) / (q.q)^1": "-1/(2*d)"
+  },
+  "E3": {
+   "sigma1.sigma2: (P1.P1) / (q.q)^0": "1/(8*d)",
+   "sigma1.sigma2: (P2.P2) / (q.q)^0": "1/(8*d)",
+   "sigma1.sigma2: (q.q) / (q.q)^0": "1/(16*d)"
+  },
+  "E4": {
+   "sigma1.sigma2: (q.P1)(q.P1) / (q.q)^1": "-(d - 2)/(8*d*(d - 1))",
+   "sigma1.sigma2: (q.P2)(q.P2) / (q.q)^1": "-(d - 2)/(8*d*(d - 1))",
+   "sigma1.sigma2: (q.q)(P1.P1) / (q.q)^1": "(d - 2)/(8*d*(d - 1))",
+   "sigma1.sigma2: (q.q)(P2.P2) / (q.q)^1": "(d - 2)/(8*d*(d - 1))",
+   "sigma1.sigma2: (q.q)(q.q) / (q.q)^1": "1/(16*d)"
+  },
+  "E7+E8": {
+   "sigma1.sigma2: (q.P1)(q.P2) / (q.q)^1": "3/(4*d)"
+  },
+  "E15": {
+   "spin_independent: (q.P1)(q.P2) / (q.q)^1": "-1/4",
+   "spin_independent: (q.q)(P1.P2) / (q.q)^1": "1/4"
+  },
+  "E16": {
+   "spin_independent: (q.P1)(q.P2) / (q.q)^1": "1/4"
+  }
+ },
+ "H_alpha2": {
+  "E1": {
+   "sigma1.sigma2: (q.P1)(q.P2) / (q.q)^1": {
+    "exact": "-(2*epsilon + 1)/((2*epsilon - 3)*(2*epsilon - 1))",
+    "eps0": "-1/3",
+    "laurent_to_eps1": "-14*epsilon/9 - 1/3"
+   }
+  },
+  "E3": {
+   "sigma1.sigma2: (P1.P1) / (q.q)^0": {
+    "exact": "(2*epsilon + 1)/(4*(2*epsilon - 3)*(2*epsilon - 1))",
+    "eps0": "1/12",
+    "laurent_to_eps1": "7*epsilon/18 + 1/12"
+   },
+   "sigma1.sigma2: (P2.P2) / (q.q)^0": {
+    "exact": "(2*epsilon + 1)/(4*(2*epsilon - 3)*(2*epsilon - 1))",
+    "eps0": "1/12",
+    "laurent_to_eps1": "7*epsilon/18 + 1/12"
+   },
+   "sigma1.sigma2: (q.q) / (q.q)^0": {
+    "exact": "(2*epsilon + 1)/(8*(2*epsilon - 3)*(2*epsilon - 1))",
+    "eps0": "1/24",
+    "laurent_to_eps1": "7*epsilon/36 + 1/24"
+   }
+  },
+  "E4": {
+   "sigma1.sigma2: (q.P1)(q.P1) / (q.q)^1": {
+    "exact": "-(2*epsilon + 1)/(8*(epsilon - 1)*(2*epsilon - 3))",
+    "eps0": "-1/24",
+    "laurent_to_eps1": "-11*epsilon/72 - 1/24"
+   },
+   "sigma1.sigma2: (q.P2)(q.P2) / (q.q)^1": {
+    "exact": "-(2*epsilon + 1)/(8*(epsilon - 1)*(2*epsilon - 3))",
+    "eps0": "-1/24",
+    "laurent_to_eps1": "-11*epsilon/72 - 1/24"
+   },
+   "sigma1.sigma2: (q.q)(P1.P1) / (q.q)^1": {
+    "exact": "(2*epsilon + 1)/(8*(epsilon - 1)*(2*epsilon - 3))",
+    "eps0": "1/24",
+    "laurent_to_eps1": "11*epsilon/72 + 1/24"
+   },
+   "sigma1.sigma2: (q.q)(P2.P2) / (q.q)^1": {
+    "exact": "(2*epsilon + 1)/(8*(epsilon - 1)*(2*epsilon - 3))",
+    "eps0": "1/24",
+    "laurent_to_eps1": "11*epsilon/72 + 1/24"
+   },
+   "sigma1.sigma2: (q.q)(q.q) / (q.q)^1": {
+    "exact": "(2*epsilon + 1)/(8*(2*epsilon - 3)*(2*epsilon - 1))",
+    "eps0": "1/24",
+    "laurent_to_eps1": "7*epsilon/36 + 1/24"
+   }
+  },
+  "E7+E8": {
+   "sigma1.sigma2: (q.P1)(q.P2) / (q.q)^1": {
+    "exact": "3*(2*epsilon + 1)/(2*(2*epsilon - 3)*(2*epsilon - 1))",
+    "eps0": "1/2",
+    "laurent_to_eps1": "7*epsilon/3 + 1/2"
+   }
+  },
+  "E15": {
+   "spin_independent: (q.P1)(q.P2) / (q.q)^1": {
+    "exact": "(2*epsilon + 1)/(2*(2*epsilon - 1))",
+    "eps0": "-1/2",
+    "laurent_to_eps1": "-2*epsilon - 1/2"
+   },
+   "spin_independent: (q.q)(P1.P2) / (q.q)^1": {
+    "exact": "-(2*epsilon + 1)/(2*(2*epsilon - 1))",
+    "eps0": "1/2",
+    "laurent_to_eps1": "2*epsilon + 1/2"
+   }
+  },
+  "E16": {
+   "spin_independent: (q.P1)(q.P2) / (q.q)^1": {
+    "exact": "-(2*epsilon + 1)/(2*(2*epsilon - 1))",
+    "eps0": "1/2",
+    "laurent_to_eps1": "2*epsilon + 1/2"
+   }
+  }
+ },
+ "checks": {
+  "breit_orbit_orbit_d3": true,
+  "fermi_contact_d3": true,
+  "mag_mag_n1_cancels_d3": true,
+  "soperp_mag_n0_cancels_d3": true,
+  "hermitian_test_rejects_q.P1": true,
+  "hermitian_E1": true,
+  "hermitian_E3": true,
+  "E3_is_p2_delta_form_d3": true,
+  "hermitian_E4": true,
+  "hermitian_E7+E8": true,
+  "matched_E1_d3": true,
+  "matched_E3_d3": true,
+  "matched_E4_d3": true,
+  "matched_E7+E8_d3": true,
+  "matched_E15_d3": true,
+  "matched_E16_d3": true,
+  "E3_is_p2_delta_form_d4": true,
+  "matched_E1_d4": true,
+  "matched_E3_d4": true,
+  "matched_E4_d4": true,
+  "matched_E7+E8_d4": true,
+  "matched_E15_d4": true,
+  "matched_E16_d4": true,
+  "E3_is_p2_delta_form_d5": true,
+  "matched_E1_d5": true,
+  "matched_E3_d5": true,
+  "matched_E4_d5": true,
+  "matched_E7+E8_d5": true,
+  "matched_E15_d5": true,
+  "matched_E16_d5": true,
+  "E3_is_p2_delta_form_d6": true,
+  "matched_E1_d6": true,
+  "matched_E3_d6": true,
+  "matched_E4_d6": true,
+  "matched_E7+E8_d6": true,
+  "matched_E15_d6": true,
+  "matched_E16_d6": true,
+  "maxwell_identity": true,
+  "isotropic_average_trace_formula_d3": true,
+  "isotropic_average_trace_formula_d4": true,
+  "isotropic_average_trace_formula_d5": true,
+  "same_qpower_E1_sigma1.sigma2": true,
+  "d_fit_E1_sigma1.sigma2_(q.P1)(q.P2)": true,
+  "same_qpower_E3_sigma1.sigma2": true,
+  "d_fit_E3_sigma1.sigma2_(P1.P1)": true,
+  "d_fit_E3_sigma1.sigma2_(P2.P2)": true,
+  "d_fit_E3_sigma1.sigma2_(q.q)": true,
+  "same_qpower_E4_sigma1.sigma2": true,
+  "d_fit_E4_sigma1.sigma2_(q.P1)(q.P1)": true,
+  "d_fit_E4_sigma1.sigma2_(q.P2)(q.P2)": true,
+  "d_fit_E4_sigma1.sigma2_(q.q)(P1.P1)": true,
+  "d_fit_E4_sigma1.sigma2_(q.q)(P2.P2)": true,
+  "d_fit_E4_sigma1.sigma2_(q.q)(q.q)": true,
+  "same_qpower_E7+E8_sigma1.sigma2": true,
+  "d_fit_E7+E8_sigma1.sigma2_(q.P1)(q.P2)": true,
+  "same_qpower_E15_spin_independent": true,
+  "d_fit_E15_spin_independent_(q.P1)(q.P2)": true,
+  "d_fit_E15_spin_independent_(q.q)(P1.P2)": true,
+  "same_qpower_E16_spin_independent": true,
+  "d_fit_E16_spin_independent_(q.P1)(q.P2)": true
+ },
+ "all_checks_pass": true,
+ "inputs": [
+  "PYP21r trafo3 (the vertices, lines 287-302)",
+  "d1_form_factors.json (kappa)",
+  "d6_e9_e11.py (vectors, form factors, laurent)",
+  "d6_e14.py (isotropic-average trace check)"
+ ],
+ "notes": "Invariants are products of dot products of q, P1, P2 divided by (q.q)^m; P1 = p1 + q/2, P2 = p2 - q/2, electron 1 absorbs q. Single-spin terms dropped. Both kappa assignments (the (1 <-> 2)) and both time orderings included."
+}

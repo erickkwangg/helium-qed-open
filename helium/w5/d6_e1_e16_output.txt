@@ -1,0 +1,41 @@
+W5 stage D6, part 2: E_1, E_3, E_4, E_7 + E_8, E_15, E_16 (derived; the printed rows not used)
+python 3.12.16, sympy 1.14.0
+
+d = 3 done (2 s)
+d = 4 done (5 s)
+d = 5 done (10 s)
+d = 6 done (19 s)
+
+1. U/e^2 (kappa symbolic) per row: coefficient x invariant / (q.q)^m, fitted in d (spin part: sigma1.sigma2)
+   E1     sigma1.sigma2    kappa x [-1/(2*d)] x (q.P1)(q.P2) / (q.q)^1
+   E3     sigma1.sigma2    kappa x [1/(8*d)] x (P1.P1) / (q.q)^0
+   E3     sigma1.sigma2    kappa x [1/(8*d)] x (P2.P2) / (q.q)^0
+   E3     sigma1.sigma2    kappa x [1/(16*d)] x (q.q) / (q.q)^0
+   E4     sigma1.sigma2    kappa x [-(d - 2)/(8*d*(d - 1))] x (q.P1)(q.P1) / (q.q)^1
+   E4     sigma1.sigma2    kappa x [-(d - 2)/(8*d*(d - 1))] x (q.P2)(q.P2) / (q.q)^1
+   E4     sigma1.sigma2    kappa x [(d - 2)/(8*d*(d - 1))] x (q.q)(P1.P1) / (q.q)^1
+   E4     sigma1.sigma2    kappa x [(d - 2)/(8*d*(d - 1))] x (q.q)(P2.P2) / (q.q)^1
+   E4     sigma1.sigma2    kappa x [1/(16*d)] x (q.q)(q.q) / (q.q)^1
+   E7+E8  sigma1.sigma2    kappa x [3/(4*d)] x (q.P1)(q.P2) / (q.q)^1
+   E15    spin_independent kappa x [-1/4] x (q.P1)(q.P2) / (q.q)^1
+   E15    spin_independent kappa x [1/4] x (q.q)(P1.P2) / (q.q)^1
+   E16    spin_independent kappa x [1/4] x (q.P1)(q.P2) / (q.q)^1
+
+2. H (alpha^2 units): 4 kappa~ x coefficient(d = 3 - 2 eps); kappa~ from D1, exact in eps; eps -> 0 value
+   E1     sigma1.sigma2: (q.P1)(q.P2) / (q.q)^1                   eps->0: -1/3;  to O(eps): -14*epsilon/9 - 1/3
+   E3     sigma1.sigma2: (P1.P1) / (q.q)^0                        eps->0: 1/12;  to O(eps): 7*epsilon/18 + 1/12
+   E3     sigma1.sigma2: (P2.P2) / (q.q)^0                        eps->0: 1/12;  to O(eps): 7*epsilon/18 + 1/12
+   E3     sigma1.sigma2: (q.q) / (q.q)^0                          eps->0: 1/24;  to O(eps): 7*epsilon/36 + 1/24
+   E4     sigma1.sigma2: (q.P1)(q.P1) / (q.q)^1                   eps->0: -1/24;  to O(eps): -11*epsilon/72 - 1/24
+   E4     sigma1.sigma2: (q.P2)(q.P2) / (q.q)^1                   eps->0: -1/24;  to O(eps): -11*epsilon/72 - 1/24
+   E4     sigma1.sigma2: (q.q)(P1.P1) / (q.q)^1                   eps->0: 1/24;  to O(eps): 11*epsilon/72 + 1/24
+   E4     sigma1.sigma2: (q.q)(P2.P2) / (q.q)^1                   eps->0: 1/24;  to O(eps): 11*epsilon/72 + 1/24
+   E4     sigma1.sigma2: (q.q)(q.q) / (q.q)^1                     eps->0: 1/24;  to O(eps): 7*epsilon/36 + 1/24
+   E7+E8  sigma1.sigma2: (q.P1)(q.P2) / (q.q)^1                   eps->0: 1/2;  to O(eps): 7*epsilon/3 + 1/2
+   E15    spin_independent: (q.P1)(q.P2) / (q.q)^1                eps->0: -1/2;  to O(eps): -2*epsilon - 1/2
+   E15    spin_independent: (q.q)(P1.P2) / (q.q)^1                eps->0: 1/2;  to O(eps): 2*epsilon + 1/2
+   E16    spin_independent: (q.P1)(q.P2) / (q.q)^1                eps->0: 1/2;  to O(eps): 2*epsilon + 1/2
+
+checks: {'breit_orbit_orbit_d3': True, 'fermi_contact_d3': True, 'mag_mag_n1_cancels_d3': True, 'soperp_mag_n0_cancels_d3': True, 'hermitian_test_rejects_q.P1': True, 'hermitian_E1': True, 'hermitian_E3': True, 'E3_is_p2_delta_form_d3': True, 'hermitian_E4': True, 'hermitian_E7+E8': True, 'matched_E1_d3': True, 'matched_E3_d3': True, 'matched_E4_d3': True, 'matched_E7+E8_d3': True, 'matched_E15_d3': True, 'matched_E16_d3': True, 'E3_is_p2_delta_form_d4': True, 'matched_E1_d4': True, 'matched_E3_d4': True, 'matched_E4_d4': True, 'matched_E7+E8_d4': True, 'matched_E15_d4': True, 'matched_E16_d4': True, 'E3_is_p2_delta_form_d5': True, 'matched_E1_d5': True, 'matched_E3_d5': True, 'matched_E4_d5': True, 'matched_E7+E8_d5': True, 'matched_E15_d5': True, 'matched_E16_d5': True, 'E3_is_p2_delta_form_d6': True, 'matched_E1_d6': True, 'matched_E3_d6': True, 'matched_E4_d6': True, 'matched_E7+E8_d6': True, 'matched_E15_d6': True, 'matched_E16_d6': True, 'maxwell_identity': True, 'isotropic_average_trace_formula_d3': True, 'isotropic_average_trace_formula_d4': True, 'isotropic_average_trace_formula_d5': True, 'same_qpower_E1_sigma1.sigma2': True, 'd_fit_E1_sigma1.sigma2_(q.P1)(q.P2)': True, 'same_qpower_E3_sigma1.sigma2': True, 'd_fit_E3_sigma1.sigma2_(P1.P1)': True, 'd_fit_E3_sigma1.sigma2_(P2.P2)': True, 'd_fit_E3_sigma1.sigma2_(q.q)': True, 'same_qpower_E4_sigma1.sigma2': True, 'd_fit_E4_sigma1.sigma2_(q.P1)(q.P1)': True, 'd_fit_E4_sigma1.sigma2_(q.P2)(q.P2)': True, 'd_fit_E4_sigma1.sigma2_(q.q)(P1.P1)': True, 'd_fit_E4_sigma1.sigma2_(q.q)(P2.P2)': True, 'd_fit_E4_sigma1.sigma2_(q.q)(q.q)': True, 'same_qpower_E7+E8_sigma1.sigma2': True, 'd_fit_E7+E8_sigma1.sigma2_(q.P1)(q.P2)': True, 'same_qpower_E15_spin_independent': True, 'd_fit_E15_spin_independent_(q.P1)(q.P2)': True, 'd_fit_E15_spin_independent_(q.q)(P1.P2)': True, 'same_qpower_E16_spin_independent': True, 'd_fit_E16_spin_independent_(q.P1)(q.P2)': True}
+all checks pass: True
+runtime 20.6 s
