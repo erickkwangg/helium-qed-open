@@ -426,6 +426,42 @@ def study(args):
     return 0
 
 
+BAND_EDGES = [1, 3, 10, 30, 100, 300, 1e3, 3e3, 1e4, 1e5, 1e6, 1e7, 1e8, 1e10]
+
+
+def bands(args):
+    """Added after the reading was applied (a reading; sums only): where in energy the closure sums of the three
+    channels of the label-cross part sit, as cumulative sums over the pseudostates below an edge."""
+    whole = json.loads((HERE / "el3_pl3_rows" / f"{args.whole}.json").read_text())
+    plus = json.loads((HERE / "el3_cross_rows" / f"{args.plus}.json").read_text())
+    m1row = json.loads((HERE / "el3_m1_rows" / f"{args.m1}.json").read_text())
+    ww, wp = channel_weights(whole), channel_weights(plus)
+    om1, mu = np.array(m1row["omegas"]), np.array(m1row["mu"])
+    _, lab = label_targets(-1)
+    cum = lambda omw, e: float(np.sum(omw[1][omw[0] < e]))                                 # noqa: E731
+    L = ["W3b item 1: cumulative closure sums of the label-cross part by channel, over the pseudostates with omega below an edge",
+         f"(ESTIMATES; sums only; added after the study's reading was applied)   rows: {args.whole}, {args.plus}, {args.m1}", "",
+         f"  {'edge':>8s} {'E2 whole':>12s} {'E2 plus':>12s} {'E2 cross':>12s} {'E1E3 whole':>12s} {'E1E3 plus':>12s} {'E1E3 cross':>12s} {'M1':>10s} {'cross':>12s}"]
+    table = []
+    for e in BAND_EDGES:
+        e2w, e2p, e1w, e1p = cum(ww["D"], e), cum(wp["D"], e), cum(ww["P"], e), cum(wp["P"], e)
+        mm = float(np.sum(mu[om1 < e] ** 2) / (2 * m1row["s"]))
+        table.append({"edge": e, "E2": (e2w - e2p) / 2, "E1E3": (e1w - e1p) / 2, "M1": mm})
+        L.append(f"  {e:8.0e} {e2w:12.6f} {e2p:12.6f} {(e2w - e2p) / 2:12.6f} {e1w:12.6f} {e1p:12.6f} {(e1w - e1p) / 2:12.6f} {mm:10.6f} "
+                 f"{(e2w - e2p) / 2 + (e1w - e1p) / 2 + mm:12.6f}")
+    L += ["", f"  state alone: cross E2 {lab['A3']['cross E2']:.6f}, cross E1E3 {lab['A3']['cross E1E3']:.6f}, cross M1 {lab['A3']['cross M1']:.6f}, "
+          f"cross {lab['A3']['cross']:.6f}",
+          "  The sums settle below omega = 1e3 to 1e4 and then move by 5e-5 at most (unmatched nuclear weight at the top of the",
+          "  ladder). E2 and M1 end below the state's shares and E1E3 above: the signs that weights falling like omega^(-3/2)",
+          "  with w = -B_ch/pi would leave if the rows stop resolving where the electrons meet (B_E2 < 0, B_E1E3 > 0, B_M1 < 0)."]
+    text = "\n".join(L)
+    print(text)
+    if args.out:
+        pathlib.Path(args.out).write_text(text + "\n")
+        pathlib.Path(args.out).with_suffix(".json").write_text(json.dumps({"rows": [args.whole, args.plus, args.m1], "cumulative cross sums": table}, indent=1) + "\n")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -438,8 +474,12 @@ def main():
     s.add_argument("--plus", required=True)
     s.add_argument("--m1", required=True)
     s.add_argument("--out")
+    d = sub.add_parser("bands")
+    for name in ("--whole", "--plus", "--m1"):
+        d.add_argument(name, required=True)
+    d.add_argument("--out")
     args = ap.parse_args()
-    return {"build": build, "study": study}[args.cmd](args)
+    return {"build": build, "study": study, "bands": bands}[args.cmd](args)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,41 @@
+W3b item 1: the label-cross part of E_L3's response of 2^3S at fixed photon energies, from a matched pair of rows
+and a row of the magnetic-dipole channel (ESTIMATES; a study: no integral over k, no logarithmic sum, no value)
+
+  whole: el3_pl3_rows/S10_P5_D5 (N_P = 528, N_D = 584);  difference sources on exchange-symmetric
+  functions: el3_cross_rows/S10_P5_D5_plus;  magnetic dipole: el3_m1_rows/S10_O10 (N = 411);  Omega_S = 10
+
+(a) the brick: the new row's built-in checks and its closures by channel against the state alone (direct - cross)
+    check 1 1.8e-11 (limit 1e-08), check 2 2.6e-11 (1e-08), check 3 5.3e-09 (1e-06)
+       closure                row        state alone  row/target - 1
+       G3 E1E3       1.3578926917       1.3578930958       -2.98e-07
+       F3 E1E3      -0.8184531395      -0.8182302913       +2.72e-04
+       A3 E1E3      -6.8783910205      -6.8750173916       +4.91e-04
+         G3 E2      -1.3896590131      -1.3896600651       -7.57e-07
+         F3 E2       3.0448474394       3.0448766018       -9.58e-06
+         A3 E2     -43.1765437388     -43.1831806051       -1.54e-04
+    limits: G_3 and F_3 1e-03, A_3 2e-03.   READING (a): MET
+
+(b) the label-cross sums of the three rows beside the state alone
+                     E2           E1E3             M1          cross   state: cross  rows/state - 1
+      G3   -0.001259380    0.033428001    0.000401327    0.032569948    0.032569625       +9.92e-06
+           -0.001259088    0.033427385    0.000401328   (state alone, by channel)
+      F3    0.000232314   -0.052804631   -0.001110950   -0.053683267   -0.053639571       +8.15e-04
+            0.000222264   -0.052750516   -0.001111319   (state alone, by channel)
+      A3    0.005994007    0.140014829    0.004919655    0.150928492    0.150200149       +4.85e-03
+            0.007080457    0.137939288    0.005180404   (state alone, by channel)
+    limits: G_3 1%, F_3 3%, A_3 3%.   READING (b): IN SUPPORT
+
+(c) kPt_cross(k) = (1/2)[kPt_- - kPt_+] + kPt_M1 at fixed k, and y(k) = k [kPt_cross(k) - A]
+    A of the pair's own sums = 0.150928492;  A_cross of the state alone = 0.150200149;  D_Z = -1.236233 (38e)
+         k            E2          E1E3            M1     kPt_cross   y, pair A    y/D_Z  y, state A     kPt_direct
+         1   0.000456169   0.033567092   0.000828379   0.034851639   -0.116077   0.0939   -0.115349    -2.03195062
+         3   0.001781426   0.063919813   0.001701755   0.067402995   -0.250576   0.2027   -0.248391    -5.20284757
+        10   0.003789845   0.098404634   0.002855493   0.105049972   -0.458785   0.3711   -0.451502   -11.65019536
+        30   0.005043559   0.119984891   0.003738471   0.128766921   -0.664847   0.5378   -0.642997   -19.49991928
+       100   0.005670181   0.132151749   0.004368795   0.142190725   -0.873777   0.7068   -0.800942   -28.28630236
+       300   0.005881150   0.136921920   0.004681793   0.147484862   -1.033089   0.8357   -0.814586   -35.09572433
+      1000   0.005959574   0.138953660   0.004837428   0.149750662   -1.177830   0.9528   -0.449487   -40.65751376
+      3000   0.005982480   0.139613851   0.004890823   0.150487153   -1.324016   1.0710    0.861013   -44.11320753
+    limits: y negative and y/D_Z in [0.6, 1.4] at k = 100 and 300 (the column with the pair's A).   READING (c): IN SUPPORT
+
+No integral over k is formed here. The rule for the finite part is written after this study and is not blind to it.
