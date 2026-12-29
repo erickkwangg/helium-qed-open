@@ -1,0 +1,66 @@
+{
+ "stage": "D4 part 1b",
+ "units": "m = 1; alpha/pi, alpha^2 or alpha^3 times operators as in PYP21r; F = [alpha r/r^3]_eps, N_a = [Z alpha r_a/r_a^3]_eps; electron-electron operators as momentum-space kernels; (4 pi)^eps Gamma(1 + eps) pulled out per loop; lnLambda_eps = 1/eps + 2 ln(alpha^-2) - 2 ln(2 lambda); lnq = ln|q|",
+ "E_L2_C": {
+  "operator": "pi alpha^3 q",
+  "finite": "4*lnq/3 - 4*log(2)/3 - 4/9",
+  "lnLambda_eps": "-2/3",
+  "C(d)": "2**(1 - 2*d)*pi**(3/2 - d/2)*(1 - d)/(sin(pi*d/2)*gamma(d/2 - 1/2))",
+  "from": "(2 alpha/pi) I_eps <alpha W^{ij} d^i d^j [alpha/r]_eps>"
+ },
+ "identity_2ph": {
+  "NF_coefficient": "1/(4*pi)",
+  "q_coefficient_alpha2": "pi/2",
+  "q_factor_through_eps1": "-2*epsilon*lnq + 2*epsilon*log(2) + 1",
+  "statement": "alpha [(P1 - P2).q]^2/q^2 = (1/(4 pi)) {N_1.F + (1<->2)} + (pi alpha^2/2) g(eps) q^(1 - 2 eps), expectation values"
+ },
+ "H_L2": {
+  "(alpha/pi) N1.N1": {
+   "finite": "-5/9",
+   "lnLambda_eps": "-1/3"
+  },
+  "(alpha/pi) N1.F": {
+   "finite": "10/9",
+   "lnLambda_eps": "2/3"
+  },
+  "(alpha/pi) Z alpha delta(r1)(E0 - V)": {
+   "finite": "-20*pi/9",
+   "lnLambda_eps": "-4*pi/3"
+  },
+  "(alpha/pi) p2 Z alpha delta(r1) p2": {
+   "finite": "10*pi/9",
+   "lnLambda_eps": "2*pi/3"
+  },
+  "alpha^2 momentum kernel R (finite)": "10*P1P1/9 + 40*P1q*P2q/(9*qq) + 10*P2P2/9 + 5*qq/9",
+  "alpha^2 momentum kernel R (lnL)": "2*P1P1/3 + 8*P1q*P2q/(3*qq) + 2*P2P2/3 + qq/3",
+  "pi alpha^3 q": {
+   "finite": "2/3",
+   "lnLambda_eps": "0"
+  },
+  "note": "electron-nucleus terms carry + (1<->2); the momentum kernel and the q term are the whole electron-electron part"
+ },
+ "checks": {
+  "E_L2 prefactor (2 alpha/pi) I_eps (stage D4 part 1)": true,
+  "E_L2^C commutator: (alpha/2) W^{ij} d^i d^j K (d=3, pointwise)": true,
+  "G(1,1) equals D6 part 4's bubble (symbolic d)": true,
+  "G(2,1) by numerical Feynman-parameter integration at d = 9/2": true,
+  "G(1,1) by numerical Feynman-parameter integration at d = 27/10": true,
+  "I_C at d = 3 is q/16": true,
+  "coordinate route d=3: W d d (1/r) = 2/r^4 for r != 0": true,
+  "coordinate route d=3: alpha W d d [alpha/r] -> -2 pi^2 alpha^2 q, equal to -32 pi^2 alpha^2 I_C(d=3)": true,
+  "T' - T = (P1 - P2).q on a kernel": true,
+  "[T,[T,K]] = [H0-E0,[T,K]] - sum grad K.grad V (d=2, pointwise)": true,
+  "[T,[T,K]] = [H0-E0,[T,K]] - sum grad K.grad V (d=3, pointwise)": true,
+  "-sum grad_a K.grad_a V = {N1.F + (1<->2)} - 2 F.F (d=3, explicit)": true,
+  "negative control: with + 2 F.F it fails": true,
+  "F.F statement of stage D6 part 4 read": true,
+  "E_L2^B kernel minus 8 [(P1-P2).q]^2/q^2 has no [(P1-P2).q]^2 left (P1q^2 terms gone)": true,
+  "H_L2's q term has no lnLambda_eps, no ln q and no ln 2": true
+ },
+ "all_checks_pass": true,
+ "inputs": [
+  "d4_low_energy.json (E_L2^A, E_L2^B; stage D4 part 1, 58d4c60)",
+  "d6_e5_e6.json (F.F, g(eps); stage D6 part 4) and d6_e5_e6.bubble",
+  "d3_second_order.json (I_eps_closed, via d4_low_energy.expand_with_I)"
+ ]
+}
