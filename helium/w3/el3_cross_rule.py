@@ -358,6 +358,15 @@ def diagnose(args):
             L.append(f"  {'':>6s} " + " ".join(f"{v:9.4f}" for v in y - c["B"][chn] * np.sqrt(ks)))
         L.append(f"  {'sum':>6s} " + " ".join(f"{v:9.4f}" for v in tot))
         store[name]["y"] = [float(v) for v in tot]
+        # added at 02:28 UTC: where the rows' closure sits, as cumulative sums below an edge minus the state's share
+        edges = [1e3, 3e3, 1e4, 3e4, 1e5, 3e5, 1e6, 1e7, 1e8, 1e10]
+        L.append("  cumulative closure of the rows below an edge, minus the state's share, times 1e5:   edge " + " ".join(f"{e:7.0e}" for e in edges))
+        store[name]["cumulative closure minus state (1e-5)"] = {}
+        for chn in ("E1E3", "E2"):
+            om, w = ch[chn]
+            vals = [1e5 * (float(np.sum(w[om < e])) - c["A"][chn]) for e in edges]
+            L.append(f"  {chn:>89s} " + " ".join(f"{v:7.2f}" for v in vals))
+            store[name]["cumulative closure minus state (1e-5)"][chn] = vals
         for g in ("lo", "GK", "hi"):
             qd = fit_form(GRIDS[g], [big_f(ch, comp, K, c["A_cross"], 0.0) for K in GRIDS[g]], "QD")
             qw = est(ch, c, grid=g, form="QW")

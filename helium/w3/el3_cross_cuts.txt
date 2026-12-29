@@ -1,0 +1,30 @@
+Rule FK3's forms on the seen triples by the place of the rows' closure cut (ESTIMATES; readings; no value)
+
+    V  cut   1e+04  omega_ch E1E3   44.3, E2  103.4 | lo: Q 4.4162, D free -1.2944, QW 4.4642 | GK: Q 4.3530, D free -1.3995, QW 4.5038 | hi: Q 4.1821, D free -1.5749, QW 4.5252
+    V  cut   3e+05  omega_ch E1E3   58.1, E2  112.4 | lo: Q 4.5749, D free -1.1214, QW 4.4400 | GK: Q 4.6875, D free -1.0367, QW 4.4734 | hi: Q 4.9077, D free -0.8534, QW 4.4895
+    V  cut   1e+06  omega_ch E1E3   45.4, E2  112.6 | lo: Q 4.4161, D free -1.2967, QW 4.4665 | GK: Q 4.3498, D free -1.4065, QW 4.5078 | hi: Q 4.1707, D free -1.5908, QW 4.5306
+    V  cut   1e+07  omega_ch E1E3   58.0, E2  112.6 | lo: Q 4.5737, D free -1.1227, QW 4.4403 | GK: Q 4.6850, D free -1.0395, QW 4.4738 | hi: Q 4.9022, D free -0.8590, QW 4.4899
+    V  cut   1e+08  omega_ch E1E3   46.7, E2  112.6 | lo: Q 4.4349, D free -1.2762, QW 4.4636 | GK: Q 4.3895, D free -1.3634, QW 4.5041 | hi: Q 4.2569, D free -1.5050, QW 4.5263
+    V  cut   1e+12  omega_ch E1E3   83.9, E2  112.6 | lo: Q 4.7660, D free -0.9034, QW 4.4005 | GK: Q 5.1032, D free -0.5702, QW 4.4197 | hi: Q 5.8291, D free 0.0822, QW 4.4235
+
+    W  cut   1e+04  omega_ch E1E3   44.3, E2   65.7 | lo: Q 4.4063, D free -1.3005, QW 4.4608 | GK: Q 4.3368, D free -1.4125, QW 4.5008 | hi: Q 4.1514, D free -1.6023, QW 4.5234
+    W  cut   3e+05  omega_ch E1E3   58.1, E2   68.9 | lo: Q 4.5686, D free -1.1223, QW 4.4345 | GK: Q 4.6809, D free -1.0369, QW 4.4670 | hi: Q 4.9009, D free -0.8538, QW 4.4830
+    W  cut   1e+06  omega_ch E1E3   45.4, E2   69.0 | lo: Q 4.4097, D free -1.2975, QW 4.4610 | GK: Q 4.3431, D free -1.4067, QW 4.5013 | hi: Q 4.1638, D free -1.5913, QW 4.5242
+    W  cut   1e+07  omega_ch E1E3   58.0, E2   69.0 | lo: Q 4.5675, D free -1.1235, QW 4.4348 | GK: Q 4.6784, D free -1.0396, QW 4.4672 | hi: Q 4.8956, D free -0.8591, QW 4.4834
+    W  cut   1e+08  omega_ch E1E3   46.7, E2   69.0 | lo: Q 4.4286, D free -1.2769, QW 4.4581 | GK: Q 4.3830, D free -1.3634, QW 4.4976 | hi: Q 4.2503, D free -1.5051, QW 4.5198
+    W  cut   1e+12  omega_ch E1E3   83.9, E2   69.0 | lo: Q 4.7597, D free -0.9041, QW 4.3950 | GK: Q 5.0967, D free -0.5702, QW 4.4132 | hi: Q 5.8226, D free 0.0822, QW 4.4170
+
+   T1  cut   1e+04  omega_ch E1E3   26.1, E2   28.2 | lo: Q 4.4767, D free -1.2004, QW 4.4251 | GK: Q 4.5133, D free -1.1892, QW 4.4524 | hi: Q 4.5727, D free -1.1464, QW 4.4634
+   T1  cut   3e+05  omega_ch E1E3   25.6, E2   29.0 | lo: Q 4.4420, D free -1.2367, QW 4.4286 | GK: Q 4.4419, D free -1.2645, QW 4.4567 | hi: Q 4.4204, D free -1.2955, QW 4.4684
+   T1  cut   1e+06  omega_ch E1E3   26.1, E2   29.1 | lo: Q 4.4628, D free -1.2150, QW 4.4266 | GK: Q 4.4845, D free -1.2196, QW 4.4542 | hi: Q 4.5112, D free -1.2067, QW 4.4656
+   T1  cut   1e+07  omega_ch E1E3   25.6, E2   29.1 | lo: Q 4.4418, D free -1.2368, QW 4.4287 | GK: Q 4.4415, D free -1.2648, QW 4.4567 | hi: Q 4.4197, D free -1.2962, QW 4.4685
+   T1  cut   1e+08  omega_ch E1E3   26.1, E2   29.1 | lo: Q 4.4602, D free -1.2178, QW 4.4269 | GK: Q 4.4791, D free -1.2253, QW 4.4545 | hi: Q 4.4998, D free -1.2179, QW 4.4659
+   T1  cut   1e+12  omega_ch E1E3   24.9, E2   29.1 | lo: Q 4.4151, D free -1.2645, QW 4.4312 | GK: Q 4.3869, D free -1.3222, QW 4.4598 | hi: Q 4.3033, D free -1.4099, QW 4.4721
+
+    U  cut   1e+04  omega_ch E1E3   34.3, E2   36.2 | lo: Q 4.4595, D free -1.2204, QW 4.4291 | GK: Q 4.4756, D free -1.2314, QW 4.4572 | hi: Q 4.4895, D free -1.2306, QW 4.4691
+    U  cut   3e+05  omega_ch E1E3   35.3, E2   37.6 | lo: Q 4.4643, D free -1.2154, QW 4.4286 | GK: Q 4.4855, D free -1.2210, QW 4.4566 | hi: Q 4.5105, D free -1.2100, QW 4.4684
+    U  cut   1e+06  omega_ch E1E3   34.5, E2   37.6 | lo: Q 4.4473, D free -1.2335, QW 4.4307 | GK: Q 4.4501, D free -1.2587, QW 4.4592 | hi: Q 4.4345, D free -1.2850, QW 4.4715
+    U  cut   1e+07  omega_ch E1E3   35.3, E2   37.6 | lo: Q 4.4640, D free -1.2158, QW 4.4286 | GK: Q 4.4848, D free -1.2217, QW 4.4566 | hi: Q 4.5091, D free -1.2114, QW 4.4684
+    U  cut   1e+08  omega_ch E1E3   34.6, E2   37.6 | lo: Q 4.4490, D free -1.2317, QW 4.4305 | GK: Q 4.4537, D free -1.2549, QW 4.4589 | hi: Q 4.4422, D free -1.2774, QW 4.4711
+    U  cut   1e+12  omega_ch E1E3   36.2, E2   37.6 | lo: Q 4.4861, D free -1.1922, QW 4.4258 | GK: Q 4.5308, D free -1.1724, QW 4.4531 | hi: Q 4.6082, D free -1.1136, QW 4.4643
+
