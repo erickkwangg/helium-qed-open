@@ -1,0 +1,23 @@
+W5 stage D3 part 2a: [Z^2/r^4]_eps = Z^2/r^4 (cutoff) + delta terms (exact)
+
+1. d-dim Coulomb: 4 pi/q^2 -> C r^(2*epsilon - 1), C = (4 pi)^eps Gamma(1-2eps)/Gamma(1-eps); Fourier form / C = 1 (numerically 1 at three eps: True)
+   near r = 0: phi'(r) = -pi**(epsilon - 1/2)*Z*phi0*r**(2*epsilon)*gamma(1/2 - epsilon),  phi(r) - phi(0) = -pi**(epsilon - 1/2)*Z*phi0*r**(2*epsilon + 1)*gamma(1/2 - epsilon)/(2*epsilon + 1)
+2. D / (pi Z^3 phi(0)^2), the inner region expanded, the cutoff counterterms removed:
+   1/eps: -2
+   eps^0: -log(256*pi**4) + 4*EulerGamma + 8  -> a -> 0: -log(256*pi**4) + 4*EulerGamma + 8
+   no 1/a and no ln a left: True
+3. With L factors (4 pi)^eps Gamma(1+eps) pulled out: D = [(4 pi)^eps Gamma(1+eps)]^L (pole/eps + X_L)
+   L = 0: X_L = -8*log(2) - 4*log(pi) + 4*EulerGamma + 8
+   L = 1: X_L = -4*log(2) - 2*log(pi) + 2*EulerGamma + 8
+   L = 2: X_L = 8   <- no ln(4 pi), no gamma
+   L = 3: X_L = -2*EulerGamma + 2*log(pi) + 4*log(2) + 8
+
+4. Change of units (cutoff operator): f_nat(r) = alpha^3 f_au(alpha r), a_nat = a, so
+   int_a^oo f_nat/r^2 = alpha^4 int_(alpha a)^oo f_au/s^2; -f_nat(0)/a = -alpha^4 f_au(0)/(alpha a);
+   f_nat'(0)(gamma + ln a) = alpha^4 f_au'(0)(gamma + ln(alpha a) - ln alpha)
+   => <1/r^4>_nat = alpha^4 [<1/r^4>_au - f_au'(0) ln alpha]; S state: f'(0) = -2 Z f(0) = -8 pi Z phi(0)^2
+   check on D7 part 2a's 1s values (Z -> lambda Z): <1/r^4>(lambda Z) = lambda^4[<1/r^4>(Z) + 8 ln(lambda) Z pi<delta>]: True
+
+5. E_sec^en: c_X2 [Z^2/r_1^4]_eps with c_X2 = -1/4 adds to the coefficient of pi Z delta(r_1), in units of Z^2:
+   -2*log(alpha) - 2 + 1/(2*epsilon)   (with L = 2, natural-to-atomic units included)
+   E_H2's pole in the same normalization: -1/2/eps (stage D8 part 2a); sum of the poles: 0

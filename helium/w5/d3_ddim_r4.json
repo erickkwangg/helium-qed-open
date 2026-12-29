@@ -1,0 +1,19 @@
+{
+  "C": "(4 pi)^eps Gamma(1-2eps)/Gamma(1-eps)",
+  "phi_near_origin": "-pi**(epsilon - 1/2)*Z*phi0*r**(2*epsilon + 1)*gamma(1/2 - epsilon)/(2*epsilon + 1)",
+  "D_pole": "-2",
+  "X_L": {
+    "0": "-8*log(2) - 4*log(pi) + 4*EulerGamma + 8",
+    "1": "-4*log(2) - 2*log(pi) + 2*EulerGamma + 8",
+    "2": "8",
+    "3": "-2*EulerGamma + 2*log(pi) + 4*log(2) + 8"
+  },
+  "L_without_ln4pi_and_gamma": [
+    2
+  ],
+  "unit_change_shift": "8 ln(alpha) (times Z^2 <pi Z delta>), from -Z^2 f'(0) ln alpha",
+  "scaling_check_on_d7": true,
+  "E_sec_delta_coefficient_from_cX2": "-2*log(alpha) - 2 + 1/(2*epsilon)",
+  "pole_sum_with_E_H2": "0",
+  "notes": "D = <[Z^2/r^4]_eps> - <Z^2/r^4>_cutoff in units of pi Z^3 phi(0)^2 = Z^2 <pi Z delta(r)>; c_X2 = -1/4 is the total coefficient of [Z^2/r_1^4]_eps (X2 from D3 part 1; X3's +1/2 - 1/2 read from PYP21r)."
+}
