@@ -1,0 +1,16 @@
+W5 stage D1: the one-loop form factors, ours against PYP21r Appendix A (arXiv:2012.00503v2, lines 2501-2511)
+Ours: helium/w5/d1_form_factors.json (pushed in 9021a59 before this script existed); its checks pass: True.
+Source lines checked: all fragments found
+Units alpha/pi; D = 4 - 2 eps; on the per-loop factor, see the note at the end.
+
+  row                     ours                                  printed                               result
+  F1: coefficient of q^2  -epsilon/2 - 1/8 - 1/(6*epsilon)      -epsilon/2 - 1/8 - 1/(6*epsilon)      equal
+  F1: coefficient of q^4  -5*epsilon/48 - 11/240 - 1/(40*epsilon)  -5*epsilon/48 - 11/240 - 1/(40*epsilon)  equal
+  F2: coefficient of q^0  2*epsilon + 1/2                       2*epsilon + 1/2                       equal
+  F2: coefficient of q^2  5*epsilon/12 + 1/12                   5*epsilon/12 + 1/12                   equal
+  F2: coefficient of q^4  11*epsilon/120 + 1/60                 11*epsilon/120 + 1/60                 equal
+
+5 of 5 rows equal.
+Note: ours pull out (4 pi)^eps Gamma(1 + eps) per loop, with mu = m (NOTES section 0). Another common factor,
+(4 pi)^eps exp(-gamma eps) or (4 pi)^eps/Gamma(1 - eps), differs from it at eps^2, which would change the O(eps)
+term of a row with a 1/eps pole by a multiple of pi^2. The printed rows have no pi^2, which fits our factor.

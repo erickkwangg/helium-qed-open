@@ -1,0 +1,36 @@
+{
+ "rows": [
+  {
+   "row": "F1: coefficient of q^2",
+   "ours": "-epsilon/2 - 1/8 - 1/(6*epsilon)",
+   "printed": "-epsilon/2 - 1/8 - 1/(6*epsilon)",
+   "equal": true
+  },
+  {
+   "row": "F1: coefficient of q^4",
+   "ours": "-5*epsilon/48 - 11/240 - 1/(40*epsilon)",
+   "printed": "-5*epsilon/48 - 11/240 - 1/(40*epsilon)",
+   "equal": true
+  },
+  {
+   "row": "F2: coefficient of q^0",
+   "ours": "2*epsilon + 1/2",
+   "printed": "2*epsilon + 1/2",
+   "equal": true
+  },
+  {
+   "row": "F2: coefficient of q^2",
+   "ours": "5*epsilon/12 + 1/12",
+   "printed": "5*epsilon/12 + 1/12",
+   "equal": true
+  },
+  {
+   "row": "F2: coefficient of q^4",
+   "ours": "11*epsilon/120 + 1/60",
+   "printed": "11*epsilon/120 + 1/60",
+   "equal": true
+  }
+ ],
+ "n_equal": 5,
+ "n_rows": 5
+}
