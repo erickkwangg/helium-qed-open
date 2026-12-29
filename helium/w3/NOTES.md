@@ -3282,3 +3282,81 @@ Timings on this runner (four cores): a symmetric row on two workers beside anoth
 - **Rule FK's allowance (e), half the remainder term, would have covered this case at K = 30 with little room, and not at K = 10.** It is the only calibration term (e) has.
 - **The two small pieces are much nearer the model's law at the same k**: local power 0.45 (K term, direct) and 0.41 to 0.43 (one-electron current, cross), where the model has 0.5. And their est moves from K = 10 to 30 by −0.000 54 and −0.000 30, that is 8 % and 11 % of their remainder terms (−0.006 65, −0.002 78), where the K part's moves by +0.83, 32 % of its remainder term (+2.58), with −0.93 still missing.
 - A scaling guess, not a bound: if what is still missing at K = 30 stood to that step as it does for the K part (0.93 to 0.83), the two pieces' limits would lie about 0.0006 and 0.0003 below the rule's values (more negative), an eighth and a tenth of their u. **So this known case does not contradict rule FK's u, and it shows what the u rests on**: the two pieces being as close to their asymptotic law as they look between k = 10 and 30. If either had a slowly developing part of the K part's kind hidden under it, the pair of rows could not show it (the pairs part above k of about 100). The derivation of 40j's item 2 is the way to settle it.
+
+## 41. W3b run 3 (2026-12-29, GitHub Actions run 52411468074): the large-k tail of item 2's two small pieces, derived: its coefficient is the p-wave contact term Q₆T; a known case and a one-electron test; rule FK2
+
+Task W3b, exploratory under D-007. Every number is an estimate unless a line says "SymPy". **Nothing here changes a value or a verdict of W3.** No published number exists for anything computed here, and nothing was compared with one.
+
+**41a. The choice.** 40j listed three next steps. I took the second, the derivation of the tail's form: it fits one run, it removes the assumed allowance that made most of the u of item 2's two numbers (40e, 40l), and item 1's rule will need the same derivation for its own pieces. Items 1 and 3 were not touched.
+
+**41b. The derivation** (`el2_tail_form.py derive`, `el2_tail_form.txt`, `.json`; pushed as commit 32f693d before any script put it beside a row). For a piece with sources f and g the rows give c(k) = −k⟨f|(X + k)⁻¹|g⟩, X = H − E, and
+  c(k) = A + D/k + (S(k) − D)/k,  A = −⟨f|g⟩,  D = ⟨f|Xg⟩,  S(k) − D = −⟨Xf|(X + k)⁻¹|Xg⟩ = −T(k).
+T(k) falls like 1/k when Xf and Xg are square-integrable together. Where two particles meet and the singular parts of Xf and Xg have degrees that add up to −4, the region r ~ 1/√k decides and T falls like 1/√k: there (X + k)⁻¹ is the free resolvent of the pair (the potential and everything smooth are smaller by 1/√k), so T is an integral over q of the Fourier transforms of the two leading forms, which are homogeneous: a pure number over √k. In q space the delta functions that the Laplacian of a 1/r-like source carries need no bookkeeping: Xf is minus the Laplacian of a locally integrable function.
+
+| piece | where | Xg → | Xf → | E in S − D → E/√k (SymPy) | with our own Q (H3, Ω = 18) |
+|---|---|---|---|---|---|
+| K part as a whole (the known case) | an electron at the nucleus, ψ → ψ₀ | −Zψ₀ r⃗₁/r₁³ | +(Z/2)ψ₀ K(r⃗₂) r⃗₁/r₁³ | **+(4√2/3) Z² Q₃** | +35.0629 (2³S), +32.8080 (2³P) |
+| K term, direct | the electrons meet, ψ → a⃗·r⃗ | +r⃗(a⃗·r⃗)/r³ | −∇²[½K a⃗] | **−(4/3) Q₆T** | −0.037 465 (2³S) |
+| one-electron current, cross | the same | −r⃗(a⃗·r⃗)/r³ | +∇[(a⃗·r⃗)/r³] | **−(2/3) Q₆T** | −0.018 733 (2³S) |
+
+(Q₃ = ⟨4πδ³(r₁)/r₂⟩ = 4.648 724 407 and Q₆T = ⟨4π p⃗ δ³(r) p⃗⟩ = 0.028 099 075 for 2³S; ∫|a⃗|² = Q₆T/4π is C4a's line. For 2³P the two small pieces would have −0.1034 and −0.0517; no row exists to put beside them.)
+- What SymPy checks: the commutators [H, d]ψ = −(dV)ψ and ½[V, d∇²]ψ in three terms on generic functions; the pointwise identities that write each leading form through derivatives of 1/r and of r; their Fourier transforms from a Yukawa regulator; the p-wave cusp of two electrons, (−∇² + 1/r)[(a⃗·r⃗)(1 + r/4)] = (a⃗·r⃗)/4; on that model the full pointwise Xf of both small pieces, whose part of degree −3 is the leading form used and nothing else; the one-electron current's leading form by a second route (the commutator with ψ₀ = a⃗·r⃗ alone); the angular and radial q integrals (8π/3 and 4π/3 per |a⃗|² and label pairing).
+- **So rule FK's assumed law is right at leading order, and its coefficient is fixed by the state.** Both small pieces have the same expectation value in their tail, in the ratio 2 to 1. The K term's direct and cross pieces carry opposite tails from where the electrons meet; they cancel in the K part as a whole, whose Xg has no electron–electron term.
+- **Not derived:** the next terms, (C′ ln k + D′)/k, which come from the parts of degree −2.
+
+**41c. Beside the rows** (`el2_tail_form.py read`, `el2_tail_rows.txt`, `.json`; readings). y(k) = √k (S(k) − D) must tend to E.
+- **The known case, the K part as a whole of 2³S** (rows on antisymmetric functions, the row's own A_N and D_N): on W10 y = 12.63, 16.66, 20.98, 24.50, 27.66, 29.88, 31.65, 32.76, 33.56 at k = 10, 30, …, 10⁵, against E = 35.06. A free fit of y = E + (C ln k + D′)/√k through three k gives E = 34.75, 34.89, 34.90 on W10 (k from 10² to 10⁵; W8 and V10 the same) and 34.90, 35.14, 35.37 on the half-step ladder: **−0.9 % to +0.9 % of the derived 35.063.** For 2³P the same fits give 31.08 to 32.43 against 32.808 (−1.1 % to −5.3 %; those rows miss more strength at the top, 38c, and the row with the larger bulk sets is the closest).
+- **The two small pieces on the pairs.** With the state's own A:
+
+| k | 3 | 10 | 30 | 100 | derived E |
+|---|---|---|---|---|---|
+| K term, direct, y on W10 | −0.033 55 | −0.040 48 | −0.042 93 | −0.038 (pairs: −0.038 to −0.040; with the pair's own A_N −0.052 to −0.054) | −0.037 47 |
+| one-electron current, cross | −0.015 93 | −0.016 59 | −0.017 96 | −0.010 to −0.014 (with A_N −0.004 to −0.033) | −0.018 73 |
+
+  The K term's direct piece lies 8 % and 15 % beyond its limit at k = 10 and 30 and is still moving away; the one-electron cross piece is 11 % and 4 % short of its own. **The pairs cannot test E**: they resolve k ≤ 30 only, where the next term is that large. (The ratio of the two y is 2.44 and 2.39 there, where the limit is 2.)
+
+**41d. A known-answer test of the mechanism on one electron** (`el2_tail_hydrogen.py`, `el2_tail_hydrogen.txt`, `.json`; no helium row is read). The same structure exists for one electron in a 2p state at the nucleus: ψ = N(a⃗·r⃗)e^(−Zr/2), with the nucleus in the place of the other electron, f = ½K∇ψ or ½∇∇²ψ and g = ∇ψ. The same q integrals with the kinetic factor ½ and the charge −Z predict √k T(k)/N² → −(4√2π/3)Z and −(4√2π/3)Z² (SymPy). T(k) itself is computed with nothing taken from the asymptotic argument: SymPy writes f, Xf and Xg in their s- and d-wave parts (checked against the Cartesian fields and by (H_l − E)g_l = Xg_l), keeps the one delta function, and the two radial equations are solved by finite differences on a logarithmic grid (halving the grid moves y by 3 × 10⁻⁸).
+
+| k | 10² | 10³ | 10⁴ | 10⁵ | 10⁶ | 10⁷ | predicted limit |
+|---|---|---|---|---|---|---|---|
+| analog of the K term's direct piece, y | −3.6434 | −4.7994 | −5.4298 | −5.7225 | −5.8458 | −5.8946 | −5.9238 |
+| analog of the one-electron cross piece, y | −4.7987 | −5.4200 | −5.7167 | −5.8431 | −5.8935 | −5.9127 | −5.9238 |
+
+- **Free fits through three k give the predicted limit to −0.39 %, −0.05 %, −0.005 % and −0.001 % (first analog) and −0.04 % to −0.0003 % (second), as k grows.** So the angular numbers, the delta functions and the law hold where they can be followed over five decades.
+- **The map to two electrons** (SymPy): the relative motion −∇² + 1/r is this analog with Z = −½ at k/2, T_ee(k) = 2T_H(k/2); its leading terms are then 8π/3 and 4π/3 per |a⃗|², the q integrals of 41b.
+- What this does not test: the two-electron setting itself (the label pairing, ∫|a⃗|² = Q₆T/4π, that nothing else in the atom gives a 1/√k term). Those are 41b's steps.
+- The analog approaches its limit from below (−8 % at k = 10⁴ for the first); the map turns the sign of the charge, which fits the helium piece lying beyond its limit (41c).
+
+**41e. Rule FK2** (`el2_tail_form.py`, docstring; pushed as commit f82c0d7 after `read` and before `apply`; **not blind**: the rows are rule KD's, I knew rule FK's values, and from `read`'s printout I had worked out that it would move them by about +0.000 16 and −0.000 09). Rule FK with the derived tail: for k ≥ K, S − D = E/√k + (C′ ln k + D′)/k with E of 41b and C′, D′ from the pair at K and K/3,
+  remainder(K) = 2E/√K + [G(K) + C′]/K,  G(k) = k(S − D) − E√k,  C′ = [G(K) − G(K/3)]/ln 3,  est2 = (4/3π)[F(K) + remainder(K)].
+Value: est2(W10, K = 30). u: rule FK's terms (a) to (d), (f), (g), and in place of its (e): (e1) est2 against est2 with C′ = 0; (e2) this estimator's relative error on the known case at K = 30, times the piece's remainder; (e3) u of Q₆T. Guards: rule KD's without its guard on the plain D_direct (40g), and every check of `derive`.
+
+Applied once (commit 98f417d; `el2_fk2_23S.txt`, `.json`). All guards pass.
+- **The K term's direct piece: E = −0.029 38, u = 0.001 61** (rule FK: −0.029 54, u 0.004 55). u: (d) 0.000 47, (e1) 0.000 26, (e2) 0.000 20, (f) 0.000 63, the rest 0.000 05.
+- **The one-electron current's cross piece: E = −0.014 84, u = 0.001 92** (rule FK: −0.014 75, u 0.003 15). u: (b) 0.000 11, (d) 0.000 80, (e1) 0.000 03, (e2) 0.000 09, (f) 0.000 87, the rest 0.000 02.
+- The two rules agree far inside either u (differences +0.000 16 and −0.000 09). The four pairs agree to 2 × 10⁻⁵ and 5 × 10⁻⁵; the extra pair C8 (40g) gives −0.029 377 and −0.014 859.
+- **The known case, the same estimator on the K part as a whole** (plain sum 9.6224): est2 is off by +0.35, +0.11, +0.029, +0.004, +0.003 at K = 10, 30, 100, 10³, 10⁴, where rule FK's was off by −1.76, −0.93, −0.43, −0.077, −0.009 (40l). At K = 30 that is 3.0 % of its remainder (rule FK: −36 %).
+- **The finite part of the label-cross part of P_L2 of 2³S** (a reading): 9.6227 + 0.0294 − 0.0148 = **9.6373**, the three u added 0.0194 (0.0159 of it is run 29's K part). Rule FK had 9.6375 and 0.0236.
+
+**41f. The coefficient of the logarithm, as a reading** (`el2_tail_hydrogen.py`, last block; `el2_tail_form.py logreading`, `el2_fk2_logreading.txt`; added after rule FK2 was applied; no rule uses it). In the analog, y = E[1 + (Z/√(2k))(γ ln(2k/Z²) + δ)]; the four fits give γ = −1.27, −1.42, −1.47, −1.49 (first analog) and −0.480, −0.494, −0.498, −0.499 (second): they look like −3/2 and −1/2.
+- **The same test on a 3p state** (the same form at the nucleus, another shape and energy further out; added later in the run): the same limit (free fits −0.39 % to −0.001 % and −0.04 % to −0.0003 %) and the same γ, −1.28, −1.42, −1.47, −1.49 and −0.481, −0.495, −0.498, −0.499. The constant differs a little (D′ of the last fit −7.98 against −8.17 for the first analog, +1.465 against +1.469 for the second). So in the analog the logarithm's coefficient does not depend on the state. That is the one-electron half of the argument below; its two-electron half is not tested.
+- **An argument, not coded:** at this order the helium pieces' logarithm should come from the coalescence alone. ψ has no term of second order in r⃗ except the cusp's (it is odd in r⃗), and the terms that carry ∇_R a⃗ or the nuclei have the wrong parity in r̂ or the wrong degree to give a logarithm. Then the map of 41d gives C′ = −Eγ/2 = −0.0279 (K term, direct) and −0.0047 (one-electron cross). D′ is not of this kind: it holds a finite part over the whole atom.
+- Rule FK2's fitted C′ at K = 30 is −0.0185 and −0.0023: the same sign, two thirds and one half of those. With the analog's C′ in the remainder the two values would move by −0.000 13 and −0.000 03 (at K = 10 by −0.000 59 and −0.000 26): inside (e1) for the first, equal to it for the second, and a tenth or less of either u. D′ = G − C′ ln k is not one number between k = 10 and 30 (+0.055 and +0.065; +0.018 and +0.020), so terms beyond the two-term form are still visible there.
+
+**41g. Item 5 with these numbers.** RV5's model has 9.6736 for this part (40h). The atom's 9.6373 is **0.036 below (−0.38 %; 1.9 times the added u of 0.0194)**. The two small pieces no longer limit that reading: 0.0159 of the 0.0194 is the K part's own u, almost all of it one row (the half-step ladder, 37c). The split by the energy of the intermediate state is as in 40h. E_L3's label-cross part, the model's other 1/11, is still missing (item 1).
+
+**41h. For item 1.** What carries over: the method (leading forms in q space; the one-electron test for each new angular structure) and the fact that a label piece of a triplet has a tail from where the electrons meet, with Q₆T in it. E_L3's pieces are weighted with k² and have their own large-k constants, so their label-cross tails should be derived before the rule is written, not assumed. Not done.
+
+**41i. Mistakes and changes of plan in run 3.**
+1. I worked the three coefficients out in the run's reasoning before coding them; the docstring says so. The record is the SymPy script, which reproduces them.
+2. Rule FK2 is not blind, more plainly than rule FK was: its outcome was known to about 10⁻⁵ before it was pushed. Its u is the part that the push fixed.
+3. Rule FK2's term (d) uses K = 100, where the pairs do not resolve S (its fitted C′ there is +0.026 and +0.072, of the wrong sign). That is the rule's letter; it makes (d) larger.
+4. The first version of the one-electron test called scipy, which this environment does not have; the tridiagonal solve is now written out and tested against a dense solve.
+5. The fast test set started at 00:05 UTC, before the last of this run's files existed, in four parts beside the computations (16 to 19 minutes each). The new test files were run in full afterwards.
+6. Rule FK2's pushed text says the next term is "8 to 15 %" of the first where the pairs resolve the response. That is the K term's direct piece; for the one-electron cross piece it is 11 % and 4 % (41c). The estimator does not depend on that sentence; I left the pushed text as it is.
+
+**41j. What the next run does.**
+1. Item 1 (E_L3's cross part of 2³S): the ¹Dᵉ- and ¹Pᵉ-like symmetric builders, the label pieces' A and D from the state alone, their tails derived as in 41b, then a rule of FK2's kind pushed before its rows. More than one run.
+2. Item 3 as in 39f.
+3. Optional, small: C′ derived in code (41f's argument made exact for the two-body Coulomb problem), which would replace term (e1).
+Timings on this runner (four cores, shared with the fast tests): `derive` 71 s alone, of which the model of the coalescence is 60 s (230 s beside the tests); the one-electron test 13 s alone (33 s beside the tests); `read`, `apply` and `logreading` a few seconds each.

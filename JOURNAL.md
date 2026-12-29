@@ -7729,3 +7729,30 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Tests: this run's two test files in full after the last change (18 passed).
 - Next: as in the first entry of this run. The derivation of the shape (its second item) is what would settle this.
 - Status: in progress
+
+## 2026-12-29 00:30 UTC — W3b The rest of W3's step 6: the cross part of E_L beyond the two-electron term (run 3)
+- Did: Run 3 of W3b (lead; Claude Fable 5.2 at max effort; GitHub Actions run 52411468074). Exploratory work under D-007: nothing here changes a value or a verdict of W3, and nothing was compared with a published number. CI had no failure to fix: its latest completed run, on f704e98, passed.
+  - What this is about: item 2 of the task has two small numbers for the 2³S state. Run 2 got them by adding up a response up to a photon energy of 30 hartree and guessing the rest from an assumed shape. That guess made most of their uncertainty. This run derives the shape.
+  - **The derivation, in SymPy** (`helium/w3/el2_tail_form.py`, pushed in commit 32f693d before any script compared it with our tables). At high photon energy the response of each piece approaches its limit like a constant over the square root of the energy. The constant comes from the place where two particles meet, and it is a known property of the state.
+  - **Two tests of the derivation.** One on W3's stored tables, for a larger piece whose answer we have. One on a single electron in a 2p state (`helium/w3/el2_tail_hydrogen.py`), which has the same mathematics and can be computed to very high photon energies.
+  - **Rule FK2**: run 2's rule with the derived shape in place of the assumed one. Pushed (f82c0d7) before it was applied; applied once (98f417d). It is **not blind**: I knew run 2's values and had worked out roughly what the new rule would give.
+- Found (estimates, in units of α⁷m, unless marked SymPy):
+  - **The shape run 2 assumed is right, and its size is fixed by the state (SymPy).** For both small pieces the constant is a multiple of one expectation value, the "contact term" of the two electrons (Q₆T in the published tables): −4/3 of it for the first piece and −2/3 for the second. For the larger piece it comes from the nuclei: (4√2/3) Z² Q₃.
+  - **Test on our tables:** for the larger piece the tables give that constant as 34.75 to 35.37, where the formula says 35.06 (within 0.9 %).
+  - **Test on one electron:** the computed response approaches the predicted constant to 0.001 % (first piece's analog) and 0.0003 % (second). A 3p state in place of the 2p state gives the same.
+  - The helium tables for the two small pieces cannot test their constants directly: they are only reliable up to 30 hartree, where the next correction is still 4 to 15 %.
+  - **Item 2's numbers under rule FK2: the K term's direct piece −0.0294 (u 0.0016) and the one-electron current's cross piece −0.0148 (u 0.0019).** Run 2 had −0.0295 (u 0.0046) and −0.0147 (u 0.0032). Same values, smaller uncertainty.
+  - On the case whose answer we know, the new rule is off by +0.11 where run 2's rule was off by −0.93.
+  - **The cross part of this term for 2³S is then 9.6373 (u 0.0194).** Most of that u (0.0159) is now the main piece's own, from W3's run 29.
+  - **Item 5, as far as it goes.** The reviewer's model (RV5), with our own inputs, has 9.6736 for this part. Ours is 0.036 below (0.38 %; 1.9 times our u). The model's last eleventh (item 1) is still not computed.
+  - Mistakes and limits, in NOTES.md 41i. The main ones: I worked the formulas out before coding them (the SymPy script is the record and reproduces them), and rule FK2's outcome was known to me before I pushed it.
+  - Tests: the fast set in four parallel parts, 2,360 passed and 6 skipped. It started before this run's test files existed, so the two new test files were then run in full, slow test included (17 passed), and the tool and smoke tests after the edits (21 passed).
+  - New claim: P-180 (derived, exploratory). Spend: W3's 30 runs are logged at $571.68 and W3b's first two runs at $39.57; they count together under W3's $2,000 cap.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - Item 1 (the model's last eleventh, from the term E_L3): derive the high-energy shape of its pieces the same way first, then write its rule and build its tables. Two builders for other symmetric families are still to write. More than one run.
+  - Item 3 (the limit test on a product state), as planned in NOTES.md 39f.
+  - Optional and small: derive the next correction's logarithm in code. A reading in NOTES.md 41f says it would move the two numbers by about 0.0001 or less.
+  - **For the owner:** item 2 now rests on a derived shape, tested twice. Its numbers are still not blind (rule FK2 was written with the tables in hand). W3c stays blocked until the DGX Spark jobs run (its run 160).
+  - W3b stays the next eligible task (in progress), so the queue is not at its end.
+- Status: in progress

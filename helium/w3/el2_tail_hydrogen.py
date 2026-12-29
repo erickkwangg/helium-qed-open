@@ -62,20 +62,22 @@ def predicted():
 
 
 _CH = {}
+# psi = N (a.r) h(r) with h(0) = 1, and its energy: the 2p state, and (added later in the run, for the reading on
+# the logarithm) the 3p state, whose behaviour at the nucleus is the same and whose shape further out is not
+STATES = {"2p": (sp.exp(-Zs * r / 2), -Zs**2 / 8), "3p": ((1 - Zs * r / 6) * sp.exp(-Zs * r / 3), -Zs**2 / 18)}
 
 
-def channels(which):
+def channels(which, state="2p"):
     """`_channels`, computed once per process."""
-    if which not in _CH:
-        _CH[which] = _channels(which)
-    return _CH[which]
+    if (which, state) not in _CH:
+        _CH[(which, state)] = _channels(which, state)
+    return _CH[(which, state)]
 
 
-def _channels(which):
+def _channels(which, state="2p"):
     """The radial parts (per N) of f and of X g = (H - E) g in the s and d channels, the pointwise X f, the
     coefficient of delta^3(r) in X f (s channel), and the checks. psi = (a.r) h(r), h = exp(-Z r/2)."""
-    h = sp.exp(-Zs * r / 2)
-    E = -Zs**2 / 8
+    h, E = STATES[state]
 
     def from_scalar(F):                 # grad[(a.r) F(r)] = a (F + r F'/3) + (M a) r F'
         return sp.simplify(F + r * sp.diff(F, r) / 3), sp.simplify(r * sp.diff(F, r))
@@ -150,13 +152,13 @@ def thomas(lower, diag, upper, rhs):
     return np.array(x)
 
 
-def solve_channel(l, source, k, Z, n, r0=1e-9, rmax=80.0):
+def solve_channel(l, source, k, Z, n, r0=1e-9, rmax=80.0, energy=None):
     """u_l with (H_l - E + k) u_l = source on a logarithmic grid, by second-order finite differences in t = ln r for
     w = chi exp(-t/2), chi = r u:  -w''/2 + [1/8 + l(l+1)/2 - Z r + (k - E) r^2] w = r^(5/2) source."""
     t = np.linspace(math.log(r0), math.log(rmax / Z), n)
     hh = t[1] - t[0]
     rr = np.exp(t)
-    E = -Z**2 / 8
+    E = -Z**2 / 8 if energy is None else energy
     P = 0.125 + l * (l + 1) / 2 - Z * rr + (k - E) * rr**2
     lower = np.full(n, -0.5 / hh**2)
     upper = np.full(n, -0.5 / hh**2)
@@ -169,13 +171,15 @@ def solve_channel(l, source, k, Z, n, r0=1e-9, rmax=80.0):
     return rr, w / np.sqrt(rr), hh
 
 
-def t_of_k(which, k, Z=1.0, n=40000):
+def t_of_k(which, k, Z=1.0, n=40000, state="2p"):
     """T(k)/N^2 of one analog at one k."""
-    ch = channels(which)
+    ch = channels(which, state)
+    energy = float(STATES[state][1].subs(Zs, Z))
+    rmax = 80.0 if state == "2p" else 160.0
     num = lambda e: sp.lambdify(r, e.subs(Zs, Z), "numpy")                               # noqa: E731
     total = 0.0
     for l, ang in ((0, 4 * math.pi), (2, 8 * math.pi / 9)):
-        rr, u, hh = solve_channel(l, num(ch["xg"][l // 2]), k, Z, n)
+        rr, u, hh = solve_channel(l, num(ch["xg"][l // 2]), k, Z, n, rmax=rmax, energy=energy)
         integrand = rr**3 * num(ch["xf"][l // 2])(rr) * u                               # r^2 dr = r^3 dt
         total += ang * float(np.sum(integrand) - 0.5 * (integrand[0] + integrand[-1])) * hh
         if l == 0:
@@ -226,6 +230,25 @@ def run(args):
         gammas = [gamma_of_fit(f["C"], a["predicted"], Z) for f in a["fits"]]
         out["logarithm"][piece] = {"gamma_by_fit": gammas, "C_prime_from_last_fit": -num[piece] * gammas[-1] / 2}
         L.append(f"   {piece}: gamma = " + ", ".join(f"{g:+.4f}" for g in gammas) + f" (the four fits);  C' = {-num[piece] * gammas[-1] / 2:+.6f}")
+    # ADDED LATER IN THE RUN (a reading): does the logarithm's coefficient depend on the state? The 3p state has the
+    # same form at the nucleus, psi = N (a.r)(1 - Z r/2 + ...), and another shape and energy further out.
+    L += ["", "the same on the 3p state (per its own N^2: the same predicted limit), for the reading on the logarithm:"]
+    out["analogs_3p"] = {}
+    for which, piece in (("K", "K_direct"), ("p3", "p3_cross")):
+        ch3 = channels(which, "3p")
+        E = float(pred[which].subs(Zs, Z))
+        ys = {k: math.sqrt(k) * t_of_k(which, k, Z, state="3p") for k in KS}
+        fits = []
+        for tr in TRIPLES:
+            e_fit, c_fit, d_fit = tf.free_fit(tr, [ys[k] for k in tr])
+            fits.append({"k": list(tr), "E": e_fit, "C": c_fit, "D": d_fit, "relative": e_fit / E - 1, "gamma": gamma_of_fit(c_fit, E, Z)})
+        ok = all(bool(v) for v in ch3["checks"].values())
+        out["analogs_3p"][which] = {"checks_pass": ok, "y": {str(k): v for k, v in ys.items()}, "fits": fits}
+        d2 = out["analogs"][which]["fits"][-1]["D"]
+        L += [f"   analog of {piece} ({'checks OK' if ok else 'A CHECK FAILED'}): y(k) = " + ", ".join("%+.6f" % ys[k] for k in KS),
+              "      E of the free fits (relative to the prediction): " + ", ".join(f"{f['relative']:+.3%}" for f in fits)
+              + ";  gamma = " + ", ".join(f"{f['gamma']:+.4f}" for f in fits)
+              + f";  the constant D' of the last fit: {fits[-1]['D']:+.3f} (2p: {d2:+.3f})"]
     text = "\n".join(L) + "\n"
     print(text)
     if args.text:

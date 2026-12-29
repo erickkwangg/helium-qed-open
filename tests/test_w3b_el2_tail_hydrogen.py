@@ -56,3 +56,20 @@ def test_hydrogen_analog_values_and_limit():
         assert abs(a["predicted"] + 4 * math.sqrt(2) * math.pi / 3) < 1e-12
     g = stored["logarithm"]
     assert abs(g["K_direct"]["gamma_by_fit"][-1] + 1.5) < 0.02 and abs(g["p3_cross"]["gamma_by_fit"][-1] + 0.5) < 0.005
+
+
+def test_three_p_state_has_the_same_limit_and_logarithm():
+    """The 3p state: the same form at the nucleus, another shape further out. Its checks ((H_l - E) g_l = X g_l with
+    its own h and E) pass, the free fits reach the same predicted limit, and the fitted coefficient of the logarithm
+    is the 2p state's (the reading of NOTES.md 41f)."""
+    for which in ("K", "p3"):
+        assert all(bool(v) for v in th.channels(which, "3p")["checks"].values())
+    stored = json.loads((W3 / "el2_tail_hydrogen.json").read_text())
+    for which, piece in (("K", "K_direct"), ("p3", "p3_cross")):
+        a3 = stored["analogs_3p"][which]
+        assert a3["checks_pass"] and abs(a3["fits"][-1]["relative"]) < 1e-4
+        g2 = stored["logarithm"][piece]["gamma_by_fit"]
+        g3 = [f["gamma"] for f in a3["fits"]]
+        assert all(abs(x - y) < 0.01 for x, y in zip(g2, g3))
+    y = math.sqrt(1e4) * th.t_of_k("K", 1e4, 1.0, n=20000, state="3p")
+    assert abs(y / stored["analogs_3p"]["K"]["y"]["10000.0"] - 1) < 1e-6

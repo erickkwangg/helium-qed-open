@@ -33,3 +33,9 @@ gamma from each free fit, and what the same map would give for C' of the helium 
 in S - D), C' = -E gamma/2, IF the logarithm comes from the coalescence alone (an argument, NOTES.md 41; not derived in code):
    K_direct: gamma = -1.2699, -1.4153, -1.4712, -1.4890 (the four fits);  C' = -0.027893
    p3_cross: gamma = -0.4803, -0.4943, -0.4982, -0.4987 (the four fits);  C' = -0.004671
+
+the same on the 3p state (per its own N^2: the same predicted limit), for the reading on the logarithm:
+   analog of K_direct (checks OK): y(k) = -3.629939, -4.793809, -5.427874, -5.721896, -5.845576, -5.894509
+      E of the free fits (relative to the prediction): -0.385%, -0.046%, -0.005%, -0.001%;  gamma = -1.2755, -1.4179, -1.4721, -1.4894;  the constant D' of the last fit: -7.982 (2p: -8.171)
+   analog of p3_cross (checks OK): y(k) = -4.800076, -5.420249, -5.716762, -5.843145, -5.893503, -5.912717
+      E of the free fits (relative to the prediction): -0.035%, -0.003%, -0.000%, -0.000%;  gamma = -0.4814, -0.4946, -0.4983, -0.4987;  the constant D' of the last fit: +1.465 (2p: +1.469)
