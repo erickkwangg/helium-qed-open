@@ -8234,3 +8234,31 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper, web page or file asked me to act outside the rules.
 - Next: E₂ waits for the owner. Then E₁₃'s constant χ (derive it, or keep it as an input that W5c re-transcribes blind), the on-shell check of the two-photon couplings, the low- and middle-energy parts, and E_SE's values (NOTES 22f). W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-29 23:33 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 14)
+- Did:
+  - CI's last run on main passed, so I went straight to the task.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Started E_SE's "low-energy" part, the radiative photon at atomic energies (stage D4). It has three pieces. This run derived the first two, E_L1 and E_L2, in SymPy:
+    - E_L1: the electron's self-energy perturbed by the Breit Hamiltonian (the α² relativistic corrections).
+    - E_L2: the same with the electron's current corrected, in three parts. The third needs a loop integral in d dimensions. I also derived the identity the paper uses to move one of its terms to position space, and the assembled operator H_L2.
+  - Each step was pushed before a separate script compared it with the paper (PYP21r).
+- Found:
+  - **All 39 compared rows equal the paper's**: 21 for E_L1 and the first two parts of E_L2, 18 for the third part, the identity and H_L2. The pole and log terms are included. For example, H_L1's spin–spin coefficient is 7/27 + (1/9) ln Λ_ε, and H_L2's q term is (2π/3)α³q.
+  - In that q term, three kinds of logarithms cancel between two pieces. The code checks this.
+  - Checks without the paper: the angular average is integrated explicitly; operator identities are tested on test functions, with deliberately wrong versions that fail; the loop integral is computed by two routes.
+  - **Limit:** the Breit Hamiltonian in d dimensions is taken from the paper. Its pieces are checked against our earlier stages, not derived as a whole.
+  - No new error found. Not blind: I had read this part of the paper, and while planning I had worked out in my head that the printed formulas give the printed results. Not checked by the blind checker W5c or an expert. New claims P-213 and P-214 (derived).
+  - **Mistakes**, none affecting a value, all caught before the affected file was pushed:
+    - a sign slip in an expansion helper, caught by its own check;
+    - a check entry set true by hand, now a note;
+    - a numerical check placed where its integral diverges, now moved;
+    - three slow or unevaluated SymPy steps, replaced.
+  - I wrote the second comparison script before its derivation's output existed. It ran only after the push (NOTES 23e).
+  - **Tests:**
+    - The fast set, in four parallel parts (23:07 to 23:28, before the newest tests existed): 2,579 passed, 6 skipped, none failed.
+    - The new file `tests/test_w5_d4.py` in full, with the sources: 17 passed (75 s).
+  - **Spend** before this run: W5's runs 1 to 13, $147.38. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next: E₂ waits for the owner. Then E_L3, the third low-energy piece (retardation), and the low-energy total. After that the middle-energy part, the constant χ, the matching, and E_SE's values (NOTES 23g). W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

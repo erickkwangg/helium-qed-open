@@ -1065,3 +1065,89 @@ Tests: `tests/test_w5_d6e.py`, 11 tests, all pass with the sources (9 s alone, t
 - **The term.** As printed, 4κp^kσ^{ki}B^{ij}p^j (line 296) has p′ on the left and p on the right, and that operator is not Hermitian (the script tests it). Read literally, it gives an amplitude that differs from the Dirac one: at d = 3 the Dirac amplitude minus the literal one is (iκ/8)(σ·q) ε·(p × q), which is minus the term's anti-Hermitian part (a test checks this formula and its sign). Its Hermitian part, (1/2)[p′^kσ^{ki}B^{ij}p^j + p′^jσ^{ki}B^{ij}p^k] in the matrix element, gives the Dirac result exactly.
 - **This changes no row.** The only row that uses this vertex is E₄. Its printed integrand carries "+ h.c.". With D6 part 2's engine, E₄ comes out the same with either reading, in d = 3 and 4, although the two vertices differ (a negative control). So P-208's E₄ stands as it was.
 - So δH₁'s one-photon vertices, with κ, are now checked against the Dirac theory on the shell. The two-field vertices (the seagull in E₅ + E₆, A² in E₂, E² in E₁₂) are not checked this way (22f item 3).
+
+## 23. Run 14 (2026-12-29, GitHub Actions run 52630011251; Claude Opus 5.5, max effort)
+
+### 23a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 58d4c60 | Stage D4 part 1 derived: `d4_low_energy.py` with its output (`d4_low_energy.json`, `_output.txt`); pushed before its comparison |
+| c0fa090 | Its comparison: `compare_d4.py`, `_output.txt`, `compare_d4.json` (with a check of the cited source lines) |
+| a15c101 | Tests `tests/test_w5_d4.py` |
+| 9e3324f | Stage D4 part 1b derived: `d4_l2c.py` with its output (`d4_l2c.json`, `_output.txt`); pushed before its comparison was run |
+| d70593f | Its comparison: `compare_d4b.py`, `_output.txt`, `compare_d4b.json` (with its source-line check) |
+| 5db95ed | Tests of part 1b, in `tests/test_w5_d4.py` |
+
+Exact (SymPy). Not blind: I had read PYP21r's low-energy section (lines 698–870) before writing code. While planning, in my reasoning and not in code, I also worked out that the printed H⁽⁴⁾ gives the printed H_L1, E_L2^A and E_L2^B, that E_L2^C's convolution reduces to two one-loop integrals with the printed result, and that the identity 2ph:to:3ph follows from F·F (22b). The protection is the order of work: each derivation was pushed before its comparison was run.
+
+E₂ was not touched; the owner's decision (21g) is still pending.
+
+### 23b. Stage D4, part 1: E_L1^Λ, E_L2^A and E_L2^B (`d4_low_energy.py`, 30 s)
+
+- **Inputs.** H⁽⁴⁾ in d dimensions as printed (eq:hbreit, lines 205–227). Its pieces are checked against our earlier stages: the two δ terms follow from D2 part 1's Darwin coefficient 1/8 (from the Dirac spinors); the Fermi contact term and the orbit–orbit kernel were reproduced by D6's exchange code (read here as flags). 𝓘_ε in closed form from D3 part 1. ln Λ_ε = 1/ε + 2 ln(α⁻²) − 2 ln(2λ) (line 432) is a convention for writing results; with it 𝓘_ε = 5/18 + (1/6) ln Λ_ε + O(ε) (checked).
+- **Method.**
+  - The resolvent at large k, −1/k + (H₀ − E₀)/k² + …, as a series in code.
+  - The average of δ⊥^{ij}(k) over directions, (d − 1)/d, by explicit integration in d = 3 and 4.
+  - ⟨A(H − E)A⟩ = ½⟨[A, [H − E, A]]⟩ on eigenstates (checked on a matrix example).
+  - So E_L1 = (α/π)𝓘_ε Σₐ⟨[pₐ^i, [H⁽⁴⁾, pₐ^i]]⟩ and E_L2 = (2α/π)𝓘_ε Σₐ⟨[δjₐ^i, [V, pₐ^i]]⟩, with δj = i[H⁽⁴⁾, r] (both of its centroid parts checked pointwise on test functions).
+  - Electron–electron operators as momentum-space kernels, with vectors over P₁, P₂, q and a symbolic Gram matrix, so the algebra holds in every d. The spin average removes the traceless spin–spin tensor term exactly in d.
+  - Electron–nucleus operators in coordinate space, with two eigenstate identities checked pointwise on test functions with generic h and V: PYP21r's eq. 14, and for E_L2^A, [pⁱp², [h, pⁱ]] = [V, [p₁², h]] + 2(∇²h)(E₀ − V) − p₂(∇²h)p₂ plus a term with zero expectation value (d = 2 and 3; with the p₂ term's sign flipped it fails, d = 2).
+  - A d-dependent coefficient c(ε) times 𝓘_ε gives c(0)(5/18 + ln Λ_ε/6) + c′(0)/6 (checked).
+- **Results** (α⁷m units as in PYP21r; σ₁·σ₂ = σ₁^{ij}σ₂^{ij}):
+  - **H_L1 = α²(5/36 + ln Λ_ε/12) Z[∇₁²δ^d(r₁) + ∇₂²δ^d(r₂)] + α²{σ₁·σ₂(7/27 + ln Λ_ε/9)q² + (5/9 + ln Λ_ε/3)[q² + 4P₁·P₂ − 4(P₁·q)(P₂·q)/q²]}.** The 7/27 comes from the 1/d of the Fermi term against 𝓘_ε's pole. With eq. 14: Zδ^d(r₁)(−5/9 − ln Λ_ε/3)(E₀ − V − p₂²/2) + (5/18 + ln Λ_ε/6) p₁Zδ^d(r₁)p₁ + (1↔2).
+  - **E_L2^A = (α/π)(5/18 + ln Λ_ε/6)⟨[V, [p₁², [Zα/r₁]_ε]] − 8πZαδ^d(r₁)(E₀ − V) + p₂4πZαδ^d(r₁)p₂⟩ + (1↔2).**
+  - **E_L2^B = α²(10/9 + (2/3) ln Λ_ε)[P₁² + P₂² + q²/2 + 2((P₁·q)² + (P₂·q)²)/q²].**
+  - A check of the α⁵ term: the same steps on the unperturbed matrix element give E_L0^Λ = (α/π)𝓘_ε Σₐ∇ₐ²V, the input of D2 part 1. It uses the same prefactor and commutator, so it is not independent of them.
+
+### 23c. Stage D4, part 1b: E_L2^C, the identity 2ph:to:3ph and H_L2 (`d4_l2c.py`, 45 s)
+
+- **E_L2^C.** The orbit–orbit part of δj₁ with the electron–electron part of V. Pointwise, [δj₁^i, [[α/r], p₁^i]] = (α/2)W^{ij}∂^i∂^j[α/r] (checked on concrete test functions in d = 3). With (1↔2) the sum is αW^{ij}∂^i∂^j[α/r]_ε. In momentum space it is the convolution −32π²α² I_C, with I_C = ∫d^dk/(2π)^d [l² − (k·l)²/k²]/(k²l²), l = q − k. The code reduces I_C to the one-loop integrals G(1,1) and G(2,1); the scaleless terms vanish. One loop factor (4π)^εΓ(1 + ε) is pulled out of the convolution, as for F·F in 22b. Checks:
+  - G(1,1) equals D6 part 4's bubble exactly in d;
+  - G(1,1) and G(2,1) by numerical Feynman-parameter integration (d = 27/10 and 9/2, where the integral converges);
+  - at d = 3, a coordinate-space route: W^{ij}∂^i∂^j(1/r) = 2/r⁴ for r ≠ 0, and the transform of r⁻⁴ gives the same −2π²α²q.
+  - Result: I_C = q^{1−2ε}(1/16)(1 + ε(−1 + 2 ln 2) + …), and **E_L2^C = πα³(−4/9 − (2/3) ln Λ_ε − (4/3) ln 2 + (4/3) ln q)q.**
+- **The identity.** (P₁ − P₂)·q = T′ − T on a kernel, with T the kinetic energy (Gram algebra). So α[(P₁ − P₂)·q]²/q² is the kernel of (1/4π)[T, [T, [α/r]_ε]]. Pointwise, [T, [T, K]] = [H₀ − E₀, [T, K]] − Σₐ∇ₐK·∇ₐV (d = 2 and 3), and −Σₐ∇ₐK·∇ₐV = {N₁·F + (1↔2)} − 2F·F (explicit Coulomb functions at random points; a sign-flipped version fails). With 22b's F·F: **α[(P₁ − P₂)·q]²/q² = (1/4π){N₁·F + (1↔2)} + (πα²/2){1 + ε(2 ln 2 − 2 ln q)}q**, as expectation values.
+- **H_L2** = E_L2^A + E_L2^B + E_L2^C. Here [V, [p₁², [Zα/r₁]]] = −2N₁·N₁ + 2N₁·F, and E_L2^B's [(P₁ − P₂)·q]²/q² part is replaced by the identity. Each product with 𝓘_ε is expanded through ε⁰. **H_L2 = (α/π){(−5/9 − ln Λ_ε/3)(N₁·N₁ − 2N₁·F + 4πZαδ^d(r₁)(E₀ − V) − 2πZα p₂δ^d(r₁)p₂) + (1↔2)} + α²(20/9 + (4/3) ln Λ_ε)((1/2)(P₁ − P₂)² + P₁·P₂ + q²/4 + 2(P₁·q)(P₂·q)/q²) + (2π/3)α³q.** The ln Λ_ε, ln 2 and ln q of the q term cancel between E_L2^C and the identity (checked).
+
+### 23d. Compared after the push
+
+- **D4 part 1** (`compare_d4_output.txt`): **21 of 21 rows equal.**
+  - E_L1's prefactor (eq:L:1 with eq:L:2), E_L2's (line 809) and E_L2^A's (line 817), evaluated from the printed integrals;
+  - H_L1 in both printed forms (lines 758–765, 777–786), each coefficient's finite and ln Λ_ε parts, and the whole spin-independent kernel;
+  - E_L2^A (lines 820–823), three operators;
+  - E_L2^B's kernel (lines 833–836), finite and ln Λ_ε parts.
+  - δj (line 798) is not counted as a row: our script checks pointwise that i[H⁽⁴⁾, r₁] gives exactly the printed form.
+  - The source-line check finds all 26 cited fragments on their lines.
+- **D4 part 1b** (`compare_d4b_output.txt`): **18 of 18 rows equal.**
+  - E_L2^C (line 847), finite part with its ln 2 and ln q, and ln Λ_ε;
+  - eq. 2ph:to:3ph (lines 854–857), its two coefficients and the q factor through ε¹;
+  - H_L2 (lines 862–870): N₁·N₁, N₁·F, the two δ terms, the momentum kernel and the q term, each finite and ln Λ_ε.
+  - All 15 cited fragments are on their lines.
+
+### 23e. Mistakes and corrections in run 14
+
+All were caught before a push of the affected file; no value changed.
+- The first version of a check used an exact quartic eigen-decomposition and took minutes; it now uses a diagonal H.
+- The expansion helper first had the sign of the ln α⁻², ln 2λ shift wrong; its own rule check failed, and the fix made it pass.
+- One entry of the first check list was set true by hand (a statement, not a check); it is now a note in the JSON.
+- In part 1b:
+  - `sp.limit` at d = 3 was too slow and is now a substitution (the value is finite there);
+  - a Python integer power gave a float;
+  - SymPy left the derivatives of an undefined K(r₁ − r₂) as unevaluated `Subs`, so the first commutator check failed. It now uses concrete test functions.
+  - The first numerical check of G(2,1) was at d = 5/2, where its Feynman-parameter integral diverges; it now runs at d = 9/2, at 40 digits.
+  - Expanding 𝓘_ε's closed form times the convolution factor was too slow; the factor is now truncated at ε¹ first, which is exact because 𝓘_ε has a simple pole.
+- `compare_d4b.py` was first written while `d4_l2c.py` was running, before its output existed. It was run only after that output was pushed (9e3324f).
+- Twice a `pkill` or `kill` pattern also matched my own shell command and ended it. Nothing was lost.
+
+Tests: `tests/test_w5_d4.py`, 17 tests, two of them slow (each script re-run whole); all 17 pass with the sources (75 s in full; the fast part 14 s).
+
+### 23f. Status of the claims
+
+New claims P-213 (D4 part 1 with its comparison) and P-214 (D4 part 1b with its comparison), at `derived`. Not checked by W5c or an expert.
+
+### 23g. Not done; next steps
+
+1. E₂ waits for the owner (21g).
+2. **E_L3^Λ**, the retardation part of the low-energy part (lines 873–1045): the resolvent to 1/k⁴, the exponentials to k², and the angular integrals of PYP20's Appendix C. Then LEtot2 (lines 1050–1075) as the sum of our H_L1, H_L2 and H_L3.
+3. D5 (the middle-energy part E_M), χ of E₁₃ (22f item 2), the on-shell check of the two-field vertices (22f item 3), D7 (matching and the Fourier transform), step 5 for E_SE and the total of the four terms, D10.
