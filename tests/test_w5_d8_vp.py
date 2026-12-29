@@ -185,3 +185,23 @@ def test_d9_kappa_committed_outputs():
 def test_d9_kappa_derivation_reproduces_committed_json(tmp_path):
     new = _rerun_in_copy(tmp_path, "d9_kappa_breit.py", "d9_kappa_breit.json")
     assert new == (W5 / "d9_kappa_breit.json").read_text()
+
+
+# ------------------------------------------------------------------------------------------------
+# Stage D9, part 2b (helium/w5/d9_row_split.py): the split of the traced sums into the table rows
+
+def test_d9_row_split_projectors():
+    import d9_row_split as rs
+    for L in range(4):
+        P = rs.PROJ[L]
+        assert sum(P[t][t] for t in P) == 2 * L + 1          # dimension of the multiplet
+
+
+def test_d9_row_split_reproduces_committed_json():
+    import d9_row_split as rs
+    got = []
+    for state, label, term, Lx, r, Lref, C in rs.ROWS:
+        ratio, _ = rs.row_ratio(Lx, r, Lref, C)
+        got.append((state, label, str(rs.F_TERM[term] / ratio)))
+    res = json.loads((W5 / "d9_row_split.json").read_text())
+    assert got == [(x["state"], x["row"], x["derived_prefactor_over_1_over_pi"]) for x in res["rows"]]

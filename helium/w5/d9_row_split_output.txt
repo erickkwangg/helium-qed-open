@@ -1,0 +1,26 @@
+W5 stage D9, part 2b: the split of the traced spin sums into the rows of Tables 2-3 (derived, exact)
+Each row's contraction is taken from its label; its printed prefactor is not used.
+ratio = (row's contraction) / (traced sum restricted to the row's multiplet); derived prefactor
+c_X = f_term / ratio, in units of 1/pi (f_B = 2/3, f_C = 1/3, f_D = 1/3 from part 1).
+
+   2^3S 3P^e (Q_B)   invariant unique among   1 seeds; ratio     1; derived prefactor 2/3/pi
+   2^3S 1P^e (Q_C)   invariant unique among   1 seeds; ratio     1; derived prefactor 1/3/pi
+   2^3S 3D^e (Q_D)   invariant unique among   3 seeds; ratio     1; derived prefactor 1/3/pi (labelled Q_D x Q_D, so it enters twice: Q'_D = 2 Q_D)
+   2^3P 3P^o (Q_B)   invariant unique among   1 seeds; ratio     2; derived prefactor 1/3/pi
+   2^3P 3D^o (Q_B)   invariant unique among   3 seeds; ratio     1; derived prefactor 2/3/pi
+   2^3P 1P^o (Q_C)   invariant unique among   1 seeds; ratio     2; derived prefactor 1/6/pi
+   2^3P 1D^o (Q_C)   invariant unique among   3 seeds; ratio     1; derived prefactor 1/3/pi
+   2^3P 3P^o (Q_D)   invariant unique among   3 seeds; ratio   5/3; derived prefactor 1/5/pi (labelled Q_D x Q_D, so it enters twice: Q'_D = 2 Q_D)
+   2^3P 3D^o (Q_D)   invariant unique among  10 seeds; ratio   3/2; derived prefactor 2/9/pi (labelled Q_D x Q_D, so it enters twice: Q'_D = 2 Q_D)
+   2^3P 3F^o (Q_D)   invariant unique among  15 seeds; ratio     1; derived prefactor 1/3/pi (labelled Q_D x Q_D, so it enters twice: Q'_D = 2 Q_D)
+
+Completeness: the multiplets L_X <= 3 that each operator can reach from the reference state by
+rotations (the others have no invariant tensor):
+   reference L = 0, operator rank 1: L_X in [1]
+   reference L = 0, operator rank 2: L_X in [2]
+   reference L = 1, operator rank 1: L_X in [0, 1, 2]
+   reference L = 1, operator rank 2: L_X in [1, 2, 3]
+   For 2^3P and Q_B, Q_C (rank 1), L_X = 0 is allowed by rotations but not by parity (a reading, not
+   computed): Q_B, Q_C are even, 2^3P is odd, and a two-electron state with L = 0 has l1 = l2, so
+   even parity. So the two rows per term in Table 3 are all the multiplets there are.
+runtime 2.4 s

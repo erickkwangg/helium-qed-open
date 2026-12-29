@@ -1,0 +1,92 @@
+{
+  "rows": [
+    {
+      "state": "2^3S",
+      "row": "3P^e (Q_B)",
+      "term": "B",
+      "ratio": "1",
+      "derived_prefactor_over_1_over_pi": "2/3"
+    },
+    {
+      "state": "2^3S",
+      "row": "1P^e (Q_C)",
+      "term": "C",
+      "ratio": "1",
+      "derived_prefactor_over_1_over_pi": "1/3"
+    },
+    {
+      "state": "2^3S",
+      "row": "3D^e (Q_D)",
+      "term": "D",
+      "ratio": "1",
+      "derived_prefactor_over_1_over_pi": "1/3"
+    },
+    {
+      "state": "2^3P",
+      "row": "3P^o (Q_B)",
+      "term": "B",
+      "ratio": "2",
+      "derived_prefactor_over_1_over_pi": "1/3"
+    },
+    {
+      "state": "2^3P",
+      "row": "3D^o (Q_B)",
+      "term": "B",
+      "ratio": "1",
+      "derived_prefactor_over_1_over_pi": "2/3"
+    },
+    {
+      "state": "2^3P",
+      "row": "1P^o (Q_C)",
+      "term": "C",
+      "ratio": "2",
+      "derived_prefactor_over_1_over_pi": "1/6"
+    },
+    {
+      "state": "2^3P",
+      "row": "1D^o (Q_C)",
+      "term": "C",
+      "ratio": "1",
+      "derived_prefactor_over_1_over_pi": "1/3"
+    },
+    {
+      "state": "2^3P",
+      "row": "3P^o (Q_D)",
+      "term": "D",
+      "ratio": "5/3",
+      "derived_prefactor_over_1_over_pi": "1/5"
+    },
+    {
+      "state": "2^3P",
+      "row": "3D^o (Q_D)",
+      "term": "D",
+      "ratio": "3/2",
+      "derived_prefactor_over_1_over_pi": "2/9"
+    },
+    {
+      "state": "2^3P",
+      "row": "3F^o (Q_D)",
+      "term": "D",
+      "ratio": "1",
+      "derived_prefactor_over_1_over_pi": "1/3"
+    }
+  ],
+  "reachable": {
+    "Lref=0,r=1": [
+      1
+    ],
+    "Lref=0,r=2": [
+      2
+    ],
+    "Lref=1,r=1": [
+      0,
+      1,
+      2
+    ],
+    "Lref=1,r=2": [
+      1,
+      2,
+      3
+    ]
+  }
+}
