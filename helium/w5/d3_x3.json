@@ -1,0 +1,92 @@
+{
+ "stage": "D3 part 2b",
+ "notation": "per electron, '+ (1<->2)' implied; u1 = E0 + Z/r2 - 1/r; Y1 = (E0 + Z/r2 - 1/r - p2^2/2) Z^2/r1^2 - (1/2) p1 (Z^2/r1^2) p1; X^ij = (delta^ij + r^i r^j/r^2)/r; Ev_inv_r = <1/r>, E4 = E^(4); atomic units, alpha pulled out; triplet states",
+ "X3": {
+  "u1^2 Z/r1": "1",
+  "u1 Z^2/r1^2": "2",
+  "Z r1.r/(r1^3 r^3)": "-1/2",
+  "p1^2 (Z/r1) p2^2": "-1/2",
+  "pi Z delta(r1)/r2": "-Z",
+  "p1^i (Z/r1) X^ij p2^j": "1",
+  "Y1": "-1"
+ },
+ "Y1_identity": {
+  "[Z/r1]^3_eps coefficient": "-2",
+  "Y1 coefficient": "-2",
+  "form": "<[Z^2/r1^4]_eps> = k_r3 <[Z/r1]^3_eps> + k_Y <Y1>"
+ },
+ "X1": "-4*E0*E4 + 2*E4*Ev_inv_r",
+ "leftover_d_dim": {
+  "pi Z delta(r1)": "2*E0 + Ev_inv_r",
+  "pi Z delta(r1)/r2": "-2",
+  "u1^2 Z/r1": "1",
+  "u1 Z^2/r1^2": "2",
+  "[Z^2/r1^4]_eps": "-1/4",
+  "Y1": "-1",
+  "p1^2 (Z/r1) p2^2": "-1/2",
+  "p1^i (Z/r1) X^ij p2^j": "1"
+ },
+ "coefficient_of_Z2_r4_eps": "-1/4",
+ "leftover_3d_VP": {
+  "pi Z delta(r1)": "2*E0 + Ev_inv_r",
+  "pi Z delta(r1)/r2": "-2",
+  "u1^2 Z/r1": "1",
+  "u1 Z^2/r1^2": "2",
+  "p1^2 (Z/r1) p2^2": "-1/2",
+  "p1^i (Z/r1) X^ij p2^j": "1",
+  "Y1": "-1",
+  "Z^2/r1^4 (cutoff)": "-1/4",
+  "Z^2 pi Z delta(r1)": "-2*log(alpha) - 2 + 1/(2*epsilon)"
+ },
+ "VP_delta_coefficient_from_Z2_r4": "-2*log(alpha) - 2 + 1/(2*epsilon)",
+ "one_electron": {
+  "X1": "-4*E0*E4",
+  "leftover_d_dim": {
+   "pi Z delta(r)": "2*E0",
+   "[Z^2/r^4]": "-1/4",
+   "E0^2 Z/r": "1",
+   "E0 Z^2/r^2": "1",
+   "p Z^2/r^2 p": "1/2"
+  },
+  "equals_helium_reduced": true,
+  "notation": "pi Z delta(r), E0^2 Z/r, E0 Z^2/r^2, p Z^2/r^2 p, [Z^2/r^4] (d-dimensional)"
+ },
+ "checks": {
+  "part_A": {
+   "A1": true,
+   "A2": true,
+   "A2_negative_control_fails": true,
+   "A3_fit": true,
+   "c_nablaV_nablaQp": "-2",
+   "fit": [
+    "-2",
+    "2"
+   ],
+   "expansion": [
+    "1",
+    "2",
+    "1"
+   ]
+  },
+  "part_C": {
+   "divX_zero": true,
+   "d1d2Qp_zero": true,
+   "divergence_identity": true,
+   "negative_control_fails": true
+  },
+  "part_D": {
+   "lap_F": true,
+   "identity": true,
+   "negative_control_fails": true,
+   "currents": [
+    "-1",
+    "1/2",
+    "-1"
+   ],
+   "rho_term": "-2"
+  },
+  "ee_gradient_sum": "0",
+  "delta_coefficient_equals_part_2a": true,
+  "exact_points": 4
+ }
+}

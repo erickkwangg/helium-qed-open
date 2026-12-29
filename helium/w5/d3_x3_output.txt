@@ -1,0 +1,36 @@
+W5 stage D3, part 2b: X3, the Y1 identity, and the first-order leftover of the second-order terms (exact, SymPy)
+Nothing here is compared with a printed helium coefficient; compare_d3c.py does that after this output is pushed.
+
+A1. A f = 2 (E0 - V) f + 2 rho, A = p1^2 + p2^2, rho = (H0 - E0) f: True
+A2. 2 (E0 - V) f [A, Q'] f = (-2) sum_a nabla_a V . nabla_a Q' f^2 + div(-2 (E0 - V) f^2 nabla Q'): holds at 3 exact points (12 derivatives of f); with (-1) instead: fails, as it must
+    (1/8)<(p1^4 + p2^4) Q'> = (1/2) <(E0 - V)^2 Q'> + (-1/4) <sum_a nabla_a V . nabla_a Q'> + (-1/4) <p1^2 Q' p2^2>
+A3. sum_a nabla_a V . nabla_a Q' = (-2)(Z^2/r1^4 + Z^2/r2^4) + (2) Z (r1/r1^3 - r2/r2^3).r/r^3: holds at 4 exact points
+A4. (1/2)(E0 - V)^2 Q' = sum_a [(1) u_a^2 Z/r_a + (2) u_a Z^2/r_a^2 + (1) [Z/r_a]^3], u1 = E0 + Z/r2 - 1/r (an identity of the d-dimensional functions; unique)
+    X3's p^4 part, per electron (+(1<->2)): {'u1^2 Z/r1': 1, 'u1 Z^2/r1^2': 2, '[Z/r1]^3_eps': 1, '[Z^2/r1^4]_eps': 1/2, 'Z r1.r/(r1^3 r^3)': -1/2, 'p1^2 (Z/r1) p2^2': -1/2}
+B.  -(pi Z/2) delta(r1) Q' = (-Z) pi Z delta(r1)/r2  (delta^d(r1)[1/r1]_eps = 0), and (1<->2)
+C.  d1_i X^ij = 0: True;  d1_i d2_j Q' = 0: True;  <p1 X p2 Q'> - int (d1 phi) Q' X (d2 phi) = a divergence: holds at 3 exact points (15 derivatives of f); without the f^2 part of the current: fails, as it must
+    X3's Breit part: (1) p1^i (Z/r1 + Z/r2) X^ij p2^j = (1) p1^i (Z/r1) X^ij p2^j + (1<->2)
+D.  nabla1^2 (Z^2/r1^2) = 2 Z^2/r1^4 pointwise: True; in d dimensions nabla1^2 [Z/r1]^2_eps = 2 [Z^2/r1^4]_eps + 2 [Z/r1]_eps nabla1^2 [Z/r1]_eps, and the last term is -8 pi Z delta^d(r1)[Z/r1]_eps = 0
+    <[Z^2/r1^4]_eps> = (-2) <[Z/r1]^3_eps> + (-2) <Y1>: the unique solution, holds at 4 exact points (12 derivatives of f); currents c1 = -1, c2 = 1/2, c3 = -1; residual (-2) (Z^2/r1^2) f rho
+    negative control, (-1) in front of Y1: no divergence closes it, as it must
+
+E.  X3 per electron (+(1<->2)), with [Z/r1]^3_eps traded by part D: {'u1^2 Z/r1': 1, 'u1 Z^2/r1^2': 2, 'Z r1.r/(r1^3 r^3)': -1/2, 'p1^2 (Z/r1) p2^2': -1/2, 'pi Z delta(r1)/r2': -Z, 'p1^i (Z/r1) X^ij p2^j': 1, 'Y1': -1}
+    X1 = -4*E0*E4 + 2*E4*Ev_inv_r  (from D3 part 1)
+    X1 + X2 + X3 + third term, per electron (+(1<->2)):
+      2*E0 + Ev_inv_r        pi Z delta(r1)
+      -2                     pi Z delta(r1)/r2
+      1                      u1^2 Z/r1
+      2                      u1 Z^2/r1^2
+      -1/4                   [Z^2/r1^4]_eps
+      -1                     Y1
+      -1/2                   p1^2 (Z/r1) p2^2
+      1                      p1^i (Z/r1) X^ij p2^j
+    electron-electron gradient terms (X2's and X3's): sum 0; [Z/r1]^3_eps left: 0
+    total coefficient of [Z^2/r1^4]_eps: -1/4 (X2: -1/4, X3: 0)
+F.  for E_VP, [Z^2/r1^4]_eps -> Z^2/r1^4 (cutoff) + ((-2)/eps + 8 + 8 ln alpha) Z^2 pi Z delta(r1) (d3_ddim_r4.json, two loop factors): the delta coefficient gains Z^2 (-2*log(alpha) - 2 + 1/(2*epsilon)); compare the d3_ddim_r4 value with c_X2 read: -2*log(alpha) - 2 + 1/(2*epsilon)
+    equal to part 2a's value, which had used the coefficient -1/4 partly from reading: True
+
+G.  one electron, done separately: X1 = -4*E0*E4; leftover {'pi Z delta(r)': 2*E0, '[Z^2/r^4]': -1/4, 'E0^2 Z/r': 1, 'E0 Z^2/r^2': 1, 'p Z^2/r^2 p': 1/2}
+    the helium leftover with electron 2 and the electron-electron terms dropped: {'pi Z delta(r)': 2*E0, '[Z^2/r^4]': -1/4, 'E0^2 Z/r': 1, 'E0 Z^2/r^2': 1, 'p Z^2/r^2 p': 1/2}; equal: True
+
+Runtime 3 s; sympy 1.14.0
