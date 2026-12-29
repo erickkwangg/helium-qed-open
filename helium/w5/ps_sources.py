@@ -305,3 +305,100 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# ------------------------------------------------------------------ the Q_D rows (run 6, rule PS2)
+#
+# Q_D^{ij} = (delta^{ij}/r^3 - 3 r^i r^j/r^5)/2 (r = r1 - r2) is multiplicative and symmetric traceless, so
+# X^{ijk} = Q_D^{ij} Psi^k is symmetric and traceless in (i, j), and YPP18's identity `30` (W3's
+# el3_p_sym.parts; el3_p_identity.rank3_norms) splits it as
+#     sum_ijk X'^{ijk} X^{ijk} = (20/3) T1'.T1 + 6 T2':T2 + T3':T3,
+# one term per family of intermediate states: 3P^o (T1; the 2^3P basis, 2^3P excluded), 3D^o (T2; 'n1') and
+# 3F^o (T3; odd_states '111', '112'), all spin triplet. Each row of Table 3 with Q_D is labelled Q_D x Q_D
+# under the prefactor of Q'_D x Q_D (d9_row_split.py), so with our normalization
+#     row X = (1/(3 pi)) T_X,   T_X = factor_X <T_X part|G|T_X part> / sum_i <Psi^i|Psi^i>,
+# and it enters E_SE^sec twice (Q'_D = 2 Q_D). Same conventions as above: one-component matrices for 3P^o
+# (T_P = (20/3) x the reduced form of the per-component vectors), all components summed for 3D^o and 3F^o
+# (T = factor s^T (E S - H)^-1 s / (3 s_ref)).
+
+QD_FACTOR = {"3Po": 20.0 / 3.0, "3Do": 6.0, "3Fo": 1.0}
+
+
+def qd_tensor(xr, r12):
+    """Q_D^{ij} at the points, (n, 3, 3). The direction is xr/|xr|: where r12 is tiny (the log rule goes down
+    to r12 ~ 1e-12), the frame's |xr| differs from r12 in its last digits, and xr/r12 would leave Q_D with a
+    trace (found in the first trial: the split's rebuild error was 2.4e-3)."""
+    rh = xr / np.linalg.norm(xr, axis=1)[:, None]
+    return 0.5 * (np.eye(3)[None] - 3 * rh[:, :, None] * rh[:, None, :]) / r12[:, None, None] ** 3
+
+
+def f_basis(omega_f, pairs=STATE_PAIRS):
+    """The 3F^o basis: odd_states kinds '111' and '112' on the state's exponent pairs, both orders."""
+    return eps.family_basis("Fo", omega_f, pairs=pairs)
+
+
+def qd_source_vectors(st, dbasis, fbasis, n=8, chunk=1500):
+    """Source vectors of X = Q_D Psi on the three triplet families (sums over components / 2 pi^2), the
+    quadrature norm, and the largest error of the split X = rebuild(parts) (a check of the identity)."""
+    ev = Evaluator2(st.float_coefficients())
+    r1, r2, r, w, *_ = ep.log_rule(n)
+    pbasis = [("1", f) for f in st.basis]
+    vec = {"3Po": np.zeros(len(pbasis)), "3Do": np.zeros(len(dbasis)), "3Fo": np.zeros(len(fbasis))}
+    sums = {"norm": 0.0, "split_error": 0.0}
+    for s in range(0, r1.size, chunk):
+        sl = slice(s, s + chunk)
+        a1, a2, a = r1[sl], r2[sl], r[sl]
+        ww = w[sl] / TWO_PI2
+        psi, _, _ = cartesian_derivatives(ev, "P", a1, a2, a)
+        x1, x2, xr = qd.frame(a1, a2, a)
+        sums["norm"] += float(np.einsum("n,nm,nm->", ww, psi, psi))
+        X = np.einsum("nij,nk->nijk", qd_tensor(xr, a), psi)
+        T1, T2, T3 = eps.parts(X)
+        err = np.max(np.abs(eps.rebuild(T1, T2, T3) - X)) / (1 + np.max(np.abs(X)))
+        sums["split_error"] = max(sums["split_error"], float(err))
+        npt = a1.size
+        for label, basis, src in (("3Po", pbasis, T1), ("3Do", dbasis, T2.reshape(npt, 9)),
+                                  ("3Fo", fbasis, T3.reshape(npt, 27))):
+            phi, phit = eps.primitives_at([f for _, f in basis], a1, a2, a)
+            vec[label] += project(basis, x1, x2, phi, phit, src, ww, -1)
+    return vec, sums
+
+
+def qd_forms(st, S, H, dbasis, fbasis, vec, prec=512, noise_eps=1e-13, seed=20261230):
+    """T_X of Q_D x Q_D for the three families (normalized), and the same with the vector perturbed."""
+    s_ref = float(st.s.mid())
+    out = {}
+    cols = _with_noise([vec["3Po"] / 3], noise_eps, seed)
+    G, means, ortho = sh.gram(S, H, st.x, st.energy, cols, prec=prec)
+    out["3Po"] = {"T": QD_FACTOR["3Po"] * G[0][0], "T_noise": QD_FACTOR["3Po"] * G[1][1], "first_order": means[0],
+                  "ortho": ortho}
+    for k, (label, basis) in enumerate((("3Do", dbasis), ("3Fo", fbasis))):
+        Sx, Tx, Vx, Wx = singlet_odd.build_components_sigma(basis, -1)
+        cols = _with_noise([vec[label]], noise_eps, seed + 1 + k)
+        Gx = plain_form(Sx, Tx - 2 * Vx + Wx, st.energy, cols, prec=prec)
+        out[label] = {"T": QD_FACTOR[label] * Gx[0][0] / (3 * s_ref),
+                      "T_noise": QD_FACTOR[label] * Gx[1][1] / (3 * s_ref)}
+    return out
+
+
+def qd_row(omega, omega_d, omega_f, n=8, chunk=1500, prec=512, noise_eps=1e-13, log=print):
+    """One row of the Q_D rows: the state at omega, 3D^o at omega_d, 3F^o at omega_f, quadrature order n."""
+    t0 = time.time()
+    st, S, H = sp1.solve_p(omega, prec=prec)
+    dbasis, fbasis = d_basis(omega_d), f_basis(omega_f)
+    vec, sums = qd_source_vectors(st, dbasis, fbasis, n=n, chunk=chunk)
+    t_q = time.time()
+    forms = qd_forms(st, S, H, dbasis, fbasis, vec, prec=prec, noise_eps=noise_eps)
+    s_ref = float(st.s.mid())
+    rows = {x: {"row": forms[x]["T"] / (3 * math.pi), "row_noise": forms[x]["T_noise"] / (3 * math.pi),
+                "T": forms[x]["T"]} for x in QD_FACTOR}
+    out = {"state": "2^3P", "omega": omega, "N": len(st.basis), "omega_d": omega_d, "N_d": len(dbasis),
+           "omega_f": omega_f, "N_f": len(fbasis), "E": st.energy.str(22, radius=False), "quadrature_n": n,
+           "chunk": chunk, "rule": "log", "noise_eps": noise_eps, "norm_ratio": sums["norm"] / (3 * s_ref),
+           "split_error": sums["split_error"], "first_order_3Po": forms["3Po"]["first_order"],
+           "ortho_3Po": forms["3Po"]["ortho"], "rows": rows,
+           "seconds_quadrature": round(t_q - t0), "seconds": round(time.time() - t0)}
+    log(f"  Q_D rows, 2^3P Omega {omega} (N {len(st.basis)}), 3D^o Omega {omega_d} (N {len(dbasis)}), 3F^o Omega "
+        f"{omega_f} (N {len(fbasis)}), order {n}: " + ", ".join(f"{x} {v['row']:.9f}" for x, v in rows.items())
+        + f"; norm {out['norm_ratio'] - 1:.1e}, split {sums['split_error']:.1e} ({out['seconds']} s)")
+    return out
