@@ -72,3 +72,16 @@ def test_whole_script_rerun(tmp_path):
     new = json.loads((tmp_path / "d2_onshell_photon.json").read_text())
     old = json.loads((W5 / "d2_onshell_photon.json").read_text())
     assert new["coefficients"] == old["coefficients"]
+
+
+def test_dirac_minus_literal_reading_is_the_stated_term_in_d3():
+    """NOTES 22h: at d = 3 the Dirac amplitude minus the literal reading is (i kappa/8)(sigma.q) eps.(p x q)."""
+    ours = json.loads((W5 / "d2_onshell_photon.json").read_text())
+    gens, p, q, eps, printed = compare_d2c.printed_amplitude(3)
+    syms = {str(s): s for s in p + q + eps + [KAP]}
+    om = compare_d2c.ours_matrix(gens, ours["coefficients"]["3"]["3"], syms)
+    sub = {eps[2]: -(eps[0] * q[0] + eps[1] * q[1]) / q[2]}
+    cross = [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]]
+    term = sp.I * KAP / 8 * sum(eps[k] * cross[k] for k in range(3)) * sum((gens[k] * q[k] for k in range(3)), sp.zeros(2))
+    assert all(sp.simplify(sp.together(x)) == 0 for x in (om - printed[3] - term).subs(sub))
+    assert any(sp.simplify(sp.together(x)) != 0 for x in (om - printed[3] + term).subs(sub))

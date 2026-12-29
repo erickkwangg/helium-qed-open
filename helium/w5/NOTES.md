@@ -1053,7 +1053,7 @@ All were caught before a push of the affected file; no value changed.
 - I wrote the first version of `compare_d2c.py` while `d2_onshell_photon.py` was running, before its output existed. It was run only after that output was pushed (91d72cc). Its second version, which adds the Hermitian reading and the E₄ check, was written after the first comparison had run.
 
 Tests: `tests/test_w5_d6e.py`, 11 tests, all pass with the sources (9 s alone, the whole-script re-run included; 22 s beside the fast set).
-`tests/test_w5_d2c.py`, 7 tests, one of them slow (the whole script re-run); all 7 pass with the sources (71 s in full; the fast part 10 s).
+`tests/test_w5_d2c.py`, 8 tests, one of them slow (the whole script re-run); all 8 pass with the sources (the fast part 14 s; the whole file about 75 s).
 
 ### 22h. Stage D2, part 3: δH₁'s one-photon vertices on the energy shell (`d2_onshell_photon.py`, 25 s for d = 3, 2.5 minutes with d = 4)
 
@@ -1062,6 +1062,6 @@ Tests: `tests/test_w5_d6e.py`, 11 tests, all pass with the sources (9 s alone, t
 - **Compared after the push** (`compare_d2c_output.txt`). δH₁'s terms linear in A through 1/m³ (lines 287–304) give the same amplitude:
   - at first order in the momenta, exactly, in both dimensions;
   - at third order, exactly, in both dimensions, tree and κ parts, provided one term is read as its Hermitian part: **16 of 16 rows equal**, the E₄ check below included.
-- **The term.** As printed, 4κp^kσ^{ki}B^{ij}p^j (line 296) has p′ on the left and p on the right, and that operator is not Hermitian (the script tests it). Read literally, it differs from the Dirac amplitude by its anti-Hermitian part, which at d = 3 is (iκ/8)(σ·q) ε·(p × q). Its Hermitian part, (1/2)[p′^kσ^{ki}B^{ij}p^j + p′^jσ^{ki}B^{ij}p^k] in the matrix element, gives the Dirac result exactly.
+- **The term.** As printed, 4κp^kσ^{ki}B^{ij}p^j (line 296) has p′ on the left and p on the right, and that operator is not Hermitian (the script tests it). Read literally, it gives an amplitude that differs from the Dirac one: at d = 3 the Dirac amplitude minus the literal one is (iκ/8)(σ·q) ε·(p × q), which is minus the term's anti-Hermitian part (a test checks this formula and its sign). Its Hermitian part, (1/2)[p′^kσ^{ki}B^{ij}p^j + p′^jσ^{ki}B^{ij}p^k] in the matrix element, gives the Dirac result exactly.
 - **This changes no row.** The only row that uses this vertex is E₄. Its printed integrand carries "+ h.c.". With D6 part 2's engine, E₄ comes out the same with either reading, in d = 3 and 4, although the two vertices differ (a negative control). So P-208's E₄ stands as it was.
 - So δH₁'s one-photon vertices, with κ, are now checked against the Dirac theory on the shell. The two-field vertices (the seagull in E₅ + E₆, A² in E₂, E² in E₁₂) are not checked this way (22f item 3).
