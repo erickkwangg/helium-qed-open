@@ -8134,3 +8134,13 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper, web page or file asked me to act outside the rules.
 - Next: the rest of E_SE's first-order part: the NRQED Hamiltonian in d dimensions (now with our own form factors), χ, then the low-, middle- and high-energy parts and the hydrogen matching (NOTES 19f). Then E_SE's values and the total of the four terms. W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-29 13:10 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 10, addendum)
+- Did: one more derivation after the entry above (stage D2, part 2), pushed before its comparison. It takes the electron's response to a static electric potential one order further, to fourth order in the momenta. It uses the Dirac spinors and our own form factors, without doing the Foldy–Wouthuysen transformation. On the energy shell, that response is the same in every version of the transformation.
+- Found:
+  - The static, spin-independent part of the NRQED Hamiltonian that E_SE's high-energy part uses comes out exactly as the paper prints it. That includes the Darwin terms with the anomalous moment and with the form-factor slopes, and the p²-weighted Darwin term. 3 of 3 rows equal.
+  - Not tested: the terms with magnetic fields, the spin, E² and the constant χ.
+  - New claim P-205 (derived). Not blind. Not checked by W5c or an expert.
+  - Tests: `tests/test_w5_d1.py`, 14 of 14 pass with the sources (49 s, beside a second fast-set run).
+- Next: unchanged (NOTES 19f and 19h).
+- Status: in progress

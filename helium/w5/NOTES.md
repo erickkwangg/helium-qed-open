@@ -836,3 +836,15 @@ New claims P-202 (rule S5's values and their comparison), P-203 (D1) and P-204 (
 - None in a pushed file's values. Caught before a push: D1's first version truncated a Laurent series in Q as if it were a Taylor series (the 1/Q of the projection block, 19c), and its linearity test in l² compared rational functions term by term; both stopped the script before any output existed. In `compare_d2.py`, SymPy could not parse the name `lambda` in our stored string; the script renames it before parsing (fixed before its commit).
 
 Tests: `tests/test_w5_s5.py` (7 tests, under 1 s, all pass with the sources) and `tests/test_w5_d1.py` (12 tests, 30 s in full with the slow one, 16 s without; all pass with the sources). The fast set, in four parallel parts (12:44 to 12:59 UTC, started after S5's tests and before D1 existed): 2,506 passed, 17 skipped, none failed.
+
+### 19h. Stage D2, part 2: the static spin-independent NRQED Hamiltonian through 1/m⁴ on the energy shell (`d2_static_p4.py`, 2 s)
+
+Done after 19a–19g were committed (98479585). Pushed in 138abb8 before its comparison `compare_d2b.py` (35b2b25); tests in 77ebb09.
+
+- **Why on the energy shell.** To first order in a static potential, the FW Hamiltonian between free states with |p| = |p′| is V(q)ū(p′)Γ⁰u(p) with normalized spinors; what the transformation adds beyond that has the form [H₀, X] and vanishes there. Off the shell the Hamiltonian is not unique, so this is the part a reduction can fix without doing the FW transformation itself.
+- **Method.** D2 part 1's reduction to fourth order in the momenta, with p = k(0, 0, 1), p′ = k(sin t, 0, cos t), F₁ = 1 − F₁′|q|² + (F₁″/2)|q|⁴, F₂ = κ − F₂′|q|². The result fits 1 + a₁|q|² + a₂|q|⁴ + a₃s|q|² (s = k²) at every power of cos t. On the shell, s|q|²V(q) is −½{p², ∇²V}.
+- **Result:** H_static = V + (1/8 + κ/4 + F₁′)∇²V + (F₁″/2 + F₁′/8 + F₂′/4)∇⁴V − (3/64 + κ/16){p², ∇²V} + O(1/m⁶). With D1's values (α/π units): the ∇²V part is −1/(6ε) (part 1); the ∇⁴V part is −11/(240ε) − 13/320 − ε/16 + O(ε²), and the {p², ∇²V} part is −1/32 − ε/8 + O(ε²); both are exact rational functions of ε in the output.
+- **Checks** (all pass): the form fits; the tree-level product u′†u equals its closed form N²[1 + p·p′/(E + 1)²]; the tree-level Darwin term is 1/8; the ∇²V coefficient equals part 1's.
+- **Compared after the push** (`compare_d2b_output.txt`): **3 of 3 rows equal** PYP21r's δH₁ + δH₂ (trafo3 lines 288, 291–292, 300–302; trafo3b lines 307 and 311). Our result has no ∇⁴V term at tree level, which fits the printed commutator term of line 302 vanishing on the shell.
+- **Limits.** This tests only the terms linear in a static A⁰ and independent of the spin. The terms with the vector potential, B, the spin, E² and p⁶ are not tested. χ of δH₃ is not derived. E_SE's high-energy part E₁ … E₁₆ also needs the electron–electron amplitudes in Feynman gauge (PYP21r says the form-factor Hamiltonian does not hold there).
+- New claim P-205 (derived). Not checked by W5c or an expert.
