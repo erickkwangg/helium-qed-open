@@ -1,6 +1,7 @@
 """Tests of W5 run 10, stage D1: the one-loop form factors F1, F2 to q^4 with their 1/eps and O(eps) terms
 (helium/w5/d1_form_factors.py), and their comparison with PYP21r Appendix A (helium/w5/compare_d1.py); and stage D2
-part 1, the spin-independent alpha^5 self-energy operator in d dimensions (helium/w5/d2_h5_se.py, compare_d2.py)."""
+part 1, the spin-independent alpha^5 self-energy operator in d dimensions (helium/w5/d2_h5_se.py, compare_d2.py), and
+part 2, the static spin-independent NRQED Hamiltonian through 1/m^4 on the energy shell (d2_static_p4.py, compare_d2b.py)."""
 
 import json
 import os
@@ -18,8 +19,10 @@ sys.path.insert(0, str(W5))
 
 import compare_d1  # noqa: E402
 import compare_d2  # noqa: E402
+import compare_d2b  # noqa: E402
 import d1_form_factors as d1  # noqa: E402
 import d2_h5_se as d2  # noqa: E402
+import d2_static_p4 as d2b  # noqa: E402
 
 eps = d1.eps
 
@@ -127,7 +130,29 @@ def test_d2_comparison_reproduced():
     assert stored["n_equal"] == stored["n_rows"] == 4
 
 
+def test_d2b_rederived_and_compared(tmp_path):
+    res = json.loads((W5 / "d2_static_p4.json").read_text())
+    assert res["all_checks_pass"] is True
+    for name in ("d2_static_p4.py", "d2_h5_se.py", "d1_form_factors.json"):
+        shutil.copy(W5 / name, tmp_path / name)
+    subprocess.run([sys.executable, "-I", str(tmp_path / "d2_static_p4.py")], check=True, capture_output=True)
+    assert json.loads((tmp_path / "d2_static_p4.json").read_text()) == res
+    stored = json.loads((W5 / "compare_d2b.json").read_text())
+    assert stored["n_equal"] == stored["n_rows"] == 3
+
+
+def test_d2b_reduction_sees_the_pauli_term():
+    """The kappa part of the {p^2, nabla^2 V} coefficient (-kappa/16) comes only from the F2 vertex: without it the
+    coefficient is the tree value -3/64."""
+    sol, fits, (F1p, F1pp, F2p, kap), tree_ok = d2b.reduce_on_shell()
+    assert fits and tree_ok
+    anti = sp.expand(-sol[sp.Symbol("a3")] / 2)
+    assert sp.expand(anti.subs(kap, 0) + sp.Rational(3, 64)) == 0
+    assert sp.expand(anti.coeff(kap) + sp.Rational(1, 16)) == 0
+
+
 @pytest.mark.skipif(not os.environ.get("W5_SOURCES"), reason="W5_SOURCES (the LaTeX sources) not set")
 def test_cited_source_lines():
     assert compare_d1.check_sources(os.environ["W5_SOURCES"]) == []
     assert compare_d2.check_sources(os.environ["W5_SOURCES"]) == []
+    assert compare_d2b.check_sources(os.environ["W5_SOURCES"]) == []
