@@ -154,3 +154,20 @@ def test_vp_qbasis_monomial_map():
     assert d9.mono_to_Q(3 * s2 * s12 + s1 * s12) == {"Q13": 4}
     with pytest.raises(KeyError):
         d9.mono_to_Q(s1**3)                                   # no Table 4 operator used here for 1/r1^3
+
+
+# ---------------------------------------------------------------------------------------------- step 4
+
+def test_rad23_committed_and_reproduced(tmp_path):
+    import compare_d11  # noqa: E402
+    res = json.loads((W5 / "d11_rad23.json").read_text())
+    assert res["per_electron_coefficient"] == {"rad2": "B50*Z**2/pi", "rad3": "C40*Z/pi**2"}
+    assert res["helium_operator"] == {"rad2": "B50*Q1*Z**2/(2*pi**2)", "rad3": "C40*Q1*Z/(2*pi**3)"}
+    assert res["ee_power_counting"] == {"2": [[1, 0]], "3": [[0, 0]]}
+    shutil.copy(W5 / "d11_rad23.py", tmp_path / "d11_rad23.py")
+    subprocess.run([sys.executable, str(tmp_path / "d11_rad23.py")], check=True, capture_output=True, cwd=tmp_path)
+    assert json.loads((tmp_path / "d11_rad23.json").read_text()) == res
+    r = subprocess.run([sys.executable, str(W5 / "compare_d11.py")], check=True, capture_output=True, text=True)
+    assert "3 of 3 rows equal." in r.stdout and "DIFFER" not in r.stdout
+    if os.environ.get("W5_SOURCES"):
+        assert compare_d11.check_sources(os.environ["W5_SOURCES"]) == []
