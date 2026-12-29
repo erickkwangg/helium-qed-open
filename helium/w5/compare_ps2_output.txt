@@ -1,0 +1,26 @@
+W5 run 6: rule PS2's Q_D spin rows of 2^3P against PYP21 Table 3 (alpha^7 m)
+Ours: helium/w5/ps2_value.json (pushed before this script was run). Estimates (plain sums).
+Source lines checked: all fragments found
+
+1. Each row as its label states, against the printed row (section 2 rule; u(ref) = half the last digit),
+   and against twice the printed row (the reading under which PS1's Q_B and Q_C rows agree):
+   3Po   ours -0.002397971 (u 3.7e-05); printed -0.002429 (u(ref) 5.0e-07); ours/printed 0.9872
+         ours - printed = +0.000031029, U = 3.8e-05: agree
+         ours - 2 x printed = +0.002460029, U = 3.8e-05: more than 3U apart ("disagree" needs W5c and the expert)
+   3Do   ours -0.000013247 (u 2.5e-06); printed -0.000015 (u(ref) 5.0e-07); ours/printed 0.8832
+         ours - printed = +0.000001753, U = 3.0e-06: agree
+         ours - 2 x printed = +0.000016753, U = 3.5e-06: more than 3U apart ("disagree" needs W5c and the expert)
+   3Fo   ours -0.000411191 (u 1.8e-04); printed -0.000495 (u(ref) 5.0e-07); ours/printed 0.8307
+         ours - printed = +0.000083809, U = 1.8e-04: agree
+         ours - 2 x printed = +0.000578809, U = 1.8e-04: more than 3U apart ("disagree" needs W5c and the expert)
+
+2. Exploratory: E_SE(2^3P) by C0's code on the printed formula and Tables 2-4, with all seven printed spin
+   rows replaced by ours (PS1's Q_B and Q_C rows once, PS2's Q_D rows twice, as the derived formula says;
+   NOTES 10c, 10f). Every other input is printed, including S_HR.
+   with our seven rows: -359.255104 (u 3.0e-03 from our rows, + 2.9e-04 from the printed inputs' rounding)
+   Table 5:             -359.257
+   ours - Table 5 = +0.001896, U = 3.8e-03: agree (exploratory: every other input is printed)
+   the spin part of E_SE^sec by the derived formula: ours -0.077932; the printed rows read the same way -0.043079;
+   the printed rows all counted twice (Table 5's reading) -0.080280
+
+Reading. See helium/w5/NOTES.md section 15 (written after this output). Not blind; not checked by W5c.

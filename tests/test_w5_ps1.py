@@ -139,3 +139,57 @@ def test_committed_value_and_comparison_are_reproduced():
 def test_cited_source_lines():
     import compare_ps1
     assert compare_ps1.check_sources(os.environ["W5_SOURCES"]) == []
+
+
+# ---------------------------------------------------------------- rule PS2 (the Q_D rows)
+
+import ps2_qd_rows_p as ps2  # noqa: E402
+
+
+def test_qd_tensor_and_its_split():
+    """Q_D is symmetric and traceless, equals (delta/r^3 - 3 r r/r^5)/2, and Q_D x Psi splits exactly (identity
+    `30`, W3's el3_p_sym.parts) with the factors 20/3, 6, 1."""
+    import el3_p_sym as eps
+    rng = np.random.default_rng(3)
+    x = rng.standard_normal((6, 3))
+    r = np.linalg.norm(x, axis=1)
+    Q = ps.qd_tensor(x, r)
+    want = 0.5 * (np.eye(3)[None] / r[:, None, None] ** 3 - 3 * np.einsum("ni,nj->nij", x, x) / r[:, None, None] ** 5)
+    assert np.allclose(Q, want)
+    assert np.allclose(np.einsum("nii->n", Q), 0) and np.allclose(Q, Q.transpose(0, 2, 1))
+    psi = rng.standard_normal((6, 3))
+    X = np.einsum("nij,nk->nijk", Q, psi)
+    T1, T2, T3 = eps.parts(X)
+    assert np.allclose(eps.rebuild(T1, T2, T3), X)
+    lhs = np.einsum("nijk,nijk->n", X, X)
+    rhs = (ps.QD_FACTOR["3Po"] * np.einsum("ni,ni->n", T1, T1) + ps.QD_FACTOR["3Do"] * np.einsum("nij,nij->n", T2, T2)
+           + ps.QD_FACTOR["3Fo"] * np.einsum("nijk,nijk->n", T3, T3))
+    assert np.allclose(lhs, rhs)
+
+
+def test_ps2_refuses_missing_or_foreign_rows(tmp_path):
+    with pytest.raises(SystemExit):
+        ps2.load_rows(tmp_path)
+    with pytest.raises(SystemExit):
+        ps2.run_row(7, 5, 3, 8, tmp_path / "x.json")
+
+
+def _committed2():
+    return (W5 / "ps2_value.json").exists() and all((W5 / "ps2_rows" / ps2.row_file(k).name).exists()
+                                                     for k in ps2.PRODUCTION)
+
+
+@pytest.mark.skipif(not _committed2(), reason="rule PS2's rows and value are not committed yet")
+def test_ps2_committed_value_and_comparison_are_reproduced():
+    out, lines = ps2.apply_rule(ps2.load_rows())
+    assert out == json.loads((W5 / "ps2_value.json").read_text())
+    assert "\n".join(lines) + "\n" == (W5 / "ps2_value_output.txt").read_text()
+    res = subprocess.run([sys.executable, str(W5 / "compare_ps2.py")], capture_output=True, text=True, check=True)
+    committed = (W5 / "compare_ps2_output.txt").read_text().splitlines()
+    assert [x for x in committed if not x.startswith("Source lines")] == res.stdout.splitlines()
+
+
+@pytest.mark.skipif(not os.environ.get("W5_SOURCES"), reason="W5_SOURCES (the LaTeX sources) not set")
+def test_ps2_cited_source_lines():
+    import compare_ps2
+    assert compare_ps2.check_sources(os.environ["W5_SOURCES"]) == []
