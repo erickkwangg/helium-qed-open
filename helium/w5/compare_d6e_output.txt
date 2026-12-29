@@ -1,0 +1,32 @@
+W5 stage D6 part 4 against PYP21r (arXiv:2012.00503v2)
+source-line check: 35 of 35 fragments found on their lines
+
+1. The vertex pairs of Table tab:Ei1 against ours (seagull (e^2/4)(1 + 2 kappa), magnetic -(e/4)(1 + kappa))
+  equal     E_5 = seagull tree x magnetic kappa part: printed (1/4, -kappa/4); ours (1/4, -kappa/4)
+  equal     E_6 = magnetic tree x seagull kappa part: printed (-1/4, kappa/2); ours (-1/4, kappa/2)
+  equal     E_12 vertex = kappa-linear part of trafo3's E^2 term: printed kappa/8; ours kappa/8
+
+2. The printed integrand (lines 1422-1425) as a kernel, spin-averaged, in explicit d; ours from
+   d6_e5_e6.json mapped to the paper's e^{ik.(r_B - r_S)} (k -> -k), kappa-linear part 3 kappa X(d)/(c_a c_b)
+  equal     line 1 kernel, d = 3: printed -kappa/8; ours -kappa/8
+  equal     line 1 kernel, d = 4: printed -3*kappa/32; ours -3*kappa/32
+  equal     line 1 kernel, d = 5: printed -3*kappa/40; ours -3*kappa/40
+  equal     line 1 kernel, d = 6: printed -kappa/16; ours -kappa/16
+  equal     line 2 kernel (symbolic d): printed -3*kappa/(8*d); ours -3*kappa/(8*d)
+
+3. H_5 + H_6 (lines 1434-1437) at eps -> 0
+  equal     cross term, x (alpha/pi) sigma1.sigma2 {N_1.F + (1<->2)}: printed -1/16; ours -1/16
+  equal     q term, x pi alpha^3 sigma1.sigma2 q: printed -1/8; ours -1/8
+
+4. eq. nabla1V (lines 1633-1636)
+  equal     coefficient of [(Z alpha)^2/r_1^4]_eps: printed 1; ours 1
+  equal     coefficient of [Z alpha r_1/r_1^3]_eps.[alpha r/r^3]_eps: printed -2; ours -2
+  equal     q term, eps^0 (x pi^2 alpha^2 q): printed -1; ours -1
+  equal     q term, eps^1 (x pi^2 alpha^2 q): printed 2*lnq - 2*log(2); ours 2*lnq - 2*log(2)
+
+5. H_12 + H_13 (lines 1640-1646): our E_12 (kappa from D1) plus the printed chi (line 339, an input)
+  equal     x (alpha/pi){[(Z alpha)^2/r_1^4]_eps + (1<->2)}, through eps^1: printed epsilon/4 + 11/48 - 1/(3*epsilon); ours epsilon/4 + 11/48 - 1/(3*epsilon)
+  equal     x (alpha/pi){N_1.F + (1<->2)}, through eps^1: printed -epsilon/2 - 11/24 + 2/(3*epsilon); ours -epsilon/2 - 11/24 + 2/(3*epsilon)
+  equal     x pi alpha^3 q, through eps^0: printed -4*lnq/3 - 11/24 + 4*log(2)/3 + 2/(3*epsilon); ours -4*lnq/3 - 11/24 + 4*log(2)/3 + 2/(3*epsilon)
+
+17 of 17 rows equal

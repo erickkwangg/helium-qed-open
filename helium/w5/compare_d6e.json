@@ -1,0 +1,110 @@
+{
+ "rows": [
+  {
+   "row": "E_5 = seagull tree x magnetic kappa part",
+   "printed": "(1/4, -kappa/4)",
+   "ours": "(1/4, -kappa/4)",
+   "result": "equal"
+  },
+  {
+   "row": "E_6 = magnetic tree x seagull kappa part",
+   "printed": "(-1/4, kappa/2)",
+   "ours": "(-1/4, kappa/2)",
+   "result": "equal"
+  },
+  {
+   "row": "E_12 vertex = kappa-linear part of trafo3's E^2 term",
+   "printed": "kappa/8",
+   "ours": "kappa/8",
+   "result": "equal"
+  },
+  {
+   "row": "line 1 kernel, d = 3",
+   "printed": "-kappa/8",
+   "ours": "-kappa/8",
+   "result": "equal"
+  },
+  {
+   "row": "line 1 kernel, d = 4",
+   "printed": "-3*kappa/32",
+   "ours": "-3*kappa/32",
+   "result": "equal"
+  },
+  {
+   "row": "line 1 kernel, d = 5",
+   "printed": "-3*kappa/40",
+   "ours": "-3*kappa/40",
+   "result": "equal"
+  },
+  {
+   "row": "line 1 kernel, d = 6",
+   "printed": "-kappa/16",
+   "ours": "-kappa/16",
+   "result": "equal"
+  },
+  {
+   "row": "line 2 kernel (symbolic d)",
+   "printed": "-3*kappa/(8*d)",
+   "ours": "-3*kappa/(8*d)",
+   "result": "equal"
+  },
+  {
+   "row": "cross term, x (alpha/pi) sigma1.sigma2 {N_1.F + (1<->2)}",
+   "printed": "-1/16",
+   "ours": "-1/16",
+   "result": "equal"
+  },
+  {
+   "row": "q term, x pi alpha^3 sigma1.sigma2 q",
+   "printed": "-1/8",
+   "ours": "-1/8",
+   "result": "equal"
+  },
+  {
+   "row": "coefficient of [(Z alpha)^2/r_1^4]_eps",
+   "printed": "1",
+   "ours": "1",
+   "result": "equal"
+  },
+  {
+   "row": "coefficient of [Z alpha r_1/r_1^3]_eps.[alpha r/r^3]_eps",
+   "printed": "-2",
+   "ours": "-2",
+   "result": "equal"
+  },
+  {
+   "row": "q term, eps^0 (x pi^2 alpha^2 q)",
+   "printed": "-1",
+   "ours": "-1",
+   "result": "equal"
+  },
+  {
+   "row": "q term, eps^1 (x pi^2 alpha^2 q)",
+   "printed": "2*lnq - 2*log(2)",
+   "ours": "2*lnq - 2*log(2)",
+   "result": "equal"
+  },
+  {
+   "row": "x (alpha/pi){[(Z alpha)^2/r_1^4]_eps + (1<->2)}, through eps^1",
+   "printed": "epsilon/4 + 11/48 - 1/(3*epsilon)",
+   "ours": "epsilon/4 + 11/48 - 1/(3*epsilon)",
+   "result": "equal"
+  },
+  {
+   "row": "x (alpha/pi){N_1.F + (1<->2)}, through eps^1",
+   "printed": "-epsilon/2 - 11/24 + 2/(3*epsilon)",
+   "ours": "-epsilon/2 - 11/24 + 2/(3*epsilon)",
+   "result": "equal"
+  },
+  {
+   "row": "x pi alpha^3 q, through eps^0",
+   "printed": "-4*lnq/3 - 11/24 + 4*log(2)/3 + 2/(3*epsilon)",
+   "ours": "-4*lnq/3 - 11/24 + 4*log(2)/3 + 2/(3*epsilon)",
+   "result": "equal"
+  }
+ ],
+ "n_equal": 17,
+ "n_rows": 17,
+ "source_check_missing": [],
+ "source": "PYP21r = arXiv:2012.00503v2, hela7rad_corrected2.tex"
+}
