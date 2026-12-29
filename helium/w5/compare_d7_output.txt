@@ -1,0 +1,20 @@
+W5 stage D7 part 1: the one-electron limit of S_HR, ours against PYP21r Appendix app:hydr (arXiv:2012.00503v2)
+Ours: helium/w5/d7_hydrogen_shr.json (pushed in 711d4ef before this script existed).
+Source lines checked: all fragments found
+
+  one-electron H_R, H_R' (lines 2802-2804): ours -(1/2)(E0 + Z/r)^2 - (Z/4) r.nabla/r^3 and -2 Z r.nabla/r^3: equal
+
+   state  quantity  ours            printed (line)            
+   1s     E0        -Z**2/2         -Z**2/2         (2779)  equal
+   1s     E4        -Z**4/8         -Z**4/8         (2780)  equal
+   1s     S_HR      3*Z**6          3*Z**6          (2797)  equal
+   2s     E0        -Z**2/8         -Z**2/8         (2779)  equal
+   2s     E4        -5*Z**4/128     -5*Z**4/128     (2780)  equal
+   2s     S_HR      27*Z**6/64      27*Z**6/64      (2797)  equal
+
+7 of 7 rows equal.
+Reading. Our one-electron S_HR, from our own H_R and H_R' (stage D3 part 1) and an exact solution of the
+first-order equation, equals PYP21r's closed formula at n = 1 and n = 2, and our <H_R> equals the Breit energy.
+This is the hydrogenic value PYP21r uses to fix E_SE's electron-nucleus delta coefficient (its matching to the
+hydrogen 1S result). Two values of n test the formula's four terms only in part.
+Not blind: before deriving them I had evaluated the printed formula at n = 1 and 2 (3 Z^6 and 27 Z^6/64).
