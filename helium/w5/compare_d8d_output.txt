@@ -1,0 +1,38 @@
+W5 stage D8 part 2c: the hydrogen-like Uehling alpha (Z alpha)^6 nS term, ours against the known result
+Ours: helium/w5/d8_vp_hydrogen.json (pushed in 675c4f6 before this script existed).
+Source lines checked (PYP21r): all fragments found
+References: C8's transcriptions (helium/checks/c8/c8_hydrogenic.py), imported.
+Units: coefficients of alpha (Z alpha)^6/(pi n^3) m; L = ln((Z alpha)^-2).
+
+  row (source, line)                                             ours                                reference                           result
+  1s: V61 (CODATA22 1501, EGS01 3442)                            -2/15                               -2/15                               equal
+  1s: V60 (EGS01 3461-3463 (Mohr))                               -1289/1575 + 4*log(2)/15            -1289/1575 + 4*log(2)/15            equal
+  1s: V61 from the same (EGS01 3461-3463 (Mohr))                 -2/15                               -2/15                               equal
+  1s: V60 (YPP19 273)                                            -1289/1575 + 4*log(2)/15            -1289/1575 + 4*log(2)/15            equal
+  1s: V60 (PYP21r 2215, 1/pi restored; the paper's own formula)  -1289/1575 + 4*log(2)/15            -1289/1575 + 4*log(2)/15            equal
+  1s: V61 (PYP21r 2215, 1/pi restored)                           -2/15                               -2/15                               equal
+  1s: 1/eps pole of E_Ue^en (must vanish)                        0                                   0                                   equal
+  2s: V61 (CODATA22 1501, EGS01 3442)                            -2/15                               -2/15                               equal
+  2s: V60 (EGS01 3466-3468)                                      -743/900                            -743/900                            equal
+  2s: V61 from the same (EGS01 3466-3468)                        -2/15                               -2/15                               equal
+  2s: V60 (YPP19 274)                                            -743/900                            -743/900                            equal
+  2s: V60 (PYP21r 2215, 1/pi restored; the paper's own formula)  -743/900                            -743/900                            equal
+  2s: V61 (PYP21r 2215, 1/pi restored)                           -2/15                               -2/15                               equal
+  2s: 1/eps pole of E_Ue^en (must vanish)                        0                                   0                                   equal
+  3s: V61 (CODATA22 1501, EGS01 3442)                            -2/15                               -2/15                               equal
+  3s: V60 (PYP21r 2215, 1/pi restored; the paper's own formula)  -1139/1575 - 4*log(3)/15 + 4*log(2)/15  -1139/1575 - 4*log(3)/15 + 4*log(2)/15  equal
+  3s: V61 (PYP21r 2215, 1/pi restored)                           -2/15                               -2/15                               equal
+  3s: 1/eps pole of E_Ue^en (must vanish)                        0                                   0                                   equal
+  4s: V61 (CODATA22 1501, EGS01 3442)                            -2/15                               -2/15                               equal
+  4s: V60 (PYP21r 2215, 1/pi restored; the paper's own formula)  -5363/8400 - 4*log(2)/15            -5363/8400 - 4*log(2)/15            equal
+  4s: V61 (PYP21r 2215, 1/pi restored)                           -2/15                               -2/15                               equal
+  4s: 1/eps pole of E_Ue^en (must vanish)                        0                                   0                                   equal
+  5s: V61 (CODATA22 1501, EGS01 3442)                            -2/15                               -2/15                               equal
+  5s: V60 (PYP21r 2215, 1/pi restored; the paper's own formula)  -214/375 - 4*log(5)/15 + 4*log(2)/15  -214/375 - 4*log(5)/15 + 4*log(2)/15  equal
+  5s: V61 (PYP21r 2215, 1/pi restored)                           -2/15                               -2/15                               equal
+  5s: 1/eps pole of E_Ue^en (must vanish)                        0                                   0                                   equal
+
+26 of 26 rows equal.
+The 1S and 2S rows test the whole one-electron chain against results by other authors (EGS01, Mohr): S_HR,
+the rewriting (D3 parts 1, 2a, 2b), H_L^en and E_H^en (D8 parts 1, 2a, 2b) and the hydrogenic values (D7).
+They do not test the electron-electron and two-electron terms of the helium operator.
