@@ -1,0 +1,28 @@
+W5 task step 5, part 1: rule S5's E_VP, E_rad2, E_rad3 against PYP21 Table 5 (arXiv:2103.01037v2)
+Ours: helium/w5/s5_values.json (pushed in 0a92b13 before this script existed); all its guards pass: True.
+Source lines checked: all fragments found
+Units alpha^7 m; 1 alpha^7 m = 136.1544 kHz. U = u_num + half a unit of the printed last digit. u_B50 is shared with PYP21 (same B50) and not in U.
+
+term    state                ours    u_num   Table 5    ours-T5        U  |d|/U  verdict
+E_VP    2^3S         -36.09574974 2.44e-05   -36.094   -0.00175  5.2e-04   3.34  disagree (unconfirmed)   [M4, read as truncated: ours - -36.0945 = -0.00125: in between]
+E_VP    2^3P         -34.38383476 9.59e-05   -34.381  -0.002835  6.0e-04   4.76  disagree (unconfirmed)
+E_VP    He+(1S)      -34.71600396        0   -34.716   -3.96e-6  5.0e-04   0.01  agree
+E_rad2  2^3S         -72.47165922 4.37e-10   -72.471 -0.0006592  5.0e-04   1.32  in between   [M4, read as truncated: ours - -72.4715 = -0.0001592: agree]
+E_rad2  2^3P         -69.09634985 1.21e-07   -69.096 -0.0003498  5.0e-04   0.70  agree
+E_rad2  He+(1S)      -69.88558122        0   -69.885 -0.0005812  5.0e-04   1.16  in between   [M4, read as truncated: ours - -69.8855 = -8.122e-5: agree]
+E_rad3  2^3S         0.2234145167 1.35e-12     0.223  0.0004145  5.0e-04   0.83  agree
+E_rad3  2^3P         0.2130091649 3.73e-10     0.213   9.165e-6  5.0e-04   0.02  agree
+E_rad3  He+(1S)      0.2154421952        0     0.215  0.0004422  5.0e-04   0.88  agree
+
+Where the differences come from: ours - PYP21's printed formula at our inputs (C0's transcription)
+  E_VP    2^3S     printed formula     -36.0948269222  ours - it = -0.000922816  expected -0.000922816 (VP3): equal  (-0.126 kHz)
+  E_VP    2^3P     printed formula     -34.3812887106  ours - it =  -0.00254604  expected  -0.00254604 (VP3): equal  (-0.347 kHz)
+  E_VP    He+(1S)  printed formula     -34.7160039603  ours - it = -9.29914e-15  expected          0.0 (none): equal  (-1.27e-12 kHz)
+  E_rad2  2^3S     printed formula     -72.4716592187  ours - it = -2.61202e-14  expected          0.0 (none): equal  (-3.56e-12 kHz)
+  E_rad2  2^3P     printed formula     -69.0963498463  ours - it = -9.96119e-15  expected          0.0 (none): equal  (-1.36e-12 kHz)
+  E_rad2  He+(1S)  printed formula     -69.8855812219  ours - it =  2.71825e-14  expected          0.0 (none): equal  (3.7e-12 kHz)
+  E_rad3  2^3S     printed formula     0.223414516694  ours - it = -1.94756e-16  expected          0.0 (none): equal  (-2.65e-14 kHz)
+  E_rad3  2^3P     printed formula     0.213009164861  ours - it = -2.25849e-16  expected          0.0 (none): equal  (-3.08e-14 kHz)
+  E_rad3  He+(1S)  printed formula      0.21544219521  ours - it =  3.93637e-16  expected          0.0 (none): equal  (5.36e-14 kHz)
+
+Verdicts (rounded reading): agree: 5, disagree (unconfirmed): 2, in between: 2
