@@ -1,0 +1,10 @@
+W3b item 1, first step: our own Q_6T(b^2) for 2^3S and the constant B_ee (ESTIMATES; exploratory)
+
+  Omega     N           Q_6T      Q_6T(b^2)           B_ee
+      8   235    0.028099642    0.026537341    0.007076624
+     10   411    0.028099088    0.026536608    0.007076429
+     12   658    0.028099076    0.026536576    0.007076420
+
+  Q_6T here against the state's own Q6T(): the same
+  B_ee(2^3S) = 0.0070764, u 1.7e-08 (twice the last step in Omega); 2 B_ee sqrt(K) at K = 30: 0.07752
+  An estimate from our own variational state. The constant's FORM is derived (derive); it is not tested on rows.

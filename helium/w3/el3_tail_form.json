@@ -1,0 +1,47 @@
+{
+ "checks": {
+  "S_1 - (+lead) has no part of degree -1 or below": true,
+  "S_1: the lead form is of degree -1 and not zero": true,
+  "u_1 - (+lead) has no part of degree -1 or below": true,
+  "u_1: the lead form is of degree -1 and not zero": true,
+  "v_1 - (+lead) has no part of degree -1 or below": true,
+  "v_1: the lead form is of degree -1 and not zero": true,
+  "S_2 - (-lead) has no part of degree -1 or below": true,
+  "S_2: the lead form is of degree -1 and not zero": true,
+  "u_2 - (-lead) has no part of degree -1 or below": true,
+  "u_2: the lead form is of degree -1 and not zero": true,
+  "v_2 - (-lead) has no part of degree -1 or below": true,
+  "v_2: the lead form is of degree -1 and not zero": true
+ },
+ "radial": "pi/2",
+ "forms": {
+  "c(s, s)": {
+   "alpha": "98*pi/45",
+   "beta": "2*pi/15",
+   "every monomial": true
+  },
+  "c(U, w)": {
+   "alpha": "104*pi/15",
+   "beta": "-4*pi/5",
+   "every monomial": true
+  },
+  "B_ee density": {
+   "alpha": "22*pi/15",
+   "beta": "-2*pi/5",
+   "every monomial": true
+  }
+ },
+ "S state: B_ee / Q_6T(b^2)": "4/15",
+ "all checks pass": true,
+ "known case": {
+  "checks": {
+   "nucleus: S - lead has no part of degree -1 or below": true,
+   "nucleus: u - lead has no part of degree 0 or below": true,
+   "nucleus: v - lead has no part of degree -2 or below": true,
+   "nucleus: the recipe's B_3 per pair equals YPP18's, 8 sqrt(2) pi Z^2 psi0^2": true
+  },
+  "B_3 per pair": "8*sqrt(2)*pi*Z**2*psi0**2",
+  "B_3 of a hydrogen-like 1s state": "8*sqrt(2)*Z**5"
+ },
+ "status": "derived in SymPy; the recipe reproduces YPP18's B_3 at a nucleus; not tested on rows; an exploratory result (D-007)"
+}

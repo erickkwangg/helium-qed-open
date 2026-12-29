@@ -1,0 +1,40 @@
+W3b item 1, first step: the B/sqrt(k) term of E_L3's label pieces from where the electrons meet (SymPy)
+
+a. the leading forms of the label sources on the model of the coalescence
+   OK   S_1 - (+lead) has no part of degree -1 or below
+   OK   S_1: the lead form is of degree -1 and not zero
+   OK   u_1 - (+lead) has no part of degree -1 or below
+   OK   u_1: the lead form is of degree -1 and not zero
+   OK   v_1 - (+lead) has no part of degree -1 or below
+   OK   v_1: the lead form is of degree -1 and not zero
+   OK   S_2 - (-lead) has no part of degree -1 or below
+   OK   S_2: the lead form is of degree -1 and not zero
+   OK   u_2 - (-lead) has no part of degree -1 or below
+   OK   u_2: the lead form is of degree -1 and not zero
+   OK   v_2 - (-lead) has no part of degree -1 or below
+   OK   v_2: the lead form is of degree -1 and not zero
+
+b. the radial integral: sqrt(k) int_0^oo dq/(q^2 + k) = pi/2
+
+c. the coefficients per unit volume of b, as  alpha a^2 b^2 + beta (a.b)^2
+   c(s, s)      : alpha = 98*pi/45,  beta = 2*pi/15    OK   (every monomial)
+   c(U, w)      : alpha = 104*pi/15,  beta = -4*pi/5    OK   (every monomial)
+   B_ee density : alpha = 22*pi/15,  beta = -2*pi/5    OK   (every monomial)
+
+d. the result
+   kPt_cross(k) = A_cross + B_ee/sqrt(k) + ...,   kPt_direct(k) carries -B_ee/sqrt(k) beside the nuclei's term;
+   B_ee = int d^3b [(22*pi/15) a^2 b^2 + (-2*pi/5) (a.b)^2]
+   S state (a parallel to b):  B_ee = (4/15) Q_6T(b^2),   Q_6T(b^2) = 4 pi int d^3b b^2 |a(b)|^2.
+   Derived, not tested on rows (none exist). Compared with no published number.
+
+e. known case: the same recipe where one electron meets the nucleus (mass 1; YPP18's B_3)
+   OK   nucleus: S - lead has no part of degree -1 or below
+   OK   nucleus: u - lead has no part of degree 0 or below
+   OK   nucleus: v - lead has no part of degree -2 or below
+   OK   nucleus: the recipe's B_3 per pair equals YPP18's, 8 sqrt(2) pi Z^2 psi0^2
+   radial integral times sqrt(k) = sqrt(2)*pi/4;  c(S, S) = 64*sqrt(2)*pi*Z**2*psi0**2/3;  c(u, v) = -8*sqrt(2)*pi*Z**2*psi0**2
+   B_3 per nucleus-electron pair = 8*sqrt(2)*pi*Z**2*psi0**2;  hydrogen-like 1s: 8*sqrt(2)*Z**5
+   This tests the recipe (the factor, the mass rule, the subtraction of the closure, the 3 and the -2, the
+   signs). It does not test the leading forms where the electrons meet (part a does, on the model).
+
+all checks pass: True
