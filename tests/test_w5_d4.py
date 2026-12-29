@@ -1,5 +1,6 @@
-"""Tests of W5 run 14, stage D4 part 1: E_L1^Lambda, E_L2^A and E_L2^B of E_SE's low-energy part
-(helium/w5/d4_low_energy.py) and their comparison with PYP21r (helium/w5/compare_d4.py)."""
+"""Tests of W5 run 14, stage D4 parts 1 and 1b: E_L1^Lambda and E_L2^Lambda (A, B, C, the identity 2ph:to:3ph and the
+assembled H_L2) of E_SE's low-energy part (helium/w5/d4_low_energy.py, d4_l2c.py) and their comparison with PYP21r
+(helium/w5/compare_d4.py, compare_d4b.py)."""
 
 import json
 import os
@@ -16,7 +17,10 @@ W5 = ROOT / "helium" / "w5"
 sys.path.insert(0, str(W5))
 
 import compare_d4  # noqa: E402
+import compare_d4b  # noqa: E402
+import d4_l2c as d4b  # noqa: E402
 import d4_low_energy as d4  # noqa: E402
+import d6_e5_e6 as d64  # noqa: E402
 
 R = sp.Rational
 
@@ -90,6 +94,51 @@ def test_comparison_detects_a_changed_coefficient(tmp_path):
 @pytest.mark.skipif(not os.environ.get("W5_SOURCES"), reason="W5_SOURCES (the LaTeX sources) not set")
 def test_source_lines():
     assert compare_d4.check_sources(os.environ["W5_SOURCES"]) == []
+    assert compare_d4b.check_sources(os.environ["W5_SOURCES"]) == []
+
+
+# ---- part 1b ----
+
+def test_part1b_stored_output_and_comparison():
+    ours = json.loads((W5 / "d4_l2c.json").read_text())
+    assert ours["all_checks_pass"] and all(ours["checks"].values())
+    res = json.loads((W5 / "compare_d4b.json").read_text())
+    assert res["n_equal"] == res["n_rows"] == 18
+
+
+def test_one_loop_integrals():
+    assert sp.simplify(sp.gammasimp(d4b.G(1, 1) - d64.bubble(d4.D))) == 0
+    assert d4b.G(1, 0) == 0 and d4b.G(0, 1) == 0 and d4b.G(2, -1) == 0      # scaleless
+    C, terms = d4b.reduce_IC()
+    assert sp.simplify(C.subs(d4.D, 3) - R(1, 16)) == 0
+    assert sum(t[4] == "True" for t in terms) == 2                           # only G(1,1) and G(2,1) survive
+
+
+def test_coordinate_route_d3():
+    two_r4, coord = d4b.coordinate_route_d3()
+    assert two_r4 and sp.simplify(coord + 2 * sp.pi**2) == 0
+
+
+def test_part1b_pointwise_identities_d2():
+    assert d4b.check_EL2C_commutator(2)
+    assert d4b.check_TTK(2)
+
+
+def test_gradK_gradV_with_negative_control():
+    assert d4b.check_gradK_gradV()
+    assert not d4b.check_gradK_gradV(sign_FF=2)
+
+
+def test_part1b_comparison_detects_a_changed_coefficient(tmp_path):
+    src = json.loads((W5 / "d4_l2c.json").read_text())
+    src["H_L2"]["pi alpha^3 q"]["finite"] = "1/3"
+    work = tmp_path / "w5"
+    work.mkdir()
+    shutil.copy(W5 / "compare_d4b.py", work / "compare_d4b.py")
+    (work / "d4_l2c.json").write_text(json.dumps(src))
+    out = subprocess.run([sys.executable, str(work / "compare_d4b.py")], capture_output=True, text=True, cwd=tmp_path)
+    assert out.returncode == 1
+    assert "DIFFERENT" in out.stdout
 
 
 @pytest.mark.slow
@@ -101,4 +150,16 @@ def test_whole_script_reproduces_stored_output(tmp_path):
     subprocess.run([sys.executable, str(work / "d4_low_energy.py")], check=True, capture_output=True, cwd=tmp_path)
     new = json.loads((work / "d4_low_energy.json").read_text())
     old = json.loads((W5 / "d4_low_energy.json").read_text())
+    assert new == old
+
+
+@pytest.mark.slow
+def test_part1b_whole_script_reproduces_stored_output(tmp_path):
+    work = tmp_path / "w5"
+    work.mkdir()
+    for f in list(W5.glob("d*.py")) + list(W5.glob("d*.json")):     # the stage scripts it imports and their outputs
+        shutil.copy(f, work / f.name)
+    subprocess.run([sys.executable, str(work / "d4_l2c.py")], check=True, capture_output=True, cwd=tmp_path)
+    new = json.loads((work / "d4_l2c.json").read_text())
+    old = json.loads((W5 / "d4_l2c.json").read_text())
     assert new == old
