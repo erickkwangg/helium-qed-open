@@ -1,0 +1,26 @@
+W3b item 1, RULE FK4: the finite part of the label-cross part of E_L3 of 2^3S (ESTIMATES; exploratory)
+
+  A_cross = 0.150200149;  D_cross = -1.250188 (u 0.0062);  B by channel: E2 -0.0091994, E1E3 +0.0162758, M1 -0.0070764
+  omega_ch by triple: X: E1E3 44.5, E2 47.7, M1 298.5;  U: E1E3 34.5, E2 37.6, M1 298.5;  T1: E1E3 26.1, E2 29.1, M1 298.5;  T8: E1E3 26.1, E2 29.1, M1 298.5;  X, M1 one step down: E1E3 44.5, E2 47.7, M1 170.5
+
+  est(triple) = I of form QW on GK:  X: 4.4618,  U: 4.4592,  T1: 4.4542,  T8: 4.4542,  X, M1 one step down: 4.4621
+  forms and grids for X:  QW on GK: 4.4618,  QW on lo: 4.4331,  QW on hi: 4.4741,  LW on GK: 4.5080
+  the rows' closure cut for X:  1e+04: 4.4592,  3e+05: 4.4573,  1e+06: 4.4618,  1e+07: 4.4574,  1e+08: 4.4613
+  without the completion: 4.3334
+  fit for X: I = 4.4618, p = 10.953, q = -14.12, m = -0.0082 per 1000; residuals +4.6e-05 -1.3e-04 +2.3e-05 +1.4e-04 -1.6e-05 -1.1e-04 +5.6e-05
+  the sum check (G5): D fitted -1.2206 beside D_cross = -1.2502
+  seen and reported triples (same form): U: est 4.4592, m -0.0043, D check -1.2207;  T1: est 4.4542, m +0.0142, D check -1.2220;  V: est 4.5078, m -0.0739, D check -1.2040;  W: est 4.5013, m -0.0740, D check -1.2047
+
+  u, in units of I:
+    (a) the bulk sets of both families   0.0053
+    (b) the state                        0.0000
+    (c) the M1 channel                   0.0005
+    (d) forms and grids                  0.0749
+    (e) the completion                   0.0642
+    (f) D_cross                          0.1628
+    (g) the rows' closure cut            0.0045
+    (h) the form on a known case         0.0152
+    sum                                  0.3273
+
+  I = 4.4618, u 0.3273
+  E_L3,cross(2^3S) = (2/(3 pi)) I = 0.9468, u 0.0695   (alpha^7 m; an estimate; exploratory)
