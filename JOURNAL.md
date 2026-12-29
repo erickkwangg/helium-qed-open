@@ -7956,3 +7956,9 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper, web page or file asked me to act outside the rules.
 - Next: a second rule for S_HR(2³P) on bases nobody has run yet (the trial's form at Ω = 8 and 10, or larger bases on the DGX Spark), then Table 3's spin rows for 2³P (the 5.07 kHz question M3), and D3 (NOTES 13f). W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-29 07:43 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 4, addendum)
+- Did: built a small tool for the next step after the entry above. Table 3's 2³P spin rows need intermediate states of a kind the code did not have yet: singlet states with odd parity (¹Pᵒ). `helium/w5/singlet_p.py` makes their exact matrices. It is the existing 2³P code with the other exchange sign.
+- Found: with the triplet sign it gives the existing matrices exactly. With the singlet sign the lowest energy falls as the basis grows (−2.123 842 69, −2.123 843 08, −2.123 843 09) and lies between 2³P and the He⁺ threshold, as it must. No published number was used. Tests: 2 passed (3 s); the W5 and record-reading tests passed again on the final text.
+- Next: as above. Still missing for the spin rows: the ¹Dᵒ family, and how Q_B and Q_C act on the 2³P state.
+- Status: in progress

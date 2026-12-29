@@ -1,0 +1,4 @@
+W5 run 4: lowest 1P^o (sigma = +1) and 3P^o (sigma = -1) eigenvalues in the 2^3P basis (exact matrices)
+  Omega 4 (N = 70): 1P^o -2.123842691661377, 3P^o -2.133163649193611
+  Omega 6 (N = 168): 1P^o -2.123843078773080, 3P^o -2.133164183583583
+  Omega 8 (N = 330): 1P^o -2.123843086148524, 3P^o -2.133164190509234
