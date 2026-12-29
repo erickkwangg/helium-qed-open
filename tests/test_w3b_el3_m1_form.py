@@ -24,6 +24,11 @@ def test_the_average_over_directions_gives_three_channels_and_no_trace_term():
     assert len(checks) == 4 and all(checks.values()), checks
 
 
+def test_the_k2_constant_has_no_same_electron_part_only_with_the_channel():
+    checks = m1.closure_identities()
+    assert len(checks) == 4 and all(checks.values()), checks
+
+
 def test_the_source_is_the_commutator_and_the_two_labels_are_opposite():
     checks = m1.commutator()
     assert len(checks) == 5 and all(checks.values()), checks

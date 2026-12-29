@@ -8,6 +8,8 @@ here is compared with a published number, and no value of E_L3 or of its cross p
     python helium/w3/el3_m1_form.py number                      (the channel's constants of 2^3S from the state alone)
     python helium/w3/el3_m1_form.py row --omega-s 8 --omega 8 --out helium/w3/el3_m1_rows/S8_O8.json
     python helium/w3/el3_m1_form.py read helium/w3/el3_m1_rows/*.json
+    python helium/w3/el3_m1_form.py labels                      (G_3, F_3, A_3 of 2^3S by label, from the state alone;
+                                                                 added after the push of the derivation, see LABELS)
 
 WHAT WAS WRONG IN RUN 3. E_L3's response is defined (YPP18 = arXiv:1808.00806v3, labels `eq:PL3:0`, `eq:PL3b`; the
 form task N2 used, helium/derivation/n2/n2_l3_cross.py) as the k^2 coefficient of
@@ -62,6 +64,17 @@ k <= 30 only. So I call the rows "in support" if y is negative and within 30 % o
 the largest row, with the two largest rows agreeing there to 10 % of the limit; "against" if the two largest rows
 agree to 10 % and y is more than 30 % off at both; "not resolved" otherwise. What I know before the rows: nothing
 of this channel's numbers; the constants of `number` are computed first.
+
+LABELS (`labels`; added at 01:18 UTC, after the text above was pushed in 43ff517 and while the rows were being
+built; readings of the state alone, no rule, no value of E_L3). With the pieces of el3_a3.py kept apart by electron
+(t_a, S_a, w_a, u_a, d_a, v_a) and l_a, m_a of this file, the three closure constants of k P_L3 by label pair are
+    G_3(a, b) = -(1/10) [3 <t_a|t_b> - <w_a|d_b> - <d_a|w_b>] - (1/4) <l_a|l_b>,
+    F_3(a, b) = +(1/10) [3 <t_a|S_b> - <w_a|v_b> - <d_a|u_b>] + (1/4) <l_a|m_b>,
+    A_3(a, b) = -(1/10) [3 <S_a|S_b> - <u_a|v_b> - <v_a|u_b>] - (1/4) <m_a|m_b>,
+cross = (1, 2) + (2, 1), direct = (1, 1) + (2, 2). Sum check: cross + direct is el3_a3.moments' whole (the same
+points; the magnetic-dipole terms cancel for an S state), which rule A3's stored rows hold for (Omega, order) =
+(8, 10) and (10, 10). The label integrands are singular like 1/r^2 where the electrons meet, which the whole's are
+not, so the quadrature's order is part of each number's u.
 """
 import argparse
 import itertools
@@ -133,6 +146,35 @@ def multipole_split():
         "with the factor 3/2: 3/10 (E2), -1/10 for each of <w|G|d> and <d|G|w>, 1/4 (M1)":
             (norm * sp.Rational(1, 5), -norm * sp.Rational(1, 15), norm * sp.Rational(1, 6))
             == (sp.Rational(3, 10), -sp.Rational(1, 10), sp.Rational(1, 4)),
+    }
+
+
+def closure_identities():
+    """Two pointwise identities of the k^2 constant's integrand (added at 01:20 UTC, after the first push), for
+    generic positions x_a and gradients g_a = grad_a psi. In the closure the phases of the a = b terms cancel and those
+    of the a != b terms depend on r = r_1 - r_2 only, so with EVERY channel in place
+      direct:  -(1/10) [3 t_a:t_a - 2 w_a.d_a] - (1/4) l_a.l_a = 0                           (each electron);
+      cross:   -(1/10) [6 t_1:t_2 - 2 (w_1.d_2 + w_2.d_1)] - (1/2) l_1.l_2 = (1/5) [2 r^2 g_1.g_2 - (r.g_1)(r.g_2)].
+    Neither holds without the magnetic-dipole term: a check of its coefficient 1/4 that does not use `multipole_split`."""
+    x1, x2, g1, g2 = (sp.Matrix(sp.symbols(f"{n}1:4", real=True)) for n in ("xa", "xb", "ga", "gb"))
+    dot = lambda a, b: (a.T * b)[0]                                                       # noqa: E731
+    ddot = lambda A, B: sum(A[i, j] * B[i, j] for i in range(3) for j in range(3))       # noqa: E731
+    t = lambda x, g: t3.sym_traceless(g * x.T)                                            # noqa: E731
+    w = lambda x, g: 2 * dot(x, x) * g - x * dot(x, g)                                    # noqa: E731
+    ell = lambda x, g: x.cross(g)                                                         # noqa: E731
+    half = sp.Rational(1, 2)
+    direct = -sp.Rational(1, 10) * (3 * ddot(t(x1, g1), t(x1, g1)) - 2 * dot(w(x1, g1), g1))
+    cross = -sp.Rational(1, 10) * (6 * ddot(t(x1, g1), t(x2, g2)) - 2 * (dot(w(x1, g1), g2) + dot(w(x2, g2), g1)))
+    r = x1 - x2
+    target = sp.Rational(1, 5) * (2 * dot(r, r) * dot(g1, g2) - dot(r, g1) * dot(r, g2))
+    return {
+        "direct: -(1/10)[3 t_a:t_a - 2 w_a.d_a] - (1/4) l_a.l_a = 0 at every point":
+            sp.expand(direct - sp.Rational(1, 4) * dot(ell(x1, g1), ell(x1, g1))) == 0,
+        "direct: not zero without the magnetic-dipole term": sp.expand(direct) != 0,
+        "cross: with -(1/2) l_1.l_2 the integrand is (1/5)[2 r^2 g_1.g_2 - (r.g_1)(r.g_2)], r = r_1 - r_2":
+            sp.expand(cross - half * dot(ell(x1, g1), ell(x2, g2)) - target) == 0,
+        "cross: without it the integrand is not a function of r_1 - r_2 alone":
+            sp.expand(cross - target) != 0,
     }
 
 
@@ -213,6 +255,7 @@ def derive(args):
     lines = ["W3b item 1: the magnetic-dipole channel of E_L3's label pieces (SymPy)", ""]
     ok = True
     for title, checks in (("a. the average over the photon's directions, for two labels", multipole_split()),
+                          ("a'. the k^2 constant with every channel: no same-electron part, and r_1 - r_2 only", closure_identities()),
                           ("b. the channel's source", commutator()),
                           ("c. its lead form where the electrons meet", lead_form())):
         lines.append(title)
@@ -328,6 +371,113 @@ def number(args):
                   f"    A_cross   gets  +<m_1|m_1>/2 = {rec['A_M1']:+.10f}  (u {rec['u']['A_M1']:.1e})",
                   "  the label-direct constants get the opposite. Two routes to each field agree at every point to "
                   f"{max(max(r['route differences (l_1, m_1, l_1 + l_2), relative']) for r in rows):.1e} (relative)."]
+    text = "\n".join(lines)
+    print(text)
+    if args.out:
+        pathlib.Path(args.out).write_text(text + "\n")
+        pathlib.Path(args.out).with_suffix(".json").write_text(json.dumps(rec, indent=1) + "\n")
+    return 0
+
+
+def label_fields(psi, grad, hess, x1, x2, dV1, dV2):
+    """el3_a3.pieces with the two electrons kept apart: [(t_a, S_a, w_a, u_a, d_a, v_a, l_a, m_a) for a = 1, 2]."""
+    import numpy as np
+    import el3_a3
+    out = []
+    for x, g, h, dV in ((x1, grad[:, :3], hess[:, :3, :3], dV1), (x2, grad[:, 3:], hess[:, 3:, 3:], dV2)):
+        r2 = np.einsum("ni,ni->n", x, x)
+        t = np.einsum("ni,nj->nij", g, x)
+        M = -h - np.einsum("ni,nj->nij", dV, x) * psi[:, None, None]
+        xg = np.einsum("ni,ni->n", x, g)
+        w = 2 * r2[:, None] * g - x * xg[:, None]
+        u = (-5 * g - 3 * np.einsum("nm,nmj->nj", x, h) + x * np.einsum("nii->n", h)[:, None]
+             + psi[:, None] * (-2 * r2[:, None] * dV + x * np.einsum("ni,ni->n", x, dV)[:, None]))
+        v = -dV * psi[:, None]
+        out.append((el3_a3.sym_traceless(t), el3_a3.sym_traceless(M), w, u, g, v, np.cross(x, g), -np.cross(x, dV) * psi[:, None]))
+    return out
+
+
+def label_integrands(fields):
+    """The integrands of G_3, F_3, A_3 by label pair: {'G3': {'cross', 'direct', 'cross M1'}, ...} at the points."""
+    import numpy as np
+    dot = lambda a, b: np.sum(a * b, axis=tuple(range(1, a.ndim)))                        # noqa: E731
+    (t1, S1, w1, u1, d1, v1, l1, m1), (t2, S2, w2, u2, d2, v2, l2, m2) = fields
+    out = {}
+    for key, sign, A, B, C, D, E, Fv in (("G3", -1, (t1, t2), (t1, t2), (w1, w2), (d1, d2), (l1, l2), (l1, l2)),
+                                         ("F3", +1, (t1, t2), (S1, S2), (w1, w2), (v1, v2), (l1, l2), (m1, m2)),
+                                         ("A3", -1, (S1, S2), (S1, S2), (u1, u2), (v1, v2), (m1, m2), (m1, m2))):
+        # symmetrized in the two orders: <A_a|B_b> + <B_a|A_b> over 2, and <C_a|D_b> + <D_a|C_b>
+        pair = lambda a, b: (sign * (3 * (dot(A[a], B[b]) + dot(B[a], A[b])) / 2                 # noqa: E731
+                                     - (dot(C[a], D[b]) + dot(D[a], C[b]))) / 10)
+        mag = lambda a, b: sign * (dot(E[a], Fv[b]) + dot(Fv[a], E[b])) / 8                      # noqa: E731
+        out[key] = {"cross": pair(0, 1) + pair(1, 0) + mag(0, 1) + mag(1, 0),
+                    "direct": pair(0, 0) + pair(1, 1) + mag(0, 0) + mag(1, 1),
+                    "cross M1": mag(0, 1) + mag(1, 0)}
+    return out
+
+
+def label_row(state, order, chunk=20000):
+    """G_3, F_3, A_3 of an S state by label, with the whole from el3_a3.moments on the same points (estimates)."""
+    import numpy as np
+    import el3_a3
+    import quadrature as qd
+    from hessian import Evaluator2, cartesian_derivatives
+    ev = Evaluator2(state.float_coefficients())
+    r1, r2, r, wq, *_ = qd.symmetric_rule(order)
+    sums = {"norm": 0.0, "whole": dict.fromkeys(("G3", "F3", "A3"), 0.0),
+            "labels": {k: dict.fromkeys(("cross", "direct", "cross M1"), 0.0) for k in ("G3", "F3", "A3")}}
+    for s in range(0, r1.size, chunk):
+        sl = slice(s, s + chunk)
+        psi, grad, hess = cartesian_derivatives(ev, "S", r1[sl], r2[sl], r[sl])
+        psi, grad, hess, ww = psi[:, 0], grad[:, 0], hess[:, 0], wq[sl]
+        x1, x2, _ = qd.frame(r1[sl], r2[sl], r[sl])
+        dV1, dV2 = el3_a3.potential_gradients(x1, x2)
+        sums["norm"] += float(np.sum(ww * psi**2))
+        mom = el3_a3.moments(psi, grad, hess, x1, x2)
+        for key, name, sign in (("G3", "m0", -1), ("F3", "m1", 1), ("A3", "m2", -1)):
+            sums["whole"][key] += sign * float(np.sum(ww * mom[name])) / 10
+        for key, parts in label_integrands(label_fields(psi, grad, hess, x1, x2, dV1, dV2)).items():
+            for part, val in parts.items():
+                sums["labels"][key][part] += float(np.sum(ww * val))
+    norm = sums["norm"]
+    row = {"omega": state.omega, "N": len(state.basis), "order": order, "points": int(r1.size),
+           "norm_rel": norm / (2 * math.pi**2 * float(state.s.mid())) - 1}
+    for key in ("G3", "F3", "A3"):
+        row[key] = {"whole": sums["whole"][key] / norm, **{p: v / norm for p, v in sums["labels"][key].items()}}
+        row[key]["cross + direct - whole"] = row[key]["cross"] + row[key]["direct"] - row[key]["whole"]
+    return row
+
+
+def labels(args):
+    from states import solve_state
+    rows = []
+    for om, order in ((8, 10), (10, 10), (10, 12)):
+        if args.quick and (om, order) != (8, 10):
+            continue
+        rows.append(label_row(solve_state("2^3S", om), order))
+        print(rows[-1], flush=True)
+    stored = {(r["omega"], r["order"]): r for r in json.loads((HERE / "el3_a3_23S.json").read_text())["rows"]}
+    lines = ["W3b item 1: G_3, F_3, A_3 of 2^3S by label, from the state alone (ESTIMATES; readings; exploratory)", "",
+             "  cross: the photon leaves one electron and is absorbed by the other; direct: the same electron;",
+             "  'cross M1': the magnetic-dipole channel's share of the cross part (the direct part has the opposite)", ""]
+    for key in ("G3", "F3", "A3"):
+        lines.append(f"  {key}:  {'Omega':>5s} {'order':>5s} {'cross':>16s} {'direct':>16s} {'cross M1':>16s} {'whole':>16s} {'c + d - whole':>13s} {'whole - rule A3 row':>19s}")
+        for r in rows:
+            ref = stored.get((r["omega"], r["order"]))
+            d = f"{r[key]['whole'] - ref[key]:19.1e}" if ref else f"{'(no stored row)':>19s}"
+            lines.append(f"        {r['omega']:5d} {r['order']:5d} {r[key]['cross']:16.10f} {r[key]['direct']:16.10f} {r[key]['cross M1']:16.10f} "
+                         f"{r[key]['whole']:16.10f} {r[key]['cross + direct - whole']:13.1e} {d}")
+        lines.append("")
+    rec = {"rows": rows}
+    if len(rows) == 3:
+        rec["values"] = {}
+        lines.append("  readings (the row (10, 12); u: twice the state's step 8 -> 10 at order 10 plus the order's step 10 -> 12):")
+        for key in ("G3", "F3", "A3"):
+            for part in ("cross", "direct"):
+                val = rows[2][key][part]
+                u = 2 * abs(rows[1][key][part] - rows[0][key][part]) + abs(rows[2][key][part] - rows[1][key][part])
+                rec["values"][f"{key} {part}"] = {"value": val, "u": u}
+                lines.append(f"    {key} {part:6s} = {val:+.9f}  (u {u:.1e})")
     text = "\n".join(lines)
     print(text)
     if args.out:
@@ -536,6 +686,9 @@ def main():
     p = sub.add_parser("number")
     p.add_argument("--quick", action="store_true")
     p.add_argument("--out")
+    p = sub.add_parser("labels")
+    p.add_argument("--quick", action="store_true")
+    p.add_argument("--out")
     p = sub.add_parser("row")
     p.add_argument("--omega-s", type=int, default=8)
     p.add_argument("--omega", type=int, default=8)
@@ -548,7 +701,7 @@ def main():
     p.add_argument("files", nargs="+")
     p.add_argument("--out")
     args = ap.parse_args()
-    return {"derive": derive, "number": number, "row": row, "read": read}[args.cmd](args)
+    return {"derive": derive, "number": number, "labels": labels, "row": row, "read": read}[args.cmd](args)
 
 
 if __name__ == "__main__":

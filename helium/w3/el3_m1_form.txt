@@ -6,6 +6,12 @@ a. the average over the photon's directions, for two labels
    OK   W^ijlm delta^il = 0 (transverse: the order of r and p does not matter)
    OK   with the factor 3/2: 3/10 (E2), -1/10 for each of <w|G|d> and <d|G|w>, 1/4 (M1)
 
+a'. the k^2 constant with every channel: no same-electron part, and r_1 - r_2 only
+   OK   direct: -(1/10)[3 t_a:t_a - 2 w_a.d_a] - (1/4) l_a.l_a = 0 at every point
+   OK   direct: not zero without the magnetic-dipole term
+   OK   cross: with -(1/2) l_1.l_2 the integrand is (1/5)[2 r^2 g_1.g_2 - (r.g_1)(r.g_2)], r = r_1 - r_2
+   OK   cross: without it the integrand is not a function of r_1 - r_2 alone
+
 b. the channel's source
    OK   [H, r_1 x grad_1] f = -(r_1 x grad_1 V) f
    OK   [H, r_2 x grad_2] f = -(r_2 x grad_2 V) f

@@ -1,0 +1,15 @@
+W3b item 1: the magnetic-dipole channel's constants of 2^3S from the state alone (ESTIMATES; exploratory)
+
+  l_1 = r_1 x grad_1 psi = L n,  m_1 = X l_1 = M n,  n = r_1 x r_2;  quadrature.symmetric_rule
+
+  Omega order   norm - 1        <l1|l1>        <l1|m1>        <m1|m1>
+      8    10   -6.0e-12   0.0008026558   0.0022226420   0.0103608337
+     10    10   -6.0e-12   0.0008026553   0.0022226388   0.0103608081
+     10    12    8.9e-15   0.0008026553   0.0022226388   0.0103608081
+
+  the channel's share of the label-cross constants (value: the row (10, 12); u: twice the state's step
+  8 -> 10 at order 10 plus the order's step 10 -> 12):
+    G_3,cross gets  +<l_1|l_1>/2 = +0.0004013277  (u 4.5e-10)
+    F_3,cross gets  -<l_1|m_1>/2 = -0.0011113194  (u 3.2e-09)
+    A_cross   gets  +<m_1|m_1>/2 = +0.0051804040  (u 2.6e-08)
+  the label-direct constants get the opposite. Two routes to each field agree at every point to 6.9e-06 (relative).
