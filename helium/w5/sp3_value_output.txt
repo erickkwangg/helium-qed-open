@@ -1,0 +1,22 @@
+W5 run 5: S_HR of 2^3P by rule SP3 (helium/w5/sp2_shr_p.py); estimates; no comparison with the paper here
+check 1, <psi|psi>_quadrature/s - 1: (8, 8, 1500): -9.2e-09, (8, 10, 1500): -2.6e-11, (10, 8, 1500): -9.2e-09, (10, 8, 1000): -9.2e-09
+check 2, <H_R'>/(2 Z Q1) - 1 (H3's exact Q1 of 2^3P, same Omega): (8, 8, 1500): -4.63e-10, (8, 10, 1500): -5.72e-13, (10, 8, 1500): -4.58e-10, (10, 8, 1000): -4.57e-10
+  <H_R> at Omega 8 and 10: -1.9673480745, -1.9673560861 (step -8.0e-06; must be at most 1e-5)
+check 3, <psi|g_Q>: (8, 8, 1500): +2.9e-08, (8, 10, 1500): +6.2e-11, (10, 8, 1500): +2.9e-08, (10, 8, 1000): +2.9e-08
+check 4, SP1's form here minus SP1's committed row: (8, 8, 1500): +3.3e-09 (at most 2.9e-06), (10, 8, 1500): +5.8e-07 (at most 2.2e-04)
+check 5, <psi|g_p> (zero for the exact state; at most 1e-4 at the value's row): (8, 8, 1500): -1.15e-05, (8, 10, 1500): -1.15e-05, (10, 8, 1500): -2.47e-06, (10, 8, 1000): -2.47e-06
+check 6, Cauchy-Schwarz ratio of the plain forms (must be in (0, 1]): (8, 8, 1500): 0.900232690, (8, 10, 1500): 0.900232478, (10, 8, 1500): 0.898427023, (10, 8, 1000): 0.898427026
+check 7, plain <f|G'|f> and <f'|G'|f'> at order 8, Omega 8 and 10: -14.262334, -2470.843204; -14.595182, -2492.181522
+check 8, noise term 2.17e-04, half asymmetry 0.00e+00 (each must be below 1 % of |value|)
+residual term: K = max(40, 46.9) = 46.9; 2 K |<psi|g_p>| = 2.32e-04
+checks: 1_quadrature_norm pass, 2_expectation_values pass, 3_psi_gQ pass, 4_sp1_form_reproduced pass, 5_psi_gp pass, 6_cauchy_schwarz pass, 7_plain_falls pass, 8_noise_asymmetry pass
+
+rows (Omega, order, chunk): S_HR U_p form, SP1's form, plain; <psi|g_p>
+  (8, 8, 1500): 190.797346138, 190.809309669, 178.112865; -1.15e-05
+  (8, 10, 1500): 190.797432111, 190.809394922, 178.112941; -1.15e-05
+  (10, 8, 1500): 190.797771735, 190.807326866, 180.774012; -2.47e-06
+  (10, 8, 1000): 190.797771962, 190.807327066, 180.774013; -2.47e-06
+
+S_HR(2^3P) = 190.797771735, u = 1.47e-03 (rule SP3; estimate)
+  u parts: omega_step_x2 8.51e-04, order_step_x2 1.72e-04, rounding 2.27e-07, noise 2.17e-04, half_asymmetry 0.00e+00, residual 2.32e-04
+  with the paper's coefficients: E_SE^sec term 404.1029436 (u 3.1e-03), E_VP^sec term -8.0977089 (u 6.2e-05) alpha^7 m

@@ -1,0 +1,43 @@
+{
+ "label": "helium 2^3P: S_HR = <H_R' psi|G'|H_R psi> (PYP21 Table 3, first row), U_p form, SP1's form and plain; estimates, rule SP2's rows (helium/w5/sp2_shr_p.py)",
+ "rows": [
+  {
+   "state": "2^3P",
+   "omega": 10,
+   "N": 572,
+   "E": "-2.133164190764309453005",
+   "quadrature_n": 8,
+   "rule": "log",
+   "chunk": 1500,
+   "noise_eps": 1e-13,
+   "S_HR_pwave": "190.797771735388",
+   "S_HR_SP1_form": "190.807326865847",
+   "S_HR_plain": "180.774012203572",
+   "RR_plain": "-14.595182047384",
+   "plain_primeprime": "-2492.181521687277",
+   "smooth_PRp": "4.058269626316",
+   "smooth_RpP": "4.058269626316",
+   "scalar_pwave": "186.739502109072",
+   "scalar_SP1": "187.283144917102",
+   "U_p_mean": 1.133242411452025,
+   "p_fp": 0.3208435842850008,
+   "p_g": 0.027849902968237875,
+   "H_R": "-1.967356086077",
+   "H_R_prime": "63.277256988954",
+   "H_R_prime_direct": "63.277256988988",
+   "norm_ratio": 0.9999999908021129,
+   "psi_g": 2.8810451669333087e-08,
+   "psi_gp": -2.4689389033677736e-06,
+   "ortho_check": 3.7303619258269605e-23,
+   "asymmetry": 0.0,
+   "noise_changes": [
+    0.00021652986629305815,
+    5.393511668216888e-05,
+    5.661128122369519e-05
+   ],
+   "seconds_matrices": 109,
+   "seconds_quadrature": 1638,
+   "seconds": 1769
+  }
+ ]
+}
