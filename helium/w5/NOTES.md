@@ -1901,3 +1901,79 @@ New claim P-233 (stage D10 part 4), at `derived`. Not checked by W5c or an exper
 2. D10 for E_SE's other two-electron operators: a second regularization (29f item 3). E₉ in d = 5 is a cheap extra.
 3. The limit of 31b: the one-loop vertex off the mass shell at small momenta, to show that its parts proportional to the Dirac equation give only commutators with H₀ or contact terms at this order. A check of the method, not needed by the result if NRQED is accepted.
 4. The two-field vertices on the energy shell, and sharper 2³P inputs (28h items 3 and 4).
+
+## 32. Run 23 (2026-12-30, GitHub Actions run 52684039989; Claude Opus 5.5, max effort)
+
+### 32a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 9819da0 | Stage D2 part 4: `d2_onshell_coulomb2.py` with its output (`d2_onshell_coulomb2.json`, `_output.txt`), the on-shell second-order amplitude of a free electron in two static fields, from the Dirac equation with the Pauli term |
+| daf0b26 | Its comparison with the static part of PYP21r's δH₁ (eq. trafo3, lines 287–304): `compare_d2d.py`, `_output.txt`, `compare_d2d.json`, with the source-line check |
+| 4d73279 | Tests `tests/test_w5_d2d.py`; `compare_d2d.py` reads the sources in the usual layout and gains `--outdir` |
+| 5d1560c | Stage D2 part 5: `d2_onshell_seagull.py` with its output, the same amplitude for one static field and one transverse photon |
+| e9144b0 | Its comparison with δH₁'s one-field terms and its seagull term: `compare_d2e.py`, `_output.txt`, `compare_d2e.json`, with the source-line check |
+| (next) | Tests `tests/test_w5_d2e.py`; this record, the task entry, claims P-234 and P-235 and the journal entry |
+
+Exact (SymPy). Not blind: I had read eq. trafo3 and run 13's record (22b, 22h) before writing the derivation. The protection is the order of work: the derivation was pushed before the comparison script existed. E₂ was not touched: its A² vertex is not part of this check, and the owner's decision (21g) is still pending.
+
+Why this step: 31f item 1 waits for the owner, and items 2 and 3 are several runs each. Item 4 begins with the two-field vertices on the energy shell (22f item 3). Its smallest self-contained piece is the static one, the E² term, whose κ part gives E₁₂'s κ part (22b), which D6 part 4 took as printed. The seagull of E₅ + E₆ followed in the same run (32c2).
+
+### 32b. Stage D2 part 4: the Dirac amplitude (`d2_onshell_coulomb2.py`, about a minute)
+
+- **Why second order.** A term with two fields is invisible in a first-order matrix element. It shows in the second-order T-matrix: T2_FW = C + Σ_k V_FW(p′, k)V_FW(k, p)/(E − E_k), positive-energy states only, with C the two-field contact term. On the energy shell this must equal the Dirac T2, whose propagator has both signs of energy. How T2 splits into C and the iteration depends on the version of the FW transformation (the one-field vertices off the shell); only the sum is fixed.
+- **What is computed.** Two static fields V_a = e^{iq_a·x} absorbed by p → p′ = p + q₁ + q₂ at the energy E(p), with the Pauli vertex V(q) = 1 + (κ/2)γʲqʲ (F₁ = 1, F₂ = κ; the slopes belong to δH₂), the Dirac propagator (E + α·k + β)/(p² − k²) (exact), both orders of absorption, and spinors with u†u = 1. The kinematics, p = (P₁, P₂, −Q₃/2), p′ = (P₁, P₂, Q₃/2), q₁ free, has |p′| = |p| built in; by rotation covariance no generality is lost. Numerators through η⁴, so T2 is known through relative order η⁴ (η⁻² to η²). d = 3.
+- **The split.** T2_D = Σ U(p′, k)U(k, p)/(E − E_k) + Z, with U(p′, p) = u(p′)†V u(p) the first-order vertex between free spinors (off the shell too) and Z the negative-energy part, a polynomial at each order.
+- **Result:** Z has no part below η², and at η² **Z = −(1 + κ)² q₁·q₂/4**, with no spin part. This is the contact term in the version whose one-field vertex is U off the shell too.
+- 10 built-in checks: u†u = 1 and u u† = Λ₊ through η⁴; the textbook first-order vertex 1 − (1 + 2κ)q²/8 + (i/4)(1 + 2κ)σ·(q × p) (Darwin and spin–orbit with g = 2(1 + κ)); the split identity for both orders; no contact part below η²; Hermiticity of the contact kernel; the leading Born term; the form of Z. A second run under hash seed 1 gives an identical JSON.
+
+### 32c. Compared after the push (`compare_d2d_output.txt`): 14 of 14 rows equal
+
+- The printed one-field static terms (eA⁰; the Darwin and spin–orbit term with (1 + 2κ), lines 291–292; the (3 + 4κ)/64 term, lines 300–301; the term (5i/128)[p², {p, E}], line 302) equal our U on the energy shell through η⁴, spin-independent and spin parts: 4 rows.
+- With the printed kinetic energy p²/2 − p⁴/8 + p⁶/16, the numerator difference N_D − N_FW is divisible by p² − k² for both orders, so no pole is left: 2 rows.
+- **T2_D − T2_FW = 0 at every order from η⁻² to η², with the printed contact (κ² + κ + 1)e²E²/8 (line 298)**, separately at κ⁰, κ¹ and κ², and with no κ³ term: 8 rows.
+- So the printed E² term, κ part included, is what the Dirac equation with the Pauli term requires, given the printed one-field terms. It differs from our Z (−(κ² + κ + 1)/4 against −(1 + κ)²/4, times q₁·q₂) because the two versions' one-field vertices differ off the shell.
+- Negative controls, both differ as they must: without the off-shell term of line 302 the η² residual is (5/16)q₁·q₂; with (1 + κ)² in place of κ² + κ + 1 it is (κ/4)q₁·q₂.
+- The "…" at the end of line 304: whatever it hides is not needed here, since the check closes without it.
+- The source-line check finds all 12 cited fragments on their lines.
+
+### 32c2. Stage D2 part 5: the seagull of E₅ + E₆ (`d2_onshell_seagull.py`, about 2 minutes; `compare_d2e.py`, about 11 minutes)
+
+- **Derived** (pushed in 5d1560c, before the comparison existed): the same second-order T-matrix for one static field V = e^{iq·x} and one transverse photon eA = ε e^{ik·x − iωt} (ε·k = 0), absorbed by p → p′ = p + q + k with ω = E(p′) − E(p). The photon vertex is part 3's, with the Pauli term. Both orders of absorption, with exact denominators p² − (p + q)² and p′² − (p + k)². Numerators through η³, so T2 (leading order η⁻¹) is known through η¹, relative order η². Kinematics k = (0, 0, K₃), ε = (e₁, e₂, 0), p and q free. d = 3.
+  - **Result:** the negative-energy part at η¹ is Z = −(i/2)(1 + κ)σ·(q × ε), with no spin-independent part.
+  - 7 built-in checks: the textbook photon vertex −(1/2)(p + p′)·ε − (i/2)(1 + κ)σ·(k × ε); the split identity for both orders; no η⁰ part of the numerators or of Z; the form of Z. A second run under hash seed 1 gives an identical JSON. No printed expression used.
+- **Compared after the push** (`compare_d2e_output.txt`): **7 of 7 rows equal.** The printed one-photon vertex (compare_d2c's transcription, lines 287–304, with the Hermitian reading of the line-296 term that part 3 found the Dirac theory gives), the printed static vertex (compare_d2d's) and the printed kinetic energy, iterated, leave no pole for either order. Added to the printed seagull C = (e²/4)(1 + 2κ)σ^{ij}E^iA^j → −(i/4)(1 + 2κ)σ·(q × ε), they give our Dirac T2 at η⁻¹, η⁰ and η¹, separately at κ⁰ and κ¹, with no κ² term.
+  - So the printed seagull factor (1 + 2κ), which D6 part 4 used for E₅ + E₆ (P-210), is what the Dirac theory requires, given the printed one-field terms. Our Z differs from it (−(1 + κ)/2 against −(1 + 2κ)/4) for the same reason as in 32c.
+  - Negative controls, all three differ as they must: (1 + κ) in place of (1 + 2κ) leaves −(iκ/4)σ·(q × ε); no seagull leaves the whole printed term; the literal reading of the line-296 term leaves a pole in both orders. The last one confirms, at second order, part 3's reading of that term (22h).
+  - The source-line check finds all 23 cited fragments on their lines (compare_d2c's 11 and compare_d2d's 12).
+  - The comparison is slow (four symbolic runs with exact polynomial division in ten variables), so its slow test re-runs only the main identity, and a fast test checks the identity and the controls at an exact rational point.
+
+### 32d. What this settles, and what it does not
+
+- 22f item 3 for two of its three two-field vertices. δH₁'s E² term and its seagull are now checked against the Dirac theory, each as the on-shell second-order sum with the printed one-field terms. This supports P-210's H₁₂ (κ part) and H₅ + H₆, which took the E² term and the seagull as printed. A necessary condition only: it checks the printed version's one- and two-field terms together, not each off the shell.
+- Not checked: the A² vertex of E₂, which belongs to E₂ and waits for the owner.
+- d = 3 only.
+
+### 32e. Mistakes and corrections in run 23
+
+None changed a value. One reached a pushed file: `compare_d2d.py`'s source-line layout (the last item), corrected in 4d73279.
+- The derivation's first run stopped at its own Hermiticity check. The κ symbol it shares with `d6_e9_e11.py` is not declared real, so SymPy kept conj(κ) apart from κ. With κ real the check holds; the code now substitutes conj(κ) → κ there. Fixed before the push.
+- A leftover line, an unused computation, was removed from the derivation before its first run.
+- After its push, the comparison script gained an `--outdir` option, so that its slow test does not rewrite the committed JSON. Its output is unchanged.
+- In part 5's derivation, two leftover lines (an unused vertex computation and a fallback for a helper that does not exist) were removed before the push.
+- A first faster version of the comparison's polynomial division, tried in a scratch file while the comparison ran, failed with a recursion error because it replaced SymPy's own `div`. It was not used; the pushed comparison uses SymPy's division unchanged.
+- In `tests/test_w5_d2e.py`, my first negative control for the photon vertex used its σ_z part, which is zero for this kinematics, so the control could not fail. It now uses the σ_x part. Fixed before the push.
+- For my first fast-set run I put the two arXiv sources in one flat folder. The source-line tests read `W5_SOURCES/pyp21r/` and `W5_SOURCES/pyp21/`, so 26 of them stopped with "file not found". With that layout all 26 pass. `compare_d2d.py`'s source-line check, pushed in daf0b26, had read the flat layout too; it now reads `pyp21r/` like the others, and its output is unchanged.
+
+Tests: `tests/test_w5_d2d.py`, 7 fast tests (4 s; among them the second-order identity at two exact rational points from the stored numerators, with two negative controls) and 2 slow tests (both scripts re-run in a temporary folder). All 9 pass (248 s on the loaded runner). `tests/test_w5_d2e.py`, 5 fast tests (3 s; the identity and the three controls at an exact rational point) and 2 slow tests (the derivation re-run, and the comparison's main identity): all 7 pass (the slow pair in 408 s). No test rewrites a committed file. The fast set, in four parallel parts (05:25 to 05:38 UTC, before `tests/test_w5_d2d.py` existed): 2,655 passed, 7 skipped, and the 26 failures above, which then passed.
+
+### 32f. Status of the claims
+
+New claims P-234 (stage D2 part 4 and its comparison) and P-235 (stage D2 part 5 and its comparison), at `derived`. Not checked by W5c or an expert.
+
+### 32g. Not done; next steps
+
+1. **The owner's decision on E₂ (21g)**, then the per-term table (28h item 1). Unchanged.
+2. D10's second regularization for E_SE's other two-electron operators (31f item 2), and the off-shell vertex check of 31b's method (31f item 3).
+3. The A² vertex of E₂ on the energy shell (two transverse photons), once the owner has decided on E₂.
+4. Sharper 2³P inputs (28h item 4).

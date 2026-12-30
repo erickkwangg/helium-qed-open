@@ -8533,3 +8533,36 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Then D10's second regularization for the other self-energy terms, a check of the loop method off the shell, the two-field vertices, and sharper 2³P inputs (NOTES 31f).
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-30 06:10 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 23)
+- Did:
+  - CI's last run on main was cancelled (at e0659e6), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂, so the final per-term table still waits.
+  - Took up an open item from run 13 (NOTES 22f item 3): checking the "two-field" terms of the paper's starting Hamiltonian against the Dirac equation. In these terms the electron feels two fields at once. Our E_SE derivation took them from the paper as printed.
+  - Checked two of the three:
+    - the term in the electric field squared (E²); its part with the electron's anomalous magnetic moment κ feeds the E_SE row E₁₂;
+    - the "seagull" term (a static field and a photon at once), which feeds E₅ + E₆.
+  - For each, derived in code from the Dirac equation (with the magnetic-moment term) how a free electron scatters off the two fields, with both signs of energy in between. Each derivation was pushed before its comparison existed.
+  - Then separate scripts rebuilt the same scattering from the paper's printed Hamiltonian and compared.
+- Found:
+  - **Both printed terms are right, κ parts included.** E²: 14 of 14 compared rows equal. Seagull: 7 of 7 equal. With the paper's printed one-field terms, the printed coefficients (κ² + κ + 1)/8 and (1 + 2κ)/4 give exactly the Dirac result at every order checked.
+  - Deliberately wrong versions fail, as they should: a wrong κ coefficient, a missing term, and the literal reading of one printed term that run 13 had already found must be read in its symmetric form.
+  - This supports our E₁₂ and E₅ + E₆ (claim P-210), which took these terms as printed. It is a necessary condition only: it tests the printed terms together, as a sum.
+  - Not checked: the third two-field term (A²), which belongs to E₂ and waits for the owner.
+  - Exact computer algebra. New claims P-234 and P-235 (derived). Not blind: I had read the printed Hamiltonian. Not checked by the blind checker W5c or an expert.
+  - **Mistakes**, none affecting a value:
+    - a built-in check first failed because SymPy treated κ as complex (fixed before the push);
+    - leftover lines of code in both derivations (removed before their pushes);
+    - a test's control that could not fail, because it looked at a part that is zero here (fixed before the push);
+    - I first put the paper sources in the wrong folder layout for the tests, so 26 source-line tests could not find the files. With the right layout all 26 pass. My first new script had used the same wrong layout; corrected.
+  - **Tests:**
+    - The fast set, in four parallel parts (05:25 to 05:38, before the new test files existed): 2,655 passed, 7 skipped, and 26 failed for the folder reason above. Those 26 then passed.
+    - The new files in full: `tests/test_w5_d2d.py` 9 passed (248 s on the loaded runner); `tests/test_w5_d2e.py` 7 passed (the 5 fast ones in 3 s, the 2 slow ones in 408 s).
+    - The tests that read the claims and the task list passed on the final text.
+  - **Spend** before this run: W5's runs 1 to 22, $230.20. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 22: which value of E₂ should the helium comparisons use? Then one script makes the per-term table, which finishes W5's preregistered row.
+  - Then D10's second regularization, the off-shell vertex check, E₂'s A² term once the owner has decided, and sharper 2³P inputs (NOTES 32g).
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress
