@@ -1284,7 +1284,7 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - Spend: W3's 30 runs are logged at $571.68 and W3b's first five runs at $105.07; this run is logged by the workflow. Together they count under W3's cap of $2,000.
 
 ### W5 — Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation
-- Status: in progress (run 34, 2026-12-30, GitHub Actions run 52755757642, lead, claude-opus-5-5)
+- Status: in progress (run 35, 2026-12-30, GitHub Actions run 52762769215, lead, claude-opus-5-5)
 - Prerequisites: G2, W3
 - Notes: added by the owner on 2026-12-18. Preregistered, confirmatory for our own derivation's total (PREREGISTRATION.md section 0: H5 re-assembled these terms from the published formulas with our own expectation values; that comparison is exploratory and is not repeated here). Runs on Claude Opus 5.5 at max effort (the default). Blind checker: W5c. May span many runs; sub-tasks W5a, W5b, … if useful.
 - Sources (record the versions): PYP21 = arXiv:2103.01037v2: E_SE (lines 294–384; second order 331–383, spin traces 369–382), E_VP (386–404), E_rad2 (eq:QED2, 406–415), E_rad3 (eq:QED3, 417–429), He⁺ (679–682), Tables 2–5. PYP21r = arXiv:2012.00503v2: the derivation of E_SE and E_VP, and He⁺'s E_VP (lines 2215, 2224; the missing 1/π of C0's M2). Open questions from the setup checks: M3 (Table 5 needs the spin-dependent second-order rows of E_SE counted twice; PYP21r's `total2`, line 1955, lacks that factor 2), A2's row VP3 (a possible double count in E_VP's electron–electron coefficient, 52/63 against 26/63), and M4 (some Table 5 entries look truncated, not rounded).
@@ -1719,6 +1719,18 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - **Next** (NOTES 43g): the owner's decision on E₂. Without it: χ at photon mass from its own amplitude; the operator identity behind part 2b′'s match; the off-shell vertex check. None changes a verdict.
   - Tests: `tests/test_w5_d10_em_ls.py`, 5 fast tests (4 s): the committed values with their inputs, a second route from committed values only (with a control), the 1/6 rule and the regions by quadrature, a rerun that reproduces both files, and part 2b′'s values with a second route and a rerun. All 5 pass. The fast set: see the journal entry.
   - Spend before this run: W5's runs 1 to 33, $330.36 (`runs/log.jsonl`); W5's cap is $3,000.
+- Progress (2026-12-30, run 35, cloud): stage D10 part 5, step 5b part 2b″: the operator identity between D5's dropped term and D4's E_L2^C, the limit run 34 left in NOTES 43h (43g item 2). Record: NOTES section 44; claim P-249 (derived). Exact (SymPy), with one numerical comparison against D5's committed result. Internal: no printed value is read. Not blind (43h's match was known). E₂ was not touched; the owner's decision (NOTES 21g) is still pending.
+  - **Rule step 5b part 2b″** (`d10_r2_em_identity.py`, 3af44a9, pushed before any output; applied in 9afc855): 25 checks pass on the first run; identical under two hash seeds. Each side is built from its own stage's code.
+  - **D5's side.** The word algebra, rerun, gives the committed dropped terms. The dropped weight splits into an exchange factor and a radiative factor; the kept weight does not (control). The exchange factor is −4πα/k₁², minus the kernel of (α/2)W, the instantaneous orbit-orbit (Breit) term. The radiative factor is D4's prefactor (2α/π)I_ε.
+  - **The operators agree pointwise** (d = 3; generic V, W and test function): D4's [δj_a, [V, p_a]] for each electron equals D5's operator, −(α/2)W^{nm}∂₁ⁿ∂₂ᵐV. Control: the p⁴ part of the current differs.
+  - **The kernels agree in symbolic d.** One recipe, fixed by reproducing D5's committed H_M2 at d = 2.7 and 3.3, gives the dropped term's prefactor 64π³(1 − d)/d. D4's E_L2^C gives the same. Control: operator ratio 1 in place of 1/2 doubles it.
+  - **So the two are one operator,** αW^{ij}∂ⁱ∂ʲ[α/r]_ε, with one radiative integrand. They differ only in the radiative photon's region: k > Λ in E_L, all k₂ in E_M, where it is scaleless in d, so D5 could drop it without a double count.
+  - **Beside committed values:** D4's pipeline run with D5's prefactor gives D4's committed E_L2^C, finite part included. At d = 3 with the photon mass, the identity gives the committed dropped term at photon mass, −(4/3)[ln(2K/μ) − 1] (πα³q), exactly.
+  - **What it settles:** 43h's match is now an identity. 43d's reading narrows to the region statement: the effective-theory term it names is identified in code. No value or verdict changes.
+  - **Mistakes:** none found (NOTES 44e).
+  - **Next** (NOTES 44g): the owner's decision on E₂. Without it: χ at photon mass from its own amplitude (several runs, starting with a design step); the off-shell vertex check. None changes a verdict.
+  - Tests: `tests/test_w5_d10_em_identity.py`, 4 fast tests (about 17 s): the committed values; a second route from the raw definitions, with a control; I_C at d = 3 by direct quadrature; a rerun that reproduces both files. All 4 pass. The fast set: see the journal entry.
+  - Spend before this run: W5's runs 1 to 34, $340.46 (`runs/log.jsonl`); W5's cap is $3,000.
 
 ### W5c — Blind check of W5 `checker`
 - Status: todo

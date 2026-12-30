@@ -8974,3 +8974,37 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without that decision, the second scheme's checks are done except χ at photon mass from its own amplitude (several runs; a method check that changes no verdict). The owner may prefer to pause W5 until the decision.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-30 14:11 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 35)
+- Did:
+  - CI's last completed run on main passed (at 0cb85d8), so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Took the one item on run 34's list that fits a single run: the "operator identity" behind run 34's last match.
+  - Background: our derivation splits the electron's self-energy by the energy of the photon it emits and reabsorbs: low (E_L), middle (E_M) and high. Stage D5 dropped one term of E_M, because in d dimensions it is zero. In the second scheme (a photon mass) it is not zero.
+  - Run 34 showed that one number of that term matches a low-energy term, E_L2^C. So the dropped term looked like the same piece of physics, seen where the two energy regions overlap. Only one coefficient had been compared.
+  - This run tested whether the two are literally the same operator. Each side was built from its own stage's code. I pushed the script before its output.
+- Found:
+  - **They are the same operator, with the same photon integrand, in any number of dimensions.** The dropped term is E_L2^C: the electron's current corrected by its magnetic (Breit) interaction with the other electron.
+  - The two differ only in which photon energies they cover. E_L keeps the term at high photon energies only. Over all energies, as D5 had it, the integral has no scale and is zero in d dimensions. So D5 was right to drop it, and nothing is counted twice.
+  - Every factor agrees:
+    - the exchanged photon's factor is exactly the Breit interaction;
+    - the emitted photon's factor is exactly E_L's prefactor;
+    - the two operators agree pointwise;
+    - the full prefactors agree for every d.
+  - Two checks against stored results pass. D4's whole E_L2^C, finite part included, follows from D5's side. In the second scheme the identity gives run 34's stored value exactly.
+  - This narrows a step run 34 called a reading. What is left of that reading is a statement about which photon momenta dominate.
+  - 25 built-in checks pass on the first run, the same under two hash seeds. The controls fail, as they must.
+  - No value changed. The per-term table's counts are unchanged: 13 agree, 2 in between, 8 more than 3U apart (each with an earlier explanation), 4 waiting for E₂.
+  - New claim P-249 (derived). Internal: no printed value used. Not blind: I knew run 34's match. Not checked by the blind checker W5c or an expert.
+  - **Mistakes:** none found.
+  - **Tests:**
+    - The fast set, in three parallel parts on 9afc855 (the rule and its output), in a separate copy of the repository, 13:58 to 14:10 UTC: 2,741 passed, 34 skipped, none failed. I did not download the arXiv sources, so the tests of cited source lines skipped.
+    - The new file `tests/test_w5_d10_em_identity.py` in full: 4 passed (17 s). It is the only code added after 9afc855.
+    - The tests that read the claims and the task list passed on the final text.
+  - **Spend** before this run: W5's runs 1 to 34, $340.46. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 34: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Without that decision, only method checks are left, and each takes several runs: χ at photon mass from its own amplitude (the first run would be a design step), and the off-shell vertex check. Neither changes a verdict. The owner may prefer to pause W5 until the decision.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

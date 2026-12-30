@@ -2899,3 +2899,73 @@ Written after 43a–43g were first drafted, to answer 43d's open question.
 - **What this corrects.** Run 33's first reading (42b) had two parts: the term comes only from the two orderings with the seagull in the middle, and it is H_L2's current correction, already in E_L's tail. 42h showed the first part wrong and dropped the second with it. The second does not follow from the first: which orderings a term comes from does not decide which region it belongs to. By its coefficient, the second part holds. 42b, 42e, 42g item 3, the task entry's run 33 bullet and P-247's last sentence now say so.
 - **Limits.** Only the coefficient and the form of the soft integral are compared. The operator identity between D5's dropped term and E_L2^C's kernel is not shown in code, and E_L2^C's finite part is not used.
 - Not blind: I had worked out the match in my reasoning before writing the script.
+
+## 44. Run 35 (2026-12-30, GitHub Actions run 52762769215; Claude Opus 5.5, max effort)
+
+### 44a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 3af44a9 | Rule D10 part 5, step 5b part 2b″ (`d10_r2_em_identity.py`): the operator identity between D5's dropped term and D4's E_L2^C; pushed before any output |
+| 9afc855 | The rule applied once: `d10_r2_em_identity.json` and `_output.txt` |
+| 3e6a5fd | Tests, `tests/test_w5_d10_em_identity.py` |
+| (next) | This record, claim P-249, the task entry, the journal entry |
+
+Exact (SymPy), with one numerical comparison against D5's committed result and one quadrature in the tests. Internal: no printed value is read. E₂ was not touched; the owner's decision (21g) is still pending.
+
+Why this step: 43g item 1 waits for the owner. Item 2 names two things. χ at photon mass from its own amplitude takes several runs. The other, the operator identity behind 43h's match, fits one run, so I took it. 43h had matched one number only: the dropped term's ln(2K/μ) coefficient (−4/3, from D5) against c₀/3 of D4's E_L2^C.
+
+### 44b. Step 5b part 2b″: the identity (`d10_r2_em_identity_output.txt`, 9 s)
+
+- **D5's side, from D5's code.**
+  - The word algebra, rerun on the six orderings, gives exactly the committed dropped terms (42h). The one k₂⁻² term is A S X B with −4/k₁. Its operator is half of D5's B3 operator (∂₁ⁿ∂₂ᵐV)e^{ik₁·r} (42h's checks 2a–2c).
+  - Per unit of the B3 operator, the dropped weight −2/(k₁k₂²) splits into an exchange factor −2/k₁ and a radiative factor 1/k₂². The kept weight −2/(k₁²(k₁ + k₂)) does not split (control).
+  - With D5's measure [e²/(2k₁)][e²/(2k₂)], the exchange factor is −4πα/k₁². That is −1 times the kernel of (α/2)W^{nm}, with δ⊥(k₁): the instantaneous orbit-orbit (Breit) term of H^(4). The radiative factor e²/(2k₂)·k₂⁻²·(d − 1)/d integrates to D4's prefactor c_L2(α/π)I_ε, with c_L2 = 2 from D4's code and I_ε's normalization checked against D4's closed form.
+- **The operators, pointwise** (d = 3; generic V(r₁, r₂), generic symmetric W, generic test function). D4's E_L2^C has, for each electron a, [δj_aᵐ, [V, p_aᵐ]] with δj₂ = −(α/2)W^{mi}p₁ⁱ and δj₁ = −(α/2)W^{ij}p₂ʲ. Both equal D5's operator after the k₁ integral, −(α/2)W^{nm}∂₁ⁿ∂₂ᵐV. Control: the p⁴ part of the current, −(1/2)p₂ᵐp₂², gives a different operator.
+- **Momentum space, symbolic d.**
+  - D4's I_C numerator l² − (k·l)²/k² equals D5's B5 numerator δ⊥^{mn}(k)qᵐqⁿ (explicit vectors, d = 3, 4, 5).
+  - One recipe (measure, (1↔2), d − 1 over d, the transform 4πα) applied to the kept weight gives D5's committed exact H_M2. I compared at d = 2.7 and 3.3, to 25 digits. This fixes the recipe's signs and factors on D5's own result.
+  - Applied to the dropped weight, the recipe gives P_D = 64π³(1 − d)/d per α³[∫d^dk/((2π)^d k³)]I_C(q).
+  - D4's E_L2^C, c_L2(α/π)I_ε × (−32π²α²)I_C, gives P_C = 64π³(1 − d)/d. The −32π² is read from D4's own coordinate route and also comes out as −2(4π)² from the two kernels.
+  - **P_D = P_C in symbolic d.** Control: operator ratio 1 in place of 1/2 gives twice P_C.
+- **So D5's dropped term and D4's E_L2^C are one operator,** αW^{ij}∂ⁱ∂ʲ[α/r]_ε for both electrons together, with one radiative integrand. They differ only in the radiative photon's region: k > Λ in E_L, all k₂ in E_M. In d dimensions the all-k₂ integral has no scale and is zero, which is why D5 could drop the term without counting it twice.
+- **Consequences, beside committed values:**
+  - With D4's region, D4's own pipeline run with P_D gives the committed E_L2^C exactly: finite part (4/3) ln q − (4/3) ln 2 − 4/9 and ln Λ_ε part −2/3, in πα³q. Since P_D = P_C, only a slip could make this fail. What it adds is that the identity holds through O(ε), so E_L2^C's finite part belongs to the same operator.
+  - In R2 (d = 3, transverse modes, photon mass μ, cutoff K), the radiative integral ∫d³k/((2π)³ω³) = [ln(2K/μ) − 1]/(2π²), with P_D(3) and D4's I_C(3) = q/16, gives −(4/3)[ln(2K/μ) − 1]. That equals exactly the committed `dropped_term_at_photon_mass` (43b), which came from D5's side. Control: ratio 1 doubles it.
+- 25 built-in checks pass on the first run. The output is identical under two hash seeds.
+
+### 44c. What this settles
+
+- 43h's match is now an identity, not a match of one coefficient. The dropped term at photon mass is E_L2^C's operator times R2's radiative integral, and E_L2^C with D4's region is the same operator times D4's tail integral.
+- This narrows 43d's reading. That reading takes the μ-free LS part at μ ≪ q to be "the effective theory's soft term, with the exchange photon integrated out". The term it needs is now identified in code: the dropped term is E_L2^C, a term of the theory with the instantaneous orbit-orbit interaction. Run 34 checked the 1/6 rule's kernel for that instantaneous form (43b, item 1, last sub-item). What remains a reading is the region statement: where k₂ ~ μ ≪ k₁, the exchange photon is instantaneous.
+- No value changes, and no verdict of the per-term table changes. The four rows that wait for E₂ still wait.
+- Not blind: I knew 43h's match and had worked out the prefactors in my reasoning before writing the script. The script, pushed before its output, is the record.
+
+### 44d. Limits
+
+- The LS modes are not redone: part 2b's 1/6 rule is used as committed.
+- The other terms D5 dropped are still counted only by powers (42h).
+- I did not show that no other low-energy piece overlaps E_M. The only evidence is 42h's power counting: D5's other dropped terms give powers of K and no logarithm.
+- The pointwise check is at d = 3. The d-dependence enters through the momentum-space kernels, which are compared in symbolic d.
+
+### 44e. Mistakes and corrections in run 35
+
+None found. All checks passed on the first run, and no earlier text was found wrong.
+
+### 44f. Status of the claims
+
+New claim P-249 (step 5b part 2b″), at `derived`. Not checked by W5c or an expert. P-248 stands as written; its "not shown in code: the operator identity" is supplied by P-249.
+
+Tests: `tests/test_w5_d10_em_identity.py`, 4 fast tests (about 17 s):
+- the committed values and checks, against d4_l2c.json and d10_r2_em_ls.json;
+- a second route from the raw definitions (both prefactors and R2's value), with a control (I_C(3) = 1/8 fails);
+- I_C at d = 3 by direct quadrature, 1/16, independent of D4's Feynman parameters;
+- a rerun that reproduces both files.
+
+All 4 pass. No test rewrites a committed file.
+
+### 44g. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. D10 part 5 is done as far as R2 can test, and 43h's limit is closed. Left: χ at photon mass from its own amplitude, the one-loop low-energy scattering off a Coulomb field (41f item 3). It would test χ_R2 = −(2/3) ln(μ/m) − 1/6, and with it word A's gap (37b). It takes several runs. The first would be a design step, like run 26's (35), from PYP21r's δH₃ (lines 324–340) and JCP05's definition of χ.
+3. As before: the off-shell vertex check (40d item 2); the A² vertex of E₂ once the owner has decided; sharper 2³P inputs after a method step. None changes a verdict.
