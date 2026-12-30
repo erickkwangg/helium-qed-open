@@ -1,6 +1,8 @@
 """Tests of W5 run 17, stage D7 part 3: E_SE's first-order sum from our own pieces, the cancellation of 1/eps
 and d -> 3 (helium/w5/d7_sum.py), and its comparison with PYP21r's eq:setot:1 and eq:setot:2
-(helium/w5/compare_d7c.py)."""
+(helium/w5/compare_d7c.py); and stage D7 part 4: the one-electron limit and the normalized difference
+n^3 E(nS) - E(1S) (helium/w5/d7_hydrogen_diff.py), compared with PYP21r (compare_d7d.py) and with A61 from
+CODATA22 and YPP19 (compare_d7e.py)."""
 
 import json
 import os
@@ -17,6 +19,7 @@ W5 = ROOT / "helium" / "w5"
 sys.path.insert(0, str(W5))
 
 import compare_d7c  # noqa: E402
+import compare_d7d  # noqa: E402
 
 R = sp.Rational
 INPUTS = ["d3_second_order.json", "d3_x3.json", "d4_l3.json", "d5_middle_energy.json", "d5_m1_exact.json",
@@ -143,6 +146,81 @@ def test_comparison_detects_a_changed_coefficient(tmp_path):
     assert "DIFFERENT E_SE^B q^2, constant" in out.stdout
 
 
+PART4_INPUTS = ["d7_sum.json", "d7_hydrogen_shr.json", "d7_hydrogen_ops.json", "d3_x3.json"]
+
+
+def _workdir4(tmp_path):
+    work = tmp_path / "w5"
+    work.mkdir()
+    for name in ["d7_hydrogen_diff.py"] + PART4_INPUTS:
+        shutil.copy(W5 / name, work / name)
+    return work
+
+
+def test_part4_stored_output_passes_its_checks():
+    ours = json.loads((W5 / "d7_hydrogen_diff.json").read_text())
+    assert ours["all_checks_pass"]
+    assert len(ours["checks"]) == 16
+    assert sorted(ours["normalized_difference"]) == ["2s", "3s", "4s", "5s"]
+
+
+def test_part4_script_reproduces_stored_output(tmp_path):
+    work = _workdir4(tmp_path)
+    out = _run(work, "d7_hydrogen_diff.py")
+    assert out.returncode == 0, out.stdout + out.stderr
+    assert json.loads((work / "d7_hydrogen_diff.json").read_text()) == json.loads((W5 / "d7_hydrogen_diff.json").read_text())
+    assert out.stdout == (W5 / "d7_hydrogen_diff_output.txt").read_text()
+
+
+def test_part4_detects_a_ln_Z_that_does_not_cancel(tmp_path):
+    """Negative control: a 2s value of <Z^2/r^4> with a wrong ln Z coefficient leaves ln Z in the difference."""
+    work = _workdir4(tmp_path)
+    d = json.loads((work / "d7_hydrogen_ops.json").read_text())
+    assert d["states"]["2s"]["Z^2/r^4"] == "Z**6*log(Z) - 3*Z**6/8"
+    d["states"]["2s"]["Z^2/r^4"] = "2*Z**6*log(Z) - 3*Z**6/8"
+    (work / "d7_hydrogen_ops.json").write_text(json.dumps(d))
+    out = _run(work, "d7_hydrogen_diff.py")
+    assert out.returncode != 0
+    assert "[FAIL] n = 2: ln Z cancels" in out.stdout
+
+
+def test_part4_comparisons_output():
+    d = json.loads((W5 / "compare_d7d.json").read_text())
+    assert d["n_equal"] == d["n_rows"] == 23
+    assert d["source_check_missing"] == []
+    e = json.loads((W5 / "compare_d7e.json").read_text())
+    assert e["n_equal"] == e["n_rows"] == 8
+
+
+def test_part4_A61_comparison_reproduced(tmp_path):
+    """compare_d7e.py, re-run in a copy of the layout on the committed output, gives its committed result; with
+    a changed L part it fails."""
+    work = tmp_path / "helium" / "w5"
+    work.mkdir(parents=True)
+    shutil.copy(W5 / "compare_d7e.py", work / "compare_d7e.py")
+    shutil.copy(W5 / "d7_hydrogen_diff.json", work / "d7_hydrogen_diff.json")
+    c8dir = tmp_path / "helium" / "checks" / "c8"
+    c8dir.mkdir(parents=True)
+    shutil.copy(ROOT / "helium" / "checks" / "c8" / "c8_hydrogenic.py", c8dir / "c8_hydrogenic.py")
+    out = subprocess.run([sys.executable, str(work / "compare_d7e.py")], capture_output=True, text=True, cwd=tmp_path)
+    assert out.returncode == 0, out.stdout + out.stderr
+    assert json.loads((work / "compare_d7e.json").read_text()) == json.loads((W5 / "compare_d7e.json").read_text())
+    assert out.stdout == (W5 / "compare_d7e_output.txt").read_text()
+    d = json.loads((W5 / "d7_hydrogen_diff.json").read_text())
+    d["normalized_difference"]["3s"]["L"] = "983/405 - 2*log(2)"
+    (work / "d7_hydrogen_diff.json").write_text(json.dumps(d))
+    out = subprocess.run([sys.executable, str(work / "compare_d7e.py")], capture_output=True, text=True, cwd=tmp_path)
+    assert out.returncode != 0
+    assert "DIFFERENT n = 3" in out.stdout
+
+
+def test_part4_printed_difference_formula():
+    """The transcription of eq. hydrogen:diff gives 0 at n = 1, as a normalized difference must."""
+    c, l_ = compare_d7d.printed_diff(1)
+    assert sp.simplify(c) == 0 and sp.simplify(l_) == 0
+
+
 @pytest.mark.skipif(not os.environ.get("W5_SOURCES"), reason="W5_SOURCES (the LaTeX sources) not set")
 def test_cited_source_lines():
     assert compare_d7c.check_sources(os.environ["W5_SOURCES"]) == []
+    assert compare_d7d.check_sources(os.environ["W5_SOURCES"]) == []
