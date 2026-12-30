@@ -3737,6 +3737,7 @@ None reached a committed value.
 - I first drafted the rule to take "nuclear" for both rows, reading the trial steps as "full converges worse than plain". That reading was too quick (53c). Changed before the push.
 - A pull before the second push failed because an edited test file was not staged; I stashed it, pulled, pushed and restored it. Nothing was lost.
 - The rule's docstring lists the scratch trials at Ω = 4 and 5 as what was known, but not the first one at Ω = 3 (order 6), whose rows I also saw. 53c records them; the pushed rule is left unchanged.
+- The record's commit subject (364a4e1) names the two rows' u and the comparison's outcome, against 10d's advice to keep result numbers out of commit subjects, which W5c sees. A pushed subject cannot be changed without a force-push, so it stays; W5c's brief should say that W5's commit subjects are not blind.
 
 ### 53i. Status of the claims
 
