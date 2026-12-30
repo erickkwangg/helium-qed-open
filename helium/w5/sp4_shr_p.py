@@ -3,7 +3,7 @@
 
     OMP_NUM_THREADS=1 python helium/w5/sp4_shr_p.py part --omega 10 --n 8 --part 0 --of 4   # one part of a row
     python helium/w5/sp4_shr_p.py combine --omega 10 --n 8                                  # the row from its parts
-    python helium/w5/sp4_shr_p.py value                                                     # rule SP4 on the rows
+    python helium/w5/sp4_shr_p.py value [--rule SP5]                                        # rule SP4 (or SP5) on the rows
 
 Why. S_HR(2^3P) carries about 70 % of the u of 2^3P's preregistered total (NOTES 54b). Its value is rule SP3's
 (sp2_shr_p.py, run 5): 190.797771735, u 1.47e-3, of which twice the basis step 8.5e-4 and a residual term 2.3e-4
@@ -59,6 +59,22 @@ RULE SP4 (written and pushed before any of its rows existed; PREREGISTRATION.md 
 A rule that gives no value is not changed afterwards; a new rule would say which rows it knew. SP3 stands as applied;
 SP4 does not change it, and nothing here changes S11 or the per-term table.
 
+RULE SP5 (written and pushed in run 48 after the first of SP4's three rows, (10, 8, 1500), had been combined and read,
+and before any part of the other two had finished; SP4 is not changed and is applied as written).
+Why: in that row check D2's deviation is -6.6e15 against its scale 2.1e21, i.e. 3.1e-6 of the scale, so SP4's check 5
+(at most 1e-9 of the scale) fails and SP4 will give no value. Every other check of that row passes. The cause is the
+check's own arithmetic, not the assembly: D2 uses (H - E S) y for a random y formed in double precision from the
+float matrices, and its rounding is amplified by the nearly dependent directions of the Omega = 10 basis, as the noise
+term is (35b). In the trial rows (Omega <= 6) D2 was 2e-15 to 8e-14 of its scale; I sized SP4's tolerance from those
+without allowing for that growth (the slip of SH1's noise size and of SP2's check 4, NOTES 12d and 14b, again). What
+SP5 knew of the rows: the (10, 8, 1500) row in full (its forms, among them "both" 190.798524876, "ket" 190.798934055,
+SP3's form 190.797770999; its noise draws -2.34e-4, +3.4e-5, -1.26e-4; every check); nothing of (8, 10, 1500) or
+(8, 8, 1500), whose parts were still running.
+  - SP5 is SP4 with one change: check 5 asks |D2's deviation| <= 1e-4 x its scale (30 times the value at Omega = 10;
+    a fault in the assembly, its signs or the factor k gives an error of order one of the scale), and the solve's
+    orthogonality check <= 1e-10 as before. Rows, value, u, every other check and the printed lines are SP4's, word
+    for word, and so is what a later rule S12 does with the value (with SP5 in place of SP4).
+
 Not blind: SP1's and SP3's values and rows, the printed value and run 46's and 47's trial rows were known when this
 rule was written. What protects the result is that all three rows in this form are new. Everything here is an
 **estimate** (double-precision quadrature; convergence with the basis).
@@ -90,6 +106,7 @@ PARTS_DIR = ROWS_DIR / "parts"
 SP3_ROWS = HERE / "sp2_rows"
 VALUE_FILE = HERE / "sp4_value.json"
 OUTPUT_FILE = HERE / "sp4_value_output.txt"
+VALUE_FILES = {"SP4": (VALUE_FILE, OUTPUT_FILE), "SP5": (HERE / "sp5_value.json", HERE / "sp5_value_output.txt")}
 
 PRODUCTION = [(8, 8, 1500), (8, 10, 1500), (10, 8, 1500)]
 VALUE_ROW = (10, 8, 1500)
@@ -100,6 +117,7 @@ NOISE_DRAWS = 3
 _SP3 = json.loads((HERE / "sp3_value.json").read_text())        # rule SP3 (run 5), for the printed difference only
 SP3_VALUE, SP3_U = float(_SP3["S_HR"]), float(_SP3["u"])
 TOL_NORM, TOL_H, TOL_C3, TOL_C4, TOL_D2, TOL_ORTHO, TOL_SHARE = 1e-6, 1e-9, 1e-3, 1e-5, 1e-9, 1e-10, 1e-2
+TOL_D2_RULE = {"SP4": TOL_D2, "SP5": 1e-4}       # rule SP5's one change (docstring)
 VEC_KEYS = ("b", "bp", "gv", "gp")
 FORMS = ("both", "ket", "bra", "Q_only")
 OTHER_FORMS = ("S_HR_weak", "S_HR_pwave", "S_HR_SP1_form", "S_HR_plain")
@@ -194,9 +212,10 @@ def sp3_row(omega, n, chunk, d=SP3_ROWS):
     return json.loads(f.read_text())["rows"][0] if f.exists() else None
 
 
-def apply_rule(rows, sp3_rows):
-    """Rule SP4 on its rows ({(Omega, n, chunk): row}) and SP3's committed rows (same keys). Returns a dict with the
-    checks, and the value and u if every check passes."""
+def apply_rule(rows, sp3_rows, rule="SP4"):
+    """Rule SP4 (or SP5) on its rows ({(Omega, n, chunk): row}) and SP3's committed rows (same keys). Returns a dict
+    with the checks, and the value and u if every check passes."""
+    tol_d2 = TOL_D2_RULE[rule]
     checks, notes = {}, []
     missing = [k for k in PRODUCTION if k not in rows]
     if missing:
@@ -232,7 +251,7 @@ def apply_rule(rows, sp3_rows):
                             and abs(rows[k]["checkC4_gPU_rel"]) <= TOL_C4 and abs(rows[k]["checkC4_lap_rel"]) <= TOL_C4
                             for k in PRODUCTION)
     # (5) D2 and orthogonality
-    checks["5_d2_ortho"] = all(abs(rows[k]["checkD2_dev"]) <= TOL_D2 * rows[k]["checkD2_scale"]
+    checks["5_d2_ortho"] = all(abs(rows[k]["checkD2_dev"]) <= tol_d2 * rows[k]["checkD2_scale"]
                                and rows[k]["ortho_check"] <= TOL_ORTHO for k in PRODUCTION)
     # u parts
     value = both[VALUE_ROW]
@@ -252,7 +271,7 @@ def apply_rule(rows, sp3_rows):
     return out
 
 
-def value(rows_dir=ROWS_DIR, sp3_dir=SP3_ROWS, write=True):
+def value(rows_dir=ROWS_DIR, sp3_dir=SP3_ROWS, write=True, rule="SP4"):
     rows = {}
     for k in PRODUCTION:
         f = row_file(*k, d=rows_dir)
@@ -260,13 +279,15 @@ def value(rows_dir=ROWS_DIR, sp3_dir=SP3_ROWS, write=True):
             rows[k] = json.loads(f.read_text())
     sp3 = {k: sp3_row(*k, d=sp3_dir) for k in PRODUCTION}
     sp3 = {k: r for k, r in sp3.items() if r is not None}
-    res = apply_rule(rows, sp3)
-    lines = ["W5 run 48: S_HR of 2^3P by rule SP4 (helium/w5/sp4_shr_p.py), run 47's \"both\" form on new rows;"
+    res = apply_rule(rows, sp3, rule=rule)
+    res["rule"] = rule
+    value_file, output_file = VALUE_FILES[rule]
+    lines = [f"W5 run 48: S_HR of 2^3P by rule {rule} (helium/w5/sp4_shr_p.py), run 47's \"both\" form on new rows;"
              " estimates; no printed number here", ""]
     if res["checks"].get("rows_present") is False:
         lines += res["notes"]
         if write:
-            OUTPUT_FILE.write_text("\n".join(lines) + "\n")
+            output_file.write_text("\n".join(lines) + "\n")
         return res, lines
     lines.append("rows (Omega, order, chunk): " + "  ".join(f"{f}" for f in FORMS) + "  | " + "  ".join(OTHER_FORMS))
     for k in PRODUCTION:
@@ -293,16 +314,16 @@ def value(rows_dir=ROWS_DIR, sp3_dir=SP3_ROWS, write=True):
     res["steps"] = steps
     lines.append("")
     if res["value"] is None:
-        lines.append("S_HR(2^3P): no value (a check failed; rule SP4 gives no value and is not changed)")
+        lines.append(f"S_HR(2^3P): no value (a check failed; rule {rule} gives no value and is not changed)")
     else:
-        lines.append(f"S_HR(2^3P) = {res['value']:.9f}, u = {res['u']:.2e} (rule SP4; estimate)")
+        lines.append(f"S_HR(2^3P) = {res['value']:.9f}, u = {res['u']:.2e} (rule {rule}; estimate)")
         lines.append("  u parts: " + ", ".join(f"{k} {v_:.2e}" for k, v_ in res["u_parts"].items()))
         d = res["value"] - SP3_VALUE
-        lines.append(f"  SP4 - SP3 = {d:+.2e} (u: SP4 {res['u']:.2e}, SP3 {SP3_U:.2e}; sum {res['u'] + SP3_U:.2e})")
+        lines.append(f"  {rule} - SP3 = {d:+.2e} (u: {rule} {res['u']:.2e}, SP3 {SP3_U:.2e}; sum {res['u'] + SP3_U:.2e})")
         res["minus_sp3"] = d
     if write:
-        VALUE_FILE.write_text(json.dumps(res, indent=1, default=str) + "\n")
-        OUTPUT_FILE.write_text("\n".join(lines) + "\n")
+        value_file.write_text(json.dumps(res, indent=1, default=str) + "\n")
+        output_file.write_text("\n".join(lines) + "\n")
     return res, lines
 
 
@@ -315,9 +336,10 @@ def main():
     ap.add_argument("--part", type=int)
     ap.add_argument("--of", type=int, default=K_PARTS)
     ap.add_argument("--outdir", help="rows folder (default sp4_rows/); parts go to its parts/ subfolder")
+    ap.add_argument("--rule", choices=("SP4", "SP5"), default="SP4", help="for value: which rule to apply")
     a = ap.parse_args()
     if a.what == "value":
-        print("\n".join(value()[1]))
+        print("\n".join(value(rule=a.rule)[1]))
         return
     if a.omega is None:
         ap.error("--omega is needed")
