@@ -1,0 +1,80 @@
+{
+ "stage": "W5 D7 part 6: E_SE^B in coordinate space (triplet states)",
+ "units": "atomic units, alpha^7 m pulled out; r = r1 - r2, p = (p1 - p2)/2, P = p1 + p2; L = 2 ln(alpha^-2) - 2 ln 2; lnalpha = ln(alpha); gamma_E = Euler's constant; h2 = E_2's coefficient (H_2 = pi alpha^3 h2 q, not used); chi0 from d7_matching.json; 1/r^4 and ln r/r^4 as PYP21r's subtracted distributions (app:Fourier), valid on triplet states",
+ "chi0_used": "1/6",
+ "operators": {
+  "p delta^3(r) p": "-98*L/45 + 196*lnlambda/45 - 2108/675",
+  "P^i P^j (delta^ij r^2 - 3 r^i r^j)/r^5": "-1/(60*pi)",
+  "p^i (delta^ij r^2 - 3 r^i r^j)/r^5 p^j": "1/(15*pi)",
+  "1/r^4": "4*L/(3*pi) - 4*gamma_E/(3*pi) - h2/pi + 4*lnalpha/(3*pi) - 8*lnlambda/(3*pi) + 767/(180*pi)",
+  "ln r/r^4": "-4/(3*pi)"
+ },
+ "checks": [
+  {
+   "check": "(P1 - P2)^2 = q^2 + 4 p.p'",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "P1.P2 = (P^2 - q^2 - 4 p.p')/4",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "(P1.q)(P2.q)/q^2 = (P^i P^j/4 - p'^i p^j) T^ij/q^2 - q^2/4 + P^2/12 - p.p'/3",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "negative control: with P^2/4 in place of P^2/12 it fails",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "T^ij/q^2 -> (delta^ij r^2 - 3 r^i r^j)/(4 pi r^5): -d_i d_j (1/(4 pi r)) away from r = 0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "power formula c(nu) at nu = -1 gives 4 pi (1/r -> 4 pi/q^2) and at nu = -2 gives 2 pi^2 (1/r^2 -> 2 pi^2/q)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "exact: 1/r^4 -> c(-4) q = -pi^2 q",
+   "pass": true,
+   "detail": "-pi**2"
+  },
+  {
+   "check": "exact: ln r/r^4 -> (c'(-4) - c(-4) ln q) q = pi^2 (-3/2 + gamma + ln q) q",
+   "pass": true,
+   "detail": "pi**2*(-3/2 + EulerGamma)"
+  },
+  {
+   "check": "numerical (estimate): app:Fourier's subtracted 1/r^4 integral at q = 1.7 -> -pi^2 q, error falls with a",
+   "pass": true,
+   "detail": "{'1.0e-6': '6.05e-6', '1.0e-8': '6.05e-8'}"
+  },
+  {
+   "check": "numerical (estimate): app:Fourier's subtracted ln r/r^4 integral at q = 1.7 -> pi^2 (-3/2 + gamma + ln q) q, error falls with a",
+   "pass": true,
+   "detail": "{'1.0e-6': '8.97e-5', '1.0e-8': '1.18e-6'}"
+  },
+  {
+   "check": "h2 (E_2) enters only the 1/r^4 coefficient, as -h2/pi",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "chi0 enters only through the q block",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "ln(lambda) enters only through lnLambda_eps in every coordinate coefficient",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "all_checks_pass": true
+}

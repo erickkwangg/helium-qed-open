@@ -1,0 +1,21 @@
+W5 stage D7 part 6: E_SE^B in coordinate space (triplet states)
+  [pass] (P1 - P2)^2 = q^2 + 4 p.p'
+  [pass] P1.P2 = (P^2 - q^2 - 4 p.p')/4
+  [pass] (P1.q)(P2.q)/q^2 = (P^i P^j/4 - p'^i p^j) T^ij/q^2 - q^2/4 + P^2/12 - p.p'/3
+  [pass] negative control: with P^2/4 in place of P^2/12 it fails
+  [pass] T^ij/q^2 -> (delta^ij r^2 - 3 r^i r^j)/(4 pi r^5): -d_i d_j (1/(4 pi r)) away from r = 0
+  [pass] power formula c(nu) at nu = -1 gives 4 pi (1/r -> 4 pi/q^2) and at nu = -2 gives 2 pi^2 (1/r^2 -> 2 pi^2/q)
+  [pass] exact: 1/r^4 -> c(-4) q = -pi^2 q: -pi**2
+  [pass] exact: ln r/r^4 -> (c'(-4) - c(-4) ln q) q = pi^2 (-3/2 + gamma + ln q) q: pi**2*(-3/2 + EulerGamma)
+  [pass] numerical (estimate): app:Fourier's subtracted 1/r^4 integral at q = 1.7 -> -pi^2 q, error falls with a: {'1.0e-6': '6.05e-6', '1.0e-8': '6.05e-8'}
+  [pass] numerical (estimate): app:Fourier's subtracted ln r/r^4 integral at q = 1.7 -> pi^2 (-3/2 + gamma + ln q) q, error falls with a: {'1.0e-6': '8.97e-5', '1.0e-8': '1.18e-6'}
+  [pass] h2 (E_2) enters only the 1/r^4 coefficient, as -h2/pi
+  [pass] chi0 enters only through the q block
+  [pass] ln(lambda) enters only through lnLambda_eps in every coordinate coefficient
+E_SE^B in coordinate space (atomic units, alpha^7 m pulled out; triplet states):
+    p delta^3(r) p: -98*L/45 + 196*lnlambda/45 - 2108/675
+    P^i P^j (delta^ij r^2 - 3 r^i r^j)/r^5: -1/(60*pi)
+    p^i (delta^ij r^2 - 3 r^i r^j)/r^5 p^j: 1/(15*pi)
+    1/r^4: 4*L/(3*pi) - 4*gamma_E/(3*pi) - h2/pi + 4*lnalpha/(3*pi) - 8*lnlambda/(3*pi) + 767/(180*pi)
+    ln r/r^4: -4/(3*pi)
+13 of 13 checks pass
