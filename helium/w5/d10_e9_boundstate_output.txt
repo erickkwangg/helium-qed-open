@@ -1,0 +1,104 @@
+W5 stage D10 part 4: E_9's photon energy in a bound state (the gauge switch of SE8)
+
+1. The four prescriptions as Heisenberg forms of q0^2 V1 V2 (V1 = exp(i q.r1), V2 = exp(-i q.r2)):
+   (a) [H0,[H0,V1]] V2
+   (b) V1 [H0,[H0,V2]]
+   (c) -[H0,V1][H0,V2]
+   (d) ((a) + (b) + 2 (c))/4
+   differences from (c), as operators (Leibniz rule):
+   (a) - (c) = [H0, [H0,V1] V2]
+   (b) - (c) = [H0, V1 [H0,V2]]
+   (d) - (c) = (1/4)[H0, [H0, V1 V2]]
+   E_9, Coulomb - Feynman in the atom: F1p/|q|^2 [H0, [H0, V1 V2]] (diagram 1: (b) - (c); diagram 2: (a) - (c))
+   in an eigenstate of H0: 0 for every form's difference from (c)
+
+2. On a generic function (H0 = (p1^2 + p2^2)/2 + W, W multiplicative):
+   [H0, A(x)] = exp(i q.x) [H0, V2]; [p1^2/2, A(x)] = 0
+   [H0,[H0,V2]] - [T,[T,V2]] = -i V2 q.grad_2 W
+   [H0, V1] = (1/2){q.p1, V1}
+   [H0, V1 [H0,V2]] = [H0,V1][H0,V2] + V1 [H0,[H0,V2]]
+   plane waves: {'a': 'omega1^2', 'b': 'omega2^2', 'c': 'omega1 omega2', 'd': '((omega1 + omega2)/2)^2'}, with
+     omega1 = kx**2/2 + kx*p1x + ky**2/2 + ky*p1y + kz**2/2 + kz*p1z
+     omega2 = -kx**2/2 + kx*p2x - ky**2/2 + ky*p2y - kz**2/2 + kz*p2z
+
+3. Part 2's stored off-shell differences (d10_e9_gauge.json), Coulomb - Feynman times |q|^2:
+   d = 3, (a): 2 F1p/|q|^2 x kernel of [H0, [H0,V1] V2]
+   d = 3, (b): 2 F1p/|q|^2 x kernel of [H0, V1 [H0,V2]]
+   d = 3, (d): 2 F1p/|q|^2 x kernel of (1/4)[H0, [H0, V1 V2]]
+   d = 4, (a): 2 F1p/|q|^2 x kernel of [H0, [H0,V1] V2]
+   d = 4, (b): 2 F1p/|q|^2 x kernel of [H0, V1 [H0,V2]]
+   d = 4, (d): 2 F1p/|q|^2 x kernel of (1/4)[H0, [H0, V1 V2]]
+   so each is a commutator with H0 in the atom, with zero expectation value in an eigenstate
+
+4. Exactly solvable model: W = (x1^2 + x2^2)/2 + (3/4)(x1 - x2)^2, V1 = exp(i q x1), V2 = exp(-i q x2):
+   psi_S (symmetric, E0 = 3/2):
+     <(c)> = <(a)> = <(b)> = <(d)>: -q**2*exp(-q**2/4)/4
+     free kernel <V1 [T,[T,V2]]>: 3*q**2*exp(-q**2/4)/4
+     free minus bound: q**2*exp(-q**2/4)
+   psi_A = (x1 - x2) psi_S (antisymmetric, E0 = 7/2):
+     <(c)> = <(a)> = <(b)> = <(d)>: q**2*(q**2 - 10)*exp(-q**2/4)/8
+     free kernel <V1 [T,[T,V2]]>: -q**2*(3*q**2 - 14)*exp(-q**2/4)/8
+     free minus bound: -q**2*(q**2 - 6)*exp(-q**2/4)/2
+   negative control, (1 + x1) psi_S (not an eigenstate):
+     <(b)> - <(c)>: -q*(q - 4*I)*exp(-q**2/4)/11
+
+Conclusion: in an eigenstate of the atomic H0, E_9's first-order energy is the same in Coulomb and
+Feynman gauge; the difference is F1p/|q|^2 times <[H0, [H0, V1 V2]]> = 0, so F1p's 1/eps pole
+multiplies zero. H_9 (d6_e9_e11.py) stands in both gauges for the atom, not only on the energy shell.
+
+54 checks, all pass.
+   [pass] <(a)> = <(c)> in an eigenstate of H0 (Heisenberg forms)
+   [pass] negative control: (a) - (c) is not zero as an operator
+   [pass] <(b)> = <(c)> in an eigenstate of H0 (Heisenberg forms)
+   [pass] negative control: (b) - (c) is not zero as an operator
+   [pass] <(d)> = <(c)> in an eigenstate of H0 (Heisenberg forms)
+   [pass] negative control: (d) - (c) is not zero as an operator
+   [pass] (a) - (c) = [H0, [H0,V1] V2] as an operator
+   [pass] (b) - (c) = [H0, V1 [H0,V2]] as an operator
+   [pass] (d) - (c) = (1/4)[H0, [H0, V1 V2]] as an operator
+   [pass] <[H0, Y]> = 0 for Y = [H0,V1] V2
+   [pass] <[H0, Y]> = 0 for Y = V1 [H0,V2]
+   [pass] <[H0, Y]> = 0 for Y = V1 V2
+   [pass] <[H0, Y]> = 0 for Y = V1 H0 V2 H0 V1
+   [pass] negative control: [H0, V1 V2] is not zero as an operator
+   [pass] E_9: Coulomb - Feynman in the atom = F1p/|q|^2 [H0, [H0, V1 V2]] (both diagrams)
+   [pass] E_9: its expectation value in an eigenstate is 0
+   [pass] [H0, A(x)] = exp(i q.x) [H0, V2] at a fixed point x
+   [pass] [p1^2/2, A(x)] = 0 at a fixed point x (only electron 2's motion moves its field there)
+   [pass] [H0,[H0,V2]] = [T,[T,V2]] - i V2 q.grad_2 W (the force on electron 2)
+   [pass] the force term on electron 2 is not zero for a generic W
+   [pass] [H0, V1] = (1/2){q.p1, V1} (the symmetrized convection current along q)
+   [pass] [H0, V1 [H0,V2]] = [H0,V1][H0,V2] + V1 [H0,[H0,V2]] on a generic function
+   [pass] ... where [p1^2/2, V1 [H0,V2]] = [H0,V1][H0,V2] (the motion of electron 1 along the field)
+   [pass] [H0, [H0,V1] V2] = [H0,[H0,V1]] V2 + [H0,V1][H0,V2] on a generic function
+   [pass] plane waves: (a) -> omega1^2
+   [pass] plane waves: (b) -> omega2^2
+   [pass] plane waves: (c) -> omega1 omega2
+   [pass] plane waves: (d) -> ((omega1 + omega2)/2)^2
+   [pass] plane waves: [H0, Y] = (omega1 - omega2) Y for Y = [H0,V1] V2 (the energy free scattering fails to conserve)
+   [pass] V2 commutes with [H0,[H0,V1]] for multiplicative W
+   [pass] part 2 defines (a) q0 = q01, (b) q0 = q02, (c) q0^2 = q01 q02, (d) the mean
+   [pass] part 2, d = 3: (c) is 0 identically
+   [pass] part 2, d = 3, (a): stored difference = 2 F1p x plane-wave kernel of a commutator with H0
+   [pass] part 2, d = 3, (b): stored difference = 2 F1p x plane-wave kernel of a commutator with H0
+   [pass] part 2, d = 3, (d): stored difference = 2 F1p x plane-wave kernel of a commutator with H0
+   [pass] part 2, d = 4: (c) is 0 identically
+   [pass] part 2, d = 4, (a): stored difference = 2 F1p x plane-wave kernel of a commutator with H0
+   [pass] part 2, d = 4, (b): stored difference = 2 F1p x plane-wave kernel of a commutator with H0
+   [pass] part 2, d = 4, (d): stored difference = 2 F1p x plane-wave kernel of a commutator with H0
+   [pass] omega1 = (p1 + q/2).q and omega2 = (p2 - q/2).q: part 2's P1.q and P2.q
+   [pass] model: psi_S (symmetric, E0 = 3/2) is an eigenstate
+   [pass] model, psi_S (symmetric, E0 = 3/2): <(a)> = <(c)> exactly, as functions of q
+   [pass] model, psi_S (symmetric, E0 = 3/2): <(b)> = <(c)> exactly, as functions of q
+   [pass] model, psi_S (symmetric, E0 = 3/2): <(d)> = <(c)> exactly, as functions of q
+   [pass] model, psi_S (symmetric, E0 = 3/2): <(c)> is not zero
+   [pass] model, psi_S (symmetric, E0 = 3/2): the free kernel <V1 [T,[T,V2]]> differs from <(c)> (the force term)
+   [pass] model: psi_A = (x1 - x2) psi_S (antisymmetric, E0 = 7/2) is an eigenstate
+   [pass] model, psi_A = (x1 - x2) psi_S (antisymmetric, E0 = 7/2): <(a)> = <(c)> exactly, as functions of q
+   [pass] model, psi_A = (x1 - x2) psi_S (antisymmetric, E0 = 7/2): <(b)> = <(c)> exactly, as functions of q
+   [pass] model, psi_A = (x1 - x2) psi_S (antisymmetric, E0 = 7/2): <(d)> = <(c)> exactly, as functions of q
+   [pass] model, psi_A = (x1 - x2) psi_S (antisymmetric, E0 = 7/2): <(c)> is not zero
+   [pass] model, psi_A = (x1 - x2) psi_S (antisymmetric, E0 = 7/2): the free kernel <V1 [T,[T,V2]]> differs from <(c)> (the force term)
+   [pass] model: (1 + x1) psi_S is not an eigenstate
+   [pass] negative control: in a non-eigenstate <(b)> differs from <(c)>
+

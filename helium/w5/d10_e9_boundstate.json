@@ -1,0 +1,279 @@
+{
+ "stage": "W5 D10 part 4: E_9's photon energy in a bound state (Coulomb vs Feynman gauge, off the shell)",
+ "algebra": {
+  "forms": {
+   "a": "[H0,[H0,V1]] V2",
+   "b": "V1 [H0,[H0,V2]]",
+   "c": "-[H0,V1][H0,V2]",
+   "d": "((a) + (b) + 2 (c))/4"
+  },
+  "differences_from_c": {
+   "a": "[H0, [H0,V1] V2]",
+   "b": "[H0, V1 [H0,V2]]",
+   "d": "(1/4)[H0, [H0, V1 V2]]"
+  },
+  "e9_coulomb_minus_feynman_in_the_atom": "F1p/|q|^2 [H0, [H0, V1 V2]] (diagram 1: (b) - (c); diagram 2: (a) - (c))",
+  "expectation_value_in_an_eigenstate": "0 for every form's difference from (c)"
+ },
+ "operators": {
+  "heisenberg_field_derivative": "[H0, A(x)] = exp(i q.x) [H0, V2]; [p1^2/2, A(x)] = 0",
+  "force_term_vertex2": "[H0,[H0,V2]] - [T,[T,V2]] = -i V2 q.grad_2 W",
+  "current_vertex1": "[H0, V1] = (1/2){q.p1, V1}",
+  "leibniz": "[H0, V1 [H0,V2]] = [H0,V1][H0,V2] + V1 [H0,[H0,V2]]",
+  "plane_wave_kernels": {
+   "a": "omega1^2",
+   "b": "omega2^2",
+   "c": "omega1 omega2",
+   "d": "((omega1 + omega2)/2)^2"
+  },
+  "omega1": "kx**2/2 + kx*p1x + ky**2/2 + ky*p1y + kz**2/2 + kz*p1z",
+  "omega2": "-kx**2/2 + kx*p2x - ky**2/2 + ky*p2y - kz**2/2 + kz*p2z"
+ },
+ "part2_differences_as_commutators": {
+  "3": {
+   "a": "2 F1p/|q|^2 x kernel of [H0, [H0,V1] V2]",
+   "b": "2 F1p/|q|^2 x kernel of [H0, V1 [H0,V2]]",
+   "d": "2 F1p/|q|^2 x kernel of (1/4)[H0, [H0, V1 V2]]"
+  },
+  "4": {
+   "a": "2 F1p/|q|^2 x kernel of [H0, [H0,V1] V2]",
+   "b": "2 F1p/|q|^2 x kernel of [H0, V1 [H0,V2]]",
+   "d": "2 F1p/|q|^2 x kernel of (1/4)[H0, [H0, V1 V2]]"
+  }
+ },
+ "model": {
+  "psi_S (symmetric, E0 = 3/2)": {
+   "<(c)> = <(a)> = <(b)> = <(d)>": "-q**2*exp(-q**2/4)/4",
+   "free kernel <V1 [T,[T,V2]]>": "3*q**2*exp(-q**2/4)/4",
+   "free minus bound": "q**2*exp(-q**2/4)"
+  },
+  "psi_A = (x1 - x2) psi_S (antisymmetric, E0 = 7/2)": {
+   "<(c)> = <(a)> = <(b)> = <(d)>": "q**2*(q**2 - 10)*exp(-q**2/4)/8",
+   "free kernel <V1 [T,[T,V2]]>": "-q**2*(3*q**2 - 14)*exp(-q**2/4)/8",
+   "free minus bound": "-q**2*(q**2 - 6)*exp(-q**2/4)/2"
+  },
+  "negative control, (1 + x1) psi_S (not an eigenstate)": {
+   "<(b)> - <(c)>": "-q*(q - 4*I)*exp(-q**2/4)/11"
+  }
+ },
+ "conclusion": "In an eigenstate of H0, Coulomb - Feynman for E_9 = F1p/|q|^2 <[H0,[H0,V1 V2]]> = 0: E_9's first-order energy is gauge independent off the energy shell; H_9 stands.",
+ "checks": [
+  [
+   "<(a)> = <(c)> in an eigenstate of H0 (Heisenberg forms)",
+   true
+  ],
+  [
+   "negative control: (a) - (c) is not zero as an operator",
+   true
+  ],
+  [
+   "<(b)> = <(c)> in an eigenstate of H0 (Heisenberg forms)",
+   true
+  ],
+  [
+   "negative control: (b) - (c) is not zero as an operator",
+   true
+  ],
+  [
+   "<(d)> = <(c)> in an eigenstate of H0 (Heisenberg forms)",
+   true
+  ],
+  [
+   "negative control: (d) - (c) is not zero as an operator",
+   true
+  ],
+  [
+   "(a) - (c) = [H0, [H0,V1] V2] as an operator",
+   true
+  ],
+  [
+   "(b) - (c) = [H0, V1 [H0,V2]] as an operator",
+   true
+  ],
+  [
+   "(d) - (c) = (1/4)[H0, [H0, V1 V2]] as an operator",
+   true
+  ],
+  [
+   "<[H0, Y]> = 0 for Y = [H0,V1] V2",
+   true
+  ],
+  [
+   "<[H0, Y]> = 0 for Y = V1 [H0,V2]",
+   true
+  ],
+  [
+   "<[H0, Y]> = 0 for Y = V1 V2",
+   true
+  ],
+  [
+   "<[H0, Y]> = 0 for Y = V1 H0 V2 H0 V1",
+   true
+  ],
+  [
+   "negative control: [H0, V1 V2] is not zero as an operator",
+   true
+  ],
+  [
+   "E_9: Coulomb - Feynman in the atom = F1p/|q|^2 [H0, [H0, V1 V2]] (both diagrams)",
+   true
+  ],
+  [
+   "E_9: its expectation value in an eigenstate is 0",
+   true
+  ],
+  [
+   "[H0, A(x)] = exp(i q.x) [H0, V2] at a fixed point x",
+   true
+  ],
+  [
+   "[p1^2/2, A(x)] = 0 at a fixed point x (only electron 2's motion moves its field there)",
+   true
+  ],
+  [
+   "[H0,[H0,V2]] = [T,[T,V2]] - i V2 q.grad_2 W (the force on electron 2)",
+   true
+  ],
+  [
+   "the force term on electron 2 is not zero for a generic W",
+   true
+  ],
+  [
+   "[H0, V1] = (1/2){q.p1, V1} (the symmetrized convection current along q)",
+   true
+  ],
+  [
+   "[H0, V1 [H0,V2]] = [H0,V1][H0,V2] + V1 [H0,[H0,V2]] on a generic function",
+   true
+  ],
+  [
+   "... where [p1^2/2, V1 [H0,V2]] = [H0,V1][H0,V2] (the motion of electron 1 along the field)",
+   true
+  ],
+  [
+   "[H0, [H0,V1] V2] = [H0,[H0,V1]] V2 + [H0,V1][H0,V2] on a generic function",
+   true
+  ],
+  [
+   "plane waves: (a) -> omega1^2",
+   true
+  ],
+  [
+   "plane waves: (b) -> omega2^2",
+   true
+  ],
+  [
+   "plane waves: (c) -> omega1 omega2",
+   true
+  ],
+  [
+   "plane waves: (d) -> ((omega1 + omega2)/2)^2",
+   true
+  ],
+  [
+   "plane waves: [H0, Y] = (omega1 - omega2) Y for Y = [H0,V1] V2 (the energy free scattering fails to conserve)",
+   true
+  ],
+  [
+   "V2 commutes with [H0,[H0,V1]] for multiplicative W",
+   true
+  ],
+  [
+   "part 2 defines (a) q0 = q01, (b) q0 = q02, (c) q0^2 = q01 q02, (d) the mean",
+   true
+  ],
+  [
+   "part 2, d = 3: (c) is 0 identically",
+   true
+  ],
+  [
+   "part 2, d = 3, (a): stored difference = 2 F1p x plane-wave kernel of a commutator with H0",
+   true
+  ],
+  [
+   "part 2, d = 3, (b): stored difference = 2 F1p x plane-wave kernel of a commutator with H0",
+   true
+  ],
+  [
+   "part 2, d = 3, (d): stored difference = 2 F1p x plane-wave kernel of a commutator with H0",
+   true
+  ],
+  [
+   "part 2, d = 4: (c) is 0 identically",
+   true
+  ],
+  [
+   "part 2, d = 4, (a): stored difference = 2 F1p x plane-wave kernel of a commutator with H0",
+   true
+  ],
+  [
+   "part 2, d = 4, (b): stored difference = 2 F1p x plane-wave kernel of a commutator with H0",
+   true
+  ],
+  [
+   "part 2, d = 4, (d): stored difference = 2 F1p x plane-wave kernel of a commutator with H0",
+   true
+  ],
+  [
+   "omega1 = (p1 + q/2).q and omega2 = (p2 - q/2).q: part 2's P1.q and P2.q",
+   true
+  ],
+  [
+   "model: psi_S (symmetric, E0 = 3/2) is an eigenstate",
+   true
+  ],
+  [
+   "model, psi_S (symmetric, E0 = 3/2): <(a)> = <(c)> exactly, as functions of q",
+   true
+  ],
+  [
+   "model, psi_S (symmetric, E0 = 3/2): <(b)> = <(c)> exactly, as functions of q",
+   true
+  ],
+  [
+   "model, psi_S (symmetric, E0 = 3/2): <(d)> = <(c)> exactly, as functions of q",
+   true
+  ],
+  [
+   "model, psi_S (symmetric, E0 = 3/2): <(c)> is not zero",
+   true
+  ],
+  [
+   "model, psi_S (symmetric, E0 = 3/2): the free kernel <V1 [T,[T,V2]]> differs from <(c)> (the force term)",
+   true
+  ],
+  [
+   "model: psi_A = (x1 - x2) psi_S (antisymmetric, E0 = 7/2) is an eigenstate",
+   true
+  ],
+  [
+   "model, psi_A = (x1 - x2) psi_S (antisymmetric, E0 = 7/2): <(a)> = <(c)> exactly, as functions of q",
+   true
+  ],
+  [
+   "model, psi_A = (x1 - x2) psi_S (antisymmetric, E0 = 7/2): <(b)> = <(c)> exactly, as functions of q",
+   true
+  ],
+  [
+   "model, psi_A = (x1 - x2) psi_S (antisymmetric, E0 = 7/2): <(d)> = <(c)> exactly, as functions of q",
+   true
+  ],
+  [
+   "model, psi_A = (x1 - x2) psi_S (antisymmetric, E0 = 7/2): <(c)> is not zero",
+   true
+  ],
+  [
+   "model, psi_A = (x1 - x2) psi_S (antisymmetric, E0 = 7/2): the free kernel <V1 [T,[T,V2]]> differs from <(c)> (the force term)",
+   true
+  ],
+  [
+   "model: (1 + x1) psi_S is not an eigenstate",
+   true
+  ],
+  [
+   "negative control: in a non-eigenstate <(b)> differs from <(c)>",
+   true
+  ]
+ ],
+ "notes": "Exact. The slope vertex's q0^2 is the second Heisenberg time derivative of the absorbed field (the NRQED derivative expansion of a hard loop, taken as the method); leading currents. Internal: no printed value used or compared."
+}
