@@ -8933,6 +8933,7 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
     - My first notes guessed where the dropped term comes from, and the last script's check of that guess failed: half of it comes from other orderings. The notes now say so (NOTES 42h). That script's other 12 checks pass.
   - **Tests:**
     - The fast set, in three parallel parts on the run's starting commit (12:07 to 12:27 UTC, in a separate copy of the repository): 2,730 passed, 34 skipped, none failed. I did not download the arXiv sources, so the tests of cited source lines skipped.
+    - Again on the run's final code (67b8d93, 12:43 to 13:03 UTC, in a fresh copy): 2,736 passed, 34 skipped, none failed. The 6 extra are the new file's.
     - The new file `tests/test_w5_d10_em.py` in full: 6 passed (13 s).
     - The tests that read the claims, the task list and the journal passed on the final text.
   - **Spend** before this run: W5's runs 1 to 32, $319.93. W5's cap is $3,000.
