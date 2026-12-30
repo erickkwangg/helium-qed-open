@@ -2543,3 +2543,69 @@ Tests: `tests/test_w5_qp2.py`, 10 fast tests.
 1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
 2. Nothing quick is left that would sharpen the two preregistered rows. 2³S's u is S_HR's (94 %). 2³P's is S_HR (3.05 × 10⁻³) and the spin rows (3.03 × 10⁻³). Each needs a method step before larger bases help (35b): extended-precision U_p sums for S_HR, and a transformed sum with a P-state reference for the spin rows. Neither changes a verdict unless the difference falls close to U.
 3. As before (37e items 2 and 3): D10 part 5's χ blocks; the off-shell vertex check; the A² vertex of E₂ once the owner has decided; E₉ in d = 5.
+
+## 40. Run 31 (2026-12-30, GitHub Actions run 52735882758; Claude Opus 5.5, max effort)
+
+### 40a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 5ed5992 | Rule D10 part 2b (`d10_e9_gauge_d5.py`): E₉'s Coulomb-gauge check in d = 5, with part 2's functions, prescriptions, checks and negative control unchanged; pushed before any d = 5 row |
+| f841b86 | The rule applied once: `d10_e9_gauge_d5.json` and `_output.txt`; tests `tests/test_w5_d10_d5.py` |
+| (next) | This record, the task entry, claim P-245, the journal entry |
+
+Exact (SymPy). Internal: no printed value is used or compared. E₂ was not touched; the owner's decision (21g) is still pending.
+
+Why this step: 39h item 1 waits for the owner, and item 2 needs a method step first. Of item 3, E₉ in d = 5 is the one piece that fits a single run. Part 2 (29c2) had left it out only for time, and called the d = 5 result "an expectation, not a check". The χ blocks and the off-shell vertex check take several runs each (40d), and the A² vertex of E₂ waits for the owner.
+
+### 40b. E₉ in Coulomb gauge in d = 5 (`d10_e9_gauge_d5_output.txt`, 28 minutes)
+
+- **Why a third dimension.** D6 part 1 derived E₉'s Feynman-gauge kernel with explicit Clifford matrices in d = 3, 4 and 5, and found the same a₀, a₁, a₂ and c in all three. d enters H₉ only through the isotropic average (1/d). F₁′ carries a 1/ε pole, so the kernel is needed near d = 3, not only at d = 3. Part 2 had checked the Coulomb gauge in d = 3 and 4.
+- **Method.** Part 2's functions, unchanged: d6's Clifford matrices (in d = 5, 4 × 4 Euclidean generators and 8 × 8 Dirac matrices, as in d = 4), spinors and bilinears. Part 2's four prescriptions for the Coulomb line's q₀²: (a) q₀₁², (b) q₀₂², (c) q₀₁q₀₂, (d) ((q₀₁ + q₀₂)/2)². Part 2's six checks per prescription, and its negative control, now in d = 5 (part 2 ran the control in d = 3). Each prescription and the control ran in its own process, only to save wall time.
+- **Result, d = 5, both diagrams, through second order in the momenta:**
+  - (c): Coulomb minus Feynman = 0 identically, off the shell too.
+  - (a), (b), (d): 2F₁′ω₁(ω₁ − ω₂), −2F₁′ω₂(ω₁ − ω₂) and F₁′(ω₁ − ω₂)²/2, each over |q|², with ω₁ = P₁·q and ω₂ = P₂·q in five components. These are part 2's d = 3 and 4 forms. Each vanishes on the energy shell, (P₁ − P₂)·q = 0.
+  - No difference at η⁰ or η¹. At η² the difference is spin-independent. The Pauli-term current drops out (q·T = 0), and so does F₁″.
+- **So E₉'s Feynman-gauge kernel, and with it H₉ (P-206), holds in Coulomb gauge in d = 3, 4 and 5**, the three dimensions of D6's kernel.
+- **Part 4's reading carries over** (checked in the new tests). Each d = 5 off-shell row is 2F₁′/|q|² times the plane-wave kernel of the same commutator with H₀ as in d = 3 and 4: [H₀, [H₀, V₁]V₂] for (a), [H₀, V₁[H₀, V₂]] for (b), and ¼[H₀, [H₀, V₁V₂]] for (d). So the d = 5 rows have the form P-233's bound-state argument uses. That argument's operator identities were checked in three dimensions.
+- **Negative control, d = 5:** the Coulomb line's q₀² term without its transverse partner (q_iq_j/|q|²) does not vanish on the shell.
+- **29 built-in checks pass:** 6 per prescription, 2 for the control, and 3 that tie the rows to part 2's committed d = 3 and 4 rows.
+- **Cost.** Five processes side by side, three of them beside the three parts of the fast test set. (a) and (b) took 19 minutes each, (c) and the control 23, (d) 28; 6,655 s summed. The largest process had reached 2.1 GB at my last reading.
+- **Limits.**
+  - The JSON was not rerun under a second hash seed; that would take another half hour. Part 2's d = 3 and 4 JSON was identical under two seeds. A new slow test reruns the worker in d = 3 and reproduces part 2's committed rows exactly.
+  - Why (c) gives 0 has a reason that does not depend on d. Free on-shell currents are conserved (q·J_a = q₀ₐJ_a⁰, from the Dirac equation alone), and q·T = 0 by antisymmetry. That reason is a reading; it is checked in three dimensions here, not proved for general d.
+
+### 40c. What this settles
+
+- 29c2's "not run in d = 5" is closed. With parts 1 to 4, A2's row SE8 (the gauge switch) is now checked for E₉ in every dimension of its kernel, on the shell and, with part 4, in the atom.
+- No value changes, and no verdict of the per-term table changes. The four rows that wait for E₂ still wait.
+- Not blind: I knew parts 2 and 4's results, and the structural reason above made the outcome expected.
+
+### 40d. What is left in W5 that does not wait for the owner
+
+Each takes several runs, and none changes a verdict (a judgment):
+1. **D10 part 5's χ blocks** (37e item 2): Z²/r₁⁴, N₁·F and πq. In R2 they need χ at photon mass. χ has never been computed here from its own amplitude: in d dimensions χ₋₁ came from the pole cancellation (26b) and χ₀ from the matching to F_H (26i). πq also needs E_M at photon mass, which means redoing D5's H_M1 and H_M2.
+   - A reading, not checked: χ at photon mass could be fixed from the Z²/r₁⁴ block alone. Its only scheme-dependent sources are E_L and χ (35g). N₁·F and πq would then become tests.
+   - πq is the block that holds h₂. Its total constant is the one constant of E_SE not compared with the paper as a sum; its other pieces were compared one by one (E_L in D4, E_M in D5, E₁₂ in D6). R2 would test the scheme-dependent part of that sum, which nothing else tests.
+2. **The off-shell vertex check** (31f item 3). It would show that the one-loop vertex's terms proportional to the Dirac equation give only commutators with H₀ or contact terms at this order. That needs the hard region of the off-shell vertex and of the self-energy, and the Ward–Takahashi identity between them. A check of the NRQED method, not needed if NRQED is accepted.
+3. Unchanged: the A² vertex of E₂, once the owner has decided; sharper 2³P inputs after a method step (39h item 2).
+
+### 40e. Mistakes and corrections in run 31
+
+None changed a value or reached a pushed file. One estimate was off: I expected the parallel d = 5 run to take about 20 minutes, and it took 28, with (d) the slowest. Nothing was cut for it.
+
+### 40f. Status of the claims
+
+New claim P-245 (D10 part 2b), at `derived`. Not checked by W5c or an expert. P-231 and P-233 stand as written; they cover d = 3 and 4.
+
+Tests: `tests/test_w5_d10_d5.py`, 3 fast tests (2 s) and 1 slow test (11 s). The fast tests:
+- read the committed d = 5 result;
+- check that the rows have one form, −2F₁′(ω₁ω₂ − q₀²)/|q|², in all three dimensions (part 2's committed d = 3 and 4 rows and the d = 5 rows);
+- check part 4's commutator kernels on the d = 5 rows, with a negative control.
+
+The slow test runs the script's worker in d = 3 for (c), (b) and the control, and must reproduce part 2's committed d = 3 rows exactly. All 4 pass. No test rewrites a committed file.
+
+### 40g. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. Without the owner, only 40d's multi-run method checks are left. A judgment: of those, the χ blocks' πq is the most informative, because it would test the one E_SE sum not compared with the paper.

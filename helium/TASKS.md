@@ -1284,7 +1284,7 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - Spend: W3's 30 runs are logged at $571.68 and W3b's first five runs at $105.07; this run is logged by the workflow. Together they count under W3's cap of $2,000.
 
 ### W5 — Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation
-- Status: in progress (run 30, 2026-12-30, GitHub Actions run 52730118716, lead, claude-opus-5-5)
+- Status: in progress (run 31, 2026-12-30, GitHub Actions run 52735882758, lead, claude-opus-5-5)
 - Prerequisites: G2, W3
 - Notes: added by the owner on 2026-12-18. Preregistered, confirmatory for our own derivation's total (PREREGISTRATION.md section 0: H5 re-assembled these terms from the published formulas with our own expectation values; that comparison is exploratory and is not repeated here). Runs on Claude Opus 5.5 at max effort (the default). Blind checker: W5c. May span many runs; sub-tasks W5a, W5b, … if useful.
 - Sources (record the versions): PYP21 = arXiv:2103.01037v2: E_SE (lines 294–384; second order 331–383, spin traces 369–382), E_VP (386–404), E_rad2 (eq:QED2, 406–415), E_rad3 (eq:QED3, 417–429), He⁺ (679–682), Tables 2–5. PYP21r = arXiv:2012.00503v2: the derivation of E_SE and E_VP, and He⁺'s E_VP (lines 2215, 2224; the missing 1/π of C0's M2). Open questions from the setup checks: M3 (Table 5 needs the spin-dependent second-order rows of E_SE counted twice; PYP21r's `total2`, line 1955, lacks that factor 2), A2's row VP3 (a possible double count in E_VP's electron–electron coefficient, 52/63 against 26/63), and M4 (some Table 5 entries look truncated, not rounded).
@@ -1676,6 +1676,14 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - **Next** (NOTES 39h): the owner's decision on E₂, then the four pending rows. Nothing quick is left that would sharpen the two preregistered rows: their u is S_HR's and the 2³P spin rows', and each needs a method step first (NOTES 35b). As before: D10 part 5's χ blocks, the off-shell vertex check, the A² vertex of E₂, E₉ in d = 5.
   - Tests: `tests/test_w5_qp2.py`, 10 fast tests; `tests/test_w5_table.py`, now 12. All pass. The fast set: see the journal entry.
   - Spend before this run: W5's runs 1 to 29, $298.86 (`runs/log.jsonl`); W5's cap is $3,000.
+- Progress (2026-12-30, run 31, cloud): stage D10 part 2b, E₉'s Coulomb-gauge check in d = 5 (NOTES 39h item 3, "E₉ in d = 5"). Record: NOTES section 40; claim P-245 (derived). Exact (SymPy). Internal: no printed value is used or compared. Not blind (parts 2 and 4 were known). E₂ was not touched; the owner's decision (NOTES 21g) is still pending.
+  - **Rule D10 part 2b** (`d10_e9_gauge_d5.py`, 5ed5992, pushed before any d = 5 row): part 2's functions (`d10_e9_gauge.py`), its four prescriptions for the Coulomb line's q₀², its six checks per prescription and its negative control, unchanged, in d = 5 (d6's 4 × 4 Euclidean generators, 8 × 8 Dirac matrices). Applied once (f841b86): 29 checks pass, 28 minutes in five processes.
+  - **Result:** with q₀² = q₀₁q₀₂ (prescription (c)), Coulomb minus Feynman is 0 identically in d = 5, off the shell too. With (a), (b), (d) it is part 2's form, −2F₁′(ω₁ω₂ − q₀²)/|q|², which vanishes on the energy shell. The Pauli-term current and F₁″ drop out. Negative control (no transverse partner) fails on the shell, as it must. So E₉'s Feynman-gauge kernel and H₉ (P-206) hold in Coulomb gauge in d = 3, 4 and 5, the three dimensions of D6's kernel. The d = 5 off-shell rows are part 4's commutator kernels (checked in the tests), so they have the form P-233's bound-state argument uses.
+  - Expected: free on-shell currents are conserved in any d and q·T = 0 by antisymmetry. That reason is a reading, checked here in a third dimension, not proved for general d. No value changes; no verdict of the per-term table changes.
+  - **Mistakes** (NOTES 40e): none changed a value or reached a pushed file. The parallel d = 5 run took 28 minutes, not the 20 I expected.
+  - **Next** (NOTES 40d, 40g): the owner's decision on E₂, then the four pending rows. Without the owner, only multi-run method checks are left: D10 part 5's χ blocks (πq, the one E_SE sum not compared with the paper, needs χ and E_M at photon mass), the off-shell vertex check, and E₂'s A² vertex after the owner's decision.
+  - Tests: `tests/test_w5_d10_d5.py`, 3 fast tests and 1 slow (the worker in d = 3 reproduces part 2's committed rows). All 4 pass. The fast set: see the journal entry.
+  - Spend before this run: W5's runs 1 to 30, $306.93 (`runs/log.jsonl`); W5's cap is $3,000.
 
 ### W5c — Blind check of W5 `checker`
 - Status: todo

@@ -8849,3 +8849,34 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Until then, what is left in W5 are method checks that change no verdict (NOTES 39h).
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-30 11:39 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 31)
+- Did:
+  - CI's last run on main was cancelled (at 9c87d5a), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Took the one item on run 30's list that fits a single run: "E₉ in d = 5". E₉ is one piece of the self-energy. One photon passes between the two electrons, and one end carries a correction from the electron's own radiation.
+  - Background: our derivation tames its infinities by letting space have d dimensions. E₉'s formula (stage D6) was derived in d = 3, 4 and 5.
+  - Run 20 checked that a second gauge (Coulomb instead of Feynman) gives the same formula, but only in d = 3 and 4. d = 5 was too slow then.
+  - Pushed the rule before any d = 5 result: run 20's code, unchanged, with the same four ways of writing the photon's energy, the same checks and the same deliberately wrong control. It ran in five processes side by side, in 28 minutes.
+- Found:
+  - **In d = 5 too, both gauges give exactly the same E₉ formula** when the photon's energy is written as the product of what the two electrons exchange (run 20's choice (c)).
+  - The other three ways differ only off the energy shell, by the same formulas as in d = 3 and 4.
+  - So the gauge check now covers all three dimensions in which E₉'s formula was derived.
+  - Run 22's reading carries over. In the atom those off-shell differences have the form of a commutator with the Hamiltonian, which averages to zero in a stationary state.
+  - The control fails, as it must.
+  - The outcome was expected: it rests on charge conservation, which holds in any dimension. That reason is a reading; this run checks it in a third dimension.
+  - No value changed. The per-term table's counts are unchanged: 13 agree, 2 in between, 8 more than 3U apart (each with an earlier explanation), 4 waiting for E₂.
+  - What is left in W5 without the owner takes several runs per item, and none changes a verdict (NOTES 40d). The most useful one would test the one self-energy sum never compared with the paper, the electron–electron term that holds E₂, in the second scheme. It needs two inputs at photon mass that we have not derived.
+  - New claim P-245 (derived). Internal: no printed value used. Not blind: I knew runs 20 and 22's results. Not checked by the blind checker W5c or an expert.
+  - **Mistakes**, none affecting a value or a pushed file: I expected the d = 5 run to take about 20 minutes; it took 28. Nothing was cut for it.
+  - **Tests:**
+    - The fast set, in three parallel parts on the run's starting commit (11:05 to 11:30 UTC, in a separate copy of the repository): 2,723 passed, 34 skipped, none failed. I did not download the arXiv sources, so the tests of cited source lines skipped.
+    - The new file `tests/test_w5_d10_d5.py` in full: 4 passed (14 s), and with `tests/test_w5_d10.py`'s fast tests, 10 passed.
+    - The tests that read the claims, the task list and the journal passed on the final text.
+  - **Spend** before this run: W5's runs 1 to 30, $306.93. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 30: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Without that decision, W5's later runs can only do the multi-run method checks of NOTES 40d. The owner may prefer to pause W5 until the decision.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress
