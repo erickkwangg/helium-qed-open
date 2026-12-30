@@ -1,6 +1,7 @@
 """Tests of W5 run 18, stage D9 part 4: E_SE's first-order part for helium triplet states in PYP21's Q basis, from
 our own pieces (helium/w5/d9_se_qbasis.py), and its comparison with PYP21's printed E_SE without the coefficient
-E_2 reaches (helium/w5/compare_d9d.py)."""
+E_2 reaches (helium/w5/compare_d9d.py); and stage D9 part 4b: PYP21's identity (ident) derived
+(helium/w5/d9_ident.py), compared with the printed identity (helium/w5/compare_d9e.py)."""
 
 import json
 import os
@@ -17,6 +18,7 @@ W5 = ROOT / "helium" / "w5"
 sys.path.insert(0, str(W5))
 
 import compare_d9d  # noqa: E402
+import compare_d9e  # noqa: E402
 
 W5_FILES = ["d9_se_qbasis.py", "compare_d9d.py", "d7_sum.json", "d7_coord.json", "d7_matching.json"]
 LOC = {"Z": sp.Symbol("Z"), "E0": sp.Symbol("E0"), "Q7": sp.Symbol("Q7"), "LP": sp.Symbol("LP"),
@@ -124,3 +126,44 @@ def test_the_identity_check_fails_on_a_wrong_expectation_value(tmp_path):
 @pytest.mark.skipif(not os.environ.get("W5_SOURCES"), reason="W5_SOURCES (the LaTeX sources) not set")
 def test_cited_source_lines():
     assert compare_d9d.check_sources(os.environ["W5_SOURCES"]) == []
+    assert compare_d9e.check_sources(os.environ["W5_SOURCES"]) == []
+
+
+def test_part4b_stored_output():
+    d = json.loads((W5 / "d9_ident.json").read_text())
+    assert d["all_checks_pass"] and len(d["checks"]) == 18 and all(c["pass"] for c in d["checks"])
+    res = json.loads((W5 / "compare_d9e.json").read_text())
+    assert res["equal"] == res["n_rows"] == 3 and res["source_check_missing"] == []
+
+
+def _layout4b(tmp_path):
+    w5 = tmp_path / "w5"
+    w5.mkdir()
+    for name in ("d9_ident.py", "compare_d9e.py", "d9_ident.json", "d9_ident_output.txt"):
+        shutil.copy(W5 / name, w5 / name)
+    return w5
+
+
+@pytest.mark.slow
+def test_part4b_script_reproduces_stored_output(tmp_path):
+    work = _layout4b(tmp_path)
+    out = _run(work, "d9_ident.py")
+    assert out.returncode == 0, out.stdout + out.stderr
+    assert json.loads((work / "d9_ident.json").read_text()) == json.loads((W5 / "d9_ident.json").read_text())
+    assert out.stdout == (W5 / "d9_ident_output.txt").read_text()
+
+
+def test_part4b_comparison_rerun_and_negative_control(tmp_path):
+    """The comparison re-run in a copy gives the stored rows; with the solved form's 2 pi/3 changed to pi/3 in the
+    derivation's output, it reports the p delta^3(r) p row as different and exits with an error."""
+    work = _layout4b(tmp_path)
+    out = _run(work, "compare_d9e.py")
+    assert out.returncode == 0, out.stdout + out.stderr
+    assert json.loads((work / "compare_d9e.json").read_text())["rows"] == json.loads((W5 / "compare_d9e.json").read_text())["rows"]
+    txt = (work / "d9_ident_output.txt").read_text()
+    assert "   Q64 = A/2 + 2*pi*D/3" in txt
+    (work / "d9_ident_output.txt").write_text(txt.replace("   Q64 = A/2 + 2*pi*D/3", "   Q64 = A/2 + pi*D/3"))
+    out = _run(work, "compare_d9e.py")
+    assert out.returncode != 0
+    rows = json.loads((work / "compare_d9e.json").read_text())["rows"]
+    assert [r["term"] for r in rows if r["verdict"] == "DIFFERENT"] == ["p delta^3(r) p"]
