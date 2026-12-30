@@ -1,0 +1,23 @@
+W5 stage D7 part 4: one-electron limit of E_SE^A and the normalized difference n^3 E(nS) - E(1S)
+  [pass] <p pi Z delta^d(r) p> = 0 for nS (D7 part 2a)
+  [pass] every block of E_SE^A has a one-electron form
+  [pass] the helium leftover reduced to one electron = D3 part 2b's one-electron pass
+  pi E_SE^A(one electron) = E0**2*L*Z_r/3 - 2*E0**2*Z_r*lnlambda/3 + 5*E0**2*Z_r/9 - 4*E0*E4*L/3 + 8*E0*E4*lnlambda/3 - 20*E0*E4/9 + E0*L*Z2_r2/3 - E0*L*piZdelta/15 - 2*E0*Z2_r2*lnlambda/3 + 5*E0*Z2_r2/9 + 2*E0*lnlambda*piZdelta/15 + 491*E0*piZdelta/900 + L*S_HR/3 + L*Z2_r4/4 + L*pZ2p/6 - 2*S_HR*lnlambda/3 + 5*S_HR/9 + Z2_r4*chi0 - Z2_r4*lnlambda/2 + 41*Z2_r4/80 - lnlambda*pZ2p/3 + 5*pZ2p/18   (+ delta terms)
+  [pass] 1s: E0 and E4 of D7 parts 1 and 2a agree
+  [pass] 2s: E0 and E4 of D7 parts 1 and 2a agree
+  [pass] 3s: E0 and E4 of D7 parts 1 and 2a agree
+  [pass] 4s: E0 and E4 of D7 parts 1 and 2a agree
+  [pass] 5s: E0 and E4 of D7 parts 1 and 2a agree
+  [pass] n = 2: ln Z cancels in the normalized difference: -2*L*log(2) + 197*L/120 - 8*chi0*log(2) + 5*chi0 - 197*lnlambda/60 + 4*lnlambda*log(2) - 41*log(2)/10 + 24923/7200
+  [pass] n = 3: ln Z cancels in the normalized difference: -2*L*log(3) + 983*L/405 - 8*chi0*log(3) + 220*chi0/27 - 1966*lnlambda/405 + 4*lnlambda*log(3) - 41*log(3)/10 + 124367/24300
+  [pass] n = 4: ln Z cancels in the normalized difference: -4*L*log(2) + 95*L/32 - 16*chi0*log(2) + 125*chi0/12 - 95*lnlambda/16 + 8*lnlambda*log(2) - 41*log(2)/5 + 36023/5760
+  [pass] n = 5: ln Z cancels in the normalized difference: -2*L*log(5) + 847*L/250 - 8*chi0*log(5) + 914*chi0/75 - 847*lnlambda/125 + 4*lnlambda*log(5) - 41*log(5)/10 + 320839/45000
+  [pass] n = 2: ln(lambda) enters only through lnLambda_eps
+  n = 2: (pi/Z^6)[n^3 E(nS) - E(1S)] = 24923/7200 - 41*log(2)/10 + chi0 (5 - 8*log(2)) + L (197/120 - 2*log(2)) + ln(lambda) (-197/60 + 4*log(2))
+  [pass] n = 3: ln(lambda) enters only through lnLambda_eps
+  n = 3: (pi/Z^6)[n^3 E(nS) - E(1S)] = 124367/24300 - 41*log(3)/10 + chi0 (220/27 - 8*log(3)) + L (983/405 - 2*log(3)) + ln(lambda) (-1966/405 + 4*log(3))
+  [pass] n = 4: ln(lambda) enters only through lnLambda_eps
+  n = 4: (pi/Z^6)[n^3 E(nS) - E(1S)] = 36023/5760 - 41*log(2)/5 + chi0 (125/12 - 16*log(2)) + L (95/32 - 4*log(2)) + ln(lambda) (-95/16 + 8*log(2))
+  [pass] n = 5: ln(lambda) enters only through lnLambda_eps
+  n = 5: (pi/Z^6)[n^3 E(nS) - E(1S)] = 320839/45000 - 41*log(5)/10 + chi0 (914/75 - 8*log(5)) + L (847/250 - 2*log(5)) + ln(lambda) (-847/125 + 4*log(5))
+16 of 16 checks pass
