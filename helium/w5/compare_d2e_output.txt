@@ -1,0 +1,24 @@
+W5: delta H_1 (PYP21r eq. trafo3) at second order in a static field and a transverse photon, the seagull
+(e^2/4)(1 + 2 kappa) sigma^{ij} E^i A^j included, against our Dirac T2
+python 3.12.16, sympy 1.14.0; input d2_onshell_seagull.json (5d1560c)
+
+A. per order of absorption, N_D - N_FW divisible by the denominator through eta^3 (no pole left)
+  [equal] order C_first
+  [equal] order g_first
+
+B. T2_D - T2_FW with the printed seagull
+  [equal] eta^-1: zero
+  [equal] eta^0: zero
+  [equal] eta^1, kappa^0 part: zero
+  [equal] eta^1, kappa^1 part: zero
+  [equal] eta^1: no kappa^2 or higher term
+
+Negative controls (must differ):
+  (1 + kappa) in place of (1 + 2 kappa): eta^1 residual sigma_z part -I*kappa*(a1*e2 - a2*e1)/4 -> differs [pass]
+  seagull left out: eta^1 residual sigma_z part -I*(2*kappa + 1)*(a1*e2 - a2*e1)/4 -> differs [pass]
+  literal reading of the line-296 term: divisible {'C_first': False, 'g_first': False} -> differs [pass]
+
+For the record: our free-spinor contact Z is (-I*(kappa + 1)/2) sigma.(q x eps); the printed seagull is (-I*(2*kappa + 1)/4) sigma.(q x eps). As for E^2 (compare_d2d), the two versions' one-field vertices differ off the energy shell; only the sum with the iteration is fixed.
+
+Source-line check: 23 of 23 cited fragments on their lines
+Rows: 7 of 7 equal. Negative controls: 3 of 3 differ as they must.
