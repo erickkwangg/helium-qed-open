@@ -1,7 +1,7 @@
 """Tests of W5 stage D10 part 5, step 5b part 2b (helium/w5/d10_r2_em_ls.py): the massive radiative photon's
 longitudinal and scalar modes in E_M, from current conservation with the field-dressed Hamiltonian, set beside run
-33's two targets (U in the six orderings at photon mass, L_M in the kept terms' soft region). All fast (the script
-takes about 3 s)."""
+33's two targets (U in the six orderings at photon mass, L_M in the kept terms' soft region); and part 2b'
+(helium/w5/d10_r2_em_overlap.py): where the dropped term's k2 << q end belongs. All fast (each script takes seconds)."""
 
 import json
 import pathlib
@@ -87,4 +87,25 @@ def test_rerun_reproduces_committed_files(tmp_path):
     subprocess.run([sys.executable, str(W5 / "d10_r2_em_ls.py"), "--outdir", str(tmp_path)], check=True,
                    capture_output=True)
     for f in ("d10_r2_em_ls.json", "d10_r2_em_ls_output.txt"):
+        assert (tmp_path / f).read_text() == (W5 / f).read_text(), f
+
+
+def test_part_2b_prime_overlap_with_E_L2C_committed_and_rerun(tmp_path):
+    """Step 5b part 2b' (d10_r2_em_overlap.py): D4's E_L2^C (H_L2's current correction from the orbit-orbit term)
+    has c0 = -4 in the pi q block, which H_L2's other part (+4, moved there by identity 2ph) cancels; D5's dropped term
+    at photon mass with its LS partner is exactly -4 S, E_L2^C's soft region. Also by a second route from d4_l2c.json
+    and step 1's S directly. The rerun reproduces both files."""
+    r = load("d10_r2_em_overlap.json")
+    assert r["all_checks_pass"] and all(r["checks"].values()) and len(r["checks"]) == 13
+    l2c = load("d4_l2c.json")
+    c0_C = 6 * sp.Rational(l2c["E_L2_C"]["lnLambda_eps"])
+    assert c0_C == -4 and sp.Rational(l2c["H_L2"]["pi alpha^3 q"]["lnLambda_eps"]) == 0
+    S = expr(load("d10_r2_hydrogen.json")["soft_S"])
+    ls = load("d10_r2_em_ls.json")
+    total = expr(ls["dropped_term_at_photon_mass"]) + sp.Rational(ls["LS_dropped"])
+    assert sp.expand(total - c0_C * S) == 0
+    assert sp.expand(expr(r["kept_soft"]) + c0_C * S) == 0
+    subprocess.run([sys.executable, str(W5 / "d10_r2_em_overlap.py"), "--outdir", str(tmp_path)], check=True,
+                   capture_output=True)
+    for f in ("d10_r2_em_overlap.json", "d10_r2_em_overlap_output.txt"):
         assert (tmp_path / f).read_text() == (W5 / f).read_text(), f
