@@ -1,0 +1,101 @@
+{
+ "stage": "D10 part 5, step 5b part 2a' (D5's dropped terms of H_M2 in R2)",
+ "units": "pi alpha^3 q; m = 1; ln_mu = ln(mu/m)",
+ "checks": {
+  "1a_one_log_term_ASXB_-4/k1": true,
+  "1b_it_comes_from_the_seagull_in_the_middle_orderings_only": false,
+  "1c_other_dropped_terms_are_k2^-1_or_k2^0": true,
+  "2a_[H0,p2]_is_i_d2V": true,
+  "2b_psi_d(g_psi)_is_half_psi^2_dg_plus_a_derivative": true,
+  "2c_delta_perp_k_is_0": true,
+  "3a_ln_K_cancels_between_kept_and_dropped": true,
+  "3c_control_without_the_1/2_leaves_ln_K": true,
+  "3b_dropped_is_minus_the_kept_soft_k1_term": true,
+  "4a_int_k^2/omega^3_is_ln(2K/mu)-1": true,
+  "4b_no_ln_K": true,
+  "4c_U_minus_E_M_six_is_a_constant": true,
+  "4d_gap_is_minus_L_M": true
+ },
+ "all_checks_pass": false,
+ "dropped_all": [
+  {
+   "word": "ABS",
+   "k2_power": -1,
+   "coefficient": "4/k1"
+  },
+  {
+   "word": "ABXS",
+   "k2_power": -1,
+   "coefficient": "-2/k1**2"
+  },
+  {
+   "word": "ASXB",
+   "k2_power": -2,
+   "coefficient": "-4/k1"
+  },
+  {
+   "word": "ASXB",
+   "k2_power": -1,
+   "coefficient": "2/k1**2"
+  },
+  {
+   "word": "AXSB",
+   "k2_power": -1,
+   "coefficient": "-2/k1**2"
+  }
+ ],
+ "dropped_seagull_in_the_middle": [
+  {
+   "word": "ABS",
+   "k2_power": -1,
+   "coefficient": "2/k1"
+  },
+  {
+   "word": "ASXB",
+   "k2_power": -2,
+   "coefficient": "-2/k1"
+  },
+  {
+   "word": "AXSB",
+   "k2_power": -1,
+   "coefficient": "-2/k1**2"
+  }
+ ],
+ "dropped_mixed": [
+  {
+   "word": "ABS",
+   "k2_power": -1,
+   "coefficient": "2/k1"
+  },
+  {
+   "word": "ABXS",
+   "k2_power": -1,
+   "coefficient": "-2/k1**2"
+  },
+  {
+   "word": "ASXB",
+   "k2_power": -2,
+   "coefficient": "-2/k1"
+  },
+  {
+   "word": "ASXB",
+   "k2_power": -1,
+   "coefficient": "2/k1**2"
+  }
+ ],
+ "operator_ratio_dropped_to_kept": "1/2",
+ "lnK_kept": "1/k1",
+ "lnK_dropped": "-1/k1",
+ "H_M2_six_orderings_transverse": "4*ln_mu/3 - 4*lnq/3 - 4*log(2)/3 + 4/3",
+ "E_M_six_orderings_transverse": "4*ln_mu/3 - 4*lnq/3 + 1",
+ "U_minus_E_M_six": "-2/9",
+ "L_M": "2/9",
+ "not_done": [
+  "the longitudinal and scalar modes (-2/9 in E_M at photon mass, or +2/9 in the soft region)"
+ ],
+ "inputs": [
+  "d5_middle_energy.py (word algebra)",
+  "d10_r2_em_cutoff.json (I1(0), I1'(0), h1, U)",
+  "d10_r2_em_soft_transverse.json (L_M)"
+ ]
+}

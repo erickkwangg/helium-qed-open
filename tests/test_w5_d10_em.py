@@ -113,3 +113,26 @@ def test_part_2a_transverse_soft_region_committed_and_rerun(tmp_path):
                    capture_output=True)
     for f in ("d10_r2_em_soft_transverse.json", "d10_r2_em_soft_transverse_output.txt"):
         assert (tmp_path / f).read_text() == (W5 / f).read_text(), f
+
+
+def test_part_2a_prime_dropped_terms_committed_and_rerun(tmp_path):
+    """Step 5b part 2a' (d10_r2_em_dropped.py), as applied once: 12 of 13 checks pass; check 1b (the k2^-2 term only
+    from the seagull-in-the-middle orderings) fails, a finding recorded in NOTES 42h: half of it comes from the four
+    mixed orderings. Items 3 and 4 use the total: ln K cancels, and U - E_M(six orderings) = -L_M = -2/9."""
+    r = load("d10_r2_em_dropped.json")
+    failed = sorted(k for k, v in r["checks"].items() if not v)
+    assert len(r["checks"]) == 13 and failed == ["1b_it_comes_from_the_seagull_in_the_middle_orderings_only"]
+    mid = {(t["word"], t["k2_power"]): t["coefficient"] for t in r["dropped_seagull_in_the_middle"]}
+    mix = {(t["word"], t["k2_power"]): t["coefficient"] for t in r["dropped_mixed"]}
+    k1 = sp.Symbol("k1", positive=True)
+    assert sp.sympify(mid[("ASXB", -2)], locals={"k1": k1}) == sp.sympify(mix[("ASXB", -2)], locals={"k1": k1}) \
+        == -2 / k1
+    assert sp.simplify(sp.sympify(r["lnK_kept"], locals={"k1": k1}) + sp.sympify(r["lnK_dropped"], locals={"k1": k1})) == 0
+    lnmu, lnq = LOC["ln_mu"], LOC["lnq"]
+    assert sp.expand(expr(r["E_M_six_orderings_transverse"]) - (4 * lnmu / 3 - 4 * lnq / 3 + 1)) == 0
+    assert sp.Rational(r["U_minus_E_M_six"]) == -sp.Rational(2, 9) == -sp.Rational(r["L_M"])
+    proc = subprocess.run([sys.executable, str(W5 / "d10_r2_em_dropped.py"), "--outdir", str(tmp_path)],
+                          capture_output=True)
+    assert proc.returncode == 1        # the failed check 1b, as committed
+    for f in ("d10_r2_em_dropped.json", "d10_r2_em_dropped_output.txt"):
+        assert (tmp_path / f).read_text() == (W5 / f).read_text(), f

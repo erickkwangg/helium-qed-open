@@ -1,0 +1,19 @@
+W5 stage D10 part 5, step 5b part 2a': D5's dropped terms of H_M2 in R2 (d10_r2_em_dropped.py)
+Units: pi alpha^3 q; m = 1. Internal: no printed value is read.
+
+1. Dropped terms (word, k2 power, coefficient), all six orderings: ABS k2^-1 4/k1; ABXS k2^-1 -2/k1**2; ASXB k2^-2 -4/k1; ASXB k2^-1 2/k1**2; AXSB k2^-1 -2/k1**2
+   seagull in the middle only: ABS k2^-1 2/k1; ASXB k2^-2 -2/k1; AXSB k2^-1 -2/k1**2
+   the four mixed orderings only: ABS k2^-1 2/k1; ABXS k2^-1 -2/k1**2; ASXB k2^-2 -2/k1; ASXB k2^-1 2/k1**2
+2. <A S X B> at k2^0 = <A S [X, B]>, [H0, p2] = i d2 V; for real psi Re<i p1 g> = (1/2)<d1 g>; delta_perp k1 = 0:
+   so its operator is (1/2) (d1 d2 V) e^{i k1.r}, half the kept term's (D5's B3)
+3. per unit of that operator: kept -2/(k1^2 (k1 + omega)) /(2 omega), dropped (-4/k1)(1/2)/omega^2 /(2 omega)
+   (a) massless with the cutoff: ln K coefficients kept 1/k1, dropped -1/k1: they cancel; control without the 1/2: -1/k1
+   (b) massive: kept's soft k1-linear term k1/(k2**2 + mu**2)**(3/2), dropped -k1/(k2**2 + mu**2)**(3/2) (both x 1/k1^2): the dropped term is -T_M
+4. E_M from all six orderings, transverse modes, mu << q: H_M2 = 4*ln_mu/3 - 4*lnq/3 - 4*log(2)/3 + 4/3; E_M = 4*ln_mu/3 - 4*lnq/3 + 1
+   U (step 5a) = 4*ln_mu/3 - 4*lnq/3 + 7/9; U - E_M(six) = -2/9 = -L_M (step 5b part 2a: L_M = 2/9)
+   So the two ways of booking the dropped term agree: with it in E_M at photon mass, the longitudinal and scalar
+   modes must add -2/9 to E_M; with it left to E_L and the soft region 4 S subtracted, they must add +2/9 to the
+   soft region. Either way the target is the same 2/9.
+
+Checks: 1a_one_log_term_ASXB_-4/k1: pass, 1b_it_comes_from_the_seagull_in_the_middle_orderings_only: FAIL, 1c_other_dropped_terms_are_k2^-1_or_k2^0: pass, 2a_[H0,p2]_is_i_d2V: pass, 2b_psi_d(g_psi)_is_half_psi^2_dg_plus_a_derivative: pass, 2c_delta_perp_k_is_0: pass, 3a_ln_K_cancels_between_kept_and_dropped: pass, 3c_control_without_the_1/2_leaves_ln_K: pass, 3b_dropped_is_minus_the_kept_soft_k1_term: pass, 4a_int_k^2/omega^3_is_ln(2K/mu)-1: pass, 4b_no_ln_K: pass, 4c_U_minus_E_M_six_is_a_constant: pass, 4d_gap_is_minus_L_M: pass
+All checks pass: False
