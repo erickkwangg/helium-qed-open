@@ -1,0 +1,19 @@
+W5 stage D1 part 2, step 1: the engine for chi, checked on the one-loop vertex (NOTES 45b)
+Units: alpha/pi; D = 4 - 2 eps; (4 pi)^eps Gamma(1 + eps) pulled out per loop; m = 1; Q = q^2 (Lorentz)
+
+  F1_Q^1: ours (6*epsilon**2 - 5*epsilon + 4)/(24*epsilon*(2*epsilon - 1))   D1 (6*epsilon**2 - 5*epsilon + 4)/(24*epsilon*(2*epsilon - 1))   equal: True
+  F1_Q^2: ours (epsilon + 1)*(10*epsilon**2 - 7*epsilon + 6)/(240*epsilon*(2*epsilon - 1))   D1 (epsilon + 1)*(10*epsilon**2 - 7*epsilon + 6)/(240*epsilon*(2*epsilon - 1))   equal: True
+  F2_Q^0: ours -(2*epsilon + 1)/(2*(2*epsilon - 1))   D1 -(2*epsilon + 1)/(2*(2*epsilon - 1))   equal: True
+  F2_Q^1: ours -(epsilon + 1)*(2*epsilon + 1)/(12*(2*epsilon - 1))   D1 -(epsilon + 1)*(2*epsilon + 1)/(12*(2*epsilon - 1))   equal: True
+  F2_Q^2: ours -(epsilon + 1)*(epsilon + 2)*(2*epsilon + 1)/(120*(2*epsilon - 1))   D1 -(epsilon + 1)*(epsilon + 2)*(2*epsilon + 1)/(120*(2*epsilon - 1))   equal: True
+  F1(0) unrenormalized: (2*epsilon - 3)/(4*epsilon*(2*epsilon - 1))  (through eps^0: 1 + 3/(4*epsilon))
+  J(a, b) numerically at D = 5.3: (1,2) True, (1,1) True, (2,1) True, (0,3) True
+  negative controls: {'wrong_sign_of_2kP_on_F1_Q^1': '-(epsilon - 5)/(12*epsilon*(2*epsilon - 1))', 'D=4_in_contractions_on_F2_Q^0': '3/(2*(epsilon - 1)*(2*epsilon - 1))'}  (targets: F1 Q^1 (6*epsilon**2 - 5*epsilon + 4)/(24*epsilon*(2*epsilon - 1)), F2 Q^0 -(2*epsilon + 1)/(2*(2*epsilon - 1)))
+
+  check 1_traces_vs_4x4_matrices: True
+  check 2_J_closed_form_numeric: True
+  check 3_c3_vanishes_and_no_1/Q: True
+  check 4_F1_F2_equal_D1_exact_in_eps: True
+  check 5_F1(0)_unrenormalized_equals_D1_and_-dZ2: True
+  check 6_negative_controls_change_F: True
+All checks pass: True
