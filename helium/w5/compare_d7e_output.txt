@@ -1,0 +1,10 @@
+W5 stage D7 part 4: the ln(alpha) part of n^3 E(nS) - E(1S) against A61 (CODATA22, YPP19; C8's transcriptions, imported)
+  equal     n = 2, CODATA22 lines 1425-1431: ours 197/60 - 4*log(2); reference 197/60 - 4*log(2)
+  equal     n = 2, YPP19 lines 312-316: ours 197/60 - 4*log(2); reference 197/60 - 4*log(2)
+  equal     n = 3, CODATA22 lines 1425-1431: ours 1966/405 - 4*log(3); reference 1966/405 - 4*log(3)
+  equal     n = 3, YPP19 lines 312-316: ours 1966/405 - 4*log(3); reference 1966/405 - 4*log(3)
+  equal     n = 4, CODATA22 lines 1425-1431: ours 95/16 - 8*log(2); reference 95/16 - 8*log(2)
+  equal     n = 4, YPP19 lines 312-316: ours 95/16 - 8*log(2); reference 95/16 - 8*log(2)
+  equal     n = 5, CODATA22 lines 1425-1431: ours 847/125 - 4*log(5); reference 847/125 - 4*log(5)
+  equal     n = 5, YPP19 lines 312-316: ours 847/125 - 4*log(5); reference 847/125 - 4*log(5)
+8 of 8 rows equal

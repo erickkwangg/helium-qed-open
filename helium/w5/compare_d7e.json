@@ -1,0 +1,55 @@
+{
+ "rows": [
+  {
+   "row": "n = 2: 2 x L part vs A61(nS) - A61(1S), CODATA22 lines 1425-1431",
+   "ours": "197/60 - 4*log(2)",
+   "reference": "197/60 - 4*log(2)",
+   "result": "equal"
+  },
+  {
+   "row": "n = 2: 2 x L part vs A61(nS) - A61(1S), YPP19 lines 312-316",
+   "ours": "197/60 - 4*log(2)",
+   "reference": "197/60 - 4*log(2)",
+   "result": "equal"
+  },
+  {
+   "row": "n = 3: 2 x L part vs A61(nS) - A61(1S), CODATA22 lines 1425-1431",
+   "ours": "1966/405 - 4*log(3)",
+   "reference": "1966/405 - 4*log(3)",
+   "result": "equal"
+  },
+  {
+   "row": "n = 3: 2 x L part vs A61(nS) - A61(1S), YPP19 lines 312-316",
+   "ours": "1966/405 - 4*log(3)",
+   "reference": "1966/405 - 4*log(3)",
+   "result": "equal"
+  },
+  {
+   "row": "n = 4: 2 x L part vs A61(nS) - A61(1S), CODATA22 lines 1425-1431",
+   "ours": "95/16 - 8*log(2)",
+   "reference": "95/16 - 8*log(2)",
+   "result": "equal"
+  },
+  {
+   "row": "n = 4: 2 x L part vs A61(nS) - A61(1S), YPP19 lines 312-316",
+   "ours": "95/16 - 8*log(2)",
+   "reference": "95/16 - 8*log(2)",
+   "result": "equal"
+  },
+  {
+   "row": "n = 5: 2 x L part vs A61(nS) - A61(1S), CODATA22 lines 1425-1431",
+   "ours": "847/125 - 4*log(5)",
+   "reference": "847/125 - 4*log(5)",
+   "result": "equal"
+  },
+  {
+   "row": "n = 5: 2 x L part vs A61(nS) - A61(1S), YPP19 lines 312-316",
+   "ours": "847/125 - 4*log(5)",
+   "reference": "847/125 - 4*log(5)",
+   "result": "equal"
+  }
+ ],
+ "n_equal": 8,
+ "n_rows": 8,
+ "references": "C8's transcriptions of CODATA22 (arXiv:2409.03787v1) and YPP19, imported from helium/checks/c8/c8_hydrogenic.py"
+}
