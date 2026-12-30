@@ -1,0 +1,503 @@
+{
+ "stage": "D4 part 2",
+ "units": "m = 1; (alpha/pi) times the electron-nucleus operators dEV = pi Z alpha delta^d(r_1)(E0 - V - p_2^2/2), NN = [(Z alpha)^2/r_1^4]_eps, NF = N_1.F, pdp = p_1^i pi Z alpha delta^d(r_1) p_1^i (each + (1<->2)); alpha^2 times the electron-electron kernels (q = p1' - p1, P_a = (p_a + p_a')/2, Y = [(P1-P2).q]^2/q^2); pi alpha^3 q; (4 pi)^eps Gamma(1 + eps) pulled out per loop; lnLambda_eps = 1/eps + 2 ln(alpha^-2) - 2 ln(2 lambda); lnq = ln|q|",
+ "k2_terms": "3*t*X**2/2 + Pk*X*Pk + Pk**2*X + X*Pk**2",
+ "angular_tensor": {
+  "a": "(d + 1)/(d*(d + 2))",
+  "b": "-1/(d*(d + 2))",
+  "statement": "<delta_perp^ij khat^m khat^n> = a d^ij d^mn + b (d^im d^jn + d^in d^jm)"
+ },
+ "coefficients_of_alpha/pi_I_eps": {
+  "A <p^a X^2 p^a>": "3",
+  "B S1": "2*d/((d - 1)*(d + 2))",
+  "B S2": "-2/((d - 1)*(d + 2))",
+  "C W1 + W2": "2/(d + 2)"
+ },
+ "electron_nucleus_words": {
+  "S1": {
+   "dEV": "4",
+   "pdp": "2",
+   "NN": "1",
+   "NF": "-1"
+  },
+  "S2": {
+   "NN": "2",
+   "NF": "-2"
+  },
+  "W1+W2": {
+   "dEV": "8",
+   "NN": "2",
+   "NF": "-2"
+  }
+ },
+ "electron_electron_kernels_over_K": {
+  "S1": "-P1P1*qq - P1q**2 - P2P2*qq - P2q**2",
+  "S2": "-2*P1q**2 - 2*P2q**2",
+  "W": "-P1P1*qq - 2*P1q**2 - P2P2*qq - 2*P2q**2 - qq**2/2",
+  "S1_route2": "-P1P1*qq - P1q**2 - P2P2*qq - P2q**2"
+ },
+ "E_L3_A": {
+  "en": {
+   "dEV": {
+    "finite": "0",
+    "lnLambda_eps": "0"
+   },
+   "NN": {
+    "finite": "5/6",
+    "lnLambda_eps": "1/2"
+   },
+   "NF": {
+    "finite": "-5/3",
+    "lnLambda_eps": "-1"
+   },
+   "pdp": {
+    "finite": "0",
+    "lnLambda_eps": "0"
+   }
+  },
+  "ee": {
+   "(P1-P2)^2": {
+    "finite": "0",
+    "lnLambda_eps": "0"
+   },
+   "q^2": {
+    "finite": "0",
+    "lnLambda_eps": "0"
+   },
+   "P1.P2": {
+    "finite": "0",
+    "lnLambda_eps": "0"
+   },
+   "(P1.q)(P2.q)/q^2": {
+    "finite": "0",
+    "lnLambda_eps": "0"
+   },
+   "Y": {
+    "finite": "0",
+    "lnLambda_eps": "0"
+   },
+   "s1s2 q^2": {
+    "finite": "0",
+    "lnLambda_eps": "0"
+   }
+  },
+  "pi alpha^3 q": {
+   "finite": "2*lnq - 5/3 - 2*log(2)",
+   "lnLambda_eps": "-1"
+  }
+ },
+ "E_L3_B": {
+  "en": {
+   "dEV": {
+    "finite": "24/25",
+    "lnLambda_eps": "2/5"
+   },
+   "NN": {
+    "finite": "8/225",
+    "lnLambda_eps": "1/30"
+   },
+   "NF": {
+    "finite": "-8/225",
+    "lnLambda_eps": "-1/30"
+   },
+   "pdp": {
+    "finite": "12/25",
+    "lnLambda_eps": "1/5"
+   }
+  },
+  "ee": {
+   "(P1-P2)^2": {
+    "finite": "-24/25",
+    "lnLambda_eps": "-2/5"
+   },
+   "q^2": {
+    "finite": "0",
+    "lnLambda_eps": "0"
+   },
+   "P1.P2": {
+    "finite": "-48/25",
+    "lnLambda_eps": "-4/5"
+   },
+   "(P1.q)(P2.q)/q^2": {
+    "finite": "-64/225",
+    "lnLambda_eps": "-4/15"
+   },
+   "Y": {
+    "finite": "-32/225",
+    "lnLambda_eps": "-2/15"
+   },
+   "s1s2 q^2": {
+    "finite": "0",
+    "lnLambda_eps": "0"
+   }
+  },
+  "pi alpha^3 q": {
+   "finite": "0",
+   "lnLambda_eps": "0"
+  }
+ },
+ "E_L3_C": {
+  "en": {
+   "dEV": {
+    "finite": "248/225",
+    "lnLambda_eps": "8/15"
+   },
+   "NN": {
+    "finite": "62/225",
+    "lnLambda_eps": "2/15"
+   },
+   "NF": {
+    "finite": "-62/225",
+    "lnLambda_eps": "-2/15"
+   },
+   "pdp": {
+    "finite": "0",
+    "lnLambda_eps": "0"
+   }
+  },
+  "ee": {
+   "(P1-P2)^2": {
+    "finite": "-124/225",
+    "lnLambda_eps": "-4/15"
+   },
+   "q^2": {
+    "finite": "-62/225",
+    "lnLambda_eps": "-2/15"
+   },
+   "P1.P2": {
+    "finite": "-248/225",
+    "lnLambda_eps": "-8/15"
+   },
+   "(P1.q)(P2.q)/q^2": {
+    "finite": "-496/225",
+    "lnLambda_eps": "-16/15"
+   },
+   "Y": {
+    "finite": "-248/225",
+    "lnLambda_eps": "-8/15"
+   },
+   "s1s2 q^2": {
+    "finite": "0",
+    "lnLambda_eps": "0"
+   }
+  },
+  "pi alpha^3 q": {
+   "finite": "0",
+   "lnLambda_eps": "0"
+  }
+ },
+ "E_L3_B_first_form": {
+  "[p1^2,[V,p1^2]]": {
+   "finite": "2/225",
+   "lnLambda_eps": "1/120"
+  },
+  "p1^i [p1^j,[V,p1^j]] p1^i and p1^2 [p1^i,[V,p1^i]]": {
+   "finite": "3/25",
+   "lnLambda_eps": "1/20"
+  }
+ },
+ "E_L3_C_first_form": {
+  "[p1^i p1^2,[V,p1^i]]": {
+   "finite": "31/225",
+   "lnLambda_eps": "1/15"
+  }
+ },
+ "E_L3_sum_before_identity": {
+  "en": {
+   "dEV": {
+    "finite": "464/225",
+    "lnLambda_eps": "14/15"
+   },
+   "NN": {
+    "finite": "103/90",
+    "lnLambda_eps": "2/3"
+   },
+   "NF": {
+    "finite": "-89/45",
+    "lnLambda_eps": "-7/6"
+   },
+   "pdp": {
+    "finite": "12/25",
+    "lnLambda_eps": "1/5"
+   }
+  },
+  "ee": {
+   "(P1-P2)^2": {
+    "finite": "-68/45",
+    "lnLambda_eps": "-2/3"
+   },
+   "q^2": {
+    "finite": "-62/225",
+    "lnLambda_eps": "-2/15"
+   },
+   "P1.P2": {
+    "finite": "-136/45",
+    "lnLambda_eps": "-4/3"
+   },
+   "(P1.q)(P2.q)/q^2": {
+    "finite": "-112/45",
+    "lnLambda_eps": "-4/3"
+   },
+   "Y": {
+    "finite": "-56/45",
+    "lnLambda_eps": "-2/3"
+   },
+   "s1s2 q^2": {
+    "finite": "0",
+    "lnLambda_eps": "0"
+   }
+  },
+  "pi alpha^3 q": {
+   "finite": "2*lnq - 5/3 - 2*log(2)",
+   "lnLambda_eps": "-1"
+  }
+ },
+ "E_L3": {
+  "en": {
+   "dEV": {
+    "finite": "464/225",
+    "lnLambda_eps": "14/15"
+   },
+   "NN": {
+    "finite": "103/90",
+    "lnLambda_eps": "2/3"
+   },
+   "NF": {
+    "finite": "-103/45",
+    "lnLambda_eps": "-4/3"
+   },
+   "pdp": {
+    "finite": "12/25",
+    "lnLambda_eps": "1/5"
+   }
+  },
+  "ee": {
+   "(P1-P2)^2": {
+    "finite": "-68/45",
+    "lnLambda_eps": "-2/3"
+   },
+   "q^2": {
+    "finite": "-62/225",
+    "lnLambda_eps": "-2/15"
+   },
+   "P1.P2": {
+    "finite": "-136/45",
+    "lnLambda_eps": "-4/3"
+   },
+   "(P1.q)(P2.q)/q^2": {
+    "finite": "-112/45",
+    "lnLambda_eps": "-4/3"
+   },
+   "Y": {
+    "finite": "0",
+    "lnLambda_eps": "0"
+   },
+   "s1s2 q^2": {
+    "finite": "0",
+    "lnLambda_eps": "0"
+   }
+  },
+  "pi alpha^3 q": {
+   "finite": "8*lnq/3 - 103/45 - 8*log(2)/3",
+   "lnLambda_eps": "-4/3"
+  }
+ },
+ "H_L": {
+  "en": {
+   "dEV": {
+    "finite": "-161/225",
+    "lnLambda_eps": "-11/15"
+   },
+   "NN": {
+    "finite": "53/90",
+    "lnLambda_eps": "1/3"
+   },
+   "NF": {
+    "finite": "-53/45",
+    "lnLambda_eps": "-2/3"
+   },
+   "pdp": {
+    "finite": "341/450",
+    "lnLambda_eps": "11/30"
+   }
+  },
+  "ee": {
+   "(P1-P2)^2": {
+    "finite": "-2/5",
+    "lnLambda_eps": "0"
+   },
+   "q^2": {
+    "finite": "188/225",
+    "lnLambda_eps": "8/15"
+   },
+   "P1.P2": {
+    "finite": "64/45",
+    "lnLambda_eps": "4/3"
+   },
+   "(P1.q)(P2.q)/q^2": {
+    "finite": "-4/15",
+    "lnLambda_eps": "0"
+   },
+   "Y": {
+    "finite": "0",
+    "lnLambda_eps": "0"
+   },
+   "s1s2 q^2": {
+    "finite": "7/27",
+    "lnLambda_eps": "1/9"
+   }
+  },
+  "pi alpha^3 q": {
+   "finite": "8*lnq/3 - 8*log(2)/3 - 73/45",
+   "lnLambda_eps": "-4/3"
+  }
+ },
+ "H_L1_in_basis": {
+  "en": {
+   "dEV": {
+    "finite": "-5/9",
+    "lnLambda_eps": "-1/3"
+   },
+   "NN": {
+    "finite": "0",
+    "lnLambda_eps": "0"
+   },
+   "NF": {
+    "finite": "0",
+    "lnLambda_eps": "0"
+   },
+   "pdp": {
+    "finite": "5/18",
+    "lnLambda_eps": "1/6"
+   }
+  },
+  "ee": {
+   "(P1-P2)^2": {
+    "finite": "0",
+    "lnLambda_eps": "0"
+   },
+   "q^2": {
+    "finite": "5/9",
+    "lnLambda_eps": "1/3"
+   },
+   "P1.P2": {
+    "finite": "20/9",
+    "lnLambda_eps": "4/3"
+   },
+   "(P1.q)(P2.q)/q^2": {
+    "finite": "-20/9",
+    "lnLambda_eps": "-4/3"
+   },
+   "Y": {
+    "finite": "0",
+    "lnLambda_eps": "0"
+   },
+   "s1s2 q^2": {
+    "finite": "7/27",
+    "lnLambda_eps": "1/9"
+   }
+  },
+  "pi alpha^3 q": {
+   "finite": "0",
+   "lnLambda_eps": "0"
+  }
+ },
+ "H_L2_in_basis": {
+  "en": {
+   "dEV": {
+    "finite": "-20/9",
+    "lnLambda_eps": "-4/3"
+   },
+   "NN": {
+    "finite": "-5/9",
+    "lnLambda_eps": "-1/3"
+   },
+   "NF": {
+    "finite": "10/9",
+    "lnLambda_eps": "2/3"
+   },
+   "pdp": {
+    "finite": "0",
+    "lnLambda_eps": "0"
+   }
+  },
+  "ee": {
+   "(P1-P2)^2": {
+    "finite": "10/9",
+    "lnLambda_eps": "2/3"
+   },
+   "q^2": {
+    "finite": "5/9",
+    "lnLambda_eps": "1/3"
+   },
+   "P1.P2": {
+    "finite": "20/9",
+    "lnLambda_eps": "4/3"
+   },
+   "(P1.q)(P2.q)/q^2": {
+    "finite": "40/9",
+    "lnLambda_eps": "8/3"
+   },
+   "Y": {
+    "finite": "0",
+    "lnLambda_eps": "0"
+   },
+   "s1s2 q^2": {
+    "finite": "0",
+    "lnLambda_eps": "0"
+   }
+  },
+  "pi alpha^3 q": {
+   "finite": "2/3",
+   "lnLambda_eps": "0"
+  }
+ },
+ "checks": {
+  "delta_{k^2}(X - Pk + k^2/2)^3 = (3/2)k^2 X^2 + Pk Pk X + Pk X Pk + X Pk Pk": true,
+  "shift e^{ikr} f(p) e^{-ikr} = f(p - k) for p^j and p^2/2 (d=3, pointwise)": true,
+  "part 1's rule c(eps) I_eps = c0 (5/18 + lnL/6) + c1/6, from I_eps's closed form": true,
+  "the rule equals the direct series for one coefficient of E_L3^B, 2d/((d-1)(d+2))": true,
+  "resolvent's 1/k^4 coefficient is +(H0 - E0)^3 (part 1's series)": true,
+  "tensor: a = (d+1)/(d(d+2)), b = -1/(d(d+2)) (symbolic d)": true,
+  "tensor: all 81 components by explicit integration in d = 3": true,
+  "tensor: all 256 components by explicit integration in d = 4": true,
+  "J = e^2 int d^dk/((2pi)^d 2k^3) = (2d/(d-1)) (alpha/pi) I_eps": true,
+  "E_L3^A coefficient 3 (no d)": true,
+  "E_L3^B = (2/((d-1)(d+2))) (d S1 - S2)": true,
+  "E_L3^C = (2/(d+2)) (W1 + W2)": true,
+  "eigenstate reductions in the matrix model (relative 1e-10)": true,
+  "negative control: the reductions fail on a non-eigenvector": true,
+  "<A X A> = (1/2)<[A,[X,A]]> (part 1's exact matrix example)": true,
+  "S1 identity as Hermitian parts (d=2, pointwise)": true,
+  "S1 identity as Hermitian parts (d=3, pointwise)": true,
+  "S1 identity does not hold without the Hermitian part (d=2): its right side is not Hermitian": true,
+  "[p1^2,[v1,p1^2]] = 2[X,[v1,p1^2]] + 4 grad v1.grad V (d=2, pointwise)": true,
+  "[p1^2,[v1,p1^2]] = 2[X,[v1,p1^2]] + 4 grad v1.grad V (d=3, pointwise)": true,
+  "negative control: with 2 grad v1.grad V it fails (d=2)": true,
+  "part 1's [p^i p^2,[h,p^i]] identity (d=2, pointwise)": true,
+  "part 1's [p^i p^2,[h,p^i]] identity (d=3, pointwise)": true,
+  "negative control: part 1's identity with the p2 term's sign flipped fails (d=2)": true,
+  "[V,[p1^2,h]] = 2 grad h.grad V (d=3, pointwise)": true,
+  "Herm(p1^2 f) = {X,f} + 2(E0-V)f - f p2^2 and p2 f(r1) p2 = f p2^2 (d=2, pointwise)": true,
+  "sum_a (grad_a V)^2 = {NN - 2NF + (1<->2)} + 2F.F; grad v1 = N1; grad_1 V = N1 - F (d=3, explicit)": true,
+  "negative control: with +2 NF it fails": true,
+  "[p^a,V][V,p^a] = (grad V)^2 (d=3, pointwise)": true,
+  "S1's kernel by two routes (direct; 5(a)'s Hermitian form)": true,
+  "E_L3 total: no Y left": true,
+  "H_L1 kernel re-expanded here equals part 1's stored coefficients": true,
+  "H_L2's delta(E0 - V) and p2 delta p2 terms combine into dEV (ratio -1/2)": true,
+  "H_L2's kernel has no Y": true
+ },
+ "all_checks_pass": true,
+ "inputs": [
+  "the definition of E_L3 (PYP21r eq:low:1's third term, the prefactor e^2 int d^dk/((2pi)^d 2k) as for E_L1 and E_L2 in part 1)",
+  "d4_low_energy.json and d4_low_energy.py (I_eps and its expansion rule, Gram algebra, H_L1; stage D4 part 1, 58d4c60)",
+  "d4_l2c.json (the identity 2ph:to:3ph and H_L2; stage D4 part 1b, 9e3324f)",
+  "d6_e5_e6.json (F.F in momentum space, g(eps); stage D6 part 4)"
+ ],
+ "notes": [
+  "the lower terms of the resolvent with the k^2 terms of the exponentials give powers of Lambda, not logarithms; they are dropped as in part 1 (a statement, not a check)",
+  "Gauss' law in d dimensions, nabla^2 v_1 = 4 pi Z alpha delta^d(r_1), as in parts 1 and 1b",
+  "the four electron-nucleus operators carry + (1<->2); for electron 2, NF stands for the (1<->2) image of N_1.F, which is -N_2.F (checked in item 5(e))"
+ ]
+}
