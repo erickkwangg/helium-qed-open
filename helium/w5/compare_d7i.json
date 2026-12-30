@@ -62,5 +62,11 @@
  ],
  "rows_equal": 8,
  "rows_total": 8,
- "lnlambda_is_minus_2_L": true
+ "lnlambda_is_minus_2_L": true,
+ "chi0_solved_from_each_n": {
+  "2": "1/6",
+  "3": "1/6",
+  "4": "1/6",
+  "5": "1/6"
+ }
 }

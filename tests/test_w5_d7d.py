@@ -133,6 +133,7 @@ def test_jcp05_formula_and_stored_comparison():
     res = json.loads((W5 / "compare_d7i.json").read_text())
     assert res["rows_equal"] == res["rows_total"] == 8 and res["lnlambda_is_minus_2_L"]
     assert res["chi0_ours"] == "1/6"
+    assert res["chi0_solved_from_each_n"] == {"2": "1/6", "3": "1/6", "4": "1/6", "5": "1/6"}
     # the transcription at n = 2, by hand from the printed formula: gamma + Psi(2) - ln 2 = 1 - ln 2
     const, logc = compare_d7i.jcp05(2)
     l2 = sp.log(2)

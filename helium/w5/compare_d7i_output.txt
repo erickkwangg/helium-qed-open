@@ -18,4 +18,5 @@ JCP05: without L(nS) - L(1S), Z = 1 in the logarithm (PYP21r lines 1889-1894); g
 | 5 | coefficient of ln(alpha^-2/2) | 847/125 - 4*log(5) | 847/125 - 4*log(5) | yes |
 
 ours: the ln(lambda) coefficient is -2 x the L coefficient at every n (so lambda enters only through L - 2 ln(lambda) = -2 ln(Lambda) - 2 ln 2): True
+chi0 as an unknown, solved from JCP05's constant at each n: n = 2: 1/6, n = 3: 1/6, n = 4: 1/6, n = 5: 1/6; all equal to our chi0 = 1/6 (from the matching to F_H): True
 8 of 8 rows equal

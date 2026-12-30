@@ -23,6 +23,9 @@ Ours: (pi/Z^6)[n^3 E(nS) - E(1S)] = constant + chi0 x c_chi + L x c_L + ln(lambd
 d7_hydrogen_diff.json, with chi0 = 1/6 from d7_matching.json (ours: fixed by the matching to F_H).
 Rows, for n = 2 to 5: the part without the logarithm, and the coefficient of ln(alpha^-2/2). Exact (SymPy).
 
+Also: chi0 treated as an unknown and solved from JCP05's constant at each n, a second route to chi0 beside the
+matching to F_H (stage D7 part 5).
+
 What this adds to run 17: the constant parts and our chi0 against a source other than PYP21r. JCP05's formula is the
 same as PYP21r's printed eq. hydrogen:diff, which run 17 compared (compare_d7d.py), and the two papers share an
 author, so JCP05 is a second source, not an independent derivation.
@@ -114,6 +117,7 @@ def main(argv=None):
     w("|---|---|---|---|---|")
     rows = []
     lam_ok = True
+    solved = {}
     for n in (2, 3, 4, 5):
         rec = diff["normalized_difference"][f"{n}s"]
         c, cchi, cL, clam = (sp.sympify(rec[k]) for k in ("constant", "chi0", "L", "lnlambda"))
@@ -121,6 +125,9 @@ def main(argv=None):
         ours_const = sp.expand(c + chi0 * cchi)
         ours_log = sp.expand(2 * cL)               # L = 2 ln(alpha^-2/2)
         j_const, j_log = jcp05(n)
+        # chi0 as an unknown: the value that JCP05's constant needs at this n (a second route to chi0, beside the
+        # matching to F_H of stage D7 part 5)
+        solved[n] = sp.nsimplify(sp.simplify(sp.expand_log((j_const - c) / cchi, force=True)))
         for part, a, b in (("without the logarithm", ours_const, j_const),
                            ("coefficient of ln(alpha^-2/2)", ours_log, j_log)):
             eq = same(a, b)
@@ -129,13 +136,17 @@ def main(argv=None):
     w("")
     w(f"ours: the ln(lambda) coefficient is -2 x the L coefficient at every n (so lambda enters only through "
       f"L - 2 ln(lambda) = -2 ln(Lambda) - 2 ln 2): {lam_ok}")
+    w("chi0 as an unknown, solved from JCP05's constant at each n: "
+      + ", ".join(f"n = {n}: {v}" for n, v in solved.items())
+      + f"; all equal to our chi0 = {chi0} (from the matching to F_H): {all(v == chi0 for v in solved.values())}")
     n_eq = sum(r["equal"] for r in rows)
     w(f"{n_eq} of {len(rows)} rows equal")
     res = {"compared_with": "JCP05 arXiv:physics/0603123v1 nrqed4.tex eq. (resnS), lines 1191-1206 (PYP21r's "
                             "'eq. (3.43)'), without the Bethe-logarithm part, Z = 1 in the logarithm",
            "transcription": "single reading in this script (not yet re-transcribed blind)",
            "chi0_ours": str(chi0), "rows": rows, "rows_equal": n_eq, "rows_total": len(rows),
-           "lnlambda_is_minus_2_L": bool(lam_ok)}
+           "lnlambda_is_minus_2_L": bool(lam_ok),
+           "chi0_solved_from_each_n": {str(n): str(v) for n, v in solved.items()}}
     (HERE / "compare_d7i.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
     print("\n".join(out))
     return 0 if n_eq == len(rows) and lam_ok else 1
