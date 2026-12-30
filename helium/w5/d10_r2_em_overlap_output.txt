@@ -1,0 +1,12 @@
+W5 stage D10 part 5, step 5b part 2b': where the k2 << q end of D5's dropped term belongs (d10_r2_em_overlap.py)
+Units: pi alpha^3 q; m = 1; ln_K = ln(K/m), ln_mu = ln(mu/m). From committed JSON only. Internal.
+
+1. c0 in pi q (6 x the ln Lambda_eps coefficient): E_L2^C -4; assembled H_L2 0; so E_L2^B's part moved by identity 2ph has 4
+2. H_L1 has no pi q entry; step 5a's c0(H_L1 + H_L2) in pi q = 0
+3. D5's dropped term at photon mass + its LS partner = -4*ln_K/3 + 4*ln_mu/3 - 4*log(2)/3 + 4/3 + (-2/9) = -4*ln_K/3 + 4*ln_mu/3 - 4*log(2)/3 + 10/9
+   c0(E_L2^C) S = -4*ln_K/3 + 4*ln_mu/3 - 4*log(2)/3 + 10/9: equal True
+4. the kept terms' soft region (4 S) = 4*ln_K/3 - 4*ln_mu/3 - 10/9 + 4*log(2)/3 = -c0(E_L2^C) S: True
+   controls: with c0(H_L2) = 0 or c0(E_L3) = -8 in place of c0(E_L2^C), item 3 fails
+
+Checks: 1a_rule_c0_is_6_x_pole_on_step_5a_total: pass, 1b_c0_E_L2C_is_-4: pass, 1c_c0_H_L2_is_0: pass, 2a_H_L1_has_no_pi_q_entry: pass, 2b_step_5a_c0_H_L1+H_L2_is_c0_H_L2: pass, 2c_identity_part_of_H_L2_has_c0_+4: pass, 3a_ln(2K/mu)_coefficient_matches: pass, 3b_dropped_plus_LS_is_c0(E_L2C)_S: pass, 3c_no_ln_q: pass, 4a_kept_soft_is_-c0(E_L2C)_S: pass, 4b_six_orderings_soft_region_zero: pass, 5a_control_c0_H_L2_fails: pass, 5b_control_c0_E_L3_fails: pass
+All checks pass: True

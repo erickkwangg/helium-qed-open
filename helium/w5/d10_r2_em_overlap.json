@@ -1,0 +1,40 @@
+{
+ "stage": "D10 part 5, step 5b part 2b' (where the k2 << q end of D5's dropped term belongs)",
+ "units": "pi alpha^3 q; m = 1; ln_K = ln(K/m), ln_mu = ln(mu/m)",
+ "checks": {
+  "1a_rule_c0_is_6_x_pole_on_step_5a_total": true,
+  "1b_c0_E_L2C_is_-4": true,
+  "1c_c0_H_L2_is_0": true,
+  "2a_H_L1_has_no_pi_q_entry": true,
+  "2b_step_5a_c0_H_L1+H_L2_is_c0_H_L2": true,
+  "2c_identity_part_of_H_L2_has_c0_+4": true,
+  "3a_ln(2K/mu)_coefficient_matches": true,
+  "3b_dropped_plus_LS_is_c0(E_L2C)_S": true,
+  "3c_no_ln_q": true,
+  "4a_kept_soft_is_-c0(E_L2C)_S": true,
+  "4b_six_orderings_soft_region_zero": true,
+  "5a_control_c0_H_L2_fails": true,
+  "5b_control_c0_E_L3_fails": true
+ },
+ "all_checks_pass": true,
+ "c0_pi_q": {
+  "E_L2_C": "-4",
+  "H_L2": "0",
+  "identity_part": "4"
+ },
+ "dropped_plus_LS": "-4*ln_K/3 + 4*ln_mu/3 - 4*log(2)/3 + 10/9",
+ "c0_E_L2C_times_S": "-4*ln_K/3 + 4*ln_mu/3 - 4*log(2)/3 + 10/9",
+ "kept_soft": "4*ln_K/3 - 4*ln_mu/3 - 10/9 + 4*log(2)/3",
+ "not_done": [
+  "the operator identity between D5's dropped term and E_L2^C's kernel",
+  "E_L2^C's finite part"
+ ],
+ "inputs": [
+  "d4_l2c.json (E_L2^C, H_L2, identity_2ph)",
+  "d4_low_energy.json (H_L1)",
+  "d10_r2_chi_blocks.json (c0 table)",
+  "d10_pole_map.json",
+  "d10_r2_hydrogen.json (S)",
+  "d10_r2_em_ls.json (dropped term, its LS partner, the kept soft region)"
+ ]
+}
