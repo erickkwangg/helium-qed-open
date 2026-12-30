@@ -2376,3 +2376,88 @@ Tests: `tests/test_w5_d10_r2.py` gained three fast tests (step 3a's committed va
 - 19 built-in checks pass; identical under two hash seeds. New claim P-242, at `derived`; not checked by W5c or an expert.
 - **Corrections.** 37e item 2 said step 4 was next, with a plan not yet checked. That was out of date after this step; it now names what is left (the χ blocks). The task entry's "Next" and test count were also out of date and are corrected.
 - Tests: `tests/test_w5_d10_r2.py` gained a fast test that reruns the script (about 1 s) and checks both rows; 11 fast and 4 slow tests.
+
+## 38. Run 29 (2026-12-30, GitHub Actions run 52726088259; Claude Opus 5.5, max effort)
+
+### 38a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 27af67f | Rule QS1 (`qs1_q57_s.py`): Q₅₇ of 2³S at quadrature order 12, H5's route unchanged; pushed before any of its rows |
+| 47b893e | Rule S9 (`s9_q57s.py`): rules S5 to S8 re-applied with Q₅₇ of 2³S from QS1; pushed before QS1's value existed (its rows were running) |
+| 8639bb6 | QS1 applied once: the five rows (`qs1_rows/`) and `qs1_value.json`, `qs1_value_output.txt`; no comparison yet |
+| ea62422 | S9 applied once: `s9_values.json`, `s9_values_output.txt` |
+| 45c1df1 | `compare_qs1.py` and its output: QS1 against H5's value and against PYP21 Table 4 |
+| e016e75 | `table_w5.py` takes 2³S's E_VP, E_SE and total from S9; `tests/test_w5_qs1.py`; `tests/test_w5_table.py` extended |
+| (next) | This record, the task entry, claim P-243, the journal entry |
+
+Why this step: 37e item 1 (E₂) still waits for the owner, and item 2 (D10 part 5's χ blocks) was judged low priority. Item 3 lists Q₅₇ of 2³S at quadrature order 12 (34h item 3). Q₅₇ was the second part of the u of 2³S's total, the preregistered row (5.7 × 10⁻⁴ of 1.59 × 10⁻³ α⁷m), and the job fits the cloud runner.
+
+### 38b. Rule QS1: Q₅₇ of 2³S at quadrature order 12 (`qs1_value_output.txt`)
+
+- **Route.** H5's `q57_log.run_one` (integration by parts, `ea_prime.log_rule`), imported unchanged, on 2³S states from H3's solver (`states.solve_state`, 512 bits). One solve per Ω serves every order at that Ω (34f's lesson on memory). `log_rule(n)` has n Gauss points per panel and fixed panel breaks, so between the order rows only n changes.
+- **Rule** (docstring, 27af67f). Production rows (Ω, order) = (8, 12), (10, 12), (12, 12), (12, 10), (12, 8); value = the row (12, 12).
+  - u = the basis tail of the three order-12 rows + the same tail function on the order series at Ω = 12 (orders 8, 10, 12).
+  - The order part differs from H5's and QP1's, which was the last order step alone. With three orders the tail function can be used. It is never smaller than the last step, and it is three times the last step if the steps do not fall clearly.
+  - A new check (6): the order steps must fall, or the rule gives no value.
+- **Rows.** At order 12: 25.512 047 941 (Ω = 8), 25.511 834 661 (10), 25.511 836 511 (12). Basis steps −2.13 × 10⁻⁴ and +1.85 × 10⁻⁶, as at order 10.
+  - At Ω = 12 the order steps are +4.02 × 10⁻⁵ (8 → 10) and +2.05 × 10⁻⁶ (10 → 12), ratio 0.051.
+  - The step from order 10 to 12 is +2.05 × 10⁻⁶ at Ω = 8 and 10 too (against H5's order-10 rows). So the quadrature error does not depend on the basis, as QP1 had seen for 2³P's order step.
+- **Value: Q₅₇(2³S) = 25.511 836 51, u 3.9 × 10⁻⁶** (basis 1.85 × 10⁻⁶, quadrature order 2.05 × 10⁻⁶). An estimate. H5's was 25.511 834 46, u 4.2 × 10⁻⁵, so u is 11 times smaller.
+- **Checks, all pass:**
+  - (1) each row's energy equals H5's stored energy at its Ω to 4 × 10⁻²⁵, with H5's N;
+  - (2) the rows (12, 10) and (12, 8) reproduce H5's committed rows: Q₅₇ to 3 × 10⁻¹⁴ and 4 × 10⁻¹³, L2 to 9 × 10⁻¹⁴ and 3 × 10⁻¹³;
+  - (3) the quadrature norms are within 3.6 × 10⁻⁹ (order 8), 6 × 10⁻¹² (order 10) and 1 × 10⁻¹⁴ (order 12) of the exact norm;
+  - (4) f(0) is H3's exact Q₁;
+  - (5) the basis steps fall, and (6) the order steps fall.
+- Printed and not used: Q₅₇ with Kato's cusp (25.511 836 12 at (12, 12)), and Q₅₆.
+- **Cost.** Four processes side by side, with three parts of the fast test set running. The Ω = 12 solves took 122 s and 145 s; the order-12 quadratures 343 s (Ω = 8), 371 s (10) and 412 s (12). About 1 GB of memory per process.
+
+### 38c. Compared after the push (`compare_qs1_output.txt`)
+
+- **QS1 against H5** (both ours): QS1 − H5 = +2.05 × 10⁻⁶, 0.05 of H5's u. So H5's u covered its quadrature error, with room to spare.
+- **Exploratory: QS1 against PYP21 Table 4** (25.511 837). H5, a `waived` task, compared Q₅₇ with Table 4 before W5 started. ours − printed = −4.9 × 10⁻⁷, U = 4.4 × 10⁻⁶: **agree** (|d|/U = 0.11). H5's value also agreed, with a U ten times larger.
+
+### 38d. Rule S9 (`s9_values_output.txt`)
+
+- **What it does:** rules S5, S6 and S7, imported unchanged, with one input changed, Q₅₇ of 2³S (value and u) from QS1. 2³P keeps rule S8's values; S9 recomputes them with QP1's Q₅₇ only as a guard (reproduced to 10⁻¹²). He⁺ is unchanged. The guards are S8's, applied to 2³S, and all pass.
+- **2³S, units α⁷m** (estimates; h₂ still a symbol, no value of it used):
+  - E_SE = A + B h₂ with A = −379.062 673 689 (u 1.09 × 10⁻³). Was −379.062 701 065 (u 1.60 × 10⁻³).
+  - E_VP = −36.095 749 564 (u 2.1 × 10⁻⁵). Was −36.095 749 738 (u 2.4 × 10⁻⁵).
+  - Total = A_T + B h₂ with **A_T = −487.406 667 955 (joint u 1.07 × 10⁻³)**. Was −487.406 695 505 (u 1.59 × 10⁻³). B = −0.008 456 470, unchanged.
+  - In kHz (rule S5's constants): the total moves by +0.004 kHz, and its u falls from 0.22 to 0.15 kHz.
+- **What is left of that u:** S_HR 1.01 × 10⁻³ (94 %), Q₅₇ 5.3 × 10⁻⁵, the rest under 2 × 10⁻⁶ each.
+- **Effect on the preregistered row.** Once h₂ is set, 2³S's total is compared with U = u + |h₂| u(B) + 0.002 (the four printed half-units; u(B) is 8 × 10⁻¹¹): 3.07 × 10⁻³ now, against 3.59 × 10⁻³ before, about 15 % stricter. S9 was pushed before QS1's value existed. The total has still not been compared with Table 5.
+
+### 38e. The per-term table takes S9's 2³S values (`table_w5_output.txt`)
+
+- 2³S's E_VP row and its two pending rows (E_SE, the total) now carry rule S9's values. The rows of S5 to S7 that S9 replaces are printed under them and kept in the JSON (`replaced_by_S9`).
+- S8's guards now run on the table with S8 alone, and S9's on the change from that table, so each rule is checked to change only its own state's three rows. Both pass. The earlier guards still run on the stored S5 to S7 values.
+- **Counts unchanged:** 13 agree, 2 in between, 8 more than 3U apart (unconfirmed); 4 pending. E_VP(2³S): d = −1.750 × 10⁻³, U = 5.21 × 10⁻⁴, 3.36 U (S5: 3.34 U). It is still explained by VP3's shift, and C0's M4 reading still gives "in between".
+- The owner's command (33c) is unchanged: `python helium/w5/table_w5.py --h2=VALUE --outdir DIR`. It now uses S9's 2³S values and S8's 2³P values.
+
+### 38f. Mistakes and corrections in run 29
+
+None changed a value or reached a pushed file.
+- My first start of the row processes put `mkdir` and the first process into one background job. The other three then started before their log folder existed and stopped at once, with no row written. I started those three again 15 s later. The first process had started correctly and was left running.
+- `git pull --rebase` refused once because of uncommitted edits (the table script and its tests). I used `--autostash`; nothing was lost.
+- A test line I first wrote assumed that the number of quadrature points scales exactly as n³. It does not (the inner panels depend on the outer nodes). Before any test run I replaced it with a check of H5's two stored point counts.
+- Before pushing the rule I ran it once on a tiny basis (Ω = 4, orders 4 and 3), written to /tmp. That only tested the machinery and was not kept.
+
+### 38g. Status of the claims
+
+New claim P-243 (QS1, S9 and the table's switch), at `derived`. Not checked by W5c or an expert. P-236 and P-237 stand as written; their counts still hold.
+
+Tests: `tests/test_w5_qs1.py`, 8 fast tests.
+- They re-apply QP1's analogue, QS1, to the committed rows (value and form of u).
+- They show that QS1 refuses a missing row, growing basis or order steps, a row (12, 10) or (12, 8) that does not reproduce H5's, and a different state.
+- They check that the rows are H5's formulas; rerun S9 and its dry run in a temporary folder; check that S9 changes only 2³S, only through Q₅₇, and that its 2³P guard passed; and check that `compare_qs1.py` reproduces its committed output.
+
+`tests/test_w5_table.py` gains two tests (the S9 overlay with the `--h2` arithmetic on made-up printed values; S9's guard stops the script on a tampered value), and its earlier tests now expect S9's 2³S rows. Both files: 18 passed in 10 s.
+
+### 38h. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. 2³S's u is now almost all S_HR (1.0 × 10⁻³ of 1.07 × 10⁻³). Rule SH2's u parts are the Ω step, the order step and the noise term (1.4, 1.6 and 1.9 × 10⁻⁴; 12e). Its long-double rows took 18 to 27 minutes each, and larger bases raise the noise term (35b). So there is no quick gain; a method step comes first (35f item 3).
+3. Q₅₇ of 2³P at order 12. For 2³S the order step from 10 to 12 is 2 × 10⁻⁶ at every Ω; if 2³P behaves alike, its order part (4.3 × 10⁻⁵) would fall about twentyfold. It needs one more Ω = 16 solve of 2³P (about 25 minutes here) and would cut the u of 2³P's total by about 7 % (Q₅₇'s part is 7.7 × 10⁻⁴ of 7.2 × 10⁻³). Low priority.
+4. As before (37e items 2 and 3): D10 part 5's χ blocks; the off-shell vertex check; the A² vertex of E₂ once the owner has decided; E₉ in d = 5.
