@@ -1,0 +1,172 @@
+{
+ "stage": "W5 D2 part 4: on-shell second-order amplitude in two static fields (Dirac, Pauli term)",
+ "units": "m = 1; unit Fourier amplitudes; T2 = sum_orders N_D/(eta^2 D) through eta^2",
+ "kinematics": {
+  "p": "(P1, P2, -Q3/2)",
+  "p'": "(P1, P2, Q3/2)",
+  "q1": "(a1, a2, a3)",
+  "q2": "(-a1, -a2, Q3 - a3)"
+ },
+ "orders": {
+  "12": {
+   "D_over_eta2": "-2*P1*a1 - 2*P2*a2 + Q3*a3 - a1**2 - a2**2 - a3**2",
+   "N_D": {
+    "0": [
+     "2",
+     "0",
+     "0",
+     "0"
+    ],
+    "1": [
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "2": [
+     "P1**2 + P1*a1 + P2**2 + P2*a2 - Q3**2*kappa/2 + Q3*a3*kappa - a1**2*kappa - a2**2*kappa - a3**2*kappa",
+     "-I*P2*Q3*kappa - I*P2*Q3/2 - I*Q3*a2*kappa - I*Q3*a2/2",
+     "I*P1*Q3*kappa + I*P1*Q3/2 + I*Q3*a1*kappa + I*Q3*a1/2",
+     "0"
+    ],
+    "3": [
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "4": [
+     "-P1**4/4 - P1**3*a1/2 - P1**2*P2**2/2 - P1**2*P2*a2/2 - P1**2*Q3**2/16 - P1**2*Q3*a3*kappa**2/2 - P1**2*Q3*a3*kappa/2 + P1**2*a1**2*kappa/2 + P1**2*a2**2*kappa**2/2 + P1**2*a2**2*kappa/2 + P1**2*a3**2*kappa**2/2 + P1**2*a3**2*kappa/2 - P1*P2**2*a1/2 - P1*P2*a1*a2*kappa**2 - P1*Q3**2*a1*kappa**2/4 - P1*Q3**2*a1*kappa/4 - P1*Q3**2*a1/8 + P1*Q3*a1*a3*kappa**2/4 - P1*a1**3*kappa**2/4 - P1*a1*a2**2*kappa**2/4 - P1*a1*a3**2*kappa**2/4 - P2**4/4 - P2**3*a2/2 - P2**2*Q3**2/16 - P2**2*Q3*a3*kappa**2/2 - P2**2*Q3*a3*kappa/2 + P2**2*a1**2*kappa**2/2 + P2**2*a1**2*kappa/2 + P2**2*a2**2*kappa/2 + P2**2*a3**2*kappa**2/2 + P2**2*a3**2*kappa/2 - P2*Q3**2*a2*kappa**2/4 - P2*Q3**2*a2*kappa/4 - P2*Q3**2*a2/8 + P2*Q3*a2*a3*kappa**2/4 - P2*a1**2*a2*kappa**2/4 - P2*a2**3*kappa**2/4 - P2*a2*a3**2*kappa**2/4",
+     "I*P1**2*P2*Q3/8 + I*P1**2*Q3*a2*kappa**2/2 + I*P1**2*Q3*a2*kappa/2 + I*P1**2*Q3*a2/4 - I*P1*P2*Q3*a1*kappa**2/2 - I*P1*P2*Q3*a1*kappa/2 + I*P1*Q3*a1*a2*kappa**2/4 + I*P2**3*Q3/8 + I*P2**2*Q3*a2/4 + I*P2*Q3**3/32 + I*P2*Q3**2*a3*kappa**2/4 + I*P2*Q3**2*a3*kappa/4 - I*P2*Q3*a1**2*kappa**2/4 - I*P2*Q3*a1**2*kappa/4 - I*P2*Q3*a2**2*kappa/4 - I*P2*Q3*a3**2*kappa**2/4 - I*P2*Q3*a3**2*kappa/4 + I*Q3**3*a2*kappa**2/8 + I*Q3**3*a2*kappa/8 + I*Q3**3*a2/16 - I*Q3**2*a2*a3*kappa**2/8 + I*Q3*a1**2*a2*kappa**2/8 + I*Q3*a2**3*kappa**2/8 + I*Q3*a2*a3**2*kappa**2/8",
+     "-I*P1**3*Q3/8 - I*P1**2*Q3*a1/4 - I*P1*P2**2*Q3/8 + I*P1*P2*Q3*a2*kappa**2/2 + I*P1*P2*Q3*a2*kappa/2 - I*P1*Q3**3/32 - I*P1*Q3**2*a3*kappa**2/4 - I*P1*Q3**2*a3*kappa/4 + I*P1*Q3*a1**2*kappa/4 + I*P1*Q3*a2**2*kappa**2/4 + I*P1*Q3*a2**2*kappa/4 + I*P1*Q3*a3**2*kappa**2/4 + I*P1*Q3*a3**2*kappa/4 - I*P2**2*Q3*a1*kappa**2/2 - I*P2**2*Q3*a1*kappa/2 - I*P2**2*Q3*a1/4 - I*P2*Q3*a1*a2*kappa**2/4 - I*Q3**3*a1*kappa**2/8 - I*Q3**3*a1*kappa/8 - I*Q3**3*a1/16 + I*Q3**2*a1*a3*kappa**2/8 - I*Q3*a1**3*kappa**2/8 - I*Q3*a1*a2**2*kappa**2/8 - I*Q3*a1*a3**2*kappa**2/8",
+     "0"
+    ]
+   },
+   "Z": {
+    "0": [
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "1": [
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "2": [
+     "-Q3*a3*kappa**2/8 - Q3*a3*kappa/4 - Q3*a3/8 + a1**2*kappa**2/8 + a1**2*kappa/4 + a1**2/8 + a2**2*kappa**2/8 + a2**2*kappa/4 + a2**2/8 + a3**2*kappa**2/8 + a3**2*kappa/4 + a3**2/8",
+     "I*Q3*a2*kappa**2/8 + I*Q3*a2*kappa/4 + I*Q3*a2/8",
+     "-I*Q3*a1*kappa**2/8 - I*Q3*a1*kappa/4 - I*Q3*a1/8",
+     "0"
+    ]
+   }
+  },
+  "21": {
+   "D_over_eta2": "2*P1*a1 + 2*P2*a2 + Q3*a3 - a1**2 - a2**2 - a3**2",
+   "N_D": {
+    "0": [
+     "2",
+     "0",
+     "0",
+     "0"
+    ],
+    "1": [
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "2": [
+     "P1**2 - P1*a1 + P2**2 - P2*a2 - Q3**2*kappa/2 + Q3*a3*kappa - a1**2*kappa - a2**2*kappa - a3**2*kappa",
+     "-I*P2*Q3*kappa - I*P2*Q3/2 + I*Q3*a2*kappa + I*Q3*a2/2",
+     "I*P1*Q3*kappa + I*P1*Q3/2 - I*Q3*a1*kappa - I*Q3*a1/2",
+     "0"
+    ],
+    "3": [
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "4": [
+     "-P1**4/4 + P1**3*a1/2 - P1**2*P2**2/2 + P1**2*P2*a2/2 - P1**2*Q3**2/16 - P1**2*Q3*a3*kappa**2/2 - P1**2*Q3*a3*kappa/2 + P1**2*a1**2*kappa/2 + P1**2*a2**2*kappa**2/2 + P1**2*a2**2*kappa/2 + P1**2*a3**2*kappa**2/2 + P1**2*a3**2*kappa/2 + P1*P2**2*a1/2 - P1*P2*a1*a2*kappa**2 + P1*Q3**2*a1*kappa**2/4 + P1*Q3**2*a1*kappa/4 + P1*Q3**2*a1/8 - P1*Q3*a1*a3*kappa**2/4 + P1*a1**3*kappa**2/4 + P1*a1*a2**2*kappa**2/4 + P1*a1*a3**2*kappa**2/4 - P2**4/4 + P2**3*a2/2 - P2**2*Q3**2/16 - P2**2*Q3*a3*kappa**2/2 - P2**2*Q3*a3*kappa/2 + P2**2*a1**2*kappa**2/2 + P2**2*a1**2*kappa/2 + P2**2*a2**2*kappa/2 + P2**2*a3**2*kappa**2/2 + P2**2*a3**2*kappa/2 + P2*Q3**2*a2*kappa**2/4 + P2*Q3**2*a2*kappa/4 + P2*Q3**2*a2/8 - P2*Q3*a2*a3*kappa**2/4 + P2*a1**2*a2*kappa**2/4 + P2*a2**3*kappa**2/4 + P2*a2*a3**2*kappa**2/4",
+     "I*P1**2*P2*Q3/8 - I*P1**2*Q3*a2*kappa**2/2 - I*P1**2*Q3*a2*kappa/2 - I*P1**2*Q3*a2/4 + I*P1*P2*Q3*a1*kappa**2/2 + I*P1*P2*Q3*a1*kappa/2 + I*P1*Q3*a1*a2*kappa**2/4 + I*P2**3*Q3/8 - I*P2**2*Q3*a2/4 + I*P2*Q3**3/32 + I*P2*Q3**2*a3*kappa**2/4 + I*P2*Q3**2*a3*kappa/4 - I*P2*Q3*a1**2*kappa**2/4 - I*P2*Q3*a1**2*kappa/4 - I*P2*Q3*a2**2*kappa/4 - I*P2*Q3*a3**2*kappa**2/4 - I*P2*Q3*a3**2*kappa/4 - I*Q3**3*a2*kappa**2/8 - I*Q3**3*a2*kappa/8 - I*Q3**3*a2/16 + I*Q3**2*a2*a3*kappa**2/8 - I*Q3*a1**2*a2*kappa**2/8 - I*Q3*a2**3*kappa**2/8 - I*Q3*a2*a3**2*kappa**2/8",
+     "-I*P1**3*Q3/8 + I*P1**2*Q3*a1/4 - I*P1*P2**2*Q3/8 - I*P1*P2*Q3*a2*kappa**2/2 - I*P1*P2*Q3*a2*kappa/2 - I*P1*Q3**3/32 - I*P1*Q3**2*a3*kappa**2/4 - I*P1*Q3**2*a3*kappa/4 + I*P1*Q3*a1**2*kappa/4 + I*P1*Q3*a2**2*kappa**2/4 + I*P1*Q3*a2**2*kappa/4 + I*P1*Q3*a3**2*kappa**2/4 + I*P1*Q3*a3**2*kappa/4 + I*P2**2*Q3*a1*kappa**2/2 + I*P2**2*Q3*a1*kappa/2 + I*P2**2*Q3*a1/4 - I*P2*Q3*a1*a2*kappa**2/4 + I*Q3**3*a1*kappa**2/8 + I*Q3**3*a1*kappa/8 + I*Q3**3*a1/16 - I*Q3**2*a1*a3*kappa**2/8 + I*Q3*a1**3*kappa**2/8 + I*Q3*a1*a2**2*kappa**2/8 + I*Q3*a1*a3**2*kappa**2/8",
+     "0"
+    ]
+   },
+   "Z": {
+    "0": [
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "1": [
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "2": [
+     "-Q3*a3*kappa**2/8 - Q3*a3*kappa/4 - Q3*a3/8 + a1**2*kappa**2/8 + a1**2*kappa/4 + a1**2/8 + a2**2*kappa**2/8 + a2**2*kappa/4 + a2**2/8 + a3**2*kappa**2/8 + a3**2*kappa/4 + a3**2/8",
+     "-I*Q3*a2*kappa**2/8 - I*Q3*a2*kappa/4 - I*Q3*a2/8",
+     "I*Q3*a1*kappa**2/8 + I*Q3*a1*kappa/4 + I*Q3*a1/8",
+     "0"
+    ]
+   }
+  }
+ },
+ "contact_Z_eta2": {
+  "1": "(kappa + 1)**2*(-Q3*a3 + a1**2 + a2**2 + a3**2)/4",
+  "sx": "0",
+  "sy": "0",
+  "sz": "0",
+  "over_q1.q2": "-(kappa + 1)**2/4"
+ },
+ "checks": [
+  [
+   "1a u^dagger u = 1 through eta^4",
+   true
+  ],
+  [
+   "1b u u^dagger = Lambda_+ through eta^4",
+   true
+  ],
+  [
+   "1c Lambda_+ + Lambda_- = 1",
+   true
+  ],
+  [
+   "2 on-shell U through eta^2 = 1 - (1+2k) q^2/8 + (i/4)(1+2k) sigma.(q x p)",
+   true
+  ],
+  [
+   "3 split N_D = U U (E + E_k) + (p^2 - k^2) Z through eta^4, order 12",
+   true
+  ],
+  [
+   "3 split N_D = U U (E + E_k) + (p^2 - k^2) Z through eta^4, order 21",
+   true
+  ],
+  [
+   "4 no contact part at eta^0 and eta^1",
+   true
+  ],
+  [
+   "5 contact kernel Hermitian",
+   true
+  ],
+  [
+   "6 leading numerator is 2 (Schroedinger Born term 2/(p^2 - k^2))",
+   true
+  ],
+  [
+   "7 the eta^2 contact is spin-independent and proportional to q1.q2",
+   true
+  ]
+ ],
+ "notes": "Exact. Internal: no printed expression used. N_D per order of absorption ('12': q1 first) through eta^4 as coefficients of 1, sigma^x, sigma^y, sigma^z; Z the negative-energy part (the contact term in the free-spinor version of the one-field vertex)."
+}

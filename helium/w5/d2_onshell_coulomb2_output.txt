@@ -1,0 +1,22 @@
+W5 stage D2 part 4: on-shell second-order amplitude in two static fields, Dirac with the Pauli term
+python 3.12.16, sympy 1.14.0
+No printed expression of the paper is used or compared.
+
+check 1 (spinors, projectors) passed
+check 2 (textbook Darwin and spin-orbit with g = 2(1 + kappa)) passed
+amplitude built (56 s)
+check 3 (positive/negative-energy split) passed for both orders
+check 4 (no contact part below eta^2) passed
+check 5 (Hermiticity of the contact kernel) passed
+check 6 (leading order: the Schroedinger Born term) passed
+
+Contact (Z-graph) part of T2 at eta^2, both orders, coefficients of 1, sigma^x, sigma^y, sigma^z:
+  1: (kappa + 1)**2*(-Q3*a3 + a1**2 + a2**2 + a3**2)/4
+  sx: 0
+  sy: 0
+  sz: 0
+
+  so Z at eta^2 = (-(kappa + 1)**2/4) q1.q2, no spin part (q1.q2 = Q3*a3 - a1**2 - a2**2 - a3**2)
+
+checks: 10 passed, 0 failed
+runtime 56.0 s
