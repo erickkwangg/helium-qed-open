@@ -1,0 +1,26 @@
+W5 stage D7 part 4 against PYP21r's eq. hydrogen and eq. hydrogen:diff (arXiv:2012.00503v2)
+source-line check: 15 of 15 fragments found on their lines
+  equal     eq. hydrogen, S_HR, constant: ours 5/9; printed 5/9
+  equal     eq. hydrogen, S_HR, L: ours 1/3; printed 1/3
+  equal     eq. hydrogen, Z^2/r^4, constant: ours 163/240; printed 163/240  (chi0 = 1/6 as printed (line 339), not derived here)
+  equal     eq. hydrogen, Z^2/r^4, L: ours 1/4; printed 1/4
+  equal     eq. hydrogen, E0^3, constant: ours -10/9; printed -10/9
+  equal     eq. hydrogen, E0^3, L: ours -2/3; printed -2/3
+  equal     eq. hydrogen, E0 Z^2/r^2, constant: ours 5/9; printed 5/9
+  equal     eq. hydrogen, E0 Z^2/r^2, L: ours 1/3; printed 1/3
+  equal     eq. hydrogen, p (Z^2/r^2) p, constant: ours 5/18; printed 5/18
+  equal     eq. hydrogen, p (Z^2/r^2) p, L: ours 1/6; printed 1/6
+  equal     eq. hydrogen, E0 E4, constant: ours -20/9; printed -20/9
+  equal     eq. hydrogen, E0 E4, L: ours -4/3; printed -4/3
+  equal     eq. hydrogen, E0 pi Z delta(r), constant: ours 491/900; printed 491/900
+  equal     eq. hydrogen, E0 pi Z delta(r), L: ours -1/15; printed -1/15
+  equal     eq. hydrogen: nothing else in either (p pi Z delta p through <p pi Z delta^d p> = 0, line 2786): ours 0; printed 0
+  equal     eq. hydrogen:diff, n = 2, constant: ours 30923/7200 - 163*log(2)/30; printed 30923/7200 - 163*log(2)/30  (chi0 = 1/6 as printed (line 339), not derived here)
+  equal     eq. hydrogen:diff, n = 2, L coefficient (half the printed ln(alpha^-2/2) bracket): ours 197/120 - 2*log(2); printed 197/120 - 2*log(2)
+  equal     eq. hydrogen:diff, n = 3, constant: ours 157367/24300 - 163*log(3)/30; printed 157367/24300 - 163*log(3)/30  (chi0 = 1/6 as printed (line 339), not derived here)
+  equal     eq. hydrogen:diff, n = 3, L coefficient (half the printed ln(alpha^-2/2) bracket): ours 983/405 - 2*log(3); printed 983/405 - 2*log(3)
+  equal     eq. hydrogen:diff, n = 4, constant: ours 15341/1920 - 163*log(2)/15; printed 15341/1920 - 163*log(2)/15  (chi0 = 1/6 as printed (line 339), not derived here)
+  equal     eq. hydrogen:diff, n = 4, L coefficient (half the printed ln(alpha^-2/2) bracket): ours 95/32 - 4*log(2); printed 95/32 - 4*log(2)
+  equal     eq. hydrogen:diff, n = 5, constant: ours 137413/15000 - 163*log(5)/30; printed 137413/15000 - 163*log(5)/30  (chi0 = 1/6 as printed (line 339), not derived here)
+  equal     eq. hydrogen:diff, n = 5, L coefficient (half the printed ln(alpha^-2/2) bracket): ours 847/250 - 2*log(5); printed 847/250 - 2*log(5)
+23 of 23 rows equal
