@@ -125,7 +125,7 @@ def row(label, state, ours, u, printed, uref, status, first, extra=None):
     d, U = ours - printed, u + uref
     r = {"row": label, "state": state, "ours": str(ours), "u": f"{u:.2e}" if u else "0 (exact)", "printed": str(printed),
          "u_ref": f"{uref:.1e}", "diff": str(d), "U": str(U), "ratio": f"{abs(d) / U:.2f}",
-         "verdict": verdict(d, U), "status": status, "first_compared_by": first}
+         "u_exact": str(u), "verdict": verdict(d, U), "status": status, "first_compared_by": first}
     if extra:
         r.update(extra)
     return r
@@ -219,7 +219,7 @@ def second_rows(records, values):
         if m3:
             p2, u2 = 2 * Decimal(printed), 2 * uref
             d2 = Decimal(r["ours"]) - p2
-            U2 = Decimal(r["u"]) + u2
+            U2 = Decimal(r["u_exact"]) + u2
             r["M3_twice_printed"] = {"printed_x2": str(p2), "diff": str(d2), "U": str(U2),
                                      "verdict": verdict(d2, U2)}
         rows.append(r)

@@ -26,6 +26,7 @@
    "diff": "0.000487791547",
    "U": "0.0005",
    "ratio": "0.98",
+   "u_exact": "0",
    "verdict": "agree",
    "status": "outside H1 (He+); a check of the one-electron limit",
    "first_compared_by": "compare_s6.py (He+); helium pending",
@@ -41,6 +42,7 @@
    "diff": "-0.0017497378472",
    "U": "0.0005244",
    "ratio": "3.34",
+   "u_exact": "0.0000244",
    "verdict": "more than 3U apart (unconfirmed)",
    "status": "exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration)",
    "first_compared_by": "compare_s5.py",
@@ -62,6 +64,7 @@
    "diff": "-0.0028347552363",
    "U": "0.0005959",
    "ratio": "4.76",
+   "u_exact": "0.0000959",
    "verdict": "more than 3U apart (unconfirmed)",
    "status": "exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration)",
    "first_compared_by": "compare_s5.py",
@@ -77,6 +80,7 @@
    "diff": "-0.0000039603045",
    "U": "0.0005",
    "ratio": "0.01",
+   "u_exact": "0",
    "verdict": "agree",
    "status": "outside H1 (He+); a check of the one-electron limit",
    "first_compared_by": "compare_s5.py",
@@ -92,6 +96,7 @@
    "diff": "-0.0006592187208",
    "U": "0.000500000437",
    "ratio": "1.32",
+   "u_exact": "4.37E-10",
    "verdict": "in between",
    "status": "exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration)",
    "first_compared_by": "compare_s5.py",
@@ -114,6 +119,7 @@
    "diff": "-0.000349846342",
    "U": "0.000500121",
    "ratio": "0.70",
+   "u_exact": "1.21E-7",
    "verdict": "agree",
    "status": "exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration)",
    "first_compared_by": "compare_s5.py",
@@ -130,6 +136,7 @@
    "diff": "-0.0005812218643",
    "U": "0.0005",
    "ratio": "1.16",
+   "u_exact": "0",
    "verdict": "in between",
    "status": "outside H1 (He+); a check of the one-electron limit",
    "first_compared_by": "compare_s5.py",
@@ -152,6 +159,7 @@
    "diff": "0.000414516694189",
    "U": "0.00050000000135",
    "ratio": "0.83",
+   "u_exact": "1.35E-12",
    "verdict": "agree",
    "status": "exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration)",
    "first_compared_by": "compare_s5.py",
@@ -167,6 +175,7 @@
    "diff": "0.000009164860757",
    "U": "0.000500000373",
    "ratio": "0.02",
+   "u_exact": "3.73E-10",
    "verdict": "agree",
    "status": "exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration)",
    "first_compared_by": "compare_s5.py",
@@ -182,6 +191,7 @@
    "diff": "0.000442195209767",
    "U": "0.0005",
    "ratio": "0.88",
+   "u_exact": "0",
    "verdict": "agree",
    "status": "outside H1 (He+); a check of the one-electron limit",
    "first_compared_by": "compare_s5.py",
@@ -197,6 +207,7 @@
    "diff": "0.000344804588",
    "U": "0.0020",
    "ratio": "0.17",
+   "u_exact": "0",
    "verdict": "agree",
    "status": "outside H1 (He+); a check of the one-electron limit",
    "first_compared_by": "this script",
@@ -273,6 +284,7 @@
    "diff": "0.000177898",
    "U": "0.0004885",
    "ratio": "0.36",
+   "u_exact": "0.000488",
    "verdict": "agree",
    "status": "not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP)",
    "first_compared_by": "compare_sh1.py (SH2's row)",
@@ -289,6 +301,7 @@
    "diff": "-0.003868862778925239",
    "U": "6.382224799586533E-7",
    "ratio": "6061.93",
+   "u_exact": "1.382224799586533E-7",
    "verdict": "more than 3U apart (unconfirmed)",
    "status": "not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP)",
    "first_compared_by": "compare_so1.py",
@@ -297,7 +310,7 @@
    "M3_twice_printed": {
     "printed_x2": "-0.007736",
     "diff": "-8.62778925239E-7",
-    "U": "0.000001138",
+    "U": "0.0000011382224799586533",
     "verdict": "agree"
    }
   },
@@ -311,6 +324,7 @@
    "diff": "-0.0001945705494620641",
    "U": "5.4782056594505608E-7",
    "ratio": "355.17",
+   "u_exact": "4.782056594505608E-8",
    "verdict": "more than 3U apart (unconfirmed)",
    "status": "not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP)",
    "first_compared_by": "compare_so1.py",
@@ -319,7 +333,7 @@
    "M3_twice_printed": {
     "printed_x2": "-0.000390",
     "diff": "4.294505379359E-7",
-    "U": "0.0000010478",
+    "U": "0.00000104782056594505608",
     "verdict": "agree"
    }
   },
@@ -333,6 +347,7 @@
    "diff": "2.83075416057E-7",
    "U": "5.8021409131831525E-7",
    "ratio": "0.49",
+   "u_exact": "8.021409131831525E-8",
    "verdict": "agree",
    "status": "not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP)",
    "first_compared_by": "compare_so1.py",
@@ -349,6 +364,7 @@
    "diff": "-0.000446265",
    "U": "0.001473",
    "ratio": "0.30",
+   "u_exact": "0.00147",
    "verdict": "agree",
    "status": "not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP)",
    "first_compared_by": "compare_sp2.py (SP3's row)",
@@ -365,6 +381,7 @@
    "diff": "-0.006470443060658718",
    "U": "0.0018930997182282822",
    "ratio": "3.42",
+   "u_exact": "0.0018925997182282822",
    "verdict": "more than 3U apart (unconfirmed)",
    "status": "not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP)",
    "first_compared_by": "compare_ps1.py",
@@ -373,7 +390,7 @@
    "M3_twice_printed": {
     "printed_x2": "-0.016050",
     "diff": "0.001554556939341282",
-    "U": "0.0018910",
+    "U": "0.0018935997182282822",
     "verdict": "agree"
    }
   },
@@ -387,6 +404,7 @@
    "diff": "-0.0004781714265705255",
    "U": "0.0000984718618855411",
    "ratio": "4.86",
+   "u_exact": "0.0000979718618855411",
    "verdict": "more than 3U apart (unconfirmed)",
    "status": "not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP)",
    "first_compared_by": "compare_ps1.py",
@@ -395,7 +413,7 @@
    "M3_twice_printed": {
     "printed_x2": "-0.001110",
     "diff": "0.0000768285734294745",
-    "U": "0.0000990",
+    "U": "0.0000989718618855411",
     "verdict": "agree"
    }
   },
@@ -409,6 +427,7 @@
    "diff": "-0.02804445354803307",
    "U": "0.0005958519131637351",
    "ratio": "47.07",
+   "u_exact": "0.0005953519131637351",
    "verdict": "more than 3U apart (unconfirmed)",
    "status": "not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP)",
    "first_compared_by": "compare_ps1.py",
@@ -417,7 +436,7 @@
    "M3_twice_printed": {
     "printed_x2": "-0.057030",
     "diff": "0.00047054645196693",
-    "U": "0.0005960",
+    "U": "0.0005963519131637351",
     "verdict": "agree"
    }
   },
@@ -431,6 +450,7 @@
    "diff": "-0.00009298140596669557",
    "U": "0.000014691530632255353",
    "ratio": "6.33",
+   "u_exact": "0.000014191530632255353",
    "verdict": "more than 3U apart (unconfirmed)",
    "status": "not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP)",
    "first_compared_by": "compare_ps1.py",
@@ -439,7 +459,7 @@
    "M3_twice_printed": {
     "printed_x2": "-0.000212",
     "diff": "0.00001301859403330443",
-    "U": "0.0000152",
+    "U": "0.000015191530632255353",
     "verdict": "agree"
    }
   },
@@ -453,6 +473,7 @@
    "diff": "0.0000310290522146414",
    "U": "0.00003788222608839568",
    "ratio": "0.82",
+   "u_exact": "0.00003738222608839568",
    "verdict": "agree",
    "status": "not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP)",
    "first_compared_by": "compare_ps2.py",
@@ -469,6 +490,7 @@
    "diff": "0.000001752507424640674",
    "U": "0.0000030052404979431856",
    "ratio": "0.58",
+   "u_exact": "0.0000025052404979431856",
    "verdict": "agree",
    "status": "not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP)",
    "first_compared_by": "compare_ps2.py",
@@ -485,6 +507,7 @@
    "diff": "0.00008380881916639644",
    "U": "0.000175881099676049",
    "ratio": "0.48",
+   "u_exact": "0.000175381099676049",
    "verdict": "agree",
    "status": "not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP)",
    "first_compared_by": "compare_ps2.py",
