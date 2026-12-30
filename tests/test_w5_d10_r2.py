@@ -226,3 +226,21 @@ def test_step3b_l12_soft_rerun_and_blocks(tmp_path):
         assert sp.simplify(R2 - (c - lg * (sp.log(2) + lnL))) == 0
         assert b["R2_block"] == b["D7_block"]
         assert sp.Rational(b["control_no_LS_for_H_L2_R2_minus_D7"]) == sp.Rational(b["c0_H_L2"]) / 18
+
+
+def test_step4_dev_rows_rerun_and_values(tmp_path):
+    """d10_r2_step4_dev.py (step 4, seconds) rerun under another hash seed: the dEV rows and p1 pi Z delta(r1) p1 in R2
+    equal D7's; taking E_L3's soft region as c0 S (no per-word constant) misses pdp by -11/75."""
+    subprocess.run([sys.executable, str(W5 / "d10_r2_step4_dev.py"), "--outdir", str(tmp_path)], check=True,
+                   capture_output=True, env=dict(os.environ, PYTHONHASHSEED="37"))
+    for f in ("d10_r2_step4_dev.json", "d10_r2_step4_dev_output.txt"):
+        assert (tmp_path / f).read_text() == (W5 / f).read_text(), f
+    r = json.loads((W5 / "d10_r2_step4_dev.json").read_text())
+    assert r["all_checks_pass"] and all(r["checks"].values()) and len(r["checks"]) == 19
+    assert r["R2"] == r["D7"]
+    lnL = sp.Symbol("ln_Lambda")
+    pdp = sp.sympify(r["R2"]["pdp"], locals={"ln_Lambda": lnL})
+    dev = sp.sympify(r["R2"]["dEV"], locals={"ln_Lambda": lnL})
+    assert sp.simplify(pdp - (sp.Rational(779, 1800) - sp.Rational(11, 15) * (sp.log(2) + lnL))) == 0
+    assert sp.simplify(dev - (-sp.Rational(509, 900) + sp.Rational(22, 15) * (sp.log(2) + lnL))) == 0
+    assert r["H10_d"] == {"pole": "-11/30", "finite": "-13/40"} and r["control_E_L3_soft_as_c0S_pdp"] == "-11/75"

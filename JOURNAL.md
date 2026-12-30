@@ -8771,3 +8771,15 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Meanwhile: step 4, the electron–nucleus contact rows (NOTES 37e).
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-30 09:55 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 28, addendum)
+- Did: with time left, took step 4 of the second scheme: the electron–nucleus contact rows that an earlier audit (A2, row SE4) had named as suspects, and one more row of the same kind. It needed no new physics beyond the steps above, so it was a short script.
+- Found:
+  - **Both rows come out the same in both schemes.** The photon mass and the cutoff drop out.
+  - A control that ignores the retardation part's extra constant misses by −11/75.
+  - So the second scheme now agrees with ours on every piece with a logarithm except three that use χ, a constant we take from Jentschura et al. 2005. Those are left (a judgment: low priority).
+  - New claim P-242 (derived). Internal: no printed value used. Not blind. Not checked by W5c or an expert.
+- Corrections: the task entry's "Next" line and test count, and NOTES 37e item 2, still named step 4 as next; corrected.
+- Tests: the new test reruns the script (about 1 s); the changed file `tests/test_w5_d10_r2.py` in full: 15 passed (11 fast, 4 slow; 161 s). The tests that read the claims, the task list and the journal passed on the final text (29 passed).
+- Next: the owner's E₂ decision, as above.
+- Status: in progress

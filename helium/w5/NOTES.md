@@ -2310,7 +2310,8 @@ Tests: `tests/test_w5_d10_r2.py`, 5 fast tests (about 2 s) and 2 slow ones (the 
 |---|---|
 | 751acae | Stage D10 part 5, step 3a: `d10_r2_l3_soft.py` with its output, the soft region of E_L3 at photon mass |
 | 3b83a2b | Step 3b: `d10_r2_l12_soft.py` with its output, the soft regions of H_L1 and H_L2 at photon mass, and the q² and P₁·P₂ blocks in R2 |
-| (next) | `tests/test_w5_d10_r2.py` extended; this record, claim P-241, the task entry, the journal entry |
+| 2e3a7cd | `tests/test_w5_d10_r2.py` extended; this record, claim P-241, the task entry, the journal entry |
+| e28c497 | Step 4 (addendum, 37h): `d10_r2_step4_dev.py` with its output, the dEV rows and p₁πZδ(r₁)p₁ in R2 |
 
 Why this step: 36g item 1 (E₂) still waits for the owner; item 2 is step 3 (the q² and P₁·P₂ blocks), with the two targets of 36j. Each script holds its derivation and, in the same file, the internal comparison with our own stored targets and D7's blocks, as in step 2 (36i). No printed value is read.
 
@@ -2348,7 +2349,7 @@ Why this step: 36g item 1 (E₂) still waits for the owner; item 2 is step 3 (th
 ### 37e. Not done; next steps
 
 1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
-2. D10 part 5, step 4: the four πZδ(r₁) rows of SE4 (dEV), and with them p₁πZδ(r₁)p₁, which 35g also lists. Both pair the tail's pole with H₁₀'s (35g). A plan, not yet checked: steps 3a and 3b already give the tail's soft regions, word by word (S1 → 4 dEV + 2 pdp, W → 8 dEV in D4, plus H_L1 and H_L2), provided D4's reductions to these operators carry no further d-dependence. So the new piece would be H₁₀ at photon mass, and a check that R2's rows equal D7's. Step 3a suggests a related item: the blocks with χ (Z²/r₁⁴, N₁·F, πq). There R2 would need χ's constant at photon mass, and word A's −1/3 says it must differ from the d-dimensional one. χ is an external input (Jentschura et al. 2005), so this would test how we use it, not our derivation. A judgment: lower priority than step 4.
+2. D10 part 5, step 4 is done (37h). What is left of the pole map's 11 blocks are the three with χ (Z²/r₁⁴, N₁·F, πq; πq also has E_M). There R2 would need χ's constant at photon mass, and step 3a's word A (−1/3) says it must differ from the d-dimensional one. χ is an external input (Jentschura et al. 2005), so this would test how we use it, not our derivation. A judgment: low priority.
 3. As before (35f items 3 and 4): sharper 2³P inputs only after a method step; Q₅₇ of 2³S at quadrature order 12; the off-shell vertex check; the A² vertex of E₂ once the owner has decided; E₉ in d = 5.
 
 ### 37f. Mistakes and corrections in run 28
@@ -2364,3 +2365,14 @@ None changed a value or reached a pushed file.
 New claim P-241 (steps 3a and 3b), at `derived`. Internal; not blind (36j's targets were known). Not checked by W5c or an expert. P-238 to P-240 stand as written.
 
 Tests: `tests/test_w5_d10_r2.py` gained three fast tests (step 3a's committed values, rechecked from the stored word coefficients and by quadrature; 3a's word functions; 3b rerun under another hash seed, about 6 s) and one slow one (3a rerun, about a minute).
+
+### 37h. Addendum (after 37a–37g were first pushed): step 4, the dEV rows and p₁πZδ(r₁)p₁ (`d10_r2_step4_dev_output.txt`, seconds)
+
+- **What.** In D7 these rows come from E_L (D4's dEV and pdp entries), H₁₀ = c₁₀(−2dEV + pdp) and H₁₁ = −κ dEV. Their poles cancel between E_L and H₁₀ (35g). The four SE4 rows are dEV's coefficient times 1, −1, 1 and −1/2 (checked on the pole map).
+- **H₁₀ at photon mass.** D6's coefficient is F₁′ + 4F₁″ + 2F₂′, with no 1/d. With step 1's vertex through Q² it is −(11/15) ln μ − 13/40; D6's d-dimensional value is −11/(30ε) − 13/40 (the ln μ coefficient is twice the pole, as for the other rows). H₁₁ = −1/2 in both schemes.
+- **E_L's soft region.** H_L1 + H_L2 give c₀S (step 3b). E_L3's electron–nucleus parts come from the words S1 (4 dEV + 2 pdp) and W (8 dEV), D4's stored map, whose reductions carry no d. So step 3a's per-word constants apply: E_L3 adds −38/75 (dEV) and −11/75 (pdp) beyond c₀S. Checked: these are minus D4's O(ε) terms of E_L3's rows, and H_L1 + H_L2 have none.
+- **Result: both rows equal D7's**: 779/1800 − (11/15)(ln 2 + ln Λ) for p₁πZδ(r₁)p₁, and −509/900 + (22/15)(ln 2 + ln Λ) for dEV. Control: E_L3's soft region taken as c₀S misses pdp by −11/75.
+- **What this adds.** A2 had named the SE4 rows as suspects. Their scheme-dependent constants now agree in two schemes. This is no new derivation of a soft region; it applies steps 3a and 3b and H₁₀'s kernel. Not blind: I knew D7's rows.
+- 19 built-in checks pass; identical under two hash seeds. New claim P-242, at `derived`; not checked by W5c or an expert.
+- **Corrections.** 37e item 2 said step 4 was next, with a plan not yet checked. That was out of date after this step; it now names what is left (the χ blocks). The task entry's "Next" and test count were also out of date and are corrected.
+- Tests: `tests/test_w5_d10_r2.py` gained a fast test that reruns the script (about 1 s) and checks both rows; 11 fast and 4 slow tests.
