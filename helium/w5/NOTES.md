@@ -2767,7 +2767,7 @@ A wrong reading, corrected in 42h: this section's first version (42b) said the o
 
 ### 42f. Status of the claims
 
-New claim P-247 (step 5b parts 1 and 2a), at `derived`. Not checked by W5c or an expert. P-246 stands as written; its "If H_M1 is the same in both schemes" now holds (42b).
+New claim P-247 (step 5b parts 1, 2a and 2a′), at `derived`. Not checked by W5c or an expert. P-246 stands as written; its "If H_M1 is the same in both schemes" now holds (42b).
 
 Tests: `tests/test_w5_d10_em.py`, 6 fast tests (13 s):
 - part 1's committed values and checks;
@@ -2802,7 +2802,7 @@ Written after 42a–42g were first pushed, to replace 42b's unchecked reading of
 - **E_M from all six orderings**, transverse modes, photon mass μ ≪ q: **(4/3) ln(μ/q) + 1**, with no ln K. The kept part is infrared-finite, so its cutoff value holds.
   - U is 2/9 lower: U − E_M(six) = −2/9 = −L_M.
 - **What this settles.**
-  - There are two ways to book the dropped term. Kept in E_M at photon mass (step 5a's bookkeeping, which is what "E_M at photon mass" meant in 41b), the longitudinal and scalar modes must add −2/9 to E_M. Left out of E_M, with the soft region 4S subtracted (42b), they must add +2/9 to the soft region. These are the same statement, so 42b's reading is not needed.
+  - There are two ways to book the dropped term. Kept in E_M at photon mass (step 5a's bookkeeping, in which the soft region of πq holds only the words), the longitudinal and scalar modes must add −2/9 to E_M. Left out of E_M, with the soft region 4S subtracted (42b), they must add +2/9 to the soft region. These are the same statement, so 42b's reading is not needed.
   - The first bookkeeping is the cleaner one: D5's own definition, all six orderings, is finite in the ultraviolet at d = 3 and regulated by μ in the infrared. In d dimensions the dropped terms are scaleless, so they do not change D5's result.
 - **Limits.** The other dropped terms (k₂⁻¹ with the measure 1/(2ω)) are counted as powers of K and O(μ), not computed. The word's k₂¹ and k₂² parts are taken as odd and as a power of K, as in 42b. The longitudinal and scalar modes are still not derived.
 - Not blind: I had worked out the cancellation in my reasoning before writing the script, and the script's expectation for check 1b came from that reasoning. It was wrong.
