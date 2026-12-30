@@ -1,0 +1,44 @@
+W5 stage D10 part 1: the electron-electron vacuum-polarization operator in a second gauge
+python 3.12.16, sympy 1.14.0
+Internal: compares our Coulomb-gauge result with our own Feynman-gauge result (D8 part 1).
+No printed helium coefficient is used or compared.
+
+1. Dressed propagator D Pi D = F S, S from the 4x4 matrix products (lower indices):
+   Feynman, all terms (FK): S = g - q q / t
+   Coulomb (C): S_00 = 1 - q0^2/|q|^2, S_0i = 0, S_ij = -(delta_ij - q_i q_j/|q|^2)
+   Feynman, q_mu q_nu dropped (FD, D8's form): S = g
+   [pass] Coulomb minus Feynman propagator = q_mu f_nu + f_mu q_nu
+   [pass] Feynman D Pi D = F (g - q q / t)
+   [pass] Coulomb D Pi D = F diag-form (00: 1 - q0^2/|q|^2; 0i: 0; ij: -(delta - qq/|q|^2))
+   [pass] dressed Coulomb minus F g = q_mu h_nu + h_mu q_nu
+
+2. Current conservation of the expanded spinors (order 3 spinors, energies to eta^5):
+   [pass] q01 J1^0 - q.J1 = 0 through eta^4: True
+   [pass] q02 J2^0 - q.J2 = 0 through eta^4: True
+   [pass] bound state: [H0, exp(i q.r1)] = q.J1 (convection current) for any multiplicative V,
+          on a generic function: True
+
+3. Kernels through eta^2; differences from FD (D8's form), times |q|^2:
+   [pass] FD here equals D8's ee_kernel (same spinors, same truncation)
+   (a) FK - FD = 0 identically (off the shell too)
+   (a) C - FD = (p'^2 - p^2) x [-2*(Px*prfx - Px*prx + Py*prfy - Py*pry + Pz*prfz - Pz*prz + prfx**2 + prfy**2 + prfz**2 - prx**2 - pry**2 - prz**2)/15] / |q|^2   (nonzero off the shell)
+   (b) FK - FD = 0 identically (off the shell too)
+   (b) C - FD = (p'^2 - p^2) x [2*(Px*prfx - Px*prx + Py*prfy - Py*pry + Pz*prfz - Pz*prz - prfx**2 - prfy**2 - prfz**2 + prx**2 + pry**2 + prz**2)/15] / |q|^2   (nonzero off the shell)
+   (c) C - FD = 0 identically (off the shell too)
+   (d) FK - FD = (p'^2 - p^2) x [-(prfx**2 + prfy**2 + prfz**2 - prx**2 - pry**2 - prz**2)/15] / |q|^2   (nonzero off the shell)
+   (d) C - FD = (p'^2 - p^2) x [-(prfx**2 + prfy**2 + prfz**2 - prx**2 - pry**2 - prz**2)/15] / |q|^2   (nonzero off the shell)
+
+4. Coulomb gauge built from its own parts (dressed Coulomb line + dressed transverse photon), q0^2 = q01 q02:
+   [pass] the 1/|q|^2 terms of the Coulomb line and the transverse photon cancel: the kernel is local
+   [pass] each part alone is not local (the Coulomb line keeps a q0^2/|q|^2 term)
+   leading term (triplet average): 4/15 = 4 m1: the (4/15) alpha^2 delta^3(r) term, once
+   triplet centroid, Coulomb gauge: H_VP^ee = 26/63 alpha^2 <p delta^3(r) p>
+   D8 part 1, Feynman gauge (stored d8_vp_lowenergy.json): 26/63
+   [pass] equal: True
+   by moment: m1 part 16/45, m2 part 2/35 (D8: m1 16/45, m2 2/35)
+
+5. Negative control: the Coulomb line dressed, the transverse photon without its q_i q_j/|q|^2 part:
+   difference from FD vanishes on the shell: False (expected False) -> [pass]
+
+checks: 52 passed, 0 failed
+runtime 116.8 s

@@ -1,0 +1,249 @@
+{
+  "stage": "W5 D10 part 1: E_VP electron-electron operator in a second gauge",
+  "dressed_propagator_forms": {
+    "S_FK": "Matrix([[-q0**2/(q0**2 - qx**2 - qy**2 - qz**2) + 1, q0*qx/(q0**2 - qx**2 - qy**2 - qz**2), q0*qy/(q0**2 - qx**2 - qy**2 - qz**2), q0*qz/(q0**2 - qx**2 - qy**2 - qz**2)], [q0*qx/(q0**2 - qx**2 - qy**2 - qz**2), -qx**2/(q0**2 - qx**2 - qy**2 - qz**2) - 1, -qx*qy/(q0**2 - qx**2 - qy**2 - qz**2), -qx*qz/(q0**2 - qx**2 - qy**2 - qz**2)], [q0*qy/(q0**2 - qx**2 - qy**2 - qz**2), -qx*qy/(q0**2 - qx**2 - qy**2 - qz**2), -qy**2/(q0**2 - qx**2 - qy**2 - qz**2) - 1, -qy*qz/(q0**2 - qx**2 - qy**2 - qz**2)], [q0*qz/(q0**2 - qx**2 - qy**2 - qz**2), -qx*qz/(q0**2 - qx**2 - qy**2 - qz**2), -qy*qz/(q0**2 - qx**2 - qy**2 - qz**2), -qz**2/(q0**2 - qx**2 - qy**2 - qz**2) - 1]])",
+    "S_C": "Matrix([[-q0**2/(qx**2 + qy**2 + qz**2) + 1, 0, 0, 0], [0, qx**2/(qx**2 + qy**2 + qz**2) - 1, qx*qy/(qx**2 + qy**2 + qz**2), qx*qz/(qx**2 + qy**2 + qz**2)], [0, qx*qy/(qx**2 + qy**2 + qz**2), qy**2/(qx**2 + qy**2 + qz**2) - 1, qy*qz/(qx**2 + qy**2 + qz**2)], [0, qx*qz/(qx**2 + qy**2 + qz**2), qy*qz/(qx**2 + qy**2 + qz**2), qz**2/(qx**2 + qy**2 + qz**2) - 1]])"
+  },
+  "prescriptions": {
+    "a": "q0 = E(p1') - E(p1)",
+    "b": "q0 = E(p2) - E(p2')",
+    "c": "q0^2 = (E(p1') - E(p1)) (E(p2) - E(p2'))",
+    "d": "q0 = average of (a) and (b)"
+  },
+  "differences_from_FD_at_eta2_times_q2": {
+    "a": {
+      "FK": "0 identically (off the shell too)",
+      "C": "(p'^2 - p^2) x [-2*(Px*prfx - Px*prx + Py*prfy - Py*pry + Pz*prfz - Pz*prz + prfx**2 + prfy**2 + prfz**2 - prx**2 - pry**2 - prz**2)/15] / |q|^2   (nonzero off the shell)"
+    },
+    "b": {
+      "FK": "0 identically (off the shell too)",
+      "C": "(p'^2 - p^2) x [2*(Px*prfx - Px*prx + Py*prfy - Py*pry + Pz*prfz - Pz*prz - prfx**2 - prfy**2 - prfz**2 + prx**2 + pry**2 + prz**2)/15] / |q|^2   (nonzero off the shell)"
+    },
+    "c": {
+      "FK": "not formed (prescription (c) fixes q0^2 only)",
+      "C": "0 identically (off the shell too)"
+    },
+    "d": {
+      "FK": "(p'^2 - p^2) x [-(prfx**2 + prfy**2 + prfz**2 - prx**2 - pry**2 - prz**2)/15] / |q|^2   (nonzero off the shell)",
+      "C": "(p'^2 - p^2) x [-(prfx**2 + prfy**2 + prfz**2 - prx**2 - pry**2 - prz**2)/15] / |q|^2   (nonzero off the shell)"
+    }
+  },
+  "coulomb_gauge_pdp_coefficient_alpha2": "26/63",
+  "coulomb_gauge_pdp_parts": {
+    "m1": "16/45",
+    "m2": "2/35"
+  },
+  "feynman_gauge_pdp_coefficient_alpha2_d8": "26/63",
+  "equal": true,
+  "checks": [
+    [
+      "Coulomb minus Feynman propagator = q_mu f_nu + f_mu q_nu",
+      true
+    ],
+    [
+      "Feynman D Pi D = F (g - q q / t)",
+      true
+    ],
+    [
+      "Coulomb D Pi D = F diag-form (00: 1 - q0^2/|q|^2; 0i: 0; ij: -(delta - qq/|q|^2))",
+      true
+    ],
+    [
+      "dressed Coulomb minus F g = q_mu h_nu + h_mu q_nu",
+      true
+    ],
+    [
+      "q01 J1^0 - q.J1 = 0 through eta^4",
+      true
+    ],
+    [
+      "q02 J2^0 - q.J2 = 0 through eta^4",
+      true
+    ],
+    [
+      "bound state: [H0, exp(i q.r1)] = q.J1 for any multiplicative V",
+      true
+    ],
+    [
+      "FK (a): q.J has no eta^0 or eta^1 part",
+      true
+    ],
+    [
+      "FK (a): q.J has no eta^0 or eta^1 part",
+      true
+    ],
+    [
+      "q0^2 (a) starts at eta^4",
+      true
+    ],
+    [
+      "FD equals D8's ee_kernel exactly",
+      true
+    ],
+    [
+      "FK (a): no difference at eta^0 and eta^1",
+      true
+    ],
+    [
+      "FK (a): eta^2 difference is spin-independent",
+      true
+    ],
+    [
+      "FK (a): eta^2 difference vanishes on the energy shell",
+      true
+    ],
+    [
+      "C (a): no difference at eta^0 and eta^1",
+      true
+    ],
+    [
+      "C (a): eta^2 difference is spin-independent",
+      true
+    ],
+    [
+      "C (a): eta^2 difference vanishes on the energy shell",
+      true
+    ],
+    [
+      "FK (b): q.J has no eta^0 or eta^1 part",
+      true
+    ],
+    [
+      "FK (b): q.J has no eta^0 or eta^1 part",
+      true
+    ],
+    [
+      "q0^2 (b) starts at eta^4",
+      true
+    ],
+    [
+      "FK (b): no difference at eta^0 and eta^1",
+      true
+    ],
+    [
+      "FK (b): eta^2 difference is spin-independent",
+      true
+    ],
+    [
+      "FK (b): eta^2 difference vanishes on the energy shell",
+      true
+    ],
+    [
+      "C (b): no difference at eta^0 and eta^1",
+      true
+    ],
+    [
+      "C (b): eta^2 difference is spin-independent",
+      true
+    ],
+    [
+      "C (b): eta^2 difference vanishes on the energy shell",
+      true
+    ],
+    [
+      "q0^2 (c) starts at eta^4",
+      true
+    ],
+    [
+      "C (c): no difference at eta^0 and eta^1",
+      true
+    ],
+    [
+      "C (c): eta^2 difference is spin-independent",
+      true
+    ],
+    [
+      "C (c): eta^2 difference vanishes on the energy shell",
+      true
+    ],
+    [
+      "FK (d): q.J has no eta^0 or eta^1 part",
+      true
+    ],
+    [
+      "FK (d): q.J has no eta^0 or eta^1 part",
+      true
+    ],
+    [
+      "q0^2 (d) starts at eta^4",
+      true
+    ],
+    [
+      "FK (d): no difference at eta^0 and eta^1",
+      true
+    ],
+    [
+      "FK (d): eta^2 difference is spin-independent",
+      true
+    ],
+    [
+      "FK (d): eta^2 difference vanishes on the energy shell",
+      true
+    ],
+    [
+      "C (d): no difference at eta^0 and eta^1",
+      true
+    ],
+    [
+      "C (d): eta^2 difference is spin-independent",
+      true
+    ],
+    [
+      "C (d): eta^2 difference vanishes on the energy shell",
+      true
+    ],
+    [
+      "q0^2 (c) starts at eta^4",
+      true
+    ],
+    [
+      "Coulomb kernel: the 1/|q|^2 terms of its two parts cancel (local)",
+      true
+    ],
+    [
+      "the dressed Coulomb line alone is not local",
+      true
+    ],
+    [
+      "leading term: 4 m1 delta^3(r), once",
+      true
+    ],
+    [
+      "dropped terms are of the kinds that vanish on triplets",
+      true
+    ],
+    [
+      "Coulomb-gauge coefficient equals the Feynman-gauge coefficient",
+      true
+    ],
+    [
+      "q0^2 (c) starts at eta^4",
+      true
+    ],
+    [
+      "m1 part: dropped terms vanish on triplets",
+      true
+    ],
+    [
+      "q0^2 (c) starts at eta^4",
+      true
+    ],
+    [
+      "m2 part: dropped terms vanish on triplets",
+      true
+    ],
+    [
+      "split by moment equals D8's",
+      true
+    ],
+    [
+      "q0^2 (c) starts at eta^4",
+      true
+    ],
+    [
+      "negative control: the incomplete Coulomb gauge does not vanish on the shell",
+      true
+    ]
+  ],
+  "notes": "Exact. On the energy shell every gauge form and prescription gives D8's kernel; with q0^2 = q01 q02 the Coulomb-gauge kernel equals it identically. Triplet centroid, d = 3. Units: alpha^2 times the operator, m = 1. Internal check: no printed value used."
+}
