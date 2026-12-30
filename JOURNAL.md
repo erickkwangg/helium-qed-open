@@ -8453,3 +8453,30 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Then the two-photon vertices, the second-scheme check D10, and sharper 2³P inputs (NOTES 28h).
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-30 04:05 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 20)
+- Did:
+  - CI's last run on main was cancelled (at 7b073fd), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂, so the final per-term table still waits.
+  - Started stage D10, the check the task calls the core of its step 2. It asks whether the two-electron operators depend on the gauge used to derive them. Our derivation, like the paper's, used one particular gauge (Feynman gauge) for these terms. This run redid two of them in a second gauge (Coulomb gauge) and compared them with our own first results, not with the paper.
+  - Part 1: the electron–electron vacuum-polarization term, the one where run 1 found half the paper's coefficient (question VP3).
+  - Part 2: E₉, the one self-energy term the paper computes in Feynman gauge while the rest uses Coulomb gauge. A2's map of weak points lists this switch (row SE8).
+- Found:
+  - **VP3's coefficient is 26/63 in Coulomb gauge too**, the same as in Feynman gauge, split the same way. So the factor 2 against the paper's 52/63 does not come from our choice of gauge. VP3 is still a suspected error in a published formula, not yet checked by the blind checker W5c or an expert.
+  - **E₉ is the same in Coulomb gauge as in Feynman gauge** for free electrons that conserve energy (checked in 3 and 4 space dimensions). So the paper's gauge switch is harmless there.
+  - **What is not settled.** In an atom the electrons do not conserve their energies separately. Then the Coulomb-gauge result depends on how one factor, the photon's energy squared, is written. One natural choice, the product of the energies exchanged at the two ends, makes both gauges agree exactly. I have not derived that an atom picks that choice. For E₉ the question matters more, because the term it multiplies contains a divergence (a 1/ε pole) that must cancel.
+  - Both parts are exact computer algebra, with 52 and 51 built-in checks, including deliberately broken versions that fail. New claims P-230 and P-231 (derived). Not blind: I knew our first results.
+  - **Mistakes**, none affecting a value:
+    - my first E₉ run, in 3 to 5 dimensions, was too slow; I stopped it and kept 3 and 4;
+    - the command I used to stop it also ended its own shell, the same slip as in run 16. Next time I will stop jobs by process ID.
+  - **Tests:**
+    - The fast set, in four parallel parts (03:29 to 03:42, before part 2's code existed): 2,646 passed, 32 skipped, none failed. More were skipped than usual because I did not download the arXiv sources this run.
+    - The new file `tests/test_w5_d10.py` in full: 10 passed (9 minutes, three of them slow re-runs).
+    - The tests that read the claims and the task list passed on the final text.
+  - **Spend** before this run: W5's runs 1 to 19, $209.05. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 and 19: which value of E₂ should the helium comparisons use? Then one script makes the per-term table, which finishes W5's preregistered row.
+  - Then derive how an atom fixes the photon-energy factor above (NOTES 29f item 2), D10's second check for the other self-energy terms, the two-field vertices, and sharper 2³P inputs.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

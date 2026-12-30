@@ -1696,3 +1696,74 @@ New claims P-227 (stage D7 part 7 with its comparison), P-228 (rule S7's values)
 4. Sharper 2³P inputs: Q₅₇, S_HR and the spin rows set 2³P's u (1.1 × 10⁻², about 1.4 kHz).
 
 27h item 2 (the λ cancellation) is done (28b). Its remaining part is W4's: when W4 derives E_exch's λ terms, they replace C1's PYP20 transcription in the same script.
+
+## 29. Run 20 (2026-12-30, GitHub Actions run 52668214019; Claude Opus 5.5, max effort)
+
+### 29a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| d2d9e16 | Stage D10 part 1: `d10_vp_gauge.py` with its output (`d10_vp_gauge.json`, `_output.txt`), E_VP's electron–electron operator in Coulomb gauge, against our own Feynman-gauge result (D8 part 1) |
+| 8ea9a5b | Stage D10 part 2: `d10_e9_gauge.py` with its output (`d10_e9_gauge.json`, `_output.txt`), E_SE's row E₉ in Coulomb gauge, against our own Feynman-gauge kernel (D6 part 1) |
+| (next) | Tests, `tests/test_w5_d10.py`, and this record |
+
+Exact (SymPy). Internal: our Coulomb-gauge results are compared with our own Feynman-gauge results, and no printed value is used or compared. E₂ was not touched; the owner's decision (21g) is still pending, so the per-term table of 28h item 1 still waits.
+
+Why this step: 28h item 1 waits for the owner, and item 2 belongs to W5c. Of items 3 and 4, D10 is the one the task calls the core of step 2 (A2's check C3: the two-electron contact operators in a second gauge). Its smallest self-contained piece is E_VP's electron–electron operator, the term of VP3, which D8 part 1 derived in Feynman gauge only.
+
+### 29b. Stage D10 part 1: E_VP's electron–electron operator in Coulomb gauge (`d10_vp_gauge.py`, about 2 minutes)
+
+- **The dressed propagator.** D Π D is formed from the 4 × 4 matrices themselves (metric diag(1, −1, −1, −1), Π^μν = (q^μq^ν − t g^μν)Π̂(t), F = −Π̂/t = (α/π)(m₁ + m₂t), D8's moments). Three forms:
+  - FD, Feynman gauge with the q_μq_ν term dropped (D8's form): F g_μν;
+  - FK, Feynman gauge with every term kept: F(g_μν − q_μq_ν/t);
+  - C, Coulomb gauge with every term kept: 00: F(1 − q₀²/|q|²); 0i: 0; ij: −F(δ_ij − q_iq_j/|q|²).
+  Checks: Coulomb minus Feynman has the gauge form q_μf_ν + f_μq_ν, before and after dressing.
+- **The photon energy q₀ is not a free symbol.** It is written with the electrons' on-shell energies: q₀₁ = E(p₁′) − E(p₁) (gained by electron 1), q₀₂ = E(p₂) − E(p₂′) (lost by electron 2). Four prescriptions: (a) q₀ = q₀₁; (b) q₀ = q₀₂; (c) q₀² = q₀₁q₀₂; (d) q₀ = (q₀₁ + q₀₂)/2. On the energy shell they coincide.
+- **Current conservation** of D8's expanded spinors holds order by order through η⁴: q₀₁J₁⁰ = q·J₁ and q₀₂J₂⁰ = q·J₂. Its bound-state form also holds: [H₀, e^{iq·r₁}] = q·J₁ for any multiplicative potential, on a generic function. A momentum-dependent term in H₀, the negative control, breaks it.
+- **The kernels through second order in the momenta**, as differences from FD (times |q|²):
+  - FK − FD = 0 identically, off the shell too, for (a) and (b): q·J vanishes at one vertex. For (d) it is (p′² − p²) × (a nonlocal kernel), which vanishes on the shell.
+  - C − FD = 0 identically for (c). For (a), (b) and (d) it is (p′² − p²) × (a nonlocal kernel). For (a) that is −(2/15)(P·(p′ − p) + p′² − p²)(p′² − p²)/|q|².
+  - p, p′ are the relative momenta. At this order the energy shell is |p′| = |p|, so every difference vanishes for free scattering on the shell. The η⁰ and η¹ parts agree identically in every form.
+- **Coulomb gauge from its own two parts** (the dressed Coulomb line and the dressed transverse photon, prescription (c)). Each part alone keeps a 1/|q|² term; together they cancel, so the kernel is local. The leading term is (4/15)α²δ³(r), once. D8's triplet-centroid reduction then gives:
+  - **H_VP^ee = (26/63)α²⟨p δ³(r) p⟩, equal to D8's Feynman-gauge 26/63**;
+  - split by moment: 16/45 (m₁) and 2/35 (m₂), as in D8.
+- **Negative control**: a Coulomb line dressed without its transverse partner (the q_iq_j/|q|² part left out) gives a kernel that does not vanish on the shell.
+- 52 built-in checks pass. The JSON is identical under hash seeds 0 and 1.
+
+### 29c. What this shows, and what it does not
+
+- **VP3's 26/63 is not a gauge artifact** of D8's Feynman-gauge derivation. Coulomb gauge gives the same coefficient on the energy shell, and identically with prescription (c). So the factor 2 against the printed 52/63 (P-185) does not come from the choice of gauge. That is a statement about our derivation; no comparison with the paper was run here. VP3 stays a suspected error in a published formula, unchecked by W5c or an expert.
+- **The bound-state step.** The Feynman form FD needs no prescription: at this order its kernel has no q₀ in it. That the dropped q_μq_ν term is harmless in a bound state rests on the commutator identity above: a photon energy represented at a vertex by the commutator with H₀ makes q_μJ^μ = 0 there as an operator, and FK's extra term is a product over the two vertices. The Coulomb form needs its line's q₀² represented as the product of the two vertices' energies, (c). With (a), (b) or (d) it differs from FD by a nonlocal operator times the off-shellness, whose bound-state value is not zero by itself. **Not derived here**: that a bound-state treatment of the Coulomb line (time-ordered, with the pair loop) gives (c).
+- Scope: E_VP's electron–electron part only. It carries no 1/ε, so a second regularization is not needed for it. The electron–nucleus part has a static nucleus (q₀ = 0), where the two gauges coincide trivially.
+
+### 29c2. Stage D10 part 2: E₉ in Coulomb gauge (`d10_e9_gauge.py`, about 7 minutes on the loaded runner)
+
+- **Why E₉.** It is the one row of E_SE's high-energy part that PYP21r computes in Feynman gauge (A2's row SE8, the "gauge switch"). D6 part 1 derived its kernel in Feynman gauge, in d = 3, 4 and 5.
+- **Method.** D6's own functions are used unchanged: Clifford matrices, spinors, the bilinears J^μ and T^μ, the kernel's prefactors and symbols. The slope vertex is t times a current, so in Coulomb gauge t·D^C takes the place of D6's g (29b's dressed form). q₀ is written with the on-shell energies, with the same four prescriptions as 29b.
+- **Result, in d = 3 and 4, both diagrams, through second order in the momenta:**
+  - Coulomb minus Feynman = −2F₁′(ω₁ω₂ − q₀²)/|q|², with ω₁ = P₁·q and ω₂ = P₂·q (D6's variables).
+  - The Pauli-term current drops out (q·T = 0 identically), and so does F₁″. Only the slope F₁′ is left.
+  - With q₀² = q₀₁q₀₂ (prescription (c)) the difference is 0 identically. So E₉'s Feynman-gauge kernel, and with it H₉ (P-206), holds in Coulomb gauge, off the energy shell too.
+  - With (a), (b) or (d) the difference is F₁′ × (P₁ − P₂)·q × (a nonlocal kernel), which vanishes on the energy shell, (P₁ − P₂)·q = 0 at this order. For (a): 2F₁′(P₁·q)((P₁ − P₂)·q)/|q|².
+- Negative control: the Coulomb line's q₀² term without the transverse q_iq_j/|q|² term does not vanish on the shell.
+- 51 built-in checks pass. The JSON is identical under hash seeds 0 and 1.
+- **Not run in d = 5**: it would have taken over 15 minutes on the loaded runner. Only Clifford relations enter, as in D6, so the same is expected there (an expectation, not a check).
+- **What it means for SE8.** On the energy shell, PYP21r's gauge switch changes nothing in E₉. Off the shell it hinges on the same question as 29c: how the Coulomb line's q₀² is represented in a bound state. Here that question carries a 1/ε pole, because F₁′ has one (D1). With prescription (a), (b) or (d), E₉ in Coulomb gauge would add F₁′ times a nonlocal bound-state operator that does not vanish by itself. A reading, not checked: the 1/ε cancellation of run 17 (26b), done with the Feynman-gauge E₉, could not absorb such a term unless other rows changed with it.
+
+### 29d. Mistakes and corrections in run 20
+
+None reached a pushed file or changed a value.
+- My first truncation helper used SymPy's series on polynomials. It worked, but I replaced it with a coefficient cut before the first full run, for speed.
+- The first run of `d10_e9_gauge.py`, in d = 3, 4 and 5, was too slow on the loaded runner. I stopped it and limited the script to d = 3 and 4 (29c2).
+- The command I used to stop it (`pkill -f` with the script's path) also matched its own shell's command line and ended that shell, run 16's slip again. Only that shell's next step, an edit, did not run; I re-ran it. Next time: stop a job by its process ID.
+
+### 29e. Status of the claims
+
+New claims P-230 (stage D10 part 1) and P-231 (stage D10 part 2), at `derived`. Not checked by W5c or an expert.
+
+### 29f. Not done; next steps
+
+1. **The owner's decision on E₂ (21g)**, then the per-term table (28h item 1). Unchanged.
+2. **The bound-state form of the Coulomb line's q₀²** (29c, 29c2): derive, with time-ordered perturbation theory and H₀ in the intermediate states, whether it is prescription (c). That decides whether the gauge switch of SE8 is harmless off the shell too.
+3. **D10 for the rest of E_SE's two-electron contact operators.** The other rows are in Coulomb gauge already, so for them the second scheme is a second regularization (a photon mass or a momentum cutoff in place of d dimensions), compared through the coefficients left after the 1/ε and ln λ terms cancel. E₉ in d = 5 (29c2) is a cheap extra.
+4. The two-field vertices on the energy shell, and sharper 2³P inputs (28h items 3 and 4).
