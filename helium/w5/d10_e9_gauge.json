@@ -1,0 +1,235 @@
+{
+  "stage": "W5 D10 part 2: E_9 in Coulomb gauge against d6_e9_e11.py's Feynman gauge",
+  "prescriptions": {
+    "a": "q0 = E(p1') - E(p1)",
+    "b": "q0 = E(p2) - E(p2')",
+    "c": "q0^2 = (E(p1') - E(p1)) (E(p2) - E(p2'))",
+    "d": "q0 = average of (a) and (b)"
+  },
+  "coulomb_minus_feynman_times_q2_at_eta2": {
+    "3": {
+      "a": "2*F1p*(P1_0*q0 + P1_1*q1 + P1_2*q2)*(P1_0*q0 + P1_1*q1 + P1_2*q2 - P2_0*q0 - P2_1*q1 - P2_2*q2) / |q|^2  (vanishes on the shell (P1 - P2).q = 0)",
+      "b": "-2*F1p*(P2_0*q0 + P2_1*q1 + P2_2*q2)*(P1_0*q0 + P1_1*q1 + P1_2*q2 - P2_0*q0 - P2_1*q1 - P2_2*q2) / |q|^2  (vanishes on the shell (P1 - P2).q = 0)",
+      "c": "0 identically (off the shell too)",
+      "d": "F1p*(P1_0*q0 + P1_1*q1 + P1_2*q2 - P2_0*q0 - P2_1*q1 - P2_2*q2)**2/2 / |q|^2  (vanishes on the shell (P1 - P2).q = 0)"
+    },
+    "4": {
+      "a": "2*F1p*(P1_0*q0 + P1_1*q1 + P1_2*q2 + P1_3*q3)*(P1_0*q0 + P1_1*q1 + P1_2*q2 + P1_3*q3 - P2_0*q0 - P2_1*q1 - P2_2*q2 - P2_3*q3) / |q|^2  (vanishes on the shell (P1 - P2).q = 0)",
+      "b": "-2*F1p*(P2_0*q0 + P2_1*q1 + P2_2*q2 + P2_3*q3)*(P1_0*q0 + P1_1*q1 + P1_2*q2 + P1_3*q3 - P2_0*q0 - P2_1*q1 - P2_2*q2 - P2_3*q3) / |q|^2  (vanishes on the shell (P1 - P2).q = 0)",
+      "c": "0 identically (off the shell too)",
+      "d": "F1p*(P1_0*q0 + P1_1*q1 + P1_2*q2 + P1_3*q3 - P2_0*q0 - P2_1*q1 - P2_2*q2 - P2_3*q3)**2/2 / |q|^2  (vanishes on the shell (P1 - P2).q = 0)"
+    }
+  },
+  "dimensions": [
+    3,
+    4
+  ],
+  "c_zero_in_every_d": true,
+  "checks": [
+    [
+      "d=3 (a): q0^2 starts at eta^4",
+      true
+    ],
+    [
+      "d=3 (a): no difference at eta^0 and eta^1",
+      true
+    ],
+    [
+      "d=3: q.T = 0 identically (the Pauli-term current drops)",
+      true
+    ],
+    [
+      "d=3 (a): eta^2 difference is spin-independent",
+      true
+    ],
+    [
+      "d=3 (a): difference = -2 F1p (omega1 omega2 - q0^2) / |q|^2",
+      true
+    ],
+    [
+      "d=3 (a): difference vanishes on the energy shell",
+      true
+    ],
+    [
+      "d=3 (b): q0^2 starts at eta^4",
+      true
+    ],
+    [
+      "d=3 (b): no difference at eta^0 and eta^1",
+      true
+    ],
+    [
+      "d=3: q.T = 0 identically (the Pauli-term current drops)",
+      true
+    ],
+    [
+      "d=3 (b): eta^2 difference is spin-independent",
+      true
+    ],
+    [
+      "d=3 (b): difference = -2 F1p (omega1 omega2 - q0^2) / |q|^2",
+      true
+    ],
+    [
+      "d=3 (b): difference vanishes on the energy shell",
+      true
+    ],
+    [
+      "d=3 (c): q0^2 starts at eta^4",
+      true
+    ],
+    [
+      "d=3 (c): no difference at eta^0 and eta^1",
+      true
+    ],
+    [
+      "d=3: q.T = 0 identically (the Pauli-term current drops)",
+      true
+    ],
+    [
+      "d=3 (c): eta^2 difference is spin-independent",
+      true
+    ],
+    [
+      "d=3 (c): difference = -2 F1p (omega1 omega2 - q0^2) / |q|^2",
+      true
+    ],
+    [
+      "d=3 (c): difference vanishes on the energy shell",
+      true
+    ],
+    [
+      "d=3 (d): q0^2 starts at eta^4",
+      true
+    ],
+    [
+      "d=3 (d): no difference at eta^0 and eta^1",
+      true
+    ],
+    [
+      "d=3: q.T = 0 identically (the Pauli-term current drops)",
+      true
+    ],
+    [
+      "d=3 (d): eta^2 difference is spin-independent",
+      true
+    ],
+    [
+      "d=3 (d): difference = -2 F1p (omega1 omega2 - q0^2) / |q|^2",
+      true
+    ],
+    [
+      "d=3 (d): difference vanishes on the energy shell",
+      true
+    ],
+    [
+      "d=4 (a): q0^2 starts at eta^4",
+      true
+    ],
+    [
+      "d=4 (a): no difference at eta^0 and eta^1",
+      true
+    ],
+    [
+      "d=4: q.T = 0 identically (the Pauli-term current drops)",
+      true
+    ],
+    [
+      "d=4 (a): eta^2 difference is spin-independent",
+      true
+    ],
+    [
+      "d=4 (a): difference = -2 F1p (omega1 omega2 - q0^2) / |q|^2",
+      true
+    ],
+    [
+      "d=4 (a): difference vanishes on the energy shell",
+      true
+    ],
+    [
+      "d=4 (b): q0^2 starts at eta^4",
+      true
+    ],
+    [
+      "d=4 (b): no difference at eta^0 and eta^1",
+      true
+    ],
+    [
+      "d=4: q.T = 0 identically (the Pauli-term current drops)",
+      true
+    ],
+    [
+      "d=4 (b): eta^2 difference is spin-independent",
+      true
+    ],
+    [
+      "d=4 (b): difference = -2 F1p (omega1 omega2 - q0^2) / |q|^2",
+      true
+    ],
+    [
+      "d=4 (b): difference vanishes on the energy shell",
+      true
+    ],
+    [
+      "d=4 (c): q0^2 starts at eta^4",
+      true
+    ],
+    [
+      "d=4 (c): no difference at eta^0 and eta^1",
+      true
+    ],
+    [
+      "d=4: q.T = 0 identically (the Pauli-term current drops)",
+      true
+    ],
+    [
+      "d=4 (c): eta^2 difference is spin-independent",
+      true
+    ],
+    [
+      "d=4 (c): difference = -2 F1p (omega1 omega2 - q0^2) / |q|^2",
+      true
+    ],
+    [
+      "d=4 (c): difference vanishes on the energy shell",
+      true
+    ],
+    [
+      "d=4 (d): q0^2 starts at eta^4",
+      true
+    ],
+    [
+      "d=4 (d): no difference at eta^0 and eta^1",
+      true
+    ],
+    [
+      "d=4: q.T = 0 identically (the Pauli-term current drops)",
+      true
+    ],
+    [
+      "d=4 (d): eta^2 difference is spin-independent",
+      true
+    ],
+    [
+      "d=4 (d): difference = -2 F1p (omega1 omega2 - q0^2) / |q|^2",
+      true
+    ],
+    [
+      "d=4 (d): difference vanishes on the energy shell",
+      true
+    ],
+    [
+      "prescription (c) gives 0 identically in d = 3 and 4",
+      true
+    ],
+    [
+      "d=3 (c): q0^2 starts at eta^4",
+      true
+    ],
+    [
+      "negative control: the incomplete Coulomb gauge does not vanish on the shell",
+      true
+    ]
+  ],
+  "notes": "Exact. Kernels / e^2, both diagrams, through second order in the momenta. Internal: no printed value used. With prescription (c) the Coulomb-gauge E_9 kernel equals the Feynman-gauge one identically; otherwise they differ off the energy shell only."
+}
