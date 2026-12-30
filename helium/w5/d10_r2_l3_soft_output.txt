@@ -1,0 +1,52 @@
+W5 stage D10 part 5, step 3a: the soft region of E_L3 below K at photon mass (d10_r2_l3_soft.py)
+Units: alpha/pi times each word (D4's c units: the d = 3 tail of a word is c_W(3) T, T = (1/3) ln(K/Lambda)).
+Internal. No printed value is read.
+
+1. k integrals (mu -> 0 at fixed K):
+   transverse_k4_om5: ln_K - ln_mu - 4/3 + log(2)
+   dipole_k2_om3: ln_K - ln_mu - 1 + log(2)
+   LS_mu2_k4_om7: 1/5
+   LS_mu2_k2_om5: 1/3
+   numerical check at mu = 1e-8, K = 1: largest deviation 1.7e-15
+2. transverse: k^2 words of +Y^3/omega^4 (D4's), contracted at d = 3; coefficient of each word per unit k^2:
+   A: 1, S1: 1/5, S2: -1/15, W: 2/15  (D4's c_W(3) = 3 x these)
+3. longitudinal + scalar: words of <Y'^n> (Y' = X + Pk + k^2/2), angular-averaged, per power k^a
+   (a word of Y'^n with k^a scales as mu^(a+1-n); only a = n - 1 is mu-free):
+   n = 2, k^2: 1/3 kinetic p^2 (no X)  [mu^1]
+   n = 3, k^2: 1/3 pXp  [mu-free]
+   n = 3, k^4: 1/2 kinetic p^2 (no X)  [mu^2]
+   n = 4, k^2: 1/3 A  [mu^-1]
+   n = 4, k^4: 1/5 kinetic p^4 (no X)  [mu^1]
+   n = 4, k^4: 2/3 pXp  [mu^1]
+   n = 4, k^6: 1/2 kinetic p^2 (no X)  [mu^3]
+   n = 5, k^2: 1/3 pX^3p  [mu^-2]
+   n = 5, k^4: 5/6 A  [mu-free]
+   n = 5, k^4: 2/15 S1  [mu-free]
+   n = 5, k^4: 1/15 S2  [mu-free]
+   n = 5, k^4: 1/5 W1  [mu-free]
+   n = 5, k^4: 1/5 W2  [mu-free]
+   n = 5, k^6: 1/2 kinetic p^4 (no X)  [mu^2]
+   n = 5, k^6: 5/6 pXp  [mu^2]
+   n = 5, k^8: 5/12 kinetic p^2 (no X)  [mu^4]
+   scaling classes checked by quadrature at mu = 1e-6 (largest relative deviation 1.1e-13)
+   n = 3 check: nabla^2 V coefficient 1/18 (step 1: 1/18)
+   n = 5 words per unit k^4: A: 5/6, S1: 2/15, S2: 1/15, W: 1/5; times int = 1/5
+4. per word: soft = c_W(3)/3 (ln(2K/mu) - 4/3) + l_W/5; constant beyond c_W(3) S; D4's O(eps) term c1/6:
+   A: soft = ln_K - ln_mu - 7/6 + log(2); beyond c S: -1/3; d-dim c1/6 = 0; beyond + c1/6 = -1/3
+   S1: soft = ln_K/5 - ln_mu/5 - 6/25 + log(2)/5; beyond c S: -11/150; d-dim c1/6 = 11/150; beyond + c1/6 = 0
+   S2: soft = -ln_K/15 + ln_mu/15 - log(2)/15 + 23/225; beyond c S: 7/150; d-dim c1/6 = -7/150; beyond + c1/6 = 0
+   W: soft = 2*ln_K/15 - 2*ln_mu/15 - 31/225 + 2*log(2)/15; beyond c S: -2/75; d-dim c1/6 = 2/75; beyond + c1/6 = 0
+   A (recoil word; no q^2 or P1.P2 kernel): beyond c S + c1/6 = -1/3 (not zero; see NOTES 37)
+5. blocks (alpha^2 times the kernel):
+   P1.P2: b_W = {'S1': '-8', 'S2': '0', 'W': '-8'}; c0(E_L3) = -8; d-dim c1/6 = -4/5
+      soft region of E_L3 = -8*ln_K/3 + 8*ln_mu/3 - 8*log(2)/3 + 136/45 = c0 S + (4/5); run 27's target delta = 4/5
+      controls: transverse only 4/3; step 1's dipole integral -4/45
+   q^2: b_W = {'S1': '0', 'S2': '0', 'W': '-2'}; c0(E_L3) = -4/5; d-dim c1/6 = -4/75
+      soft region of E_L3 = -4*ln_K/15 + 4*ln_mu/15 - 4*log(2)/15 + 62/225 = c0 S + (4/75); run 27's target delta = 4/75
+      controls: transverse only 2/15; step 1's dipole integral -8/225
+
+   so the soft regions of H_L1 + H_L2 in the P1.P2 block must be 16 S, with no constant (step 3b)
+   so the soft regions of H_L1 + H_L2 in the q^2 block must be 4 S, with no constant (step 3b)
+
+Checks: 0_S_is_(1/3)[ln(2K/mu)-5/6]: pass, 1a_transverse_integral_ln(2K/mu)-4/3: pass, 1b_dipole_integral_ln(2K/mu)-1_(step_1): pass, 1c_LS_integral_1/5: pass, 1d_LS_integral_1/3_(step_1): pass, 1e_integrals_by_quadrature: pass, 2a_D4_k^2_terms_of_Y^3: pass, 2b_polarization_averages_2/3_1/3: pass, 2c_C_words_W1_W2_equal: pass, 2d_c_W(d)_as_stored_by_D4: pass, 2e_c_W(3)_is_3_x_the_d=3_contraction: pass, 3a_word_enumeration_equals_noncommutative_expansion_n=5: pass, 3b_sphere_moments_khat^2_khat^4_explicit: pass, 3c_kernel_residue_-mu^2/k^2_(step_1): pass, 3d_measure_k^2/omega: pass, 3e_scaling_classes_by_quadrature_(n<=5,a<=4): pass, 3e2_mu_free_constants_1/3_(n=3)_1/5_(n=5)_as_section_1: pass, 3f_n=3_reproduces_step_1s_1/18: pass, 3g_n=5_W1_W2_equal: pass, 3h_n=5_integral_+1/5: pass, 4a_S1_S2_W_beyond_cS_equals_minus_c1/6: pass, 4b_no_logs_beyond_cS: pass, 5a_A_has_no_q2_or_P1P2_kernel_(D4): pass, 5b_P1.P2_c0_equals_D4s: pass, 5c_P1.P2_O(eps)_term_equals_D4s: pass, 5d_P1.P2_delta_free_of_logs: pass, 5e_P1.P2_delta_equals_target: pass, 5f_P1.P2_control_transverse_only_misses: pass, 5g_P1.P2_control_dipole_integral_misses: pass, 5b_q^2_c0_equals_D4s: pass, 5c_q^2_O(eps)_term_equals_D4s: pass, 5d_q^2_delta_free_of_logs: pass, 5e_q^2_delta_equals_target: pass, 5f_q^2_control_transverse_only_misses: pass, 5g_q^2_control_dipole_integral_misses: pass, 5h_H_L1_H_L2_carry_no_O(eps)_term_(run_27): pass
+All checks pass: True

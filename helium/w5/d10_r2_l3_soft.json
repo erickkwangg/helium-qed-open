@@ -1,0 +1,128 @@
+{
+ "stage": "D10 part 5, step 3a (soft region of E_L3 at photon mass)",
+ "checks": {
+  "0_S_is_(1/3)[ln(2K/mu)-5/6]": true,
+  "1a_transverse_integral_ln(2K/mu)-4/3": true,
+  "1b_dipole_integral_ln(2K/mu)-1_(step_1)": true,
+  "1c_LS_integral_1/5": true,
+  "1d_LS_integral_1/3_(step_1)": true,
+  "1e_integrals_by_quadrature": true,
+  "2a_D4_k^2_terms_of_Y^3": true,
+  "2b_polarization_averages_2/3_1/3": true,
+  "2c_C_words_W1_W2_equal": true,
+  "2d_c_W(d)_as_stored_by_D4": true,
+  "2e_c_W(3)_is_3_x_the_d=3_contraction": true,
+  "3a_word_enumeration_equals_noncommutative_expansion_n=5": true,
+  "3b_sphere_moments_khat^2_khat^4_explicit": true,
+  "3c_kernel_residue_-mu^2/k^2_(step_1)": true,
+  "3d_measure_k^2/omega": true,
+  "3e_scaling_classes_by_quadrature_(n<=5,a<=4)": true,
+  "3e2_mu_free_constants_1/3_(n=3)_1/5_(n=5)_as_section_1": true,
+  "3f_n=3_reproduces_step_1s_1/18": true,
+  "3g_n=5_W1_W2_equal": true,
+  "3h_n=5_integral_+1/5": true,
+  "4a_S1_S2_W_beyond_cS_equals_minus_c1/6": true,
+  "4b_no_logs_beyond_cS": true,
+  "5a_A_has_no_q2_or_P1P2_kernel_(D4)": true,
+  "5b_P1.P2_c0_equals_D4s": true,
+  "5c_P1.P2_O(eps)_term_equals_D4s": true,
+  "5d_P1.P2_delta_free_of_logs": true,
+  "5e_P1.P2_delta_equals_target": true,
+  "5f_P1.P2_control_transverse_only_misses": true,
+  "5g_P1.P2_control_dipole_integral_misses": true,
+  "5b_q^2_c0_equals_D4s": true,
+  "5c_q^2_O(eps)_term_equals_D4s": true,
+  "5d_q^2_delta_free_of_logs": true,
+  "5e_q^2_delta_equals_target": true,
+  "5f_q^2_control_transverse_only_misses": true,
+  "5g_q^2_control_dipole_integral_misses": true,
+  "5h_H_L1_H_L2_carry_no_O(eps)_term_(run_27)": true
+ },
+ "all_checks_pass": true,
+ "units": "alpha/pi times each word; blocks in alpha^2 times the kernel; ln_mu = ln(mu/m), ln_K = ln(K/m)",
+ "k_integrals": {
+  "transverse_k4_om5": "ln_K - ln_mu - 4/3 + log(2)",
+  "dipole_k2_om3": "ln_K - ln_mu - 1 + log(2)",
+  "LS_mu2_k4_om7": "1/5",
+  "LS_mu2_k2_om5": "1/3"
+ },
+ "transverse_word_coefficients_d3": {
+  "A": "1",
+  "S1": "1/5",
+  "S2": "-1/15",
+  "W": "2/15"
+ },
+ "longitudinal_scalar_n5_word_coefficients": {
+  "A": "5/6",
+  "S1": "2/15",
+  "S2": "1/15",
+  "W": "1/5"
+ },
+ "longitudinal_scalar_n5_integral": "1/5",
+ "per_word": {
+  "A": {
+   "soft": "ln_K - ln_mu - 7/6 + log(2)",
+   "beyond_c_S": "-1/3",
+   "d_dim_O(eps)_term": "0"
+  },
+  "S1": {
+   "soft": "ln_K/5 - ln_mu/5 - 6/25 + log(2)/5",
+   "beyond_c_S": "-11/150",
+   "d_dim_O(eps)_term": "11/150"
+  },
+  "S2": {
+   "soft": "-ln_K/15 + ln_mu/15 - log(2)/15 + 23/225",
+   "beyond_c_S": "7/150",
+   "d_dim_O(eps)_term": "-7/150"
+  },
+  "W": {
+   "soft": "2*ln_K/15 - 2*ln_mu/15 - 31/225 + 2*log(2)/15",
+   "beyond_c_S": "-2/75",
+   "d_dim_O(eps)_term": "2/75"
+  }
+ },
+ "A_word_gap": "-1/3",
+ "blocks": {
+  "P1.P2": {
+   "b_W": {
+    "S1": "-8",
+    "S2": "0",
+    "W": "-8"
+   },
+   "c0_E_L3": "-8",
+   "d_dim_O(eps)_term": "-4/5",
+   "soft_E_L3": "-8*ln_K/3 + 8*ln_mu/3 - 8*log(2)/3 + 136/45",
+   "delta_E_L3": "4/5",
+   "target_delta": "4/5",
+   "control_transverse_only": "4/3",
+   "control_dipole_integral": "-4/45"
+  },
+  "q^2": {
+   "b_W": {
+    "S1": "0",
+    "S2": "0",
+    "W": "-2"
+   },
+   "c0_E_L3": "-4/5",
+   "d_dim_O(eps)_term": "-4/75",
+   "soft_E_L3": "-4*ln_K/15 + 4*ln_mu/15 - 4*log(2)/15 + 62/225",
+   "delta_E_L3": "4/75",
+   "target_delta": "4/75",
+   "control_transverse_only": "2/15",
+   "control_dipole_integral": "-8/225"
+  }
+ },
+ "H_L1_plus_H_L2_soft_required": {
+  "P1.P2": "16",
+  "q^2": "4"
+ },
+ "not_done": [
+  "the soft regions of H_L1 and H_L2 at photon mass for the q^2 and P1.P2 blocks (step 3b)",
+  "word A's gap, in the NN, NF and q blocks, whose poles pair with chi (pole map)"
+ ],
+ "inputs": [
+  "d4_l3.py and .json (words, c_W(d), kernels)",
+  "d10_r2_hydrogen.py and .json (S, kernel)",
+  "d10_r2_step3_targets.json (targets)"
+ ]
+}
