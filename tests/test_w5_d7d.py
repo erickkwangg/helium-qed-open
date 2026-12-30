@@ -1,6 +1,8 @@
 """Tests of W5 run 19, stage D7 part 7: the cutoff lambda cancels with our own E_SE coefficients (C1's row 8, with the
 pure delta terms and delta's ln Lambda; helium/w5/d7_lambda.py), and its comparison with PYP21r's appendix app:lambda
-(helium/w5/compare_d7h.py). The scripts run in a temporary copy of the folder layout, so no committed file is rewritten."""
+(helium/w5/compare_d7h.py); and the comparison of stage D7 part 4's normalized nS difference with JCP05
+(helium/w5/compare_d7i.py). The scripts run in a temporary copy of the folder layout, so no committed file is
+rewritten."""
 
 import json
 import os
@@ -20,10 +22,12 @@ sys.path.insert(0, str(C1))
 
 import c1_lambda as c1  # noqa: E402
 import compare_d7h  # noqa: E402
+import compare_d7i  # noqa: E402
 import d7_lambda  # noqa: E402
 
 R = sp.Rational
-W5_FILES = ["d7_lambda.py", "compare_d7h.py", "d7_sum.json", "d7_matching.json", "d7_lambda.json"]
+W5_FILES = ["d7_lambda.py", "compare_d7h.py", "compare_d7i.py", "d7_sum.json", "d7_matching.json", "d7_lambda.json",
+            "d7_hydrogen_diff.json"]
 
 
 def _layout(tmp_path):
@@ -35,6 +39,9 @@ def _layout(tmp_path):
     for name in W5_FILES:
         shutil.copy(W5 / name, w5 / name)
     shutil.copy(C1 / "c1_lambda.py", c1dir / "c1_lambda.py")
+    c8dir = tmp_path / "helium" / "checks" / "c8"
+    c8dir.mkdir(parents=True)
+    shutil.copy(ROOT / "helium" / "checks" / "c8" / "c8_hydrogenic.py", c8dir / "c8_hydrogenic.py")
     return w5
 
 
@@ -120,3 +127,35 @@ def test_changed_coefficient_fails_the_check_and_one_comparison_row(tmp_path):
 @pytest.mark.skipif(not os.environ.get("W5_SOURCES"), reason="W5_SOURCES (the LaTeX sources) not set")
 def test_cited_source_lines():
     assert compare_d7h.check_sources(os.environ["W5_SOURCES"]) == []
+
+
+def test_jcp05_formula_and_stored_comparison():
+    res = json.loads((W5 / "compare_d7i.json").read_text())
+    assert res["rows_equal"] == res["rows_total"] == 8 and res["lnlambda_is_minus_2_L"]
+    assert res["chi0_ours"] == "1/6"
+    # the transcription at n = 2, by hand from the printed formula: gamma + Psi(2) - ln 2 = 1 - ln 2
+    const, logc = compare_d7i.jcp05(2)
+    l2 = sp.log(2)
+    assert compare_d7i.same(const, -R(16087, 5400) + R(263, 120) - R(7583, 21600) + R(163, 30) * (1 - l2))
+    assert compare_d7i.same(logc, -R(103, 45) + 2 - R(77, 180) + 4 * (1 - l2))
+
+
+def test_jcp05_comparison_reproduces_and_fails_with_another_chi0(tmp_path):
+    work = _layout(tmp_path)
+    out = _run(work, "compare_d7i.py")
+    assert out.returncode == 0, out.stdout + out.stderr
+    assert json.loads((work / "compare_d7i.json").read_text()) == json.loads((W5 / "compare_d7i.json").read_text())
+    m = json.loads((work / "d7_matching.json").read_text())
+    m["chi0"] = "1/5"
+    (work / "d7_matching.json").write_text(json.dumps(m))
+    bad = _run(work, "compare_d7i.py")
+    assert bad.returncode == 1
+    rows = json.loads((work / "compare_d7i.json").read_text())["rows"]
+    assert [r["part"] for r in rows if not r["equal"]] == ["without the logarithm"] * 4
+
+
+@pytest.mark.skipif(not (os.environ.get("W5_SOURCES")
+                         and (Path(os.environ.get("W5_SOURCES", ".")) / "jcp05" / "nrqed4.tex").exists()),
+                    reason="W5_SOURCES with jcp05/nrqed4.tex not set")
+def test_jcp05_cited_source_lines():
+    assert compare_d7i.check_sources(os.environ["W5_SOURCES"]) == []
