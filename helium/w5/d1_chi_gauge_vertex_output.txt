@@ -1,0 +1,17 @@
+W5 stage D1 part 2, step 4b: step 4's check 1 with a valid zero test, check 7 without its gate (NOTES 47)
+Units: alpha/pi; D = 4 - 2 eps; (4 pi)^eps Gamma(1 + eps) pulled out; m = 1; gauge part = coefficient of a = 1 - xi
+
+  vertex gauge part through s^6, zero under cancel: {"gamma": true, "P": true, "q": true}
+  step 4's test (expand == 0): {"gamma": false, "P": false, "q": true}; terms left by expand: {"gamma": 179, "P": 84, "q": 0}
+  off-shell control: {"nonzero": {"gamma": true, "P": true, "q": false}, "zero_at_c=0": {"gamma": true, "P": true, "q": true}, "first_nonzero": {"gamma": {"lam_order": 2, "coefficient": "2*c_v*(2*epsilon - 3)/((2*epsilon - 1)*(2*epsilon + 1))"}, "P": {"lam_order": 2, "coefficient": "-2*c_v*(2*epsilon - 3)/(epsilon*(2*epsilon - 1)*(2*epsilon + 1))"}, "q": null}}
+  nonzero single terms (cancel): {"gamma": 48, "P": 48}
+  step 4's control 8c coefficient: c_off*(2*epsilon - 3)*(-c_off + s11 - s22)/(4*epsilon*(2*epsilon - 1)*(2*epsilon + 1))
+  chi in a general covariant gauge: -(epsilon - 1)*(epsilon + 1)*(2*epsilon**2 - epsilon + 2)/(6*epsilon*(2*epsilon - 1)*(2*epsilon + 1))
+  chi of step 2b:                   -(epsilon - 1)*(epsilon + 1)*(2*epsilon**2 - epsilon + 2)/(6*epsilon*(2*epsilon - 1)*(2*epsilon + 1))
+
+  check 1'_vertex_gauge_part_zero_under_cancel_and_step_4_test_false: True
+  check 2'_off_shell_control_nonzero_and_zero_at_c=0: True
+  check 3'_cancellation_of_nonzero_single_terms: True
+  check 4'_step_4_control_8c_nonzero_under_cancel: True
+  check 5'_chi(a)_equals_step_2b_chi_for_every_a: True
+All checks pass: True

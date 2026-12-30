@@ -1,0 +1,63 @@
+{
+ "all_checks_pass": true,
+ "checks": {
+  "1'_vertex_gauge_part_zero_under_cancel_and_step_4_test_false": true,
+  "2'_off_shell_control_nonzero_and_zero_at_c=0": true,
+  "3'_cancellation_of_nonzero_single_terms": true,
+  "4'_step_4_control_8c_nonzero_under_cancel": true,
+  "5'_chi(a)_equals_step_2b_chi_for_every_a": true
+ },
+ "chi_general_gauge": "-(epsilon - 1)*(epsilon + 1)*(2*epsilon**2 - epsilon + 2)/(6*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+ "chi_step_2b": "-(epsilon - 1)*(epsilon + 1)*(2*epsilon**2 - epsilon + 2)/(6*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+ "inputs": [
+  "helium/w5/d1_chi_gauge.py (step 4's code, imported; pushed in 180a408)",
+  "helium/w5/d1_chi_gauge.json (step 4, committed in 5c24f0e)",
+  "helium/w5/d1_chi_hard.json (step 2), helium/w5/d1_chi_sym.json (step 2b)"
+ ],
+ "nonzero_single_terms_under_cancel": {
+  "P": 48,
+  "gamma": 48
+ },
+ "off_shell_control": {
+  "first_nonzero": {
+   "P": {
+    "coefficient": "-2*c_v*(2*epsilon - 3)/(epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+    "lam_order": 2
+   },
+   "gamma": {
+    "coefficient": "2*c_v*(2*epsilon - 3)/((2*epsilon - 1)*(2*epsilon + 1))",
+    "lam_order": 2
+   },
+   "q": null
+  },
+  "nonzero": {
+   "P": true,
+   "gamma": true,
+   "q": false
+  },
+  "zero_at_c=0": {
+   "P": true,
+   "gamma": true,
+   "q": true
+  }
+ },
+ "stage": "W5 D1 part 2, step 4b (NOTES 47): step 4's check 1 with a valid zero test, check 7 without its gate",
+ "step_4_control_8c_coefficient": "c_off*(2*epsilon - 3)*(-c_off + s11 - s22)/(4*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+ "step_4_test_expand_equals_zero": {
+  "P": false,
+  "gamma": false,
+  "q": true
+ },
+ "terms_left_by_expand": {
+  "P": 84,
+  "gamma": 179,
+  "q": 0
+ },
+ "units": "alpha/pi; D = 4 - 2 eps; (4 pi)^eps Gamma(1 + eps) pulled out; m = 1; gauge part = coefficient of a = 1 - xi",
+ "vertex_gauge_part_order_s": 6,
+ "vertex_gauge_part_zero_under_cancel": {
+  "P": true,
+  "gamma": true,
+  "q": true
+ }
+}
