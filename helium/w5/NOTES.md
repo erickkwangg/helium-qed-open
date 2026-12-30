@@ -2116,3 +2116,62 @@ New claim P-237 (QP1, S8 and the table's switch), at `derived`. Not checked by W
 2. Sharper 2³P inputs, the rest of 33f item 4. The u of 2³P's total (7.2 × 10⁻³) is now S_HR (3.05 × 10⁻³) and the spin rows (3.03 × 10⁻³). Both need Ω = 12 rows under new rules, and probably a W5a `needs-spark` sub-task: one S_HR row at Ω = 12 is about 50 minutes on one thread here (NOTES 14f), and the spin rows' Ω = 10 rows took 712 s (PS1) and 383 s (PS2). Q₅₇ of 2³P is now a small part (7.7 × 10⁻⁴); an order-12 quadrature row would shrink it further, but that needs another Ω = 16 solve.
 3. Q₅₇ of 2³S: its u (4.2 × 10⁻⁵) is the quadrature-order step at Ω = 12. Larger bases would not help; an order-12 row might. It is worth 5.6 × 10⁻⁴ of the 2³S total's u (1.59 × 10⁻³).
 4. D10's second regularization and the off-shell vertex check (33f item 2); the A² vertex of E₂ once the owner has decided (33f item 3); E₉ in d = 5 (33f item 5).
+
+## 35. Run 26 (2026-12-30, GitHub Actions; Claude Opus 5.5, max effort)
+
+### 35a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| df24a3c | `w5a_noise_table.py` with its output (`w5a_noise_table.json`, `_output.txt`) and `tests/test_w5_noise_table.py`: the noise term of every committed S_HR row against the basis size, and the u budget of the 2³P spin rows; read from committed rows only |
+| (next) | This record, with the design of D10 part 5 (35d), pushed before any of its code; the task entry; the journal entry |
+
+Why this step: 34h item 1 (E₂) still waits for the owner. Item 2 was a sub-task W5a on the DGX Spark: 2³P's S_HR and spin rows on bases Ω = 12 and 14. Before writing its rule I read what the committed rows say about whether larger bases would help. They say they would not, on the present route (35b). So W5a is not created. The rest of the run went to item 4's main part, D10's second regularization, which needs a design before any code (35d).
+
+### 35b. Why W5a is not created (`w5a_noise_table_output.txt`)
+
+- **The noise term grows fast with the basis.** In every S_HR rule the noise term is the largest change of the value when each component of the source vectors is multiplied by 1 + ε × (a normal random number). It is part of u. From the committed rows (order 8):
+  - 2³P, double precision, ε = 10⁻¹³ (SP1, SP2/SP3): 1.6 × 10⁻⁸ at Ω = 6, 2.9 × 10⁻⁶ at Ω = 8, 2.2 × 10⁻⁴ at Ω = 10. That is a factor 184, then 72, per two basis steps.
+  - 2³S, for comparison: double precision with ε = 10⁻¹² (SH1) went from 8.7 × 10⁻⁶ (Ω = 8) to 0.24 (Ω = 10); long double with ε = 10⁻¹⁶ (SH2) gave 2.6 × 10⁻⁸ (Ω = 10) and 1.9 × 10⁻⁴ (Ω = 12).
+- **A judgment from these factors, not a result:** on SP3's route (double precision, ε = 10⁻¹³), the noise term alone would be about 1.8 × 10⁻³ to 2.9 × 10⁻³ at Ω = 12, and 0.016 to 0.040 at Ω = 14. SP3's whole u at Ω = 10 is 1.47 × 10⁻³. So a rule on larger bases in double precision would most likely give a larger u, not a smaller one.
+- **What a sharper S_HR(2³P) would need first:** the U_p route's basis-function sums in extended precision, as SH2 did for 2³S with R3's long-double sums. Then a new rule at Ω = 12, pushed first. Costs, from the committed timings (estimates): SH2's long-double rows took 3.7 times SH1's double rows at Ω = 10. SP3's Ω = 10 row took 1,769 s in double precision. So one Ω = 12 row in long double would take a few hours on this runner's x86-64 cores, too long for the cloud. On the DGX Spark (Arm), numpy's long double is IEEE quadruple precision done in software, which is usually much slower than the x86-64 80-bit type (not measured here). A double-double sum would avoid that, but it is new code.
+- **The 2³P spin rows have a different limit.** Their u comes from the slow-tail terms of plain sums, not from noise (largest parts: PS1's ³Pᵒ power tail 1.9 × 10⁻³ at p = 0.77, ¹Pᵒ 5.9 × 10⁻⁴ at p = 0.71, PS2's ³Fᵒ 1.8 × 10⁻⁴ at p = 0.39; noise terms 10⁻⁸ or less). Such a tail shrinks only as about (10/Ω)^p, so Ω = 14 would cut it by about a quarter. What would help is a transformed sum for a P-state reference, like SO1's for 2³S (NOTES 11). That is method work, not bigger bases.
+- **What this costs the preregistered row:** nothing yet. 2³P's total has u 7.2 × 10⁻³ α⁷m (0.98 kHz) and the reference side 0.002 (0.27 kHz). These refinements would not change any verdict unless the difference falls close to U.
+
+### 35c. Mistakes and corrections in run 26
+
+None changed a value or reached a pushed file. Early in the run I misjudged the clock by about half an hour (I thought it was later), and planned for less time than I had. The cost was only a narrower plan for the run.
+
+### 35d. Design of D10 part 5: a second regularization for E_SE's other two-electron operators (pushed before any of its code)
+
+- **Purpose.** A2's check C3 for E_SE (task step 2's core): the two-electron operators in a second scheme, compared through combinations that must be scheme-independent. Parts 1 to 4 did a second gauge for the two places where the paper uses Feynman gauge (E_VP's electron–electron operator, E₉). The other rows are in Coulomb gauge already, so for them the second scheme is a second regulator.
+- **Where the scheme enters.** In each electron–electron block of E_SE^B with a logarithm (q², P₁·P₂, σ₁·σ₂q²), the 1/ε poles cancel between two kinds of source (stored values, D6 and D4):
+  - the low-energy tails above the cutoff, through I_ε = 5/18 + (1/6) ln Λ_ε (an ultraviolet pole);
+  - H₉, the Feynman-gauge electron–electron row with the slope F₁′ (an infrared pole). H₉ in α² units: q² −9/20 − 8/(15ε), P₁·P₂ −1 − 4/(3ε), σ₁·σ₂q² −11/108 − 1/(9ε), plus O(ε) terms (NOTES 20b).
+  - The finite constants depend on how O(ε) factors meet these poles. One example is the spin average σ₁^{ik}σ₂^{jk}qⁱqʲ = (σ₁·σ₂/d)q², whose O(ε) part supplies −2/27 of H₉'s −11/108 (A2's row SE16). Neither the 1/ε nor the λ cancellation can see a slip there.
+- **The second scheme (R2): d = 3 throughout, the cutoff Λ and W3's E_L unchanged.**
+  - The high-energy rows with a photon mass μ: the one-loop vertex from D1's Feynman-parameter route with the photon term in the denominator, Δ = (1 − z)² − xyQ + zμ², in D = 4, renormalized on shell.
+  - The low-energy tails as ordinary integrals from Λ to a momentum cutoff K, with Λ ≪ K ≪ m.
+  - The soft region between μ and K from the nonrelativistic theory with the same massive photon, in the same gauge as the vertex (its scalar and longitudinal parts included).
+  - In each block, K and μ must cancel. The finite constant at fixed Λ must then equal D7's d-dimensional constant (d7_sum.json). That equality is the scheme-independent comparison. No printed value enters.
+- **Order of work, one numbered step per run or less (a judgment):**
+  0. A map, from the stored JSON only: for every block of E_SE^A and E_SE^B, which sources carry a 1/ε pole and which O(ε) factors sit next to one. Blocks with no pole in any source are the same at d = 3 by construction and are listed and skipped. This also settles whether the dEV rows (πZδ(r₁)/r₂, πZδ(r₁)Z/r₂, πZδ(r₁)p₂², πZδ(r₁)E₀; A2's row SE4, sources E_L, H₁₀, H₁₁) need R2.
+  1. The one-electron check of R2's machinery: the α(Zα)⁴ self-energy constant of hydrogen nS from F₁′ and F₂ with a photon mass, the massive-photon soft part up to K, and the d = 3 tail. It must give D2's d-dimensional result. This is where a slip with the massive photon's scalar and longitudinal parts would show (the historical source of confusion about this constant). Built-in checks: F₁(0) by the Ward identity; F₂(0) = 1/2 in units of α/π; ln K and ln μ cancel.
+  2. The first two-electron block: σ₁·σ₂q² (D7: 43/216 + (1/9)(L − 2 ln λ)). Its d-dimensional constant contains SE16's −2/27, so the two schemes differ term by term there, and only the sums can agree.
+  3. The q² and P₁·P₂ blocks.
+  4. The dEV rows, if step 0 finds a pole in their sources.
+- **Checks without printed values:** K and μ cancel in every block; the one-electron limit (step 1); the coefficient of each block's logarithm in R2 equals its d-dimensional one (C1's λ cancellation, from our own coefficients, D7 part 7).
+- **What R2 does not test:** pieces that are identical in both schemes, such as d = 3 algebra with no pole nearby, and the cutoff Λ, which is the same in both. A disagreement would mean a slip in one scheme's bookkeeping. It would be found by comparing the two schemes source by source, and would be reported before any comparison with the paper.
+- **A reading, not shown in code (it sets step 4's priority).** The two-electron parts of dEV = πZδ(r₁)(E₀ − V − p₂²/2) come from V's regular part at the nucleus, which is −(Z − 1)/r₂ in helium. Their common coefficient also multiplies the E-dependence of hydrogen's nS levels, which D7 part 4 compared with JCP05's n-dependence (8 of 8 rows equal). So SE4's two-electron rows are already tested indirectly. That is why they come last.
+- **Cost:** symbolic, a few minutes per piece on the cloud runner (judgment). No `needs-spark` part.
+
+### 35e. Status of the claims
+
+No new claim: this run computed no new value and derived no coefficient. P-236 and P-237 stand as written.
+
+### 35f. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. D10 part 5, step 0 then step 1 (35d).
+3. Sharper 2³P inputs only after a method step: extended-precision U_p sums for S_HR, or a transformed sum for the spin rows (35b). Neither helps any verdict unless the difference falls close to U.
+4. As before: Q₅₇ of 2³S at quadrature order 12 (34h item 3), the off-shell vertex check (31f item 3), the A² vertex of E₂ once the owner has decided, E₉ in d = 5.
