@@ -104,3 +104,18 @@ def test_preview_rerun_reproduces_committed_files(tmp_path):
                    capture_output=True, env=dict(os.environ, PYTHONHASHSEED="11"))
     for f in ("d10_r2_ee_preview.json", "d10_r2_ee_preview_output.txt"):
         assert (tmp_path / f).read_text() == (W5 / f).read_text(), f
+
+
+def test_step2_ss_block_rerun_and_values(tmp_path):
+    """d10_r2_ss_block.py (step 2): the sigma1.sigma2 q^2 block in R2 equals D7's; a rerun reproduces both files."""
+    mod = load("d10_r2_ss_block")
+    assert mod.main(tmp_path) == 0
+    for f in ("d10_r2_ss_block.json", "d10_r2_ss_block_output.txt"):
+        assert (tmp_path / f).read_text() == (W5 / f).read_text(), f
+    r = json.loads((W5 / "d10_r2_ss_block.json").read_text())
+    assert r["all_checks_pass"] and r["R2_equals_D7"]
+    lnLam = sp.Symbol("ln_Lambda")
+    assert sp.expand(sp.sympify(r["R2_block"], locals={"ln_Lambda": lnLam})
+                     - (sp.Rational(43, 216) - sp.Rational(2, 9) * (sp.log(2) + lnLam))) == 0
+    assert sp.sympify(r["B2_tail_minus_soft"], locals={"Lambda": sp.Symbol("Lambda", positive=True)}) == \
+        -sp.Symbol("Lambda", positive=True) ** 2 / 2

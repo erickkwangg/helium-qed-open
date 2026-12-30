@@ -1,0 +1,17 @@
+W5 stage D10 part 5, step 2: the sigma1.sigma2 q^2 block in R2 (d10_r2_ss_block.py)
+Units: alpha^2 times sigma1.sigma2 q^2, as D7; Lambda = alpha^2 lambda in units of m. Internal.
+
+B1. Step 1's soft-region identities with a spin-dependent potential f(r1, r2) Sigma, both electrons: electron 1: True, electron 2: True
+B2. The soft photon's spin coupling: cross term with p.A averages to 0: True; square's average 2/3: True; soft k integral -> K**2/2 (mu -> 0); tail minus soft = -Lambda**2/2 (no ln, no constant); spin double commutator -8 s1s2: True
+
+c_T(3) (D4's tail coefficient 2/d at d = 3) = 2/3
+H_9 at photon mass (D6's kernel at d = 3): -2*ln_mu/9 - 1/36   [d dimensions: -11/108 + (-1/9)/eps]
+soft part below K, c_T(3) S: 2*ln_K/9 - 2*ln_mu/9 - 5/27 + 2*log(2)/9
+tail Lambda -> K, c_T(3) T: 2*ln_K/9 - 2*ln_Lambda/9   [d dimensions: L/9 - 2*lnlambda/9 + 7/27 + (1/9)/eps]
+pole-free group (same in both schemes): 1/24
+R2 block = -2*ln_Lambda/9 - 2*log(2)/9 + 43/216
+D7 block (pole map, in Lambda) = -2*ln_Lambda/9 - 2*log(2)/9 + 43/216
+equal: True
+
+Checks: B1_electron 1_[p,[fS,p]]: pass, B1_electron 1_[H,rho]: pass, B1_electron 1_current_conservation: pass, B1_electron 1_[k.p,[fS,k.p]]: pass, B1_electron 2_[p,[fS,p]]: pass, B1_electron 2_[H,rho]: pass, B1_electron 2_current_conservation: pass, B1_electron 2_[k.p,[fS,k.p]]: pass, B2_cross_term_averages_to_zero: pass, B2_square_average_2/3: pass, B2_soft_integral_is_K^2/2_as_mu_to_0: pass, B2_tail_integral: pass, B2_K^2_cancels_in_T_minus_S: pass, B2_spin_double_commutator_is_-8_s1s2: pass, preview_A_from_D6_kernel: pass, group_is_pole_free: pass, ln_mu_and_ln_K_cancel: pass, D7_block_has_no_ln_alpha: pass
+All checks pass: True

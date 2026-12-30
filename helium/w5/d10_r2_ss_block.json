@@ -1,0 +1,41 @@
+{
+ "stage": "D10 part 5, step 2 (sigma1.sigma2 q^2 block)",
+ "checks": {
+  "B1_electron 1_[p,[fS,p]]": true,
+  "B1_electron 1_[H,rho]": true,
+  "B1_electron 1_current_conservation": true,
+  "B1_electron 1_[k.p,[fS,k.p]]": true,
+  "B1_electron 2_[p,[fS,p]]": true,
+  "B1_electron 2_[H,rho]": true,
+  "B1_electron 2_current_conservation": true,
+  "B1_electron 2_[k.p,[fS,k.p]]": true,
+  "B2_cross_term_averages_to_zero": true,
+  "B2_square_average_2/3": true,
+  "B2_soft_integral_is_K^2/2_as_mu_to_0": true,
+  "B2_tail_integral": true,
+  "B2_K^2_cancels_in_T_minus_S": true,
+  "B2_spin_double_commutator_is_-8_s1s2": true,
+  "preview_A_from_D6_kernel": true,
+  "group_is_pole_free": true,
+  "ln_mu_and_ln_K_cancel": true,
+  "D7_block_has_no_ln_alpha": true
+ },
+ "all_checks_pass": true,
+ "c_T_3": "2/3",
+ "H9_mu": "-2*ln_mu/9 - 1/36",
+ "S_block": "2*ln_K/9 - 2*ln_mu/9 - 5/27 + 2*log(2)/9",
+ "T_block": "2*ln_K/9 - 2*ln_Lambda/9",
+ "group": "1/24",
+ "R2_block": "-2*ln_Lambda/9 - 2*log(2)/9 + 43/216",
+ "D7_block": "-2*ln_Lambda/9 - 2*log(2)/9 + 43/216",
+ "R2_equals_D7": true,
+ "B2_soft_integral": "K**2/2",
+ "B2_tail_minus_soft": "-Lambda**2/2",
+ "inputs": [
+  "d10_r2_hydrogen.json (S, T)",
+  "d10_r2_ee_preview.json (F1'(mu), F2'(mu), check A)",
+  "d6_e9_e11.json (kernel)",
+  "d4_low_energy.json (tail coefficient)",
+  "d10_pole_map.json"
+ ]
+}
