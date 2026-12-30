@@ -259,10 +259,15 @@ def test_committed_summary_matches_the_rows():
         r = rows[(line["omega"], line["quadrature_n"])]
         for k in pf.SUMMARY_FORMS:
             assert line[k] == r[k]
-    o8 = sorted((r for r in summary["rows"] if r["quadrature_n"] == 8), key=lambda r: r["omega"])
+    o8 = sorted((r for r in summary["rows"] if r["quadrature_n"] == 8 and r["omega"] >= 3), key=lambda r: r["omega"])
+    assert [(s["from"], s["to"]) for s in summary["steps_order8"]] == [(3, 4), (4, 5), (5, 6)]
     for st, r0, r1 in zip(summary["steps_order8"], o8, o8[1:]):
         for k in pf.SUMMARY_FORMS:
             assert math.isclose(st[k], float(r1[k]) - float(r0[k]), rel_tol=1e-12, abs_tol=1e-15)
+    for dd in summary["differences"]:
+        r = rows[(dd["omega"], dd["quadrature_n"])]
+        assert math.isclose(dd["S_HR_free_both-S_HR_free_ket"], float(r["S_HR_free_both"]) - float(r["S_HR_free_ket"]),
+                            rel_tol=1e-12, abs_tol=1e-15)
 
 
 @pytest.mark.slow

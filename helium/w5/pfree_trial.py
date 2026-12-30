@@ -415,8 +415,9 @@ SUMMARY_FORMS = ("S_HR_free_both", "S_HR_free_ket", "S_HR_free_bra", "S_HR_Q_onl
 def summarize(rows_dir=FREE_ROWS):
     """The trial rows side by side (summary.json, summary_output.txt): each form's value and its steps with Omega,
     and each step over the step of SP3's <psi|g_p> (a reading of NOTES 13e's K, not a result)."""
-    rows = sorted((json.loads(f.read_text()) for f in pathlib.Path(rows_dir).glob("omega*_n*_chunk*.json")),
-                  key=lambda r: (r["omega"], r["quadrature_n"]))
+    files = list(pathlib.Path(rows_dir).glob("omega*_n*_chunk*.json"))
+    files += list((pathlib.Path(rows_dir) / "order_check").glob("omega*_n*_chunk*.json"))
+    rows = sorted((json.loads(f.read_text()) for f in files), key=lambda r: (r["omega"], r["quadrature_n"]))
     keys = ("omega", "N", "quadrature_n") + SUMMARY_FORMS + (
         "psi_gp", "psi_gP", "noise_change_both", "checkC3_rel", "checkC3_kin_rel", "checkC4_gPq_rel",
         "checkC4_gPU_rel", "checkC4_lap_rel", "checkD2_dev", "checkD2_scale", "checkE2_dev", "seconds")
@@ -438,7 +439,7 @@ def summarize(rows_dir=FREE_ROWS):
                      f" D2 {r['checkD2_dev']:+.1e} (scale {r['checkD2_scale']:.1e});"
                      f" E2 {('%.1e' % e2) if e2 is not None else 'no row'}; noise(both) {r['noise_change_both']:+.1e};"
                      f" {r['seconds']} s")
-    o8 = [r for r in rows if r["quadrature_n"] == 8]
+    o8 = [r for r in rows if r["quadrature_n"] == 8 and r["omega"] >= 3]
     steps = []
     for r0, r1 in zip(o8, o8[1:]):
         st = {"from": r0["omega"], "to": r1["omega"]}
@@ -453,6 +454,21 @@ def summarize(rows_dir=FREE_ROWS):
     for st in steps:
         lines.append(f"  {st['from']} -> {st['to']}: " + "  ".join(f"{st[k]:+.2e}" for k in SUMMARY_FORMS))
         lines.append("           K: " + "  ".join(f"{st['K_' + k]:+9.1f}" for k in SUMMARY_FORMS))
+    pairs = (("S_HR_free_both", "S_HR_free_ket"), ("S_HR_free_both", "S_HR_weak"), ("S_HR_free_bra", "S_HR_Q_only_weak"),
+             ("S_HR_free_ket", "S_HR_Q_only_weak"), ("S_HR_Q_only_weak", "S_HR_SP1_form"))
+    diffs = [{"omega": r["omega"], "quadrature_n": r["quadrature_n"],
+              **{f"{p}-{q}": float(r[p]) - float(r[q]) for p, q in pairs}} for r in rows]
+    out["differences"] = diffs
+    lines += ["", "Differences between forms in the same row (" + ", ".join(f"{short[p]} - {short[q]}" for p, q in pairs) + "):"]
+    for dd in diffs:
+        lines.append(f"  Omega {dd['omega']} order {dd['quadrature_n']}: "
+                     + "  ".join(f"{dd[f'{p}-{q}']:+.3e}" for p, q in pairs))
+    o2 = sorted((r for r in rows if r["omega"] == 2), key=lambda r: r["quadrature_n"])
+    if len(o2) > 1:
+        lines += ["", "Order steps at Omega = 2 (each form, same column order as the values):"]
+        for r0, r1 in zip(o2, o2[1:]):
+            lines.append(f"  order {r0['quadrature_n']} -> {r1['quadrature_n']}: "
+                         + "  ".join(f"{float(r1[k]) - float(r0[k]):+.2e}" for k in SUMMARY_FORMS))
     d = pathlib.Path(rows_dir)
     (d / "summary.json").write_text(json.dumps(out, indent=1) + "\n")
     (d / "summary_output.txt").write_text("\n".join(lines) + "\n")
