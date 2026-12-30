@@ -95,3 +95,21 @@ def test_rerun_reproduces_committed_files(tmp_path):
                    capture_output=True)
     for f in ("d10_r2_em_cutoff.json", "d10_r2_em_cutoff_output.txt"):
         assert (tmp_path / f).read_text() == (W5 / f).read_text(), f
+
+
+def test_part_2a_transverse_soft_region_committed_and_rerun(tmp_path):
+    """Step 5b part 2a (d10_r2_em_soft_transverse.py): the transverse soft region of E_M is 4 x step 1's transverse
+    part, so the longitudinal and scalar modes must give 4 x step 1's 1/18; the rerun reproduces both files."""
+    r = load("d10_r2_em_soft_transverse.json")
+    assert r["all_checks_pass"] and all(r["checks"].values()) and len(r["checks"]) == 13
+    lnK, lnmu = LOC["ln_K"], LOC["ln_mu"]
+    assert sp.expand(expr(r["T_M_transverse"]) - sp.Rational(4, 3) * (lnK - lnmu + sp.log(2) - 1)) == 0
+    assert sp.Rational(r["L_M_longitudinal_and_scalar_required"]) == sp.Rational(2, 9)
+    assert sp.Rational(r["step1_longitudinal_and_scalar_constant"]) == sp.Rational(1, 18)
+    # T_M + L_M = 4 S, the soft region step 5b part 1 needs
+    S = expr(load("d10_r2_hydrogen.json")["soft_S"])
+    assert sp.expand(expr(r["T_M_transverse"]) + sp.Rational(2, 9) - 4 * S) == 0
+    subprocess.run([sys.executable, str(W5 / "d10_r2_em_soft_transverse.py"), "--outdir", str(tmp_path)], check=True,
+                   capture_output=True)
+    for f in ("d10_r2_em_soft_transverse.json", "d10_r2_em_soft_transverse_output.txt"):
+        assert (tmp_path / f).read_text() == (W5 / f).read_text(), f

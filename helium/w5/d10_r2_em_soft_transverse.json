@@ -1,0 +1,43 @@
+{
+ "stage": "D10 part 5, step 5b part 2a (the transverse part of the soft region E_M brings; the target for its longitudinal and scalar modes)",
+ "units": "pi alpha^3 q; m = 1; ln_K = ln(K/m), ln_mu = ln(mu/m)",
+ "checks": {
+  "1a_expansion_is_(-k1)^n/omega^(n+2)": true,
+  "1b_k1_linear_term_is_-(ln(2K/mu)-1)": true,
+  "1c_k1^0_term_is_K_plus_O(mu)": true,
+  "1d_k1^2_term_is_O(1/mu)": true,
+  "2a_b_at_large_omega3": true,
+  "2b_H_M1_has_no_logarithm_only_powers_and_O(q/mu)": true,
+  "3a_ln_coefficient_is_4/3": true,
+  "3b_no_ln_q": true,
+  "3c_step_1s_transverse_integral": true,
+  "3d_T_M_is_4_x_step_1s_transverse_part": true,
+  "4a_L_M_is_a_constant": true,
+  "4b_L_M_is_4_x_step_1s_longitudinal_and_scalar_constant": true,
+  "5a_control_massless_k1_ln_k1_leaves_ln_q": true
+ },
+ "all_checks_pass": true,
+ "H_M2_k2_radial": {
+  "n0": "K - I*mu*(log(-I*K + mu) - log(I*K + mu))/2",
+  "n1": "(K + log(mu**(sqrt(K**2 + mu**2))/(K + sqrt(K**2 + mu**2))**(sqrt(K**2 + mu**2))))/sqrt(K**2 + mu**2)",
+  "n2_K_to_inf": "pi/(4*mu)"
+ },
+ "H_M1_b_large_omega3": {
+  "1/omega": "2/(k1 + k2)",
+  "1/omega^2": "0",
+  "1/omega^3": "-2*k1*k2/(k1 + k2)"
+ },
+ "T_M_transverse": "4*ln_K/3 - 4*ln_mu/3 - 4/3 + 4*log(2)/3",
+ "required_4S": "4*ln_K/3 - 4*ln_mu/3 - 10/9 + 4*log(2)/3",
+ "L_M_longitudinal_and_scalar_required": "2/9",
+ "step1_longitudinal_and_scalar_constant": "1/18",
+ "control_massless_k1_ln_k1": "4*ln_K/3 - 4*ln_mu/3 + 4*lnq/3 - 4/3 + 4*log(2)/3",
+ "not_done": [
+  "the longitudinal and scalar modes of E_M's soft region, to be set beside L_M",
+  "whether the massive photon changes anything else in D5's word algebra"
+ ],
+ "inputs": [
+  "d10_r2_em_cutoff.json (I1(0))",
+  "d10_r2_hydrogen.json (S)"
+ ]
+}
