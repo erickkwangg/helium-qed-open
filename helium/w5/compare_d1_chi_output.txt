@@ -1,0 +1,16 @@
+W5: stage D1 part 2's chi against 26b, 26i, JCP05 eq. (eta1) and PYP21r line 339
+Units: alpha/pi; (4 pi)^eps Gamma(1 + eps) per loop pulled out
+Ours (d1_chi_sym.json): chi = -(epsilon - 1)*(epsilon + 1)*(2*epsilon**2 - epsilon + 2)/(6*epsilon*(2*epsilon - 1)*(2*epsilon + 1)) = (-1/3)/eps + (1/6) + O(eps)
+
+| row | ours | target | source | equal |
+|---|---|---|---|---|
+| chi pole (eps^-1) | -1/3 | -1/3 | ours, 26b: the pole cancellation in E_SE | True |
+| chi constant (eps^0) | 1/6 | 1/6 | ours, 26i: d7_matching.json chi0 (matching to F_H) | True |
+| chi pole (eps^-1) | -1/3 | -1/3 | JCP05 eq. (eta1), lines 3050-3051 | True |
+| chi constant (eps^0) | 1/6 | 1/6 | JCP05 eq. (eta1), lines 3050-3051 | True |
+| chi pole (eps^-1) | -1/3 | -1/3 | PYP21r line 339 | True |
+| chi constant (eps^0) | 1/6 | 1/6 | PYP21r line 339 | True |
+
+Structure (JCP05 line 3039, T = q1.q2 chi): {'symmetrized_kernel_is_chi_q1.q2': True, 'one_ordering_kernel_is_chi_q1.q2': False}
+[sources] 7 of 7 cited fragments found on their lines; SHA-256 equals C8's: {'JCP05': True, 'PYP21r': True}
+All 6 rows equal: True

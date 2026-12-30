@@ -1,0 +1,67 @@
+{
+ "all_rows_equal": true,
+ "ours": {
+  "chi_exact_in_eps": "-(epsilon - 1)*(epsilon + 1)*(2*epsilon**2 - epsilon + 2)/(6*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+  "eps^-1": "-1/3",
+  "eps^0": "1/6"
+ },
+ "rows": [
+  {
+   "equal": true,
+   "ours": "-1/3",
+   "row": "chi pole (eps^-1)",
+   "source": "ours, 26b: the pole cancellation in E_SE",
+   "target": "-1/3"
+  },
+  {
+   "equal": true,
+   "ours": "1/6",
+   "row": "chi constant (eps^0)",
+   "source": "ours, 26i: d7_matching.json chi0 (matching to F_H)",
+   "target": "1/6"
+  },
+  {
+   "equal": true,
+   "ours": "-1/3",
+   "row": "chi pole (eps^-1)",
+   "source": "JCP05 eq. (eta1), lines 3050-3051",
+   "target": "-1/3"
+  },
+  {
+   "equal": true,
+   "ours": "1/6",
+   "row": "chi constant (eps^0)",
+   "source": "JCP05 eq. (eta1), lines 3050-3051",
+   "target": "1/6"
+  },
+  {
+   "equal": true,
+   "ours": "-1/3",
+   "row": "chi pole (eps^-1)",
+   "source": "PYP21r line 339",
+   "target": "-1/3"
+  },
+  {
+   "equal": true,
+   "ours": "1/6",
+   "row": "chi constant (eps^0)",
+   "source": "PYP21r line 339",
+   "target": "1/6"
+  }
+ ],
+ "sources": {
+  "fragments": 7,
+  "fragments_found": 7,
+  "missing": [],
+  "sha256_equals_C8": {
+   "JCP05": true,
+   "PYP21r": true
+  }
+ },
+ "stage": "W5 compare D1 part 2: chi from its own amplitude against 26b, 26i, JCP05 and PYP21r",
+ "structure": {
+  "one_ordering_kernel_is_chi_q1.q2": false,
+  "symmetrized_kernel_is_chi_q1.q2": true
+ },
+ "units": "alpha/pi; (4 pi)^eps Gamma(1 + eps) per loop pulled out"
+}
