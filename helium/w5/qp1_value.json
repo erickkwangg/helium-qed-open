@@ -1,0 +1,175 @@
+{
+ "rule": "QP1",
+ "state": "2^3P",
+ "operator": "Q57",
+ "value": 24.52574867560888,
+ "u": 5.7092438908057375e-05,
+ "u_parts": {
+  "basis": 1.4317165238253438e-05,
+  "quadrature_order": 4.277527366980394e-05
+ },
+ "series_Q57": {
+  "12": 24.5258199321637,
+  "14": 24.52576299277412,
+  "16": 24.52574867560888
+ },
+ "steps": {
+  "12_to_14": -5.693938958017952e-05,
+  "14_to_16": -1.4317165238253438e-05,
+  "ratio": 0.251445709970119
+ },
+ "not_used": {
+  "Q57_kato_cusp": {
+   "12_10": 24.52586293882908,
+   "14_10": 24.525771906735983,
+   "16_10": 24.525749566200076,
+   "16_8": 24.525706790926407
+  },
+  "Q56": {
+   "12_10": -21.886144452659636,
+   "14_10": -21.886141651685374,
+   "16_10": -21.886140988654805,
+   "16_8": -21.88613031221273
+  }
+ },
+ "rows": {
+  "12_10": {
+   "N": 910,
+   "Q57": 24.5258199321637,
+   "seconds_solve": 300.2,
+   "seconds_quadrature": 128.7
+  },
+  "14_10": {
+   "N": 1360,
+   "Q57": 24.52576299277412,
+   "seconds_solve": 688.5,
+   "seconds_quadrature": 165.2
+  },
+  "16_10": {
+   "N": 1938,
+   "Q57": 24.52574867560888,
+   "seconds_solve": 1401.9,
+   "seconds_quadrature": 153.1
+  },
+  "16_8": {
+   "N": 1938,
+   "Q57": 24.52570590033521,
+   "seconds_solve": 1426.3,
+   "seconds_quadrature": 83.2
+  }
+ },
+ "checks": [
+  {
+   "check": "all production rows present",
+   "pass": true,
+   "detail": {
+    "missing": []
+   }
+  },
+  {
+   "check": "(1) state at Omega = 12, n = 10 is H3's and H5's",
+   "pass": true,
+   "detail": {
+    "N": 910,
+    "abs_dE": 3.83028296799186e-25
+   }
+  },
+  {
+   "check": "(3) quadrature norm at Omega = 12, n = 10",
+   "pass": true,
+   "detail": {
+    "rel": 2.3880675215082192e-11
+   }
+  },
+  {
+   "check": "(4) f(0) = H3's exact Q1 at Omega = 12, n = 10",
+   "pass": true,
+   "detail": {
+    "rel": 0.0
+   }
+  },
+  {
+   "check": "(1) state at Omega = 14, n = 10 is H3's and H5's",
+   "pass": true,
+   "detail": {
+    "N": 1360,
+    "abs_dE": 1.5024543252479903e-25
+   }
+  },
+  {
+   "check": "(3) quadrature norm at Omega = 14, n = 10",
+   "pass": true,
+   "detail": {
+    "rel": 7.35769223325633e-11
+   }
+  },
+  {
+   "check": "(4) f(0) = H3's exact Q1 at Omega = 14, n = 10",
+   "pass": true,
+   "detail": {
+    "rel": 0.0
+   }
+  },
+  {
+   "check": "(1) state at Omega = 16, n = 8 is H3's and H5's",
+   "pass": true,
+   "detail": {
+    "N": 1938,
+    "abs_dE": 1.6366822975144897e-25
+   }
+  },
+  {
+   "check": "(3) quadrature norm at Omega = 16, n = 8",
+   "pass": true,
+   "detail": {
+    "rel": 7.783015454343456e-09
+   }
+  },
+  {
+   "check": "(4) f(0) = H3's exact Q1 at Omega = 16, n = 8",
+   "pass": true,
+   "detail": {
+    "rel": 0.0
+   }
+  },
+  {
+   "check": "(1) state at Omega = 16, n = 10 is H3's and H5's",
+   "pass": true,
+   "detail": {
+    "N": 1938,
+    "abs_dE": 1.6366822975144897e-25
+   }
+  },
+  {
+   "check": "(3) quadrature norm at Omega = 16, n = 10",
+   "pass": true,
+   "detail": {
+    "rel": 1.2421379480542782e-09
+   }
+  },
+  {
+   "check": "(4) f(0) = H3's exact Q1 at Omega = 16, n = 10",
+   "pass": true,
+   "detail": {
+    "rel": 0.0
+   }
+  },
+  {
+   "check": "(2) row (12, 10) reproduces H5's Omega = 12 row",
+   "pass": true,
+   "detail": {
+    "abs_dQ57": 7.23332505003782e-12,
+    "abs_dL2": 1.1937117960769683e-12
+   }
+  },
+  {
+   "check": "(5) basis steps fall",
+   "pass": true,
+   "detail": {
+    "step_12_14": -5.693938958017952e-05,
+    "step_14_16": -1.4317165238253438e-05
+   }
+  }
+ ],
+ "all_checks_pass": true
+}
