@@ -1,0 +1,110 @@
+{
+ "stage": "W5 D9 part 4b: PYP21's identity (ident) derived",
+ "statement": "Q64 = (2 pi/3) <p delta^3(r) p> + (Z/4) <(r1/r1^3 - r2/r2^3).r/r^3> - <1/r^4>/2 on eigenstates of H0 whose spatial wave function vanishes at r = 0; with 1 <-> 2 symmetry Q64 = Q6T/6 + (Z/2) Q18 - Q10/2",
+ "route": "<[H0, W]> = 0 with W = F.p + p.F, F = r/r^3; distributions d_j(r^i/r^3) and lap(1/r) at r = 0",
+ "models": {
+  "oscillator p-state z exp(-r^2/2), H = p^2 + r^2": {
+   "Q64": "4*pi/3",
+   "grad_psi0_sq": "1",
+   "F.gradV": "4*pi/3"
+  },
+  "Coulomb p-state z exp(-r/2), H = p^2 - 2/r": {
+   "Q64": "2*pi",
+   "grad_psi0_sq": "1",
+   "F.gradV": "8*pi/3"
+  }
+ },
+ "checks": [
+  {
+   "check": "[p^2, W] = -2i [M^ij p^j p^i + p^i M^ij p^j] - [G.p + p.G], M^ij = d_j F^i, G = lap F",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "G = lap(r/r^3) = 0 away from r = 0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "[V, W] = 2i F.grad V for any multiplicative V",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "helium: F.grad_r V = (Z/2)(r1/r1^3 - r2/r2^3).r/r^3 - 1/r^4 (exact at a rational point and simplified)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "flux of r^i n^j/r^3 through the sphere = (4 pi/3) delta^ij, so d_j(r^i/r^3) has (4 pi/3) delta^ij delta^3(r)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "flux of grad(1/r) = -4 pi, so lap(1/r) = -4 pi delta^3(r)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "the principal-value part of d_j(r^i/r^3) is traceless away from r = 0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "the solved form is Q64 = (2 pi/3) D + A/2",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "oscillator p-state z exp(-r^2/2), H = p^2 + r^2: an eigenstate (eigenvalue 5)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "oscillator p-state z exp(-r^2/2), H = p^2 + r^2: psi(0) = 0 and lap(psi^2) at 0 = 2 |grad psi(0)|^2 (the rule of step 4)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "oscillator p-state z exp(-r^2/2), H = p^2 + r^2: Q64 = (2 pi/3)|grad psi(0)|^2 + (1/2)<F.grad V> (the solved form)",
+   "pass": true,
+   "detail": "4*pi/3 = 4*pi/3"
+  },
+  {
+   "check": "oscillator p-state z exp(-r^2/2), H = p^2 + r^2: negative control, without the (2 pi/3) term it fails",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Coulomb p-state z exp(-r/2), H = p^2 - 2/r: an eigenstate (eigenvalue -1/4)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Coulomb p-state z exp(-r/2), H = p^2 - 2/r: psi(0) = 0 and lap(psi^2) at 0 = 2 |grad psi(0)|^2 (the rule of step 4)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Coulomb p-state z exp(-r/2), H = p^2 - 2/r: Q64 = (2 pi/3)|grad psi(0)|^2 + (1/2)<F.grad V> (the solved form)",
+   "pass": true,
+   "detail": "2*pi = 2*pi"
+  },
+  {
+   "check": "Coulomb p-state z exp(-r/2), H = p^2 - 2/r: negative control, without the (2 pi/3) term it fails",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "negative control: z exp(-r^2) is no eigenstate of p^2 + r^2, and the identity fails for it",
+   "pass": true,
+   "detail": "Q64 = 4*pi/3, rhs = 5*pi/6"
+  },
+  {
+   "check": "(2 pi/3) <p delta p> = Q6T/6 and (Z/4)(Q18 + Q18) = (Z/2) Q18",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "all_checks_pass": true
+}

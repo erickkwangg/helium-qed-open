@@ -1,0 +1,29 @@
+W5 stage D9 part 4b: PYP21's identity (ident), lines 262-266, derived (exact, SymPy)
+1-2. Commutators on a test function f, at a point away from r = 0:
+  [pass] [p^2, W] = -2i [M^ij p^j p^i + p^i M^ij p^j] - [G.p + p.G], M^ij = d_j F^i, G = lap F
+  [pass] G = lap(r/r^3) = 0 away from r = 0
+  [pass] [V, W] = 2i F.grad V for any multiplicative V
+  [pass] helium: F.grad_r V = (Z/2)(r1/r1^3 - r2/r2^3).r/r^3 - 1/r^4 (exact at a rational point and simplified)
+4. Distributions at r = 0 (fluxes through a sphere of radius a, exact):
+  [pass] flux of r^i n^j/r^3 through the sphere = (4 pi/3) delta^ij, so d_j(r^i/r^3) has (4 pi/3) delta^ij delta^3(r)
+  [pass] flux of grad(1/r) = -4 pi, so lap(1/r) = -4 pi delta^3(r)
+  [pass] the principal-value part of d_j(r^i/r^3) is traceless away from r = 0
+5. <[p^2, W]> + <[V, W]> = 0 solved for Q64 (symbols: D = <p delta^3(r) p>, A = <F.grad V>):
+   Q64 = A/2 + 2*pi*D/3
+  [pass] the solved form is Q64 = (2 pi/3) D + A/2
+6. Exact checks on solvable p-wave states (one particle in r; Q64 by angular average first):
+   oscillator p-state z exp(-r^2/2), H = p^2 + r^2: H psi/psi = 5; Q64 = 4*pi/3; |grad psi(0)|^2 = 1; <F.grad V> = 4*pi/3
+  [pass] oscillator p-state z exp(-r^2/2), H = p^2 + r^2: an eigenstate (eigenvalue 5)
+  [pass] oscillator p-state z exp(-r^2/2), H = p^2 + r^2: psi(0) = 0 and lap(psi^2) at 0 = 2 |grad psi(0)|^2 (the rule of step 4)
+  [pass] oscillator p-state z exp(-r^2/2), H = p^2 + r^2: Q64 = (2 pi/3)|grad psi(0)|^2 + (1/2)<F.grad V> (the solved form): 4*pi/3 = 4*pi/3
+  [pass] oscillator p-state z exp(-r^2/2), H = p^2 + r^2: negative control, without the (2 pi/3) term it fails
+   Coulomb p-state z exp(-r/2), H = p^2 - 2/r: H psi/psi = -1/4; Q64 = 2*pi; |grad psi(0)|^2 = 1; <F.grad V> = 8*pi/3
+  [pass] Coulomb p-state z exp(-r/2), H = p^2 - 2/r: an eigenstate (eigenvalue -1/4)
+  [pass] Coulomb p-state z exp(-r/2), H = p^2 - 2/r: psi(0) = 0 and lap(psi^2) at 0 = 2 |grad psi(0)|^2 (the rule of step 4)
+  [pass] Coulomb p-state z exp(-r/2), H = p^2 - 2/r: Q64 = (2 pi/3)|grad psi(0)|^2 + (1/2)<F.grad V> (the solved form): 2*pi = 2*pi
+  [pass] Coulomb p-state z exp(-r/2), H = p^2 - 2/r: negative control, without the (2 pi/3) term it fails
+  [pass] negative control: z exp(-r^2) is no eigenstate of p^2 + r^2, and the identity fails for it: Q64 = 4*pi/3, rhs = 5*pi/6
+7. On helium's triplet states, with 1 <-> 2 symmetry: <(r2/r2^3).r/r^3> = -Q18, <4 pi p delta p> = Q6T, so
+   (ident) is Q64 = Q6T/6 + (Z/2) Q18 - Q10/2 (the form used by d9_se_qbasis.py).
+  [pass] (2 pi/3) <p delta p> = Q6T/6 and (Z/4)(Q18 + Q18) = (Z/2) Q18
+All 18 checks pass: True
