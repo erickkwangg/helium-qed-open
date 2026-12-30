@@ -1,0 +1,521 @@
+{
+ "rows": [
+  {
+   "row": "E_L3^A: (3/2)(d-1)/d",
+   "printed": "(3*d/2 - 3/2)/d",
+   "ours": "3*(d - 1)/(2*d)",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^B: d/(d(d+2)) for p^i p^j X p^i p^j",
+   "printed": "1/(d + 2)",
+   "ours": "1/(d + 2)",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^B: -1/(d(d+2)) for p^2 X p^2",
+   "printed": "-1/(d*(d + 2))",
+   "ours": "-1/(d*(d + 2))",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^C: (d-1)/(d(d+2)) for [p^i p^2,[V,p^i]]",
+   "printed": "(d - 1)/(d*(d + 2))",
+   "ours": "(d - 1)/(d*(d + 2))",
+   "result": "equal"
+  },
+  {
+   "row": "k^2 terms, with X (p.k)^2 read as (p.k)^2 X inside <...> (expectation values)",
+   "printed": "3*t*X**2/2 + Pk*X*Pk + 2*Pk**2*X",
+   "ours": "3*t*X**2/2 + Pk*X*Pk + Pk**2*X + X*Pk**2",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^A NN: finite",
+   "printed": "5/6",
+   "ours": "5/6",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^A NN: lnL",
+   "printed": "1/2",
+   "ours": "1/2",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^A NF: finite",
+   "printed": "-5/3",
+   "ours": "-5/3",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^A NF: lnL",
+   "printed": "-1",
+   "ours": "-1",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^A pi alpha^3 q: finite (with ln 2, ln q)",
+   "printed": "2*lnq - 5/3 - 2*log(2)",
+   "ours": "2*lnq - 5/3 - 2*log(2)",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^A pi alpha^3 q: lnL",
+   "printed": "-1",
+   "ours": "-1",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^B [p^2,[V,p^2]]: finite",
+   "printed": "2/225",
+   "ours": "2/225",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^B [p^2,[V,p^2]]: lnL",
+   "printed": "1/120",
+   "ours": "1/120",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^B p^i[p^j,[V,p^j]]p^i and p^2[p^i,[V,p^i]]: finite",
+   "printed": "3/25",
+   "ours": "3/25",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^B p^i[p^j,[V,p^j]]p^i and p^2[p^i,[V,p^i]]: lnL",
+   "printed": "1/20",
+   "ours": "1/20",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^B NN: finite",
+   "printed": "8/225",
+   "ours": "8/225",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^B NN: lnL",
+   "printed": "1/30",
+   "ours": "1/30",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^B NF: finite",
+   "printed": "-8/225",
+   "ours": "-8/225",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^B NF: lnL",
+   "printed": "-1/30",
+   "ours": "-1/30",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^B pdp: finite",
+   "printed": "12/25",
+   "ours": "12/25",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^B pdp: lnL",
+   "printed": "1/5",
+   "ours": "1/5",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^B dEV: finite",
+   "printed": "24/25",
+   "ours": "24/25",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^B dEV: lnL",
+   "printed": "2/5",
+   "ours": "2/5",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^B alpha^2 Y: finite",
+   "printed": "-32/225",
+   "ours": "-32/225",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^B alpha^2 Y: lnL",
+   "printed": "-2/15",
+   "ours": "-2/15",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^B alpha^2 (P1-P2)^2: finite",
+   "printed": "-24/25",
+   "ours": "-24/25",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^B alpha^2 (P1-P2)^2: lnL",
+   "printed": "-2/5",
+   "ours": "-2/5",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^B alpha^2 P1.P2: finite",
+   "printed": "-48/25",
+   "ours": "-48/25",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^B alpha^2 P1.P2: lnL",
+   "printed": "-4/5",
+   "ours": "-4/5",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^B alpha^2 (P1.q)(P2.q)/q^2: finite",
+   "printed": "-64/225",
+   "ours": "-64/225",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^B alpha^2 (P1.q)(P2.q)/q^2: lnL",
+   "printed": "-4/15",
+   "ours": "-4/15",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^B alpha^2 q^2: finite",
+   "printed": "0",
+   "ours": "0",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^B alpha^2 q^2: lnL",
+   "printed": "0",
+   "ours": "0",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^C dEV: finite",
+   "printed": "248/225",
+   "ours": "248/225",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^C dEV: lnL",
+   "printed": "8/15",
+   "ours": "8/15",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^C NN: finite",
+   "printed": "62/225",
+   "ours": "62/225",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^C NN: lnL",
+   "printed": "2/15",
+   "ours": "2/15",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^C NF: finite",
+   "printed": "-62/225",
+   "ours": "-62/225",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^C NF: lnL",
+   "printed": "-2/15",
+   "ours": "-2/15",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^C pdp: finite",
+   "printed": "0",
+   "ours": "0",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^C pdp: lnL",
+   "printed": "0",
+   "ours": "0",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^C alpha^2 kernel with the reading -2 P1.P2: finite",
+   "printed": "-124*P1P1/225 - 248*P1q**2/(225*qq) - 124*P2P2/225 - 248*P2q**2/(225*qq) - 62*qq/225",
+   "ours": "-124*P1P1/225 - 248*P1q**2/(225*qq) - 124*P2P2/225 - 248*P2q**2/(225*qq) - 62*qq/225",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3^C alpha^2 kernel with the reading -2 P1.P2: lnL",
+   "printed": "-4*P1P1/15 - 8*P1q**2/(15*qq) - 4*P2P2/15 - 8*P2q**2/(15*qq) - 2*qq/15",
+   "ours": "-4*P1P1/15 - 8*P1q**2/(15*qq) - 4*P2P2/15 - 8*P2q**2/(15*qq) - 2*qq/15",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3 dEV: finite",
+   "printed": "464/225",
+   "ours": "464/225",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3 dEV: lnL",
+   "printed": "14/15",
+   "ours": "14/15",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3 NN: finite",
+   "printed": "103/90",
+   "ours": "103/90",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3 NN: lnL",
+   "printed": "2/3",
+   "ours": "2/3",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3 NF: finite",
+   "printed": "-103/45",
+   "ours": "-103/45",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3 NF: lnL",
+   "printed": "-4/3",
+   "ours": "-4/3",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3 pdp: finite",
+   "printed": "12/25",
+   "ours": "12/25",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3 pdp: lnL",
+   "printed": "1/5",
+   "ours": "1/5",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3 alpha^2 (P1-P2)^2: finite",
+   "printed": "-68/45",
+   "ours": "-68/45",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3 alpha^2 (P1-P2)^2: lnL",
+   "printed": "-2/3",
+   "ours": "-2/3",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3 alpha^2 q^2: finite",
+   "printed": "-62/225",
+   "ours": "-62/225",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3 alpha^2 q^2: lnL",
+   "printed": "-2/15",
+   "ours": "-2/15",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3 alpha^2 P1.P2: finite",
+   "printed": "-136/45",
+   "ours": "-136/45",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3 alpha^2 P1.P2: lnL",
+   "printed": "-4/3",
+   "ours": "-4/3",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3 alpha^2 (P1.q)(P2.q)/q^2: finite",
+   "printed": "-112/45",
+   "ours": "-112/45",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3 alpha^2 (P1.q)(P2.q)/q^2: lnL",
+   "printed": "-4/3",
+   "ours": "-4/3",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3 pi alpha^3 q: finite (with ln 2, ln q)",
+   "printed": "8*lnq/3 - 103/45 - 8*log(2)/3",
+   "ours": "8*lnq/3 - 103/45 - 8*log(2)/3",
+   "result": "equal"
+  },
+  {
+   "row": "E_L3 pi alpha^3 q: lnL",
+   "printed": "-4/3",
+   "ours": "-4/3",
+   "result": "equal"
+  },
+  {
+   "row": "H_L dEV: finite",
+   "printed": "-161/225",
+   "ours": "-161/225",
+   "result": "equal"
+  },
+  {
+   "row": "H_L dEV: lnL",
+   "printed": "-11/15",
+   "ours": "-11/15",
+   "result": "equal"
+  },
+  {
+   "row": "H_L NN: finite",
+   "printed": "53/90",
+   "ours": "53/90",
+   "result": "equal"
+  },
+  {
+   "row": "H_L NN: lnL",
+   "printed": "1/3",
+   "ours": "1/3",
+   "result": "equal"
+  },
+  {
+   "row": "H_L NF: finite",
+   "printed": "-53/45",
+   "ours": "-53/45",
+   "result": "equal"
+  },
+  {
+   "row": "H_L NF: lnL",
+   "printed": "-2/3",
+   "ours": "-2/3",
+   "result": "equal"
+  },
+  {
+   "row": "H_L pdp: finite",
+   "printed": "341/450",
+   "ours": "341/450",
+   "result": "equal"
+  },
+  {
+   "row": "H_L pdp: lnL",
+   "printed": "11/30",
+   "ours": "11/30",
+   "result": "equal"
+  },
+  {
+   "row": "H_L alpha^2 (P1-P2)^2: finite",
+   "printed": "-2/5",
+   "ours": "-2/5",
+   "result": "equal"
+  },
+  {
+   "row": "H_L alpha^2 (P1-P2)^2: lnL",
+   "printed": "0",
+   "ours": "0",
+   "result": "equal"
+  },
+  {
+   "row": "H_L alpha^2 q^2: finite",
+   "printed": "188/225",
+   "ours": "188/225",
+   "result": "equal"
+  },
+  {
+   "row": "H_L alpha^2 q^2: lnL",
+   "printed": "8/15",
+   "ours": "8/15",
+   "result": "equal"
+  },
+  {
+   "row": "H_L alpha^2 P1.P2: finite",
+   "printed": "64/45",
+   "ours": "64/45",
+   "result": "equal"
+  },
+  {
+   "row": "H_L alpha^2 P1.P2: lnL",
+   "printed": "4/3",
+   "ours": "4/3",
+   "result": "equal"
+  },
+  {
+   "row": "H_L alpha^2 (P1.q)(P2.q)/q^2: finite",
+   "printed": "-4/15",
+   "ours": "-4/15",
+   "result": "equal"
+  },
+  {
+   "row": "H_L alpha^2 (P1.q)(P2.q)/q^2: lnL",
+   "printed": "0",
+   "ours": "0",
+   "result": "equal"
+  },
+  {
+   "row": "H_L alpha^2 s1s2 q^2: finite",
+   "printed": "7/27",
+   "ours": "7/27",
+   "result": "equal"
+  },
+  {
+   "row": "H_L alpha^2 s1s2 q^2: lnL",
+   "printed": "1/9",
+   "ours": "1/9",
+   "result": "equal"
+  },
+  {
+   "row": "H_L pi alpha^3 q: finite (with ln 2, ln q)",
+   "printed": "8*lnq/3 - 8*log(2)/3 - 73/45",
+   "ours": "8*lnq/3 - 8*log(2)/3 - 73/45",
+   "result": "equal"
+  },
+  {
+   "row": "H_L pi alpha^3 q: lnL",
+   "printed": "-4/3",
+   "ours": "-4/3",
+   "result": "equal"
+  },
+  {
+   "row": "PYP21r's printed A + B + C = its printed E_L3^Lambda (line 1007 read as -2 P1.P2)",
+   "printed": "",
+   "ours": "",
+   "result": "equal"
+  }
+ ],
+ "n_equal": 82,
+ "n_rows": 82,
+ "line_1007_as_printed": [
+  {
+   "row": "E_L3^C alpha^2 kernel as printed, -2 P1.P1 (line 1007): finite",
+   "printed": "-124*P1P1/75 + 248*P1P2/225 - 248*P1q**2/(225*qq) - 124*P2P2/225 - 248*P2q**2/(225*qq) - 62*qq/225",
+   "ours": "-124*P1P1/225 - 248*P1q**2/(225*qq) - 124*P2P2/225 - 248*P2q**2/(225*qq) - 62*qq/225",
+   "result": "DIFFERENT"
+  },
+  {
+   "row": "E_L3^C alpha^2 kernel as printed, -2 P1.P1 (line 1007): lnL",
+   "printed": "-4*P1P1/5 + 8*P1P2/15 - 8*P1q**2/(15*qq) - 4*P2P2/15 - 8*P2q**2/(15*qq) - 2*qq/15",
+   "ours": "-4*P1P1/15 - 8*P1q**2/(15*qq) - 4*P2P2/15 - 8*P2q**2/(15*qq) - 2*qq/15",
+   "result": "DIFFERENT"
+  },
+  {
+   "row": "PYP21r's printed A + B + C = its printed E_L3^Lambda (line 1007 as printed)",
+   "printed": "",
+   "ours": "",
+   "result": "DIFFERENT"
+  }
+ ],
+ "source_check_missing": [],
+ "source": "PYP21r = arXiv:2012.00503v2, hela7rad_corrected2.tex",
+ "ours": "d4_l3.json (pushed in d17afcf before this script was run)"
+}
