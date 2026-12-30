@@ -5,6 +5,7 @@
   "2_tail_s1s2q2_is_(2/d)I_eps": true,
   "3_SE16_parts_cancel": true,
   "4_block_constant_from_map": true,
+  "A_from_D6_kernel": true,
   "preview_ln_mu_and_ln_K_cancel": true,
   "target_has_no_ln_alpha": true
  },
@@ -18,8 +19,8 @@
  "preview_R2_block": "-2*ln_Lambda/9 - 2*log(2)/9 + 43/216",
  "D7_block": "-2*ln_Lambda/9 - 2*log(2)/9 + 43/216",
  "preview_equal": true,
+ "assumption_A_from_D6_kernel": "H_9 at d = 3 with photon mass = (4/3) c(F(mu)) = (2/3)(F1'(mu) + F2'(mu))",
  "assumptions_not_derived": [
-  "A: H_9 at d = 3 with photon mass = (2/3)(F1'(mu) + F2'(mu))",
   "B: soft region below K of this block = (2/3) S(mu, K) of step 1"
  ]
 }

@@ -83,9 +83,11 @@ def test_rerun_reproduces_committed_files(tmp_path):
 
 def test_preview_committed_and_SE16_identities():
     """d10_r2_ee_preview.py: H_9's and the tail's sigma1.sigma2 q^2 coefficients both carry 2/d, so SE16's O(eps)
-    parts cancel; the preview (two assumptions, not derived) gives D7's block constant."""
+    parts cancel; with H_9 at photon mass from D6's kernel and one assumption (B, not derived), the preview gives
+    D7's block constant."""
     p = json.loads((W5 / "d10_r2_ee_preview.json").read_text())
-    assert p["all_checks_pass"] and p["preview_equal"] and len(p["assumptions_not_derived"]) == 2
+    assert p["all_checks_pass"] and p["preview_equal"] and len(p["assumptions_not_derived"]) == 1
+    assert p["checks"]["A_from_D6_kernel"]
     assert p["SE16_parts"] == {"E_L": "2/27", "H_9": "-2/27"}
     eps = sp.Symbol("epsilon")
     d1 = json.loads((W5 / "d1_form_factors.json").read_text())

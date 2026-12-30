@@ -1634,9 +1634,9 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - **Preview of step 2** (`d10_r2_ee_preview.py`, 2c765ac; NOTES 36d). Exact from committed files:
     - H₉'s σ₁·σ₂q² row is (2/d)(F₁′ + F₂′) and the low-energy tail's coefficient is (2/d)I_ε;
     - so the O(ε) part of 2/d, A2's row SE16 (−2/27 in H₉), is paired with +2/27 in the tail and cancels.
-    - Under two assumptions not yet derived (H₉ at photon mass = (2/3)(F₁′ + F₂′)_μ; the block's soft region = (2/3)S), R2's block equals D7's 43/216 − (2/9)(ln 2 + ln Λ). Step 2 must derive both.
+    - H₉ at photon mass, (2/3)(F₁′ + F₂′)_μ, follows from D6's d-independent kernel (added after the first push; NOTES 36h). Under one assumption not yet derived (the block's soft region = (2/3)S), R2's block equals D7's 43/216 − (2/9)(ln 2 + ln Λ). Step 2 must derive it.
   - **Mistakes**, none affecting a value or a pushed file (NOTES 36e): SymPy has no asinh series at infinity (now rewritten as a logarithm first); "lambda" in stored strings broke the parser (renamed before parsing); a confusing row label (now read from D3's JSON); a typed target (now computed from the pole map).
-  - **Next** (NOTES 36g): the owner's decision on E₂, then the four pending rows; step 2 (derive assumptions A and B); then the q² and P₁·P₂ blocks.
+  - **Next** (NOTES 36g): the owner's decision on E₂, then the four pending rows; step 2 (derive assumption B); then the q² and P₁·P₂ blocks.
   - Tests: `tests/test_w5_d10_r2.py`, 5 fast tests (2 s) and 2 slow ones (both scripts rerun in a temporary folder under other hash seeds); all 7 pass. The fast set: see the journal entry.
   - Spend before this run: W5's runs 1 to 26, $269.01 (`runs/log.jsonl`); W5's cap is $3,000.
 

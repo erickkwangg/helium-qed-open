@@ -2252,10 +2252,19 @@ New claim P-239 (steps 1 and the preview, 36b–36d), at `derived`. Internal; no
 ### 36g. Not done; next steps
 
 1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
-2. D10 part 5, step 2: derive assumptions A and B of 36d in code.
-   - A: the one-loop vertex at photon mass for the magnetic part of the exchanged photon (step 1's vertex code already gives F₁′(μ), F₂′(μ); what is new is the reduction to σ₁·σ₂q² at d = 3).
-   - B: the soft loop with the Fermi contact term as the potential, its scalar and longitudinal parts included.
+2. D10 part 5, step 2: derive assumption B of 36d in code (A follows from D6's kernel; 36h).
+   - B: the soft loop with the Fermi contact term as the potential. That means its scalar and longitudinal parts, and the soft photon's own spin coupling σ·B. That coupling should add only powers of K, which cancel against the tail's; this must be shown, not assumed.
    - Then the q² and P₁·P₂ blocks (step 3). H₉'s P₁·P₂ row is exactly 8F₁′. Its q² row comes from the kernel F₁′/2 + F₁″ + F₂′/2 (d6_e9_e11.json, `ee_kernel_over_e2`), so its d-dependence must be paired with the tail's the same way as in 36d.
 3. As before (35f items 3 and 4): sharper 2³P inputs only after a method step; Q₅₇ of 2³S at quadrature order 12; the off-shell vertex check; the A² vertex of E₂ once the owner has decided; E₉ in d = 5.
 
 Tests: `tests/test_w5_d10_r2.py`, 5 fast tests (about 2 s) and 2 slow ones (the two scripts rerun in a temporary folder under another hash seed, about a minute each). All 7 pass.
+
+### 36h. Addendum (after 36a–36g were first pushed): assumption A follows from D6's kernel
+
+- The preview script gained a check, A_from_D6_kernel (`d10_r2_ee_preview_output.txt`, rerun):
+  - D6 (d6_e9_e11.json) found the kernel coefficient of σ₁^{ik}σ₂^{jk}qⁱqʲ to be c = F₁′/2 + F₂′/2, the same in d = 3, 4 and 5 (explicit Clifford matrices; its flag same_coefficients_in_d_3_4_5);
+  - its H₉ is 4c/d, which the check confirms against D6's stored d-dimensional H₉ with D1's form factors;
+  - so only the form factors and the isotropic 1/d carry the regulator, and at d = 3 with photon mass H₉ = (4/3)c(F(μ)) = (2/3)(F₁′ + F₂′)_μ. That is assumption A.
+- So of 36d's two assumptions only B is left. 36g item 2 said to derive A and B; it now says B, because A is settled here. The preview's numbers are unchanged.
+- Tests: `tests/test_w5_d10_r2.py` now also checks the new flag; all 7 pass (the preview's slow rerun again).
+

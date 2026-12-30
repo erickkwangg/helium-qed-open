@@ -8705,3 +8705,12 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Meanwhile: step 2, deriving the preview's two assumptions in code (NOTES 36g).
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-30 08:58 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 27, addendum)
+- Did: after the entry above, checked one of the preview's two assumptions (H₉ at photon mass) against the stored derivation of H₉ (stage D6).
+- Found:
+  - It follows from D6's stored kernel. The spin–spin coefficient there is the same in 3, 4 and 5 dimensions, so only the form factors and one averaging factor depend on the scheme.
+  - So the preview now rests on one assumption: the soft region of that two-electron piece. Step 2 must derive it.
+  - No number changed. Claim P-239 and the task entry now say this. The preview's tests pass, including its slow rerun.
+- Next: as in the entry above; step 2 has one assumption left to derive (NOTES 36g, 36h).
+- Status: in progress
