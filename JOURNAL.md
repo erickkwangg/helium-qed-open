@@ -8640,3 +8640,33 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Meanwhile: rules for 2³P's two second-order sums at a larger basis, likely as a `needs-spark` sub-task W5a; then D10's second regularization (NOTES 34h).
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-30 08:18 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 26)
+- Did:
+  - CI's last run on main was cancelled (at 4a0321e), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Run 25 had proposed a DGX Spark sub-task, W5a: two slow 2³P sums on bigger bases, to sharpen 2³P's result. Before writing it, I checked what the stored calculations say about whether bigger bases would help. A small script reads every stored row; nothing new was computed.
+  - Then I designed the remaining check that the task calls the core of its step 2 (stage D10 part 5). It redoes the electron–electron parts of the self-energy with a second way of taming the infinities, and compares only results that must not depend on that choice. I pushed the design before any of its code.
+  - Then I did the design's step 0: a map of where those infinities (the 1/ε "poles") sit in our own assembly of the self-energy.
+- Found:
+  - **W5a would not help as planned.** One part of the error estimate (the "noise term") measures how strongly the basis amplifies tiny rounding errors. For 2³P it grows about 100-fold for every two basis steps (1.6 × 10⁻⁸, 2.9 × 10⁻⁶, 2.2 × 10⁻⁴).
+    - Judging from that growth, the next basis would add more uncertainty than it removes.
+    - It would first need higher-precision arithmetic, as the 2³S sum already uses.
+    - The other 2³P sums converge slowly for a different reason, which bigger bases barely fix.
+    - So I did not create W5a. None of this changes a verdict: 2³P's uncertainty is under 1 kHz.
+  - **The map of poles (step 0).** Our assembly was rerun unchanged with a recorder. It reproduced the stored result exactly.
+    - 11 of the 25 pieces have a pole in at least one source, so the second scheme must redo them; 14 have none and are the same in both schemes.
+    - One surprise: four electron–nucleus contact terms that an earlier audit (A2) named as suspects look pole-free in the stored sum. Their parts are not: two sources carry poles of −11/15 and +11/15 that cancel. So those four terms do need the second scheme.
+  - New claim P-238 (derived), for the map. Not blind. Not checked by the blind checker W5c or an expert.
+  - **Mistake**, none affecting a value: early on I guessed the time instead of checking it (about 13 minutes off), so I first planned a smaller run. Once I checked, I added step 0. My first pushed note gave the slip as "half an hour"; I corrected that.
+  - **Tests:**
+    - The fast set, in four parallel parts (08:00 to 08:16 UTC, after the noise script, before the step-0 script): 2,686 passed, 34 skipped, none failed. I did not download the arXiv sources, so the tests of cited source lines skipped.
+    - The two new test files in full: 8 passed (4 s).
+    - The tests that read the claims and the task list passed on the final text.
+  - **Spend** before this run: W5's runs 1 to 25, $259.91. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 25: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Meanwhile: step 1 of the second scheme, a check on hydrogen that its machinery gives the known one-electron answer (NOTES 35d, 35f).
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

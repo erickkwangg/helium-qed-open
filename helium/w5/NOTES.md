@@ -2124,7 +2124,9 @@ New claim P-237 (QP1, S8 and the table's switch), at `derived`. Not checked by W
 | Commit | What |
 |---|---|
 | df24a3c | `w5a_noise_table.py` with its output (`w5a_noise_table.json`, `_output.txt`) and `tests/test_w5_noise_table.py`: the noise term of every committed S_HR row against the basis size, and the u budget of the 2³P spin rows; read from committed rows only |
-| (next) | This record, with the design of D10 part 5 (35d), pushed before any of its code; the task entry; the journal entry |
+| 366d1ff | This record's first version, with the design of D10 part 5 (35d), pushed before any of its code |
+| 913c11b | Stage D10 part 5, step 0: `d10_pole_map.py` with its output (`d10_pole_map.json`, `_output.txt`) and `tests/test_w5_d10_polemap.py` |
+| (next) | Step 0's record (35g), claim P-238, the task entry, the journal entry |
 
 Why this step: 34h item 1 (E₂) still waits for the owner. Item 2 was a sub-task W5a on the DGX Spark: 2³P's S_HR and spin rows on bases Ω = 12 and 14. Before writing its rule I read what the committed rows say about whether larger bases would help. They say they would not, on the present route (35b). So W5a is not created. The rest of the run went to item 4's main part, D10's second regularization, which needs a design before any code (35d).
 
@@ -2140,7 +2142,7 @@ Why this step: 34h item 1 (E₂) still waits for the owner. Item 2 was a sub-tas
 
 ### 35c. Mistakes and corrections in run 26
 
-None changed a value or reached a pushed file. Early in the run I misjudged the clock by about half an hour (I thought it was later), and planned for less time than I had. The cost was only a narrower plan for the run.
+None changed a value or reached a pushed file. Early in the run I guessed the time instead of checking it: I took it to be about 08:05 UTC when it was 07:52, and first planned a narrower run. Once I checked, I added step 0 (35g). The guess is in this section's first pushed version (366d1ff) as "about half an hour"; the right figure is about 13 minutes.
 
 ### 35d. Design of D10 part 5: a second regularization for E_SE's other two-electron operators (pushed before any of its code)
 
@@ -2167,11 +2169,27 @@ None changed a value or reached a pushed file. Early in the run I misjudged the 
 
 ### 35e. Status of the claims
 
-No new claim: this run computed no new value and derived no coefficient. P-236 and P-237 stand as written.
+New claim P-238 (step 0, 35g), at `derived`: a map of our own pieces, with no new value and no new coefficient. Not checked by W5c or an expert. P-236 and P-237 stand as written.
 
 ### 35f. Not done; next steps
 
 1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
-2. D10 part 5, step 0 then step 1 (35d).
+2. D10 part 5, step 1 (35d): the one-electron check of R2's machinery. Step 0 is done (35g); its map adds the four πZδ(r₁) rows of SE4 to the blocks R2 must treat (step 4).
 3. Sharper 2³P inputs only after a method step: extended-precision U_p sums for S_HR, or a transformed sum for the spin rows (35b). Neither helps any verdict unless the difference falls close to U.
 4. As before: Q₅₇ of 2³S at quadrature order 12 (34h item 3), the off-shell vertex check (31f item 3), the A² vertex of E₂ once the owner has decided, E₉ in d = 5.
+
+### 35g. D10 part 5, step 0: where the poles sit (`d10_pole_map_output.txt`, 3 s)
+
+- **How.** `d7_sum.py` (stage D7 part 3, the assembly of E_SE from our own pieces) is run unchanged, with a recorder on its block accumulator and its output sent to a temporary folder. Every addition is kept with its source. Guards, all pass: the rerun reproduces the committed `d7_sum.json` byte for byte; each block's recorded poles add up to D7's; no source has a 1/ε²; the summed high-energy group is checked member by member from its own files; the JSON is identical under two hash seeds. No printed value is read.
+- **11 blocks have a pole in at least one source**, so R2 changes their parts term by term:
+  - the electron–electron kernels q², P₁·P₂ and σ₁·σ₂q²: the low-energy tail's ultraviolet pole (+8/15, +4/3, +1/9) against H₉'s infrared pole. The group H₁, H₄, H₇ + H₈, H₁₄, H₁₅, H₁₆ is pole-free, member by member. So in these three blocks R2 has exactly two pieces to redo: the tail and H₉;
+  - πq: the tail (−4/3), E_M (+2/3) and χ (−2χ₋₁);
+  - Z²/r₁⁴ and N₁·F: the tail and χ;
+  - p₁πZδ(r₁)p₁: the tail (+11/30) and H₁₀ (−11/30);
+  - **the four two-electron nucleus-contact rows of SE4**, πZδ(r₁)E₀, πZδ(r₁)/r₂, πZδ(r₁)Z/r₂ and πZδ(r₁)p₂². In D7 they enter through dEV, whose combined coefficient is pole-free, but whose parts are not: the tail carries −11/15 and H₁₀ +11/15 (H₁₁ none). Their E_sec parts are pole-free.
+- **14 blocks have no pole in any source**: πZδ(r₁)⟨1/r⟩, u₁²Z/r₁, u₁Z²/r₁², Y₁, p₁²(Z/r₁)p₂², p₁ⁱ(Z/r₁)Xⁱʲp₂ʲ, S_HR, E⁽⁴⁾(2⟨1/r⟩ − 4E₀), (P₁ − P₂)², (P₁·q)(P₂·q)/q², σ₁·σ₂(P₁ − P₂)², σ₁·σ₂P₁·P₂, σ₁·σ₂N₁·F and σ₁·σ₂πq. They are the same at d = 3 in both schemes. R2 skips them.
+- **What this changes in 35d.** 35d's step 4 was conditional on step 0; it is now needed. Its priority stays last, for 35d's reason (the E-dependence of dEV's coefficient is already tested through hydrogen's n-dependence). It needs the same two pieces as the electron–electron blocks, a tail and a high-energy row (H₁₀), so it adds little new machinery.
+- **Not settled by a map:** whether an O(ε) factor sits next to each pole. That is visible only inside each source's derivation (D4, D6), which R2's later steps redo at d = 3.
+- Not blind: I knew D7's output.
+
+Tests: `tests/test_w5_d10_polemap.py`, 4 fast tests (about 4 s). They check that a rerun reproduces both committed files and leaves `d7_sum.json` untouched; that every block's poles cancel with χ₋₁ = −1/3; the three electron–electron blocks' two poles; and that the dEV rows carry dEV's poles. All 4 pass.

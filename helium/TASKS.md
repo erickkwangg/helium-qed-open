@@ -1284,7 +1284,7 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - Spend: W3's 30 runs are logged at $571.68 and W3b's first five runs at $105.07; this run is logged by the workflow. Together they count under W3's cap of $2,000.
 
 ### W5 — Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation
-- Status: in progress (run 25, 2026-12-30, GitHub Actions run 52698092476, lead, claude-opus-5-5)
+- Status: in progress (run 26, 2026-12-30, GitHub Actions run 52705304514, lead, claude-opus-5-5)
 - Prerequisites: G2, W3
 - Notes: added by the owner on 2026-12-18. Preregistered, confirmatory for our own derivation's total (PREREGISTRATION.md section 0: H5 re-assembled these terms from the published formulas with our own expectation values; that comparison is exploratory and is not repeated here). Runs on Claude Opus 5.5 at max effort (the default). Blind checker: W5c. May span many runs; sub-tasks W5a, W5b, … if useful.
 - Sources (record the versions): PYP21 = arXiv:2103.01037v2: E_SE (lines 294–384; second order 331–383, spin traces 369–382), E_VP (386–404), E_rad2 (eq:QED2, 406–415), E_rad3 (eq:QED3, 417–429), He⁺ (679–682), Tables 2–5. PYP21r = arXiv:2012.00503v2: the derivation of E_SE and E_VP, and He⁺'s E_VP (lines 2215, 2224; the missing 1/π of C0's M2). Open questions from the setup checks: M3 (Table 5 needs the spin-dependent second-order rows of E_SE counted twice; PYP21r's `total2`, line 1955, lacks that factor 2), A2's row VP3 (a possible double count in E_VP's electron–electron coefficient, 52/63 against 26/63), and M4 (some Table 5 entries look truncated, not rounded).
@@ -1608,6 +1608,23 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - **Next** (NOTES 34h): the owner's decision on E₂, then the four pending rows. Then the u of 2³P's total, now S_HR (3.05 × 10⁻³) and the spin rows (3.03 × 10⁻³): Ω = 12 rows under new rules, probably a W5a `needs-spark` sub-task. Then D10's second regularization and the off-shell vertex check.
   - Tests: `tests/test_w5_qp1.py`, 8 fast tests; `tests/test_w5_table.py`, now 8 fast tests; together 16 passed in 19 s. The fast set: see the journal entry.
   - Spend before this run: W5's runs 1 to 24, $251.90 (`runs/log.jsonl`); W5's cap is $3,000.
+- Progress (2026-12-30, run 26, cloud): why the planned sub-task W5a is not created; the design of D10 part 5, the second regularization for E_SE's other two-electron operators; and its step 0 (NOTES 34h items 2 and 4). Record: NOTES section 35; claim P-238 (derived). No new value. E₂ was not touched; the owner's decision (NOTES 21g) is still pending.
+  - **The committed rows say larger bases would not help on the present route** (`w5a_noise_table.py`, df24a3c; read from committed rows only). The noise term of 2³P's S_HR rows (double precision) grows by a factor 184, then 72, per two basis steps: 1.6 × 10⁻⁸ (Ω = 6), 2.9 × 10⁻⁶ (8), 2.2 × 10⁻⁴ (10). A judgment from these factors: at Ω = 12 the noise term alone would be about 1.8 × 10⁻³ to 2.9 × 10⁻³, above SP3's whole u (1.47 × 10⁻³). So a W5a rule at Ω = 12 and 14 would most likely give a larger u.
+  - What a sharper S_HR(2³P) needs first: extended-precision sums on the U_p route, as SH2 did for 2³S. On the DGX Spark (Arm), numpy's long double is quadruple precision in software, likely much slower there (not measured).
+  - The spin rows are limited by the slow tails of plain sums (p = 0.39 to 0.84), not by noise, so a bigger basis cuts their u by about a quarter at Ω = 14. They need a transformed sum for a P-state reference (method work).
+  - None of this changes a verdict: 2³P's total has u 7.2 × 10⁻³ α⁷m (0.98 kHz), against 0.002 from the printed digits.
+  - **D10 part 5, designed and pushed before any of its code** (NOTES 35d). In the log-carrying electron–electron blocks of E_SE^B (q², P₁·P₂, σ₁·σ₂q²), the low-energy tails' ultraviolet poles cancel H₉'s infrared poles. The finite constants depend on O(ε) factors next to those poles, such as SE16's −2/27, which no cancellation check can see.
+    - The second scheme R2: d = 3 throughout; a photon mass μ in the high-energy vertex (D1's route with zμ² in Δ); tails from Λ to a momentum cutoff K; the soft region between μ and K from the nonrelativistic theory with the same massive photon. Λ and W3's E_L stay as they are.
+    - In each block K and μ must cancel. The constant must then equal D7's. No printed value enters.
+    - Steps: (0) a map of which sources carry poles, from the stored JSON; (1) the one-electron check on hydrogen's α(Zα)⁴ constant; (2) the σ₁·σ₂q² block; (3) q² and P₁·P₂; (4) the dEV rows (A2's SE4), if step 0 finds poles in their sources.
+  - **Step 0, done** (`d10_pole_map.py`, 913c11b; NOTES 35g). D7's assembly is rerun unchanged with a recorder; the rerun reproduces the committed `d7_sum.json` byte for byte, and each block's poles add up to D7's.
+    - 11 blocks have a pole in at least one source. In q², P₁·P₂ and σ₁·σ₂q² the only poles are the low-energy tail's and H₉'s; the group H₁, H₄, H₇ + H₈, H₁₄, H₁₅, H₁₆ is pole-free member by member.
+    - The four πZδ(r₁) two-electron rows of SE4 need R2 too: they come from dEV, whose tail part carries −11/15 and H₁₀'s part +11/15, although their sum is pole-free. So step 4 is needed; it stays last (NOTES 35d's reason).
+    - 14 blocks have no pole in any source and are the same in both schemes.
+  - **Mistakes**, none affecting a value (NOTES 35c): early in the run I guessed the time instead of checking it (about 13 minutes too late), so I first planned a narrower run; once I checked, I added step 0.
+  - **Next** (NOTES 35f): the owner's decision on E₂, then the four pending rows; D10 part 5 step 1 (the one-electron check of R2's machinery); sharper 2³P inputs only after a method step.
+  - Tests: `tests/test_w5_noise_table.py` and `tests/test_w5_d10_polemap.py`, 4 fast tests each; all 8 pass (4 s). The fast set: see the journal entry.
+  - Spend before this run: W5's runs 1 to 25, $259.91 (`runs/log.jsonl`); W5's cap is $3,000.
 
 ### W5c — Blind check of W5 `checker`
 - Status: todo
