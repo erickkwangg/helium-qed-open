@@ -9319,3 +9319,39 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without that decision: a small rule (S11) that puts PT1's two rows into 2³P's E_SE and the per-term table (NOTES 53j).
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-30 21:38 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 45)
+- Did:
+  - CI's last completed run on main was cancelled (at 2d729e4), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Took the small step run 44 left. Run 44 made two of 2³P's "spin rows" much sharper, but nothing used them yet.
+  - Background: our 2³P total (the preregistered number) is assembled by rules S5 to S10. One input is the spin part of the self-energy, a sum of seven rows. Until now it used the older plain sums for two of them.
+  - I wrote rule S11: the same assembly, with only those two rows swapped for run 44's. It has guards that check nothing else changes. Pushed before its output, then applied once.
+  - Then switched the per-term table to it, keeping the replaced rows on record.
+- Found:
+  - **All guards pass.** The old values are reproduced exactly when the old rows are put back.
+  - **2³P's total (still with E₂'s coefficient h₂ as a symbol):**
+    - −462.528 560 + B h₂ α⁷m, u 4.31 × 10⁻³;
+    - before: −462.526 623, u 6.67 × 10⁻³.
+    - In frequency: it moves by −0.26 kHz, and its u falls from 0.91 to 0.59 kHz (35 % smaller).
+  - The self-energy E_SE moves by the same amount. The other three terms, 2³S and He⁺ do not change.
+  - Once the owner sets h₂, the 2³P total will be compared with a margin of 6.3 × 10⁻³ instead of 8.7 × 10⁻³, about 27 % stricter.
+  - Most of what is left of 2³P's u (about 70 %) is one other second-order sum, S_HR.
+  - The per-term table's counts are unchanged: 13 agree, 2 in between, 8 more than 3U apart (each with an earlier explanation), 4 waiting for E₂.
+  - New claim P-259 (derived). Not blind: run 44 had already committed these rows and an estimate of their effect, so the new numbers were known in advance as arithmetic. Not checked by the blind checker W5c or an expert.
+  - **Mistakes:**
+    - Two small slips in my drafts, fixed before the push or commit.
+    - As pushed, S11 stops with an error, not a clean "no value", if a run-44 row has no value. Nothing is written either way. Rule S10 does the same. I left the pushed rule unchanged; the test accepts the error.
+  - **Tests:**
+    - The fast set, in three parallel parts on the run's final code (20cd318: the rule, its output, the table and the tests), 21:22 to 21:38 UTC, in a separate copy of the repository: 2,812 passed, 34 skipped, none failed. The 13 extra over run 44's count are this run's new tests (9 in the new file, 4 in the table's).
+    - The new file `tests/test_w5_s11.py` in full: 9 passed (17 s).
+    - The changed file `tests/test_w5_table.py` in full: 16 passed (under 1 s).
+    - The tests that read the claims, the task list and the journal passed on the final text.
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 44, $423.84. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 44: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Without that decision, only optional sharpening is left (NOTES 54h): S_HR of 2³P after a method step, and transformed sums for the remaining plain spin rows. None changes a verdict. The owner may prefer to pause W5 until the decision.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

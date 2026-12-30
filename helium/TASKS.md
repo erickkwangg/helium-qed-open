@@ -1284,7 +1284,7 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - Spend: W3's 30 runs are logged at $571.68 and W3b's first five runs at $105.07; this run is logged by the workflow. Together they count under W3's cap of $2,000.
 
 ### W5 — Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation
-- Status: in progress (run 44, 2026-12-30, GitHub Actions run 52830050948, lead, claude-opus-5-5)
+- Status: in progress (run 45, 2026-12-30, GitHub Actions run 52840718939, lead, claude-opus-5-5)
 - Prerequisites: G2, W3
 - Notes: added by the owner on 2026-12-18. Preregistered, confirmatory for our own derivation's total (PREREGISTRATION.md section 0: H5 re-assembled these terms from the published formulas with our own expectation values; that comparison is exploratory and is not repeated here). Runs on Claude Opus 5.5 at max effort (the default). Blind checker: W5c. May span many runs; sub-tasks W5a, W5b, … if useful.
 - Sources (record the versions): PYP21 = arXiv:2103.01037v2: E_SE (lines 294–384; second order 331–383, spin traces 369–382), E_VP (386–404), E_rad2 (eq:QED2, 406–415), E_rad3 (eq:QED3, 417–429), He⁺ (679–682), Tables 2–5. PYP21r = arXiv:2012.00503v2: the derivation of E_SE and E_VP, and He⁺'s E_VP (lines 2215, 2224; the missing 1/π of C0's M2). Open questions from the setup checks: M3 (Table 5 needs the spin-dependent second-order rows of E_SE counted twice; PYP21r's `total2`, line 1955, lacks that factor 2), A2's row VP3 (a possible double count in E_VP's electron–electron coefficient, 52/63 against 26/63), and M4 (some Table 5 entries look truncated, not rounded).
@@ -1870,6 +1870,28 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - **Next** (NOTES 53j): the owner's decision on E₂. Without it, rule S11: rules S5 to S10 re-applied with PT1's rows, and the per-term table switched to it. Optional: the D families and Q_D rows transformed; S_HR(2³P) after its method step.
   - Tests: `tests/test_w5_pt1.py`, 14 tests (13 fast, about 3 s; one slow, about 20 s). They check the vector-part formula, u's gradient and the scalar gradients by finite differences, the cutoff's limits, the basis fields and fast contractions against the full arrays, u's exchange symmetry, the committed value from the committed rows, the value arithmetic reimplemented, and the comparison output. All pass. The fast set: see the journal entry.
   - Spend before this run: W5's runs 1 to 43, $411.55 (`runs/log.jsonl`); W5's cap is $3,000.
+- Progress (2026-12-30, run 45, cloud): rule S11 (53j item 2): rules S5 to S10 re-applied with PT1's two 2³P spin rows, and the per-term table switched to them. Record: NOTES section 54; claim P-259 (derived). Estimates. Not blind: PT1's values and 53f's reading of S11's effect were committed before the rule, so its values were known in advance as arithmetic; the rule fixes only which inputs change. E₂ was not touched; the owner's decision (NOTES 21g) is still pending.
+  - **Rule S11** (docstring of `s11_spin_p.py`, pushed in d9ed390 before any value of S11; applied once in 21ec8ab; all guards pass).
+    - What changes: for 2³P only, rule S6's input S_spin takes the ³Pᵒ (Q_B) and ¹Pᵒ (Q_C) rows, value and u, from PT1 in place of PS1's. The D-family rows stay PS1's, and the Q_D rows PS2's (counted twice). u is combined linearly, as in S6.
+    - Everything else is S10's, by S5 to S7's code imported unchanged.
+    - Guards include: with PS1's rows the split gives S6's S_spin to 10⁻¹²; S10's stored 2³P values and S9's 2³S values are reproduced to 10⁻¹²; S_spin enters E_SE and the total with coefficient exactly 1 and no other term (SymPy).
+  - **2³P (α⁷m):**
+    - S_spin = −0.079 868 775, u 6.72 × 10⁻⁴ (was −0.077 931 869, u 3.03 × 10⁻³).
+    - E_SE = −359.261 378 + B h₂, u 4.38 × 10⁻³ (was u 6.74 × 10⁻³).
+    - **The total = −462.528 560 + B h₂, joint u 4.31 × 10⁻³** (was −462.526 623, u 6.67 × 10⁻³).
+    - In kHz the total moves by −0.264, and its u falls from 0.91 to 0.59 (35 %). E_VP, E_rad2 and E_rad3 are unchanged; so are 2³S and He⁺.
+    - Once h₂ is set, the 2³P total is compared with U = 6.31 × 10⁻³ (S10: 8.67 × 10⁻³).
+  - **The per-term table** (`table_w5.py`, 20cd318):
+    - It takes 2³P's E_SE and total from S11; E_VP stays S10's.
+    - Its section 2 lists PT1's ³Pᵒ (Q_B) and ¹Pᵒ (Q_C) rows in place of PS1's. The replaced rows stay on record (`replaced_by_S11`, `replaced_by_PT1`).
+    - New guards check that S11 and PT1 change nothing else.
+    - Counts unchanged: 13 agree, 2 in between, 8 more than 3U apart (unconfirmed, each with its earlier reading), 4 pending.
+    - The owner's command (33c) is unchanged and now uses S11's 2³P values.
+  - **What is left of 2³P's u:** S_HR 3.05 × 10⁻³ (about 70 %), S_spin 6.7 × 10⁻⁴ (of which the Q_D rows 4.3 × 10⁻⁴), E⁽⁴⁾ 3.0 × 10⁻⁴, Q₅₇ 2.2 × 10⁻⁴.
+  - **Mistakes** (NOTES 54f): none reached a pushed output. As pushed, S11 stops with a TypeError, not a clean return code, when a PT1 row has no value (as S10 does, 39f). Nothing is written either way; the rule is unchanged, and the test accepts the error.
+  - **Next** (NOTES 54h): the owner's decision on E₂; then one command finishes W5's "Done when". Optional, without it: S_HR(2³P) after its method step, and transformed sums for PS2's ³Fᵒ (Q_D) row and the D families. None changes a verdict unless the difference falls close to U.
+  - Tests: `tests/test_w5_s11.py`, 9 fast tests (about 17 s): a rerun reproduces both files; S_spin's parts recomputed by hand from the committed rule files; S11 changes only 2³P's E_SE and total, each by S_spin's change; the split against S6's own function; the dry run and four failing PT1 files write nothing. `tests/test_w5_table.py` gains four tests (S11's overlay with the `--h2` arithmetic on made-up printed values; PT1's rows in section 2, with section 2's rule redone by hand; two guards that stop the script); its S10 test now finds S10's E_SE and total under `replaced_by_S11`. All pass. The fast set: see the journal entry.
+  - Spend before this run: W5's runs 1 to 44, $423.84 (`runs/log.jsonl`); W5's cap is $3,000.
 
 ### W5c — Blind check of W5 `checker`
 - Status: todo

@@ -3761,3 +3761,92 @@ Tests: `tests/test_w5_pt1.py`, 14 tests (13 fast, about 3 s; one slow, a whole r
 2. **Rule S11**: rules S5 to S10 re-applied with PT1's two rows in place of PS1's, and the per-term table switched to it (as S8 to S10 did for Q₅₇). Small, and it does not wait for the owner. Pushed before its values, as before.
 3. Optional, sharper still: transformed sums for the D families (³Dᵒ, ¹Dᵒ; their bases' Laplacians first) and PS2's Q_D rows; and why ³Pᵒ's electron–electron entry converges slowly (53g). S_HR(2³P) would then be the main part of the u (35b: extended-precision sums first).
 
+
+## 54. Run 45 (2026-12-30, GitHub Actions run 52840718939; Claude Opus 5.5, max effort)
+
+### 54a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| d9ed390 | Rule S11 (`s11_spin_p.py`): rules S5 to S10 re-applied with PT1's ³Pᵒ (Q_B) and ¹Pᵒ (Q_C) spin rows of 2³P in place of PS1's, everything else unchanged; pushed before any value of S11 |
+| 21ec8ab | S11 applied once: `s11_values.json`, `s11_values_output.txt`, committed as produced |
+| 20cd318 | `table_w5.py` takes 2³P's E_SE and total from S11, and the 2³P ³Pᵒ (Q_B) and ¹Pᵒ (Q_C) second-order rows from PT1; `tests/test_w5_s11.py`; `tests/test_w5_table.py` updated and extended |
+| (next) | This record, claim P-259, the task entry, the journal entry |
+
+Estimates, as rules S5 to S10. Internal: S11 reads only our own committed values; no printed value enters it. E₂ was not touched; the owner's decision (21g) is still pending.
+
+**Why this step.** 53j item 1 waits for the owner. Item 2 was rule S11: run 44's sharper 2³P spin rows existed but no rule used them, so the per-term table still carried PS1's plain sums. It does not wait for the owner, and it fits in one run.
+
+Not blind, and it cannot be: PT1's rows and value, its comparison and 53f's reading of S11's effect (−1.94 × 10⁻³ α⁷m, u to about 4.3 × 10⁻³) were all committed before S11 was written. So S11's values were known in advance, as arithmetic on committed numbers. What the rule fixes, as S8 to S10 did, is which inputs change and nothing else. The rule's docstring says so.
+
+### 54b. Rule S11 (`s11_values_output.txt`)
+
+- **What changes:** for 2³P only, rule S6's input S_spin = (the four Q_B and Q_C rows) + 2 × (PS2's three Q_D rows), u combined linearly (15e). The ³Pᵒ (Q_B) and ¹Pᵒ (Q_C) rows are PT1's, each as PT1 states it (³Pᵒ: variant "full"; ¹Pᵒ: "nuclear", the same as "full" there). The ³Dᵒ and ¹Dᵒ rows stay PS1's, the Q_D rows PS2's. Q₅₇ of 2³P is QP2's, as in S10. Every expression, the form of u and the guards come from S5 to S7's code, imported unchanged, with S8's and S10's helpers.
+- **Guards, all pass:**
+  - PT1's six global checks; for each of the two rows, the chosen variant's checks (7) and (8), check (9), and finite values;
+  - S5 to S10 passed their guards;
+  - the split: with PS1's rows in all four places, S11's sum gives S6's S_spin (value and u) to 10⁻¹², and PS1's stored sum is its four rows;
+  - only S_spin changes from S10's inputs;
+  - with S6's S_spin and QP2's Q₅₇, S10's stored 2³P values are reproduced to 10⁻¹², and with QS1's Q₅₇ S9's 2³S values;
+  - S_spin enters E_SE and the total with coefficient exactly 1 and no other term (SymPy), and each change from S10 is that derivative times S_spin's change;
+  - h₂ only in E_SE, B equal to S6's; the total's joint u not larger than the sum of the terms' u.
+- **S_spin(2³P) = −0.079 868 775, u 6.72 × 10⁻⁴.** It was −0.077 931 869, u 3.03 × 10⁻³ (S6 to S10). The change, −1.937 × 10⁻³, is PT1's two rows minus PS1's.
+- **2³P, units α⁷m** (estimates; h₂ still a symbol, no value of it used):
+  - E_SE = A + B h₂ with A = −359.261 378 309 (u 4.38 × 10⁻³). Was −359.259 441 403 (u 6.74 × 10⁻³).
+  - E_VP, E_rad2 and E_rad3: unchanged (they do not contain S_spin).
+  - **Total = A_T + B h₂ with A_T = −462.528 559 602 (joint u 4.31 × 10⁻³).** Was −462.526 622 696 (u 6.67 × 10⁻³). B = −0.013 798 148, unchanged.
+  - In kHz (rule S5's constants): the total moves by −0.264 kHz, and its u falls from 0.91 to 0.59 kHz (35 %).
+- **What is left of that u:** S_HR 3.05 × 10⁻³, S_spin 6.7 × 10⁻⁴, E⁽⁴⁾ 3.0 × 10⁻⁴, Q₅₇ 2.2 × 10⁻⁴, the rest under 3 × 10⁻⁵ each. Of S_spin's u, 4.3 × 10⁻⁴ is now the Q_D rows (counted twice; PS2's ³Fᵒ row alone gives 3.5 × 10⁻⁴), 1.3 × 10⁻⁴ PT1's ³Pᵒ row and 1.1 × 10⁻⁴ the D families.
+- **Effect on the preregistered row.** Once h₂ is set, 2³P's total is compared with U = u + |h₂| u(B) + 0.002 (the four printed half-units; u(B) is 3 × 10⁻⁹): 6.31 × 10⁻³ now, against 8.67 × 10⁻³ with S10, about 27 % stricter. The total has still not been compared with Table 5.
+- 2³S and He⁺: unchanged.
+
+### 54c. The per-term table takes S11's 2³P values and PT1's two rows (`table_w5_output.txt`)
+
+- 2³P's two pending rows (E_SE, the total) now carry S11's values. Its E_VP stays S10's, since S11 does not change it. S10's rows that S11 replaces are printed under them and kept in the JSON (`replaced_by_S11`).
+- Section 2 of the table lists PT1's ³Pᵒ (Q_B) and ¹Pᵒ (Q_C) rows of 2³P in place of PS1's, first compared by `compare_pt1.py`. PS1's two rows are printed under the section and kept in the JSON (`replaced_by_PT1`).
+- New guards, all pass:
+  - S11's: its guards pass; the values it replaces are S10's stored ones; its E_VP is S10's unchanged; only 2³P's E_SE and total change against the table with S8 to S10.
+  - PT1's: its checks pass; the two rows the table shows are the ones S11 put in S_spin; only those two second-order rows change.
+  - S10's guards now run on the table with S10 against the table with S8 and S9, as in run 30.
+- **Counts unchanged:** 13 agree, 2 in between, 8 more than 3U apart (unconfirmed, each with its earlier reading), 4 pending. The two PT1 rows are, like PS1's, more than 3U from the printed rows as labelled, and agree with twice the printed rows: ³Pᵒ d = +8.9 × 10⁻⁵, U 1.30 × 10⁻⁴; ¹Pᵒ d = −3.3 × 10⁻⁷, U 1.17 × 10⁻⁶ (as in 53e).
+- The owner's command (33c) is unchanged: `python helium/w5/table_w5.py --h2=VALUE --outdir DIR`. It now uses S9's 2³S values and S11's 2³P values.
+
+### 54d. What this settles
+
+- 2³P's preregistered total now uses our sharpest spin rows. Its u falls from 6.67 × 10⁻³ to 4.31 × 10⁻³ α⁷m, and its value moves by −1.94 × 10⁻³ α⁷m (−0.26 kHz). Both are as 53f's reading said.
+- Nothing is compared with Table 5 that was not compared before: the helium E_SE and totals still wait for the owner's decision on E₂.
+- S_HR(2³P) is now about 70 % of 2³P's u.
+
+### 54e. Limits
+
+- S_spin's u is still combined linearly over seven rows, as in S6. Rows from different rules (PT1, PS1, PS2) share the state and the code base, so their errors could be correlated; linear addition covers that.
+- PT1's ³Pᵒ u rests on three bases and a geometric tail (53g). S11 takes it as it is.
+
+### 54f. Mistakes and corrections in run 45
+
+None changed a value or reached a pushed output.
+- The first draft of S11 built one dictionary key (which contains an apostrophe) with `chr(39)`. I replaced it with a named constant before the push.
+- My first edit of the table's header left the word "from" on a line by itself. Fixed before the commit.
+- As pushed, S11 stops with a TypeError, not a clean return code, when a PT1 row has no value. mpmath meets the NaN that guard (1) puts in its place, as in S10 (39f). Nothing is written either way, which is what the rule needs. I did not change the pushed rule; the test accepts the error and checks that no file is written.
+- The dry run's made-up PT1 rows (−0.0160 and −0.0570) were close to PT1's real ones, so its printed numbers looked like S11's. It wrote no file, and S11's values were known in advance anyway (54a).
+
+### 54g. Status of the claims
+
+New claim P-259 (S11 and the table's switch), at `derived`. Not checked by W5c or an expert. P-236, P-237, P-243, P-244 and P-258 stand as written; P-258's "not yet used by any rule" is now out of date, and this claim records the use.
+
+Tests: `tests/test_w5_s11.py`, 9 fast tests (about 17 s on this runner):
+- a rerun of S11 in a temporary folder reproduces both committed files;
+- S_spin's parts recomputed by hand from the committed rule files, without S11's code (S6's formula, linear u); only the two Pᵒ rows differ from S6's parts;
+- S11 changes only 2³P's E_SE and total, each by S_spin's change, and their u by u(S_spin)'s change; E_VP, E_rad2, E_rad3, B and Q₅₇ are S10's;
+- the split guard against S6's own `spin_input`;
+- the dry run writes nothing;
+- S11 writes nothing for a PT1 file that fails guard (1), four ways (a global check, a variant check, check 9, the other variant's value).
+
+`tests/test_w5_table.py` gains four tests: S11's overlay with the `--h2` arithmetic on made-up printed values; PT1's two rows in section 2, with section 2's rule redone by hand; S11's guard stops the script on a changed E_VP; PT1's guard stops it on a row S11 did not use. Its S10 test now finds S10's E_SE and total under `replaced_by_S11`. The file: 16 passed in under 1 s.
+
+### 54h. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. Optional, sharper still, none of which changes a verdict unless the difference falls close to U:
+   - S_HR(2³P), now 3.05 × 10⁻³ of the 2³P total's 4.31 × 10⁻³. It needs a method step first (35b: extended-precision U_p sums).
+   - PS2's ³Fᵒ (Q_D) row (u 1.75 × 10⁻⁴, counted twice) and the D families (1.1 × 10⁻⁴), by transformed sums. These need the D and F bases' Laplacians first (53g).
