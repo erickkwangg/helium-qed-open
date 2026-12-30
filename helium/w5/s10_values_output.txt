@@ -1,0 +1,13 @@
+W5 task step 5, part 6 (rule S10, s10_q57p2.py): rules S5 to S9 with Q57 of 2^3P from rule QP2
+Units alpha^7 m. Estimates; E_SE = A + B h2 and E_rad = A_T + B h2 with h2 a symbol (no value used, NOTES 21g).
+Guards: (1) QP2's value, all its checks pass: pass; (2) S5 to S9 passed all their guards: pass; (5) every term and the total are linear in Q57: pass; (6) h2 enters only through E_SE: pass; 2^3S: S_HR_rule: pass; 2^3S: E0_vs_Aznabaev: pass; 2^3S: E4_vs_PYP16: pass; 2^3S: SO1_checks: pass; (6) 2^3S: B is rule S6's stored B: pass; (4) 2^3S: the stored S5, S6, S7 values are reproduced with H5's Q57: pass; (4) 2^3S: rule S9's stored values are reproduced with QS1's Q57: pass; 2^3P: E4_rule_guards: pass; 2^3P: S_HR_rule: pass; 2^3P: E0_vs_Aznabaev: pass; 2^3P: E4_vs_PYP16: pass; 2^3P: PS1_checks: pass; 2^3P: PS2_checks: pass; 2^3P: PS2_rows_are_3Po_3Do_3Fo: pass; (6) 2^3P: B is rule S6's stored B: pass; (4) 2^3P: the stored S5, S6, S7 values are reproduced with H5's Q57: pass; (4) 2^3P: rule S8's stored values are reproduced with QP1's Q57: pass; (3) 2^3P: only Q57 changes: pass; (5) 2^3P: each change from rule S8 is the derivative times the change of Q57: pass; (7) 2^3P: joint u_num <= sum of the four u_num: pass
+All guards pass: True
+Q57(2^3P): 24.5257509380 (u 1.65e-05), replacing 24.5257486756 (u 5.71e-05)
+2^3P E_SE: -359.259441403152 (u 6.735e-03); was -359.259471664901 (u 7.278e-03); change 3.02617e-5
+2^3P E_VP: -34.3838406116456 (u 7.118e-05); was -34.3838408036799 (u 7.462e-05); change 1.92034e-7
+2^3P E_rad2: -69.096349846342 (u 1.210e-07); was -69.096349846342 (u 1.210e-07); change 0.0
+2^3P E_rad3: 0.213009164860757 (u 3.731e-10); was 0.213009164860757 (u 3.731e-10); change 0.0
+2^3P E_SE = A + B h2: A = -359.259441403152 (u 6.735e-03), B = -0.013798147643141 (u 3.16e-09); A = -48914.75328 kHz (u 9.170e-01)
+2^3P E_rad = A_T + B h2: A_T = -462.526622696279 (joint u 6.667e-03; was -462.526653150062, u 7.214e-03); A_T = -62975.03427 kHz (u 9.077e-01)
+2^3P largest u parts of A_T: S_HR 3.05e-03, S_spin 3.03e-03, E4 3.02e-04, Q57 2.22e-04, Q28 2.49e-05
+2^3S: unchanged from rule S9 (s9_values.json; reproduced with QS1's Q57). He+(1S): rules S5 to S7.
