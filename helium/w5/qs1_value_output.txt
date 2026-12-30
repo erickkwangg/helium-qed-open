@@ -1,0 +1,30 @@
+Rule QS1: Q57 of helium 2^3S at quadrature order 12 (H5's route, rows (8,12), (10,12), (12,12), (12,10), (12,8))
+all checks pass: True
+  PASS  all production rows present: {'missing': []}
+  PASS  (1) state at Omega = 8, n = 12 is H3's and H5's: {'N': 235, 'abs_dE': 3.79351951384419e-25}
+  PASS  (3) quadrature norm at Omega = 8, n = 12: {'rel': 4.440892098500626e-15}
+  PASS  (4) f(0) = H3's exact Q1 at Omega = 8, n = 12: {'rel': 0.0}
+  PASS  (1) state at Omega = 10, n = 12 is H3's and H5's: {'N': 411, 'abs_dE': 3.89119004434915e-25}
+  PASS  (3) quadrature norm at Omega = 10, n = 12: {'rel': 9.325873406851315e-15}
+  PASS  (4) f(0) = H3's exact Q1 at Omega = 10, n = 12: {'rel': 0.0}
+  PASS  (1) state at Omega = 12, n = 8 is H3's and H5's: {'N': 658, 'abs_dE': 2.88845174816173e-25}
+  PASS  (3) quadrature norm at Omega = 12, n = 8: {'rel': 3.556212546662607e-09}
+  PASS  (4) f(0) = H3's exact Q1 at Omega = 12, n = 8: {'rel': 0.0}
+  PASS  (1) state at Omega = 12, n = 10 is H3's and H5's: {'N': 658, 'abs_dE': 2.88845174816173e-25}
+  PASS  (3) quadrature norm at Omega = 12, n = 10: {'rel': 5.9855453926616065e-12}
+  PASS  (4) f(0) = H3's exact Q1 at Omega = 12, n = 10: {'rel': 0.0}
+  PASS  (1) state at Omega = 12, n = 12 is H3's and H5's: {'N': 658, 'abs_dE': 2.88845174816173e-25}
+  PASS  (3) quadrature norm at Omega = 12, n = 12: {'rel': 7.993605777301127e-15}
+  PASS  (4) f(0) = H3's exact Q1 at Omega = 12, n = 12: {'rel': 0.0}
+  PASS  (2) row (12, 10) reproduces H5's committed row (runs): {'abs_dQ57': 2.842170943040401e-14, 'abs_dL2': 8.526512829121202e-14}
+  PASS  (2) row (12, 8) reproduces H5's committed row (quadrature_check): {'abs_dQ57': 4.263256414560601e-13, 'abs_dL2': 3.126388037344441e-13}
+  PASS  (5) basis steps fall: {'step_8_10': -0.0002132805278449723, 'step_10_12': 1.8497775897685642e-06}
+  PASS  (6) order steps fall: {'step_n8_n10': 4.023696686772382e-05, 'step_n10_n12': 2.046661649046655e-06}
+Q57 basis series (n = 12): Omega 8: 25.5120479413, Omega 10: 25.5118346608, Omega 12: 25.5118365106
+basis steps: 8->10 -2.133e-04, 10->12 1.850e-06, ratio 0.009
+Q57 order series (Omega = 12): n 8: 25.5117942270, n 10: 25.5118344639, n 12: 25.5118365106
+order steps: n 8->10 4.024e-05, n 10->12 2.047e-06, ratio 0.051
+u parts: basis 1.850e-06, quadrature order 2.047e-06
+VALUE: Q57(2^3S) = 25.5118365106, u = 3.896e-06 (estimate)
+Not used (printed only): Q57 with Kato's cusp 8_12: 25.5121807921, 10_12: 25.5118325065, 12_12: 25.5118361208, 12_10: 25.5118340741, 12_8: 25.5117938372
+Not used (printed only): Q56 8_12: -23.0225474218, 10_12: -23.0225348044, 12_12: -23.0225350638, 12_10: -23.0225345515, 12_8: -23.0225244790
