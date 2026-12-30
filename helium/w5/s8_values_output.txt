@@ -1,0 +1,13 @@
+W5 task step 5, part 4 (rule S8, s8_q57p.py): rules S5 to S7 with Q57 of 2^3P from rule QP1
+Units alpha^7 m. Estimates; E_SE = A + B h2 and E_rad = A_T + B h2 with h2 a symbol (no value used, NOTES 21g).
+Guards: (1) QP1's value, all its checks pass: pass; (2) S5, S6, S7 passed all their guards: pass; (5) every term and the total are linear in Q57: pass; (6) h2 enters only through E_SE: pass; 2^3S: S_HR_rule: pass; 2^3S: E0_vs_Aznabaev: pass; 2^3S: E4_vs_PYP16: pass; 2^3S: SO1_checks: pass; (4) 2^3S: the stored S5, S6, S7 values are reproduced: pass; (6) 2^3S: B is rule S6's stored B: pass; 2^3P: E4_rule_guards: pass; 2^3P: S_HR_rule: pass; 2^3P: E0_vs_Aznabaev: pass; 2^3P: E4_vs_PYP16: pass; 2^3P: PS1_checks: pass; 2^3P: PS2_checks: pass; 2^3P: PS2_rows_are_3Po_3Do_3Fo: pass; (4) 2^3P: the stored S5, S6, S7 values are reproduced: pass; (6) 2^3P: B is rule S6's stored B: pass; (3) 2^3P: only Q57 changes: pass; (5) 2^3P: each change is the derivative times the change of Q57: pass; (7) 2^3P: joint u_num <= sum of the four u_num: pass
+All guards pass: True
+Q57(2^3P): 24.5257486756 (u 5.71e-05), replacing 24.5258199322 (u 3.08e-04)
+2^3P E_SE: -359.259471664901 (u 7.278e-03); was -359.258518520297 (u 1.063e-02); change -0.000953145
+2^3P E_VP: -34.3838408036799 (u 7.462e-05); was -34.3838347552363 (u 9.590e-05); change -6.04844e-6
+2^3P E_rad2: -69.096349846342 (u 1.210e-07); was -69.096349846342 (u 1.210e-07); change 0.0
+2^3P E_rad3: 0.213009164860757 (u 3.731e-10); was 0.213009164860757 (u 3.731e-10); change 0.0
+2^3P E_SE = A + B h2: A = -359.259471664901 (u 7.278e-03), B = -0.013798147643141 (u 3.16e-09); A = -48914.7574 kHz (u 9.910e-01)
+2^3P E_rad = A_T + B h2: A_T = -462.526653150062 (joint u 7.214e-03; was -462.525693957014, u 1.06e-02); A_T = -62975.03842 kHz (u 9.822e-01)
+2^3P largest u parts of A_T: S_HR 3.05e-03, S_spin 3.03e-03, Q57 7.69e-04, E4 3.02e-04, Q28 2.49e-05
+2^3S and He+(1S): unchanged (no input changes); their values are those of rules S5 to S7.
