@@ -2301,3 +2301,66 @@ Tests: `tests/test_w5_d10_r2.py`, 5 fast tests (about 2 s) and 2 slow ones (the 
 - **So in both blocks the d-dimensional scheme hides the same thing in the same place.** Step 3 has one target per block, and in each the constant beyond c₀S equals minus E_L3's O(ε) term.
 - **Corrections.** 36g item 2 said H₉'s q² row's d-dependence must be paired with the tail's as in 36d. That was wrong: neither H₉ row carries 1/d, and the pairing is with E_L3's O(ε) part; the item now says so. The task entry's test count (5 fast) was out of date after step 2 added a sixth; it now reads 7 fast and 3 slow.
 - Tests: `tests/test_w5_d10_r2.py` gained a fast test on the committed values (both δ, E_L3's O(ε) terms, the factor of F₁″, the vertex's Q² coefficients) and a slow one that reruns the script under another hash seed. 7 fast tests and 3 slow ones.
+
+## 37. Run 28 (2026-12-30, GitHub Actions run 52719460339; Claude Opus 5.5, max effort)
+
+### 37a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 751acae | Stage D10 part 5, step 3a: `d10_r2_l3_soft.py` with its output, the soft region of E_L3 at photon mass |
+| 3b83a2b | Step 3b: `d10_r2_l12_soft.py` with its output, the soft regions of H_L1 and H_L2 at photon mass, and the q² and P₁·P₂ blocks in R2 |
+| (next) | `tests/test_w5_d10_r2.py` extended; this record, claim P-241, the task entry, the journal entry |
+
+Why this step: 36g item 1 (E₂) still waits for the owner; item 2 is step 3 (the q² and P₁·P₂ blocks), with the two targets of 36j. Each script holds its derivation and, in the same file, the internal comparison with our own stored targets and D7's blocks, as in step 2 (36i). No printed value is read.
+
+### 37b. Step 3a: the soft region of E_L3 (`d10_r2_l3_soft_output.txt`, about a minute)
+
+- **What.** E_L3 (D4 part 2) keeps the k² terms of the photon exponentials, with the recoil k²/2 in the resolvent. In d dimensions its tail is (α/π)I_ε Σ c_W(d)⟨W⟩ over four words: A = p^aX²p^a (the recoil word), S1, S2 and W1 + W2. Here the same amplitude below K is derived at d = 3 with the massive Feynman-gauge photon, binding ≪ μ.
+- **Transverse photons.** The k² words of +Y³/ω⁴ (D4's expansion, rechecked), with D4's contraction at d = 3. Their k integral is ∫₀^K k⁴/ω⁵ dk = ln(2K/μ) − 4/3, not the dipole's ln(2K/μ) − 1.
+- **Longitudinal and scalar photons.** Step 1's kernel −(μ²/k²)⟨ρ†(X + ω)⁻¹ρ⟩ is exact in k, because it rests on current conservation for H₀. Expanded in Y′ = X + Pk + k²/2, a word of Y′ⁿ with kᵃ scales as μ^(a+1−n). So only a = n − 1 is free of μ (checked by integration for n ≤ 5, a ≤ 4).
+  - n = 3, a = 2 is step 1's ⟨Pk X Pk⟩ (rechecked: 1/18).
+  - n = 5, a = 4 are E_L3's words: (2S1 + S2)/15 + (W1 + W2)/5 + (5/6)A per k⁴, enumerated with noncommuting letters, with ∫μ²k⁴/ω⁷ dk = 1/5.
+- **Per word.** For S1, S2 and W, R2's constant beyond c_W(3)S is exactly minus the O(ε) term of D4's c_W(d): −11/150, +7/150, −2/75. So the d-dimensional scheme's O(ε) parts and R2's integrals hold the same constant, word by word.
+- **The blocks.** With D4's kernels, E_L3's soft region is c₀(E_L3)S + 4/5 for P₁·P₂ and c₀(E_L3)S + 4/75 for q². These are **run 27's two targets exactly** (36j). Controls: transverse photons alone give 4/3 and 2/15; the dipole k integral in place of ∫k⁴/ω⁵ gives −4/45 and −8/225.
+- **Word A, the recoil word, has a gap of −1/3** (R2's constant beyond 3S, while its d-dimensional coefficient 3 has no O(ε) part). A has no q² or P₁·P₂ kernel (D4: A → NN − 2NF + 2F·F), so this does not touch step 3. Its blocks, Z²/r₁⁴, N₁·F and πq, pair their poles with χ (35g), the coefficient of (∇V)² in δH₃, which D7 takes from Jentschura et al. 2005. In R2, χ's constant would have to absorb the gap. That is not tested here (37e item 2).
+- 36 built-in checks pass. The output is identical under two hash seeds.
+
+### 37c. Step 3b: H_L1 and H_L2, and the two blocks (`d10_r2_l12_soft_output.txt`, 6 s)
+
+- **What.** H_L1 + H_L2 is the first-order part in H⁽⁴⁾ of ⟨v·(H − E)v⟩, with the full velocity v = i[H, r] = p + δj (D4 part 1). Both are dipole-level.
+  - Transverse photons: (2/3)⟨v·Xv⟩, with the dipole integral ln(2K/μ) − 1.
+  - Longitudinal and scalar photons: step 1's kernel holds for the full H if the longitudinal photon couples to a current with k·j(k) = [H, e^{ik·r}]. Then e^{−ik·r}He^{ik·r} = H + D1 + D2 + …, with D1 = k·v. Checked on test functions for each spin-independent piece of H⁽⁴⁾: the p⁴ term, a local potential (the Darwin δ terms) and a generic orbit-orbit form p₁ˣfp₂ʸ + h.c.
+  - The order-k² words of (X + D1 + D2)³ that survive on an eigenstate are only D1 X D1, so D2 never enters (the p⁴ term has a D2; the check shows it drops out). That gives (k²/3)⟨v·Xv⟩, the same operator as the transverse photons, with ∫μ²k²/ω⁵ dk = 1/3.
+  - So per unit ⟨v·Xv⟩ the soft region is (2/3)(ln(2K/μ) − 1) + 1/9 = 2S, and the tail is 2T. **The soft region of H_L1 + H_L2 is c₀S in every block, with no constant.** That is what 3a's result needed.
+- **The blocks in R2.** Soft = (8 + 8)S + E_L3's for P₁·P₂ and (2 + 2)S + E_L3's for q². Both equal run 27's required soft regions. So R2's blocks equal D7's: **83/90 − (8/3)(ln 2 + ln Λ) for P₁·P₂ and 919/1800 − (16/15)(ln 2 + ln Λ) for q²**, with ln μ and ln K cancelling.
+- Control: a longitudinal photon blind to δj (H_L2 without its longitudinal and scalar part) misses by c₀(H_L2)/18, that is 4/9 and 1/9.
+- Argued, not computed: the kernel's first part, −(X − ω)/k², is no longer state-independent once the p⁴ term's D2 enters. It gives ⟨D2⟩/k² ∝ ⟨p²⟩, a one-electron term with ∫k²/ω dk, a power of K with no μ⁰ part, outside these blocks. The charge density's own corrections are treated as in the script's docstring.
+- 15 built-in checks pass. The output is identical under two hash seeds.
+
+### 37d. What this settles, and what it does not
+
+- **D10 part 5's steps 1 to 3 are done.** All three log-carrying electron–electron blocks of E_SE^B (σ₁·σ₂q², q², P₁·P₂) and the one-electron constant come out the same in two regularizations. In d dimensions the constant sits partly in O(ε) factors next to poles: SE16's −2/27 for σ₁·σ₂q² (36d), and E_L3's −4/5 and −4/75 here. In R2 the same constants come from the integrals of the massive photon's transverse, longitudinal and scalar modes. A slip in either scheme's bookkeeping of these factors would show as a mismatch; none does.
+- What these steps rest on, as before: D6's H₉ kernels and D4's words and kernels are used, not redone; terms of second order in H⁽⁴⁾ and recoil in the dipole terms are left out (as in steps 1 and 2); the orbit-orbit check used one generic component, not the full tensor W^{ij}.
+- **Not blind.** Run 27's targets were set before these derivations, from our own stored values, so I knew what each soft region had to give. The controls show that the obvious wrong treatments miss. W5c, the blind checker, should redo this.
+- No printed value was used, so no verdict of the per-term table changes. The four rows that wait for E₂ still wait.
+
+### 37e. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. D10 part 5, step 4: the four πZδ(r₁) rows of SE4 (dEV), and with them p₁πZδ(r₁)p₁, which 35g also lists. Both pair the tail's pole with H₁₀'s (35g). A plan, not yet checked: steps 3a and 3b already give the tail's soft regions, word by word (S1 → 4 dEV + 2 pdp, W → 8 dEV in D4, plus H_L1 and H_L2), provided D4's reductions to these operators carry no further d-dependence. So the new piece would be H₁₀ at photon mass, and a check that R2's rows equal D7's. Step 3a suggests a related item: the blocks with χ (Z²/r₁⁴, N₁·F, πq). There R2 would need χ's constant at photon mass, and word A's −1/3 says it must differ from the d-dimensional one. χ is an external input (Jentschura et al. 2005), so this would test how we use it, not our derivation. A judgment: lower priority than step 4.
+3. As before (35f items 3 and 4): sharper 2³P inputs only after a method step; Q₅₇ of 2³S at quadrature order 12; the off-shell vertex check; the A² vertex of E₂ once the owner has decided; E₉ in d = 5.
+
+### 37f. Mistakes and corrections in run 28
+
+None changed a value or reached a pushed file.
+- The first scaling-class check in step 3a used SymPy series of the closed-form integrals, which failed on a logarithm. It was replaced by the substitution k = μs, with a quadrature check that includes the first boundary term (before the push).
+- That check first compared without the boundary term, so its tolerance failed at μ = 10⁻⁶ (the term is O(μ/K)). Fixed before the push.
+- The new test first expected 37 checks; the script has 36.
+- A `git pull --rebase` refused because the test file was still being edited; I used `--autostash`.
+
+### 37g. Status of the claims
+
+New claim P-241 (steps 3a and 3b), at `derived`. Internal; not blind (36j's targets were known). Not checked by W5c or an expert. P-238 to P-240 stand as written.
+
+Tests: `tests/test_w5_d10_r2.py` gained three fast tests (step 3a's committed values, rechecked from the stored word coefficients and by quadrature; 3a's word functions; 3b rerun under another hash seed, about 6 s) and one slow one (3a rerun, about a minute).

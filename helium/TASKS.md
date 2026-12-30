@@ -1284,7 +1284,7 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - Spend: W3's 30 runs are logged at $571.68 and W3b's first five runs at $105.07; this run is logged by the workflow. Together they count under W3's cap of $2,000.
 
 ### W5 — Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation
-- Status: in progress (run 27, 2026-12-30, GitHub Actions run 52710290214, lead, claude-opus-5-5)
+- Status: in progress (run 28, 2026-12-30, GitHub Actions run 52719460339, lead, claude-opus-5-5)
 - Prerequisites: G2, W3
 - Notes: added by the owner on 2026-12-18. Preregistered, confirmatory for our own derivation's total (PREREGISTRATION.md section 0: H5 re-assembled these terms from the published formulas with our own expectation values; that comparison is exploratory and is not repeated here). Runs on Claude Opus 5.5 at max effort (the default). Blind checker: W5c. May span many runs; sub-tasks W5a, W5b, … if useful.
 - Sources (record the versions): PYP21 = arXiv:2103.01037v2: E_SE (lines 294–384; second order 331–383, spin traces 369–382), E_VP (386–404), E_rad2 (eq:QED2, 406–415), E_rad3 (eq:QED3, 417–429), He⁺ (679–682), Tables 2–5. PYP21r = arXiv:2012.00503v2: the derivation of E_SE and E_VP, and He⁺'s E_VP (lines 2215, 2224; the missing 1/π of C0's M2). Open questions from the setup checks: M3 (Table 5 needs the spin-dependent second-order rows of E_SE counted twice; PYP21r's `total2`, line 1955, lacks that factor 2), A2's row VP3 (a possible double count in E_VP's electron–electron coefficient, 52/63 against 26/63), and M4 (some Table 5 entries look truncated, not rounded).
@@ -1641,6 +1641,22 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - **Next** (NOTES 36g, 36j): the owner's decision on E₂, then the four pending rows. Step 3, the q² and P₁·P₂ blocks: the soft regions at photon mass of H_L1 and H_L2 (a velocity-dependent potential; the corrected current) and of E_L3 (the k² terms), against the two targets above.
   - Tests: `tests/test_w5_d10_r2.py`, 7 fast tests (a few seconds) and 3 slow ones (step 1, the preview and the targets rerun in a temporary folder under other hash seeds); all 10 pass. The fast set: see the journal entry.
   - Spend before this run: W5's runs 1 to 26, $269.01 (`runs/log.jsonl`); W5's cap is $3,000.
+- Progress (2026-12-30, run 28, cloud): stage D10 part 5, step 3 of the second regularization R2: the q² and P₁·P₂ blocks (NOTES 36g item 2, 36j). Record: NOTES section 37; claim P-241 (derived). Exact (SymPy). Internal: no printed value is read. E₂ was not touched; the owner's decision (NOTES 21g) is still pending.
+  - **Step 3a, E_L3's soft region at photon mass** (`d10_r2_l3_soft.py`, 751acae; NOTES 37b). E_L3 keeps the k² terms of the photon exponentials, with the recoil k²/2.
+    - Transverse photons: D4's words at d = 3, with ∫₀^K k⁴/ω⁵ dk = ln(2K/μ) − 4/3 (the dipole term has −1).
+    - Longitudinal and scalar photons: step 1's kernel, exact in k. A word of Y′ⁿ with kᵃ scales as μ^(a+1−n), so only a = n − 1 is free of μ. At n = 5 these are E_L3's words, (2S1 + S2)/15 + (W1 + W2)/5 + (5/6)A per k⁴, with ∫μ²k⁴/ω⁷ dk = 1/5.
+    - Per word, for S1, S2 and W, R2's constant beyond c_W(3)S is exactly minus the O(ε) term of D4's c_W(d).
+    - So E_L3's soft region is c₀S + 4/5 for P₁·P₂ and c₀S + 4/75 for q²: **run 27's two targets exactly.** Controls (transverse only; the dipole integral) miss.
+    - The recoil word A (no q² or P₁·P₂ kernel) has a gap of −1/3. Its blocks pair their poles with χ, an external input (Jentschura et al. 2005), so in R2 χ's constant would have to absorb it; not tested (NOTES 37e item 2).
+  - **Step 3b, H_L1 and H_L2** (`d10_r2_l12_soft.py`, 3b83a2b; NOTES 37c). Both are ⟨v·(H − E)v⟩ at first order in H⁽⁴⁾, with v = i[H, r] = p + δj.
+    - With a conserved full current, the longitudinal and scalar photons see the same operator as the transverse ones. Checked: e^{−ik·r}He^{ik·r} − H = k·v + O(k²) for the p⁴ term, a local potential and an orbit-orbit form (test functions), and the O(k²) part never enters (only D1 X D1 survives).
+    - So their soft region is c₀S in every block, with no constant. A longitudinal photon blind to δj would miss by c₀(H_L2)/18 (control).
+    - **R2's blocks equal D7's: 83/90 − (8/3)(ln 2 + ln Λ) for P₁·P₂ and 919/1800 − (16/15)(ln 2 + ln Λ) for q²**, with ln μ and ln K cancelling.
+  - **So D10 part 5's steps 1 to 3 are done**: the one-electron constant and all three log-carrying electron–electron blocks of E_SE^B agree in two schemes. In d dimensions part of each constant sits in O(ε) factors next to poles (SE16's −2/27; E_L3's −4/5, −4/75); in R2 it comes from the massive photon's mode integrals. Not blind: the targets were set first, from our own values. W5c should redo it.
+  - **Mistakes**, none affecting a value or a pushed file (NOTES 37f): a SymPy series failed on a logarithm (replaced by a substitution with a quadrature check); that check's first tolerance ignored an O(μ/K) boundary term; a test expected 37 checks instead of 36; a `git pull --rebase` needed `--autostash`.
+  - **Next** (NOTES 37e): the owner's decision on E₂, then the four pending rows. Step 4: the dEV rows and p₁πZδ(r₁)p₁, which pair the tail with H₁₀; steps 3a and 3b may already cover the tail, so H₁₀ at photon mass would be the new piece.
+  - Tests: `tests/test_w5_d10_r2.py`, now 10 fast tests and 4 slow ones; all 14 pass. The fast set: see the journal entry.
+  - Spend before this run: W5's runs 1 to 27, $282.93 (`runs/log.jsonl`); W5's cap is $3,000.
 
 ### W5c — Blind check of W5 `checker`
 - Status: todo

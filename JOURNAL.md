@@ -8739,3 +8739,35 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 - Tests: the test file passes in full (7 fast, 3 slow).
 - Next: the owner's E₂ decision; then step 3 against these two targets.
 - Status: in progress
+
+## 2026-12-30 09:50 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 28)
+- Did:
+  - CI's last completed run on main passed (at 198dbd2), so I went straight to the task.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Took run 27's next step: step 3 of the second way of taming the self-energy's infinities (stage D10 part 5), for two more electron–electron pieces (q² and P₁·P₂). Run 27 had worked out what each piece's low-energy part must give for the two schemes to agree.
+  - Derived those low-energy parts in the second scheme, in two scripts. Each was pushed with its check against our own stored values; no printed value is used.
+- Found:
+  - **Both pieces come out the same in both schemes**: 919/1800 − (16/15)(ln 2 + ln Λ) for q², and 83/90 − (8/3)(ln 2 + ln Λ) for P₁·P₂. The photon mass and the cutoff drop out.
+  - **The retardation part** (E_L3, where the photon's momentum is not neglected) gives exactly the extra constants run 27 predicted: 4/5 and 4/75.
+    - In the standard scheme these constants hide in small "O(ε)" factors next to the infinities.
+    - In the second scheme they come from the photon's three kinds of modes. Leaving out the non-transverse ones gives the wrong answer (a control).
+  - **The other two parts** (H_L1 and H_L2) add no extra constant, because the full electric current is conserved. A version that ignores the current's correction misses (a control).
+  - So all three electron–electron pieces with a logarithm, and the one-electron constant, now agree in two schemes. A bookkeeping slip in either scheme would have shown here; none did.
+  - One loose end, outside these two pieces: one term (the recoil term) differs by −1/3 between the schemes. It belongs to pieces that use χ, a constant taken from Jentschura et al. 2005. In the second scheme χ's value would have to absorb the gap. Not tested.
+  - New claim P-241 (derived). Internal: no printed value used. Not blind: run 27 had set the targets. Not checked by the blind checker W5c or an expert.
+  - **Mistakes**, none affecting a value or a pushed file:
+    - a SymPy series failed on a logarithm (replaced by a substitution, with a numerical check);
+    - that check's first tolerance ignored a small known boundary term;
+    - a new test expected 37 built-in checks instead of 36;
+    - a `git pull --rebase` needed `--autostash`.
+  - **Tests:**
+    - The fast set, in three parallel parts (09:29 to 09:50 UTC, before my new tests existed): 2,697 passed, 34 skipped, none failed. I did not download the arXiv sources, so the tests of cited source lines skipped.
+    - The changed file `tests/test_w5_d10_r2.py` in full: 14 passed (10 fast, 4 slow; 236 s).
+    - The tests that read the claims, the task list and the journal passed on the final text (29 passed).
+  - **Spend** before this run: W5's runs 1 to 27, $282.93. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 27: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Meanwhile: step 4, the electron–nucleus contact rows (NOTES 37e).
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

@@ -150,3 +150,79 @@ def test_step3_targets_rerun_reproduces_committed_files(tmp_path):
                    capture_output=True, env=dict(os.environ, PYTHONHASHSEED="13"))
     for f in ("d10_r2_step3_targets.json", "d10_r2_step3_targets_output.txt"):
         assert (tmp_path / f).read_text() == (W5 / f).read_text(), f
+
+
+def test_step3a_l3_soft_committed_values():
+    """d10_r2_l3_soft.json (step 3a): E_L3's soft region at photon mass gives, beyond c0 S, exactly run 27's targets
+    (4/5 for P1.P2, 4/75 for q^2). Rechecked here from the stored word coefficients: for S1, S2 and W the constant
+    beyond c_W(3) S, -c_W(3)/6 + l_W/5, is minus the d-dimensional O(eps) term of D4's c_W(d); word A has a gap."""
+    r = json.loads((W5 / "d10_r2_l3_soft.json").read_text())
+    t = json.loads((W5 / "d10_r2_step3_targets.json").read_text())
+    assert r["all_checks_pass"] and all(r["checks"].values()) and len(r["checks"]) == 36
+    assert r["blocks"]["P1.P2"]["delta_E_L3"] == t["P1P2"]["delta"] == "4/5"
+    assert r["blocks"]["q^2"]["delta_E_L3"] == t["q2"]["delta"] == "4/75"
+    assert r["H_L1_plus_H_L2_soft_required"] == {"P1.P2": "16", "q^2": "4"}
+    assert r["A_word_gap"] == "-1/3"
+    d, eps = sp.Symbol("d"), sp.Symbol("epsilon")
+    cd = {"S1": 2 * d / ((d - 1) * (d + 2)), "S2": -2 / ((d - 1) * (d + 2)), "W": 2 / (d + 2), "A": sp.Integer(3)}
+    ls = r["longitudinal_scalar_n5_word_coefficients"]
+    ct = r["transverse_word_coefficients_d3"]
+    assert r["longitudinal_scalar_n5_integral"] == "1/5"
+    for w in ("S1", "S2", "W", "A"):
+        c3 = cd[w].subs(d, 3)
+        assert sp.Rational(ct[w]) * 3 == c3
+        beyond = -c3 / 6 + sp.Rational(ls[w]) / 5
+        c1_6 = sp.diff(cd[w].subs(d, 3 - 2 * eps), eps).subs(eps, 0) / 6
+        assert sp.simplify(beyond + c1_6) == (sp.Rational(-1, 3) if w == "A" else 0), w
+    # the two k integrals by quadrature: int_0^1 k^4/omega^5 = ln(2/mu) - 4/3 and int mu^2 k^4/omega^7 = 1/5
+    m = mp.mpf("1e-7")
+    pts = [0] + [m * 10**j for j in range(0, 8)]
+    i1 = mp.quad(lambda k: k**4 / (k**2 + m**2) ** mp.mpf(2.5), pts)
+    i2 = mp.quad(lambda k: m**2 * k**4 / (k**2 + m**2) ** mp.mpf(3.5), pts)
+    assert abs(i1 - (mp.log(2 / m) - mp.mpf(4) / 3)) < 1e-10 and abs(i2 - mp.mpf(1) / 5) < 1e-10
+
+
+def test_step3a_word_functions():
+    """The longitudinal + scalar words: no word keeps X first or last; the n = 3, k^2 word is step 1's <Pk X Pk>
+    (1/3 pXp); the n = 5, k^4 words are E_L3's, with the recoil c = k^2/2 in five places of P X X P."""
+    m = load("d10_r2_l3_soft")
+    assert m.check_word_enumeration(4)
+    assert all(wd[0] != "X" and wd[-1] != "X" for (wd, nc) in m.ls_words(5))
+    assert m.ls_words(5)[(("P", "X", "X", "P"), 1)] == 5
+    op3, op5 = m.ls_operator(3), m.ls_operator(5)
+    assert op3[("pXp", 2)] == sp.Rational(1, 3)
+    assert {key: v for key, v in op5.items() if key[1] == 4} == {
+        ("A", 4): sp.Rational(5, 6), ("S1", 4): sp.Rational(2, 15), ("S2", 4): sp.Rational(1, 15),
+        ("W1", 4): sp.Rational(1, 5), ("W2", 4): sp.Rational(1, 5)}
+    assert m.contract_word(("P", "P", "X", "P", "P")) == {"S2": sp.Rational(1, 15), "S1": sp.Rational(2, 15)}
+
+
+@pytest.mark.slow
+def test_step3a_l3_soft_rerun_reproduces_committed_files(tmp_path):
+    """A rerun of d10_r2_l3_soft.py (about a minute) under another hash seed."""
+    subprocess.run([sys.executable, str(W5 / "d10_r2_l3_soft.py"), "--outdir", str(tmp_path)], check=True,
+                   capture_output=True, env=dict(os.environ, PYTHONHASHSEED="29"))
+    for f in ("d10_r2_l3_soft.json", "d10_r2_l3_soft_output.txt"):
+        assert (tmp_path / f).read_text() == (W5 / f).read_text(), f
+
+
+def test_step3b_l12_soft_rerun_and_blocks(tmp_path):
+    """d10_r2_l12_soft.py (step 3b, about 6 s) rerun under another hash seed: the soft regions of H_L1 and H_L2 are
+    c0 S (the longitudinal photon couples to the full conserved current), and with step 3a the q^2 and P1.P2 blocks
+    in R2 equal D7's; a longitudinal photon blind to dj would miss by c0(H_L2)/18."""
+    subprocess.run([sys.executable, str(W5 / "d10_r2_l12_soft.py"), "--outdir", str(tmp_path)], check=True,
+                   capture_output=True, env=dict(os.environ, PYTHONHASHSEED="31"))
+    for f in ("d10_r2_l12_soft.json", "d10_r2_l12_soft_output.txt"):
+        assert (tmp_path / f).read_text() == (W5 / f).read_text(), f
+    r = json.loads((W5 / "d10_r2_l12_soft.json").read_text())
+    assert r["all_checks_pass"] and all(r["checks"].values()) and len(r["checks"]) == 15
+    assert r["words_k2_surviving"] == ["D1 X D1"]
+    assert all(v["D1_equals_k.v"] for v in r["bch"].values())
+    lnL = sp.Symbol("ln_Lambda")
+    for blk, c, lg in (("P1.P2", sp.Rational(83, 90), sp.Rational(8, 3)), ("q^2", sp.Rational(919, 1800),
+                                                                         sp.Rational(16, 15))):
+        b = r["blocks"][blk]
+        R2 = sp.sympify(b["R2_block"], locals={"ln_Lambda": lnL})
+        assert sp.simplify(R2 - (c - lg * (sp.log(2) + lnL))) == 0
+        assert b["R2_block"] == b["D7_block"]
+        assert sp.Rational(b["control_no_LS_for_H_L2_R2_minus_D7"]) == sp.Rational(b["c0_H_L2"]) / 18
