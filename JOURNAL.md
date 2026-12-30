@@ -8817,3 +8817,35 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Meanwhile, little is left that would change W5's result. The same order-12 step for 2³P would cut its uncertainty by about 7 % (low priority). D10's last three blocks and the off-shell vertex check are method checks (NOTES 38h).
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-30 11:00 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 30)
+- Did:
+  - CI's last run on main was cancelled (at bd56c0c), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Took the last quick item from run 29's list: a sharper value of Q₅₇ for the 2³P state, the step run 29 took for 2³S. Q₅₇ is a regularized average of 1/r⁴, where r is an electron's distance from the nucleus. It was the third-largest source of numerical uncertainty in 2³P's total of the four radiative terms, which is W5's preregistered result for that state.
+  - The new rule raises the integration order from 10 to 12 and keeps the rest of the earlier task H5's method unchanged. I pushed it before computing anything. I pushed a second rule, which redoes the totals with the new value, before that value existed.
+  - Switched W5's per-term table to the new 2³P values. The old ones stay on record beside them.
+- Found:
+  - **Q₅₇(2³P) = 24.525 750 94, uncertainty 0.000 016.** That is 3.5 times sharper than before (0.000 057). It agrees with the earlier value.
+  - Going from order 10 to 12 moves the value by about 0.000 002 at every basis size, a twentieth of the step before, as for 2³S. What is left of the uncertainty comes from the basis size.
+  - It also agrees with the paper's Table 4 (24.525 751). That comparison is exploratory: H5 had made it before.
+  - **2³P's total of the four terms is now −462.526 623 + B·h₂** (units α⁷m; h₂ is E₂'s coefficient, still a symbol). Its uncertainty fell from 0.0072 to 0.0067, or from 0.98 to 0.91 kHz. The value moved by +0.004 kHz.
+  - So once the owner's E₂ choice lets this row be compared, the test will be about 6 % stricter.
+  - The table's counts did not change: 13 agree, 2 in between, 8 more than 3U apart (each with an earlier explanation), 4 waiting for E₂.
+  - **Nothing quick is left** that would sharpen the two preregistered rows. Their remaining uncertainty is in two kinds of second-order sums, and each needs a better method before bigger bases help.
+  - New claim P-244 (derived). Not blind: I knew the earlier rows and Table 4. Not checked by the blind checker W5c or an expert.
+  - **Mistakes**, none affecting a value or a pushed file:
+    - A new test expected the second rule's script to return an error code when its input has no value. It stops with a Python error instead (two earlier scripts share that code). Either way it writes nothing, which is what matters; the test now checks that.
+    - A `git pull --rebase` needed `--autostash`.
+  - The largest solve used 9.2 GB of the runner's 15 GB at one point. I paused my test processes for two minutes, until it settled at 7 GB.
+  - **Tests:**
+    - The fast set, in three parallel parts on the run's starting commit (10:28 to 10:58 UTC, in a separate copy of the repository, so my later edits could not race it): 2,711 passed, 34 skipped, none failed. I did not download the arXiv sources, so the tests of cited source lines skipped.
+    - The new and changed files in full: `tests/test_w5_qp2.py` and `tests/test_w5_table.py`, 22 passed (16 s).
+    - The tests that read the claims, the task list and the journal passed on the final text.
+  - **Spend** before this run: W5's runs 1 to 29, $298.86, about $10 a run. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 29: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Until then, what is left in W5 are method checks that change no verdict (NOTES 39h).
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress
