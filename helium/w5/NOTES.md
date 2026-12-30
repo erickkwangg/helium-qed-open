@@ -2688,3 +2688,94 @@ All 4 pass. No test rewrites a committed file.
    - Whether the massive photon's longitudinal and scalar modes enter E_M's soft region, as they did in E_L3's (37b).
 3. **χ at photon mass from its own amplitude** (the one-loop low-energy scattering off a Coulomb field). It would test χ_R2 = −(2/3) ln(μ/m) − 1/6, and with it word A's gap.
 4. As before: the off-shell vertex check (40d item 2); the A² vertex of E₂ once the owner has decided; sharper 2³P inputs after a method step (39h item 2).
+
+## 42. Run 33 (2026-12-30, GitHub Actions run 52746296241; Claude Opus 5.5, max effort)
+
+### 42a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 7e98b92 | Rule D10 part 5, step 5b part 1 (`d10_r2_em_cutoff.py`): E_M in d = 3 with a photon-momentum cutoff K, beside step 5a's U; pushed before any output |
+| 372dc58 | Four bugs in that script's checks fixed after its first run (42e); no formula behind a value changed |
+| 9b755c9 | Step 5b part 1 applied once: `d10_r2_em_cutoff.json` and `_output.txt` |
+| 42658b3 | Tests, `tests/test_w5_d10_em.py`; rule step 5b part 2a (`d10_r2_em_soft_transverse.py`), pushed before any output |
+| 82db986 | Step 5b part 2a applied once: `d10_r2_em_soft_transverse.json` and `_output.txt`; its test |
+| (next) | This record, claim P-247, the task entry, the journal entry |
+
+Exact (SymPy), with numerical checks by quadrature. Internal: no printed value is read. E₂ was not touched; the owner's decision (21g) is still pending.
+
+Why this step: 41f item 1 waits for the owner; item 2 is step 5b, E_M at photon mass beside U = (4/3) ln(μ/q) + 7/9 (πα³q). Of 41f's three questions, this run settles the second (H_M1) and narrows the first (which soft region E_M brings) to one constant. The third (the longitudinal and scalar modes) is left, with its target.
+
+### 42b. Step 5b part 1: E_M with a photon-momentum cutoff (`d10_r2_em_cutoff_output.txt`, 7 s)
+
+- **The scheme.** In R2 the NR theory's photons are massless and transverse (Coulomb gauge, as in D5), with momenta below K. The photon mass enters only the high-energy rows and the soft regions subtracted from them. Powers of K are dropped, as in every block of R2.
+- **H_M1 is the same in R2** (41f's second question).
+  - The radiative k₃ integral with |k₃| < K, by partial fractions: a K-linear term 1/(π²(k₁ + k₂)), no ln K, and a K⁰ term equal to D5's limit Btil/(2π²) exactly. The missing ln K is the cutoff form of D5's B_d = 0. Control: one bracket term dropped gives a ln K.
+  - The k integral: the angle-averaged d = 3 integrand is −1/k² + O(k⁻⁴), with no k⁻³ term (k³ × remainder = 4.7 × 10⁻³, 4.7 × 10⁻⁴ and 4.7 × 10⁻⁵ at k = 10², 10³ and 10⁴; an estimate). So the cutoff adds only a power of K to D5's J.
+  - So H_M1 in R2 is h₁ = −1/3 + (4/3) ln 2.
+- **H_M2 with the cutoff is exactly (4/3) ln(K/q), with no constant.**
+  - The radiative k₂ integral: (1/(2π²))[K − k₁ ln((K + k₁)/k₁)]. The K-linear term is dropped. Its k₁ integral also diverges where the exchanged photon is soft, as a mass-renormalization term would.
+  - The k₁ integral at d = 3, with s as an analytic regulator through D4's G(a, b): I(s) = q^(1+s) × (−tan(πs/2)/(2πs(s² − 4))). So I(0) = q/16. I(s) is even in s, so the k₁ ln k₁ term gives no constant. The reason is that the integral is unchanged under k₁ → q²/k₁. Both are checked by direct quadrature, at s = 0 to 10⁻¹⁸ and, in the tests, at s = ±0.3.
+  - The ln K coefficient, 4/3, is twice D5's pole (2/3), the rule of the other rows (1/(2ε) ↔ ln K). The ln q coefficient is −4/3, not d dimensions' −8/3. In d dimensions the k₁ loop's own q^(−2ε) multiplies the pole.
+- **E_M with the cutoff = (4/3) ln(K/q) − 1/3 + (4/3) ln 2.**
+- **Beside U.** R = U − E_M^cut = −(4/3) ln(K/μ) − (4/3) ln 2 + 10/9, with no ln q, ln Λ, ln α, h₂ or χ₀.
+  - So R is a function of K/μ alone, the form of a soft region. This is not automatic: U's ln q coefficient (from step 5a's words, tails and D7's E_M) must equal the cutoff E_M's. Controls: without H_M2's k₁ ln k₁ term, or with d dimensions' −8/3, ln q is left.
+  - **R = −4S exactly**, with step 1's S = (1/3)[ln(2K/μ) − 5/6]. Both its rational part and its ln 2 part match.
+- **What R = −4S means.** In step 5a the soft region of πq contained only the words: H_L1 + H_L2 have no πq part (c₀ = 0). The hard (∇V)² row does not know whether V comes from the nucleus or from the other electron. So its soft region should be −2 times Z²/r₁⁴'s, H_L's part included, and that adds −2 × (−2S) = 4S. With that soft region, R2's πq block equals D7's exactly. The tests check this by a second route from committed JSON only.
+  - In the atom, the electron–electron part of that 4S must come from E_M's ultraviolet region, where the radiative photon is hard compared with the exchange. For the nucleus it comes from H_L1 + H_L2. This is a reading; part 2a below derives the transverse half of it.
+- **What this tests.** D7's πq constant against an independent assembly at d = 3: E_M's cutoff constant (h₁ + 0); step 5a's U, which holds D7's E_M (1/9 + (4/3) ln 2), H_L2's O(ε) term (2/3) and E_L3's (−1/15); and S's −5/6. A slip in any of them would leave δ ≠ 0.
+  - What it does not test: the soft region of E_M, which part 2a takes up; χ, which drops out of πq once fixed by Z²/r₁⁴ (41b); and h₂.
+- **D5's dropped terms** (item 7 of the rule). The terms of H_M2 that D5 dropped as scaleless are pure powers in d = 3 with a cutoff, except one: the first-order term of the two orderings with the seagull in the middle (word A S X B, coefficient −4/(k₁k₂²)). With d³k₂/(2k₂) it gives a logarithm if the word has a k₂-independent part. A reading, not checked in code: these orderings have no mixed denominator, and the seagull with the exchanged photon is the coupling of the radiative photon to the Breit current correction. That is H_L2's δj, whose tail R2 already carries through E_L. So they are not added to E_M. If this reading is wrong, E_M in R2 gains a logarithm times that word's πq part.
+- 17 built-in checks pass (after the fixes of 42e). The output is identical under two hash seeds.
+
+### 42c. Step 5b part 2a: the transverse half of E_M's soft region (`d10_r2_em_soft_transverse_output.txt`, 2 s)
+
+- **Method.** D5's H_M2 kernel has no k₂ in its numerator (D5's B3). With the radiative photon massive, transverse modes only, the k₂ integral becomes ∫d³k₂/(ω₂(k₁ + ω₂)). It is expanded in k₁/ω₂ (the soft region: q ≪ μ), each order integrated exactly to K:
+  - k₁⁰ gives K − πμ/2, a power;
+  - k₁¹ gives −(ln(2K/μ) − 1), the logarithm;
+  - k₁² gives π/(4μ), which is O(q²/μ).
+  - With I(0) = 1/16 from part 1, **H_M2's transverse soft part is (4/3)[ln(2K/μ) − 1]**.
+- **H_M1 brings nothing.** At large ω₃ the bracket is 2/((k₁ + k₂)ω₃) + 0/ω₃² − 2k₁k₂/((k₁ + k₂)ω₃³), so there is no logarithm, only a power of K and O(q/μ).
+- **So T_M = 4 × (1/3)[ln(2K/μ) − 1]**, four times step 1's transverse part, with no ln q.
+- **The target for the longitudinal and scalar modes.** For the soft region to be 4S, they must give **L_M = 2/9 = 4 × 1/18**. That is four times step 1's longitudinal and scalar constant, which is what step 3b found for every dipole-level source (37c).
+- Control: the massless k₁ ln k₁ term kept in the soft expansion leaves ln q.
+- 13 built-in checks pass on the first run. The output is identical under two hash seeds.
+- **Limits.** The massive photon is put only into the radiative photon's resolvent and normalization; D5's word algebra (R(K) = −1/K + X/K²) is kept. Not derived here: whether the massive photon changes anything else in that algebra.
+
+### 42d. What this settles
+
+- 41f's second question: H_M1 is the same in R2.
+- 41f's first question, narrowed: the soft region E_M brings has no ln q. It must be exactly 4S, and its transverse half is 4 × step 1's transverse part (derived).
+- Left: the longitudinal and scalar modes must give 2/9. A reading, not checked in code: step 3b's argument applies if the longitudinal photon's current is conserved with the full H, including the exchanged transverse field (v₂ = p₂ − eA_exch(r₂), so e^{−ik·r₂}He^{ik·r₂} = H + k·v₂ + k²/2). That argument gives (1/6) of the transverse logarithm's coefficient, which is 2/9 here. The next step must show in code that E_M's ultraviolet region is the A_exch part of ⟨v·(H − E)v⟩, and then apply step 3b's word argument.
+- No value changes, and no verdict of the per-term table changes. The four rows that wait for E₂ still wait.
+- Not blind: I knew U, step 1's S and steps 3a and 3b. While planning, I worked out in my reasoning that the soft region would need 4S with a 2/9 from the longitudinal and scalar modes. The scripts, pushed before their output, are the record.
+
+### 42e. Mistakes and corrections in run 33
+
+None changed a value or a formula behind one. The first run of step 5b part 1 (7e98b92) had six failed checks, from four bugs in the checks:
+- the large-K series of H_M1's k₃ integral: SymPy merged ln K into the K⁰ term. Now each partial fraction is expanded by hand;
+- the rule's text gave the k integrand's large-k form as −2/k². D5's J subtracts 1/k², so it is −1/k²;
+- G(a, b) was called with the Python int 3, which made d/2 a float. Now it is sp.Integer(3);
+- the quadrature check used a closed form that lost its digits at large k. Now the angular integral is done numerically.
+
+The values in the committed output (E_M^cut, R, δ = 0) are those the first run printed. The fixes were pushed (372dc58) before the output was committed. Part 2a's script passed all its checks on its first run.
+
+### 42f. Status of the claims
+
+New claim P-247 (step 5b parts 1 and 2a), at `derived`. Not checked by W5c or an expert. P-246 stands as written; its "If H_M1 is the same in both schemes" now holds (42b).
+
+Tests: `tests/test_w5_d10_em.py`, 5 fast tests (12 s):
+- part 1's committed values and checks;
+- I(s) against direct quadrature at s = ±0.3, and its evenness;
+- the πq block closed by a second route from committed JSON, with a control that misses by 4S;
+- part 1's rerun reproducing both files;
+- part 2a's committed values and a rerun reproducing both files.
+
+All 5 pass. No test rewrites a committed file.
+
+### 42g. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **Step 5b part 2b: the longitudinal and scalar modes of E_M's soft region**, to be set beside L_M = 2/9. First show in code that E_M's ultraviolet region (the radiative photon hard compared with the exchange) is the exchanged field's part of ⟨v·(H − E)v⟩. Then apply step 1's current-conservation kernel with the full H, as step 3b did.
+3. The reading on D5's seagull-in-the-middle orderings (42b): show that their k₂ ≫ k₁ part is H_L2's δj term, already in E_L's tail.
+4. As before: χ at photon mass from its own amplitude (41f item 3); the off-shell vertex check; the A² vertex of E₂ once the owner has decided; sharper 2³P inputs after a method step.
