@@ -1,0 +1,20 @@
+{
+ "rows": [
+  {
+   "row": "H_M1 constant, exact",
+   "line": "1132",
+   "ours": "-1/3 + 4*log(2)/3",
+   "printed": "-1/3 + 4*log(2)/3",
+   "equal": true
+  },
+  {
+   "row": "H_M finite constant (exact H_M1 + H_M2)",
+   "line": "1204",
+   "ours": "1/9 + 4*log(2)/3",
+   "printed": "1/9 + 4*log(2)/3",
+   "equal": true
+  }
+ ],
+ "n_equal": 2,
+ "n_rows": 2
+}

@@ -1,0 +1,6 @@
+W5 stage D5 part 1b compared with PYP21r (compare_d5b.py)
+derivation's own checks all pass: True
+[equal] H_M1 constant, exact (line 1132): ours -1/3 + 4*log(2)/3; printed -1/3 + 4*log(2)/3
+[equal] H_M finite constant (exact H_M1 + H_M2) (line 1204): ours 1/9 + 4*log(2)/3; printed 1/9 + 4*log(2)/3
+2 of 2 rows equal
+source-line check: 2 of 2 fragments on their lines
