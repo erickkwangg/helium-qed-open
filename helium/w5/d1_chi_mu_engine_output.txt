@@ -1,0 +1,33 @@
+W5 stage D1 part 2, step 3a: the engine at photon mass, checked on the vertex and the self-energy (NOTES 45b, 47g)
+Units: alpha/pi; D = 4 - 2 eps for the ultraviolet poles only; photon mass mu, mu -> 0 with O(mu) dropped; ln_mu = ln(mu/m), m = 1; (4 pi)^eps Gamma(1 + eps) pulled out; Q = q^2 (Lorentz)
+
+  F1_Q^0: ours ln_mu + 1 + 1/(4*epsilon)   committed ln_mu + 1 + 1/(4*epsilon)   equal: True
+  F2_Q^0: ours 1/2   committed 1/2   equal: True
+  F1_Q^1: ours -ln_mu/3 - 1/8   committed -ln_mu/3 - 1/8   equal: True
+  F2_Q^1: ours 1/12   committed 1/12   equal: True
+  F1_Q^2: ours -ln_mu/20 - 11/240   committed -ln_mu/20 - 11/240   equal: True
+  F2_Q^2: ours 1/60   committed 1/60   equal: True
+  F1(0)_unren_vs_d10_r2_hydrogen: ours ln_mu + 1 + 1/(4*epsilon)   committed ln_mu + 1 + 1/(4*epsilon)   equal: True
+  F1'(0)_vs_d10_r2_hydrogen: ours -ln_mu/3 - 1/8   committed -ln_mu/3 - 1/8   equal: True
+  F2(0)_vs_d10_r2_hydrogen: ours 1/2   committed 1/2   equal: True
+  vertex: negative powers of mu left: {'F1_Q^0': {}, 'F2_Q^0': {}, 'F1_Q^1': {}, 'F2_Q^1': {}, 'F1_Q^2': {}, 'F2_Q^2': {}}
+  self-energy: dm = 1 + 3/(4*epsilon) (step 2, d dimensions: 1 + 3/(4*epsilon)); dZ = -ln_mu - 1 - 1/(4*epsilon) (d10_r2: -ln_mu - 1 - 1/(4*epsilon))
+    A_w^0: mu^0 -1/2 - 1/(4*epsilon); negative powers {}
+    A_w^1: mu^0 ln_mu/2 + 3/4; negative powers {}
+    A_w^2: mu^0 -3*ln_mu/4 - 7/8; negative powers {'-1': '-pi/16'}
+    A_w^3: mu^0 ln_mu + 25/24; negative powers {'-1': '7*pi/64', '-2': '-1/24'}
+    B_w^0: mu^0 3/2 + 1/epsilon; negative powers {}
+    B_w^1: mu^0 -ln_mu - 1; negative powers {}
+    B_w^2: mu^0 ln_mu + 3/4; negative powers {'-1': 'pi/8'}
+    B_w^3: mu^0 -ln_mu - 2/3; negative powers {'-1': '-5*pi/32', '-2': '1/12'}
+  J_mu(a, b) at D = 3.7, mu = 1/500: (1,1) 5.82e-16, (1,2) 2.5e-16, (1,3) 3.31e-18, (1,4) 2.04e-20, (1,5) 1.02e-22, (1,7) 2.0e-27, (2,1) 6.01e-19, (2,3) 2.01e-23, (3,2) 1.44e-26
+  J_mu pole structure: 43 tables checked, failures []
+  negative controls: {'odd_c_soft_terms_wrong_sign_check_1': False, "hard_region_alone_F1'(0)": '-1/8 - 1/(6*epsilon)'}
+
+  check 1_J_mu_regions_vs_quadrature: True
+  check 3_vertex_c3_zero_no_1/Q_no_negative_powers_of_mu: True
+  check 4_F1_F2_equal_committed_photon_mass_values: True
+  check 5_self_energy_dm_and_Ward_dZ: True
+  check 2_J_mu_poles_cancel_except_the_UV_pole: True
+  check 6_negative_controls_fail: True
+All checks pass: True
