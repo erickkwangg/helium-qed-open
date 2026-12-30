@@ -1,0 +1,408 @@
+{
+ "compared": 48,
+ "equal": 48,
+ "rows": [
+  {
+   "key": "E0 E4",
+   "part": "constant",
+   "ours": "-20/9",
+   "printed": "-20/9",
+   "lines": "298,316",
+   "verdict": "equal"
+  },
+  {
+   "key": "E0 E4",
+   "part": "LP",
+   "ours": "-8/3",
+   "printed": "-8/3",
+   "lines": "298,316",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q1",
+   "part": "constant",
+   "ours": "491*E0*Z/1800 + 5*Q7*Z/18 - 1289*Z**3*log(2)/360 - 5*pi**2*Z**3/36 + 3641*Z**3/3600 + 8*Z**3*log(2)**2/3 + 5*Z**3*zeta(3)/4",
+   "printed": "491*E0*Z/1800 + 5*Q7*Z/18 - 1289*Z**3*log(2)/360 - 5*pi**2*Z**3/36 + 3641*Z**3/3600 + 8*Z**3*log(2)**2/3 + 5*Z**3*zeta(3)/4",
+   "lines": "298,299,316,317,326",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q1",
+   "part": "LP",
+   "ours": "-E0*Z/15 + Q7*Z/3 + 53*Z**3/120 + 5*Z**3*log(2)/3",
+   "printed": "-E0*Z/15 + Q7*Z/3 + 53*Z**3/120 + 5*Z**3*log(2)/3",
+   "lines": "298,299,316,317,326",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q1",
+   "part": "LP^2",
+   "ours": "-Z**3/2",
+   "printed": "-Z**3/2",
+   "lines": "298,299,316,317,326",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q3",
+   "part": "constant",
+   "ours": "-509*Z**2/1800 - 491*Z/1800",
+   "printed": "-509*Z**2/1800 - 491*Z/1800",
+   "lines": "301,317",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q3",
+   "part": "LP",
+   "ours": "-11*Z**2/15 + Z/15",
+   "printed": "-11*Z**2/15 + Z/15",
+   "lines": "301,317",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q4",
+   "part": "constant",
+   "ours": "509*Z/3600",
+   "printed": "509*Z/3600",
+   "lines": "302,318",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q4",
+   "part": "LP",
+   "ours": "11*Z/30",
+   "printed": "11*Z/30",
+   "lines": "302,318",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q6T",
+   "part": "constant",
+   "ours": "-1039/1350",
+   "printed": "-1039/1350",
+   "lines": "302,318",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q6T",
+   "part": "LP",
+   "ours": "-49/45",
+   "printed": "-49/45",
+   "lines": "302,318",
+   "verdict": "equal"
+  },
+  {
+   "key": "E4 Q7",
+   "part": "constant",
+   "ours": "10/9",
+   "printed": "10/9",
+   "lines": "303,319",
+   "verdict": "equal"
+  },
+  {
+   "key": "E4 Q7",
+   "part": "LP",
+   "ours": "4/3",
+   "printed": "4/3",
+   "lines": "303,319",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q10",
+   "part": "constant",
+   "ours": "(contains h2; not compared)",
+   "printed": "(not compared)",
+   "lines": "304,319",
+   "verdict": "not compared",
+   "why": "contains E_2 (our -h2): its comparison waits for the owner (NOTES 21g)"
+  },
+  {
+   "key": "Q10",
+   "part": "LP",
+   "ours": "2",
+   "printed": "2",
+   "lines": "304,319",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q11",
+   "part": "constant",
+   "ours": "10*E0*Z**2/9",
+   "printed": "10*E0*Z**2/9",
+   "lines": "305,320",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q11",
+   "part": "LP",
+   "ours": "4*E0*Z**2/3",
+   "printed": "4*E0*Z**2/3",
+   "lines": "305,320",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q12",
+   "part": "constant",
+   "ours": "20*E0*Z**2/9",
+   "printed": "20*E0*Z**2/9",
+   "lines": "306,320",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q12",
+   "part": "LP",
+   "ours": "8*E0*Z**2/3",
+   "printed": "8*E0*Z**2/3",
+   "lines": "306,320",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q13",
+   "part": "constant",
+   "ours": "-20*E0*Z/9",
+   "printed": "-20*E0*Z/9",
+   "lines": "306,320",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q13",
+   "part": "LP",
+   "ours": "-8*E0*Z/3",
+   "printed": "-8*E0*Z/3",
+   "lines": "306,320",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q14",
+   "part": "constant",
+   "ours": "-20*Z**2/9",
+   "printed": "-20*Z**2/9",
+   "lines": "307,320",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q14",
+   "part": "LP",
+   "ours": "-8*Z**2/3",
+   "printed": "-8*Z**2/3",
+   "lines": "307,320",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q15",
+   "part": "constant",
+   "ours": "20*Z**3/9",
+   "printed": "20*Z**3/9",
+   "lines": "308,322",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q15",
+   "part": "LP",
+   "ours": "8*Z**3/3",
+   "printed": "8*Z**3/3",
+   "lines": "308,322",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q16",
+   "part": "constant",
+   "ours": "-10*Z**2/9",
+   "printed": "-10*Z**2/9",
+   "lines": "308,322",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q16",
+   "part": "LP",
+   "ours": "-4*Z**2/3",
+   "printed": "-4*Z**2/3",
+   "lines": "308,322",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q17",
+   "part": "constant",
+   "ours": "10*Z/9",
+   "printed": "10*Z/9",
+   "lines": "308,322",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q17",
+   "part": "LP",
+   "ours": "4*Z/3",
+   "printed": "4*Z/3",
+   "lines": "308,322",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q18",
+   "part": "constant",
+   "ours": "-1271*Z/360",
+   "printed": "-1271*Z/360",
+   "lines": "309,323",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q18",
+   "part": "LP",
+   "ours": "-8*Z/3",
+   "printed": "-8*Z/3",
+   "lines": "309,323",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q21",
+   "part": "constant",
+   "ours": "5*Z**2/9",
+   "printed": "5*Z**2/9",
+   "lines": "311,323",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q21",
+   "part": "LP",
+   "ours": "2*Z**2/3",
+   "printed": "2*Z**2/3",
+   "lines": "311,323",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q22",
+   "part": "constant",
+   "ours": "5*Z**2/9",
+   "printed": "5*Z**2/9",
+   "lines": "311,323",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q22",
+   "part": "LP",
+   "ours": "2*Z**2/3",
+   "printed": "2*Z**2/3",
+   "lines": "311,323",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q24",
+   "part": "constant",
+   "ours": "10*Z/9",
+   "printed": "10*Z/9",
+   "lines": "312,323",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q24",
+   "part": "LP",
+   "ours": "4*Z/3",
+   "printed": "4*Z/3",
+   "lines": "312,323",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q25",
+   "part": "constant",
+   "ours": "1/60",
+   "printed": "1/60",
+   "lines": "312",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q28",
+   "part": "constant",
+   "ours": "-5*Z/9",
+   "printed": "-5*Z/9",
+   "lines": "312,323",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q28",
+   "part": "LP",
+   "ours": "-2*Z/3",
+   "printed": "-2*Z/3",
+   "lines": "312,323",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q51",
+   "part": "constant",
+   "ours": "779*Z/3600",
+   "printed": "779*Z/3600",
+   "lines": "313,325",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q51",
+   "part": "LP",
+   "ours": "11*Z/30",
+   "printed": "11*Z/30",
+   "lines": "313,325",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q53",
+   "part": "constant",
+   "ours": "10*E0**2*Z/9",
+   "printed": "10*E0**2*Z/9",
+   "lines": "313,325",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q53",
+   "part": "LP",
+   "ours": "4*E0**2*Z/3",
+   "printed": "4*E0**2*Z/3",
+   "lines": "313,325",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q54",
+   "part": "constant",
+   "ours": "-4/3",
+   "printed": "-4/3",
+   "lines": "313",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q57",
+   "part": "constant",
+   "ours": "163*Z**2/120",
+   "printed": "163*Z**2/120",
+   "lines": "315,325",
+   "verdict": "equal"
+  },
+  {
+   "key": "Q57",
+   "part": "LP",
+   "ours": "Z**2",
+   "printed": "Z**2",
+   "lines": "315,325",
+   "verdict": "equal"
+  },
+  {
+   "key": "S_HR",
+   "part": "constant",
+   "ours": "5/9",
+   "printed": "5/9",
+   "lines": "333",
+   "verdict": "equal"
+  },
+  {
+   "key": "S_HR",
+   "part": "LP",
+   "ours": "2/3",
+   "printed": "2/3",
+   "lines": "333",
+   "verdict": "equal"
+  }
+ ],
+ "same_operator_set": true,
+ "transcription_equals_C0": {
+  "SE_FIRST": true,
+  "SE_SEC S_HR coefficient": true
+ },
+ "source_check": {
+  "missing": [],
+  "n_fragments": 40
+ }
+}

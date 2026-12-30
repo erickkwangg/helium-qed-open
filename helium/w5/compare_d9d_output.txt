@@ -1,0 +1,60 @@
+W5 stage D9 part 4 (d9_se_qbasis.json, pushed in a1aab40) against PYP21's E_SE (hea7lamb_v2.tex lines 297-334)
+Our form 'paper basis' (Q64 by PYP21's identity (ident), lines 262-266) at lambda -> 1 (PYP21r line 1787).
+Our derivation's own checks: all pass = True
+Hand transcription identical to C0's (SE_FIRST, lines 297-326): True; S_HR coefficient (SE_SEC): True
+
+Same operator set on both sides: True
+
+key     part      ours                                                       printed                                                    lines          verdict
+E0 E4   constant  -20/9                                                      -20/9                                                      298,316        equal
+E0 E4   LP        -8/3                                                       -8/3                                                       298,316        equal
+Q1      constant  491*E0*Z/1800 + 5*Q7*Z/18 - 1289*Z**3*log(2)/360 - 5*pi**2*Z**3/36 + 3641*Z**3/3600 + 8*Z**3*log(2)**2/3 + 5*Z**3*zeta(3)/4 491*E0*Z/1800 + 5*Q7*Z/18 - 1289*Z**3*log(2)/360 - 5*pi**2*Z**3/36 + 3641*Z**3/3600 + 8*Z**3*log(2)**2/3 + 5*Z**3*zeta(3)/4 298,299,316,317,326 equal
+Q1      LP        -E0*Z/15 + Q7*Z/3 + 53*Z**3/120 + 5*Z**3*log(2)/3          -E0*Z/15 + Q7*Z/3 + 53*Z**3/120 + 5*Z**3*log(2)/3          298,299,316,317,326 equal
+Q1      LP^2      -Z**3/2                                                    -Z**3/2                                                    298,299,316,317,326 equal
+Q3      constant  -509*Z**2/1800 - 491*Z/1800                                -509*Z**2/1800 - 491*Z/1800                                301,317        equal
+Q3      LP        -11*Z**2/15 + Z/15                                         -11*Z**2/15 + Z/15                                         301,317        equal
+Q4      constant  509*Z/3600                                                 509*Z/3600                                                 302,318        equal
+Q4      LP        11*Z/30                                                    11*Z/30                                                    302,318        equal
+Q6T     constant  -1039/1350                                                 -1039/1350                                                 302,318        equal
+Q6T     LP        -49/45                                                     -49/45                                                     302,318        equal
+E4 Q7   constant  10/9                                                       10/9                                                       303,319        equal
+E4 Q7   LP        4/3                                                        4/3                                                        303,319        equal
+Q10     constant  (contains h2; not shown here)                              (not compared)                                             304,319        not compared (contains E_2 (our -h2): its comparison waits for the owner (NOTES 21g))
+Q10     LP        2                                                          2                                                          304,319        equal
+Q11     constant  10*E0*Z**2/9                                               10*E0*Z**2/9                                               305,320        equal
+Q11     LP        4*E0*Z**2/3                                                4*E0*Z**2/3                                                305,320        equal
+Q12     constant  20*E0*Z**2/9                                               20*E0*Z**2/9                                               306,320        equal
+Q12     LP        8*E0*Z**2/3                                                8*E0*Z**2/3                                                306,320        equal
+Q13     constant  -20*E0*Z/9                                                 -20*E0*Z/9                                                 306,320        equal
+Q13     LP        -8*E0*Z/3                                                  -8*E0*Z/3                                                  306,320        equal
+Q14     constant  -20*Z**2/9                                                 -20*Z**2/9                                                 307,320        equal
+Q14     LP        -8*Z**2/3                                                  -8*Z**2/3                                                  307,320        equal
+Q15     constant  20*Z**3/9                                                  20*Z**3/9                                                  308,322        equal
+Q15     LP        8*Z**3/3                                                   8*Z**3/3                                                   308,322        equal
+Q16     constant  -10*Z**2/9                                                 -10*Z**2/9                                                 308,322        equal
+Q16     LP        -4*Z**2/3                                                  -4*Z**2/3                                                  308,322        equal
+Q17     constant  10*Z/9                                                     10*Z/9                                                     308,322        equal
+Q17     LP        4*Z/3                                                      4*Z/3                                                      308,322        equal
+Q18     constant  -1271*Z/360                                                -1271*Z/360                                                309,323        equal
+Q18     LP        -8*Z/3                                                     -8*Z/3                                                     309,323        equal
+Q21     constant  5*Z**2/9                                                   5*Z**2/9                                                   311,323        equal
+Q21     LP        2*Z**2/3                                                   2*Z**2/3                                                   311,323        equal
+Q22     constant  5*Z**2/9                                                   5*Z**2/9                                                   311,323        equal
+Q22     LP        2*Z**2/3                                                   2*Z**2/3                                                   311,323        equal
+Q24     constant  10*Z/9                                                     10*Z/9                                                     312,323        equal
+Q24     LP        4*Z/3                                                      4*Z/3                                                      312,323        equal
+Q25     constant  1/60                                                       1/60                                                       312            equal
+Q28     constant  -5*Z/9                                                     -5*Z/9                                                     312,323        equal
+Q28     LP        -2*Z/3                                                     -2*Z/3                                                     312,323        equal
+Q51     constant  779*Z/3600                                                 779*Z/3600                                                 313,325        equal
+Q51     LP        11*Z/30                                                    11*Z/30                                                    313,325        equal
+Q53     constant  10*E0**2*Z/9                                               10*E0**2*Z/9                                               313,325        equal
+Q53     LP        4*E0**2*Z/3                                                4*E0**2*Z/3                                                313,325        equal
+Q54     constant  -4/3                                                       -4/3                                                       313            equal
+Q57     constant  163*Z**2/120                                               163*Z**2/120                                               315,325        equal
+Q57     LP        Z**2                                                       Z**2                                                       315,325        equal
+S_HR    constant  5/9                                                        5/9                                                        333            equal
+S_HR    LP        2/3                                                        2/3                                                        333            equal
+
+Compared rows: 48; equal: 48; different: 0; not compared: 1 (Q10's constant, which contains E_2)
+Cited fragments on their lines: 40 of 40
