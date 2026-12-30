@@ -1,0 +1,113 @@
+{
+ "stage": "D5 part 1",
+ "conventions": "m = 1, e^2 = 4 pi alpha, d = 3 - 2 eps, (4 pi)^eps Gamma(1 + eps) pulled out per loop (PYP21r line 341); kernels H(q) with <H> = int d^dq/(2pi)^d H(q) <e^{iq.r}>",
+ "A1_phases": {
+  "printed": [
+   true,
+   true,
+   false
+  ],
+  "printed_third_leftover": "-2*k3*r2",
+  "third_with_reading": true
+ },
+ "H_M1": {
+  "J_spheroidal": "13.7403440905364460548962258",
+  "J_spherical": "13.7403440905364460548962258",
+  "h1": "0.5908629074132604125563095",
+  "route_difference_J": "1.58e-30",
+  "pslq_relation": [
+   3,
+   1,
+   -4,
+   0,
+   0,
+   0
+  ],
+  "pslq_identification": "-1/3 + 4*ln2/3",
+  "label": "estimate (quadrature); PSLQ identification, not a proof",
+  "h1_identified_exact": "-1/3 + 4*log(2)/3"
+ },
+ "H_M2": {
+  "exact_in_d_over_alpha3_q^(2d-5)": "128*pi**(5 - d)*(2**(2*d + 1)*gamma(3/2 - d/2)*gamma(7/2 - d/2)*gamma(3*d/2 - 9/2)*gamma(3*d/2 - 5/2) + 4**d*gamma(3/2 - d/2)*gamma(5/2 - d/2)*gamma(3*d/2 - 7/2)*gamma(3*d/2 - 5/2) + 4**d*gamma(5/2 - d/2)*gamma(7/2 - d/2)*gamma(3*d/2 - 9/2)*gamma(3*d/2 - 7/2))/(2**(4*d)*d*(d - 2)*sin(pi*d)*cos(pi*d)*gamma(1/2 - d/2)*gamma(5/2 - d/2)*gamma(7/2 - d/2)*gamma(3*d/2 - 9/2)*gamma(3*d/2 - 7/2)*gamma(3*d/2 - 5/2))",
+  "h_pole": "2/3",
+  "h_finite": "4/9",
+  "h_lnq": "-8/3",
+  "k1_terms": [
+   [
+    "1/2",
+    "5/2 - d/2",
+    "0",
+    "0",
+    false
+   ],
+   [
+    "1/2",
+    "7/2 - d/2",
+    "0",
+    "1",
+    false
+   ],
+   [
+    "-1/4",
+    "7/2 - d/2",
+    "-1",
+    "0",
+    false
+   ],
+   [
+    "-1/4",
+    "3/2 - d/2",
+    "1",
+    "0",
+    true
+   ],
+   [
+    "1/2",
+    "5/2 - d/2",
+    "1",
+    "1",
+    true
+   ],
+   [
+    "-1/4",
+    "7/2 - d/2",
+    "1",
+    "2",
+    true
+   ]
+  ]
+ },
+ "H_M": {
+  "finite": "1/9 + 4*log(2)/3",
+  "pole": "2/3",
+  "lnq": "-8/3"
+ },
+ "checks": {
+  "A1_phases_orderings_1_2_as_printed": true,
+  "A1_phase_ordering_3_as_printed_fails": true,
+  "A1_phase_ordering_3_with_reading": true,
+  "A2_bracket": true,
+  "A3_angular_average_d3_d4": true,
+  "A3_perp_contraction": true,
+  "A5_partial_fractions": true,
+  "A5_radial_formula_d3/2": "True",
+  "A5_K3_numeric_d3/2": "True",
+  "A5_K3_limit_d3": true,
+  "A6_asymptotic_form": true,
+  "A6_asymptotic_d3_is_-1/(pi^2 k^2)": true,
+  "A6_spheroidal_jacobian": true,
+  "A6_spheroidal_subtraction_closed_form": "True",
+  "A6_two_routes_agree_1e-24": true,
+  "A6_identified_value_matches_quadrature_1e-24": "True",
+  "B1_middle_orderings_scaleless": true,
+  "B2_zeroth_order_cancels": true,
+  "B2_first_order_is_-2[[A,X],B]S/(k1^2(k1+k2))": true,
+  "B3_double_commutator_pointwise": true,
+  "B4_prefactor": true,
+  "B5_nucleus_part_drops": true,
+  "B5_shift_projection": true,
+  "B6_G_noninteger_numeric": "True",
+  "B7_laurent_coefficients_numeric": true
+ },
+ "all_checks_pass": true
+}
