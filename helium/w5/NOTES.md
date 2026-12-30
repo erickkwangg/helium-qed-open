@@ -3573,3 +3573,77 @@ All 6 pass. The fast set: see the journal entry.
    - The mirror of T⁽¹⁾'s subtraction: the soft parts of F₁ and F₂ times T⁽⁰⁾'s relativistic numerator, split the same way.
    - **A reading for its design** (from committed numbers, not a script; a fast test checks the arithmetic from the JSON): H_L's velocity correction δj = −p²p/2 (from −p⁴/8, v = i[H, r]) turns the dipole word into −½⟨W1 + W2⟩, at the dipole class, 2 units of S per unit ⟨v·Xv⟩ (run 41). With this run's W kernel (2, −1, 0), that is (−2, +1, 0) units: exactly what is left. If so, part 2b must show that the rest gives no local λ² part: H⁽⁴⁾ inside X (the p⁴ and Darwin terms), the relativistic Born series of the states, and the mirror of the subtraction.
    - A method check; it changes no verdict. The owner may prefer to pause W5 until the decision.
+
+## 52. Run 43 (2026-12-30, GitHub Actions run 52823715051; Claude Opus 5.5, max effort)
+
+### 52a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 6de7856 | Rule D1 part 2, step 3d part 2b (`d1_chi_mu_hl.py`): H_L's dipole class and the mirror of T⁽¹⁾'s subtraction, each as its local λ² part in the two-Coulomb amplitude, with the soft vertex matched exactly in ε; pushed before any output |
+| 276d00a | Step 3d part 2b applied once: `d1_chi_mu_hl.json` and `_output.txt`, committed as produced |
+| a141ab5 | Tests, `tests/test_w5_d1_chi_mu_hl.py` |
+| (next) | This record, claim P-257, the task entry, the journal entry |
+
+Exact (SymPy), with numeric Dirac-matrix checks in the tests. Internal: every input is our own committed output or code; no printed value is read. E₂ was not touched; the owner's decision (21g) is still pending.
+
+Why this step: 51g item 1 waits for the owner. Item 2 is step 3d part 2b, the second of R's two parts.
+
+Not blind: I knew run 42's target and 51g's reading. While planning, I also worked out in my reasoning, not in code, that the soft F₁ slope should be half a dipole unit, its q⁴ term Mm/(40ε), F₂'s soft part zero, and that the Breit–Pauli propagator and the mirror should cancel. The script, pushed before its output, is the record.
+
+### 52b. Step 3d part 2b (`d1_chi_mu_hl_output.txt`, 20 s)
+
+- **What is new: the mirror is computed, not assumed.** T⁽¹⁾ subtracts (F₁(q²) − 1)T⁽⁰⁾ at each Coulomb vertex (45b). In the soft region this is (F₁ − 1)_soft T⁽⁰⁾. Step 3a's engine keeps the hard and soft components apart (`form_factor_components`); this step reads the soft ones.
+- **The soft vertex, exactly in ε, per Mm:** F₁(0) before renormalization −1/(2ε); F₁ at q²: 1/(6ε); at q⁴: 1/(40ε); F₂ at q⁰, q², q⁴: 0. The hard components equal D1's committed d-dimensional forms exactly, and hard + soft through ε⁰ equal step 3a's committed photon-mass values (check 2).
+- **H_L's dipole class from its definitions.** H = p²/2 + V + H⁽⁴⁾, H⁽⁴⁾ = −p⁴/8 + ∇²V/8 (the spin-orbit term is linear in σ and drops from the spin-averaged amplitude). v = i[H, r] = p + δj with δj = −½p²p, checked on a test function in position space and in momentum space (check 1). On eigenstates ⟨v·Xv⟩ = ½⟨[v, [V + D, v]]⟩, so at first order in H⁽⁴⁾ the dipole class has three single-potential vertices: O0 = −½q², Oδj and the Darwin vertex q⁴/16.
+- **The single-potential matching, exactly in ε (check 4).** The low-energy theory's on-shell soft vertex is the dipole class times run 41's dipole unit, plus the four-p words' vertices times run 42's classes. It equals (F₁ − 1)_soft × S through q⁴, where S = 1 − q⃗²/8 is the spin-averaged overlap of normalized Dirac spinors (built from explicit Pauli matrices): −q⃗²/(6ε) and (11/240)q⃗⁴/ε per Mm.
+  - The E-dependence cancels: δj gives +Eq⃗²/(3ε), S1 −Eq⃗²/(5ε), W −2Eq⃗²/(15ε).
+  - So **the soft F₁ slope is exactly half the dipole unit**, and its q⁴ term needs all three pieces: the four-p words, δj and the spinors' Darwin factor.
+- **The tree from its trace** (explicit 4 × 4 matrices): numerator 2 + 3E + (x + y − z)/2 with p₂² − 1 = 2E − u, both exact. In the q² convention its local part is exactly −½. The Breit–Pauli tree to first order has the same local part; the two nonlocal numerators differ by (3/2)E − z/4, free of u, q₁² and q₂² (recorded: the normalization).
+- **Local λ² parts, per dipole unit, in (s12, Q4, E):**
+  - δj: (−1, ½, 0), exactly −½ times run 42's W kernel (51g's reading, now derived);
+  - the Darwin term inside the commutator: 0 (a function of q² alone);
+  - the states' Breit–Pauli propagator, G_FW = G₀(1 + (2E + u)/4) to first order (derived from T(p) = p²/2 − p⁴/8): (0, −¼, 0);
+  - V_FW's Darwin factor at the other vertex: 0.
+  - The mirror's local part: −½F₁′_soft(q₁² + q₂²), (0, −1/(12ε), 0) per Mm.
+- **In units of S:** δj (−2, +1, 0); the Breit–Pauli propagator (0, −½, 0); minus the mirror (0, +½, 0). The last two cancel exactly, because the soft F₁ slope is half a dipole unit.
+- **So the rest is (−2, +1, 0) units of S, exactly run 42's target, with no constant.** And word A + F4 + rest = Mm(1 − ε)/(3ε) in s12, exactly run 41's soft region, with nothing in Q4 or E (check 7).
+- Controls fail as they must: δj with the wrong sign, the mirror left out, G_FW's correction left out (check 7); S without its Darwin term, the four-p words left out of the vertex, which leaves an E-dependence q⃗²/(3ε) (check 4).
+- 8 of 8 checks pass on the first run. The output is identical under a second hash seed, apart from the timing.
+
+### 52c. What this settles
+
+- **Step 3d part 2 is done: the soft region of χ's amplitude at μ⁰ is derived from the low-energy theory's own pieces, exactly in ε.** Word A gives 3 units of S plus its gap −Mm/3; the four-p words +1 unit; H_L's velocity correction −2 units. The states' Breit–Pauli propagator and the mirror of the subtraction cancel. The Q4 parts cancel too, as the amplitude requires.
+- So 51g's reading holds: the velocity correction alone makes up the rest. The Darwin terms, −p⁴/8 inside the commutator and the states' relativistic Born series give no net local part once the mirror is included.
+- **The soft vertex itself matches QED's soft form factor exactly in ε, through q⁴.** This tests run 41's d-dimensional pieces (measure, averages, LS kernel) at a second place, independent of the two-Coulomb amplitude.
+- With run 41: χ_R2 − χ₀ is the soft region at ε⁰, and now every piece of it has a source in the low-energy theory. No value or verdict changes. The per-term table's counts are unchanged: 13 agree, 2 in between, 8 more than 3U apart (each with an earlier explanation), 4 waiting for E₂.
+
+### 52d. Limits
+
+- The overall normalization of the Dirac amplitude against the low-energy one is not computed. At this order it multiplies only nonlocal terms (the amplitude's λ⁰ part is all nonlocal), so it cannot change a local λ² part. The recorded tree comparison is consistent with that: the two trees differ by a factor free of u, q₁² and q₂².
+- The nonlocal parts are matched through the single-potential vertex (check 4), not term by term in the two-Coulomb amplitude.
+- As before: the LS kernel is taken in d dimensions unchanged; the magnetic coupling, the charge density's corrections and the spin-dependent terms are argued, not computed; words with six p's (λ⁴) are argued; D4's eigenstate identities on scattering states are argued (51d).
+
+### 52e. Mistakes and corrections in run 43
+
+None reached a committed output.
+- In my draft of the rule, before the push: the spinor check replaced a product of two components by substitution, which is fragile; it now compares with the closed form directly. The tree's numerator was first typed from the trace's form; it is now built from it by substitution. Check 4 first compared coefficient by coefficient; it now tests the whole difference over a common denominator. No scratch run before the push.
+- In my first draft of the tests, the reimplemented split required the local part's denominator to be free of ε. The mirror's coefficients carry 1/ε, so that test failed on correct values. It now requires the denominator to be free of the kinematic invariants. Fixed before the commit; the final tests pass.
+
+### 52f. Status of the claims
+
+New claim P-257 (step 3d part 2b), at `derived`. Not checked by W5c or an expert.
+
+Tests: `tests/test_w5_d1_chi_mu_hl.py`, 6 tests. The 5 fast ones take about 2 s:
+- the committed values as produced;
+- the soft F₁ by a second route: the leading-power eikonal vertex with one Feynman parameter, F₁,soft(q²) = F₁,soft(0)(1 − q²/2)∫₀¹dx/(1 − x(1 − x)q²) exactly in ε, calibrated only by step 3a's committed ln μ coefficient of F₁(0). It gives −Mm/(2ε)(1 − q²/3 − q⁴/20), the engine's values. No code is shared with the engine;
+- the Dirac tree and the spinor factor with numeric Dirac matrices at random momenta, the spinors from the positive-energy projector of the Dirac Hamiltonian;
+- the local parts and the final sum reimplemented from scratch in SymPy;
+- the controls.
+
+The sixth, a rerun that reproduces both files, is slow (about 20 s alone). All 6 pass (56 s in full while sharing the machine with the fast set).
+
+### 52g. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. Without that decision, D1 part 2 is done, its optional third route included. What is left changes no verdict: the corrections still argued (the magnetic coupling and the charge density's corrections at μ⁰, the LS kernel in d dimensions), and sharper 2³P inputs after a method step (49g). A judgment: none of these is urgent; the owner may prefer to pause W5 until the decision.

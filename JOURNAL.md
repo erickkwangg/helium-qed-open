@@ -9249,3 +9249,36 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without that decision: the second piece, H_L, and its partner terms from the amplitude's subtraction (NOTES 51g). A method check; it changes no verdict. The owner may prefer to pause W5 until the decision.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-30 20:06 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 43)
+- Did:
+  - CI's last completed run on main was cancelled (at f69906d), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Took the step run 42 left: the second piece of the remainder R.
+  - Background: χ is the strength of the self-energy's term in the square of the electric field. With a tiny photon mass μ (our scheme "R2"), the low-momentum ("soft") part of χ's amplitude is one main term ("word A") plus a remainder R (run 41). Run 42 derived R's first piece and fixed exactly what the second must give. The second piece is the relativistic corrections H_L, plus the soft part of a subtraction that defines the amplitude (its "mirror").
+  - I wrote one script that derives both from their definitions. For the mirror it reads the soft part of the electron's form factors from our step-3a code, which keeps the low- and high-momentum parts apart. Pushed before its output.
+- Found:
+  - **The second piece comes out exactly as required**, in any number of dimensions, with no constant.
+  - The relativistic correction to the electron's velocity gives all of it. Two other parts cancel exactly: the relativistic correction to the electron's motion between the two scatterings, and the mirror. The Darwin terms give nothing.
+  - **So the soft part of χ's amplitude is now derived in full from the low-energy theory's own terms**, exactly, in any dimension. That finishes this optional check of χ (D1 part 2).
+  - A second test on the way: the low-energy theory's soft vertex for one scattering equals the soft part of the QED form factor exactly, through the fourth power of the momentum transfer. That needs the four-momentum terms, the velocity correction and the spinors' Darwin factor together.
+  - The soft part of the magnetic form factor is zero, as expected.
+  - All 8 checks pass on the first run. The controls fail as they must. The output is the same under a second hash seed.
+  - No value changed. The per-term table's counts are unchanged: 13 agree, 2 in between, 8 more than 3U apart (each with an earlier explanation), 4 waiting for E₂.
+  - New claim P-257 (derived). Internal: no printed value used. Not blind: I knew run 42's target and worked out the main numbers in my head before writing the script. Not checked by the blind checker W5c or an expert.
+  - **Limits:** the overall normalization between the relativistic and the low-energy amplitude is argued, not computed; it can only touch terms that cancel anyway. Some smaller corrections are still argued, as before (NOTES 52d).
+  - **Mistakes:**
+    - Three fragile spots in my draft of the script, fixed before the push.
+    - One wrong assertion in my first draft of the tests: it rejected a correct value. Fixed before the commit.
+  - **Tests:**
+    - The fast set, in three parallel parts on the run's output commit (276d00a: the script and its output), 19:50 to 20:04 UTC, in a separate copy of the repository: 2,781 passed, 34 skipped, none failed. The 1 extra over run 42's count is run 42's sixth test, added after its fast set started. The new test file came in a later commit, so its tests are not in that count.
+    - The new file `tests/test_w5_d1_chi_mu_hl.py` in full: 6 passed (56 s while sharing the machine). One test recomputes the soft form factor by a second route, with no code shared with the script.
+    - The tests that read the claims, the task list and the journal passed on the final text.
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 42, $404.07. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 42: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Without that decision, the χ derivation (D1 part 2) is done, its optional checks included. What is left changes no verdict (NOTES 52g). The owner may prefer to pause W5 until the decision.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress
