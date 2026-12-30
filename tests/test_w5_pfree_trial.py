@@ -281,3 +281,18 @@ def test_rerun_reproduces_a_committed_row():
         assert math.isclose(out[k], ref[k], rel_tol=1e-6, abs_tol=1e-14)
     for k in ("checkC3_rel", "checkC3_kin_rel"):
         assert math.isclose(out[k], ref[k], rel_tol=0.1, abs_tol=1e-12)
+
+
+def test_frame_positions_lose_precision_only_where_the_weight_is_negligible():
+    """NOTES 56e: quadrature.frame's positions give |v1 - v2| = r12 only to about 1e-3 relative where an electron is
+    within ~1e-14 of a nucleus (so a test must not recompute r12 from them), and in the order-8 log rule the points where
+    the two differ by more than 1e-10 relative carry about 5e-20 of the total weight."""
+    import ea_prime as ep
+    import quadrature as qd
+    r1, r2, r, w, *_ = ep.log_rule(8)
+    v1, v2, _ = qd.frame(r1, r2, r)
+    dev = np.abs(np.linalg.norm(v1 - v2, axis=1) - r) / r
+    bad = dev > 1e-10
+    assert bad.sum() > 1000 and np.max(dev) > 1e-4                   # the loss is real
+    assert w[bad].sum() / w.sum() < 1e-18                           # and its weight is negligible
+    assert np.max(np.minimum(r1, r2)[dev > 1e-8]) < 1e-6           # it sits next to a nucleus
