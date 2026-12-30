@@ -199,3 +199,78 @@ def test_tiny_row_passes_its_checks():
             assert f["checkD_T_rel"] < 1e-2
     assert d["rows"]["full"]["1Po"]["row"] == pytest.approx(d["rows"]["nuclear"]["1Po"]["row"], abs=1e-15)
     assert d["rows"]["full"]["3Po"]["row_plain"] == pytest.approx(d["rows"]["nuclear"]["3Po"]["row_plain"], abs=1e-15)
+
+
+# ------------------------------------------------------------------ the committed outputs of rule PT1
+
+W5 = ROOT / "helium" / "w5"
+
+
+def test_committed_value_follows_from_the_committed_rows():
+    """Rule PT1's value step, rerun on the committed rows, reproduces pt1_value.json and its output text."""
+    import pt1_spin_rows_p as pt1
+
+    data, text = pt1.apply_rule(pt1.load_rows())
+    assert json.loads(json.dumps(data)) == json.loads((W5 / "pt1_value.json").read_text())
+    assert text == (W5 / "pt1_value_output.txt").read_text()
+
+
+def test_committed_rows_pass_the_rule_checks_and_reproduce_ps1():
+    import pt1_spin_rows_p as pt1
+
+    rows = pt1.load_rows()
+    checks = pt1.global_checks(rows)
+    assert all(p for p, _ in checks.values()), checks
+    for d in rows.values():
+        assert max(abs(x) for x in d["ps1_plain_dev"].values()) <= 1e-9
+        for lab in ("3Po", "1Po"):
+            # Q_C has no electron-electron u, so its two variants are the same sum
+            assert d["rows"]["full"]["1Po"]["row"] == pytest.approx(d["rows"]["nuclear"]["1Po"]["row"], abs=1e-15)
+            assert d["rows"]["full"][lab]["row_plain"] == d["rows"]["nuclear"][lab]["row_plain"]
+
+
+def test_value_arithmetic_reimplemented():
+    """The value and u of each row from the committed rows, recomputed here without the rule's code."""
+    import math
+
+    value = json.loads((W5 / "pt1_value.json").read_text())["rows"]
+    rows = {}
+    for f in (W5 / "pt1_rows").glob("pt1_O*_n*.json"):
+        d = json.loads(f.read_text())
+        rows[(d["omega"], d["quadrature_n"])] = d
+    for lab, x in value.items():
+        for name, y in x["variants"].items():
+            v = {k: rows[k]["rows"][name][lab]["row"] for k in rows}
+            d8, d10 = v[(8, 8)] - v[(6, 8)], v[(10, 8)] - v[(8, 8)]
+            assert y["D8"] == pytest.approx(d8, abs=1e-15) and y["D10"] == pytest.approx(d10, abs=1e-15)
+            rho = abs(d10 / d8)
+            cands = [2 * abs(d10)]
+            if rho < 1:
+                cands.append(abs(d10) * rho / (1 - rho))
+            if d8 * d10 > 0 and rho < math.log(10 / 8) / math.log(8 / 6):
+                # power law through 6, 8, 10: solve (10^-p - 8^-p)/(8^-p - 6^-p) = rho by bisection
+                lo, hi = 1e-9, 60.0
+                for _ in range(200):
+                    mid = 0.5 * (lo + hi)
+                    if (10**-mid - 8**-mid) / (8**-mid - 6**-mid) > rho:
+                        lo = mid
+                    else:
+                        hi = mid
+                p = 0.5 * (lo + hi)
+                cands.append(abs(d10 / (10**-p - 8**-p)) * 10**-p)
+            basis = max(cands)
+            quad = 2 * abs(v[(6, 10)] - v[(6, 8)])
+            r10 = rows[(10, 8)]["rows"][name][lab]
+            u = basis + quad + abs(r10["row_noise"] - r10["row"]) + 0.5 * abs(r10["asymmetry"])
+            if y["candidate_u"] is not None:
+                assert y["candidate_u"] == pytest.approx(u, rel=1e-9)
+        if x["value"] is not None:
+            assert x["value"] == x["variants"][x["variant"]]["candidate_value"]
+
+
+def test_comparison_output_regenerates():
+    """compare_pt1.py, rerun on the committed values, prints its committed output (no --sources)."""
+    import subprocess
+
+    out = subprocess.run([sys.executable, str(W5 / "compare_pt1.py")], capture_output=True, text=True, check=True)
+    assert out.stdout == (W5 / "compare_pt1_output.txt").read_text()

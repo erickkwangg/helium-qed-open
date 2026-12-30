@@ -1,0 +1,18 @@
+W5 run 44: rule PT1's transformed 3P^o and 1P^o spin rows of 2^3P against rule PS1 and PYP21 Table 3
+(alpha^7 m). Ours: helium/w5/pt1_value.json (pushed before this script was run). Estimates.
+
+1. PT1 against PS1 (our own plain sums; U = u(PT1) + u(PS1))
+   3Po: PT1 -0.015961474 (u 1.3e-04, variant 'full'), PS1 -0.014495443 (u 1.9e-03): PT1 - PS1 = -0.001466031, U = 2.0e-03: agree
+   1Po: PT1 -0.057030328 (u 1.7e-07, variant 'nuclear'), PS1 -0.056559454 (u 6.0e-04): PT1 - PS1 = -0.000470875, U = 6.0e-04: agree
+
+2. Against the printed rows, and M3's two readings (section 2 rule):
+   (a) the row is printed as its label states: ours = printed;
+   (b) the row is printed at half its labelled sum: ours = 2 x printed (u(ref) doubles).
+   3Po: ours -0.015961474 (u 1.3e-04), printed -0.008025 (line 556), ours/printed 1.9890
+        (a): ours - printed = -0.007936474, U = 1.3e-04: more than 3U apart ("disagree" needs W5c and the expert)
+        (b): ours - 2 x printed = +0.000088526, U = 1.3e-04: agree
+   1Po: ours -0.057030328 (u 1.7e-07), printed -0.028515 (line 569), ours/printed 2.0000
+        (a): ours - printed = -0.028515328, U = 6.7e-07: more than 3U apart ("disagree" needs W5c and the expert)
+        (b): ours - 2 x printed = -0.000000328, U = 1.2e-06: agree
+
+Reading. See helium/w5/NOTES.md section 53 (written after this output). Not blind; not checked by W5c.
