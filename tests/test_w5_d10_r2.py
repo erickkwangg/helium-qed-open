@@ -119,3 +119,34 @@ def test_step2_ss_block_rerun_and_values(tmp_path):
                      - (sp.Rational(43, 216) - sp.Rational(2, 9) * (sp.log(2) + lnLam))) == 0
     assert sp.sympify(r["B2_tail_minus_soft"], locals={"Lambda": sp.Symbol("Lambda", positive=True)}) == \
         -sp.Symbol("Lambda", positive=True) ** 2 / 2
+
+
+
+def test_step3_targets_committed_values():
+    """d10_r2_step3_targets.json: H_9's P1.P2 and q^2 rows carry no 1/d; only E_L3 has an O(eps) term in those blocks;
+    the soft region R2 needs for each block is c0 S + delta, with delta = minus that term."""
+    r = json.loads((W5 / "d10_r2_step3_targets.json").read_text())
+    assert r["all_checks_pass"] and r["F1pp_factor"] == [2] and len(r["checks"]) == 17
+    parts = r["E_L_parts"]
+    assert parts["P1.P2"]["E_L3"]["O(eps)_term_c1/6"] == "-4/5"
+    assert parts["q^2"]["E_L3"]["O(eps)_term_c1/6"] == "-4/75"
+    assert parts["s1s2 q^2"]["H_L1"]["O(eps)_term_c1/6"] == "2/27"
+    assert r["P1P2"]["c0"] == "8" and r["P1P2"]["delta"] == "4/5"
+    assert r["q2"]["c0"] == "16/5" and r["q2"]["delta"] == "4/75"
+    lnmu = sp.Symbol("ln_mu")
+    v = r["vertex_through_Q2_mu"]
+    assert sp.expand(sp.sympify(v["F1"]["2"], locals={"ln_mu": lnmu}) - (-lnmu / 20 - sp.Rational(11, 240))) == 0
+    assert v["F2"]["2"] == "1/60"
+    # each part's O(eps) term from the stored numbers by D4's rule (finite - (5/3) x lnLambda_eps coefficient)
+    for blk, part, val in (("P1.P2", "E_L3", "-4/5"), ("q^2", "E_L3", "-4/75"), ("q^2", "H_L1", "0")):
+        e = parts[blk][part]
+        assert sp.Rational(e["finite"]) - sp.Rational(5, 3) * sp.Rational(e["lnLambda_eps"]) == sp.Rational(val)
+
+
+@pytest.mark.slow
+def test_step3_targets_rerun_reproduces_committed_files(tmp_path):
+    """A rerun of d10_r2_step3_targets.py (about 90 s: step 1's vertex through Q^2) under another hash seed."""
+    subprocess.run([sys.executable, str(W5 / "d10_r2_step3_targets.py"), "--outdir", str(tmp_path)], check=True,
+                   capture_output=True, env=dict(os.environ, PYTHONHASHSEED="13"))
+    for f in ("d10_r2_step3_targets.json", "d10_r2_step3_targets_output.txt"):
+        assert (tmp_path / f).read_text() == (W5 / f).read_text(), f
