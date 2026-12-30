@@ -8566,3 +8566,44 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Then D10's second regularization, the off-shell vertex check, E₂'s A² term once the owner has decided, and sharper 2³P inputs (NOTES 32g).
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+
+## 2026-12-30 06:50 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 24)
+- Did:
+  - CI's last run on main was cancelled (at e0659e6), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Built the table the task's "Done when" asks for. It is one script that puts every value W5 compares with the paper in one place, under the preregistered rule. Until now these comparisons were spread over seven scripts. The script recomputes each verdict from the stored values and checks itself against the earlier comparisons.
+  - It leaves four rows open: E_SE and the total of the four terms, for 2³S and 2³P. They contain E₂, so they wait for the owner. Once the owner chooses which value of E₂ to use, one command fills them in.
+- Found:
+  - **23 rows compared: 13 agree, 2 in between, 8 more than 3U apart.** Every row that does not agree is explained by something found earlier:
+    - six second-order rows are printed at half the sums their labels state (M3, runs 2 and 6), and each agrees with twice the printed value;
+    - two Table 5 entries look cut off rather than rounded (C0's M4), and read that way both agree;
+    - the two helium E_VP rows differ by exactly VP3: a factor 2 in one published coefficient, which an earlier audit (A2) suspected and W5's run 1 derived. It is still unconfirmed.
+  - New: He⁺'s total of the four terms agrees with the sum of the paper's four entries. This is no independent test: those are one-electron formulas.
+  - **Which rows are preregistered** (my reading, for the owner to confirm):
+    - the two helium totals are;
+    - the helium per-term rows are exploratory, because an earlier task had set them beside the paper's values before registration;
+    - the second-order sums were not seen before registration.
+  - **The E₂ decision now holds up the chain.** W5 cannot be marked done without it. Two tasks wait for W5:
+    - W5c, the blind check that VP3 needs before anyone calls it an error;
+    - W4, where the earlier map of weak points puts the leading suspects for the anomaly.
+  - One new claim, P-236 (derived), for the table. Not blind. Not checked by W5c or an expert.
+  - **Mistakes**, none affecting a value:
+    - the first version stored rounded differences, and its own self-check caught it;
+    - it first ignored the one uncertainty Table 3 prints;
+    - one reading used a rounded u (fixed in a second push; the output is unchanged);
+    - one test command had a negative number that the parser rejected before anything was read;
+    - the script's description said the earlier differences are reproduced "exactly"; they are checked to within 10⁻⁸, since the earlier files store them rounded (fixed now);
+    - `tail -2` again (it needs `tail -n 2` here).
+  - **Tests:**
+    - The fast set, in four parallel parts (06:29 to 06:50 UTC, with the arXiv sources): 2,699 passed, 7 skipped, 1 failed.
+    - The one failure was my own timing slip. The new table's re-run test loaded the script at 06:29, before my fix commit at 06:31, and then read the files that commit had remade. Re-run on the final files, it passes.
+    - The new file `tests/test_w5_table.py` in full: 7 passed (about 1 s).
+    - The tests that read the task list and the claims table passed on the final text.
+  - **Spend** before this run: W5's runs 1 to 23, $239.81. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner:** which value of E₂ the four open rows should use: the paper's, ours, or both (NOTES 33c). Or a deviation that lets W5c and W4 start meanwhile.
+  - Meanwhile: a sharper Q₅₇ for 2³P (it fits the cloud runner), D10's second regularization and the off-shell vertex check (NOTES 33f).
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

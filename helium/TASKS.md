@@ -1284,7 +1284,7 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - Spend: W3's 30 runs are logged at $571.68 and W3b's first five runs at $105.07; this run is logged by the workflow. Together they count under W3's cap of $2,000.
 
 ### W5 — Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation
-- Status: in progress (run 23, 2026-12-30, GitHub Actions run 52684039989, lead, claude-opus-5-5)
+- Status: in progress (run 24, 2026-12-30, GitHub Actions run 52692140691, lead, claude-opus-5-5)
 - Prerequisites: G2, W3
 - Notes: added by the owner on 2026-12-18. Preregistered, confirmatory for our own derivation's total (PREREGISTRATION.md section 0: H5 re-assembled these terms from the published formulas with our own expectation values; that comparison is exploratory and is not repeated here). Runs on Claude Opus 5.5 at max effort (the default). Blind checker: W5c. May span many runs; sub-tasks W5a, W5b, … if useful.
 - Sources (record the versions): PYP21 = arXiv:2103.01037v2: E_SE (lines 294–384; second order 331–383, spin traces 369–382), E_VP (386–404), E_rad2 (eq:QED2, 406–415), E_rad3 (eq:QED3, 417–429), He⁺ (679–682), Tables 2–5. PYP21r = arXiv:2012.00503v2: the derivation of E_SE and E_VP, and He⁺'s E_VP (lines 2215, 2224; the missing 1/π of C0's M2). Open questions from the setup checks: M3 (Table 5 needs the spin-dependent second-order rows of E_SE counted twice; PYP21r's `total2`, line 1955, lacks that factor 2), A2's row VP3 (a possible double count in E_VP's electron–electron coefficient, 52/63 against 26/63), and M4 (some Table 5 entries look truncated, not rounded).
@@ -1579,6 +1579,26 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - **Next** (NOTES 32g): the owner's decision on E₂, then the per-term table; D10's second regularization and the off-shell vertex check; E₂'s A² vertex once the owner has decided; sharper 2³P inputs.
   - Tests: `tests/test_w5_d2d.py`, 7 fast tests (4 s) and 2 slow tests (both scripts re-run in a temporary folder): all 9 pass (248 s on the loaded runner). `tests/test_w5_d2e.py`, 5 fast tests (3 s) and 2 slow tests (the derivation re-run, and the comparison's main identity): all 7 pass (the slow pair in 408 s). The fast set, in four parallel parts (05:25 to 05:38 UTC, before the new test files existed): 2,655 passed, 7 skipped, and 26 failed only because I had put the arXiv sources in one flat folder, where the source-line tests read `W5_SOURCES/pyp21r/` and `W5_SOURCES/pyp21/`; with that layout the 26 pass (NOTES 32e). The tests that read the task list passed on the final text.
   - Spend before this run: W5's runs 1 to 22, $230.20 (`runs/log.jsonl`); W5's cap is $3,000.
+- Progress (2026-12-30, run 24, cloud): W5's per-term table, the artifact the "Done when" asks for, with every compared row in one script (NOTES 32g item 1, the part that does not wait for the owner). Record: NOTES section 33; claim P-236 (derived). Nothing new is derived; every value was pushed by its own rule before its first comparison. Not blind. E₂ was not touched; the owner's decision (NOTES 21g) is still pending.
+  - **The table** (`table_w5.py`, ec746b2, with a fix in 1fb9fb1; output `table_w5_output.txt`). It reads rules S5, S6, S7, SH2, SP3, SO1, PS1 and PS2, and PYP21 Tables 2, 3 and 5 from the S4-checked transcription. It applies section 2 uniformly: u(ref) is the stated uncertainty where one is printed (Table 3's S_HR of 2³P), otherwise half a unit; the total's reference is the sum of the four printed entries. Guards: every rule's own guards, S7's terms, and the 10 rows that compare_s5.py and compare_s6.py had compared, reproduced from their JSON.
+  - **23 rows compared: 13 agree, 2 in between, 8 more than 3U apart (unconfirmed).** Each row that does not agree has a reading found earlier, which the script lists:
+    - the six Q_B and Q_C spin rows agree with twice the printed value (M3);
+    - E_rad2 of 2³S and He⁺ agree with Table 5 read as truncated (M4);
+    - E_VP of 2³S and 2³P differ from the printed formula at our inputs by exactly VP3's shift.
+  - **One new row:** He⁺'s total of the four terms, −471.939 655 (exact), against −471.940 (the sum of the printed entries, U 0.002): agree. No independent test (hydrogenic formulas; E_SE(He⁺) is F_H by the matching).
+  - **4 rows pending:** E_SE and the total of 2³S and 2³P, as A + B h₂. With `--h2=VALUE --outdir DIR` the same script compares them; it has been run only on made-up printed values (a test), never against Table 5.
+  - **Status of each row** (section 0, my reading for the humans to confirm): the helium totals are preregistered. The helium per-term rows are exploratory: H5's first `assemble_h5.json`, in the registration commit 1b96474, set these Table 5 entries beside its re-assembly. He⁺ is outside H1. The second-order sums were not seen at registration.
+  - **What the E₂ decision now holds up** (NOTES 33c): W5's "Done when" (one command), and through W5, W5c (the blind check of VP3 and M3) and W4. The owner may want to decide E₂, or record a deviation that lets W5c and W4 start meanwhile.
+  - **Mistakes**, none affecting a value (NOTES 33d):
+    - differences first stored rounded, so the script's own guard failed;
+    - half a unit first used for Table 3's S_HR of 2³P, which states (3);
+    - the M3 reading first used the three-digit display of u (fixed in 1fb9fb1; output text unchanged);
+    - one `--h2` test command with a negative value, rejected by argparse before any file was read;
+    - the script's docstring said "exactly" for differences checked to within 1e-8 (fixed with this record);
+    - 1fb9fb1 was pushed while the fast set ran, so one part's re-run test saw the old script and the new files and failed (passes on the final files).
+  - **Next** (NOTES 33f): the owner's decision on E₂, then the four pending rows. Meanwhile: Q₅₇ of 2³P at Ω = 14 and 16 under a new rule (it fits the cloud runner), then S6 and S7 re-applied with it under a new rule; D10's second regularization (first blocks: E_SE^B's q², P₁·P₂, σ₁·σ₂q²); the off-shell vertex check.
+  - Tests: `tests/test_w5_table.py`, 7 fast tests (about 1 s), all pass. The fast set: see the journal entry.
+  - Spend before this run: W5's runs 1 to 23, $239.81 (`runs/log.jsonl`); W5's cap is $3,000.
 
 ### W5c — Blind check of W5 `checker`
 - Status: todo

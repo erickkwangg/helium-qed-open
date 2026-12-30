@@ -49,8 +49,9 @@ Status column (PREREGISTRATION.md section 0; my reading, for the humans to confi
   and W5 compared them under rules pushed first but not blind.
 
 Guards (any failure: the script stops before writing): every rule's own guards or checks pass and every row has a
-value; S7's terms equal S5's and S6's stored values; the verdicts and differences of the rows that compare_s5.py
-and compare_s6.py already compared are reproduced exactly from their JSON.
+value; S7's terms equal S5's and S6's stored values; the rows that compare_s5.py and compare_s6.py already compared
+are reproduced from their JSON (verdicts exactly; differences to within 1e-8, which covers the rounding of their
+stored strings).
 """
 
 import argparse

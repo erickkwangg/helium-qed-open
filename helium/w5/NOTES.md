@@ -1977,3 +1977,71 @@ New claims P-234 (stage D2 part 4 and its comparison) and P-235 (stage D2 part 5
 2. D10's second regularization for E_SE's other two-electron operators (31f item 2), and the off-shell vertex check of 31b's method (31f item 3).
 3. The A² vertex of E₂ on the energy shell (two transverse photons), once the owner has decided on E₂.
 4. Sharper 2³P inputs (28h item 4).
+
+## 33. Run 24 (2026-12-30, GitHub Actions run 52692140691; Claude Opus 5.5, max effort)
+
+### 33a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| ec746b2 | W5's per-term table: `table_w5.py` with its output (`table_w5.json`, `table_w5_output.txt`), and `tests/test_w5_table.py` |
+| 1fb9fb1 | `table_w5.py`: the M3 reading uses each row's stored u, not its three-digit display (output text unchanged; the JSON gains `u_exact`) |
+| (next) | This record, the task entry, claim P-236, the journal entry |
+
+Why this step: 32g item 1 still waits for the owner, items 2 and 3 are several runs each or wait for the owner too, and item 4 is a refinement. The task's "Done when" asks for the comparisons "in a per-term table made by a script". Until now they were spread over seven comparison scripts (compare_s5, compare_s6, compare_sh1 with SH2's value, compare_sp2 with SP3's, compare_so1, compare_ps1, compare_ps2). This run puts every compared row in one script, so that the owner's decision on E₂ is all that is left of the "Done when".
+
+Not blind, and nothing new is derived: every value in the table was pushed by its own rule before its first comparison, and the table recomputes the verdicts from the stored values.
+
+### 33b. The table (`table_w5_output.txt`)
+
+- **Inputs.** Ours: rules S5 (E_VP, E_rad2, E_rad3), S6 (E_SE), S7 (the total, with the joint u), SH2 and SP3 (S_HR), SO1 (the three spin rows of 2³S), PS1 and PS2 (the seven of 2³P). Printed: PYP21 Tables 2, 3 and 5 from `helium/targets/reference_values.yaml` (S3's transcription, checked blind by S4), read with C0's reader.
+- **The rule.** Section 2 as the earlier scripts apply it: U = u(ours) + u(ref). u(ref) is the authors' stated uncertainty where one is printed (only Table 3's S_HR of 2³P, "(3)"), otherwise half a unit of the last printed digit. Table 5 has no row for the sum of the four terms, so the total's reference is the sum of the four printed entries, with the sum of their four u. A "disagree" needs W5c and the expert, so the table writes "more than 3U apart (unconfirmed)".
+- **23 rows compared: 13 agree, 2 in between, 8 more than 3U apart (unconfirmed).** Every row that does not agree has a reading found earlier, listed by the script:
+  - the six Q_B and Q_C spin rows each agree with twice the printed value (M3: the tables print those rows at half their labelled sums);
+  - E_rad2 of 2³S and of He⁺ agree when Table 5 is read as truncated (C0's M4);
+  - E_VP of 2³S and 2³P differ from the printed formula at our inputs by exactly VP3's (13/126 − 13/63)Q₆T/π (compare_s5.json). For 2³S the M4 reading leaves it in between.
+- **One new row: He⁺'s total of the four terms**, −471.939 655 (exact) against −471.940 (the sum of the four printed entries, U 0.002): agree. It is no independent test: our He⁺ values are the hydrogenic formulas, and E_SE(He⁺) equals F_H by the matching.
+- **4 rows pending:** E_SE and the total for 2³S and 2³P, written as A + B h₂. No value of h₂ is used, ours or the paper's.
+- **Guards:** every rule's own guards and checks pass and every row has a value; S7's terms equal S5's and S6's stored values; the differences and verdicts of the 10 rows that compare_s5.py and compare_s6.py had compared are reproduced from their JSON. A test changes one stored verdict and checks that the script then writes nothing.
+- **Status of each row** (section 0; my reading, for the humans to confirm):
+  - helium totals: preregistered (section 0 names W5's total by our own derivation);
+  - helium E_SE, E_VP, E_rad2, E_rad3: exploratory. H5's first `assemble_h5.json`, already in the registration commit 1b96474, set its re-assembly of these four Table 5 entries (printed formulas, our Q values) beside the printed values; its reviewed version followed on 2026-12-18;
+  - He⁺: outside H1, which asks about 2³S and 2³P;
+  - second-order sums: not seen at the registration commit (H5 took them from the paper), so section 0's rule counts them as confirmatory. They are inputs of E_SE and E_VP, not contributions themselves, and W5 compared them under rules pushed first, not blind.
+
+### 33c. What the owner's decision on E₂ now needs
+
+- **The command:** `python helium/w5/table_w5.py --h2=VALUE --outdir DIR`, with VALUE an exact rational. It refuses to write into `helium/w5/`. Its arithmetic was tested only on made-up printed values (`tests/test_w5_table.py`); it has not been run against Table 5.
+- **The choice of VALUE** (the question asked since run 18):
+  - the printed E₂'s h₂ tests everything except E₂;
+  - ours (from `d6_e2.json`) would also compare E₂ with the paper, which run 12's push check treated as sensitive (POLICIES.md: confirm first, then disclose privately);
+  - or both.
+- **Sizes.** One unit of h₂ moves E_SE and the total by B: −0.008 456 α⁷m (−1.15 kHz) for 2³S and −0.013 798 α⁷m (−1.88 kHz) for 2³P. The reference u of each total, from the printed digits, is 0.002 α⁷m (0.27 kHz).
+- **What waits on this decision.** W5 is done once these four rows are compared and recorded. W5c (the blind check of VP3, M3 and the rest) and W4 (where A2's leading suspects sit) both have W5 as a prerequisite. So the E₂ decision now holds up the chain. The owner may want either to decide it, or to record a deviation that lets W5c and W4 start meanwhile.
+
+### 33d. Mistakes and corrections in run 24
+
+None changed a value. Two reached a pushed file: the M3 reading's u, fixed in 1fb9fb1, and one sentence of the script's docstring, fixed in the commit of this record.
+- The first version stored each difference rounded to four digits, so its own guard against compare_s5.json failed. It now stores them unrounded. Fixed before the push.
+- The first version used half a unit for every printed value. Table 3 states (3) for S_HR of 2³P, and the section 2 rule takes the authors' stated u. Fixed before the push (compare_sp2.py had used the stated u too).
+- The M3 reading used the three-digit display of each row's u. No verdict and no line of the output changed. Fixed in 1fb9fb1.
+- While testing the option's parsing I typed `--h2 -1/4` once. argparse rejected the negative number before any file was read. A second test command stopped at the output-folder check before any value was read. No `--h2` run against Table 5 happened.
+- `tail -2` is rejected on this machine (run 19's slip again); I used `tail -n 2`.
+- The docstring of `table_w5.py` (ec746b2) said the rows compare_s5.py and compare_s6.py had compared are reproduced "exactly" from their JSON. The verdicts are; the differences are checked to within 1 × 10⁻⁸, because those files store them rounded to six significant digits. Fixed in the commit of this record; no output changed.
+- I pushed 1fb9fb1 while the fast set was running. One of its four parts had imported the old script at 06:29, before that commit (06:31), and then read the files the commit had regenerated, so its re-run test failed. Re-run on the final files, it passes (journal entry).
+
+Tests: `tests/test_w5_table.py`, 7 fast tests (about 1 s). They check that a re-run reproduces both committed files, that no h₂ is used, the section 2 rule and the stated u, the rows against their rules and against compare_s5.json, the `--h2` arithmetic on made-up printed values, and that a changed earlier verdict stops the script. All 7 pass.
+
+### 33e. Status of the claims
+
+New claim P-236 (the per-term table), at `derived`. Not checked by W5c or an expert.
+
+### 33f. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then one command finishes W5's "Done when": the four pending rows, the task entry, the claim, and the journal entry.
+2. D10's second regularization for E_SE's other two-electron operators, and the off-shell vertex check of 31b's method (32g item 2). The "Done when" does not need them, so they could move to a sub-task once the owner decides E₂, if W5 is to close then. Without χ or E₂ in them, the first blocks to try are E_SE^B's q², P₁·P₂ and σ₁·σ₂q² blocks (sources: E_L, H₉ and the Coulomb-gauge rows; d7_sum.json, `sources_by_block`).
+3. The A² vertex of E₂ on the energy shell, once the owner has decided (32g item 3).
+4. Sharper 2³P inputs (28h item 4). They would shrink 2³P's u (1.06 × 10⁻² α⁷m, 1.44 kHz), which sets that state's U. Its three largest parts are Q₅₇ (4.1 × 10⁻³), S_HR (3.1 × 10⁻³) and the spin rows (3.0 × 10⁻³).
+   - Q₅₇ fits the cloud runner. 2³P has been solved up to Ω = 18 (H3, H5: N = 2660), but Q₅₇'s log route (`helium/checks/h5/q57_log.py`) stops at Ω = 12. Its rows at Ω = 10 and 12 fall by about a factor 0.27 per step. So rows at Ω = 14 and 16, with the order check at the largest Ω, under a new rule pushed first, would likely cut Q₅₇'s u severalfold. A new rule would then re-apply S6 and S7 with it.
+   - S_HR (Ω = 12) and the spin rows (Ω = 12; their Ω = 10 row took 12 minutes) are heavier and may need a `needs-spark` sub-task.
+5. E₉ in d = 5 (29c2) stays undone. Its Clifford matrices are 8 × 8, so its kernels are 64 × 64 symbolic matrices; that is too heavy for the cloud runner.
