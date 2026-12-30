@@ -1,0 +1,26 @@
+W5 stage D10 part 2b: E_9 (the Feynman-gauge row of E_SE's high-energy part) in Coulomb gauge, d = 5
+python 3.12.16, sympy 1.14.0
+Internal: compares our Coulomb-gauge kernel with our own Feynman-gauge kernel (d6_e9_e11.py),
+with d10_e9_gauge.py's functions unchanged. No printed coefficient is used or compared.
+
+   [c done after 1355 s; 6 checks]
+   [a done after 1355 s; 6 checks]
+   [b done after 1355 s; 6 checks]
+   [d done after 1663 s; 6 checks]
+   [neg done after 1663 s; 2 checks]
+
+d = 5, (a): Coulomb - Feynman = 2*F1p*(P1_0*q0 + P1_1*q1 + P1_2*q2 + P1_3*q3 + P1_4*q4)*(P1_0*q0 + P1_1*q1 + P1_2*q2 + P1_3*q3 + P1_4*q4 - P2_0*q0 - P2_1*q1 - P2_2*q2 - P2_3*q3 - P2_4*q4) / |q|^2  (vanishes on the shell (P1 - P2).q = 0)   (1142 s)
+d = 5, (b): Coulomb - Feynman = -2*F1p*(P2_0*q0 + P2_1*q1 + P2_2*q2 + P2_3*q3 + P2_4*q4)*(P1_0*q0 + P1_1*q1 + P1_2*q2 + P1_3*q3 + P1_4*q4 - P2_0*q0 - P2_1*q1 - P2_2*q2 - P2_3*q3 - P2_4*q4) / |q|^2  (vanishes on the shell (P1 - P2).q = 0)   (1138 s)
+d = 5, (c): Coulomb - Feynman = 0 identically (off the shell too)   (1355 s)
+d = 5, (d): Coulomb - Feynman = F1p*(P1_0*q0 + P1_1*q1 + P1_2*q2 + P1_3*q3 + P1_4*q4 - P2_0*q0 - P2_1*q1 - P2_2*q2 - P2_3*q3 - P2_4*q4)**2/2 / |q|^2  (vanishes on the shell (P1 - P2).q = 0)   (1663 s)
+
+prescription (c) gives 0 identically in d = 3, 4 (d10_e9_gauge.json) and 5 (here): True
+So with q0^2 = q01 q02 the Coulomb-gauge E_9 kernel equals d6's Feynman-gauge kernel identically
+in all three dimensions of d6's kernel; d6's a0, a1, a2, c, and H_9, are unchanged. With (a), (b),
+(d) the two differ by -2 F1p x (off-shellness) x (nonlocal)/|q|^2, which vanishes on the shell.
+
+Negative control, d = 5: the Coulomb line's q0^2 term without the transverse q_i q_j/|q|^2 term:
+   vanishes on the shell: False (expected False) -> [pass]   (1357 s)
+
+checks: 29 passed, 0 failed
+runtime 1663.5 s (wall), 6655 s summed over 5 processes

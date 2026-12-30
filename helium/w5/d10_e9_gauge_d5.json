@@ -1,0 +1,144 @@
+{
+  "stage": "W5 D10 part 2b: E_9 in Coulomb gauge against d6_e9_e11.py's Feynman gauge, d = 5",
+  "rule": "d10_e9_gauge.py's functions unchanged; its four prescriptions, checks and negative control in d = 5",
+  "prescriptions": {
+    "a": "q0 = E(p1') - E(p1)",
+    "b": "q0 = E(p2) - E(p2')",
+    "c": "q0^2 = (E(p1') - E(p1)) (E(p2) - E(p2'))",
+    "d": "q0 = average of (a) and (b)"
+  },
+  "coulomb_minus_feynman_times_q2_at_eta2": {
+    "5": {
+      "a": "2*F1p*(P1_0*q0 + P1_1*q1 + P1_2*q2 + P1_3*q3 + P1_4*q4)*(P1_0*q0 + P1_1*q1 + P1_2*q2 + P1_3*q3 + P1_4*q4 - P2_0*q0 - P2_1*q1 - P2_2*q2 - P2_3*q3 - P2_4*q4) / |q|^2  (vanishes on the shell (P1 - P2).q = 0)",
+      "b": "-2*F1p*(P2_0*q0 + P2_1*q1 + P2_2*q2 + P2_3*q3 + P2_4*q4)*(P1_0*q0 + P1_1*q1 + P1_2*q2 + P1_3*q3 + P1_4*q4 - P2_0*q0 - P2_1*q1 - P2_2*q2 - P2_3*q3 - P2_4*q4) / |q|^2  (vanishes on the shell (P1 - P2).q = 0)",
+      "c": "0 identically (off the shell too)",
+      "d": "F1p*(P1_0*q0 + P1_1*q1 + P1_2*q2 + P1_3*q3 + P1_4*q4 - P2_0*q0 - P2_1*q1 - P2_2*q2 - P2_3*q3 - P2_4*q4)**2/2 / |q|^2  (vanishes on the shell (P1 - P2).q = 0)"
+    }
+  },
+  "dimensions": [
+    5
+  ],
+  "c_zero_in_d5": true,
+  "c_zero_in_d3_d4_d5": true,
+  "negative_control_d5_vanishes_on_shell": false,
+  "checks": [
+    [
+      "d=5 (c): q0^2 starts at eta^4",
+      true
+    ],
+    [
+      "d=5 (c): no difference at eta^0 and eta^1",
+      true
+    ],
+    [
+      "d=5: q.T = 0 identically (the Pauli-term current drops)",
+      true
+    ],
+    [
+      "d=5 (c): eta^2 difference is spin-independent",
+      true
+    ],
+    [
+      "d=5 (c): difference = -2 F1p (omega1 omega2 - q0^2) / |q|^2",
+      true
+    ],
+    [
+      "d=5 (c): difference vanishes on the energy shell",
+      true
+    ],
+    [
+      "d=5 (a): q0^2 starts at eta^4",
+      true
+    ],
+    [
+      "d=5 (a): no difference at eta^0 and eta^1",
+      true
+    ],
+    [
+      "d=5: q.T = 0 identically (the Pauli-term current drops)",
+      true
+    ],
+    [
+      "d=5 (a): eta^2 difference is spin-independent",
+      true
+    ],
+    [
+      "d=5 (a): difference = -2 F1p (omega1 omega2 - q0^2) / |q|^2",
+      true
+    ],
+    [
+      "d=5 (a): difference vanishes on the energy shell",
+      true
+    ],
+    [
+      "d=5 (b): q0^2 starts at eta^4",
+      true
+    ],
+    [
+      "d=5 (b): no difference at eta^0 and eta^1",
+      true
+    ],
+    [
+      "d=5: q.T = 0 identically (the Pauli-term current drops)",
+      true
+    ],
+    [
+      "d=5 (b): eta^2 difference is spin-independent",
+      true
+    ],
+    [
+      "d=5 (b): difference = -2 F1p (omega1 omega2 - q0^2) / |q|^2",
+      true
+    ],
+    [
+      "d=5 (b): difference vanishes on the energy shell",
+      true
+    ],
+    [
+      "d=5 (d): q0^2 starts at eta^4",
+      true
+    ],
+    [
+      "d=5 (d): no difference at eta^0 and eta^1",
+      true
+    ],
+    [
+      "d=5: q.T = 0 identically (the Pauli-term current drops)",
+      true
+    ],
+    [
+      "d=5 (d): eta^2 difference is spin-independent",
+      true
+    ],
+    [
+      "d=5 (d): difference = -2 F1p (omega1 omega2 - q0^2) / |q|^2",
+      true
+    ],
+    [
+      "d=5 (d): difference vanishes on the energy shell",
+      true
+    ],
+    [
+      "d=5 (c): q0^2 starts at eta^4",
+      true
+    ],
+    [
+      "d=5 negative control: the incomplete Coulomb gauge does not vanish on the shell",
+      true
+    ],
+    [
+      "d=5: prescription (c) gives 0 identically",
+      true
+    ],
+    [
+      "d=5: (a), (b), (d) carry F1p only and vanish on the shell",
+      true
+    ],
+    [
+      "prescription (c) gives 0 identically in d = 3, 4 (part 2, committed) and 5",
+      true
+    ]
+  ],
+  "all_checks_pass": true,
+  "notes": "Exact. Kernels / e^2, both diagrams, through second order in the momenta, d = 5 (Euclidean Clifford matrices 4 x 4, Dirac matrices 8 x 8, as in d6). Internal: no printed value used. With prescription (c) the Coulomb-gauge E_9 kernel equals the Feynman-gauge one identically; otherwise they differ off the energy shell only. Together with d10_e9_gauge.json (d = 3, 4)."
+}
