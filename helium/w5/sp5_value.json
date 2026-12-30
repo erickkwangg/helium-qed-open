@@ -1,0 +1,49 @@
+{
+ "checks": {
+  "1_parts": true,
+  "2_norm": true,
+  "3_sp3_rows_reproduced": true,
+  "4_c3_c4": true,
+  "5_d2_ortho": true,
+  "6_noise_asymmetry": true
+ },
+ "notes": [
+  "check 3 at (8, 8, 1500): S_HR_pwave here minus SP3's row +6.00e-11 (at most 2.89e-06)",
+  "check 3 at (8, 8, 1500): S_HR_SP1_form here minus SP3's row -7.11e-10 (at most 2.89e-06)",
+  "check 3 at (8, 8, 1500): <H_R> relative -1.30e-13 (at most 1e-09)",
+  "check 3 at (8, 8, 1500): <H_R_prime> relative +1.35e-15 (at most 1e-09)",
+  "check 3 at (8, 10, 1500): S_HR_pwave here minus SP3's row +7.24e-09 (at most 2.89e-06)",
+  "check 3 at (8, 10, 1500): S_HR_SP1_form here minus SP3's row +8.75e-09 (at most 2.89e-06)",
+  "check 3 at (8, 10, 1500): <H_R> relative +1.78e-13 (at most 1e-09)",
+  "check 3 at (8, 10, 1500): <H_R_prime> relative +2.58e-15 (at most 1e-09)",
+  "check 3 at (10, 8, 1500): S_HR_pwave here minus SP3's row -7.36e-07 (at most 2.17e-04)",
+  "check 3 at (10, 8, 1500): S_HR_SP1_form here minus SP3's row -7.77e-07 (at most 2.17e-04)",
+  "check 3 at (10, 8, 1500): <H_R> relative -1.28e-12 (at most 1e-09)",
+  "check 3 at (10, 8, 1500): <H_R_prime> relative +1.06e-12 (at most 1e-09)"
+ ],
+ "u_parts": {
+  "omega_step_x2": 3.621607100967594e-05,
+  "order_step_x2": 0.00017062707195236726,
+  "noise": 0.00023418728887181217,
+  "half_asymmetry": 0.0
+ },
+ "both": {
+  "(8, 8, 1500)": 190.79850676821104,
+  "(8, 10, 1500)": 190.79859208174702,
+  "(10, 8, 1500)": 190.79852487624655
+ },
+ "value": 190.79852487624655,
+ "u": 0.0004410304318338554,
+ "rule": "SP5",
+ "steps": [
+  "both: Omega 8 -> 10 +1.811e-05, order 8 -> 10 at Omega 8 +8.531e-05",
+  "ket: Omega 8 -> 10 -2.237e-05, order 8 -> 10 at Omega 8 +8.529e-05",
+  "bra: Omega 8 -> 10 -3.998e-04, order 8 -> 10 at Omega 8 +8.530e-05",
+  "Q_only: Omega 8 -> 10 -1.923e-03, order 8 -> 10 at Omega 8 +8.527e-05",
+  "S_HR_weak: Omega 8 -> 10 +2.579e-04, order 8 -> 10 at Omega 8 +8.508e-05",
+  "S_HR_pwave: Omega 8 -> 10 +4.249e-04, order 8 -> 10 at Omega 8 +8.598e-05",
+  "S_HR_SP1_form: Omega 8 -> 10 -1.984e-03, order 8 -> 10 at Omega 8 +8.526e-05",
+  "S_HR_plain: Omega 8 -> 10 +2.661e+00, order 8 -> 10 at Omega 8 +7.647e-05"
+ ],
+ "minus_sp3": 0.000753141246548239
+}

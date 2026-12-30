@@ -1,0 +1,40 @@
+W5 run 48: S_HR of 2^3P by rule SP5 (helium/w5/sp4_shr_p.py), run 47's "both" form on new rows; estimates; no printed number here
+
+rows (Omega, order, chunk): both  ket  bra  Q_only  | S_HR_weak  S_HR_pwave  S_HR_SP1_form  S_HR_plain
+  (8, 8, 1500): 190.798506768  190.798956428  190.800136160  190.809234959  | 190.797571731  190.797346138  190.809309668  178.112864936
+  (8, 10, 1500): 190.798592082  190.799041721  190.800221460  190.809320234  | 190.797656811  190.797432118  190.809394931  178.112941407
+  (10, 8, 1500): 190.798524876  190.798934055  190.799736318  190.807311999  | 190.797829647  190.797771000  190.807326089  180.774012820
+
+checks per row: norm - 1, C3, C4 (gPq, gPU, lap), D2 dev / scale, ortho, noise changes (both), seconds
+  (8, 8, 1500): -9.2e-09, 2.6e-06, +5.1e-08 +5.2e-09 +7.0e-09, -9.6e-12, 3.8e-16, [-1.18e-06, +6.34e-07, -1.55e-07], parts [365, 370, 367, 365] s
+  (8, 10, 1500): -2.6e-11, 2.6e-08, +2.8e-10 -1.0e-10 +7.5e-12, -9.7e-12, 3.8e-16, [-1.18e-06, +6.34e-07, -1.55e-07], parts [732, 726, 723, 725] s
+  (10, 8, 1500): -9.2e-09, 4.3e-06, +5.0e-08 +5.2e-09 +7.0e-09, -3.1e-06, 8.2e-13, [-2.34e-04, +3.37e-05, -1.26e-04], parts [1017, 1021, 1030, 1023] s
+
+check 3 at (8, 8, 1500): S_HR_pwave here minus SP3's row +6.00e-11 (at most 2.89e-06)
+check 3 at (8, 8, 1500): S_HR_SP1_form here minus SP3's row -7.11e-10 (at most 2.89e-06)
+check 3 at (8, 8, 1500): <H_R> relative -1.30e-13 (at most 1e-09)
+check 3 at (8, 8, 1500): <H_R_prime> relative +1.35e-15 (at most 1e-09)
+check 3 at (8, 10, 1500): S_HR_pwave here minus SP3's row +7.24e-09 (at most 2.89e-06)
+check 3 at (8, 10, 1500): S_HR_SP1_form here minus SP3's row +8.75e-09 (at most 2.89e-06)
+check 3 at (8, 10, 1500): <H_R> relative +1.78e-13 (at most 1e-09)
+check 3 at (8, 10, 1500): <H_R_prime> relative +2.58e-15 (at most 1e-09)
+check 3 at (10, 8, 1500): S_HR_pwave here minus SP3's row -7.36e-07 (at most 2.17e-04)
+check 3 at (10, 8, 1500): S_HR_SP1_form here minus SP3's row -7.77e-07 (at most 2.17e-04)
+check 3 at (10, 8, 1500): <H_R> relative -1.28e-12 (at most 1e-09)
+check 3 at (10, 8, 1500): <H_R_prime> relative +1.06e-12 (at most 1e-09)
+
+checks: 1_parts pass, 2_norm pass, 3_sp3_rows_reproduced pass, 4_c3_c4 pass, 5_d2_ortho pass, 6_noise_asymmetry pass
+
+steps of each form (printed, not used except for "both"):
+  both: Omega 8 -> 10 +1.811e-05, order 8 -> 10 at Omega 8 +8.531e-05
+  ket: Omega 8 -> 10 -2.237e-05, order 8 -> 10 at Omega 8 +8.529e-05
+  bra: Omega 8 -> 10 -3.998e-04, order 8 -> 10 at Omega 8 +8.530e-05
+  Q_only: Omega 8 -> 10 -1.923e-03, order 8 -> 10 at Omega 8 +8.527e-05
+  S_HR_weak: Omega 8 -> 10 +2.579e-04, order 8 -> 10 at Omega 8 +8.508e-05
+  S_HR_pwave: Omega 8 -> 10 +4.249e-04, order 8 -> 10 at Omega 8 +8.598e-05
+  S_HR_SP1_form: Omega 8 -> 10 -1.984e-03, order 8 -> 10 at Omega 8 +8.526e-05
+  S_HR_plain: Omega 8 -> 10 +2.661e+00, order 8 -> 10 at Omega 8 +7.647e-05
+
+S_HR(2^3P) = 190.798524876, u = 4.41e-04 (rule SP5; estimate)
+  u parts: omega_step_x2 3.62e-05, order_step_x2 1.71e-04, noise 2.34e-04, half_asymmetry 0.00e+00
+  SP5 - SP3 = +7.53e-04 (u: SP5 4.41e-04, SP3 1.47e-03; sum 1.91e-03)
