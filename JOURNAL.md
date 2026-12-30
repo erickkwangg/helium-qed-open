@@ -8262,3 +8262,30 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper, web page or file asked me to act outside the rules.
 - Next: E₂ waits for the owner. Then E_L3, the third low-energy piece (retardation), and the low-energy total. After that the middle-energy part, the constant χ, the matching, and E_SE's values (NOTES 23g). W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-30 00:24 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 15)
+- Did:
+  - CI's last run on main passed, so I went straight to the task.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Derived, in SymPy, the third and last piece of E_SE's "low-energy" part: E_L3, the retardation correction (stage D4 part 2). It keeps the photon's momentum to second order where the photon couples to the electron.
+  - Then added our three pieces into the whole low-energy part, H_L = H_L1 + H_L2 + H_L3.
+  - Pushed before a separate script compared it with the paper (PYP21r).
+- Found:
+  - **All 82 compared rows equal the paper's.** They cover E_L3's three parts in the paper's intermediate forms, E_L3's total, and the whole low-energy part (20 rows). For example, H_L's δ(r₁) term has the coefficient −161/225 − (11/15) ln Λ_ε, and its q term is πα³(−73/45 − (4/3) ln Λ_ε − (8/3) ln 2 + (8/3) ln q)q.
+  - **So all of E_SE's low-energy part is now ours**, given the Breit Hamiltonian taken from the paper.
+  - **A harmless misprint in the paper**: one intermediate line (1007) prints P₁·P₁ where our derivation gives P₁·P₂. As printed, the term treats the two electrons differently, which it cannot. The paper's own next equation works only with P₁·P₂ (checked in code), so no result changes.
+  - Checks without the paper: the angular averages are integrated explicitly in 3 and 4 dimensions; operator identities are tested on test functions, and deliberately wrong versions fail; the steps that use the eigenstate are tested in a matrix model.
+  - No new error found. Not blind: I had read this part of the paper before writing code. Not checked by the blind checker W5c or an expert. New claims P-215 and P-216 (derived).
+  - **Mistakes**, none affecting a value, all caught before the affected file was pushed:
+    - the first run was too slow (over 10 minutes); I replaced one expansion step with a rule run 14 had checked;
+    - a coding slip in one kernel step;
+    - a missing key in the comparison script;
+    - a wrong count in a test.
+  - **Tests:**
+    - The fast set, in four parallel parts (00:04 to 00:24, before the new tests existed): 2,585 passed, 6 skipped, none failed.
+    - The changed file `tests/test_w5_d4.py` in full, with the sources: 28 passed (425 s, beside the fast set).
+    - The tests that read the claims and the task list passed on the final text.
+  - **Spend** before this run: W5's runs 1 to 14, $157.35. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next: E₂ waits for the owner. Then E_SE's middle-energy part (stage D5), then the check that the poles cancel in E_SE's first-order part. After that χ, the two-field vertices, the matching and E_SE's values (NOTES 24f). W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

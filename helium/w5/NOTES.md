@@ -1151,3 +1151,64 @@ New claims P-213 (D4 part 1 with its comparison) and P-214 (D4 part 1b with its 
 1. E₂ waits for the owner (21g).
 2. **E_L3^Λ**, the retardation part of the low-energy part (lines 873–1045): the resolvent to 1/k⁴, the exponentials to k², and the angular integrals of PYP20's Appendix C. Then LEtot2 (lines 1050–1075) as the sum of our H_L1, H_L2 and H_L3. PYP21r's `patkos:20` is PYP20 = arXiv:2004.12728v2 (Phys. Rev. A 101, 062516 (2020)). Task X1 already read its LaTeX source (`heliuma7v13.tex`, helium/derivation/a7-nonradiative/x1/NOTES.md). X1's `seagull_integrals.py` treats PYP20's single-seagull retardation term and may help D5's H_M2. Read, not trusted: X1 is exploratory.
 3. D5 (the middle-energy part E_M), χ of E₁₃ (22f item 2), the on-shell check of the two-field vertices (22f item 3), D7 (matching and the Fourier transform), step 5 for E_SE and the total of the four terms, D10.
+
+## 24. Run 15 (2026-12-30, GitHub Actions run 52637888099; Claude Opus 5.5, max effort)
+
+### 24a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| d17afcf | Stage D4 part 2 derived: `d4_l3.py` with its output (`d4_l3.json`, `_output.txt`); pushed before its comparison |
+| 48d0485 | Its comparison: `compare_d4c.py`, `_output.txt`, `compare_d4c.json` (with a check of the cited source lines and of the paper's own sum) |
+| cc6f733 | Tests of part 2, in `tests/test_w5_d4.py` |
+| next | This record (NOTES 24, the task entry, claims P-215 and P-216, the journal entry) |
+
+Exact (SymPy), except one check in a matrix model (float64). Not blind: I had read PYP21r's lines 873–1075 (E_L3 and LEtot2) before writing code. While planning, in my reasoning and not in code, I worked out the angular tensor, the d-dependent prefactors of the three pieces, the first form of E_L3^B, and that the electron–electron bracket of E_L3^C needs P₁·P₂ where line 1007 prints P₁·P₁. The protection is the order of work: the derivation was pushed before the comparison script existed.
+
+E₂ was not touched; the owner's decision (21g) is still pending.
+
+### 24b. Stage D4, part 2: E_L3^Λ and H_L^Λ (`d4_l3.py`, about 65 s)
+
+- **Definition.** E_L3 = e²∫_Λ d^dk/((2π)^d 2k) δ⊥^{ij}(k) δ_{k²}⟨p₁^i e^{ik·r₁}(E₀ − H₀ − k)⁻¹p₁^j e^{−ik·r₁}⟩ + (1↔2), the third term of PYP21r's eq:low:1: the same starting point and prefactor as E_L1 and E_L2 (23b), with the k² terms of the exponentials kept. Inputs: 𝓘_ε and its expansion rule (D3 part 1, D4 part 1), the identity 2ph:to:3ph and H_L2 (D4 part 1b), F·F in momentum space (D6 part 4), H_L1 (D4 part 1).
+- **Method.**
+  - The resolvent's (H₀ − E₀)³/k⁴ term is the one whose k² terms give a logarithmic k integral (the lower terms give powers of Λ, dropped as in part 1; a statement, not a check). With e^{ik·r}f(p)e^{−ik·r} = f(p − k) (checked pointwise) and δ⊥^{ij}k^j = 0, the noncommutative expansion in code gives (3/2)k²X² + (p·k)X(p·k) + (p·k)²X + X(p·k)², X = H₀ − E₀.
+  - The angular average of δ⊥^{ij}k̂^mk̂^n in d dimensions, [(d + 1)δ^{ij}δ^{mn} − δ^{im}δ^{jn} − δ^{in}δ^{jm}]/(d(d + 2)), solved in symbolic d from its trace and transversality, and checked against explicit integration over the sphere for all components in d = 3 and d = 4.
+  - A small index canonicalizer contracts the operator words. With J = e²∫d^dk/((2π)^d 2k³) = (2d/(d − 1))(α/π)𝓘_ε: E_L3^A = 3(α/π)𝓘_ε⟨p^aX²p^a⟩, E_L3^B = (2/((d − 1)(d + 2)))(α/π)𝓘_ε⟨d p^ap^bXp^ap^b − p²Xp²⟩, E_L3^C = (2/(d + 2))(α/π)𝓘_ε⟨p²p^aXp^a + p^aXp^ap²⟩.
+  - Eigenstate reductions, checked in a matrix model (commuting Hermitian p's, a symmetric V, eigenvectors of H₀; residual 4 × 10⁻¹⁵, and a random vector fails): ⟨p^aX²p^a⟩ = ⟨(∇₁V)²⟩, ⟨AXA⟩ = ½⟨[A,[V,A]]⟩ for A = p^ap^b and p², and ⟨p²p^aXp^a + p^aXp^ap²⟩ = ⟨[p^ap²,[V,p^a]]⟩.
+  - Electron–nucleus parts with identities checked pointwise on test functions: the printed form of ½[p^ap^b,[v,p^ap^b]] holds as Hermitian parts (d = 2 and 3; not without the Hermitian part); [p₁²,[v₁,p₁²]] = 2[X,[v₁,p₁²]] + 4∇₁v₁·∇₁V (d = 2 and 3, with a negative control); part 1's identity for [p^ip²,[h,p^i]]; Herm(p₁²f(r₁)) → 2(E₀ − V − p₂²/2)f; Σₐ(∇ₐV)² = {NN − 2NF + (1↔2)} + 2F·F at random points, with a negative control.
+  - Electron–electron parts as kernels, for both electrons; the kernel of ½[p^ap^b,[K,p^ap^b]] by two routes, which agree. The symmetric kernels are written in PYP21r's basis (P₁ − P₂)², P₁·P₂, q², (P₁·q)(P₂·q)/q², Y = [(P₁ − P₂)·q]²/q²; Y is then moved by part 1b's identity. Each d-dependent coefficient times 𝓘_ε is expanded by part 1's rule (checked again here, and against the direct series for one coefficient).
+- **Results** (dEV = πZαδ^d(r₁)(E₀ − V − p₂²/2), NN = [(Zα)²/r₁⁴]_ε, NF = [Zαr₁/r₁³]_ε·[αr/r³]_ε, pdp = p₁^iπZαδ^d(r₁)p₁^i, each + (1↔2)):
+  - **E_L3^A = (α/π){(5/6 + ln Λ_ε/2)NN − (5/3 + ln Λ_ε)NF + (1↔2)} + πα³(−5/3 − ln Λ_ε − 2 ln 2 + 2 ln q)q.**
+  - **E_L3^B** = (α/π)⟨(2/225 + ln Λ_ε/120)[p₁²,[V,p₁²]] + (3/25 + ln Λ_ε/20)(p₁^i[p₁^j,[V,p₁^j]]p₁^i + p₁²[p₁^i,[V,p₁^i]])⟩ + (1↔2) = (α/π){(8/225 + ln Λ_ε/30)(NN − NF) + (3/25 + ln Λ_ε/20)(4pdp + 8dEV) + (1↔2)} + α²{−(24/25)(P₁ − P₂)² − (48/25)P₁·P₂ − (64/225)(P₁·q)(P₂·q)/q² − (32/225)Y + ln Λ_ε(…)}.
+  - **E_L3^C** = (α/π){(62/225 + (2/15) ln Λ_ε)(4dEV + NN − NF) + (1↔2)} + α²(124/225 + (4/15) ln Λ_ε)(−(P₁ − P₂)² − q²/2 − 2P₁·P₂ − 2Y − 4(P₁·q)(P₂·q)/q²).
+  - **E_L3^Λ = (α/π){(464/225 + (14/15) ln Λ_ε)dEV + (103/90 + (2/3) ln Λ_ε)NN − (103/45 + (4/3) ln Λ_ε)NF + (12/25 + ln Λ_ε/5)pdp + (1↔2)} + α²{−(68/45 + (2/3) ln Λ_ε)(P₁ − P₂)² − (62/225 + (2/15) ln Λ_ε)q² − (136/45 + (4/3) ln Λ_ε)P₁·P₂ − (112/45 + (4/3) ln Λ_ε)(P₁·q)(P₂·q)/q²} + πα³(−103/45 − (4/3) ln Λ_ε − (8/3) ln 2 + (8/3) ln q)q.**
+  - **H_L^Λ = H_L1 + H_L2 + H_L3 = (α/π){−(161/225 + (11/15) ln Λ_ε)dEV + (53/90 + ln Λ_ε/3)NN − (53/45 + (2/3) ln Λ_ε)NF + (341/450 + (11/30) ln Λ_ε)pdp + (1↔2)} + πα³(−73/45 − (4/3) ln Λ_ε − (8/3) ln 2 + (8/3) ln q)q + α²{−(2/5)(P₁ − P₂)² + (188/225 + (8/15) ln Λ_ε)q² + (64/45 + (4/3) ln Λ_ε)P₁·P₂ − (4/15)(P₁·q)(P₂·q)/q² + σ₁·σ₂(7/27 + ln Λ_ε/9)q²}.** H_L1 and H_L2 are read from parts 1 and 1b's JSON; H_L1's kernel is re-expanded here from its exact-in-d form and equals the stored coefficients.
+  - So all of E_SE's low-energy part is now ours, given its inputs: H⁽⁴⁾ as printed (23b) and the definition eq:low:1.
+
+### 24c. Compared after the push (`compare_d4c_output.txt`): 82 of 82 rows equal
+
+- The d-dependent prefactors of A, B and C (lines 917, 936–941, 991–996) and the k² terms (lines 906–908), 5 rows. The paper writes 2(p·k)²X for our (p·k)²X + X(p·k)²; inside the expectation value, with δ⊥ symmetric, the two are equal, and the row is compared with that reading.
+- E_L3^A (lines 924–930), 6 rows; E_L3^B in both printed forms (lines 965–985), 22 rows; E_L3^C (lines 998–1009), 10 rows; E_L3^Λ (lines 1017–1041), 18 rows; LEtot2 (lines 1055–1074), 20 rows. Each coefficient's finite and ln Λ_ε parts; the q terms with their ln 2 and ln q.
+- **A misprint in line 1007.** The bracket of E_L3^C's electron–electron part prints −2P₁·P₁. That term is not symmetric under exchange of the electrons. Our derivation gives −2P₁·P₂ there, and with that reading both kernel rows are equal. The paper's own next step agrees with the reading: its printed A + B + C, with its identity 2ph:to:3ph, give its printed E_L3^Λ only with −2P₁·P₂ (one more row, checked in code). As printed, the two kernel rows and that sum differ (3 rows kept apart in the JSON). So this is a misprint in an intermediate line. It changes no later expression and no published value.
+- All 60 cited fragments are on their lines.
+
+### 24d. Mistakes and corrections in run 15
+
+All were caught before a push of the affected file; no value changed.
+- The first run of `d4_l3.py` was too slow (over 10 minutes): expanding each coefficient times 𝓘_ε's closed form as one SymPy series took about 50 s per coefficient. I stopped it and used part 1's rule instead (checked there, again here, and against the direct series for one coefficient). Nothing from the stopped run was used.
+- A first version failed at the kernel-basis step: a d-dependent coefficient inside the kernel polynomial. The d-dependent factors are now applied after the basis decomposition.
+- The comparison script first stopped on a missing basis key (σ₁·σ₂q²); fixed before its first complete run.
+- A first test assumed 36 built-in checks; there are 34.
+
+Tests: `tests/test_w5_d4.py` now has 28 tests (three slow, each script re-run whole); all 28 pass with the sources (425 s in full, while the fast set ran beside it; part 2's fast tests alone take about a minute).
+
+### 24e. Status of the claims
+
+New claims P-215 (E_L3^Λ with its comparison) and P-216 (the low-energy total H_L^Λ), at `derived`. Not checked by W5c or an expert.
+
+### 24f. Not done; next steps
+
+1. E₂ waits for the owner (21g).
+2. D5, the middle-energy part E_M = H_M1 + H_M2 (PYP21r lines 1079–1211, eq:EM at line 1203, and Appendix B: two-photon integrals in spheroidal coordinates in d dimensions). X1's `seagull_integrals.py` treats PYP20's single-seagull retardation term and may help with H_M2 (read, not trusted: X1 is exploratory).
+3. With E_L (done), E_M and E_H all ours, the cancellation of 1/ε and ln λ in E_SE's first-order part can be checked (eq:setot:1, eq:setot:2). E_H still lacks E₂ (owner) and χ (22f item 2).
+4. The on-shell check of the two-field vertices (22f item 3), D7 (matching and the Fourier transform), step 5 for E_SE and the total of the four terms, D10.
