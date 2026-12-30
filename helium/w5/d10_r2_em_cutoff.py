@@ -17,7 +17,7 @@ Rule, fixed before the output existed:
      (d10_r2_chi_blocks.json); step 1's S (d10_r2_hydrogen.json).
   1. H_M1's k3 integral with |k3| < K: (1/(2 pi^2)) int_0^K k3 b dk3 exactly, expanded at large K. Checked: no ln K
      (the cutoff form of D5's B_d = 0 at d = 3); its K^0 term equals D5's limit Btil/(2 pi^2) exactly.
-  2. H_M1's k integral: the large-k behaviour of D5's d = 3 integrand, angle-averaged, is -2/k^2 + O(k^-4), with no
+  2. H_M1's k integral: the large-k behaviour of D5's d = 3 integrand, angle-averaged, is -1/k^2 + O(k^-4), with no
      k^-3 term (checked numerically at k = 10^2, 10^3, 10^4, an estimate). So a cutoff gives D5's J plus a power of K,
      and H_M1 in R2 is h1, the d-dimensional value.
   3. H_M2's k2 integral with |k2| < K: (1/(2 pi^2)) [K - k1 ln((K + k1)/k1)] exactly (checked by differentiation), so
@@ -25,7 +25,7 @@ Rule, fixed before the output existed:
      k1 integral also diverges where the exchanged photon is soft, as a mass-renormalization term would).
   4. The k1 integral at d = 3: I(s) = int d^3k/(2pi)^3 [q^2 - (q.k)^2/k^2] k^(s-2)/|q - k|^2 = q^(1+s) I1(s), by D4's
      G(a, b) with s an analytic regulator (terms without |q - k| are scaleless); I1(0) and I1'(0) exactly, each checked
-     by direct quadrature at q = 1 (the angular integral in closed form; 30 digits).
+     by direct quadrature at q = 1 (A by direct quadrature over the angle; 25 digits).
   5. E_M with the cutoff: H_M1 + H_M2 = pi alpha^3 q [a_K ln(K/q) + c_M]. Checked: a_K = 2 x D5's pole (2/3), the
      rule of the other rows (1/(2 eps) <-> ln K).
   6. Beside U: R = U - E_M^cut, the part of R2's pi q block still not derived. Checked: R has no ln q, ln Lambda,
@@ -37,6 +37,11 @@ Rule, fixed before the output existed:
   Negative controls: (a) H_M2 without its k1 ln k1 term leaves ln q in R; (b) the d-dimensional ln q coefficient
   (-8/3) in place of the cutoff's leaves ln q in R; (c) the k3 integral of H_M1 with one bracket term dropped has a
   ln K.
+Fixed after the first run (7e98b92), in the checks only; no formula that gives a value changed, and the first run's
+E_M^cut, R and delta were the values below: item 1's large-K series (SymPy merged ln K into the K^0 term; now each
+partial fraction is expanded by hand), item 2's normalization (the rule said -2/k^2; D5's J subtracts 1/k^2, so it
+is -1/k^2), item 4's G at d = 3 (an int 3 made d/2 a float; now sp.Integer(3)) and item 4's quadrature (the closed
+form lost its digits at large k; now A by direct quadrature over the angle).
 Not covered: the soft region E_M brings (the massive photon's transverse, longitudinal and scalar modes); which of the
 dropped terms of item 7 survive in R2 and where they belong (E_M or E_L's tail); chi at photon mass from its own
 amplitude.
@@ -74,24 +79,27 @@ def bracket(drop=None):
 
 
 def k3_cutoff(drop=None):
-    """(1/(2 pi^2)) int_0^K k3 b dk3, by partial fractions in k3, expanded at large K (K = 1/t)."""
+    """(1/(2 pi^2)) int_0^K k3 b dk3 by partial fractions in k3: a constant term c0 gives c0 K, a term c/(k3 + a) gives
+    c ln((K + a)/a) = c ln K - c ln a + O(1/K). Returns the coefficients of K and ln K and the K^0 term."""
     integrand = sp.apart(sp.together(k3 * bracket(drop)), k3)
-    prim = 0
+    lin, lnK_coeff, rest = 0, 0, 0
     for term in sp.Add.make_args(integrand):
-        prim += sp.integrate(term, (k3, 0, K))
-    expr = sp.expand(sp.expand_log(prim / (2 * sp.pi**2), force=True))
-    # large K: K = 1/t, series in t through t^0
-    ser = sp.series(expr.subs(K, 1 / t), t, 0, 1).removeO()
-    ser = sp.expand(sp.expand_log(ser, force=True))
-    lnK_coeff = sp.simplify(ser.coeff(sp.log(t)) * -1)
-    lin = sp.simplify(ser.coeff(t, -1))
-    rest = sp.simplify(sp.expand(ser - ser.coeff(sp.log(t)) * sp.log(t) - lin / t))
-    return lin, lnK_coeff, rest
+        if not term.has(k3):
+            lin += term
+            continue
+        num, den = sp.fraction(sp.together(term))
+        assert sp.degree(den, k3) == 1 and not num.has(k3), term
+        a = sp.simplify(den.subs(k3, 0) / sp.diff(den, k3))
+        c = sp.simplify(num / sp.diff(den, k3))
+        lnK_coeff += c
+        rest += -c * sp.log(a)
+    n = 2 * sp.pi**2
+    return sp.simplify(lin / n), sp.simplify(lnK_coeff / n), sp.simplify(rest / n)
 
 
 def hm1_large_k(ks=(100, 1000, 10000)):
     """D5's d = 3 integrand of J, (1 + c^2) Btil/(2 k1 k2) at q = 1, averaged over the angle (x = cos theta); returns
-    k^3 (avg + 2/k^2) at each k (it must tend to 0 like 1/k if there is no k^-3 term). Estimate (quadrature)."""
+    k^3 (avg + 1/k^2) at each k (it must tend to 0 like 1/k if there is no k^-3 term). Estimate (quadrature)."""
     out = []
     with mpmath.workdps(40):
         def f(k, x):
@@ -106,7 +114,7 @@ def hm1_large_k(ks=(100, 1000, 10000)):
         for k in ks:
             k = mpmath.mpf(k)
             avg = mpmath.quad(lambda x: f(k, x), [-1, 0, 1]) / 2
-            out.append(float(k**3 * (avg + 2 / k**2)))
+            out.append(float(k**3 * (avg + 1 / k**2)))
     return out
 
 
@@ -134,7 +142,7 @@ def I_of_s():
         c = sp.simplify(term / (K2**ek * L2**el * Q2**eq))
         if el in (0, 1):    # l^0 or l^2: scaleless
             continue
-        g = d4b.G(-ek, -el, 3)
+        g = d4b.G(-ek, -el, sp.Integer(3))
         qpow = sp.simplify(2 * eq + 3 + 2 * ek + 2 * el)
         assert sp.simplify(qpow - (1 + s)) == 0, term
         total += c * g
@@ -146,20 +154,21 @@ def I_of_s():
 
 
 def I_numeric():
-    """I1(0) and I1'(0) at q = 1 by quadrature: (1/(4 pi^2)) int_0^inf dk k^s A(k) with the angular integral
-    A(k) = int_{-1}^{1} (1 - c^2)/(1 + k^2 - 2 k c) dc = (1 + k^2)/(2 k^2) - (1 - k^2)^2/(4 k^3) ln|(1 + k)/(1 - k)|."""
-    with mpmath.workdps(40):
-        def A(k):
-            if k < mpmath.mpf(1) / 1000:   # series near 0
-                return mpmath.mpf(4) / 3 + 0 * k
-            return (1 + k * k) / (2 * k * k) - (1 - k * k) ** 2 / (4 * k**3) * mpmath.log(abs((1 + k) / (1 - k)))
+    """I1(0) and I1'(0) at q = 1 by quadrature: (1/(4 pi^2)) int_0^inf dk k^s A(k), A(k) = int_{-1}^{1} (1 - c^2)/(1 + k^2
+    - 2 k c) dc, with A by direct quadrature over c (no closed form, so no cancellation at small or large k), 25 digits.
+    Also checks the closed form A(k) = (1 + k^2)/(2 k^2) - (1 - k^2)^2/(4 k^3) ln|(1 + k)/(1 - k)| at four points."""
+    with mpmath.workdps(25):
         def A_direct(k):
-            return mpmath.quad(lambda c: (1 - c * c) / (1 + k * k - 2 * k * c), [-1, 1])
-        closed_ok = all(abs(A(mpmath.mpf(k)) - A_direct(mpmath.mpf(k))) < mpmath.mpf(10) ** -25
+            return mpmath.quad(lambda c: (1 - c * c) / (1 + k * k - 2 * k * c), [-1, 0, 1])
+
+        def A_closed(k):
+            with mpmath.workdps(50):
+                return (1 + k * k) / (2 * k * k) - (1 - k * k) ** 2 / (4 * k**3) * mpmath.log(abs((1 + k) / (1 - k)))
+        closed_ok = all(abs(A_closed(mpmath.mpf(k)) - A_direct(mpmath.mpf(k))) < mpmath.mpf(10) ** -20
                         for k in ("0.3", "0.9", "2.5", "17"))
-        pts = [0, mpmath.mpf(1) / 1000, mpmath.mpf(1) / 2, 1, 2, 10, mpmath.inf]
-        i0 = mpmath.quad(A, pts) / (4 * mpmath.pi**2)
-        i0p = mpmath.quad(lambda k: mpmath.log(k) * A(k), pts) / (4 * mpmath.pi**2)
+        pts = [0, mpmath.mpf(1) / 2, 1, 2, mpmath.inf]
+        i0 = mpmath.quad(A_direct, pts) / (4 * mpmath.pi**2)
+        i0p = mpmath.quad(lambda k: mpmath.log(k) * A_direct(k), pts) / (4 * mpmath.pi**2)
     return i0, i0p, closed_ok
 
 
@@ -227,8 +236,8 @@ def main(outdir=HERE):
     Is, I0, I0p, s = I_of_s()
     i0n, i0pn, closed_ok = I_numeric()
     chk["4a_angular_closed_form"] = closed_ok
-    chk["4b_I1(0)_quadrature"] = abs(mpmath.mpf(sp.N(I0, 40)) - i0n) < mpmath.mpf(10) ** -25
-    chk["4c_I1'(0)_quadrature"] = abs(mpmath.mpf(sp.N(I0p, 40)) - i0pn) < mpmath.mpf(10) ** -25
+    chk["4b_I1(0)_quadrature"] = abs(mpmath.mpf(sp.N(I0, 40)) - i0n) < mpmath.mpf(10) ** -18
+    chk["4c_I1'(0)_quadrature"] = abs(mpmath.mpf(sp.N(I0p, 40)) - i0pn) < mpmath.mpf(10) ** -18
     # H_M2^cut / (pi alpha^3 q) = -2 (4 pi)^3 (1/3) (1/(2 pi^2)) [-ln K I1(0) + (ln q I1(0) + I1'(0))] / pi
     pref = -2 * (4 * sp.pi) ** 3 * sp.Rational(1, 3) / (2 * sp.pi**2) / sp.pi
     HM2 = sp.expand(pref * (-lnK * I0 + lnq * I0 + I0p))
@@ -248,10 +257,9 @@ def main(outdir=HERE):
     delta = sp.simplify(sp.expand_log(c_s - 4 * S_const, force=True))
     chk["6c_rest_ln_coefficient_is_4_x_S_s"] = sp.simplify(a_soft - 4 * S.coeff(lnK)) == 0
     # negative controls
-    ctrl_a = sp.expand(U - (HM1_R2 + sp.expand(pref * (-lnK * I0 + lnq * I0))) - 0)  # without k1 ln k1: no lnq term
     ctrl_a = sp.expand(U - (HM1_R2 + pref * (-lnK * I0)))
     chk["6d_control_no_k1_ln_k1_leaves_ln_q"] = ctrl_a.has(lnq)
-    ctrl_b = sp.expand(U - (HM1_R2 + aK * lnK + sp.sympify(-8, ) / 3 * lnq + cM2))
+    ctrl_b = sp.expand(U - (HM1_R2 + aK * lnK + sp.Rational(-8, 3) * lnq + cM2))
     chk["6e_control_d_dimensional_ln_q_leaves_ln_q"] = ctrl_b.has(lnq)
 
     # ---- 7. dropped terms
@@ -268,7 +276,7 @@ def main(outdir=HERE):
         f"   K x {fs(lin)} + ln K x {lnKc} + {fs(rest)} + O(1/K)",
         f"   K^0 term = D5's Btil/(2 pi^2): {chk['1b_k3_cutoff_K0_term_equals_D5_limit']}; no ln K: "
         f"{chk['1a_k3_cutoff_no_ln_K']}; control (one bracket term dropped): ln K coefficient {fs(lnKc_ctrl)}",
-        "2. H_M1, k integral: k^3 (angle average + 2/k^2) at k = 100, 1000, 10000: "
+        "2. H_M1, k integral: k^3 (angle average + 1/k^2) at k = 100, 1000, 10000: "
         + ", ".join(f"{x:.3e}" for x in tails) + " (tends to 0: no k^-3 term, so the cutoff adds only a power of K)",
         f"   so H_M1 in R2 = h1 = {h1}, D5's d-dimensional value",
         "",
