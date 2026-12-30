@@ -1,0 +1,16 @@
+W5 task step 5, part 3 (rule S7, s7_total.py): E_rad = E_SE + E_VP + E_rad2 + E_rad3 from our own pieces
+Units alpha^7 m. Estimates (u_num: numerical u of our inputs, combined linearly, joint budget); He+ exact.
+E_rad = A_T + B h2, h2 = E_2's coefficient (a symbol; no value of it is used here, NOTES 21g); B = -Q10/pi.
+alpha^-1 = 137.035999206, R_inf c = 3.2898419602508e15 Hz (PYP21 Table 6 caption); 1 alpha^7 m = 0.1361543989 MHz; lambda -> 1 (d7_lambda.json: the total does not depend on lambda)
+Guards: h2_not_in_any_term: pass, B_is_rule_S6s: pass, S5_guards: pass, S6_guards: pass, d7_lambda_checks: pass, 2^3S: S_HR_rule: pass, 2^3S: E0_vs_Aznabaev: pass, 2^3S: E4_vs_PYP16: pass, 2^3S: SO1_checks: pass, 2^3S: finite: pass, 2^3S: total equals the sum of its terms: pass, 2^3S: joint u_num <= sum of the four u_num: pass, 2^3S: E_SE equals rule S6's stored A: pass, 2^3S: E_VP equals rule S5's stored value: pass, 2^3S: E_rad2 equals rule S5's stored value: pass, 2^3S: E_rad3 equals rule S5's stored value: pass, 2^3P: E4_rule_guards: pass, 2^3P: S_HR_rule: pass, 2^3P: E0_vs_Aznabaev: pass, 2^3P: E4_vs_PYP16: pass, 2^3P: PS1_checks: pass, 2^3P: PS2_checks: pass, 2^3P: PS2_rows_are_3Po_3Do_3Fo: pass, 2^3P: finite: pass, 2^3P: total equals the sum of its terms: pass, 2^3P: joint u_num <= sum of the four u_num: pass, 2^3P: E_SE equals rule S6's stored A: pass, 2^3P: E_VP equals rule S5's stored value: pass, 2^3P: E_rad2 equals rule S5's stored value: pass, 2^3P: E_rad3 equals rule S5's stored value: pass, He+: E_SE equals rule S6's stored value: pass, He+: E_VP equals rule S5's stored value: pass, He+: E_rad2 equals rule S5's stored value: pass, He+: E_rad3 equals rule S5's stored value: pass
+All guards pass: True
+
+2^3S: E_SE -379.062701065315 (u 1.60e-03), E_VP -36.0957497378472 (u 2.44e-05), E_rad2 -72.4716592187208 (u 4.37e-10), E_rad3 0.223414516694189 (u 1.35e-12)
+2^3S: E_rad = A_T + B h2 with A_T = -487.406695505189 (joint u_num 1.59e-03; the four u_num add to 1.63e-03; u_B50 4.37e-04), B = -0.00845646968796548 (u 7.71e-11)
+2^3S: in kHz: A_T = -66362.56563 (u 2.16e-01), B = -1.151385547 per unit of h2
+2^3S: largest u parts of A_T: S_HR 1.0e-03, Q57 5.7e-04, Q22 1.3e-06, Q28 1.3e-06
+2^3P: E_SE -359.258518520297 (u 1.06e-02), E_VP -34.3838347552363 (u 9.59e-05), E_rad2 -69.096349846342 (u 1.21e-07), E_rad3 0.213009164860757 (u 3.73e-10)
+2^3P: E_rad = A_T + B h2 with A_T = -462.525693957014 (joint u_num 1.06e-02; the four u_num add to 1.07e-02; u_B50 4.17e-04), B = -0.013798147643141 (u 3.16e-09)
+2^3P: in kHz: A_T = -62974.90782 (u 1.44e+00), B = -1.878678498 per unit of h2
+2^3P: largest u parts of A_T: Q57 4.1e-03, S_HR 3.1e-03, S_spin 3.0e-03, E4 3.0e-04
+He+(1S): E_SE -367.553512208453, E_VP -34.7160039603045, E_rad2 -69.8855812218643, E_rad3 0.215442195209767; total -471.939655195412 (-64256.66005 kHz), exact; u_B50 4.21e-04
