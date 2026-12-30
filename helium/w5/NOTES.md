@@ -1212,3 +1212,77 @@ New claims P-215 (E_L3^Λ with its comparison) and P-216 (the low-energy total H
 2. D5, the middle-energy part E_M = H_M1 + H_M2 (PYP21r lines 1079–1211, eq:EM at line 1203, and Appendix B: two-photon integrals in spheroidal coordinates in d dimensions). X1's `seagull_integrals.py` treats PYP20's single-seagull retardation term and may help with H_M2 (read, not trusted: X1 is exploratory).
 3. With E_L (done), E_M and E_H all ours, the cancellation of 1/ε and ln λ in E_SE's first-order part can be checked (eq:setot:1, eq:setot:2). E_H still lacks E₂ (owner) and χ (22f item 2).
 4. The on-shell check of the two-field vertices (22f item 3), D7 (matching and the Fourier transform), step 5 for E_SE and the total of the four terms, D10.
+
+## 25. Run 16 (2026-12-30, GitHub Actions run 52645635063; Claude Opus 5.5, max effort)
+
+### 25a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| eea4092 | Stage D5 part 1 derived: `d5_middle_energy.py` with its output (`d5_middle_energy.json`, `_output.txt`); pushed before its comparison was run |
+| bb702eb | Its comparison: `compare_d5.py`, `_output.txt`, `compare_d5.json` (with a check of the cited source lines and of the paper's own sum) |
+| c143fa5 | Tests, `tests/test_w5_d5.py` |
+| next | This record (NOTES 25, the task entry, claims P-217 and P-218, the journal entry) |
+
+Exact (SymPy) except H_M1's constant, which is a quadrature estimate identified by PSLQ (25b). Not blind: I had read PYP21r's middle-energy section (lines 1079–1208) and Appendix B (lines 2519–2573) before writing code, and I knew the printed results. The protection is the order of work: the derivation was pushed before the comparison was run. I wrote `compare_d5.py` while the derivation was running, before its output existed.
+
+E₂ was not touched; the owner's decision (21g) is still pending.
+
+### 25b. Stage D5, part 1: H_M1, the triple seagull (`d5_middle_energy.py`, about 100 s in all)
+
+- **Input.** The definition E_M1 (lines 1092–1104): three time orderings of three seagull vertices, k₃ radiative. Nothing printed after it is used.
+- **Method.**
+  - The phases of the first two orderings add up to (k₁ + k₂)·r as printed. In the third (line 1099) the radiative photon's phases do not cancel: −2k₃·r₂ is left. With its first factor read as e^{−i(k₁−k₃)·r₂} (k₃ created in one vertex and absorbed in the other, as in the first two) they do. The next printed form (lines 1107–1113) has e^{i(k₁+k₂)·r}, so this is a misprint in one intermediate line.
+  - With H₀ − E₀ dropped (the nonretardation limit), the resolvents give the bracket b = 1/((k₁+k₂)(k₂+k₃)) + 1/((k₁+k₃)(k₁+k₂)) + 1/((k₁+k₃)(k₂+k₃)); ⟨δ⊥^{ij}(k₃)⟩ = ((d−1)/d)δ^{ij} (stage D4 part 1, explicit in d = 3 and 4); δ⊥^{ik}(a)δ⊥^{ik}(b) = d − 2 + (â·b̂)² (explicit vectors, d = 3 to 5). In momentum space (q = k₁ + k₂, Jacobian 1), with (1↔2): H_M1(q) = 2(4πα)³((d−1)/(8d))∫d^dk/(2π)^d∫d^dk₃/(2π)^d (d − 2 + c²)b/(k₁k₂k₃).
+  - The k₃ integral exactly in d: partial fractions, and ∫d^dk/(2π)^d 1/(k(a + k)) = C_d a^{d−2}, C_d = Ω_dΓ(d−1)Γ(2−d)/(2π)^d (checked numerically at d = 3/2, where it converges). The result C_d B_d is also checked whole at d = 3/2. At d = 3, B_d = 0 and C_d has a simple pole; the limit is **K₃ = k₁k₂ ln(k₂/k₁)/(π²(k₁² − k₂²))**.
+  - The k integral: the integrand tends to (d−1)C_d(3−d)k^{d−5} at large k, a scaleless term (zero in dimensional regularization). Subtracted, the rest converges at d = 3, so ε → 0 is taken under the integral: H_M1 = (4/(3π²))α³q J, J = ∫d³k [(1 + c²)ln(k₂/k₁)/(k₁² − k₂²) + 1/k²] at q = 1. H_M1 is finite, so the loop factors do not matter.
+  - J by two quadrature routes (mpmath, 30 digits, integrands at 45): spheroidal coordinates (Jacobian (π/4)(ξ² − η²) derived in SymPy; the subtracted term's η integral in closed form, checked), and spherical coordinates about the midpoint. **J = 13.740 344 090 536 446 054 896 226**; the routes differ by 1.6 × 10⁻³⁰.
+- **Result.** H_M1 = πα³h₁q with **h₁ = 0.590 862 907 413 260 412 556 3** (estimate). PSLQ in {1, ln 2, π², ln²2, ζ(3)} (tolerance 10⁻²², coefficients up to 1000) finds 3h₁ + 1 − 4 ln 2 = 0, so **h₁ = −1/3 + (4/3) ln 2**. This is an identification, not a proof.
+
+### 25c. Stage D5, part 1: H_M2, the single seagull with retardation
+
+- **Input.** The definition E_M2 (lines 1144–1153, j^l(k) = p^l + (i/2)σ^{kl}k^k, line 1158): six time orderings of the vertices A = j₁^n(k₁)e^{ik₁·r₁}, B = j₂^m(k₂)e^{ik₂·r₂} and the seagull S = e^{−i(k₁+k₂)·r₂}.
+- **The retardation expansion, in code.** Each ordering is a word in A, B, S and resolvents R(K) = −1/K + X/K² + O(X²), X = H₀ − E₀. In three orderings k₁ is radiative; they are relabelled (k₁, n) ↔ (k₂, m).
+  - The two orderings with S in the middle have no denominator that mixes k₁ and k₂, so their k₂ integral is scaleless at every order. (e^{ik₂·r₂} and e^{−ik₂·r₂} appear once each in every word, so after the shift p₂ → p₂ ∓ k₂ every numerator is polynomial in k₂.)
+  - The rest is reduced by partial fractions in k₂ (pure powers of 1/k₂ dropped as scaleless), [A, B] = [A, S] = 0, ⟨X …⟩ = ⟨… X⟩ = 0, and word reversal (Hermitian conjugation with k → −k under the integral, i.e. real parts). The zeroth order cancels. The first order equals **−2 Re⟨[[A, X], B]S⟩/(k₁²(k₁ + k₂))**. A wrong-sign target fails (test).
+  - Pointwise on test functions (d = 3, a generic V(r₁, r₂), spin terms as constants): [[A, H₀ − E₀], B]S = (∂₁^n∂₂^mV)e^{ik₁·r}; the spin terms drop out.
+- **To momentum space.** The angular average over k₂ gives (d−1)/d. Only the electron–electron part of V survives ∂₁∂₂. Its transform shifted by e^{ik₁·r} satisfies δ⊥^{mn}(k₁)(q−k₁)^m(q−k₁)^n = δ⊥^{mn}(k₁)q^mq^n. With (1↔2): H_M2 = −2(4πα)³((d−1)/(2d))∫∫[q² − (q·k₁)²/k₁²]/(k₁³|q − k₁|²k₂(k₁ + k₂)).
+- **The integrals, exactly in d.** The k₂ integral is 25b's C_d k₁^{d−2}. The k₁ integral is reduced to stage D4 part 1b's G(a, b) with q·k = (q² + k² − l²)/2. Three terms are not scaleless. G at non-integer a is checked against a direct numerical integral in d = 3. The result is expanded at d = 3 − 2ε after pulling out [(4π)^εΓ(1 + ε)]², one factor per loop, by a series taken factor by factor (checked numerically at ε = 10⁻¹²): **H_M2 = πα³q^{1−4ε}(2/(3ε) + 4/9) = πα³(4/9 + 2/(3ε) − (8/3) ln q)q + O(ε).**
+- **Total: H_M = πα³(1/9 + (4/3) ln 2 + 2/(3ε) − (8/3) ln q)q**, with H_M1's constant from the PSLQ identification.
+- 25 built-in checks; all pass.
+
+### 25d. Compared after the push (`compare_d5_output.txt`): 17 of 18 rows equal
+
+- Equal:
+  - E_M1's bracket, its angular factor and the third ordering with the reading (lines 1099, 1109, 1111);
+  - H_M1's integrand prefactor (lines 1119–1125). The printed (4πα)³(d−1)/(8d) + (1↔2) is read as twice the prefactor, since the kernel depends on |q| only;
+  - H_M1's constant (line 1132): the quadrature value equals −1/3 + (4/3) ln 2 to 4.7 × 10⁻²⁷, and the PSLQ identification equals it exactly;
+  - E_M2's rearranged form (lines 1165–1171). The printed j₂(k₂) is read as j₂^m(k₂). The paper says only "the remainder can be cast in the form"; our expansion confirms it, as a real part, with the scaleless terms dropped;
+  - the double commutator, E_M2's averaged prefactor and H_M2's integrand (lines 1180–1192);
+  - H_M2's pole, finite and ln q terms (line 1196); H_M, eq:EM (line 1204); and the paper's own sum H_M1 + H_M2 = H_M.
+- **The one row that differs is the misprint**: line 1099's third ordering as printed (25b). It changes no later expression and no published value.
+- All 18 cited fragments are on their lines.
+
+### 25e. Mistakes and corrections in run 16
+
+None changed a value. All were caught before a push of the affected file.
+- A `pkill -f` pattern I used to stop a test script matched my own shell command and stopped it. The fast-set processes were not affected.
+- Three numerical checks first failed, from the quadrature, not the formulas. The [1, ∞) rule did not cope with slow algebraic decay, and a logarithm lost its digits near 1. Fixed with a power substitution u = t⁵ and log1p.
+- The first quadrature of J agreed between routes only to 2 × 10⁻⁸. I replaced it with the closed-form inner subtraction, the substitution ξ = 1 + t², a Gauss–Legendre tail and extra working digits. The routes then agree to 1.6 × 10⁻³⁰.
+- A direct SymPy series of H_M2's Gamma functions was too slow (stopped after several minutes). It is now taken factor by factor, with a numerical check.
+- The spheroidal Jacobian check first failed because SymPy did not simplify Abs(J). It now uses J, with its sign checked at a point.
+- A first version of the tests assumed 20 comparison rows and 24 checks; there are 18 and 25.
+
+Tests: `tests/test_w5_d5.py`, 15 tests (two slow: H_M2's exact series and the pointwise double commutator); all 15 pass with the sources (84 s in full; the fast part 3 s).
+
+### 25f. Status of the claims
+
+New claims P-217 (H_M1) and P-218 (H_M2 and the total H_M), at `derived`. Not checked by W5c or an expert.
+
+### 25g. Not done; next steps
+
+1. E₂ waits for the owner (21g).
+2. An exact value of H_M1's constant, to replace the PSLQ identification. The integrand is (1 + c²)ln(k₂/k₁)/(k₁² − k₂²) + 1/k². In spheroidal coordinates its η integral gives dilogarithms; the paper's route is Appendix B's J_ij with non-integer powers.
+3. Not checked: that E_M1 and E_M2 are the whole middle-energy region (the paper checked this with a scattering amplitude), and the vertices and time orderings of the two definitions themselves.
+4. With E_L (24), E_M (here) and E_H, the cancellation of 1/ε and ln λ in E_SE's first-order part can be checked (eq:setot:1, eq:setot:2). E_H still lacks E₂ (owner) and χ (22f item 2).
+5. Then the on-shell check of the two-field vertices (22f item 3), D7 (matching and the Fourier transform), step 5 for E_SE and the total of the four terms, D10.

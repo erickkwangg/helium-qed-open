@@ -8289,3 +8289,36 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper, web page or file asked me to act outside the rules.
 - Next: E₂ waits for the owner. Then E_SE's middle-energy part (stage D5), then the check that the poles cancel in E_SE's first-order part. After that χ, the two-field vertices, the matching and E_SE's values (NOTES 24f). W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-30 00:58 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 16)
+- Did:
+  - CI's last run on main passed, so I went straight to the task.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Derived E_SE's "middle-energy" part (stage D5): the region where the radiative photon and the exchanged photon both carry atomic momenta. It has two pieces:
+    - H_M1, the "triple seagull": three two-photon vertices;
+    - H_M2, one two-photon vertex with the first retardation correction.
+  - Started from the paper's two definitions (PYP21r) and used nothing printed after them.
+  - For H_M2 the code also checks the paper's unexplained step from six time orderings to one double commutator.
+  - Pushed before a separate script compared it with the paper.
+- Found:
+  - **17 of 18 compared rows equal the paper's.** The total is H_M = πα³(1/9 + (4/3) ln 2 + 2/(3ε) − (8/3) ln q)q, as in the paper's eq:EM.
+  - **H_M2 is exact**: πα³(4/9 + 2/(3ε) − (8/3) ln q)q, from Gamma functions in d dimensions.
+  - **H_M1's number is a numerical estimate.** Two independent integration routes give 0.590 862 907 413 260 412 556 3 (they agree to 30 digits). A standard integer-relation search (PSLQ) identifies it as −1/3 + (4/3) ln 2, the paper's value. That is an identification, not a proof.
+  - **The row that differs is a harmless misprint** in one intermediate line (1099). In one of three time orderings, the radiative photon's two phase factors have the same sign, so they do not cancel. With one sign flipped they cancel, as the paper's next line needs. No result changes.
+  - **So all of E_SE's middle-energy part is now ours**, given its two definitions. Not checked: that the two pieces cover the whole region. The paper checked that with a scattering amplitude.
+  - No new error found. Not blind: I had read this part of the paper and knew its results before writing code. Not checked by the blind checker W5c or an expert. New claims P-217 and P-218 (derived).
+  - **Mistakes**, none affecting a value, all caught before the affected file was pushed:
+    - three numerical checks failed at first because of the integration method, not the formulas;
+    - the first integration of H_M1 agreed between routes only to 8 digits, so I rebuilt it;
+    - one SymPy step was too slow and one check could not be simplified; both replaced;
+    - a first test had wrong counts;
+    - a command I used to stop a script also stopped my own shell command (no harm).
+  - I wrote the comparison script while the derivation was running, before its output existed. It ran only after the push.
+  - **Tests:**
+    - The fast set, in four parallel parts (00:33 to 00:46, before the new tests existed): 2,595 passed, 6 skipped, none failed.
+    - The new file `tests/test_w5_d5.py` in full, with the sources: 15 passed (84 s).
+    - The tests that read the claims and the task list passed on the final text.
+  - **Spend** before this run: W5's runs 1 to 15, $164.37. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next: E₂ waits for the owner. Then an exact value for H_M1's number, and the check that the 1/ε poles and ln λ cancel in E_SE's first-order part (it needs E₂ and the constant χ). After that χ, the two-field vertices, the matching and E_SE's values (NOTES 25g). W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress
