@@ -1,0 +1,43 @@
+{
+ "rows": [
+  {
+   "row": "input: C8's F_H (PYP21 lines 679-684) = PYP21r's eq. annals",
+   "ours": "lnLambda**2 - 4*lnLambda*lnalpha - 4*lnLambda*log(Z) - 22*lnLambda*log(2)/3 - 5*lnLambda/3 - 4*lnalpha*log(2) + 163*lnalpha/30 - 4*log(2)*log(Z) + 163*log(Z)/30 - 5*pi**2/18 - 121/60 - 3*log(2)**2 - 61*log(2)/90 + 5*zeta(3)/2",
+   "printed": "lnLambda**2 - 22*lnLambda*log(2)/3 - 5*lnLambda/3 + (lnalpha + log(Z))*(-4*lnLambda - 4*log(2) + 163/30) - 5*pi**2/18 - 121/60 - 3*log(2)**2 - 61*log(2)/90 + 5*zeta(3)/2",
+   "result": "equal",
+   "note": ""
+  },
+  {
+   "row": "chi0 from delta's independence of Z",
+   "ours": "1/6",
+   "printed": "1/6",
+   "result": "equal",
+   "note": "printed chi, line 339"
+  },
+  {
+   "row": "eq. 1S without delta",
+   "ours": "-4*lnLambda*log(Z) - 4*lnLambda*log(2) + 29*lnLambda/15 - 4*log(2)*log(Z) + 163*log(Z)/30 - 7271/1800 - 4*log(2)**2 + 221*log(2)/30",
+   "printed": "lnLambda*(-4*log(Z) - 4*log(2) + 29/15) + (163/30 - 4*log(2))*log(Z) - 7271/1800 - 4*log(2)**2 + 221*log(2)/30",
+   "result": "equal",
+   "note": ""
+  },
+  {
+   "row": "delta, eq:150",
+   "ours": "lnLambda**2 - 4*lnLambda*lnalpha - 18*lnLambda/5 - 10*lnLambda*log(2)/3 - 4*lnalpha*log(2) + 163*lnalpha/30 - 362*log(2)/45 - 5*pi**2/18 + log(2)**2 + 3641/1800 + 5*zeta(3)/2",
+   "printed": "lnLambda**2 + lnLambda*(-4*lnalpha - 18/5 - 10*log(2)/3) + lnalpha*(163/30 - 4*log(2)) - 362*log(2)/45 - 5*pi**2/18 + log(2)**2 + 3641/1800 + 5*zeta(3)/2",
+   "result": "equal",
+   "note": ""
+  },
+  {
+   "row": "delta, eq:151, after the paper's ln Lambda -> ln alpha^2",
+   "ours": "-4*lnalpha**2 - 32*lnalpha*log(2)/3 - 53*lnalpha/30 - 362*log(2)/45 - 5*pi**2/18 + log(2)**2 + 3641/1800 + 5*zeta(3)/2",
+   "printed": "-4*lnalpha**2 - 2*lnalpha*(53/60 + 16*log(2)/3) - 362*log(2)/45 - 5*pi**2/18 + log(2)**2 + 3641/1800 + 5*zeta(3)/2",
+   "result": "equal",
+   "note": "the replacement is the paper's (app:hydr2), not derived here"
+  }
+ ],
+ "n_equal": 5,
+ "n_rows": 5,
+ "source_check_missing": [],
+ "source": "PYP21r = arXiv:2012.00503v2, hela7rad_corrected2.tex"
+}
