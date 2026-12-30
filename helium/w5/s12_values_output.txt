@@ -1,0 +1,15 @@
+W5 task step 5, part 8 (rule S12, s12_shr_p.py): rules S5 to S11 with S_HR of 2^3P from rule SP5
+Units alpha^7 m. Estimates; E_SE = A + B h2 and E_rad = A_T + B h2 with h2 a symbol (no value used, NOTES 21g).
+Guards: (1) SP5's value: its six checks pass, value and u finite: pass; (1) SP4 gives no value: pass; (1) SP3's record: rule SP3, all its checks pass: pass; (2) the use rule: u(SP5) < u(SP3), so SP5 replaces SP3: pass; (3) S5 to S11 passed all their guards: pass; (3) PT1's file passes rule S11's guard (1): pass; (4) S11's functions give S11's stored S_spin of 2^3P: pass; (7) S_HR enters E_SE and E_VP with the stated coefficients, and no other term: pass; (8) h2 enters only through E_SE: pass; 2^3S: S_HR_rule: pass; 2^3S: E0_vs_Aznabaev: pass; 2^3S: E4_vs_PYP16: pass; 2^3S: SO1_checks: pass; (8) 2^3S: B is rule S6's stored B: pass; (5) 2^3S: rule S9's stored values are reproduced with QS1's Q57: pass; 2^3P: E4_rule_guards: pass; 2^3P: S_HR_rule: pass; 2^3P: E0_vs_Aznabaev: pass; 2^3P: E4_vs_PYP16: pass; 2^3P: PS1_checks: pass; 2^3P: PS2_checks: pass; 2^3P: PS2_rows_are_3Po_3Do_3Fo: pass; (8) 2^3P: B is rule S6's stored B: pass; (1) 2^3P: rule S5's input S_HR is SP3's: pass; (5) 2^3P: rule S11's stored values are reproduced with SP3's S_HR, S11's S_spin and QP2's Q57: pass; (6) 2^3P: only S_HR changes from rule S11's inputs: pass; (7) 2^3P: each change from rule S11 is the derivative times the change of S_HR: pass; (9) 2^3P: joint u_num <= sum of the four u_num: pass
+All guards pass: True
+2^3P S_HR: 190.798524876 (u 4.410e-04; rule SP5), replacing 190.797771735 (u 1.470e-03; rule SP3); change +7.531412e-04
+  use rule (SP4, carried by SP5): u(SP5) < u(SP3): True; |SP5 - SP3| = 7.531e-04 against u(SP5) + u(SP3) = 1.911e-03, widened: False
+  dE/dS_HR: E_SE 2.117964691114, E_VP -0.042441318158, E_rad2 0.000000000000, E_rad3 0.000000000000, total 2.075523372956
+2^3P E_SE: -359.259783182788 (u 2.197e-03); was -359.261378309355 (u 4.376e-03); change 0.00159513
+2^3P E_VP: -34.3838725759529 (u 2.750e-05); was -34.3838406116456 (u 7.118e-05); change -3.19643e-5
+2^3P E_rad2: -69.096349846342 (u 1.210e-07); was -69.096349846342 (u 1.210e-07); change 0.0
+2^3P E_rad3: 0.213009164860757 (u 3.731e-10); was 0.213009164860757 (u 3.731e-10); change 0.0
+2^3P E_SE = A + B h2: A = -359.259783182788 (u 2.197e-03), B = -0.013798147643141 (u 3.16e-09); A = -48914.79981 kHz (u 2.991e-01)
+2^3P E_rad = A_T + B h2: A_T = -462.526996440222 (joint u 2.173e-03; was -462.528559602482, u 4.308e-03); A_T = -62975.08516 kHz (u 2.958e-01; change 0.212831 kHz)
+2^3P largest u parts of A_T: S_HR 9.15e-04, S_spin 6.72e-04, E4 3.02e-04, Q57 2.22e-04, Q28 2.49e-05
+2^3S: unchanged from rule S9 (s9_values.json; reproduced with QS1's Q57). He+(1S): rules S5 to S7.
