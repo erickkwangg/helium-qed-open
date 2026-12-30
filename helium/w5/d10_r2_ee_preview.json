@@ -1,0 +1,25 @@
+{
+ "stage": "D10 part 5, preview of step 2 (s1s2 q^2 block)",
+ "checks": {
+  "1_H9_s1s2q2_is_(2/d)(F1p+F2p)": true,
+  "2_tail_s1s2q2_is_(2/d)I_eps": true,
+  "3_SE16_parts_cancel": true,
+  "4_block_constant_from_map": true,
+  "preview_ln_mu_and_ln_K_cancel": true,
+  "target_has_no_ln_alpha": true
+ },
+ "all_checks_pass": true,
+ "SE16_parts": {
+  "E_L": "2/27",
+  "H_9": "-2/27"
+ },
+ "F1p_mu": "-ln_mu/3 - 1/8",
+ "F2p_mu": "1/12",
+ "preview_R2_block": "-2*ln_Lambda/9 - 2*log(2)/9 + 43/216",
+ "D7_block": "-2*ln_Lambda/9 - 2*log(2)/9 + 43/216",
+ "preview_equal": true,
+ "assumptions_not_derived": [
+  "A: H_9 at d = 3 with photon mass = (2/3)(F1'(mu) + F2'(mu))",
+  "B: soft region below K of this block = (2/3) S(mu, K) of step 1"
+ ]
+}

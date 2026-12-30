@@ -1,0 +1,15 @@
+W5 stage D10 part 5: preview of step 2, the sigma1.sigma2 q^2 block (d10_r2_ee_preview.py)
+Units: alpha^2 times sigma1.sigma2 q^2 (the block's coefficient as in D7). Internal.
+
+1. H_9 (s1s2 q^2) = (2/d)(F1' + F2') exactly: True
+2. E_L tail (s1s2 q^2) = (2/d) I_eps exactly: True
+3. O(eps) part of 2/d times each pole: E_L 2/27, H_9 -2/27; sum 0
+4. block constant from the pole map: 43/216 (pole-free group 1/24)
+
+Preview (assumptions A and B, not derived):
+   F1'(mu) = -ln_mu/3 - 1/8, F2'(mu) = 1/12 (step 1's vertex code, Q^1 coefficients)
+   H_9 in R2 = (2/3)(F1' + F2')_mu = -2*ln_mu/9 - 1/36;  soft part (2/3) S = 2*ln_K/9 - 2*ln_mu/9 - 5/27 + 2*log(2)/9;  tail (2/3) T = 2*ln_K/9 - 2*ln_Lambda/9
+   R2 block = -2*ln_Lambda/9 - 2*log(2)/9 + 43/216;  D7's block at Lambda = alpha^2 lambda: -2*ln_Lambda/9 - 2*log(2)/9 + 43/216;  equal: True
+
+Checks: 1_H9_s1s2q2_is_(2/d)(F1p+F2p): pass, 2_tail_s1s2q2_is_(2/d)I_eps: pass, 3_SE16_parts_cancel: pass, 4_block_constant_from_map: pass, preview_ln_mu_and_ln_K_cancel: pass, target_has_no_ln_alpha: pass
+All checks pass: True
