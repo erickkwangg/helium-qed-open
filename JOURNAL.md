@@ -9174,6 +9174,7 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Tests:**
     - The fast set, in three parallel parts on the run's starting commit (8925ba1, 17:49 to 18:00 UTC, in a separate copy of the repository): 2,765 passed, 34 skipped, none failed. This run changed no existing code file. It added two scripts and one test file.
     - The new file `tests/test_w5_d1_chi_mu_gate.py` in full: 5 passed (about 6 s). One test checks the word expansion with explicit matrices and shares no code with the script.
+    - Again on the run's final code (ed304d2, 18:02 to 18:14 UTC, in a fresh copy): 2,770 passed, 34 skipped, none failed. The 5 extra are the new file's tests. The one later commit changes only NOTES text.
     - The tests that read the claims, the task list and the journal passed on the final text.
     - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
   - **Spend** before this run: W5's runs 1 to 39, $379.71. W5's cap is $3,000.
