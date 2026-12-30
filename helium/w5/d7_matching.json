@@ -1,0 +1,49 @@
+{
+ "stage": "W5 D7 part 5: delta by matching to F_H; chi0 from delta's Z-independence",
+ "units": "(pi/Z^6) x energy in alpha^7 m, atomic units; lnalpha = ln(alpha), lnLambda = ln(Lambda), Lambda = alpha^2 lambda (PYP21r's cutoff)",
+ "input_F_H": "C8's HEP_SE x pi/Z^6 (PYP21 lines 679-684), imported from helium/checks/c8/c8_hydrogenic.py",
+ "F_H": "lnLambda**2 - 4*lnLambda*lnalpha - 4*lnLambda*log(Z) - 22*lnLambda*log(2)/3 - 5*lnLambda/3 - 4*lnalpha*log(2) + 163*lnalpha/30 - 4*log(2)*log(Z) + 163*log(Z)/30 - 5*pi**2/18 - 121/60 - 3*log(2)**2 - 61*log(2)/90 + 5*zeta(3)/2",
+ "E1S_without_delta_cutoff_form_chi0_symbol": "8*chi0*log(Z) - 8*chi0 + 8*chi0*log(2) - 4*lnLambda*log(Z) - 4*lnLambda*log(2) + 29*lnLambda/15 - 4*log(2)*log(Z) + 41*log(Z)/10 - 4871/1800 - 4*log(2)**2 + 181*log(2)/30",
+ "chi0": "1/6",
+ "E1S_without_delta_cutoff_form": "-4*lnLambda*log(Z) - 4*lnLambda*log(2) + 29*lnLambda/15 - 4*log(2)*log(Z) + 163*log(Z)/30 - 7271/1800 - 4*log(2)**2 + 221*log(2)/30",
+ "delta": "lnLambda**2 - 4*lnLambda*lnalpha - 18*lnLambda/5 - 10*lnLambda*log(2)/3 - 4*lnalpha*log(2) + 163*lnalpha/30 - 362*log(2)/45 - 5*pi**2/18 + log(2)**2 + 3641/1800 + 5*zeta(3)/2",
+ "delta_after_the_papers_substitution_lnLambda_to_2_lnalpha (not derived)": "-4*lnalpha**2 - 32*lnalpha*log(2)/3 - 53*lnalpha/30 - 362*log(2)/45 - 5*pi**2/18 + log(2)**2 + 3641/1800 + 5*zeta(3)/2",
+ "checks": [
+  {
+   "check": "our 1S value has no ln(alpha) once written with the cutoff Lambda (L' = -2 ln Lambda - 2 ln 2)",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "check": "F_H as imported depends only on ln(Z alpha) and ln(Lambda)",
+   "pass": true,
+   "detail": "{lnalpha, lnLambda, Z}"
+  },
+  {
+   "check": "ln(Z) appears only linearly in delta",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "the ln(Lambda) ln Z term cancels with no free parameter",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "check": "the ln 2 ln Z term cancels with no free parameter",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "check": "delta independent of Z fixes chi0 uniquely",
+   "pass": true,
+   "detail": "[1/6]"
+  },
+  {
+   "check": "with that chi0, delta has no ln Z and no Z",
+   "pass": true,
+   "detail": "lnLambda**2 - 4*lnLambda*lnalpha - 18*lnLambda/5 - 10*lnLambda*log(2)/3 - 4*lnalpha*log(2) + 163*lnalpha/30 - 362*log(2)/45 - 5*pi**2/18 + log(2)**2 + 3641/1800 + 5*zeta(3)/2"
+  }
+ ],
+ "all_checks_pass": true
+}

@@ -1,0 +1,12 @@
+W5 stage D7 part 5: delta by matching the 1S limit to F_H (C8's transcription), and chi0 from delta's Z-independence
+  [pass] our 1S value has no ln(alpha) once written with the cutoff Lambda (L' = -2 ln Lambda - 2 ln 2)
+  [pass] F_H as imported depends only on ln(Z alpha) and ln(Lambda): {lnalpha, lnLambda, Z}
+  [pass] ln(Z) appears only linearly in delta
+  [pass] the ln(Lambda) ln Z term cancels with no free parameter
+  [pass] the ln 2 ln Z term cancels with no free parameter
+  [pass] delta independent of Z fixes chi0 uniquely: [1/6]
+  chi0 = 1/6
+  [pass] with that chi0, delta has no ln Z and no Z: lnLambda**2 - 4*lnLambda*lnalpha - 18*lnLambda/5 - 10*lnLambda*log(2)/3 - 4*lnalpha*log(2) + 163*lnalpha/30 - 362*log(2)/45 - 5*pi**2/18 + log(2)**2 + 3641/1800 + 5*zeta(3)/2
+  delta = lnLambda**2 - 4*lnLambda*lnalpha - 18*lnLambda/5 - 10*lnLambda*log(2)/3 - 4*lnalpha*log(2) + 163*lnalpha/30 - 362*log(2)/45 - 5*pi**2/18 + log(2)**2 + 3641/1800 + 5*zeta(3)/2
+  (pi/Z^6) E_SE^A(1S) without delta, cutoff form: -4*lnLambda*log(Z) - 4*lnLambda*log(2) + 29*lnLambda/15 - 4*log(2)*log(Z) + 163*log(Z)/30 - 7271/1800 - 4*log(2)**2 + 221*log(2)/30
+7 of 7 checks pass
