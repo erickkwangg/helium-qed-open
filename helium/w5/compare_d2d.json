@@ -1,0 +1,98 @@
+{
+ "rows": [
+  [
+   "spin-independent part at eta^2",
+   true
+  ],
+  [
+   "spin part at eta^2",
+   true
+  ],
+  [
+   "spin-independent part at eta^4",
+   true
+  ],
+  [
+   "spin part at eta^4",
+   true
+  ],
+  [
+   "order 12 (q1 absorbed first)",
+   true
+  ],
+  [
+   "order 21 (q2 absorbed first)",
+   true
+  ],
+  [
+   "eta^-2: zero",
+   true
+  ],
+  [
+   "eta^-1: zero",
+   true
+  ],
+  [
+   "eta^0: zero",
+   true
+  ],
+  [
+   "eta^1: zero",
+   true
+  ],
+  [
+   "eta^2, kappa^0 part: zero",
+   true
+  ],
+  [
+   "eta^2, kappa^1 part: zero",
+   true
+  ],
+  [
+   "eta^2, kappa^2 part: zero",
+   true
+  ],
+  [
+   "eta^2: no kappa^3 or higher term",
+   true
+  ]
+ ],
+ "negative_controls": {
+  "without_line_302_term_differs": true,
+  "kappa_coefficient_2_differs": true
+ },
+ "residual_T2D_minus_T2FW": {
+  "eta^-2": [
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  "eta^-1": [
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  "eta^0": [
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  "eta^1": [
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  "eta^2": [
+   "0",
+   "0",
+   "0",
+   "0"
+  ]
+ },
+ "source_fragments_missing": [],
+ "source": "arXiv:2012.00503v2 hela7rad_corrected2.tex eq. trafo3, lines 287-304"
+}

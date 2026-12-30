@@ -1,0 +1,31 @@
+W5: static delta H_1 (PYP21r eq. trafo3) at second order in two static fields, against our Dirac T2
+python 3.12.16, sympy 1.14.0; input d2_onshell_coulomb2.json (9819da0)
+
+A. printed one-field static vertex on the energy shell (|p'| = |p|) against the Dirac U, through eta^4
+  [equal] spin-independent part at eta^2
+  [equal] spin part at eta^2
+  [equal] spin-independent part at eta^4
+  [equal] spin part at eta^4
+
+B. per order of absorption, N_D - N_FW divisible by p^2 - k^2 through eta^4 (no pole left)
+  [equal] order 12 (q1 absorbed first)
+  [equal] order 21 (q2 absorbed first)
+
+C. T2_D - T2_FW with the printed contact (kappa^2 + kappa + 1) e^2 E^2 / 8
+  [equal] eta^-2: zero
+  [equal] eta^-1: zero
+  [equal] eta^0: zero
+  [equal] eta^1: zero
+  [equal] eta^2, kappa^0 part: zero
+  [equal] eta^2, kappa^1 part: zero
+  [equal] eta^2, kappa^2 part: zero
+  [equal] eta^2: no kappa^3 or higher term
+
+Negative controls (must differ):
+  without the off-shell term of line 302: eta^2 residual -5*(-Q3*a3 + a1**2 + a2**2 + a3**2)/16 (1-part) -> differs [pass]
+  with (kappa + 1)^2 in place of kappa^2 + kappa + 1: eta^2 residual -kappa*(-Q3*a3 + a1**2 + a2**2 + a3**2)/4 (1-part) -> differs [pass]
+
+For the record: the contact in the free-spinor version of the one-field vertex (our Z) is (-(kappa + 1)**2/4) q1.q2; the printed version's is (-(kappa^2 + kappa + 1)/4) q1.q2. They differ because the two versions' one-field vertices differ off the energy shell; only the sum with the iteration is fixed.
+
+Source-line check: 12 of 12 cited fragments on their lines
+Rows: 14 of 14 equal. Negative controls: 2 of 2 differ as they must.
