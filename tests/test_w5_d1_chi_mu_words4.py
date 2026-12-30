@@ -172,3 +172,17 @@ def test_rerun_reproduces_files(tmp_path):
     strip = lambda s: [ln for ln in s.splitlines() if not ln.startswith("all checks pass")]  # noqa: E731
     assert strip((tmp_path / "d1_chi_mu_words4_output.txt").read_text()) == \
         strip((W5 / "d1_chi_mu_words4_output.txt").read_text())
+
+
+def test_reading_velocity_correction_gives_the_rest():
+    """NOTES 51g's reading, arithmetic only, from committed JSON: delta_j = -p^2 p/2 in both velocities turns
+    <v.Xv> into -(1/2)<W1 + W2> at the dipole class (run 41: Mm/(3 eps) per unit <v.Xv>); with W's local part
+    (s12, Q4, E) = (2, -1, 0) that equals what is left for H_L and the subtraction's mirror."""
+    reg = json.loads((W5 / "d1_chi_mu_regions.json").read_text())["results"]["mu0"]
+    dip = sp.sympify(reg["dipole_unit_d_dim_per_Mm"]["sum"], locals={"epsilon": eps})
+    Wb = {k: sp.Rational(v) for k, v in RES["kernels"]["W"]["basis_s12_Q4_E"].items()}
+    left = {k: sp.sympify(v, locals={"epsilon": eps}) for k, v in RES["left_for_H_L_and_subtraction_mirror_per_Mm"].items()}
+    for k in ("s12", "Q4", "E"):
+        assert sp.cancel(-sp.Rational(1, 2) * dip * Wb[k] - left[k]) == 0, k
+    # a control: delta_j with the wrong factor (-p^2 p/4) misses
+    assert sp.cancel(-sp.Rational(1, 4) * dip * Wb["s12"] - left["s12"]) != 0
