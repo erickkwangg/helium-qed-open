@@ -158,10 +158,13 @@ def upp_fields(u1, u2, a1, a2, F, gF, hF, G, gG, hG, mu=MU_P):
     return val, np.concatenate([g1, g2], axis=2), lap1, lap2
 
 
-def vectors_free(state, energy, n=8, chunk=1500, y=None):
+def vectors_free(state, energy, n=8, chunk=1500, y=None, starts=None):
     """pweak_trial.vectors_weak (its lines copied unchanged, in its order; psi from F and G as cartesian_derivatives
     forms it) plus U'''s vectors and sums. Returns b, bp, gv, gp, sums, weak (as vectors_weak), free (dict of
-    N-vectors) and fsums (dict of scalars), all divided by 2 pi^2."""
+    N-vectors) and fsums (dict of scalars), all divided by 2 pi^2.
+    starts (added in run 48 for rule SP4, sp4_shr_p.py): the first points of the chunks to sum, a subset of
+    range(0, number of points, chunk); None (the default, every trial row) takes them all. The sums are additive
+    over chunks, so the parts of a row add up to the whole row up to the order of the additions."""
     ev = Evaluator2(state.float_coefficients())
     r1, r2, r, w, *_ = ep.log_rule(n)
     N = len(state.basis)
@@ -177,7 +180,7 @@ def vectors_free(state, energy, n=8, chunk=1500, y=None):
     E0, Z = float(energy), so.Z
     lam = Z**2 / 2
     eye = np.eye(3)[None]
-    for s in range(0, r1.size, chunk):
+    for s in (range(0, r1.size, chunk) if starts is None else starts):
         sl = slice(s, s + chunk)
         a1, a2, a = r1[sl], r2[sl], r[sl]
         phis = phi_fields(ev, a1, a2, a)
@@ -290,12 +293,19 @@ def scalars_free(a, k, c, sc):
 VARIANTS = {"Q_only": (0, 0), "ket": (1, 0), "bra": (0, 1), "both": (1, 1)}   # (a, k / KAPPA)
 
 
-def trial_row(omega, n=8, chunk=1500, prec=512):
+def trial_row(omega, n=8, chunk=1500, prec=512, vectors=None, noise_draws=1):
+    """One row. vectors and noise_draws were added in run 48 for rule SP4 (sp4_shr_p.py); their defaults give every
+    trial row unchanged. vectors: vectors_free's eight outputs, already summed over the parts of a split row (then
+    no quadrature runs here). noise_draws > 1: that many draws of the noise term of the "both" form, the first being
+    the trial's own draw and the others the next numbers of the same generator, in extra columns after the trial's,
+    recorded as noise_changes_both (with <H_R> and <H_R'>)."""
     t0 = time.time()
     st, S, H = sp1.solve_p(omega, prec=prec)
     N = len(st.basis)
     y = np.random.default_rng(Y_SEED).standard_normal(N)
-    b, bp, gv, gp, sums, weak, free, fsums = vectors_free(st, st.energy.mid(), n=n, chunk=chunk, y=y)
+    if vectors is None:
+        vectors = vectors_free(st, st.energy.mid(), n=n, chunk=chunk, y=y)
+    b, bp, gv, gp, sums, weak, free, fsums = vectors
     t_q = time.time()
     s = float(st.s.mid())
     x = np.array([float(v.mid()) for v in st.x])
@@ -324,6 +334,8 @@ def trial_row(omega, n=8, chunk=1500, prec=512):
     rng2 = np.random.default_rng(NOISE_SEED_FREE)
     noise2 = [c_ * (1 + NOISE_EPS * rng2.standard_normal(N)) for c_ in (Af, Bf)]
     cols += [Aq, Af, Bf, By_exact] + noise2
+    for _ in range(noise_draws - 1):                # rule SP4's extra draws (columns 19, 20, ...); none by default
+        cols += [c_ * (1 + NOISE_EPS * rng2.standard_normal(N)) for c_ in (Af, Bf)]
     G, means, ortho = sh.gram(S, H, st.x, st.energy, cols, prec=prec)
     hr, hrp = means[2], means[3]
     qbar = sums["q"] / s
@@ -396,6 +408,10 @@ def trial_row(omega, n=8, chunk=1500, prec=512):
                                                                          ("S_HR_SP1_form", t_sp1))} if ref else None),
            "seconds_quadrature": round(t_q - t0), "seconds": round(time.time() - t0),
            "label": "TRIAL (exploratory, not a rule): S_HR of 2^3P with a derivative-free p-wave piece U'' on both sides"}
+    if noise_draws > 1:
+        out["noise_changes_both"] = [0.5 * (G[18 + 2 * d][17 + 2 * d] + G[17 + 2 * d][18 + 2 * d]) - forms["both"]["smooth"]
+                                     for d in range(noise_draws)]
+        out["H_R"], out["H_R_prime"] = hr, hrp
     return out
 
 
