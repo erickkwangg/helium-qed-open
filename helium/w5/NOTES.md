@@ -3243,3 +3243,87 @@ The fourth reruns both scripts and must reproduce the files. It is slow (about 8
 2. **Step 3 of 45b, χ_R2 with a photon mass.** J_μ(a, b) comes first. 45g item 3's precision applies (the subgraphs keep ε for their ultraviolet poles), and so does 46c's symmetrization. It also needs step 4b's lesson: every zero test over a common denominator (sp.cancel). Likely more than one run.
 3. A second gauge that does test the Feynman-gauge numerator would have to be non-covariant, for example Coulomb gauge. The engine has no such propagator. A judgment: not worth building while step 3 is open.
 4. As before: sharper 2³P inputs after a method step. None of 2 to 4 changes a verdict.
+
+## 48. Run 39 (2026-12-30, GitHub Actions run 52795308236; Claude Opus 5.5, max effort)
+
+### 48a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 08d96f9 | Rule D1 part 2, step 3a (`d1_chi_mu_engine.py`): the engine at photon mass; pushed before any output |
+| 3aa67a2 | A fix before any output: the first full run crashed while formatting its lines (48e) |
+| 8d54afe | Step 3a applied once: `d1_chi_mu_engine.json` and `_output.txt` |
+| 3921e8b | Tests of step 3a, `tests/test_w5_d1_chi_mu_engine.py` |
+| c6d4fb1 | Rule step 3b (`d1_chi_mu_hard.py`): χ at photon mass from the four diagrams; pushed before any output |
+| 5d56eab | Step 3b applied once: `d1_chi_mu_hard.json` and `_output.txt`, committed as produced (check 7 fails, 48c) |
+| 0b14684 | Tests of step 3b, `tests/test_w5_d1_chi_mu_hard.py` |
+| (next) | This record, claim P-253, the task entry, the journal entry |
+
+Exact (SymPy), with numerical checks of the integral table. Internal: the targets of step 3a are our own committed photon-mass values from a Feynman-parameter route; step 3b's checks use only our own values; no printed value is read. E₂ was not touched; the owner's decision (21g) is still pending.
+
+Why this step: 47g item 1 waits for the owner. Item 2, 45b's step 3 (χ_R2), starts with the integral table at photon mass, J_μ. Step 3a is to step 3 what step 1 was to step 2: the engine with J_μ, tested where the answer is already known. It took less of the run than planned, so step 3b followed.
+
+### 48b. Step 3a: the engine at photon mass (`d1_chi_mu_engine_output.txt`, 27 s)
+
+- **What.** R2's photon propagator −ig/(k² − μ²) in step 1's engine. Only the integral table is new: J_μ(a, b) = ∫_J [(−k² + μ²)^a (−k² + 2k·t)^b]⁻¹, expanded in μ as the sum of two regions, each exact in D:
+  - hard (k ~ m): Σₙ binom(−a, n) μ^{2n} J(a + n, b), with step 1's J;
+  - soft (k ~ μ): the electron propagator expanded in k²/(2k·t), with the static integral I(a, c) = Γ(c/2)Γ(a + c/2 − D/2)/(2Γ(a)Γ(c)) μ^{D − 2a − c} (one Schwinger parameter).
+  - The soft terms carry μ^{−2ε}. For odd c they also carry Γ(1/2 + ε) and odd powers of μ, which the hard region never has. At each power of μ the hard region's infrared poles cancel the soft region's ultraviolet poles, and ln μ comes from μ^{−2ε} = exp(−2ε ln μ).
+- The rest is step 1's engine, imported unchanged. The integrand's k² is written as (k² − μ²) + μ². The projection solve is linear and does not depend on μ, so it runs once per component (power of μ, μ^{−2ε}, Γ(1/2 + ε)), and the components are summed before the ε expansion.
+- **Results** (α/π; ln μ = ln(μ/m); O(μ) dropped; ε kept for the ultraviolet poles only):
+  - **F₁ and F₂ through Q² equal our committed photon-mass values**, exactly through ε⁰ (`d10_r2_step3_targets.json`, from D1's Feynman parameters with zμ² in Δ): F₁(0) before renormalization ln μ + 1 + 1/(4ε); F₁′ −(1/3) ln μ − 1/8; F₁'s Q² coefficient −(1/20) ln μ − 11/240; F₂ at Q⁰, Q¹, Q²: 1/2, 1/12, 1/60. The three values also stored in `d10_r2_hydrogen.json` agree.
+  - **No negative power of μ is left in the vertex.** Single integrals reach μ⁻⁶ (up to J_μ(1, 8)), but every negative power cancels inside each projection, before the solve.
+  - **The self-energy at photon mass:** δm = 3/(4ε) + 1, with no ln μ, equal to step 2's δm in d dimensions through ε⁰ (the mass shift is infrared finite). δZ = −ln μ − 1 − 1/(4ε), equal to −F₁(0) (the Ward identity at photon mass) and to `d10_r2_hydrogen.json`'s δZ₂.
+  - **Recorded for step 3b, not a check:** Σ = A(w)p̸ + B(w), w = p² − 1, has negative powers of μ at w² and w³, from the threshold at p² = (1 + μ)² (45b). At ε = 0: A at w², −π/(16μ); A at w³, 7π/(64μ) − 1/(24μ²); B at w², π/(8μ); B at w³, −5π/(32μ) + 1/(12μ²). Their μ⁰ parts, w⁰ to w³: A: −1/2 − 1/(4ε), (1/2) ln μ + 3/4, −(3/4) ln μ − 7/8, ln μ + 25/24; B: 3/2 + 1/ε, −ln μ − 1, ln μ + 3/4, −ln μ − 2/3.
+- **Checks:** 6 of 6 pass on the first complete run (48e), identical under a second hash seed.
+  1. J_μ from the regions against quadrature of its Feynman-parameter form at D = 3.7 and μ = 1/500, for 9 index pairs up to b = 7: relative differences 10⁻²⁷ to 6 × 10⁻¹⁶.
+  2. The 43 tables J_μ(a, b) with a, b ≥ 1 that the run used: no pole contains ln μ, and the only pole is J_μ(1, 1)'s ultraviolet 1/ε at μ⁰. The odd-power parts have no pole.
+  3. The vertex: c₃ = 0, no 1/Q terms, odd orders in s vanish, no negative powers of μ.
+  4. The 9 comparisons above.
+  5. δm and δZ above.
+  6. Controls, each failing as it must: the hard region alone gives F₁′ = −1/8 − 1/(6ε), d dimensions' slope with its pole and no ln μ; the odd-c soft terms with the wrong sign fail check 1 (relative differences up to 2).
+
+### 48c. Step 3b: the amplitude at photon mass (`d1_chi_mu_hard_output.txt`, 185 s)
+
+- **What.** Step 2's four diagrams (box, two vertex corrections with the exact tree propagator, the inner self-energy), Feynman gauge, on-shell scheme, with step 3a's J_μ in every loop integral. Each component is carried separately through the counterterms, the subtraction of step 3a's form factors (exact in ε per component), the division by p₂² − 1 and step 2b's symmetrization p₂ → p₁ + p₃ − p₂. Each component is Lorentz invariant on its own, since the functions of μ they multiply are independent. Step 2's, 2b's and 3a's code is imported unchanged.
+- **Results:**
+  - The Ward identity δZ = −F₁(0) holds per component. No pole is left in any component: the subtracted vertices divide by p₂² − 1 and the self-energy by (p₂² − 1)². This is the off-shell vertex check at photon mass.
+  - No λ¹ part, and no λ⁰ part in any component, negative powers of μ included. (The self-energy brings 1/μ and 1/μ² terms, 48b. The JSON does not store each diagram's λ⁰ part, so where they cancel is not recorded.)
+  - **The μ⁰ part of the symmetrized λ² kernel is (−(2/3) ln μ − 1/6) q₁·q₂**, exactly through ε⁰, with no pole left. The reading at rest (p₁ = p₃ = 0, no symmetrization) gives the same. Its ln μ coefficient is 2χ₋₁ = −2/3, with step 2b's χ₋₁ (check 6).
+  - **One term with a negative power of μ survives at λ²: −(3π/16) q₁·q₂/μ** after symmetrization. It sits in the component μ⁻¹ · μ^{−2ε} · Γ(1/2 + ε), so it comes entirely from the soft region (k ~ μ); the hard region gives only even, non-negative powers of μ. All 1/μ² terms cancel.
+  - Controls, each failing as it must: F₂ with the wrong sign leaves V1's pole; the hard region alone gives d dimensions' χ, 1/6 − 1/(3ε), step 2b's through ε⁰.
+- **Checks:** 8 of 9 pass, and the output is identical under a second hash seed. **Check 7, 45b's gate, fails** on the 1/μ term: 45b says that if a negative-power term has the structure q₁·q₂, the design is revisited before χ_R2 is read. The output is committed as produced, and its JSON marks χ_R2 as gated. I expected a term like this before writing step 3b, from the self-energy's 1/μ terms and the symmetrization's p₂² − 1 → −q₁·q₂. But the pushed rule (c6d4fb1) states only the gate, not that expectation, so the expectation is not on record before the output.
+- **Not read, by that gate.** The μ⁰ part equals the expression 41b requires of χ_R2, −(2/3) ln μ − 1/6. I knew that target. It is not compared or used until the 1/μ term is understood (48g). No comparison script was written.
+
+### 48d. What this settles
+
+- **Step 3a:** the engine has the photon-mass integral table, tested on the two pieces whose answers we have: the on-shell vertex through Q², and the self-energy's counterterms with the Ward identity. It is a second route to R2's vertex. Independent of `d10_r2_hydrogen.py` and `d10_r2_step3_targets.py`: the integrals (regions of on-shell integrals here; Feynman parameters with μ in Δ there) and the Dirac algebra (step 1's contraction identities; D1's index substitution there, 45c). Shared: the projection method, the Gordon identity and the Feynman-rule constant.
+- **Step 3b:** the amplitude at photon mass is consistent: the Ward identity per component, no pole left, no λ⁰ part. Its μ⁰ part has the form χ q₁·q₂.
+- **Open: the soft-region term −(3π/16) q₁·q₂/μ.** A reading, not shown: it is the static electron's energy dependence on the scale μ, which a massive photon brings. R2's NRQED soft region with the same photon would contain it at higher order in binding/μ, which R2 drops (45b, 37b). If so, it drops out of the matching, and χ_R2 is the μ⁰ part. This must be shown in code before χ_R2 is read.
+- No value or verdict changes. The per-term table's counts are unchanged: 13 agree, 2 in between, 8 more than 3U apart (each with an earlier explanation), 4 waiting for E₂.
+
+### 48e. Mistakes and corrections in run 39
+
+- **A crash before writing.** The first full run of step 3a (08d96f9) stopped after 28 s while formatting its output lines: one dictionary key was spelled two ways. It printed and wrote nothing. Fixed in 3aa67a2 before any output.
+- **Before step 3a's push:** my draft had leftover placeholder code in the bookkeeping of check 2. I replaced it before the push.
+- **One scratch run before step 3a's push**, outside the repository: check 1 alone (the integral table against quadrature, and its wrong-sign control). It reads no target. Its numbers equal the committed ones.
+- Step 3b: no scratch run before its push, and no mistake found.
+
+### 48f. Status of the claims
+
+New claim P-253 (steps 3a and 3b), at `derived`. Not checked by W5c or an expert.
+
+Tests: `tests/test_w5_d1_chi_mu_engine.py`, 9 tests. The 8 fast ones take about 1 s:
+- the committed values against the two target files, the Ward identity, δm against step 2, and the recorded controls;
+- the self-energy's w¹ to w³ coefficients against a Feynman-parameter route at D = 4 and μ = 10⁻⁵ (mpmath quadrature, no code shared with the engine). The differences are 2 to 3 × 10⁻⁵, the size of the dropped O(μ) terms, for values up to 8 × 10⁸. A control with ln μ's coefficient off by 1/10 fails;
+- J_μ's μ⁰ expansion in ε and its negative powers, for six index pairs, against quadrature at D = 4 and μ = 10⁻⁵.
+
+The ninth, a rerun that reproduces both files, is slow (about 30 s). All 9 pass.
+
+`tests/test_w5_d1_chi_mu_hard.py`, 4 tests. The 3 fast ones take about 1 s: the checks as produced (check 7 false, the other 8 true); the μ⁰ part, its reading at rest, its ln μ coefficient against step 2b's committed pole, and the counterterms against step 3a's; the single 1/μ term and the controls, the hard region alone against step 2b's χ. The fourth, a rerun that reproduces both files, is slow (about 3 minutes). All 4 pass (146 s).
+
+### 48g. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **45b's gate: the term −(3π/16) q₁·q₂/μ.** Compute the soft region of the same four diagrams with static electron propagators (k ~ μ; 45b's optional third route). Set it beside R2's NRQED soft region with the same massive photon (37b, 41b). Show whether the 1/μ term belongs to the orders in binding/μ that R2 drops, and whether R2's soft regions keep exactly the μ⁰ parts. Only then read χ_R2. Then compare it with 41b's −(2/3) ln μ − 1/6 by a separate script, and with it word A's gap (37b).
+3. As before: sharper 2³P inputs after a method step. None of 2 and 3 changes a verdict.

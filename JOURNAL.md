@@ -9106,3 +9106,40 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without that decision: step 3, χ with a photon mass, likely more than one run. It is a method check and changes no verdict. The owner may prefer to pause W5 until the decision.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-30 17:28 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 39)
+- Did:
+  - CI's last run on main was cancelled (at 1c8a700), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Took step 3 of run 36's plan: χ with a photon mass. χ is the strength of the self-energy's term in the square of the electric field. Our second way of taming the infinities (scheme "R2") gives the photon a tiny mass μ. In that scheme, χ was so far only fixed by asking one block of E_SE to come out right (run 32). This step derives it from its own amplitude.
+  - Step 3a: the loop integrals with a photon mass. Each one splits into a part from high photon momenta and a part from momenta near μ. I tested them on the electron's form factors and self-energy, where we already have the answers by another method.
+  - Step 3b: the four diagrams of χ's amplitude, with the photon mass.
+  - Each script was pushed before its output.
+- Found:
+  - **Step 3a works.** The integrals agree with direct numerical integration to 16 digits or better. The form factors through second order equal our committed photon-mass values exactly (9 of 9). The self-energy passes the Ward identity. All 6 checks pass.
+  - **Step 3b: the amplitude is consistent.** The Ward identity holds, no infinite part is left, and the lowest order cancels. 8 of 9 checks pass.
+  - **The part that stays finite as μ → 0 has the expected form**: (−(2/3) ln μ − 1/6) times q₁·q₂. That is the χ run 32 required. I knew that value.
+  - **But one check failed: a gate set in run 36's plan.** One extra term survives, and it grows like 1/μ: −(3π/16) q₁·q₂/μ. It has the same form as χ's own term. The plan says: if that happens, rethink before reading χ.
+  - So I did not read χ from it or compare it, and the output is committed as produced.
+  - The extra term comes only from photon momenta near μ. My reading, not yet shown: the low-energy theory with the same photon mass has the same term, at an order the scheme drops on both sides. That must be shown in code.
+  - No value changed. The per-term table's counts are unchanged: 13 agree, 2 in between, 8 more than 3U apart (each with an earlier explanation), 4 waiting for E₂.
+  - New claim P-253 (derived). Internal: no printed value used. Not blind: I knew the targets. Not checked by the blind checker W5c or an expert.
+  - **Mistakes:**
+    - The first full run of step 3a crashed before writing anything: a name spelled two ways. Fixed before any output.
+    - Placeholder code in a draft, replaced before the push.
+    - One scratch run before step 3a's push: the integral check alone, which reads no target.
+    - In this record, before the commit: I first cited the wrong claim (P-238 for P-239). I first wrote that my expectation of the failed check was on record before the run; it was only in an uncommitted draft. And I first named where the 1/μ terms cancel, which the output does not show. All three fixed.
+  - **Tests:**
+    - The fast set, in three parallel parts on 3921e8b (step 3a's code and tests), 17:06 to 17:22 UTC, in a separate copy of the repository: 2,762 passed, 34 skipped, none failed. The 8 extra over run 38 are the new file's fast tests.
+    - Again on the run's final code (0b14684, 17:23 to 17:37 UTC, in a fresh copy): 2,765 passed, 34 skipped, none failed. The 3 extra are step 3b's fast tests. Later commits change only text.
+    - The new files in full: `tests/test_w5_d1_chi_mu_engine.py`, 9 passed (29 s); `tests/test_w5_d1_chi_mu_hard.py`, 4 passed (146 s). Their slow tests rerun the scripts and reproduce the files.
+    - Both outputs are the same under a second hash seed.
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+    - The tests that read the claims, the task list and the journal passed on the final text.
+  - **Spend** before this run: W5's runs 1 to 38, $370.78. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 38: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Without that decision: the gate (NOTES 48g). Compute the part of the same diagrams from photon momenta near μ on its own, and set it beside the scheme's low-energy theory. Only then read χ with a photon mass and compare it with run 32's value. A method check; it changes no verdict. The owner may prefer to pause W5 until the decision.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress
