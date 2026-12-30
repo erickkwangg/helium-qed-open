@@ -1,0 +1,17 @@
+TRIAL (exploratory, not a rule): S_HR of 2^3P, SP3's p-wave piece in the weak form
+
+Omega  N    order  weak form          SP3's form         SP1's form         <psi|g_p>    x.g_p(weak)  C1       C2       D
+3      40   8      190.800446560188   190.833185133699   190.797217644934   +2.52e-03    -3.94e-06    1.1e-04  6.3e-07  6.0e-07
+4      70   8      190.788756721076   190.770804426913   190.816866321546   -6.35e-04    -7.06e-07    2.5e-04  1.5e-06  1.4e-06
+5      112  8      190.799407329338   190.803773405775   190.815135214085   +2.07e-04    -1.73e-08    5.0e-04  2.6e-06  1.2e-06
+6      168  8      190.796674789242   190.795449661148   190.812273428755   -6.25e-05    -7.30e-08    9.4e-04  4.9e-06  1.5e-06
+
+Steps at order 8 (weak, SP3's, SP1's form), and each form's step over the step of SP3's <psi|g_p>
+(a reading of NOTES 13e's K, not a result):
+  3 -> 4: -1.169e-02  -6.238e-02  +1.965e-02    K_weak +3.7  K_SP3 +19.8
+  4 -> 5: +1.065e-02  +3.297e-02  -1.731e-03    K_weak +12.7  K_SP3 +39.2
+  5 -> 6: -2.733e-03  -8.324e-03  -2.862e-03    K_weak +10.1  K_SP3 +30.9
+
+For orientation, SP3's committed rows (run 5; the weak form was not run at these bases):
+  Omega 8: SP3's form 190.797346138010, SP1's form 190.809309669196, <psi|g_p> -1.15e-05
+  Omega 10: SP3's form 190.797771735388, SP1's form 190.807326865847, <psi|g_p> -2.47e-06
