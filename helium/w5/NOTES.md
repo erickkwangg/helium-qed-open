@@ -1416,3 +1416,43 @@ This settles 26h item 2 up to the paper's last step, and item 3 given F_H. In pu
   2. χ₀ is fixed here by F_H. A derivation independent of F_H, from the one-loop low-energy scattering off a Coulomb field, would still be a second route; JCP05's eq. (3.43) a third (W5c to re-transcribe it blind).
   
   26h items 1, 4 and 5 stand.
+
+### 26j. Stage D7 part 6: E_SE^B in coordinate space, for triplet states (`d7_coord.py`, 2 s), added after 26i
+
+This does the first half of 26h item 5. In push order: 64bd17a (the derivation, pushed before its comparison), 5b7d6e2 (`compare_d7g.py`), 22bd707 (tests).
+
+- **Input.** E_SE^B from 26b (`d7_sum.json`: the electron–electron kernels in momentum space, with h₂ a symbol) and χ₀ = 1/6 from 26i.
+- **Steps.**
+  - The kernels are rewritten in the total momentum P = p₁ + p₂ and the relative momenta p and p′ = p + q:
+    - (P₁ − P₂)² = q² + 4p·p′
+    - P₁·P₂ = (P² − q² − 4p·p′)/4
+    - (P₁·q)(P₂·q)/q² = (P^iP^j/4 − p′^ip^j)T^ij/q² − q²/4 + P²/12 − p·p′/3, with T^ij = q^iq^j − δ^ij q²/3
+    - All three are checked with explicit vectors, plus a negative control.
+  - The triplet rules: σ₁^{ij}σ₂^{ij} = 2, and P²δ³(r) and p²δ³(r) vanish. So a q² with no other q dependence acts as −2p·p′, and p·p′ becomes p δ³(r) p.
+  - The transforms:
+    - T^ij/q² → (δ^ij r² − 3r^ir^j)/(4πr⁵). Checked by differentiating 1/(4πr); the tensor is traceless, so there is no δ³(r) part.
+    - The kernels q and q ln q → 1/r⁴ and ln r/r⁴. Checked exactly, from the general formula for the Fourier transform of r^ν (itself checked at ν = −1 and −2) and its derivative at ν = −4. Checked numerically as well (an estimate): the paper's subtracted integrals (app:Fourier) were evaluated at cutoffs 10⁻⁶ and 10⁻⁸, and the error falls in proportion to the cutoff.
+- **Result** (atomic units, α⁷m pulled out, λ → 1 as in the paper, L = 2 ln α⁻² − 2 ln 2):
+  - p δ³(r) p: −2108/675 − (98/45)L
+  - P^iP^j(δ^ij r² − 3r^ir^j)/r⁵: −1/(60π)
+  - p^i(δ^ij r² − 3r^ir^j)/r⁵ p^j: 1/(15π)
+  - ln r/r⁴: −4/(3π)
+  - 1/r⁴: (1/π)[(4/3)L + (4/3) ln α − (4/3)γ − h₂ + a rational constant] (the constant is in `d7_coord_output.txt`)
+  - h₂ (E₂) enters only the 1/r⁴ coefficient, as −h₂/π. χ₀ enters only there too.
+  - 13 built-in checks; all pass. The output is the same under three hash seeds.
+- **Compared after the push** (`compare_d7g_output.txt`) with SE:coord (lines 2024–2031): **6 of 6 rows equal.**
+  - p δ³(r) p (line 2026) and both tensor terms (line 2028).
+  - ln r/r⁴, and the ln α⁻² and γ parts of the 1/r⁴ coefficient (line 2029).
+  - All 20 cited fragments are on their lines, among them the identities and triplet rules (lines 2005–2018) and the transforms (lines 2828–2847).
+- **Not compared:** the rational and ln 2 parts of the 1/r⁴ coefficient, because they contain E₂, whose comparison waits for the owner (21g). So E_SE^B in coordinate space is now ours and checked, except where E₂ enters.
+- **Two slips**, both fixed before the affected file was pushed; no value changed:
+  - My first negative control for the third identity swapped p and p′. That cannot fail, because T^ij is symmetric. It now changes a coefficient.
+  - The first run of the comparison reported two rows as different. It had read coefficients from an unexpanded expression.
+- Tests: `tests/test_w5_d7c.py` now has 25 tests. All 25 pass with the sources (11 s); without them, 24 pass and 1 is skipped. The 5 new ones check:
+  - the stored output;
+  - both scripts, re-run in a copy of the folder;
+  - the exact transforms;
+  - that h₂ enters only the 1/r⁴ coefficient and no compared row;
+  - a negative control: a changed (P₁·q)(P₂·q)/q² coefficient passes the derivation's own checks but fails three comparison rows.
+- New claim P-223 (derived). Not checked by W5c or an expert.
+- **Next**, replacing the first half of 26h item 5: step 5, E_SE's values for 2³S and 2³P from E_SE^A (26b), this coordinate form and δ (26i), with E₂ kept as a symbol until the owner decides. Then the total of the four terms, the two-field vertices on the energy shell, and D10. 26h items 1 and 4, and 26i's next steps, stand.

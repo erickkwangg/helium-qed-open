@@ -8369,3 +8369,14 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - New claim P-222 (derived). Tests: `tests/test_w5_d7c.py` now has 20 tests; all pass with the sources (6 s). The tests that read the claims and the task list passed on the final text.
 - Next: as above, without the δ and χ steps: E₂ waits for the owner; then the ln Λ → ln α² step (with W3's Bethe-logarithm part), the λ cancellation, the Fourier transform of the electron–electron terms, and E_SE's values (NOTES 26h and 26i).
 - Status: in progress
+
+## 2026-12-30 01:53 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 17, second addendum)
+- Did: With time still left, I took the next step in the notes (stage D7 part 6). I rewrote the electron–electron part of E_SE, which until now was written in momentum space, in coordinate space for triplet states. I pushed it before a separate script compared it with the paper.
+- Found:
+  - **Every coefficient that E₂ cannot reach equals the paper's eq. SE:coord: 6 of 6 rows.** They are the p δ³(r) p term, the two tensor terms, the ln r/r⁴ term, and the ln α and γ parts of the 1/r⁴ term.
+  - Not compared: the rest of the 1/r⁴ term, because it contains E₂, which waits for the owner.
+  - The two Fourier transforms this step needs (of q and q ln q) were checked two ways: exactly, with a general formula, and numerically, with the paper's own definition.
+  - Two slips, both fixed before the affected file was pushed. A negative control could never fail, and a comparison first read its coefficients wrongly. No value changed.
+  - New claim P-223 (derived). Tests: `tests/test_w5_d7c.py` now has 25 tests; all pass with the sources (11 s).
+- Next: E_SE's values for 2³S and 2³P (step 5), with E₂ kept as a symbol until the owner decides. Then the cancellation of the cutoff λ, the ln Λ → ln α² step and the total of the four terms (NOTES 26h to 26j).
+- Status: in progress
