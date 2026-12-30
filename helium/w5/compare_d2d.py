@@ -72,7 +72,7 @@ FRAGMENTS = [
 
 def check_sources(src):
     """Return the list of fragments not found on their cited lines (empty if all are)."""
-    path = Path(src) / "hela7rad_corrected2.tex"
+    path = Path(src) / "pyp21r" / "hela7rad_corrected2.tex"      # the layout of W5_SOURCES the other tests use
     lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
     bad = []
     for name, ln, frag in FRAGMENTS:
@@ -126,6 +126,7 @@ def load_dirac():
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--sources", default=None)
+    ap.add_argument("--outdir", default=str(HERE), help="where compare_d2d.json goes (tests use a temporary one)")
     args = ap.parse_args(argv)
     rows = []
 
@@ -223,7 +224,7 @@ def main(argv=None):
         "source_fragments_missing": src_bad,
         "source": "arXiv:2012.00503v2 hela7rad_corrected2.tex eq. trafo3, lines 287-304",
     }
-    (HERE / "compare_d2d.json").write_text(json.dumps(res, indent=1) + "\n")
+    (Path(args.outdir) / "compare_d2d.json").write_text(json.dumps(res, indent=1) + "\n")
     return res
 
 
