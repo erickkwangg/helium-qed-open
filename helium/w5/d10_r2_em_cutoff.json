@@ -1,0 +1,107 @@
+{
+ "stage": "D10 part 5, step 5b part 1 (E_M in d = 3 with a photon-momentum cutoff, beside step 5a's U)",
+ "units": "pi alpha^3 q; m = 1; ln_K = ln(K/m), ln_mu = ln(mu/m)",
+ "checks": {
+  "0a_h1_from_D5_equals_step_5a_s": true,
+  "1a_k3_cutoff_no_ln_K": true,
+  "1b_k3_cutoff_K0_term_equals_D5_limit": true,
+  "1c_k3_cutoff_linear_term": true,
+  "1d_control_bracket_term_dropped_has_ln_K": true,
+  "2a_no_k^-3_term_in_H_M1s_k_integrand": true,
+  "3a_k2_cutoff_integral": true,
+  "4a_angular_closed_form": true,
+  "4b_I1(0)_quadrature": true,
+  "4c_I1'(0)_quadrature": true,
+  "5a_ln_K_coefficient_is_twice_D5s_pole": true,
+  "5b_ln_q_coefficient_is_minus_ln_K_s": true,
+  "6a_rest_free_of_ln_q_ln_Lambda_ln_alpha_h2_chi0": true,
+  "6b_rest_is_a_function_of_K/mu": true,
+  "6c_rest_ln_coefficient_is_4_x_S_s": true,
+  "6d_control_no_k1_ln_k1_leaves_ln_q": true,
+  "6e_control_d_dimensional_ln_q_leaves_ln_q": true
+ },
+ "all_checks_pass": true,
+ "H_M1_k3_cutoff": {
+  "K_linear": "1/(pi**2*(k1 + k2))",
+  "ln_K": "0",
+  "K0": "log((k2/k1)**(k1*k2/pi**2))/(k1**2 - k2**2)"
+ },
+ "H_M1_large_k_tails_k=1e2,1e3,1e4": [
+  0.0047220419505691075,
+  0.0004722220419445057,
+  4.7222222041944445e-05
+ ],
+ "H_M1_R2": "-1/3 + 4*log(2)/3",
+ "I1_of_s": "-tan(pi*s/2)/(2*pi*s*(s**2 - 4))",
+ "I1_0": "1/16",
+ "I1p_0": "0",
+ "I1_0_quadrature": "0.0625000000000000000000000032312",
+ "I1p_0_quadrature": "1.87356330321471715037764696977e-25",
+ "H_M2_cutoff": "4*ln_K/3 - 4*lnq/3",
+ "c_M2": "0",
+ "E_M_cutoff": {
+  "ln(K/q)": "4/3",
+  "c_M": "-1/3 + 4*log(2)/3",
+  "c_M_numeric": "0.5908629074132604125563095"
+ },
+ "E_M_D7": {
+  "pole": "2/3",
+  "finite": "-8*lnq/3 + 1/9 + 4*log(2)/3"
+ },
+ "U": "4*ln_mu/3 - 4*lnq/3 + 7/9",
+ "rest_R": "-4*ln_K/3 + 4*ln_mu/3 - 4*log(2)/3 + 10/9",
+ "rest_as_soft_region": {
+  "ln(K/mu)": "4/3",
+  "c_s": "-10/9 + 4*log(2)/3",
+  "c_s_numeric": "-0.1869148703645173652214683",
+  "delta_beyond_4S": "0",
+  "delta_numeric": "0"
+ },
+ "controls": {
+  "without_k1_ln_k1": "-4*ln_K/3 + 4*ln_mu/3 - 4*lnq/3 - 4*log(2)/3 + 10/9",
+  "d_dimensional_ln_q": "-4*ln_K/3 + 4*ln_mu/3 + 4*lnq/3 - 4*log(2)/3 + 10/9",
+  "k3_bracket_term_dropped_ln_K": "-1/(2*pi**2)"
+ },
+ "dropped_scaleless_terms_of_H_M2": [
+  {
+   "word": "ABS",
+   "k2_power": -1,
+   "coefficient": "4/k1"
+  },
+  {
+   "word": "ABXS",
+   "k2_power": -1,
+   "coefficient": "-2/k1**2"
+  },
+  {
+   "word": "ASXB",
+   "k2_power": -2,
+   "coefficient": "-4/k1"
+  },
+  {
+   "word": "ASXB",
+   "k2_power": -1,
+   "coefficient": "2/k1**2"
+  },
+  {
+   "word": "AXSB",
+   "k2_power": -1,
+   "coefficient": "-2/k1**2"
+  }
+ ],
+ "log_candidates_k2^-2": [
+  "ASXB"
+ ],
+ "not_done": [
+  "the soft region E_M brings, with the massive photon's transverse, longitudinal and scalar modes, to be set beside -R",
+  "which of the dropped terms survive in R2 and whether they belong to E_M or to E_L's tail",
+  "chi at photon mass from its own amplitude"
+ ],
+ "inputs": [
+  "d5_middle_energy.py (b, H_M1's integrand, H_M2's kernel, word algebra)",
+  "d4_l2c.py (G)",
+  "d5_m1_exact.json (h1)",
+  "d10_r2_chi_blocks.json (U, D7's E_M)",
+  "d10_r2_hydrogen.json (S)"
+ ]
+}
