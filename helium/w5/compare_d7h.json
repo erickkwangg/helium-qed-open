@@ -1,0 +1,150 @@
+{
+ "compared_with": "PYP21r arXiv:2012.00503v2, app:lambda (eq. D1, lines 2589-2613; lines 2697-2701) and lines 1935-1937",
+ "paper_side_transcription": "helium/checks/c1/c1_lambda.py E_rad_lambda_D1() (task C1)",
+ "rows": [
+  {
+   "row": "A: 1/r^4",
+   "ours": "-8/(3*pi)",
+   "printed": "-8/(3*pi)",
+   "equal": true
+  },
+  {
+   "row": "A: <H_R' G' H_R> (second order)",
+   "ours": "-2/(3*pi)",
+   "printed": "-2/(3*pi)",
+   "equal": true
+  },
+  {
+   "row": "A: E0 E^(4)",
+   "ours": "8/(3*pi)",
+   "printed": "8/(3*pi)",
+   "equal": true
+  },
+  {
+   "row": "A: E^(4) <1/r>",
+   "ours": "-4/(3*pi)",
+   "printed": "-4/(3*pi)",
+   "equal": true
+  },
+  {
+   "row": "A: W Z^2/r1^2",
+   "ours": "-2/(3*pi)",
+   "printed": "-2/(3*pi)",
+   "equal": true
+  },
+  {
+   "row": "A: W^2 Z/r1 (W = E0 + Z/r2 - 1/r)",
+   "ours": "-2/(3*pi)",
+   "printed": "-2/(3*pi)",
+   "equal": true
+  },
+  {
+   "row": "A: Z r1.r/(r1^3 r^3)",
+   "ours": "4/(3*pi)",
+   "printed": "4/(3*pi)",
+   "equal": true
+  },
+  {
+   "row": "A: Z^2/r1^4",
+   "ours": "-1/(2*pi)",
+   "printed": "-1/(2*pi)",
+   "equal": true
+  },
+  {
+   "row": "A: [P1.P2] (momentum space)",
+   "ours": "-8/3",
+   "printed": "-8/3",
+   "equal": true
+  },
+  {
+   "row": "A: [sigma1.sigma2 q^2] (momentum space)",
+   "ours": "-2/9",
+   "printed": "-2/9",
+   "equal": true
+  },
+  {
+   "row": "A: p delta^3(r) p",
+   "ours": "32/15",
+   "printed": "32/15",
+   "equal": true
+  },
+  {
+   "row": "A: p1 Z^2/r1^2 p1",
+   "ours": "-1/(3*pi)",
+   "printed": "-1/(3*pi)",
+   "equal": true
+  },
+  {
+   "row": "A: p1 pi Z delta(r1) p1",
+   "ours": "-11/(15*pi)",
+   "printed": "-11/(15*pi)",
+   "equal": true
+  },
+  {
+   "row": "A: p1^2 (Z/r1) p2^2",
+   "ours": "1/(3*pi)",
+   "printed": "1/(3*pi)",
+   "equal": true
+  },
+  {
+   "row": "A: p1^i Z/(r1 r)(d^ij + r^i r^j/r^2) p2^j",
+   "ours": "-2/(3*pi)",
+   "printed": "-2/(3*pi)",
+   "equal": true
+  },
+  {
+   "row": "A: p2^2 Z^2/r1^2",
+   "ours": "-1/(3*pi)",
+   "printed": "-1/(3*pi)",
+   "equal": true
+  },
+  {
+   "row": "A: pi Z delta(r1) <1/r>",
+   "ours": "-2/(3*pi)",
+   "printed": "-2/(3*pi)",
+   "equal": true
+  },
+  {
+   "row": "A: pi Z delta(r1) E0",
+   "ours": "2/(15*pi)",
+   "printed": "2/(15*pi)",
+   "equal": true
+  },
+  {
+   "row": "A: pi Z delta(r1) p2^2",
+   "ours": "-11/(15*pi)",
+   "printed": "-11/(15*pi)",
+   "equal": true
+  },
+  {
+   "row": "A: pi Z delta(r1)/r2",
+   "ours": "2*(11*Z - 1)/(15*pi)",
+   "printed": "2*(11*Z - 1)/(15*pi)",
+   "equal": true
+  },
+  {
+   "row": "B: E^lambda + E_Bethe^lambda = 0 with the identity's delta term dropped (lines 2697-2701)",
+   "ours": "holds",
+   "printed": "stated",
+   "equal": true
+  },
+  {
+   "row": "B: cutoff dependence of delta disappears with the Bethe logarithm; ln(Lambda) -> ln(alpha^2) (lines 1935-1937)",
+   "ours": "holds",
+   "printed": "stated",
+   "equal": true
+  }
+ ],
+ "rows_equal": 22,
+ "rows_total": 22,
+ "whole_D1_equal": true,
+ "input_equals_stored": true,
+ "reading_line_2699": {
+  "delta_dropped_sum": "0",
+  "Y1_dropped_operators_left": [
+   "W Z^2/r1^2",
+   "p1 Z^2/r1^2 p1",
+   "p2^2 Z^2/r1^2"
+  ]
+ }
+}
