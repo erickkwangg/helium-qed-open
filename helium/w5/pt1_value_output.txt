@@ -1,0 +1,35 @@
+Rule PT1: the 3P^o (Q_B) and 1P^o (Q_C) spin rows of 2^3P by a transformed sum (estimates)
+
+Checks:
+  (1) norm: pass (max |norm_ratio - 1| = 9.2e-09)
+  (2) check A: pass (max relative difference 4.4e-16)
+  (3) check B: pass (max relative difference 5.0e-15)
+  (4) check C: pass (max relative difference 1.2e-04 (order 8), 1.2e-07 (order 10))
+  (5) check D: pass (s_g 9.1e-06, transformed = plain 1.1e-04 (relative))
+  (6) check E: pass (PS1's rows found for all rows: True; max |plain - PS1| = 2.756734077125067e-12)
+
+3Po, variant 'nuclear': rows (Omega, order) -> transformed | plain
+    (6,8): -0.015038925009 | -0.013581928934
+    (8,8): -0.015285382886 | -0.014140143465
+    (10,8): -0.015436702650 | -0.014495443058
+    (6,10): -0.015038924564 | -0.013581928955
+  D8 = -2.465e-04, D10 = -1.513e-04 (plain -3.553e-04), rho = 0.614, power tail 6.71e-04 (p = 0.91); checks (7) pass, (8) pass
+  candidate -0.015436702650, u 6.72e-04 (basis 6.71e-04, quadrature 8.89e-10, noise 5.75e-08, half_asymmetry 0.00e+00)
+3Po, variant 'full': rows (Omega, order) -> transformed | plain
+    (6,8): -0.015730236624 | -0.013581928934
+    (8,8): -0.015896783965 | -0.014140143465
+    (10,8): -0.015961474493 | -0.014495443058
+    (6,10): -0.015730239296 | -0.013581928955
+  D8 = -1.665e-04, D10 = -6.469e-05 (plain -3.553e-04), rho = 0.388, power tail 7.94e-05 (p = 2.67); checks (7) pass, (8) pass
+  candidate -0.015961474493, u 1.29e-04 (basis 1.29e-04, quadrature 5.34e-09, noise 1.39e-09, half_asymmetry 0.00e+00)
+  => 3Po: variant 'full', check (9) pass: value -0.015961474493, u 1.29e-04
+
+1Po, variant 'nuclear': rows (Omega, order) -> transformed | plain
+    (6,8): -0.057031007507 | -0.056297857845
+    (8,8): -0.057030415376 | -0.056456779434
+    (10,8): -0.057030328319 | -0.056559453547
+    (6,10): -0.057031007602 | -0.056297858083
+  D8 = 5.921e-07, D10 = 8.706e-08 (plain -1.027e-04), rho = 0.147, power tail 2.82e-08 (p = 6.31); checks (7) pass, (8) pass
+  candidate -0.057030328319, u 1.75e-07 (basis 1.74e-07, quadrature 1.89e-10, noise 4.49e-10, half_asymmetry 0.00e+00)
+  => 1Po: variant 'nuclear', check (9) pass: value -0.057030328319, u 1.75e-07
+
