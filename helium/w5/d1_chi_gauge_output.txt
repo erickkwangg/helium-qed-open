@@ -1,0 +1,32 @@
+W5 stage D1 part 2, step 4: chi of delta H_3 in a general covariant gauge (NOTES 45b, 46h)
+Units: alpha/pi; D = 4 - 2 eps; (4 pi)^eps Gamma(1 + eps) pulled out per loop; m = 1; the gauge part is the coefficient of a = 1 - xi, photon propagator -i [g - a k k/k^2]/k^2
+Method: step 2's hard region, exact tree propagators and on-shell renormalization; the gauge term -k ... k / k^4 in every diagram and in the counterterms; step 1's Breit-frame projections for the on-shell vertex
+
+  vertex gauge part (Breit frame, through s^6), projections vanish: {"gamma": false, "P": false, "q": true}; single terms of the expansion with a nonzero integral: {"gamma": 49, "P": 49, "q": 0}
+  self-energy gauge part: {"A_series": ["-1/(4*epsilon*(2*epsilon - 1))", "1/(4*epsilon*(2*epsilon - 1))", "-3*(epsilon + 1)/(8*epsilon*(2*epsilon - 1)*(2*epsilon + 1))", "(epsilon + 2)/(4*epsilon*(2*epsilon - 1)*(2*epsilon + 1))"], "B_series": ["1/(4*epsilon*(2*epsilon - 1))", "-1/(8*epsilon*(2*epsilon - 1))", "(epsilon + 1)/(8*epsilon*(2*epsilon - 1)*(2*epsilon + 1))", "-(epsilon + 2)/(16*epsilon*(2*epsilon - 1)*(2*epsilon + 1))"], "dm_a": "0", "dZ_a": "0"}
+  gauge part of B: {"lam^0": "(2*epsilon - 3)/(8*epsilon*(2*epsilon - 1)*(2*epsilon + 1))", "lam^1": "0", "lam^2": {"coefficients": {"s11": "(2*epsilon - 3)/(16*epsilon*(2*epsilon - 1)*(2*epsilon + 1))", "s22": "-(epsilon - 2)/(4*epsilon*(2*epsilon - 1)*(2*epsilon + 1))", "s12": "1/(8*epsilon*(2*epsilon - 1)*(2*epsilon + 1))", "s13": "1/(16*epsilon*(2*epsilon + 1))", "s23": "1/(8*epsilon*(2*epsilon - 1)*(2*epsilon + 1))"}, "is_linear_form": true}}
+  gauge part of V1: {"lam^0": "-(2*epsilon - 3)/(8*epsilon*(2*epsilon - 1)*(2*epsilon + 1))", "lam^1": "0", "lam^2": {"coefficients": {"s11": "-(2*epsilon - 3)/(16*epsilon*(2*epsilon - 1)*(2*epsilon + 1))", "s22": "(epsilon - 2)/(4*epsilon*(2*epsilon - 1)*(2*epsilon + 1))", "s12": "-1/(8*epsilon*(2*epsilon - 1)*(2*epsilon + 1))", "s13": "-1/(16*epsilon*(2*epsilon + 1))", "s23": "-1/(8*epsilon*(2*epsilon - 1)*(2*epsilon + 1))"}, "is_linear_form": true}}
+  gauge part of V2: {"lam^0": "-(2*epsilon - 3)/(8*epsilon*(2*epsilon - 1)*(2*epsilon + 1))", "lam^1": "0", "lam^2": {"coefficients": {"s11": "-(2*epsilon - 3)/(16*epsilon*(2*epsilon - 1)*(2*epsilon + 1))", "s22": "(epsilon - 2)/(4*epsilon*(2*epsilon - 1)*(2*epsilon + 1))", "s12": "-1/(8*epsilon*(2*epsilon - 1)*(2*epsilon + 1))", "s13": "-1/(16*epsilon*(2*epsilon + 1))", "s23": "-1/(8*epsilon*(2*epsilon - 1)*(2*epsilon + 1))"}, "is_linear_form": true}}
+  gauge part of SE: {"lam^0": "(2*epsilon - 3)/(8*epsilon*(2*epsilon - 1)*(2*epsilon + 1))", "lam^1": "0", "lam^2": {"coefficients": {"s11": "(2*epsilon - 3)/(16*epsilon*(2*epsilon - 1)*(2*epsilon + 1))", "s22": "-(epsilon - 2)/(4*epsilon*(2*epsilon - 1)*(2*epsilon + 1))", "s12": "1/(8*epsilon*(2*epsilon - 1)*(2*epsilon + 1))", "s13": "1/(16*epsilon*(2*epsilon + 1))", "s23": "1/(8*epsilon*(2*epsilon - 1)*(2*epsilon + 1))"}, "is_linear_form": true}}
+  G: {"lam^0": "-(2*epsilon - 3)/(8*epsilon*(2*epsilon - 1)*(2*epsilon + 1))", "lam^1": "0", "lam^2": {"coefficients": {"s11": "-(2*epsilon - 3)/(16*epsilon*(2*epsilon - 1)*(2*epsilon + 1))", "s22": "(epsilon - 2)/(4*epsilon*(2*epsilon - 1)*(2*epsilon + 1))", "s12": "-1/(8*epsilon*(2*epsilon - 1)*(2*epsilon + 1))", "s13": "-1/(16*epsilon*(2*epsilon + 1))", "s23": "-1/(8*epsilon*(2*epsilon - 1)*(2*epsilon + 1))"}, "is_linear_form": true}}
+  sum of the gauge parts: {"lam^0": "0", "lam^1": "0", "lam^2": "0"}
+  combined numerator zero through lam^6: True
+  Ward pattern per diagram: {"B": true, "V1": true, "V2": true, "SE": true}
+  gauge part of B at lam^2, symmetrized: multiple of q1.q2: False; s12 coefficient (epsilon - 2)/(4*epsilon*(2*epsilon - 1)*(2*epsilon + 1))
+  gauge part of V1 at lam^2, symmetrized: multiple of q1.q2: False; s12 coefficient -(epsilon - 2)/(4*epsilon*(2*epsilon - 1)*(2*epsilon + 1))
+  gauge part of V2 at lam^2, symmetrized: multiple of q1.q2: False; s12 coefficient -(epsilon - 2)/(4*epsilon*(2*epsilon - 1)*(2*epsilon + 1))
+  gauge part of SE at lam^2, symmetrized: multiple of q1.q2: False; s12 coefficient (epsilon - 2)/(4*epsilon*(2*epsilon - 1)*(2*epsilon + 1))
+  chi in a general covariant gauge: -(epsilon - 1)*(epsilon + 1)*(2*epsilon**2 - epsilon + 2)/(6*epsilon*(2*epsilon - 1)*(2*epsilon + 1))
+  chi of step 2b (Feynman gauge):   -(epsilon - 1)*(epsilon + 1)*(2*epsilon**2 - epsilon + 2)/(6*epsilon*(2*epsilon - 1)*(2*epsilon + 1))
+  negative controls: {"gauge_term_in_box_only_leaves_nonzero_sum": true, "V1_gauge_part_wrong_sign_leaves_nonzero_sum": true, "external_legs_off_shell_combined_numerator_nonzero": true, "vertex_gauge_part_is_a_cancellation_of_nonzero_single_terms": true, "off_shell_first_nonzero_lam_order_of_combined_numerator": 4, "off_shell_combined_numerator_at_that_order": "c_off*(2*epsilon - 3)*(-c_off + s11 - s22)/(4*epsilon*(2*epsilon - 1)*(2*epsilon + 1))"}
+
+  check 1_vertex_gauge_part_vanishes_through_s^6: False
+  check 2_dm_a_and_dZ_a_vanish: True
+  check 3_no_pole_left_V1_V2_SE: True
+  check 4_gauge_parts_cancel_in_the_sum: True
+  check 5_each_diagram_gauge_part_nonzero_at_lam0: True
+  check 6_Ward_pattern_B=SE=-G_V1=V2=+G: True
+  check 7_chi(a)_equals_step_2b_chi_for_every_a: False
+  check 8_negative_controls_fail: True
+  check 9_exact_no_floats: True
+All checks pass: False

@@ -1,0 +1,192 @@
+{
+ "G": {
+  "lam^0": "-(2*epsilon - 3)/(8*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+  "lam^1": "0",
+  "lam^2": {
+   "coefficients": {
+    "s11": "-(2*epsilon - 3)/(16*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+    "s12": "-1/(8*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+    "s13": "-1/(16*epsilon*(2*epsilon + 1))",
+    "s22": "(epsilon - 2)/(4*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+    "s23": "-1/(8*epsilon*(2*epsilon - 1)*(2*epsilon + 1))"
+   },
+   "is_linear_form": true
+  }
+ },
+ "all_checks_pass": false,
+ "checks": {
+  "1_vertex_gauge_part_vanishes_through_s^6": false,
+  "2_dm_a_and_dZ_a_vanish": true,
+  "3_no_pole_left_V1_V2_SE": true,
+  "4_gauge_parts_cancel_in_the_sum": true,
+  "5_each_diagram_gauge_part_nonzero_at_lam0": true,
+  "6_Ward_pattern_B=SE=-G_V1=V2=+G": true,
+  "7_chi(a)_equals_step_2b_chi_for_every_a": false,
+  "8_negative_controls_fail": true,
+  "9_exact_no_floats": true
+ },
+ "chi_general_gauge": "-(epsilon - 1)*(epsilon + 1)*(2*epsilon**2 - epsilon + 2)/(6*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+ "chi_step_2b": "-(epsilon - 1)*(epsilon + 1)*(2*epsilon**2 - epsilon + 2)/(6*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+ "combined_numerator_is_zero_through_lam^6": true,
+ "gauge_parts": {
+  "B": {
+   "lam^0": "(2*epsilon - 3)/(8*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+   "lam^1": "0",
+   "lam^2": {
+    "coefficients": {
+     "s11": "(2*epsilon - 3)/(16*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+     "s12": "1/(8*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+     "s13": "1/(16*epsilon*(2*epsilon + 1))",
+     "s22": "-(epsilon - 2)/(4*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+     "s23": "1/(8*epsilon*(2*epsilon - 1)*(2*epsilon + 1))"
+    },
+    "is_linear_form": true
+   }
+  },
+  "SE": {
+   "lam^0": "(2*epsilon - 3)/(8*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+   "lam^1": "0",
+   "lam^2": {
+    "coefficients": {
+     "s11": "(2*epsilon - 3)/(16*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+     "s12": "1/(8*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+     "s13": "1/(16*epsilon*(2*epsilon + 1))",
+     "s22": "-(epsilon - 2)/(4*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+     "s23": "1/(8*epsilon*(2*epsilon - 1)*(2*epsilon + 1))"
+    },
+    "is_linear_form": true
+   }
+  },
+  "V1": {
+   "lam^0": "-(2*epsilon - 3)/(8*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+   "lam^1": "0",
+   "lam^2": {
+    "coefficients": {
+     "s11": "-(2*epsilon - 3)/(16*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+     "s12": "-1/(8*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+     "s13": "-1/(16*epsilon*(2*epsilon + 1))",
+     "s22": "(epsilon - 2)/(4*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+     "s23": "-1/(8*epsilon*(2*epsilon - 1)*(2*epsilon + 1))"
+    },
+    "is_linear_form": true
+   }
+  },
+  "V2": {
+   "lam^0": "-(2*epsilon - 3)/(8*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+   "lam^1": "0",
+   "lam^2": {
+    "coefficients": {
+     "s11": "-(2*epsilon - 3)/(16*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+     "s12": "-1/(8*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+     "s13": "-1/(16*epsilon*(2*epsilon + 1))",
+     "s22": "(epsilon - 2)/(4*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+     "s23": "-1/(8*epsilon*(2*epsilon - 1)*(2*epsilon + 1))"
+    },
+    "is_linear_form": true
+   }
+  }
+ },
+ "gauge_parts_sum": {
+  "lam^0": "0",
+  "lam^1": "0",
+  "lam^2": "0"
+ },
+ "gauge_parts_symmetrized_lam2": {
+  "B": {
+   "coefficients": {
+    "s11": "-(2*epsilon - 7)/(16*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+    "s12": "(epsilon - 2)/(4*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+    "s13": "-(2*epsilon - 9)/(16*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+    "s22": "-(epsilon - 2)/(4*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+    "s23": "(epsilon - 2)/(4*epsilon*(2*epsilon - 1)*(2*epsilon + 1))"
+   },
+   "multiple_of_q1.q2": false
+  },
+  "SE": {
+   "coefficients": {
+    "s11": "-(2*epsilon - 7)/(16*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+    "s12": "(epsilon - 2)/(4*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+    "s13": "-(2*epsilon - 9)/(16*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+    "s22": "-(epsilon - 2)/(4*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+    "s23": "(epsilon - 2)/(4*epsilon*(2*epsilon - 1)*(2*epsilon + 1))"
+   },
+   "multiple_of_q1.q2": false
+  },
+  "V1": {
+   "coefficients": {
+    "s11": "(2*epsilon - 7)/(16*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+    "s12": "-(epsilon - 2)/(4*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+    "s13": "(2*epsilon - 9)/(16*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+    "s22": "(epsilon - 2)/(4*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+    "s23": "-(epsilon - 2)/(4*epsilon*(2*epsilon - 1)*(2*epsilon + 1))"
+   },
+   "multiple_of_q1.q2": false
+  },
+  "V2": {
+   "coefficients": {
+    "s11": "(2*epsilon - 7)/(16*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+    "s12": "-(epsilon - 2)/(4*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+    "s13": "(2*epsilon - 9)/(16*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+    "s22": "(epsilon - 2)/(4*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+    "s23": "-(epsilon - 2)/(4*epsilon*(2*epsilon - 1)*(2*epsilon + 1))"
+   },
+   "multiple_of_q1.q2": false
+  }
+ },
+ "inputs": [
+  "helium/w5/d1_chi_hard.json (step 2, committed in 3aafa91): the Feynman-gauge lam^2 kernel",
+  "helium/w5/d1_chi_sym.json (step 2b, committed in e747bde): chi",
+  "helium/w5/d1_chi_engine.py, d1_chi_hard.py, d1_chi_sym.py (code of steps 1, 2 and 2b, imported)"
+ ],
+ "method": "step 2's hard region, exact tree propagators and on-shell renormalization; the gauge term -k ... k / k^4 in every diagram and in the counterterms; step 1's Breit-frame projections for the on-shell vertex",
+ "negative_controls": {
+  "V1_gauge_part_wrong_sign_leaves_nonzero_sum": true,
+  "external_legs_off_shell_combined_numerator_nonzero": true,
+  "gauge_term_in_box_only_leaves_nonzero_sum": true,
+  "off_shell_combined_numerator_at_that_order": "c_off*(2*epsilon - 3)*(-c_off + s11 - s22)/(4*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+  "off_shell_first_nonzero_lam_order_of_combined_numerator": 4,
+  "vertex_gauge_part_is_a_cancellation_of_nonzero_single_terms": true
+ },
+ "pole_free": {
+  "SE": true,
+  "V1": true,
+  "V2": true
+ },
+ "self_energy_gauge_part": {
+  "A_series": [
+   "-1/(4*epsilon*(2*epsilon - 1))",
+   "1/(4*epsilon*(2*epsilon - 1))",
+   "-3*(epsilon + 1)/(8*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+   "(epsilon + 2)/(4*epsilon*(2*epsilon - 1)*(2*epsilon + 1))"
+  ],
+  "B_series": [
+   "1/(4*epsilon*(2*epsilon - 1))",
+   "-1/(8*epsilon*(2*epsilon - 1))",
+   "(epsilon + 1)/(8*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+   "-(epsilon + 2)/(16*epsilon*(2*epsilon - 1)*(2*epsilon + 1))"
+  ],
+  "dZ_a": "0",
+  "dm_a": "0"
+ },
+ "stage": "W5 D1 part 2, step 4 (NOTES 45b, 46h item 2): chi of delta H_3 in a general covariant gauge",
+ "units": "alpha/pi; D = 4 - 2 eps; (4 pi)^eps Gamma(1 + eps) pulled out per loop; m = 1; the gauge part is the coefficient of a = 1 - xi, photon propagator -i [g - a k k/k^2]/k^2",
+ "vertex_gauge_part": {
+  "nonzero_single_terms": {
+   "P": 49,
+   "gamma": 49,
+   "q": 0
+  },
+  "order_s": 6,
+  "projections_vanish": {
+   "P": false,
+   "gamma": false,
+   "q": true
+  }
+ },
+ "ward_pattern": {
+  "B": true,
+  "SE": true,
+  "V1": true,
+  "V2": true
+ }
+}
