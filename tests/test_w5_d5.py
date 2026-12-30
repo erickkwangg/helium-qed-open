@@ -1,5 +1,6 @@
-"""Tests of W5 run 16, stage D5 part 1: the middle-energy part H_M = H_M1 + H_M2 of E_SE (helium/w5/d5_middle_energy.py)
-and its comparison with PYP21r (helium/w5/compare_d5.py)."""
+"""Tests of W5 run 16, stage D5 parts 1 and 1b: the middle-energy part H_M = H_M1 + H_M2 of E_SE
+(helium/w5/d5_middle_energy.py), H_M1's constant exactly (helium/w5/d5_m1_exact.py) and their comparisons with PYP21r
+(helium/w5/compare_d5.py, compare_d5b.py)."""
 
 import json
 import os
@@ -17,6 +18,8 @@ W5 = ROOT / "helium" / "w5"
 sys.path.insert(0, str(W5))
 
 import compare_d5  # noqa: E402
+import compare_d5b  # noqa: E402
+import d5_m1_exact as d5x  # noqa: E402
 import d5_middle_energy as d5  # noqa: E402
 
 R = sp.Rational
@@ -136,6 +139,31 @@ def test_double_commutator_pointwise():
     assert d5.double_commutator_pointwise()
 
 
+def test_part1b_stored_output():
+    ours = json.loads((W5 / "d5_m1_exact.json").read_text())
+    assert ours["all_checks_pass"] and len(ours["checks"]) == 9
+    assert sp.simplify(sp.sympify(ours["h1_exact"]) - (-R(1, 3) + R(4, 3) * sp.log(2))) == 0
+    cmp = json.loads((W5 / "compare_d5b.json").read_text())
+    assert cmp["n_equal"] == cmp["n_rows"] == 2
+
+
+def test_part1b_steps():
+    assert d5x.t_representation()
+    assert d5x.check_bubble_numeric()
+    assert d5x.frullani_check()
+    t, Phi = d5x.Phi_closed()
+    with mpmath.workdps(20):
+        assert abs(mpmath.mpf(sp.N(Phi.subs(t, 1), 25)) - d5x.G_direct(1)) < mpmath.mpf(10) ** (-15)
+
+
+def test_part1b_exact_J_reproduced():
+    t, Phi = d5x.Phi_closed()
+    J, integrand, rest, diff_ok = d5x.J_exact(Phi, t)
+    assert diff_ok
+    assert sp.simplify(sp.expand_log(J - sp.pi**3 * (4 * sp.log(2) - 1) / 4, force=True)) == 0
+
+
 @pytest.mark.skipif(not os.environ.get("W5_SOURCES"), reason="W5_SOURCES (the LaTeX sources) not set")
 def test_cited_source_lines():
     assert compare_d5.check_sources(os.environ["W5_SOURCES"]) == []
+    assert compare_d5b.check_sources(os.environ["W5_SOURCES"]) == []
