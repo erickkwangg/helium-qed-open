@@ -1,0 +1,59 @@
+{
+ "stage": "D10 part 5, step 5b part 2b'' (operator identity: D5's dropped term = D4's E_L2^C)",
+ "units": "m = 1; e^2 = 4 pi alpha; kernels per alpha^3 x [int d^dk/((2pi)^d k^3)] x I_C(q); R2 value in pi alpha^3 q with ln_K = ln(K/m), ln_mu = ln(mu/m)",
+ "checks": {
+  "1a_word_algebra_rerun_equals_committed_dropped_terms": true,
+  "1a_the_k2^-2_term_is_ASXB_-4/k1": true,
+  "1a_operator_ratio_is_1/2": true,
+  "1b_dropped_weight_factorizes": true,
+  "1b_control_kept_weight_does_not": true,
+  "1c_exchange_factor_is_-(4 pi alpha/k1^2)": true,
+  "1c_D4_prefactor_c_L2_is_2": true,
+  "1c_radiative_factor_is_D4s_c_L2_(alpha/pi)_I_eps": true,
+  "1c_I_eps_normalization_equals_D4s_closed_form": true,
+  "2_electron_2_[dj2,[V,p2]]_equals_D5s_operator": true,
+  "2_electron_1_[dj1,[V,p1]]_equals_D5s_operator": true,
+  "2_control_p^4_current_differs": true,
+  "3a_I_C_numerator_equals_B5_numerator_d345": true,
+  "3b_kept_recipe_has_no_k": true,
+  "3b_kept_recipe_gives_D5s_committed_H_M2_at_d=2.7_and_3.3": true,
+  "3c_dropped_recipe_has_no_k": true,
+  "3c_conv_from_D4_code_equals_two_kernel_route_-2(4pi)^2": true,
+  "3c_P_D_equals_P_C_in_symbolic_d": true,
+  "3c_control_ratio_1_fails": true,
+  "4a_P_D_over_I_eps_normalization_is_d_independent": true,
+  "4a_finite_part_equals_committed_E_L2C": true,
+  "4a_lnLambda_part_equals_committed_E_L2C": true,
+  "4c_int_k^2/omega^3_is_ln(2K/mu)-1": true,
+  "4c_R2_value_equals_committed_dropped_term_at_photon_mass": true,
+  "4c_control_ratio_1_fails": true
+ },
+ "all_checks_pass": true,
+ "dropped_weight_per_B3": "-2/(k1*k2**2)",
+ "exchange_factor": "-4*pi*alpha/k1**2",
+ "exchange_in_units_of_halfW_kernel": "-1",
+ "P_kept": "64*pi**3*(1 - d)/d",
+ "P_D": "64*pi**3*(1 - d)/d",
+ "P_C": "64*pi**3*(1 - d)/d",
+ "conv": "-32*pi**2",
+ "E_L2C_from_P_D": {
+  "finite": "4*lnq/3 - 4*log(2)/3 - 4/9",
+  "lnLambda_eps": "-2/3"
+ },
+ "R2_dropped_from_identity": "-4*ln_K/3 + 4*ln_mu/3 - 4*log(2)/3 + 4/3",
+ "controls": {
+  "P_D_ratio_1": "128*pi**3*(1 - d)/d",
+  "R2_ratio_1": "-8*ln_K/3 + 8*ln_mu/3 - 8*log(2)/3 + 8/3"
+ },
+ "not_done": [
+  "the longitudinal and scalar modes (part 2b's 1/6 rule, used as committed)",
+  "the other dropped terms beyond their power counting (42h)"
+ ],
+ "inputs": [
+  "d5_middle_energy.py (word algebra, C_d, k1_integral) and .json (exact H_M2)",
+  "d10_r2_em_dropped.py (dropped_by_power) and .json (dropped terms, operator ratio, checks 1a, 2a-2c)",
+  "d4_low_energy.py (prefactors, I_eps_closed, expand_with_I, coords, p_op)",
+  "d4_l2c.py (reduce_IC, coordinate_route_d3, trunc1) and .json (E_L2^C)",
+  "d10_r2_em_ls.json (dropped_term_at_photon_mass)"
+ ]
+}

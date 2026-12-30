@@ -1,0 +1,19 @@
+W5 stage D10 part 5, step 5b part 2b'': the operator identity between D5's dropped term and D4's E_L2^C (d10_r2_em_identity.py)
+m = 1, e^2 = 4 pi alpha, symbolic d unless stated. Internal: no printed value is read.
+
+1. D5's word algebra rerun on the six orderings: dropped terms equal the committed file (True); k2^-2 term A S X B with -4/k1; operator ratio 1/2
+   per unit of D5's B3 operator: dropped weight -2/(k1*k2**2) = [-2/k1] x k2^-2 (factorizes); kept weight -2/(k1**2*(k1 + k2)) (does not)
+   exchange factor e^2/(2k1) x -2/k1 = -4*pi*alpha/k1**2 = (-1) x the kernel of (alpha/2) W (with delta_perp(k1))
+   radiative factor e^2/(2k2) k2^-2 (d-1)/d integrates to c_L2 (alpha/pi) I_eps, c_L2 = 2 (D4)
+2. pointwise (d = 3, generic V, W, g): [dj_a^m, [V, p_a^m]] = -(alpha/2) W^{nm} d_1^n d_2^m V for a = 1 and 2, D5's operator: True; p^4 current control differs: True
+3. kernels: recipe with the kept weight, P_kept = 64*pi**3*(1 - d)/d (equals D5's committed H_M2 at d = 2.7, 3.3: True)
+   dropped: P_D = 64*pi**3*(1 - d)/d; E_L2^C: P_C = c_L2/pi x pi^2 (d-1)/d x conv = 64*pi**3*(1 - d)/d, conv = -32*pi**2
+   P_D = P_C: True; control with ratio 1: 128*pi**3*(1 - d)/d
+   So D5's dropped term and D4's E_L2^C are one operator, alpha W^{ij} d^i d^j [alpha/r]_eps (both electrons),
+   with one radiative integrand, c_L2 (alpha/pi) pi^2 (d-1)/d d^dk/((2pi)^d k^3); they differ only in the
+   radiative photon's region: k > Lambda in E_L, all k2 in E_M (scaleless in d, so D5 drops it).
+4. (a) D4's pipeline with P_D: E_L2^C = pi alpha^3 (4*lnq/3 - 4*log(2)/3 - 4/9 + (-2/3) lnLambda_eps) q; committed 4*lnq/3 - 4*log(2)/3 - 4/9, -2/3
+   (c) R2, d = 3, transverse modes: -4*ln_K/3 + 4*ln_mu/3 - 4*log(2)/3 + 4/3 (pi alpha^3 q); committed dropped_term_at_photon_mass -4*ln_K/3 + 4*ln_mu/3 - 4*log(2)/3 + 4/3; control with ratio 1: -8*ln_K/3 + 8*ln_mu/3 - 8*log(2)/3 + 8/3
+
+Checks: 1a_word_algebra_rerun_equals_committed_dropped_terms: pass, 1a_the_k2^-2_term_is_ASXB_-4/k1: pass, 1a_operator_ratio_is_1/2: pass, 1b_dropped_weight_factorizes: pass, 1b_control_kept_weight_does_not: pass, 1c_exchange_factor_is_-(4 pi alpha/k1^2): pass, 1c_D4_prefactor_c_L2_is_2: pass, 1c_radiative_factor_is_D4s_c_L2_(alpha/pi)_I_eps: pass, 1c_I_eps_normalization_equals_D4s_closed_form: pass, 2_electron_2_[dj2,[V,p2]]_equals_D5s_operator: pass, 2_electron_1_[dj1,[V,p1]]_equals_D5s_operator: pass, 2_control_p^4_current_differs: pass, 3a_I_C_numerator_equals_B5_numerator_d345: pass, 3b_kept_recipe_has_no_k: pass, 3b_kept_recipe_gives_D5s_committed_H_M2_at_d=2.7_and_3.3: pass, 3c_dropped_recipe_has_no_k: pass, 3c_conv_from_D4_code_equals_two_kernel_route_-2(4pi)^2: pass, 3c_P_D_equals_P_C_in_symbolic_d: pass, 3c_control_ratio_1_fails: pass, 4a_P_D_over_I_eps_normalization_is_d_independent: pass, 4a_finite_part_equals_committed_E_L2C: pass, 4a_lnLambda_part_equals_committed_E_L2C: pass, 4c_int_k^2/omega^3_is_ln(2K/mu)-1: pass, 4c_R2_value_equals_committed_dropped_term_at_photon_mass: pass, 4c_control_ratio_1_fails: pass
+All checks pass: True
