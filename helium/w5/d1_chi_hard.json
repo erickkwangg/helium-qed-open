@@ -1,0 +1,109 @@
+{
+ "T1_lam0_pieces": {
+  "B": "(epsilon + 1)*(2*epsilon - 3)/(4*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+  "SE": "(epsilon + 1)*(2*epsilon - 3)/(4*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+  "V1": "-(epsilon + 1)*(2*epsilon - 3)/(4*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+  "V2": "-(epsilon + 1)*(2*epsilon - 3)/(4*epsilon*(2*epsilon - 1)*(2*epsilon + 1))"
+ },
+ "T1_lam2_pieces": {
+  "B": {
+   "coefficients": {
+    "s11": "-(2*epsilon**2 + epsilon - 2)/(8*epsilon*(2*epsilon - 1))",
+    "s12": "-(8*epsilon**4 - 16*epsilon**3 + epsilon - 8)/(24*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+    "s13": "(4*epsilon**3 - 6*epsilon**2 + 2*epsilon + 9)/(24*epsilon*(2*epsilon + 1))",
+    "s22": "(4*epsilon**3 - 11*epsilon - 11)/(24*epsilon*(2*epsilon + 1))",
+    "s23": "-(8*epsilon**4 - 16*epsilon**3 + epsilon - 8)/(24*epsilon*(2*epsilon - 1)*(2*epsilon + 1))"
+   },
+   "is_linear_form": true
+  },
+  "SE": {
+   "coefficients": {
+    "s11": "-(2*epsilon - 3)/(8*(2*epsilon - 1)*(2*epsilon + 1))",
+    "s12": "-(2*epsilon**2 - epsilon - 2)/(8*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+    "s13": "-1/(8*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+    "s22": "-(2*epsilon**2 + epsilon - 5)/(8*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+    "s23": "-(2*epsilon**2 - epsilon - 2)/(8*epsilon*(2*epsilon - 1)*(2*epsilon + 1))"
+   },
+   "is_linear_form": true
+  },
+  "V1": {
+   "coefficients": {
+    "s11": "(22*epsilon**2 - 21*epsilon - 10)/(48*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+    "s12": "-(14*epsilon**2 + 15*epsilon - 2)/(48*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+    "s13": "-(2*epsilon + 5)/(16*(2*epsilon - 1)*(2*epsilon + 1))",
+    "s22": "(14*epsilon**2 + 9*epsilon - 17)/(24*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+    "s23": "(6*epsilon**2 + 3*epsilon - 2)/(16*epsilon*(2*epsilon - 1)*(2*epsilon + 1))"
+   },
+   "is_linear_form": true
+  },
+  "V2": {
+   "coefficients": {
+    "s11": "(22*epsilon**2 - 21*epsilon - 10)/(48*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+    "s12": "(6*epsilon**2 + 3*epsilon - 2)/(16*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+    "s13": "-(2*epsilon + 5)/(16*(2*epsilon - 1)*(2*epsilon + 1))",
+    "s22": "(14*epsilon**2 + 9*epsilon - 17)/(24*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+    "s23": "-(14*epsilon**2 + 15*epsilon - 2)/(48*epsilon*(2*epsilon - 1)*(2*epsilon + 1))"
+   },
+   "is_linear_form": true
+  }
+ },
+ "T1_lam2_total": {
+  "coefficients": {
+   "s11": "-(6*epsilon**2 - 5*epsilon + 4)/(24*epsilon*(2*epsilon - 1))",
+   "s12": "-(8*epsilon**4 - 16*epsilon**3 + 4*epsilon**2 + epsilon - 12)/(24*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+   "s13": "(8*epsilon**4 - 16*epsilon**3 + 4*epsilon**2 + epsilon - 12)/(24*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+   "s22": "(epsilon - 1)*(epsilon + 1)*(2*epsilon**2 - epsilon + 2)/(6*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+   "s23": "-(8*epsilon**4 - 16*epsilon**3 + 4*epsilon**2 + epsilon - 12)/(24*epsilon*(2*epsilon - 1)*(2*epsilon + 1))"
+  },
+  "is_linear_form": true
+ },
+ "all_checks_pass": false,
+ "checks": {
+  "1_T0_numerator_is_2_at_lam0": true,
+  "2_Ward_dZ_equals_minus_F1(0)_unren": true,
+  "3_no_pole_left_V1_V2_SE": true,
+  "4_no_lam0_no_lam1": true,
+  "5_lam2_is_chi_times_q1.q2": false,
+  "6_chi_pole_is_our_-1/3": false,
+  "7_negative_controls_fail": true
+ },
+ "chi_exact_in_eps": "-(8*epsilon**4 - 16*epsilon**3 + 4*epsilon**2 + epsilon - 12)/(24*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+ "chi_laurent": {
+  "eps^-1": "-1/2",
+  "eps^0": "1/24",
+  "eps^1": "-11/6"
+ },
+ "inputs": [
+  "helium/w5/d1_chi_engine.json (step 1, our own): F1 - F1(0) through Q^2, F2 through Q^1, F1(0) before renormalization",
+  "helium/w5/d1_chi_engine.py (step 1's engine, imported)"
+ ],
+ "method": "hard region (Taylor expansion around t = (1, 0) of every loop propagator), Feynman gauge, on-shell renormalization, exact tree propagators, form factors subtracted in JCP05's eq. A1 form with step 1's own F1 (through Q^2) and F2 (through Q^1)",
+ "negative_controls": {
+  "F2_wrong_sign_leaves_V1_pole": true,
+  "V2_subtraction_left_out_leaves_V2_pole": true,
+  "box_left_out_breaks_check_4_or_5": true,
+  "box_left_out_lam0": "-(epsilon + 1)*(2*epsilon - 3)/(4*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+  "box_left_out_lam2_form": {
+   "coefficients": {
+    "s11": "(4*epsilon - 5)/(12*epsilon*(2*epsilon - 1))",
+    "s12": "-(epsilon - 1)*(epsilon + 1)/(6*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+    "s13": "-(2*epsilon**2 + 5*epsilon + 1)/(8*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+    "s22": "(22*epsilon**2 + 15*epsilon - 19)/(24*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+    "s23": "-(epsilon - 1)*(epsilon + 1)/(6*epsilon*(2*epsilon - 1)*(2*epsilon + 1))"
+   },
+   "is_linear_form": true
+  }
+ },
+ "pole_free": {
+  "SE": true,
+  "V1": true,
+  "V2": true
+ },
+ "renormalization": {
+  "F1_0_unren_step1": "(2*epsilon - 3)/(4*epsilon*(2*epsilon - 1))",
+  "dZ": "-(2*epsilon - 3)/(4*epsilon*(2*epsilon - 1))",
+  "dm": "(2*epsilon - 3)/(4*epsilon*(2*epsilon - 1))"
+ },
+ "stage": "W5 D1 part 2, step 2 (NOTES 45b): chi of delta H_3 in d dimensions from its own amplitude",
+ "units": "alpha/pi; D = 4 - 2 eps; (4 pi)^eps Gamma(1 + eps) pulled out per loop; m = 1; T^(1) = chi q1.q2 at lam^2, q1.q2 the 4-vector product (= -q1vec.q2vec)"
+}
