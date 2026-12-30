@@ -8480,3 +8480,28 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Then derive how an atom fixes the photon-energy factor above (NOTES 29f item 2), D10's second check for the other self-energy terms, the two-field vertices, and sharper 2³P inputs.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-30 04:36 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 21)
+- Did:
+  - CI's last run on main was cancelled (at 7b073fd), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂, so the final per-term table still waits.
+  - Took run 20's next step (stage D10 part 3). Run 20 found that VP3's coefficient comes out the same in a second gauge (Coulomb gauge), but only if one factor, the photon's energy squared, is written as the product of the energies exchanged at the photon's two ends. It had not derived that an atom picks that form.
+  - This run derived it in code. While the photon line carries its vacuum-polarization correction, a short-lived electron–positron pair exists, and the atom's two electrons keep moving in their own potential. I added up the two time orders of that process in an atomic state.
+- Found:
+  - **An atom picks the product form.** The terms that could have spoiled it cancel exactly between the two time orders. That holds for any potential that depends only on positions, as helium's does.
+  - **So VP3's 26/63 now holds in Coulomb gauge for the atom itself, not only for free electrons.** The factor 2 against the paper's 52/63 does not come from our choice of gauge. VP3 is still a suspected error in a published formula, not yet checked by the blind checker W5c or an expert.
+  - The three other forms run 20 tried give different answers off the energy shell. In the atom, one of them misses a force term (checked).
+  - **Not settled: E₉**, the self-energy term of run 20's second part. There the photon-energy factor sits inside a loop at one end of the line, so this argument does not carry over. That is the next step.
+  - Exact computer algebra, with 42 built-in checks, including deliberately broken versions that fail. New claim P-232 (derived). Internal: no printed value was used. Not blind: I knew run 20's results.
+  - **Mistakes**, none affecting a value: one check first failed because SymPy had not simplified a difference; one leftover line of code; one step first typed in by hand, now taken from the computed values.
+  - **Tests:**
+    - The fast set, in four parallel parts (04:23 to 04:35, before the new test file existed): 2,647 passed, 32 skipped, none failed. As in run 20, the arXiv sources were not downloaded, so the tests of cited source lines skipped.
+    - The new file `tests/test_w5_d10b.py` in full: 6 passed (62 s).
+    - The tests that read the claims and the task list passed on the final text.
+  - **Spend** before this run: W5's runs 1 to 20, $218.36. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 20: which value of E₂ should the helium comparisons use? Then one script makes the per-term table, which finishes W5's preregistered row.
+  - Then E₉ off the energy shell (NOTES 30f item 2), D10's second regularization for the other self-energy terms, the two-field vertices, and sharper 2³P inputs.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

@@ -1767,3 +1767,68 @@ New claims P-230 (stage D10 part 1) and P-231 (stage D10 part 2), at `derived`. 
 2. **The bound-state form of the Coulomb line's q₀²** (29c, 29c2): derive, with time-ordered perturbation theory and H₀ in the intermediate states, whether it is prescription (c). That decides whether the gauge switch of SE8 is harmless off the shell too.
 3. **D10 for the rest of E_SE's two-electron contact operators.** The other rows are in Coulomb gauge already, so for them the second scheme is a second regularization (a photon mass or a momentum cutoff in place of d dimensions), compared through the coefficients left after the 1/ε and ln λ terms cancel. E₉ in d = 5 (29c2) is a cheap extra.
 4. The two-field vertices on the energy shell, and sharper 2³P inputs (28h items 3 and 4).
+
+## 30. Run 21 (2026-12-30, GitHub Actions run 52676140284; Claude Opus 5.5, max effort)
+
+### 30a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| b1ab823 | Stage D10 part 3: `d10_vp_boundstate.py` with its output (`d10_vp_boundstate.json`, `_output.txt`), the bound-state form of the dressed Coulomb line's q₀² for E_VP's electron–electron operator |
+| 1c331ec | Tests, `tests/test_w5_d10b.py` |
+| (next) | This record, the task entry, claim P-232 and the journal entry |
+
+Exact (SymPy). Internal: no printed value is used or compared. E₂ was not touched; the owner's decision (21g) is still pending, so the per-term table of 28h item 1 still waits.
+
+Why this step: 29f item 1 waits for the owner. Item 2 is next, and for VP3's term it settles the point that 29c left open.
+
+### 30b. Stage D10 part 3: the dressed Coulomb line in a bound state (`d10_vp_boundstate.py`, 20 s)
+
+- **The question (29c).** In Coulomb gauge, E_VP's electron–electron kernel equals D8's Feynman-gauge kernel identically if the dressed Coulomb line's q₀² is q₀₁q₀₂ (part 1's prescription (c)). With the other three prescriptions it differs off the energy shell. Which form does a bound state give?
+- **Method: time-ordered perturbation theory in Coulomb gauge.** Between the two vertices the electrons evolve with the atomic H₀ = (p₁² + p₂²)/2 + W. W is the nucleus' and the electrons' Coulomb potential; the code allows any multiplicative function.
+  - The vacuum-polarization correction of the instantaneous Coulomb line is second order in the Coulomb interaction. A pair is created at one electron's vertex and absorbed at the other's, in either order.
+  - Per pair state (mass² s, energy E_s = √(|q|² + s), weight w_s), the two orderings give w_s[1/(ν₁ − E_s) + 1/(ν₂ − E_s)]. For free electrons on the shell ν₁ = −q₀ and ν₂ = q₀. The sum is then exactly the Källén–Lehmann integrand of Π⁰⁰ (checked).
+  - With D8's one-loop spectral function, its q₀² term is part 1's dressed Coulomb line F(t)(1 − q₀²/|q|²): (α/π)(−m₁/|q|² + 2m₂) (checked; m₁ = 1/15 and m₂ = 1/140, recomputed from the same function).
+  - In the bound state the orderings are ⟨V₂R_sV₁⟩ and ⟨V₁R_sV₂⟩, with R_s = (E₀ − H₀ − E_s)⁻¹, V₁ = e^{iq·r₁} and V₂ = e^{−iq·r₂}. R_s is expanded to second order in (E₀ − H₀)/E_s.
+- **Exact identities** (noncommutative algebra; next to the eigenstate, H₀ is replaced by E₀):
+  - (I1) ⟨V₂(E₀ − H₀)V₁⟩ + ⟨V₁(E₀ − H₀)V₂⟩ = −⟨[V₂, [H₀, V₁]]⟩;
+  - (I2) ⟨V₂(E₀ − H₀)²V₁⟩ = −⟨[H₀, V₂][H₀, V₁]⟩, and (I3), the same with 1 ↔ 2.
+- **The operators**, explicit on a generic function of r₁ and r₂:
+  - [V₂, [H₀, V₁]] = 0 for any multiplicative W. So the first-order term cancels between the two orderings. By counting (not computed), each ordering alone has a first-order term of the same order as the leading Uehling term after charge renormalization, so this cancellation matters.
+  - [H₀, V₁] = V₁(q·p₁ + q²/2) and [H₀, V₂] = −V₂(q·p₂ − q²/2). W drops out, so these are the free kinetic commutators. On plane waves they are q₀₁V₁ and −q₀₂V₂, which are part 1's q₀₁ and q₀₂ at leading order, the only order that enters its q₀² term (checked with part 1's own function).
+  - So the second-order term is −2(w_s/E_s³)q₀₁q₀₂. **That is the covariant −2(w_s/E_s³)q₀² with q₀² → q₀₁q₀₂: part 1's prescription (c).**
+- **Why not the others.**
+  - As free kernels, (a) q₀₁², (b) q₀₂² and (d) ((q₀₁ + q₀₂)/2)² differ from (c) off the shell, and agree with it on the shell (checked).
+  - ⟨V₂(E₀ − H₀)²V₁⟩ can also be written ⟨V₂[H₀, [H₀, V₁]]⟩. But [H₀, [H₀, V₁]] is the free double commutator plus a force term, iV₁q·∇₁W (checked). A free q₀₁² kernel misses that term; (c) needs no such term.
+- **The momentum-dependent parts of the vertices** (the spin–orbit part of the charge density, modelled as V_a = e^{±iq·r_a}(1 + b_a c_a·p_a)): [V₂, [H₀, V₁]] = b₁b₂e^{iq·(r₁ − r₂)}(c₁·∇₁)(c₂·∇₂)W. It needs both small coefficients at once. By counting, that is relative order α⁴ or less against the terms kept; the counting is not done in code.
+- **Conclusion, with part 1's stored result.** In a bound state the Coulomb-gauge kernel is part 1's prescription (c). So it equals D8's Feynman-gauge kernel identically, and **the triplet coefficient is 26/63 in a bound-state treatment in Coulomb gauge too.** This closes the "not derived" of 29c for VP3's term. VP3 stays a suspected error in a published formula, not yet checked by W5c or an expert.
+- 42 built-in checks pass. Negative controls: the identities fail without the eigenstate rule; a momentum-dependent term in H₀ makes [V₂, [H₀, V₁]] nonzero; the other prescriptions differ off the shell. The JSON is identical under hash seeds 0 and 1.
+- **Limits.**
+  - Only the Coulomb line's q₀ dependence is treated. The transverse part is part 1's local form; its retardation corrections are of relative order α⁴.
+  - The pair's own Coulomb interactions with the nucleus and the electrons (Wichmann–Kroll type, higher order in Zα) are not included.
+  - The third order in (E₀ − H₀)/E_s is odd and the fourth is q₀⁴; both are beyond this order.
+
+### 30c. What it does not settle: E₉
+
+- E₉'s q₀ dependence sits in a hard loop at one vertex (the slope of the form factor), not on the line. In Coulomb gauge the instantaneous Coulomb vertex lies inside that loop, so the argument of 30b does not apply directly.
+- A reading for the next step, not derived: in time-ordered form the loop sees the energy that the Coulomb line delivers, electron 2's loss q₀₂, and the outgoing electron's off-shellness q₀₂ − q₀₁ enters the off-shell vertex. Whether that gives (c), as the gauge-invariant operator F₁′J₁^μ∂^νF_νμ would, is what 29f item 2 still asks for E₉.
+
+### 30d. Mistakes and corrections in run 21
+
+None reached a pushed file or changed a value.
+- The first run stopped at check (I1). The difference of two expanded noncommutative expressions was not expanded again, so SymPy did not cancel its terms. With `expand` the check passes; the identity was right.
+- A leftover line computed a meaningless product that the next line overwrote. I removed it before the first full run.
+- The first assembly typed the plane-wave kernels in by hand. It now takes them from the operator part's computed values and checks that the first-order kernel is 0.
+
+Tests: `tests/test_w5_d10b.py`, 5 fast tests (2 s) and 1 slow test, the script re-run in a temporary folder that must reproduce the committed JSON and output exactly. All 6 pass (62 s on the loaded runner). No test rewrites a committed file.
+
+### 30e. Status of the claims
+
+New claim P-232 (stage D10 part 3), at `derived`. Not checked by W5c or an expert.
+
+### 30f. Not done; next steps
+
+1. **The owner's decision on E₂ (21g)**, then the per-term table (28h item 1). Unchanged.
+2. **E₉ off the shell** (30c). Derive the time-ordered form of the hard vertex loop with the Coulomb vertex inside it, or show that the gauge-invariant NRQED operator is the right bound-state form. This decides whether SE8's gauge switch is harmless off the shell.
+3. D10 for E_SE's other two-electron operators: a second regularization (29f item 3). E₉ in d = 5 is a cheap extra.
+4. The two-field vertices on the energy shell, and sharper 2³P inputs (28h items 3 and 4).

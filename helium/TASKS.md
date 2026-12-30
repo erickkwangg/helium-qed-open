@@ -1284,7 +1284,7 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - Spend: W3's 30 runs are logged at $571.68 and W3b's first five runs at $105.07; this run is logged by the workflow. Together they count under W3's cap of $2,000.
 
 ### W5 — Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation
-- Status: in progress (run 20, 2026-12-30, GitHub Actions run 52668214019, lead, claude-opus-5-5)
+- Status: in progress (run 21, 2026-12-30, GitHub Actions run 52676140284, lead, claude-opus-5-5)
 - Prerequisites: G2, W3
 - Notes: added by the owner on 2026-12-18. Preregistered, confirmatory for our own derivation's total (PREREGISTRATION.md section 0: H5 re-assembled these terms from the published formulas with our own expectation values; that comparison is exploratory and is not repeated here). Runs on Claude Opus 5.5 at max effort (the default). Blind checker: W5c. May span many runs; sub-tasks W5a, W5b, … if useful.
 - Sources (record the versions): PYP21 = arXiv:2103.01037v2: E_SE (lines 294–384; second order 331–383, spin traces 369–382), E_VP (386–404), E_rad2 (eq:QED2, 406–415), E_rad3 (eq:QED3, 417–429), He⁺ (679–682), Tables 2–5. PYP21r = arXiv:2012.00503v2: the derivation of E_SE and E_VP, and He⁺'s E_VP (lines 2215, 2224; the missing 1/π of C0's M2). Open questions from the setup checks: M3 (Table 5 needs the spin-dependent second-order rows of E_SE counted twice; PYP21r's `total2`, line 1955, lacks that factor 2), A2's row VP3 (a possible double count in E_VP's electron–electron coefficient, 52/63 against 26/63), and M4 (some Table 5 entries look truncated, not rounded).
@@ -1547,6 +1547,18 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - **Next** (NOTES 29f): the owner's decision on E₂, then the per-term table. Then the bound-state form of the Coulomb line's q₀², which decides whether SE8's gauge switch is harmless off the shell. Then D10's second regularization for E_SE's other two-electron operators, the two-field vertices, and sharper 2³P inputs.
   - Tests: `tests/test_w5_d10.py`, 7 fast and 3 slow tests; all 10 pass in full (550 s). The fast set, in four parallel parts (03:29 to 03:42 UTC, after part 1's code and tests, before part 2's code): 2,646 passed, 32 skipped, none failed. More were skipped than in earlier runs because the arXiv sources were not downloaded this run, so the source-line tests skipped.
   - Spend before this run: W5's runs 1 to 19, $209.05 (`runs/log.jsonl`); W5's cap is $3,000.
+- Progress (2026-12-30, run 21, cloud): stage D10 part 3, the bound-state form of the dressed Coulomb line's q₀² for E_VP's electron–electron operator (NOTES 29f item 2). Record: NOTES section 30; claim P-232 (derived). Exact (SymPy). Internal: no printed value is used or compared. E₂ was not touched; the owner's decision (NOTES 21g) is still pending, so the per-term table still waits.
+  - **D10 part 3** (`d10_vp_boundstate.py`, b1ab823; NOTES 30b). Time-ordered perturbation theory in Coulomb gauge: the atomic H₀ (with any multiplicative potential W) acts between the two Coulomb vertices, with a pair state in between, in both orderings.
+    - Per pair state the two orderings are the Källén–Lehmann integrand of Π⁰⁰. With D8's spectral function, its q₀² term is part 1's dressed Coulomb line.
+    - Exact identities in an eigenstate of H₀: the first-order terms of the two orderings add to −⟨[V₂, [H₀, V₁]]⟩, which is 0 for any multiplicative W. The second-order terms are −⟨[H₀, V₂][H₀, V₁]⟩ and its mirror, and each commutator is the free kinetic one.
+    - **So a bound state gives part 1's prescription (c), q₀² = q₀₁q₀₂. With it the Coulomb-gauge kernel equals D8's Feynman-gauge kernel identically, so VP3's 26/63 holds in a bound-state treatment in Coulomb gauge too.** As free kernels, (a), (b) and (d) differ off the shell. The bound-state double commutator [H₀, [H₀, V₁]] has a force term that a free q₀₁² kernel misses.
+    - Limits: leading vertices for the q₀ terms (momentum-dependent vertex parts enter only as a product of both, beyond this order by counting, not computed); the transverse part as in part 1; the pair's interactions with the nucleus not included.
+    - 42 checks, with negative controls; the JSON is identical under two hash seeds.
+  - **Not settled: E₉** (NOTES 30c). Its q₀ dependence sits in a hard loop at one vertex, with the Coulomb vertex inside the loop, so the argument does not carry over directly.
+  - **Mistakes**, none affecting a value (NOTES 30d): a check that first failed because a difference was not expanded again; a leftover line; an assembly first typed in by hand, now taken from the computed kernels.
+  - **Next** (NOTES 30f): the owner's decision on E₂, then the per-term table; E₉ off the shell; D10's second regularization for E_SE's other two-electron operators; the two-field vertices and sharper 2³P inputs.
+  - Tests: `tests/test_w5_d10b.py`, 5 fast tests (2 s) and 1 slow test; all 6 pass (62 s on the loaded runner). The fast set, in four parallel parts (04:23 to 04:35 UTC, after the new script, before `tests/test_w5_d10b.py` existed): 2,647 passed, 32 skipped, none failed. As in run 20, the arXiv sources were not downloaded, so the source-line tests skipped. The tests that read the claims and the task list passed on the final text.
+  - Spend before this run: W5's runs 1 to 20, $218.36 (`runs/log.jsonl`); W5's cap is $3,000.
 
 ### W5c — Blind check of W5 `checker`
 - Status: todo
