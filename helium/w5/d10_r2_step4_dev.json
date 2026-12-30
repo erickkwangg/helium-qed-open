@@ -1,0 +1,65 @@
+{
+ "stage": "D10 part 5, step 4 (dEV rows and p1 pi Z delta(r1) p1 in R2)",
+ "checks": {
+  "1a_H10_is_F1p+4F1pp+2F2p_on_-2dEV+pdp": true,
+  "1b_H11_is_-kappa_on_dEV": true,
+  "1c_ln_mu_coefficient_is_twice_the_eps_pole": true,
+  "1d_H11_pole_free_and_equal_at_photon_mass": true,
+  "2a_D4_words_S1_4dEV_2pdp_W_8dEV_S2_none": true,
+  "2b_c_W(3)_from_step_3a": true,
+  "2c_dEV_E_L3_c0_and_O(eps)_from_the_words": true,
+  "2d_dEV_H_L1_H_L2_no_O(eps)_term": true,
+  "2c_pdp_E_L3_c0_and_O(eps)_from_the_words": true,
+  "2d_pdp_H_L1_H_L2_no_O(eps)_term": true,
+  "3a_pdp_sources_are_E_L_and_H_10": true,
+  "3b_four_SE4_rows_are_dEV_times_1_-1_1_-1/2": true,
+  "3c_pdp_R2_free_of_ln_mu_ln_K": true,
+  "3d_pdp_D7_free_of_ln_alpha": true,
+  "3e_pdp_R2_equals_D7": true,
+  "3c_dEV_R2_free_of_ln_mu_ln_K": true,
+  "3d_dEV_D7_free_of_ln_alpha": true,
+  "3e_dEV_R2_equals_D7": true,
+  "3f_control_E_L3_soft_as_c0S_misses_pdp": true
+ },
+ "all_checks_pass": true,
+ "H10_mu": "-11*ln_mu/15 - 13/40",
+ "H11_mu": "-1/2",
+ "H10_d": {
+  "pole": "-11/30",
+  "finite": "-13/40"
+ },
+ "E_L": {
+  "dEV": {
+   "c0": "-22/5",
+   "c0_H_L12": "-10",
+   "c0_E_L3": "28/5",
+   "O(eps)_E_L3": "38/75",
+   "soft": "-22*ln_K/15 + 22*ln_mu/15 - 22*log(2)/15 + 161/225"
+  },
+  "pdp": {
+   "c0": "11/5",
+   "c0_H_L12": "1",
+   "c0_E_L3": "6/5",
+   "O(eps)_E_L3": "11/75",
+   "soft": "11*ln_K/15 - 11*ln_mu/15 - 341/450 + 11*log(2)/15"
+  }
+ },
+ "R2": {
+  "pdp": "-11*ln_Lambda/15 - 11*log(2)/15 + 779/1800",
+  "dEV": "22*ln_Lambda/15 - 509/900 + 22*log(2)/15"
+ },
+ "D7": {
+  "pdp": "-11*ln_Lambda/15 - 11*log(2)/15 + 779/1800",
+  "dEV": "22*ln_Lambda/15 - 509/900 + 22*log(2)/15"
+ },
+ "control_E_L3_soft_as_c0S_pdp": "-11/75",
+ "inputs": [
+  "d6_e9_e11.json (H_10, H_11)",
+  "d4_l3.json (H_L, E_L3, words)",
+  "d10_r2_l3_soft.json (step 3a)",
+  "d10_r2_l12_soft.json (step 3b)",
+  "d10_r2_step3_targets.json (vertex through Q^2)",
+  "d10_r2_hydrogen.json (S, T, F2(0))",
+  "d10_pole_map.json (D7's rows by source)"
+ ]
+}
