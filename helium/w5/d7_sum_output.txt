@@ -1,0 +1,115 @@
+W5 stage D7 part 3: E_SE = E_sec,SE + E_L + E_M + E_H from our own pieces; 1/eps; d -> 3
+  [pass] c_sec = 5/9 + (L - 2 ln lambda)/3 equals d3_second_order.json's S_HR coefficient
+  [pass] X_1 = E4 (2<1/r> - 4 E0) (d3_x3.json)
+  [pass] H_M's constant = H_M1 (exact, d5_m1_exact.json) + H_M2's 4/9
+  [pass] E_H rows' si kernel is symmetric in the electrons and in the paper's invariants
+  [pass] E_H rows' ss kernel is symmetric in the electrons and in the paper's invariants
+  [pass] identity 2ph:to:3ph as stored: NF 1/(4 pi), q pi/2 with g q^(-2 eps)
+poles (coefficient of 1/eps) per block, chi = (alpha/pi)(chi0 + chi_m1/eps):
+    A: pi Z delta(r1) E0: 0
+  [pass] no 1/eps^2 in A: pi Z delta(r1) E0
+    A: pi Z delta(r1) <1/r>: 0
+  [pass] no 1/eps^2 in A: pi Z delta(r1) <1/r>
+    A: pi Z delta(r1)/r2: 0
+  [pass] no 1/eps^2 in A: pi Z delta(r1)/r2
+    A: u1^2 Z/r1: 0
+  [pass] no 1/eps^2 in A: u1^2 Z/r1
+    A: u1 Z^2/r1^2: 0
+  [pass] no 1/eps^2 in A: u1 Z^2/r1^2
+    A: Z^2/r1^4: chi_m1 + 1/3
+  [pass] no 1/eps^2 in A: Z^2/r1^4
+    A: Y1: 0
+  [pass] no 1/eps^2 in A: Y1
+    A: p1^2 (Z/r1) p2^2: 0
+  [pass] no 1/eps^2 in A: p1^2 (Z/r1) p2^2
+    A: p1^i (Z/r1) X^ij p2^j: 0
+  [pass] no 1/eps^2 in A: p1^i (Z/r1) X^ij p2^j
+    A: S_HR = <H_R' G' H_R> (total): 0
+  [pass] no 1/eps^2 in A: S_HR = <H_R' G' H_R> (total)
+    A: E4 (2<1/r> - 4 E0) (total): 0
+  [pass] no 1/eps^2 in A: E4 (2<1/r> - 4 E0) (total)
+    A: N1.F: -2*chi_m1 - 2/3
+  [pass] no 1/eps^2 in A: N1.F
+    A: p1 pi Z delta(r1) p1: 0
+  [pass] no 1/eps^2 in A: p1 pi Z delta(r1) p1
+    A: s1s2 N1.F: 0
+  [pass] no 1/eps^2 in A: s1s2 N1.F
+    A: pi Z delta(r1) Z/r2: 0
+  [pass] no 1/eps^2 in A: pi Z delta(r1) Z/r2
+    A: pi Z delta(r1) p2^2: 0
+  [pass] no 1/eps^2 in A: pi Z delta(r1) p2^2
+    B: (P1-P2)^2: 0
+  [pass] no 1/eps^2 in B: (P1-P2)^2
+    B: q^2: 0
+  [pass] no 1/eps^2 in B: q^2
+    B: P1.P2: 0
+  [pass] no 1/eps^2 in B: P1.P2
+    B: (P1.q)(P2.q)/q^2: 0
+  [pass] no 1/eps^2 in B: (P1.q)(P2.q)/q^2
+    B: s1s2 q^2: 0
+  [pass] no 1/eps^2 in B: s1s2 q^2
+    B: piq: -2*chi_m1 - 2/3
+  [pass] no 1/eps^2 in B: piq
+    B: s1s2 (P1-P2)^2: 0
+  [pass] no 1/eps^2 in B: s1s2 (P1-P2)^2
+    B: s1s2 P1.P2: 0
+  [pass] no 1/eps^2 in B: s1s2 P1.P2
+    B: s1s2 piq: 0
+  [pass] no 1/eps^2 in B: s1s2 piq
+  [pass] each block with chi in its pole fixes chi_m1 = -1/3: {'A: Z^2/r1^4': ['-1/3'], 'A: N1.F': ['-1/3'], 'B: piq': ['-1/3']}
+  [pass] with chi_m1 = -1/3 every pole cancels (all blocks, both parts)
+  [pass] ln(lambda) enters only through lnLambda_eps: pi Z delta(r1) E0
+  [pass] ln(lambda) enters only through lnLambda_eps: pi Z delta(r1) <1/r>
+  [pass] ln(lambda) enters only through lnLambda_eps: pi Z delta(r1)/r2
+  [pass] ln(lambda) enters only through lnLambda_eps: u1^2 Z/r1
+  [pass] ln(lambda) enters only through lnLambda_eps: u1 Z^2/r1^2
+  [pass] ln(lambda) enters only through lnLambda_eps: Z^2/r1^4
+  [pass] ln(lambda) enters only through lnLambda_eps: Y1
+  [pass] ln(lambda) enters only through lnLambda_eps: p1^2 (Z/r1) p2^2
+  [pass] ln(lambda) enters only through lnLambda_eps: p1^i (Z/r1) X^ij p2^j
+  [pass] ln(lambda) enters only through lnLambda_eps: S_HR = <H_R' G' H_R> (total)
+  [pass] ln(lambda) enters only through lnLambda_eps: E4 (2<1/r> - 4 E0) (total)
+  [pass] ln(lambda) enters only through lnLambda_eps: N1.F
+  [pass] ln(lambda) enters only through lnLambda_eps: p1 pi Z delta(r1) p1
+  [pass] ln(lambda) enters only through lnLambda_eps: s1s2 N1.F
+  [pass] ln(lambda) enters only through lnLambda_eps: pi Z delta(r1) Z/r2
+  [pass] ln(lambda) enters only through lnLambda_eps: pi Z delta(r1) p2^2
+  [pass] ln(lambda) enters only through lnLambda_eps: (P1-P2)^2
+  [pass] ln(lambda) enters only through lnLambda_eps: q^2
+  [pass] ln(lambda) enters only through lnLambda_eps: P1.P2
+  [pass] ln(lambda) enters only through lnLambda_eps: (P1.q)(P2.q)/q^2
+  [pass] ln(lambda) enters only through lnLambda_eps: s1s2 q^2
+  [pass] ln(lambda) enters only through lnLambda_eps: piq
+  [pass] ln(lambda) enters only through lnLambda_eps: s1s2 (P1-P2)^2
+  [pass] ln(lambda) enters only through lnLambda_eps: s1s2 P1.P2
+  [pass] ln(lambda) enters only through lnLambda_eps: s1s2 piq
+  [pass] the identity removed every Y term
+  observation: coefficient of ln 2 in the q block's constant: 0
+E_SE^A, (1/pi) x operator (atomic units, alpha^7 pulled out; + (1<->2) unless 'total'); delta not included:
+    pi Z delta(r1) E0: 491/900 + L (-1/15) + ln(lambda) (2/15)   [E_sec leftover, dEV: E_L, H_10, H_11]
+    pi Z delta(r1) <1/r>: 5/9 + L (1/3) + ln(lambda) (-2/3)   [E_sec leftover]
+    pi Z delta(r1)/r2: -491/900 + L (1/15) + ln(lambda) (-2/15)   [E_sec leftover, dEV: E_L, H_10, H_11]
+    u1^2 Z/r1: 5/9 + L (1/3) + ln(lambda) (-2/3)   [E_sec leftover]
+    u1 Z^2/r1^2: 10/9 + L (2/3) + ln(lambda) (-4/3)   [E_sec leftover]
+    Z^2/r1^4: chi0 + 41/80 + L (1/4) + ln(lambda) (-1/2)   [E_sec leftover, E_L, H_12, H_13 (chi)]
+    Y1: -5/9 + L (-1/3) + ln(lambda) (2/3)   [E_sec leftover]
+    p1^2 (Z/r1) p2^2: -5/18 + L (-1/6) + ln(lambda) (1/3)   [E_sec leftover]
+    p1^i (Z/r1) X^ij p2^j: 5/9 + L (1/3) + ln(lambda) (-2/3)   [E_sec leftover]
+    S_HR = <H_R' G' H_R> (total): 5/9 + L (1/3) + ln(lambda) (-2/3)   [E_sec]
+    E4 (2<1/r> - 4 E0) (total): 5/9 + L (1/3) + ln(lambda) (-2/3)   [E_sec X_1]
+    N1.F: -2*chi0 - 469/360 + L (-2/3) + ln(lambda) (4/3)   [E_L, H_12, H_13 (chi)]
+    p1 pi Z delta(r1) p1: 779/1800 + L (11/30) + ln(lambda) (-11/15)   [E_L, H_10]
+    s1s2 N1.F: -7/96 + L (0) + ln(lambda) (0)   [H_5+H_6, identity on Y (H_1, H_4, H_7+H_8, H_14, H_15, H_16)]
+    pi Z delta(r1) Z/r2: -509/900 + L (-11/15) + ln(lambda) (22/15)   [dEV: E_L, H_10, H_11]
+    pi Z delta(r1) p2^2: 509/1800 + L (11/30) + ln(lambda) (-11/15)   [dEV: E_L, H_10, H_11]
+E_SE^B, momentum-space kernels (atomic units, alpha^7 pulled out; 'piq' = pi x q):
+    (P1-P2)^2: -2/5 + L (0) + ln(lambda) (0)   [E_L]
+    q^2: 919/1800 + L (8/15) + ln(lambda) (-16/15)   [E_L, H_9, H_1, H_4, H_7+H_8, H_14, H_15, H_16]
+    P1.P2: 83/90 + L (4/3) + ln(lambda) (-8/3)   [E_L, H_9, H_1, H_4, H_7+H_8, H_14, H_15, H_16]
+    (P1.q)(P2.q)/q^2: -4/15 + L (0) + ln(lambda) (0)   [E_L]
+    s1s2 q^2: 43/216 + L (1/9) + ln(lambda) (-2/9)   [E_L, H_9, H_1, H_4, H_7+H_8, H_14, H_15, H_16]
+    piq: -2*chi0 + h2 - 589/360 + lnq (-4/3) + ln(alpha) (-4/3) + L (-4/3) + ln(lambda) (8/3)   [E_L, E_M, H_12, H_13 (chi), H_2 (symbol h2)]
+    s1s2 (P1-P2)^2: 1/24 + L (0) + ln(lambda) (0)   [H_1, H_4, H_7+H_8, H_14, H_15, H_16]
+    s1s2 P1.P2: 1/6 + L (0) + ln(lambda) (0)   [H_1, H_4, H_7+H_8, H_14, H_15, H_16]
+    s1s2 piq: -7/48 + lnq (0) + ln(alpha) (0) + L (0) + ln(lambda) (0)   [H_5+H_6, identity on Y (H_1, H_4, H_7+H_8, H_14, H_15, H_16)]
+59 of 59 checks pass
