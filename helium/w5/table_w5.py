@@ -1,0 +1,380 @@
+#!/usr/bin/env python3
+"""W5's per-term table (task W5, "Done when"): every value W5 compares with PYP21, in one table made by one
+script, under PREREGISTRATION.md section 2.
+
+    python helium/w5/table_w5.py                    # the committed table: table_w5.json, table_w5_output.txt
+    python helium/w5/table_w5.py --h2=VALUE --outdir DIR   # the same, with E_2's coefficient h2 set to VALUE
+                                                           # (write --h2=VALUE, with '=', for a negative VALUE)
+
+What it reads (nothing is recomputed; every value was pushed by its own rule before any comparison existed):
+- the four radiative terms: rule S5 (s5_values.json: E_VP, E_rad2, E_rad3), rule S6 (s6_values.json: E_SE),
+  rule S7 (s7_values.json: their total, with the joint u of the shared inputs);
+- the second-order sums: rule SH2 (sh2_value.json, S_HR of 2^3S), rule SP3 (sp3_value.json, S_HR of 2^3P),
+  rule SO1 (so1_value.json, the three spin rows of 2^3S), rules PS1 and PS2 (ps1_value.json, ps2_value.json, the
+  seven spin rows of 2^3P);
+- the printed values: PYP21 = arXiv:2103.01037v2, Tables 2, 3 and 5, from helium/targets/reference_values.yaml
+  (task S3's transcription, checked blind by S4; claim T-002), with C0's reader, records named by `location`.
+
+The rule (section 2, as compare_s5.py and compare_so1.py apply it): U = u(ours) + u(reference), combined
+linearly; u(reference) = the authors' stated uncertainty where the table prints one (here only Table 3's S_HR of
+2^3P, "(3)"), otherwise half a unit of the printed last digit;
+agree if |ours - printed| <= U; "disagree" if > 3U, which section 2 confirms only with the checker W5c and the
+expert, so it is written "more than 3U apart (unconfirmed)"; in between otherwise. The total of the four terms has
+no row in Table 5: its reference is the sum of the four printed entries, with the sum of their four u.
+Two readings found earlier are shown beside the plain verdict, never in place of it:
+- C0's M4 (helium/checks/c0/REPORT.md): Table 5's E_VP(2^3S), E_rad2(2^3S) and E_rad2(He+) look truncated, not
+  rounded; read that way the printed value's centre is half a unit further from zero, with half a unit as u.
+- M3 (NOTES 11d, 15d): Tables 2 and 3 print the Q_B and Q_C rows at half the sums their labels state; ours are the
+  labelled sums, so they are also compared with twice the printed value (u(reference) doubled).
+E_rad2's u_B50 (PYP21's B50, the same input on both sides) is listed but not put in U, as in compare_s5.py.
+
+E_2. Rules S6 and S7 keep E_2's coefficient h2 (H_2 = pi alpha^3 h2 q) as a symbol, so the helium E_SE and the
+helium totals are A + B h2. Without --h2 (the committed run) those four rows are written that way and marked
+"pending": which value of h2 they use is the owner's decision (NOTES 21g), and this script takes no value of h2
+from any file, ours or the paper's. With --h2=VALUE (an exact rational such as 3/8, or a decimal) those rows are
+compared at h2 = VALUE, with U = u_num(A) + |h2| u(B) + u(reference), and the output goes to --outdir, never into
+helium/w5. The committed table never uses --h2. W5 run 24, which wrote this script, ran that path only on made-up
+printed values, to test its arithmetic (tests/test_w5_table.py), never against Table 5.
+
+Status column (PREREGISTRATION.md section 0; my reading, for the humans to confirm):
+- helium totals: preregistered (section 0 names "the total of each of W3, W4 and W5 as computed by our own
+  derivation");
+- helium E_SE, E_VP, E_rad2, E_rad3: exploratory, by section 0's row "Radiative inputs (H5)": H5's first
+  assemble_h5.json, already in the registration commit 1b96474, set its re-assembly of these four Table 5 entries
+  (printed formulas, our Q values) beside the printed ones; its reviewed version followed on 2026-12-18;
+- He+: outside H1, which asks about 2^3S and 2^3P; a check of the one-electron limit (C0 re-assembled these entries
+  from the printed formulas, and C8 checked the hydrogenic formulas against other authors, before registration);
+- second-order sums: not seen at the registration commit (H5 took them from the paper; nobody had computed them),
+  so section 0's rule counts them as confirmatory; they are inputs of E_SE and E_VP, not contributions themselves,
+  and W5 compared them under rules pushed first but not blind.
+
+Guards (any failure: the script stops before writing): every rule's own guards or checks pass and every row has a
+value; S7's terms equal S5's and S6's stored values; the verdicts and differences of the rows that compare_s5.py
+and compare_s6.py already compared are reproduced exactly from their JSON.
+"""
+
+import argparse
+import json
+import sys
+from decimal import Decimal
+from fractions import Fraction
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT / "helium" / "checks" / "c0"))
+import c0_reassemble as c0  # noqa: E402
+
+STATES = ("2^3S", "2^3P", "He+(1S)")
+T5_ROW = {"E_SE": "$E^{(7)}_{\\rm SE}$", "E_VP": "$E^{(7)}_{\\rm VP}$", "E_rad2": "$E^{(7)}_{\\rm rad2}$",
+          "E_rad3": "$E^{(7)}_{\\rm rad3}$"}
+TERMS = ("E_SE", "E_VP", "E_rad2", "E_rad3")
+M4 = {("E_VP", "2^3S"), ("E_rad2", "2^3S"), ("E_rad2", "He+(1S)")}  # C0 REPORT.md, M4 (terms of W5 only)
+FIRST = {"E_SE": "compare_s6.py (He+); helium pending", "E_VP": "compare_s5.py", "E_rad2": "compare_s5.py",
+         "E_rad3": "compare_s5.py", "total": "this script"}
+STATUS = {"total": "preregistered (section 0: W5's total by our own derivation)",
+          "term": "exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration)",
+          "He+": "outside H1 (He+); a check of the one-electron limit",
+          "second": "not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP)"}
+# second-order rows: (state, our label, rule, our key, fragment of the record's quantity, M3 row?, first compared by)
+SECOND = [
+    ("2^3S", "S_HR", "SH2", None, "H_R' \\big|", False, "compare_sh1.py (SH2's row)"),
+    ("2^3S", "3Pe (Q_B)", "SO1", "3Pe row", "Q^{\\prime i}_B", True, "compare_so1.py"),
+    ("2^3S", "1Pe (Q_C)", "SO1", "1Pe row", "Q^{\\prime i}_C", True, "compare_so1.py"),
+    ("2^3S", "3De (Q_D)", "SO1", "3De row", "Q^{ij}_D", False, "compare_so1.py"),
+    ("2^3P", "S_HR", "SP3", None, "H_R' \\big|", False, "compare_sp2.py (SP3's row)"),
+    ("2^3P", "3Po (Q_B)", "PS1", "3Po", "i\\epsilon^{ijk}Q^{\\prime j}_B\\big|n^3\\!P^k", True, "compare_ps1.py"),
+    ("2^3P", "3Do (Q_B)", "PS1", "3Do", "Q^{\\prime j}_B\\big|n^3\\!D^{ij}", True, "compare_ps1.py"),
+    ("2^3P", "1Po (Q_C)", "PS1", "1Po", "Q^{\\prime j}_C\\big|n^1\\!P^k", True, "compare_ps1.py"),
+    ("2^3P", "1Do (Q_C)", "PS1", "1Do", "Q^{\\prime j}_C\\big|n^1\\!D^{ij}", True, "compare_ps1.py"),
+    ("2^3P", "3Po (Q_D)", "PS2", "3Po", "Q^{ik}_D\\big|^3\\!P^k", False, "compare_ps2.py"),
+    ("2^3P", "3Do (Q_D)", "PS2", "3Do", "i\\epsilon^{ikl} Q^{jk}_D", False, "compare_ps2.py"),
+    ("2^3P", "3Fo (Q_D)", "PS2", "3Fo", "n^3\\!F^{ijk} \\big|Q^{ij}_D", False, "compare_ps2.py"),
+]
+
+
+def verdict(diff, U):
+    """PREREGISTRATION.md section 2 (a 'disagree' needs W5c and the expert, so it is written unconfirmed)."""
+    if abs(diff) <= U:
+        return "agree"
+    if abs(diff) > 3 * U:
+        return "more than 3U apart (unconfirmed)"
+    return "in between"
+
+
+def parse_h2(text):
+    """An exact rational (such as -1/4) or a decimal string, as a Decimal for the arithmetic."""
+    if text is None:
+        return None
+    f = Fraction(text)
+    return Decimal(f.numerator) / Decimal(f.denominator)
+
+
+def ref_u(rec):
+    """u(reference): the authors' stated uncertainty if the record has one, else half a unit of the last digit."""
+    return Decimal(rec["uncertainty"]) if rec.get("uncertainty") else c0.half_ulp(rec["value"])
+
+
+def load(name):
+    return json.loads((HERE / name).read_text())
+
+
+def row(label, state, ours, u, printed, uref, status, first, extra=None):
+    """One compared row, all in Decimal arithmetic on the stored strings."""
+    ours, u, printed, uref = Decimal(str(ours)), Decimal(str(u)), Decimal(str(printed)), Decimal(str(uref))
+    d, U = ours - printed, u + uref
+    r = {"row": label, "state": state, "ours": str(ours), "u": f"{u:.2e}" if u else "0 (exact)", "printed": str(printed),
+         "u_ref": f"{uref:.1e}", "diff": str(d), "U": str(U), "ratio": f"{abs(d) / U:.2f}",
+         "verdict": verdict(d, U), "status": status, "first_compared_by": first}
+    if extra:
+        r.update(extra)
+    return r
+
+
+def term_rows(t5, s5, s6, s7, h2):
+    rows, pending = [], []
+    for term in TERMS:
+        for st in STATES:
+            rec = t5[(T5_ROW[term], st)]
+            printed, uref = rec["value"], ref_u(rec)
+            status = STATUS["He+"] if st == "He+(1S)" else STATUS["term"]
+            if term == "E_SE" and st != "He+(1S)":
+                v = s6["values"][st]
+                A, uA, B, uB = (Decimal(v[k]) for k in ("A", "u_num_A", "B", "u_B"))
+                if h2 is None:
+                    pending.append({"row": term, "state": st, "A": str(A), "u_num_A": f"{uA:.2e}", "B": str(B),
+                                    "u_B": f"{uB:.2e}", "printed": printed, "u_ref": f"{uref:.1e}",
+                                    "status": status, "rule": "S6"})
+                    continue
+                ours, u = A + B * h2, uA + abs(h2) * uB
+                rows.append(row(term, st, ours, u, printed, uref, status, "this script (--h2)",
+                                {"h2": str(h2), "rule": "S6"}))
+                continue
+            if term == "E_SE":
+                ours, u = s6["values"][st]["value"], "0"
+                rule = "S6"
+            else:
+                ours, u = s5["values"][st][term]["value"], s5["values"][st][term]["u_num"]
+                rule = "S5"
+            extra = {"rule": rule}
+            if term == "E_rad2":
+                extra["u_B50_not_in_U"] = s5["values"][st][term]["u_B50"]
+            r = row(term, st, ours, u, printed, uref, status, FIRST[term], extra)
+            if (term, st) in M4:
+                p = Decimal(printed)
+                centre = p - uref if p < 0 else p + uref
+                d2 = Decimal(r["ours"]) - centre
+                U2 = Decimal(str(u)) + uref
+                r["M4_truncation_reading"] = {"centre": str(centre), "diff": str(d2), "U": str(U2),
+                                              "verdict": verdict(d2, U2)}
+            rows.append(r)
+    # the total of the four terms (rule S7); reference: the sum of the four printed entries
+    for st in STATES:
+        recs = [t5[(T5_ROW[t], st)] for t in TERMS]
+        printed = sum(Decimal(r["value"]) for r in recs)
+        uref = sum(ref_u(r) for r in recs)
+        v = s7["values"][st]
+        if st == "He+(1S)":
+            r = row("total of the four", st, v["total"], v["u_num"], printed, uref,
+                    STATUS["He+"], FIRST["total"],
+                    {"rule": "S7", "u_B50_not_in_U": v["u_B50"]})
+            # M4: E_rad2(He+) read as truncated moves the reference sum half a unit further out
+            centre = printed - ref_u(t5[(T5_ROW["E_rad2"], st)])
+            d2 = Decimal(r["ours"]) - centre
+            U2 = Decimal(v["u_num"]) + uref
+            r["M4_truncation_reading"] = {"centre": str(centre), "diff": str(d2), "U": str(U2),
+                                          "verdict": verdict(d2, U2)}
+            rows.append(r)
+            continue
+        A, uA, B, uB = (Decimal(v[k]) for k in ("A_T", "u_num_A_T_joint", "B", "u_B"))
+        status = STATUS["total"]
+        if h2 is None:
+            pending.append({"row": "total of the four", "state": st, "A": str(A), "u_num_A": f"{uA:.2e}",
+                            "B": str(B), "u_B": f"{uB:.2e}", "printed": str(printed), "u_ref": f"{uref:.1e}",
+                            "status": status, "rule": "S7", "u_B50_not_in_U": v["u_B50"]})
+            continue
+        rows.append(row("total of the four", st, A + B * h2, uA + abs(h2) * uB, printed, uref, status,
+                        "this script (--h2)", {"h2": str(h2), "rule": "S7", "u_B50_not_in_U": v["u_B50"]}))
+    return rows, pending
+
+
+def second_rows(records, values):
+    rows = []
+    tables = {"2^3S": [r for r in c0.pyp21(records, 2) if r["state"] == "2^3S"],
+              "2^3P": [r for r in c0.pyp21(records, 3) if r["state"] == "2^3P"]}
+    for st, label, rule, key, frag, m3, first in SECOND:
+        rec = [r for r in tables[st] if frag in r["quantity"]]
+        assert len(rec) == 1, (st, label, len(rec))
+        printed, uref = rec[0]["value"], ref_u(rec[0])
+        v = values[rule]
+        if rule in ("SH2", "SP3"):
+            ours, u = v["S_HR"], v["u"]
+        elif rule == "SO1":
+            ours, u = v["results"][key]["value"], v["results"][key]["u"]
+        else:
+            ours, u = v["rows"][key]["value"], v["rows"][key]["u"]
+        r = row(label, st, repr(float(ours)) if not isinstance(ours, str) else ours,
+                repr(float(u)) if not isinstance(u, str) else u, printed, uref,
+                STATUS["second"], first, {"rule": rule, "location": rec[0]["location"]})
+        if m3:
+            p2, u2 = 2 * Decimal(printed), 2 * uref
+            d2 = Decimal(r["ours"]) - p2
+            U2 = Decimal(r["u"]) + u2
+            r["M3_twice_printed"] = {"printed_x2": str(p2), "diff": str(d2), "U": str(U2),
+                                     "verdict": verdict(d2, U2)}
+        rows.append(r)
+    return rows
+
+
+def guards(values, s5, s6, s7, term_rows_list, h2):
+    g = {
+        "S5 guards": s5["all_guards_pass"] is True,
+        "S6 guards": s6["all_guards_pass"] is True,
+        "S7 guards": s7["all_guards_pass"] is True,
+        "SH2 checks": values["SH2"]["all_checks_pass"] is True,
+        "SP3 checks": values["SP3"]["all_checks_pass"] is True,
+        "SO1 checks": all(c.rstrip().endswith("ok") or "not tested" in c for c in values["SO1"]["checks"]),
+        "PS1 checks and values": all(values["PS1"]["checks"].values())
+        and all(r["has_value"] is True for r in values["PS1"]["rows"].values()),
+        "PS2 checks and values": all(values["PS2"]["checks"].values())
+        and all(r["has_value"] is True for r in values["PS2"]["rows"].values()),
+    }
+    for st in ("2^3S", "2^3P"):
+        terms = s7["values"][st]["terms"]
+        g[f"{st}: S7's terms equal S5's and S6's stored values"] = (
+            Decimal(terms["E_SE"]["value"]) == Decimal(s6["values"][st]["A"])
+            and all(Decimal(terms[t]["value"]) == Decimal(s5["values"][st][t]["value"]) for t in TERMS[1:]))
+    cs5, cs6 = load("compare_s5.json"), load("compare_s6.json")
+    same = True
+    for r in term_rows_list:
+        key = f"{r['row']} {r['state']}"
+        if key in cs5:
+            c = cs5[key]
+            same &= (Decimal(c["diff"]) - Decimal(r["diff"])).copy_abs() < Decimal("1e-8")
+            want = c["verdict"].replace("disagree (unconfirmed)", "more than 3U apart (unconfirmed)")
+            same &= want == r["verdict"]
+            if "verdict_truncation" in c:
+                same &= c["verdict_truncation"].replace("disagree (unconfirmed)",
+                                                        "more than 3U apart (unconfirmed)") == \
+                    r["M4_truncation_reading"]["verdict"]
+        if r["row"] == "E_SE" and r["state"] == "He+(1S)":
+            c = cs6["He+(1S)"]
+            same &= (Decimal(c["diff"]) - Decimal(r["diff"])).copy_abs() < Decimal("1e-8") and c["verdict"] == r["verdict"]
+    g["rows compared before reproduce compare_s5.json and compare_s6.json"] = bool(same)
+    if h2 is None:
+        g["no value of h2 used"] = all("h2" not in r for r in term_rows_list)
+    return g
+
+
+def e(x, n=3):
+    return f"{Decimal(x):.{n}e}"
+
+
+def fmt_row(r):
+    return (f"  {r['row']:<18} {r['state']:<8} {r['ours']:>20} {r['u']:>9} {r['printed']:>12} {r['u_ref']:>8} "
+            f"{e(r['diff']):>11} {e(r['U'], 2):>9} {r['ratio']:>6}  {r['verdict']}")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--h2", default=None, help="E_2's coefficient h2 (the owner's decision, NOTES 21g)")
+    ap.add_argument("--outdir", default=str(HERE))
+    args = ap.parse_args(argv)
+    h2 = parse_h2(args.h2)
+    outdir = Path(args.outdir)
+    if h2 is not None and outdir.resolve() == HERE.resolve():
+        sys.exit("--h2 writes elsewhere: give --outdir (the committed table is the run without --h2)")
+    s5, s6, s7 = load("s5_values.json"), load("s6_values.json"), load("s7_values.json")
+    values = {"SH2": load("sh2_value.json"), "SP3": load("sp3_value.json"), "SO1": load("so1_value.json"),
+              "PS1": load("ps1_value.json"), "PS2": load("ps2_value.json")}
+    records = c0.load_records()
+    _, t5, _ = c0.load_inputs(records)
+    trows, pending = term_rows(t5, s5, s6, s7, h2)
+    srows = second_rows(records, values)
+    g = guards(values, s5, s6, s7, trows, h2)
+    ok = all(g.values())
+    lines = []
+    w = lines.append
+    w("W5's per-term table: our values against PYP21 (arXiv:2103.01037v2) Tables 2, 3 and 5, under the section 2 rule")
+    w("Units alpha^7 m. Ours: estimates from rules S5, S6, S7, SH2, SP3, SO1, PS1, PS2 (He+ exact); printed values from")
+    w("helium/targets/reference_values.yaml. U = u(ours) + u(ref); u(ref) = the printed uncertainty where one is stated")
+    w("(Table 3's S_HR of 2^3P), otherwise half a unit of the printed last digit; for a total, the sum of its four.")
+    w("Verdicts: agree |d| <= U; in between; 'more than 3U apart (unconfirmed)' (section 2's 'disagree' needs W5c")
+    w("and the expert). h2 = E_2's coefficient (NOTES 21g): " +
+      ("not set; the four rows that contain it are pending." if h2 is None else f"set to {args.h2} by --h2."))
+    w("Guards: " + ", ".join(f"{k}: {'pass' if v else 'FAIL'}" for k, v in g.items()))
+    if not ok:
+        print("\n".join(lines))
+        print("A guard failed: nothing written.")
+        return 1
+    head = (f"  {'row':<18} {'state':<8} {'ours':>20} {'u':>9} {'printed':>12} {'u(ref)':>8} {'ours-printed':>11} "
+            f"{'U':>9} {'|d|/U':>6}  verdict")
+    w("")
+    w("1. The four radiative terms and their total (Table 5)")
+    w(head)
+    for r in trows:
+        w(fmt_row(r))
+        if "M4_truncation_reading" in r:
+            m = r["M4_truncation_reading"]
+            w(f"  {'':<27} M4, printed read as truncated (centre {m['centre']}): d = {e(m['diff'])}, U = {e(m['U'], 2)}: "
+              f"{m['verdict']}")
+    if pending:
+        w("")
+        w("   Pending (they contain h2; which value to use is the owner's decision, NOTES 21g):")
+        for p in pending:
+            w(f"  {p['row']:<18} {p['state']:<8} ours = {p['A']} + ({p['B']}) h2, u_num(A) {p['u_num_A']}, "
+              f"u(B) {p['u_B']}; printed {p['printed']} (u {p['u_ref']}) [{p['status']}]")
+    w("")
+    w("2. The second-order sums (Tables 2 and 3); Q_B and Q_C rows also against twice the printed value (M3)")
+    w(head)
+    for r in srows:
+        w(fmt_row(r))
+        if "M3_twice_printed" in r:
+            m = r["M3_twice_printed"]
+            w(f"  {'':<27} M3, against 2 x printed = {m['printed_x2']}: d = {e(m['diff'])}, U = {e(m['U'], 2)}: "
+              f"{m['verdict']}")
+    w("   Not W5's: the S_EX rows (H_exch^(5)) of Tables 2 and 3 belong to W4.")
+    w("")
+    w("3. Status of each row (PREREGISTRATION.md section 0) and the script that first compared it")
+    for r in trows + srows:
+        w(f"  {r['row']:<18} {r['state']:<8} rule {r['rule']:<4} {r['status']}; first: {r['first_compared_by']}")
+    for p in pending:
+        w(f"  {p['row']:<18} {p['state']:<8} rule {p['rule']:<4} {p['status']}; pending")
+    count = {}
+    for r in trows + srows:
+        count[r["verdict"]] = count.get(r["verdict"], 0) + 1
+    w("")
+    w("4. Summary")
+    w("  Plain verdicts: " + ", ".join(f"{k}: {v}" for k, v in sorted(count.items())) +
+      f"; pending: {len(pending)}")
+    w("  Every row whose plain verdict is not 'agree', with the reading or explanation found earlier:")
+    cs5 = load("compare_s5.json")
+    for r in trows + srows:
+        if r["verdict"] == "agree":
+            continue
+        why = []
+        if "M3_twice_printed" in r:
+            why.append(f"M3: against twice the printed value, {r['M3_twice_printed']['verdict']}")
+        if "M4_truncation_reading" in r:
+            why.append(f"M4: printed read as truncated, {r['M4_truncation_reading']['verdict']}")
+        if r["row"] == "E_VP" and cs5.get(f"E_VP {r['state']}", {}).get("explained") is True:
+            c = cs5[f"E_VP {r['state']}"]
+            why.append(f"VP3: ours minus the printed formula at our inputs is {c['ours_minus_formula']}, exactly "
+                       f"VP3's (13/126 - 13/63) Q6T/pi (compare_s5.json)")
+        w(f"    {r['row']} {r['state']}: {r['verdict']}; " + ("; ".join(why) if why else "no reading found earlier"))
+    w("  VP3 (NOTES 10b, 19, 29, 30): our E_VP electron-electron coefficient is 26/63, the printed one 52/63; the")
+    w("  two E_VP rows above that are more than 3U apart differ from the printed formula at our inputs by exactly")
+    w("  that (compare_s5.py). A suspected error in a published formula, not confirmed by W5c or an expert.")
+    w("  M3 (NOTES 11d, 15d): every Q_B and Q_C row agrees with twice its printed value, the Q_D rows with the")
+    w("  printed value; Table 5 counts every row twice, which is what the derived formula needs.")
+    res = {"script": "table_w5.py", "h2": None if h2 is None else args.h2, "guards": g, "terms": trows,
+           "pending": pending, "second_order": srows, "verdict_counts": count}
+    outdir.mkdir(parents=True, exist_ok=True)
+    (outdir / "table_w5.json").write_text(json.dumps(res, indent=1) + "\n")
+    (outdir / "table_w5_output.txt").write_text("\n".join(lines) + "\n")
+    print("\n".join(lines))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

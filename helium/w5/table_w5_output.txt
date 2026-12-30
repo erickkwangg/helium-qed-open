@@ -1,0 +1,101 @@
+W5's per-term table: our values against PYP21 (arXiv:2103.01037v2) Tables 2, 3 and 5, under the section 2 rule
+Units alpha^7 m. Ours: estimates from rules S5, S6, S7, SH2, SP3, SO1, PS1, PS2 (He+ exact); printed values from
+helium/targets/reference_values.yaml. U = u(ours) + u(ref); u(ref) = the printed uncertainty where one is stated
+(Table 3's S_HR of 2^3P), otherwise half a unit of the printed last digit; for a total, the sum of its four.
+Verdicts: agree |d| <= U; in between; 'more than 3U apart (unconfirmed)' (section 2's 'disagree' needs W5c
+and the expert). h2 = E_2's coefficient (NOTES 21g): not set; the four rows that contain it are pending.
+Guards: S5 guards: pass, S6 guards: pass, S7 guards: pass, SH2 checks: pass, SP3 checks: pass, SO1 checks: pass, PS1 checks and values: pass, PS2 checks and values: pass, 2^3S: S7's terms equal S5's and S6's stored values: pass, 2^3P: S7's terms equal S5's and S6's stored values: pass, rows compared before reproduce compare_s5.json and compare_s6.json: pass, no value of h2 used: pass
+
+1. The four radiative terms and their total (Table 5)
+  row                state                    ours         u      printed   u(ref) ours-printed         U  |d|/U  verdict
+  E_SE               He+(1S)     -367.553512208453 0 (exact)     -367.554   5.0e-4    4.878e-4   5.00e-4   0.98  agree
+  E_VP               2^3S        -36.0957497378472   2.44e-5      -36.094   5.0e-4   -1.750e-3   5.24e-4   3.34  more than 3U apart (unconfirmed)
+                              M4, printed read as truncated (centre -36.0945): d = -1.250e-3, U = 5.24e-4: in between
+  E_VP               2^3P        -34.3838347552363   9.59e-5      -34.381   5.0e-4   -2.835e-3   5.96e-4   4.76  more than 3U apart (unconfirmed)
+  E_VP               He+(1S)     -34.7160039603045 0 (exact)      -34.716   5.0e-4   -3.960e-6   5.00e-4   0.01  agree
+  E_rad2             2^3S        -72.4716592187208  4.37e-10      -72.471   5.0e-4   -6.592e-4   5.00e-4   1.32  in between
+                              M4, printed read as truncated (centre -72.4715): d = -1.592e-4, U = 5.00e-4: agree
+  E_rad2             2^3P         -69.096349846342   1.21e-7      -69.096   5.0e-4   -3.498e-4   5.00e-4   0.70  agree
+  E_rad2             He+(1S)     -69.8855812218643 0 (exact)      -69.885   5.0e-4   -5.812e-4   5.00e-4   1.16  in between
+                              M4, printed read as truncated (centre -69.8855): d = -8.122e-5, U = 5.00e-4: agree
+  E_rad3             2^3S        0.223414516694189  1.35e-12        0.223   5.0e-4    4.145e-4   5.00e-4   0.83  agree
+  E_rad3             2^3P        0.213009164860757  3.73e-10        0.213   5.0e-4    9.165e-6   5.00e-4   0.02  agree
+  E_rad3             He+(1S)     0.215442195209767 0 (exact)        0.215   5.0e-4    4.422e-4   5.00e-4   0.88  agree
+  total of the four  He+(1S)     -471.939655195412 0 (exact)     -471.940   2.0e-3    3.448e-4   2.00e-3   0.17  agree
+                              M4, printed read as truncated (centre -471.9405): d = 8.448e-4, U = 2.00e-3: agree
+
+   Pending (they contain h2; which value to use is the owner's decision, NOTES 21g):
+  E_SE               2^3S     ours = -379.062701065315 + (-0.00845646968796548) h2, u_num(A) 1.60e-3, u(B) 7.71e-11; printed -379.061 (u 5.0e-4) [exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration)]
+  E_SE               2^3P     ours = -359.258518520297 + (-0.013798147643141) h2, u_num(A) 1.06e-2, u(B) 3.16e-9; printed -359.257 (u 5.0e-4) [exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration)]
+  total of the four  2^3S     ours = -487.406695505189 + (-0.00845646968796548) h2, u_num(A) 1.59e-3, u(B) 7.71e-11; printed -487.403 (u 2.0e-3) [preregistered (section 0: W5's total by our own derivation)]
+  total of the four  2^3P     ours = -462.525693957014 + (-0.013798147643141) h2, u_num(A) 1.06e-2, u(B) 3.16e-9; printed -462.521 (u 2.0e-3) [preregistered (section 0: W5's total by our own derivation)]
+
+2. The second-order sums (Tables 2 and 3); Q_B and Q_C rows also against twice the printed value (M3)
+  row                state                    ours         u      printed   u(ref) ours-printed         U  |d|/U  verdict
+  S_HR               2^3S            203.051122898   4.88e-4   203.050945   5.0e-7    1.779e-4   4.88e-4   0.36  agree
+  3Pe (Q_B)          2^3S     -0.007736862778925239   1.38e-7    -0.003868   5.0e-7   -3.869e-3   6.38e-7 6061.93  more than 3U apart (unconfirmed)
+                              M3, against 2 x printed = -0.007736: d = -8.628e-7, U = 1.14e-6: agree
+  1Pe (Q_C)          2^3S     -0.0003895705494620641   4.78e-8    -0.000195   5.0e-7   -1.946e-4   5.48e-7 355.17  more than 3U apart (unconfirmed)
+                              M3, against 2 x printed = -0.000390: d = 4.295e-7, U = 1.05e-6: agree
+  3De (Q_D)          2^3S     -0.001224716924583943   8.02e-8    -0.001225   5.0e-7    2.831e-7   5.80e-7   0.49  agree
+  S_HR               2^3P            190.797771735   1.47e-3   190.798218   3.0e-6   -4.463e-4   1.47e-3   0.30  agree
+  3Po (Q_B)          2^3P     -0.014495443060658718   1.89e-3    -0.008025   5.0e-7   -6.470e-3   1.89e-3   3.42  more than 3U apart (unconfirmed)
+                              M3, against 2 x printed = -0.016050: d = 1.555e-3, U = 1.89e-3: agree
+  3Do (Q_B)          2^3P     -0.0010331714265705255   9.80e-5    -0.000555   5.0e-7   -4.782e-4   9.85e-5   4.86  more than 3U apart (unconfirmed)
+                              M3, against 2 x printed = -0.001110: d = 7.683e-5, U = 9.90e-5: agree
+  1Po (Q_C)          2^3P     -0.05655945354803307   5.95e-4    -0.028515   5.0e-7   -2.804e-2   5.96e-4  47.07  more than 3U apart (unconfirmed)
+                              M3, against 2 x printed = -0.057030: d = 4.705e-4, U = 5.96e-4: agree
+  1Do (Q_C)          2^3P     -0.00019898140596669557   1.42e-5    -0.000106   5.0e-7   -9.298e-5   1.47e-5   6.33  more than 3U apart (unconfirmed)
+                              M3, against 2 x printed = -0.000212: d = 1.302e-5, U = 1.52e-5: agree
+  3Po (Q_D)          2^3P     -0.0023979709477853586   3.74e-5    -0.002429   5.0e-7    3.103e-5   3.79e-5   0.82  agree
+  3Do (Q_D)          2^3P     -0.000013247492575359326   2.51e-6    -0.000015   5.0e-7    1.753e-6   3.01e-6   0.58  agree
+  3Fo (Q_D)          2^3P     -0.00041119118083360356   1.75e-4    -0.000495   5.0e-7    8.381e-5   1.76e-4   0.48  agree
+   Not W5's: the S_EX rows (H_exch^(5)) of Tables 2 and 3 belong to W4.
+
+3. Status of each row (PREREGISTRATION.md section 0) and the script that first compared it
+  E_SE               He+(1S)  rule S6   outside H1 (He+); a check of the one-electron limit; first: compare_s6.py (He+); helium pending
+  E_VP               2^3S     rule S5   exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration); first: compare_s5.py
+  E_VP               2^3P     rule S5   exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration); first: compare_s5.py
+  E_VP               He+(1S)  rule S5   outside H1 (He+); a check of the one-electron limit; first: compare_s5.py
+  E_rad2             2^3S     rule S5   exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration); first: compare_s5.py
+  E_rad2             2^3P     rule S5   exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration); first: compare_s5.py
+  E_rad2             He+(1S)  rule S5   outside H1 (He+); a check of the one-electron limit; first: compare_s5.py
+  E_rad3             2^3S     rule S5   exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration); first: compare_s5.py
+  E_rad3             2^3P     rule S5   exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration); first: compare_s5.py
+  E_rad3             He+(1S)  rule S5   outside H1 (He+); a check of the one-electron limit; first: compare_s5.py
+  total of the four  He+(1S)  rule S7   outside H1 (He+); a check of the one-electron limit; first: this script
+  S_HR               2^3S     rule SH2  not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP); first: compare_sh1.py (SH2's row)
+  3Pe (Q_B)          2^3S     rule SO1  not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP); first: compare_so1.py
+  1Pe (Q_C)          2^3S     rule SO1  not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP); first: compare_so1.py
+  3De (Q_D)          2^3S     rule SO1  not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP); first: compare_so1.py
+  S_HR               2^3P     rule SP3  not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP); first: compare_sp2.py (SP3's row)
+  3Po (Q_B)          2^3P     rule PS1  not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP); first: compare_ps1.py
+  3Do (Q_B)          2^3P     rule PS1  not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP); first: compare_ps1.py
+  1Po (Q_C)          2^3P     rule PS1  not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP); first: compare_ps1.py
+  1Do (Q_C)          2^3P     rule PS1  not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP); first: compare_ps1.py
+  3Po (Q_D)          2^3P     rule PS2  not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP); first: compare_ps2.py
+  3Do (Q_D)          2^3P     rule PS2  not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP); first: compare_ps2.py
+  3Fo (Q_D)          2^3P     rule PS2  not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP); first: compare_ps2.py
+  E_SE               2^3S     rule S6   exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration); pending
+  E_SE               2^3P     rule S6   exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration); pending
+  total of the four  2^3S     rule S7   preregistered (section 0: W5's total by our own derivation); pending
+  total of the four  2^3P     rule S7   preregistered (section 0: W5's total by our own derivation); pending
+
+4. Summary
+  Plain verdicts: agree: 13, in between: 2, more than 3U apart (unconfirmed): 8; pending: 4
+  Every row whose plain verdict is not 'agree', with the reading or explanation found earlier:
+    E_VP 2^3S: more than 3U apart (unconfirmed); M4: printed read as truncated, in between; VP3: ours minus the printed formula at our inputs is -0.00092281566, exactly VP3's (13/126 - 13/63) Q6T/pi (compare_s5.json)
+    E_VP 2^3P: more than 3U apart (unconfirmed); VP3: ours minus the printed formula at our inputs is -0.0025460446, exactly VP3's (13/126 - 13/63) Q6T/pi (compare_s5.json)
+    E_rad2 2^3S: in between; M4: printed read as truncated, agree
+    E_rad2 He+(1S): in between; M4: printed read as truncated, agree
+    3Pe (Q_B) 2^3S: more than 3U apart (unconfirmed); M3: against twice the printed value, agree
+    1Pe (Q_C) 2^3S: more than 3U apart (unconfirmed); M3: against twice the printed value, agree
+    3Po (Q_B) 2^3P: more than 3U apart (unconfirmed); M3: against twice the printed value, agree
+    3Do (Q_B) 2^3P: more than 3U apart (unconfirmed); M3: against twice the printed value, agree
+    1Po (Q_C) 2^3P: more than 3U apart (unconfirmed); M3: against twice the printed value, agree
+    1Do (Q_C) 2^3P: more than 3U apart (unconfirmed); M3: against twice the printed value, agree
+  VP3 (NOTES 10b, 19, 29, 30): our E_VP electron-electron coefficient is 26/63, the printed one 52/63; the
+  two E_VP rows above that are more than 3U apart differ from the printed formula at our inputs by exactly
+  that (compare_s5.py). A suspected error in a published formula, not confirmed by W5c or an expert.
+  M3 (NOTES 11d, 15d): every Q_B and Q_C row agrees with twice its printed value, the Q_D rows with the
+  printed value; Table 5 counts every row twice, which is what the derived formula needs.
