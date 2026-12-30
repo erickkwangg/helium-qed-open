@@ -2728,7 +2728,7 @@ Why this step: 41f item 1 waits for the owner; item 2 is step 5b, E_M at photon 
   - In the atom, the electron–electron part of that 4S must come from E_M's ultraviolet region, where the radiative photon is hard compared with the exchange. For the nucleus it comes from H_L1 + H_L2. This is a reading; part 2a below derives the transverse half of it.
 - **What this tests.** D7's πq constant against an independent assembly at d = 3: E_M's cutoff constant (h₁ + 0); step 5a's U, which holds D7's E_M (1/9 + (4/3) ln 2), H_L2's O(ε) term (2/3) and E_L3's (−1/15); and S's −5/6. A slip in any of them would leave δ ≠ 0.
   - What it does not test: the soft region of E_M, which part 2a takes up; χ, which drops out of πq once fixed by Z²/r₁⁴ (41b); and h₂.
-- **D5's dropped terms** (item 7 of the rule). The terms of H_M2 that D5 dropped as scaleless are pure powers in d = 3 with a cutoff, except one: the word A S X B with coefficient −4/(k₁k₂²). With d³k₂/(2k₂) it gives a logarithm. This section's first version (49b1a12) said it came from the two orderings with the seagull in the middle, and read it as H_L2's current correction, already in E_L's tail. **Both were wrong** (42h): half of it comes from the four mixed orderings, and the term is what makes D5's six orderings free of ln K at d = 3. Where it is booked does not change the target (42h).
+- **D5's dropped terms** (item 7 of the rule). The terms of H_M2 that D5 dropped as scaleless are pure powers in d = 3 with a cutoff, except one: the word A S X B with coefficient −4/(k₁k₂²). With d³k₂/(2k₂) it gives a logarithm. This section's first version (49b1a12) said it came from the two orderings with the seagull in the middle, and read it as H_L2's current correction, already in E_L's tail. **The first was wrong** (42h): half of it comes from the four mixed orderings, and the term is what makes D5's six orderings free of ln K at d = 3. 42h called the second wrong too, and that was itself wrong: by its coefficient, the term with its LS partner is exactly the soft region of E_L2^C, H_L2's current correction from the orbit-orbit term (43h). Where it is booked does not change the target (42h).
 - 17 built-in checks pass (after the fixes of 42e). The output is identical under two hash seeds.
 
 ### 42c. Step 5b part 2a: the transverse half of E_M's soft region (`d10_r2_em_soft_transverse_output.txt`, 2 s)
@@ -2763,7 +2763,7 @@ None changed a value or a formula behind one. The first run of step 5b part 1 (7
 
 The values in the committed output (E_M^cut, R, δ = 0) are those the first run printed. The fixes were pushed (372dc58) before the output was committed. Part 2a's script passed all its checks on its first run.
 
-A wrong reading, corrected in 42h: this section's first version (42b) said the one logarithmic dropped term of H_M2 came from the two orderings with the seagull in the middle, and was H_L2's current correction. Half of it comes from the mixed orderings, and it is needed to cancel the kept term's ln K. No value or conclusion depended on it.
+A wrong reading, corrected in 42h: this section's first version (42b) said the one logarithmic dropped term of H_M2 came from the two orderings with the seagull in the middle, and was H_L2's current correction. Half of it comes from the mixed orderings, and it is needed to cancel the kept term's ln K. No value or conclusion depended on it. (42h also dropped the second half of that reading; 43h shows it holds.)
 
 ### 42f. Status of the claims
 
@@ -2783,7 +2783,7 @@ All 6 pass. No test rewrites a committed file.
 
 1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
 2. **Step 5b part 2b: the longitudinal and scalar modes of E_M's soft region**, to be set beside L_M = 2/9. First show in code that E_M's ultraviolet region (the radiative photon hard compared with the exchange) is the exchanged field's part of ⟨v·(H − E)v⟩. Then apply step 1's current-conservation kernel with the full H, as step 3b did.
-3. Settled by 42h: D5's dropped logarithmic term is needed for E_M's six orderings to be free of ln K, and it equals −T_M at photon mass. (This item's first version asked to show it was H_L2's current correction; that reading was wrong.)
+3. Settled by 42h: D5's dropped logarithmic term is needed for E_M's six orderings to be free of ln K, and it equals −T_M at photon mass. (This item's first version asked to show it was H_L2's current correction. 42h called that reading wrong; 43h shows it holds, by the coefficient.)
 4. As before: χ at photon mass from its own amplitude (41f item 3); the off-shell vertex check; the A² vertex of E₂ once the owner has decided; sharper 2³P inputs after a method step.
 
 ### 42h. Addendum: D5's dropped terms of H_M2 in R2 (`d10_r2_em_dropped_output.txt`, 1 s)
@@ -2808,3 +2808,94 @@ Written after 42a–42g were first pushed, to replace 42b's unchecked reading of
 - Not blind: I had worked out the cancellation in my reasoning before writing the script, and the script's expectation for check 1b came from that reasoning. It was wrong.
 - Claim P-247 is extended to this result. Tests: `tests/test_w5_d10_em.py` gained a sixth fast test; it requires exactly this one failed check and a rerun that reproduces both files.
 
+## 43. Run 34 (2026-12-30, GitHub Actions run 52755757642; Claude Opus 5.5, max effort)
+
+### 43a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| b64539a | Rule D10 part 5, step 5b part 2b (`d10_r2_em_ls.py`): the radiative photon's longitudinal and scalar modes in E_M; pushed before any output |
+| 031cb9a | The rule applied once: `d10_r2_em_ls.json` and `_output.txt` |
+| 6722cb3 | Tests, `tests/test_w5_d10_em_ls.py` |
+| 3e7b6d3 | Rule step 5b part 2b′ (`d10_r2_em_overlap.py`): where the dropped term's k₂ ≪ q end belongs, from committed JSON only; pushed before any output |
+| 1736da6 | Part 2b′ applied once: `d10_r2_em_overlap.json` and `_output.txt` |
+| 8119e6a | Its test, in `tests/test_w5_d10_em_ls.py` |
+| (next) | This record with addendum 43h, claim P-248, the task entry, the journal entry |
+
+Exact (SymPy), with quadrature checks in the tests. Internal: no printed value is read. E₂ was not touched; the owner's decision (21g) is still pending.
+
+Why this step: 42g item 1 waits for the owner; item 2 is step 5b part 2b, the one constant left in R2's πq block: the massive photon's longitudinal and scalar (LS) modes in E_M, which must give −2/9 in the six orderings at photon mass (μ ≪ q), or +2/9 in the soft region of D5's kept terms (q ≪ μ).
+
+### 43b. Step 5b part 2b: the LS modes in E_M (`d10_r2_em_ls_output.txt`, 3 s)
+
+- **Current conservation with the field-dressed H.** H = Σₐ(pₐ − eA(rₐ, φ))²/2 + V + H_f, with the transverse exchange field A a generic function of the electron's position and of a field coordinate φ, and H_f acting on φ only. Checked pointwise on a generic test function of (r₁, r₂, φ):
+  - v₂ = i[H, r₂] = p₂ − eA(r₂, φ);
+  - e^{−ik·r₂}He^{ik·r₂} = H + k·v₂ + k²/2 exactly, with no k³ term. Electron 1's coupling, both seagulls and H_f drop out.
+  - So step 1's LS kernel e²⟨ρ†F(X)ρ⟩/(2ω), F = −(X − ω)/k² − (μ²/k²)/(X + ω), holds for the whole system of electrons and exchange field, with D1 = k·v₂ and D2 = k²/2. The current includes the seagull with the exchange field; control: k·p₂ alone is not D1.
+  - Step 3b's check for the instantaneous orbit-orbit form (D1 = k·v, D2 = 0) is rerun, for the effective theory with the exchange photon integrated out.
+- **F's first part is state-independent** (⟨D1⟩ = i⟨[H, k·r₂]⟩ = 0 in a stationary state; an exact matrix model). At order k² only D1 X D1 survives (step 3b's word list).
+- **The 1/6 rule.** The transverse and LS soft terms are linear in the same tensor M^{ij} = ⟨v₂ⁱ X v₂ʲ⟩: transverse e²δ⊥^{ij}M^{ij}/(2ω³), LS e²μ²kⁱkʲM^{ij}/(2k²ω⁵). With the averages 2/3 and 1/3 and the two integrals, **the LS constant is 1/6 of the coefficient of ln(2K/μ) in the transverse term, for any M.**
+  - It reproduces step 1 (1/3 → 1/18) and step 3b (2/3 per unit ⟨v·Xv⟩ → 1/9).
+  - Control: the longitudinal mode given the transverse average 2/3 would give 1/3.
+- **Regions of E_M's six orderings**, per unit of D5's kept operator, with the radiative photon's 1/(2ω): kept term −2/(k₁²(k₁ + ω))/(2ω), dropped term −2/(k₁ω²)/(2ω) (42h). A soft term is a 1/ω³ term.
+  - q ≪ μ (expansion in k₁/ω): kept plus dropped have no 1/ω³ term. **The six orderings' soft region is zero**, transverse and so, with the same M, LS.
+  - μ ≪ q (expansion in ω/k₁): the kept term has no 1/ω³ term. The dropped term is the same in both regions.
+  - The LS term carries μ², so only k₂ ~ μ can leave a μ-free part (μ²∫k²/ω⁴ and μ²∫1/ω² vanish as μ → 0; μ²∫k²/ω⁵ = 1/3 does not).
+  - So at μ ≪ q the μ-free LS part is the dropped term's partner: 1/6 of its ln(2K/μ) coefficient, −4/3. **It is −2/9.**
+- **Bookkeeping 1** (six orderings at photon mass, μ ≪ q): E_M = (4/3) ln(μ/q) + 1 (transverse, 42h) − 2/9 = **(4/3) ln(μ/q) + 7/9 = U exactly.** Control: transverse modes alone miss U by 2/9.
+- **Bookkeeping 2** (D5's kept terms, soft region q ≪ μ): the kept terms' LS soft part is 0 − (−2/9) = **+2/9 = L_M**, so T_M + 2/9 = 4S.
+- 29 built-in checks pass on the first run. The output is identical under two hash seeds.
+
+### 43c. What this settles
+
+- **R2's πq block now equals D7's**, with E_M derived in R2 with all four modes of the massive photon (steps 5a and 5b). In d dimensions this block's constant sits partly in O(ε) factors next to poles (H_L2's 2/3, E_L3's −1/15) and in E_M's d-dimensional constant. In R2 it comes from E_M's cutoff integrals and the massive photon's modes. A slip in either scheme's bookkeeping would have left δ ≠ 0.
+- With steps 1 to 5, **all 11 blocks of the pole map (35g) are done in R2.** Nine of them are tests (the four dEV rows share one coefficient, 37h). Z²/r₁⁴ fixes χ at photon mass, so it is a definition, and N₁·F agrees automatically (41b).
+- Still untested by R2: χ at photon mass from its own amplitude, which would test word A's gap (37b). h₂ (E₂) is the same in both schemes, so it drops out of every R2 comparison.
+- A reading, not checked in code: the six orderings' soft region vanishes. That fits the eigenstate identity M^{ii} = (1/2)⟨[v₂ⁱ, [H, v₂ⁱ]]⟩, whose right side is a local operator.
+- No value changes, and no verdict of the per-term table changes. The four rows that wait for E₂ still wait.
+- Not blind: I knew both targets (42c, 42h). While planning, I worked out in my reasoning that the 1/6 rule would give them. The script, pushed before its output, is the record.
+
+### 43d. Limits
+
+- **The step at μ ≪ q is a reading.** I take the μ-free LS part there to be the effective theory's soft term, with the exchange photon integrated out. Item 4's scalings show that only k₂ ~ μ can contribute. There, states with an exchange photon have X ~ k₁ ≫ ω, so they give no 1/ω⁵. The effective theory itself is not built.
+- The field is modelled by one coordinate φ. Each mode of a quantized field commutes with the electron coordinates in the same way, so the identity carries over (a reading).
+- As in 42c: the massive photon enters only the radiative photon's resolvent and normalization; D5's word algebra is kept.
+- **Which region the dropped term's k₂ ≪ q end belongs to** was open when this section was first written. Structurally it looks like H_L2's current correction from the instantaneous orbit-orbit term times the Coulomb potential, yet D4 gives H_L2 no πq part at d = 3 (c₀ = 0). Neither bookkeeping needs the answer. Addendum 43h answers it.
+
+### 43e. Mistakes and corrections in run 34
+
+None changed a value or reached a pushed file. Before the push I replaced one negative control that could not have failed. It added a one-sided −eA·p₂ term, but D1 = i[H, k·r₂] holds for any H, so that control would have passed as an identity. The control in the pushed rule is the current without the exchange field.
+
+### 43f. Status of the claims
+
+New claim P-248 (step 5b parts 2b and 2b′), at `derived`. Not checked by W5c or an expert. P-246 stands as written. P-247's "not yet derived" (its item d) is now derived here, under 43d's reading; its last sentence is corrected by 43h.
+
+Tests: `tests/test_w5_d10_em_ls.py`, 5 fast tests (about 4 s):
+- the committed values and checks, with the inputs matched to the committed files of steps 5a, 5b part 2a and 2a′;
+- a second route from committed values only, with a control (a ratio of 1/3 would not close U);
+- the 1/6 rule and the regions by direct quadrature;
+- a rerun that reproduces both files;
+- part 2b′'s committed values, a second route from `d4_l2c.json`, and its rerun.
+
+All 5 pass. No test rewrites a committed file.
+
+### 43g. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. D10 part 5 is done as far as R2 can test. What is left there: χ at photon mass from its own amplitude, the one-loop low-energy scattering off a Coulomb field (41f item 3). It would test χ_R2 = −(2/3) ln(μ/m) − 1/6, and with it word A's gap. Also 43h's limit: the operator identity between D5's dropped term and E_L2^C's kernel.
+3. As before: the off-shell vertex check; the A² vertex of E₂ once the owner has decided; sharper 2³P inputs after a method step. None changes a verdict.
+
+### 43h. Addendum: where the dropped term's k₂ ≪ q end belongs (`d10_r2_em_overlap_output.txt`, 1 s)
+
+Written after 43a–43g were first drafted, to answer 43d's open question.
+
+- **Rule** (`d10_r2_em_overlap.py`, 3e7b6d3, pushed before any output; applied once in 1736da6): from committed JSON only. 13 checks pass on the first run; identical under two hash seeds.
+- **The candidate** is D4's E_L2^C (`d4_l2c.json`, D4 part 1b): H_L2's current correction from the orbit-orbit term W^{ij}, acting through the Coulomb potential. Where k₂ ≪ q the exchange photon is instantaneous, so this is the form the six orderings take there.
+- **Its coefficient in πq is c₀ = −4** (six times its ln Λ_ε coefficient, −2/3). The assembled H_L2 has c₀ = 0 in πq. The other +4 is E_L2^B's part, which D4's identity 2ph moves into πq. H_L1 has no πq part. So step 5a's "c₀ = 0" is a cancellation inside H_L2, not an absence.
+- **The test.** In R2 a dipole-level source with c₀ has the soft region c₀S (step 3b). D5's dropped term at photon mass, with its LS partner from 43b, is −(4/3)[ln(2K/μ) − 1] − 2/9 = **−4S exactly, E_L2^C's soft region.**
+  - The LS part follows from the 1/6 rule on both sides. So the independent content is the ln(2K/μ) coefficient: −4/3 from D5's word algebra and part 1's I(0) = 1/16, against c₀/3 from D4's d-dimensional E_L2^C.
+  - Controls: c₀(H_L2) = 0 or c₀(E_L3) = −8 in its place fail.
+- **So the kept terms' soft region 4S is minus E_L2^C's**, and the six orderings' soft region is zero because the two cancel (43b).
+- **What this corrects.** Run 33's first reading (42b) had two parts: the term comes only from the two orderings with the seagull in the middle, and it is H_L2's current correction, already in E_L's tail. 42h showed the first part wrong and dropped the second with it. The second does not follow from the first: which orderings a term comes from does not decide which region it belongs to. By its coefficient, the second part holds. 42b, 42e, 42g item 3, the task entry's run 33 bullet and P-247's last sentence now say so.
+- **Limits.** Only the coefficient and the form of the soft integral are compared. The operator identity between D5's dropped term and E_L2^C's kernel is not shown in code, and E_L2^C's finite part is not used.
+- Not blind: I had worked out the match in my reasoning before writing the script.
