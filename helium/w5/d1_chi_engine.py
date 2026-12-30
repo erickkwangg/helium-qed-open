@@ -36,7 +36,8 @@ Checks (all must pass; the JSON records each):
   4. F1(Q) - F1(0) and F2(Q), exact in eps, equal D1's committed exact forms (d1_form_factors.json, exact_in_eps)
      at every order in Q computed here;
   5. F1(0) before renormalization equals D1's committed value through eps^0, and -delta Z2 on shell (D1 check 4);
-  6. negative controls: a wrong sign of the 2 k.P term, and D = 4 in the contraction identity, each change F2(0).
+  6. negative controls: a wrong sign of the 2 k.P term changes F1's Q^1 coefficient (it leaves F2(0) unchanged),
+     and D = 4 in the contraction identity changes F2(0).
 """
 
 import json
@@ -46,6 +47,7 @@ import sys
 from functools import lru_cache
 
 import mpmath as mp
+import numpy as np
 import sympy as sp
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -154,50 +156,47 @@ def gam(name):
 
 # ------------------------------------------------------------------ check 1: against 4 x 4 matrices at D = 4
 def dirac4():
-    I2, Z2 = sp.eye(2), sp.zeros(2)
-    sig = [sp.Matrix([[0, 1], [1, 0]]), sp.Matrix([[0, -sp.I], [sp.I, 0]]), sp.Matrix([[1, 0], [0, -1]])]
-    g0 = sp.Matrix(sp.BlockMatrix([[I2, Z2], [Z2, -I2]]))
-    gs = [sp.Matrix(sp.BlockMatrix([[Z2, si], [-si, Z2]])) for si in sig]
+    """Dirac matrices (Dirac representation) as numpy arrays; with integer vectors every product is exact."""
+    I2, Z2 = np.eye(2), np.zeros((2, 2))
+    sig = [np.array([[0, 1], [1, 0]], dtype=complex), np.array([[0, -1j], [1j, 0]]), np.array([[1, 0], [0, -1]], dtype=complex)]
+    g0 = np.block([[I2, Z2], [Z2, -I2]]).astype(complex)
+    gs = [np.block([[Z2, si], [-si, Z2]]) for si in sig]
     return [g0] + gs
 
 
 def check_traces_d4(n_cases=5, seed=11):
+    """Our D-dimensional contraction and trace algorithm at D = 4 against explicit 4 x 4 matrices (integer vectors,
+    so the floating-point products are exact)."""
     rng = random.Random(seed)
     G = dirac4()
     metric = [1, -1, -1, -1]
 
     def mslash(c):
-        return sum((metric[m] * c[m] * G[m] for m in range(4)), sp.zeros(4))
+        return sum(metric[m] * c[m] * G[m] for m in range(4))
 
     ok = True
     for case in range(n_cases):
-        vecs = {b: [sp.Rational(rng.randint(-5, 5), rng.randint(1, 4)) for _ in range(4)] for b in ("t", "z", "k")}
+        vecs = {b: [rng.randint(-3, 3) for _ in range(4)] for b in ("t", "z", "k")}
         dots = {}
         for a in vecs:
             for b in vecs:
-                dots[(a, b)] = sum(metric[m] * vecs[a][m] * vecs[b][m] for m in range(4))
+                dots[(a, b)] = sp.Integer(sum(metric[m] * vecs[a][m] * vecs[b][m] for m in range(4)))
         # a word with two interleaved contracted pairs and slashed vectors, as in the vertex projection
         names = [rng.choice(["t", "z", "k"]) for _ in range(5)]
         word = (("v", names[0]), ("i", "nu"), ("v", names[1]), ("i", "mu"), ("v", names[2]), ("i", "nu"),
                 ("v", names[3]), ("i", "mu"), ("v", names[4]), ("v", names[0]))
-        # brute force: sum over mu, nu with the metric
         brute = 0
         for mu in range(4):
             for nu in range(4):
-                mats = []
+                prod = np.eye(4, dtype=complex)
                 for sl in word:
                     if sl[0] == "v":
-                        mats.append(mslash(vecs[sl[1]]))
+                        prod = prod @ mslash(vecs[sl[1]])
                     else:
-                        m_ = mu if sl[1] == "mu" else nu
-                        mats.append(G[m_])
-                prod = sp.eye(4)
-                for mm in mats:
-                    prod = prod * mm
-                brute += metric[mu] * metric[nu] * prod.trace()
-        # the same contraction and trace algorithm, with the random vectors' dot products
+                        prod = prod @ G[mu if sl[1] == "mu" else nu]
+                brute += metric[mu] * metric[nu] * np.trace(prod)
         ours_num = trace_random(word, dots)
-        ok = ok and sp.simplify(ours_num - brute) == 0
+        ok = ok and abs(complex(ours_num) - brute) < 1e-9
     return ok
 
 
@@ -249,7 +248,10 @@ def check_J_numeric():
         if a == 0:
             num = mp.gamma(b - Dn / 2) / mp.gamma(b)
         else:
-            integ = mp.quad(lambda x: x ** (Dn - 2 * a - b - 1) * (1 - x) ** (a - 1), [0, 1])
+            # x = u^(1/al), al = D - 2a - b, removes the endpoint power: int x^(al-1)(1-x)^(a-1) dx
+            # = (1/al) int_0^1 (1 - u^(1/al))^(a-1) du
+            al = Dn - 2 * a - b
+            integ = mp.quad(lambda u: (1 - u ** (1 / al)) ** (a - 1), [0, 1]) / al
             num = mp.gamma(a + b - Dn / 2) / (mp.gamma(a) * mp.gamma(b)) * integ
         closed = mp.gamma(a + b - Dn / 2) * mp.gamma(Dn - 2 * a - b) / (mp.gamma(b) * mp.gamma(Dn - a - b))
         # and the rational form times Gamma(1 + eps) at eps = (4 - D)/2
@@ -369,35 +371,47 @@ def basis_projections(order_s):
     return {k: series_trunc(sp.expand(v), order_s + 2) for k, v in A.items()}
 
 
+def coeffs_s(expr, nmax):
+    """Coefficients of s^0 .. s^nmax (lam = 1)."""
+    expr = sp.expand(expr.subs(lam, 1))
+    return [sp.cancel(expr.coeff(s, n)) for n in range(nmax + 1)]
+
+
+def series_mul(a, b, nmax):
+    return [sp.cancel(sum(a[i] * b[n - i] for i in range(n + 1) if i < len(a) and n - i < len(b)))
+            for n in range(nmax + 1)]
+
+
+def series_inv(d, nmax):
+    inv = [sp.cancel(1 / d[0])]
+    for n in range(1, nmax + 1):
+        inv.append(sp.cancel(-sum(d[k] * inv[n - k] for k in range(1, n + 1) if k < len(d)) / d[0]))
+    return inv
+
+
 def solve_form_factors(order_s, sign_kP=1, dim=D):
+    """c A = Pi for dGamma^mu = c1 gamma^mu + c2 P^mu/2 + c3 q^mu/2, solved as power series in s.
+    The (gamma, P) block has det = s^2 d(s); the q row and column decouple on the shell (checked).
+    Returns the coefficient lists of c1, c2 through s^(order_s - 2) and the check flags."""
     Pi = vertex_projections(order_s, sign_kP, dim)
     A = basis_projections(order_s)
-    names = ("g", "P", "q")
-    Am = sp.Matrix(3, 3, lambda i, j: A[(names[i], names[j])])
-    Piv = sp.Matrix(1, 3, [Pi["gamma"], Pi["P"], Pi["q"]])
-    # c A = Pi  ->  c = Pi A^-1; work with lam = 1 after collecting by powers of s
-    Am1 = Am.subs(lam, 1)
-    Piv1 = Piv.subs(lam, 1)
-    c = (Piv1 * Am1.inv())
-    c = [sp.simplify(ci) for ci in c]
-    return c, Pi, A
-
-
-def series_in_Q(expr, nmax):
-    """expr(s) -> dict {n: coefficient of Q^n}, Q = -s^2; also returns the negative and odd parts (must vanish)."""
-    ser = sp.series(sp.simplify(expr), s, 0, 2 * nmax + 1).removeO()
-    ser = sp.expand(ser)
-    coeffs = {}
-    bad = []
-    for pw in range(-4, 2 * nmax + 1):
-        cpw = sp.simplify(ser.coeff(s, pw))
-        if cpw == 0:
-            continue
-        if pw < 0 or pw % 2:
-            bad.append((pw, cpw))
-        else:
-            coeffs[pw // 2] = sp.simplify(cpw * (-1) ** (pw // 2))
-    return coeffs, bad
+    n = order_s + 2
+    g = {k: coeffs_s(v, n) for k, v in A.items()}
+    pg, pP, pq = (coeffs_s(Pi[k], order_s) for k in ("gamma", "P", "q"))
+    det = [sp.cancel(x - y) for x, y in zip(series_mul(g[("g", "g")], g[("P", "P")], n),
+                                            series_mul(g[("g", "P")], g[("P", "g")], n))]
+    nout = order_s - 2
+    flags = {"det_starts_at_s^2": det[0] == 0 and det[1] == 0 and det[2] != 0,
+             "q_row_and_column_vanish": all(x == 0 for key in (("g", "q"), ("P", "q"), ("q", "g"), ("q", "P"))
+                                            for x in g[key][:order_s + 1]),
+             "Pi_q_vanishes": all(x == 0 for x in pq)}
+    inv = series_inv(det[2:], nout)
+    N1 = [sp.cancel(x - y) for x, y in zip(series_mul(pg, g[("P", "P")], order_s), series_mul(pP, g[("P", "g")], order_s))]
+    N2 = [sp.cancel(x - y) for x, y in zip(series_mul(pP, g[("g", "g")], order_s), series_mul(pg, g[("g", "P")], order_s))]
+    flags["no_1/Q_or_1/s"] = all(x == 0 for x in (N1[0], N1[1], N2[0], N2[1]))
+    c1 = series_mul(N1[2:], inv, nout)
+    c2 = series_mul(N2[2:], inv, nout)
+    return c1, c2, flags
 
 
 def main():
@@ -408,16 +422,12 @@ def main():
     checks["2_J_closed_form_numeric"] = okJ
 
     order_s = 2 * ORDER_Q + 2
-    c, Pi, A = solve_form_factors(order_s)
-    c1, c2, c3 = c
-    F2 = -c2
-    F1 = c1 + c2
+    c1, c2, flags = solve_form_factors(order_s)
     nQ = ORDER_Q
-    F1c, badF1 = series_in_Q(F1, nQ)
-    F2c, badF2 = series_in_Q(F2, nQ)
-    c3c, badc3 = series_in_Q(c3, nQ)
-    checks["3_c3_vanishes_and_no_1/Q"] = (all(sp.simplify(v) == 0 for v in c3c.values()) and not badc3
-                                          and not badF1 and not badF2)
+    F1c = {m: sp.cancel((-1) ** m * (c1[2 * m] + c2[2 * m])) for m in range(nQ + 1)}
+    F2c = {m: sp.cancel(-((-1) ** m) * c2[2 * m]) for m in range(nQ + 1)}
+    odd_zero = all(c1[j] == 0 and c2[j] == 0 for j in range(1, 2 * nQ + 1, 2))
+    checks["3_c3_vanishes_and_no_1/Q"] = all(flags.values()) and odd_zero
 
     d1 = json.loads((HERE / "d1_form_factors.json").read_text())
     ex = d1["exact_in_eps"]
@@ -444,16 +454,18 @@ def main():
     checks["5_F1(0)_unrenormalized_equals_D1_and_-dZ2"] = (sp.simplify(F10_laurent - d1_F10) == 0
                                                           and sp.simplify(F10_laurent + dZ2) == 0)
 
-    # negative controls (lowest order only, to keep them cheap): F2(0) must change
-    cw, _, _ = solve_form_factors(2, sign_kP=-1)
-    F2w, _ = series_in_Q(-cw[1], 0)
-    c4, _, _ = solve_form_factors(2, dim=sp.Integer(4))
-    F2_4, _ = series_in_Q(-c4[1], 0)
+    # negative controls, each on a coefficient it must change. A wrong sign of 2 k.P leaves F2(0) unchanged (the
+    # first run found this), so that control acts on F1's Q^1 coefficient; D = 4 in the contractions acts on F2(0).
+    cw1, cw2, _ = solve_form_factors(4, sign_kP=-1)
+    F1w = sp.cancel(-(cw1[2] + cw2[2]))
+    c41, c42, _ = solve_form_factors(2, dim=sp.Integer(4))
+    F2_4 = sp.cancel(-c42[0])
     target = sp.sympify(ex["F2"]["Q^0"], locals={"epsilon": eps})
-    ctrl = {"wrong_sign_of_2kP": str(sp.factor(F2w.get(0, 0))), "D=4_in_contractions": str(sp.factor(F2_4.get(0, 0)))}
-    checks["6_negative_controls_change_F2(0)"] = (sp.simplify(F2w.get(0, 0) - target) != 0
-                                                  and sp.simplify(F2_4.get(0, 0) - target) != 0)
+    target_F1 = sp.sympify(ex["F1"]["Q^1"], locals={"epsilon": eps})
+    ctrl = {"wrong_sign_of_2kP_on_F1_Q^1": str(sp.factor(F1w)), "D=4_in_contractions_on_F2_Q^0": str(sp.factor(F2_4))}
+    checks["6_negative_controls_change_F"] = (sp.simplify(F1w - target_F1) != 0 and sp.simplify(F2_4 - target) != 0)
 
+    checks = {k: bool(v) for k, v in checks.items()}
     out = {
         "stage": "W5 D1 part 2, step 1 (NOTES 45b): the engine for chi, checked on the one-loop vertex",
         "units": "alpha/pi; D = 4 - 2 eps; (4 pi)^eps Gamma(1 + eps) pulled out per loop; m = 1; Q = q^2 (Lorentz)",
@@ -465,7 +477,8 @@ def main():
         "F1_0_unrenormalized_through_eps0": str(F10_laurent),
         "comparison_with_D1": rows,
         "J_numeric_rows": rowsJ,
-        "negative_controls_F2(0)": ctrl,
+        "negative_controls": ctrl,
+        "solve_flags": {k: bool(v) for k, v in flags.items()},
         "checks": checks,
         "all_checks_pass": all(checks.values()),
         "inputs": ["helium/w5/d1_form_factors.json (D1 part 1, our own; exact_in_eps and F1_0_unrenormalized)"],
@@ -479,7 +492,7 @@ def main():
         lines.append(f"  {k}: ours {v['ours']}   D1 {v['D1']}   equal: {v['equal']}")
     lines.append(f"  F1(0) unrenormalized: {out['F1_0_unrenormalized_exact']}  (through eps^0: {F10_laurent})")
     lines.append("  J(a, b) numerically at D = 5.3: " + ", ".join(f"({r['a']},{r['b']}) {r['agree']}" for r in rowsJ))
-    lines.append(f"  negative controls, F2(0): {ctrl}  (target {target})")
+    lines.append(f"  negative controls: {ctrl}  (targets: F1 Q^1 {sp.factor(target_F1)}, F2 Q^0 {sp.factor(target)})")
     lines.append("")
     for k, v in checks.items():
         lines.append(f"  check {k}: {v}")
