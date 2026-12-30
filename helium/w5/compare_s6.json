@@ -1,0 +1,22 @@
+{
+ "He+(1S)": {
+  "ours": "-367.553512208453",
+  "u_num": "0",
+  "table5": "-367.554",
+  "location": "Table 5 (tab:ma7), row '$E^{(7)}_{\\rm SE}$', column 'He+(1S)'",
+  "diff": "0.000487792",
+  "diff_kHz": "0.06641",
+  "U": "5.00e-04",
+  "verdict": "agree",
+  "ours_minus_printed_formula": "4.19852e-13",
+  "ours_minus_printed_formula_is_zero": true
+ },
+ "not_compared": {
+  "2^3S": "needs h2 (owner's decision on E_2, NOTES 21g)",
+  "2^3P": "needs h2 (owner's decision on E_2, NOTES 21g)"
+ },
+ "source_check": {
+  "missing": [],
+  "n_fragments": 3
+ }
+}

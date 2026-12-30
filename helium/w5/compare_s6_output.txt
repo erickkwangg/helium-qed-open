@@ -1,0 +1,12 @@
+W5 task step 5, part 2: rule S6's E_SE against PYP21 Table 5 (arXiv:2103.01037v2), He+ only
+Ours: helium/w5/s6_values.json (pushed in f98a3b2 before this script existed); all its guards pass: True.
+Source lines checked: all fragments found
+Units alpha^7 m; 1 alpha^7 m = 136.1544 kHz. U = u_num + half a unit of the printed last digit.
+
+term  state                  ours  u_num   Table 5    ours-T5        U  |d|/U  verdict
+E_SE  He+(1S)      -367.553512208      0  -367.554  0.0004878  5.0e-04   0.98  agree
+
+Ours - PYP21's printed He+ formula (C0's transcription, lines 679-682) at ln(Lambda) = ln(alpha^2): 4.2e-13 (zero to the 15 digits stored in s6_values.json, as the matching requires)
+
+Not compared: E_SE of 2^3S and 2^3P. Ours is A + B h2 (s6_values.json); a comparison needs a value of h2,
+which waits for the owner's decision on E_2 (NOTES 21g).
