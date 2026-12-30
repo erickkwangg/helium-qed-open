@@ -1,0 +1,214 @@
+{
+ "stage": "W5 D10 part 3: bound-state form of the dressed Coulomb line's q0^2 (E_VP electron-electron)",
+ "time_orderings": {
+  "pair_sum_q0_coefficients": [
+   "-2*w/E",
+   "0",
+   "-2*w/E**3",
+   "0",
+   "-2*w/E**5"
+  ],
+  "g_coefficients": [
+   "-w/E",
+   "-w/E**2",
+   "-w/E**3"
+  ],
+  "q0sq_coefficient_coulomb_line_per_alpha_over_pi": "1/70 - 1/(15*Q**2)",
+  "uehling_moments": [
+   "1/15",
+   "1/140"
+  ]
+ },
+ "identities": {
+  "I1": "<V2 (E0-H0) V1> + <V1 (E0-H0) V2> = -<[V2,[H0,V1]]>",
+  "I2": "<V2 (E0-H0)^2 V1> = -<[H0,V2][H0,V1]>",
+  "I3": "<V1 (E0-H0)^2 V2> = -<[H0,V1][H0,V2]>",
+  "I4": "<V2 (E0-H0)^2 V1> = <V2 [H0,[H0,V1]]>"
+ },
+ "operators": {
+  "q01": "kx**2/2 + kx*p1x + ky**2/2 + ky*p1y + kz**2/2 + kz*p1z",
+  "q02": "-kx**2/2 + kx*p2x - ky**2/2 + ky*p2y - kz**2/2 + kz*p2z",
+  "plane_wave_H0V2_H0V1": "(kx**2 + 2*kx*p1x + ky**2 + 2*ky*p1y + kz**2 + 2*kz*p1z)*(kx**2 - 2*kx*p2x + ky**2 - 2*ky*p2y + kz**2 - 2*kz*p2z)/4",
+  "double_commutator_momentum_dependent_vertices": "b1 b2 exp(i q.(r1 - r2)) (c1.grad_1)(c2.grad_2) W",
+  "force_term": "[H0,[H0,V1]] - [T,[T,V1]] = i V1 q.grad_1 W"
+ },
+ "assembly": {
+  "bound_state_kernel_per_line": "-2*w/E - 2*w*X/E**3 with X = q01*q02 (checked)",
+  "covariant_per_line": "-2*w/E - 2*q0**2*w/E**3"
+ },
+ "prescription_from_bound_state": "c: q0^2 = q01 q02 (energy gained by electron 1 times energy lost by electron 2)",
+ "with_part1": {
+  "coulomb_gauge_bound_state_pdp_coefficient_alpha2": "26/63"
+ },
+ "checks": [
+  [
+   "two time orderings = Kallen-Lehmann integrand of Pi^00 = |q|^2 Pihat(t)",
+   true
+  ],
+  [
+   "pair sum is even in q0 (q0^1, q0^3 coefficients 0)",
+   true
+  ],
+  [
+   "q0^0 coefficient -2 w/E",
+   true
+  ],
+  [
+   "q0^2 coefficient -2 w/E^3",
+   true
+  ],
+  [
+   "g(nu) = w/(nu - E): g0 = -w/E, g1 = -w/E^2, g2 = -w/E^3",
+   true
+  ],
+  [
+   "resolvent series: (nu - E)(-1/E - nu/E^2 - nu^2/E^3) = 1 - (nu/E)^3",
+   true
+  ],
+  [
+   "D8 moments from the same u: int u/s^2 = m1, int u/s^3 = m2",
+   true
+  ],
+  [
+   "[q0^2] of the dressed Coulomb line: spectral form = part 1's F(t)(1 - q0^2/|q|^2) through |q|^0",
+   true
+  ],
+  [
+   "(I1) <V2 (E0-H) V1> + <V1 (E0-H) V2> = -<[V2,[H,V1]]>",
+   true
+  ],
+  [
+   "(I2) <V2 (E0-H)^2 V1> = -<[H,V2][H,V1]>",
+   true
+  ],
+  [
+   "(I3) <V1 (E0-H)^2 V2> = -<[H,V1][H,V2]>",
+   true
+  ],
+  [
+   "negative control: (I2) fails as an operator identity (needs H psi = E0 psi)",
+   true
+  ],
+  [
+   "negative control: (I1) fails as an operator identity",
+   true
+  ],
+  [
+   "<V2 (E0-H)^2 V1> = <V2 [H,[H,V1]]>",
+   true
+  ],
+  [
+   "[V2, [H0, V1]] = 0 for any multiplicative W",
+   true
+  ],
+  [
+   "[V1, [H0, V2]] = 0 for any multiplicative W",
+   true
+  ],
+  [
+   "[H0, V1] = V1 (q.p1 + q^2/2): the free kinetic commutator",
+   true
+  ],
+  [
+   "[H0, V2] = -V2 (q.p2 - q^2/2): the free kinetic commutator",
+   true
+  ],
+  [
+   "[H0, V1] and [H0, V2] commute",
+   true
+  ],
+  [
+   "negative control: a momentum-dependent H0 term makes [V2, [H0, V1]] nonzero",
+   true
+  ],
+  [
+   "[H0,[H0,V1]] = [T,[T,V1]] + i V1 q.grad_1 W (a force term: not the free q01^2)",
+   true
+  ],
+  [
+   "the force term is not zero for a generic W",
+   true
+  ],
+  [
+   "plane waves: [H0,V2][H0,V1] -> -q01 q02 V1 V2",
+   true
+  ],
+  [
+   "plane waves: [H0,V1][H0,V2] -> -q01 q02 V1 V2",
+   true
+  ],
+  [
+   "q01 here = part 1's q01 at its leading order (eta^2)",
+   true
+  ],
+  [
+   "q02 here = part 1's q02 at its leading order (eta^2)",
+   true
+  ],
+  [
+   "part 1's q01 q02 starts at eta^4 (only the leading orders enter its q0^2 term)",
+   true
+  ],
+  [
+   "momentum-dependent vertices: [V2,[H0,V1]] = b1 b2 e^{iq.(r1-r2)} (c1.grad1)(c2.grad2) W",
+   true
+  ],
+  [
+   "... which vanishes when either vertex is multiplicative (b1 = 0 or b2 = 0)",
+   true
+  ],
+  [
+   "first order of the two orderings: kernel 0",
+   true
+  ],
+  [
+   "bound state = covariant with q0^2 -> q01 q02 (prescription (c))",
+   true
+  ],
+  [
+   "negative control: prescription (a) q01^2 as a free kernel differs from the bound state off the shell",
+   true
+  ],
+  [
+   "... and agrees on the energy shell q01 = q02 ((a) q01^2)",
+   true
+  ],
+  [
+   "negative control: prescription (b) q02^2 as a free kernel differs from the bound state off the shell",
+   true
+  ],
+  [
+   "... and agrees on the energy shell q01 = q02 ((b) q02^2)",
+   true
+  ],
+  [
+   "negative control: prescription (d) ((q01+q02)/2)^2 as a free kernel differs from the bound state off the shell",
+   true
+  ],
+  [
+   "... and agrees on the energy shell q01 = q02 ((d) ((q01+q02)/2)^2)",
+   true
+  ],
+  [
+   "bound state = -2 w/E - 2 (w/E^3) X with X = q01 q02",
+   true
+  ],
+  [
+   "part 1 defines prescription (c) as q0^2 = q01 q02",
+   true
+  ],
+  [
+   "part 1: with (c) the Coulomb-gauge kernel equals FD identically",
+   true
+  ],
+  [
+   "part 1: Coulomb-gauge triplet coefficient 26/63 = D8's Feynman-gauge one",
+   true
+  ],
+  [
+   "D8's stored Feynman-gauge coefficient is 26/63",
+   true
+  ]
+ ],
+ "notes": "Exact. Time-ordered perturbation theory in Coulomb gauge, H0 in the intermediate states, through second order in (E0 - H0)/E_pair; leading (multiplicative) vertices for the q0-dependent terms. Internal: no printed value used or compared."
+}

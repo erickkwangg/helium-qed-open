@@ -1,0 +1,75 @@
+W5 stage D10 part 3: the bound-state form of the dressed Coulomb line's q0^2 (E_VP, e-e)
+
+1. Time orderings = Kallen-Lehmann representation (per pair state of mass^2 s, weight w, energy E):
+   w [1/(-q0 - E) + 1/(q0 - E)] = |q|^2 rho(s)/(q0^2 - |q|^2 - s) with w = |q|^2 rho/(2E), E^2 = |q|^2 + s
+   q0^k coefficients, k = 0..4: ['-2*w/E', '0', '-2*w/E**3', '0', '-2*w/E**5']
+   g(nu) = w/(nu - E): g0, g1, g2 = ['-w/E', '-w/E**2', '-w/E**3']
+   [q0^2] of Pi^00/|q|^4 per alpha/pi, with D8's u: 1/70 - 1/(15*Q**2) (part 1's F(t)(1 - q0^2/|q|^2); m1, m2 = ['1/15', '1/140'])
+
+2. Expectation-value identities in an eigenstate of H0 (exact, noncommutative algebra):
+   (I1) <V2 (E0-H0) V1> + <V1 (E0-H0) V2> = -<[V2,[H0,V1]]>
+   (I2) <V2 (E0-H0)^2 V1> = -<[H0,V2][H0,V1]>
+   (I3) <V1 (E0-H0)^2 V2> = -<[H0,V1][H0,V2]>
+   (I4) <V2 (E0-H0)^2 V1> = <V2 [H0,[H0,V1]]>
+
+3. The operators (H0 = (p1^2 + p2^2)/2 + W, W multiplicative; V1 = exp(i q.r1), V2 = exp(-i q.r2)):
+   [V2, [H0, V1]] = 0: the first-order term of the two orderings cancels exactly
+   [H0, V1] = V1 (q.p1 + q^2/2), [H0, V2] = -V2 (q.p2 - q^2/2): free kinetic commutators
+   on plane waves [H0,V2][H0,V1] = ((kx**2 + 2*kx*p1x + ky**2 + 2*ky*p1y + kz**2 + 2*kz*p1z)*(kx**2 - 2*kx*p2x + ky**2 - 2*ky*p2y + kz**2 - 2*kz*p2z)/4) V1 V2, with
+     q01 = kx**2/2 + kx*p1x + ky**2/2 + ky*p1y + kz**2/2 + kz*p1z
+     q02 = -kx**2/2 + kx*p2x - ky**2/2 + ky*p2y - kz**2/2 + kz*p2z
+   [H0,[H0,V1]] - [T,[T,V1]] = i V1 q.grad_1 W  (so a free q01^2 kernel is not the bound-state value)
+   momentum-dependent vertices: [V2,[H0,V1]] = b1 b2 exp(i q.(r1 - r2)) (c1.grad_1)(c2.grad_2) W
+
+4. Per pair state, through second order in (E0 - H0)/E:
+   bound state: -2*w/E - 2*w*X/E**3 with X = q01*q02 (checked)
+   covariant:   -2*w/E - 2*q0**2*w/E**3
+   equal with q0^2 -> q01 q02 (prescription (c)); (a), (b), (d) as free kernels differ off the shell
+
+5. With part 1 (d10_vp_gauge.json): (c) makes the Coulomb-gauge kernel equal to D8's Feynman-gauge one,
+   so the bound-state Coulomb-gauge coefficient of alpha^2 <p delta^3(r) p> (triplets) is 26/63.
+
+42 checks, all pass.
+   [pass] two time orderings = Kallen-Lehmann integrand of Pi^00 = |q|^2 Pihat(t)
+   [pass] pair sum is even in q0 (q0^1, q0^3 coefficients 0)
+   [pass] q0^0 coefficient -2 w/E
+   [pass] q0^2 coefficient -2 w/E^3
+   [pass] g(nu) = w/(nu - E): g0 = -w/E, g1 = -w/E^2, g2 = -w/E^3
+   [pass] resolvent series: (nu - E)(-1/E - nu/E^2 - nu^2/E^3) = 1 - (nu/E)^3
+   [pass] D8 moments from the same u: int u/s^2 = m1, int u/s^3 = m2
+   [pass] [q0^2] of the dressed Coulomb line: spectral form = part 1's F(t)(1 - q0^2/|q|^2) through |q|^0
+   [pass] (I1) <V2 (E0-H) V1> + <V1 (E0-H) V2> = -<[V2,[H,V1]]>
+   [pass] (I2) <V2 (E0-H)^2 V1> = -<[H,V2][H,V1]>
+   [pass] (I3) <V1 (E0-H)^2 V2> = -<[H,V1][H,V2]>
+   [pass] negative control: (I2) fails as an operator identity (needs H psi = E0 psi)
+   [pass] negative control: (I1) fails as an operator identity
+   [pass] <V2 (E0-H)^2 V1> = <V2 [H,[H,V1]]>
+   [pass] [V2, [H0, V1]] = 0 for any multiplicative W
+   [pass] [V1, [H0, V2]] = 0 for any multiplicative W
+   [pass] [H0, V1] = V1 (q.p1 + q^2/2): the free kinetic commutator
+   [pass] [H0, V2] = -V2 (q.p2 - q^2/2): the free kinetic commutator
+   [pass] [H0, V1] and [H0, V2] commute
+   [pass] negative control: a momentum-dependent H0 term makes [V2, [H0, V1]] nonzero
+   [pass] [H0,[H0,V1]] = [T,[T,V1]] + i V1 q.grad_1 W (a force term: not the free q01^2)
+   [pass] the force term is not zero for a generic W
+   [pass] plane waves: [H0,V2][H0,V1] -> -q01 q02 V1 V2
+   [pass] plane waves: [H0,V1][H0,V2] -> -q01 q02 V1 V2
+   [pass] q01 here = part 1's q01 at its leading order (eta^2)
+   [pass] q02 here = part 1's q02 at its leading order (eta^2)
+   [pass] part 1's q01 q02 starts at eta^4 (only the leading orders enter its q0^2 term)
+   [pass] momentum-dependent vertices: [V2,[H0,V1]] = b1 b2 e^{iq.(r1-r2)} (c1.grad1)(c2.grad2) W
+   [pass] ... which vanishes when either vertex is multiplicative (b1 = 0 or b2 = 0)
+   [pass] first order of the two orderings: kernel 0
+   [pass] bound state = covariant with q0^2 -> q01 q02 (prescription (c))
+   [pass] negative control: prescription (a) q01^2 as a free kernel differs from the bound state off the shell
+   [pass] ... and agrees on the energy shell q01 = q02 ((a) q01^2)
+   [pass] negative control: prescription (b) q02^2 as a free kernel differs from the bound state off the shell
+   [pass] ... and agrees on the energy shell q01 = q02 ((b) q02^2)
+   [pass] negative control: prescription (d) ((q01+q02)/2)^2 as a free kernel differs from the bound state off the shell
+   [pass] ... and agrees on the energy shell q01 = q02 ((d) ((q01+q02)/2)^2)
+   [pass] bound state = -2 w/E - 2 (w/E^3) X with X = q01 q02
+   [pass] part 1 defines prescription (c) as q0^2 = q01 q02
+   [pass] part 1: with (c) the Coulomb-gauge kernel equals FD identically
+   [pass] part 1: Coulomb-gauge triplet coefficient 26/63 = D8's Feynman-gauge one
+   [pass] D8's stored Feynman-gauge coefficient is 26/63
+
