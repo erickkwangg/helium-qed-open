@@ -9215,3 +9215,37 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without that decision: the rest of the soft part from the low-energy theory's other terms (NOTES 50g). A method check; it changes no verdict. The owner may prefer to pause W5 until the decision.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-30 19:28 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 42)
+- Did:
+  - CI's last completed run on main passed (at 8925ba1), so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Took the next step run 41 left: the first of the two pieces that should make up the remainder R.
+  - Background: χ is the strength of the self-energy's term in the square of the electric field. With a tiny photon mass μ (our scheme "R2"), the low-momentum ("soft") part of χ's amplitude is one main term ("word A") plus a remainder R (run 41). Our R2 bookkeeping said R has two pieces: three terms with four powers of momentum (S1, S2, W), and the relativistic corrections H_L.
+  - I wrote one script for the three four-momentum terms, in any number of dimensions. It averages over the photon's direction properly, which these terms need. It also works out what each term does to an electron scattering twice on the nucleus's field. Pushed before its output.
+- Found:
+  - **Calibration first.** In three dimensions with a cutoff, the script gives our stored values for all three terms exactly (from run 28).
+  - **In any dimension, each term is an exact multiple of one standard unit, with no constant at all.** The multiples are 3/5, −1/5 and 2/5, the same numbers as our earlier derivation's coefficients (D4).
+  - **Their effect on the scattering matches our earlier bound-state results** (1, 2 and 2 for S1, S2, W). Two independent routes give it.
+  - **Together they give exactly +1 unit, with no constant.** So what is left for H_L is exactly −2 units with no constant. That is the size our R2 bookkeeping gives H_L, now fixed exactly, constant included.
+  - They also leave one other structure (q₁² + q₂²). H_L and its partner terms must cancel it, because the full amplitude has none.
+  - A reading for the next step, checked by a test from committed files: one simple piece of H_L, the relativistic correction to the electron's velocity, already gives exactly what is left. Then the rest of H_L should give nothing.
+  - All 6 checks pass on the first run. The controls fail as they must. The output is the same under a second hash seed.
+  - No value changed. The per-term table's counts are unchanged: 13 agree, 2 in between, 8 more than 3U apart (each with an earlier explanation), 4 waiting for E₂.
+  - New claim P-256 (derived). Internal: no printed value used. Not blind: I worked out the main numbers in my head before writing the script. Not checked by the blind checker W5c or an expert.
+  - **Mistakes:**
+    - Leftover lines in my draft of the script, cleaned before the push.
+    - My first draft of the tests used too few digits for two slow integrals. Raised before the commit.
+    - The output's commit message (a36f06b) says each term is "a whole number of units". Wrong: the multiples are 3/5, −1/5 and 2/5. The output is right. NOTES 51e records the correction, since a pushed message cannot be changed without a force-push.
+  - **Tests:**
+    - The fast set, in three parallel parts on 30716b0 (the script, its output and its first five tests), 19:14 to 19:27 UTC, in a separate copy of the repository: 2,780 passed, 34 skipped, none failed. The 10 extra over run 41's count are the fast tests of run 41's and this run's new files.
+    - The new file `tests/test_w5_d1_chi_mu_words4.py` in full: 6 passed (about 12 s while sharing the machine). One test recomputes every term in a different library from its definition, with no code shared with the script. The sixth test, for the reading, was added after the fast set started.
+    - The tests that read the claims, the task list and the journal passed on the final text.
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 41, $395.61. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 41: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Without that decision: the second piece, H_L, and its partner terms from the amplitude's subtraction (NOTES 51g). A method check; it changes no verdict. The owner may prefer to pause W5 until the decision.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

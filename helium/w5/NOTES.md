@@ -3491,3 +3491,85 @@ A slow test reruns the script in a temporary directory and reproduces both files
 2. Without that decision: step 3d part 2, R from words, in d dimensions. By 50c's reading, R has two parts: the X¹ classes with four p's (R2's S1, S2, W, +1 unit of S) and H_L's relativistic parts (−2 units). Find each one's local λ² part in the one-electron two-Coulomb amplitude from the Born series of the scattering states (plane waves, G₀ = (E − p²/2)⁻¹, symmetrized under p₂ → p₁ + p₃ − p₂ as in 46c), and see whether they sum to R = −Mm/(6ε), constant included.
    - A precision for its design: T⁽¹⁾ subtracts the form factors times the full tree T⁽⁰⁾, and F₁ at photon mass has a soft part (its ln μ). So the low-energy side must mirror T⁽¹⁾'s subtractions and counterterms, not only the eigenstate words. H_L's part is where the tree's relativistic structure enters.
    - A method check; it changes no verdict. The owner may prefer to pause W5 until the decision.
+
+## 51. Run 42 (2026-12-30, GitHub Actions run 52817262298; Claude Opus 5.5, max effort)
+
+### 51a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| e3fbf62 | Rule D1 part 2, step 3d part 2a (`d1_chi_mu_words4.py`): R2's four-p words in d = 3 − 2ε with the massive photon, and their local λ² part in the two-Coulomb amplitude; pushed before any output |
+| a36f06b | Step 3d part 2a applied once: `d1_chi_mu_words4.json` and `_output.txt`, committed as produced |
+| 30716b0 | Tests, `tests/test_w5_d1_chi_mu_words4.py` |
+| (next) | This record, claim P-256, the task entry, the journal entry |
+
+Exact (SymPy), with sphere integrals and quadrature checks. Internal: every input is our own committed output or code; no printed value is read. E₂ was not touched; the owner's decision (21g) is still pending.
+
+Why this step: 50g item 1 waits for the owner. Item 2 is step 3d part 2, R from words. 50c's reading splits R into two parts. This run derives the first, the X¹ words with four p's (R2's S1, S2, W1 + W2); H_L's relativistic parts are the second, left for the next run.
+
+Not blind: I knew run 41's values. While planning, I also worked out in my reasoning, not in code, the three classes in d dimensions (each exactly c_W(3) units of S), the contents 1, 2, 2 by the scattering-state route, and the other convention's content 2 for S1. The script, pushed before its output, is the record.
+
+### 51b. Step 3d part 2a: the four-p words (`d1_chi_mu_words4_output.txt`, 4 s)
+
+- **The words.** Step 3c's kernels and word rules (E_T, E_LS; its census through six letters). At μ⁰ the X¹ classes with four p's are T: XPP, PXP, PPX and LS: PXPPP, PPXPP, PPPXP; no K2 letter can join. Their P letters carry the photon's direction, so the angular average is a tensor one: the isotropic averages in d dimensions, with the transverse projector δ_ij − k̂_ik̂_j averaged together with the P's. Each pairing of indices is canonicalized into S1 = p^ap^bXp^ap^b, S2 = p²Xp², W1 = p²p^aXp^a or W2 = p^aXp^ap². Radial integrals and the measure n(ε) are run 41's.
+- **Calibration at d = 3 with the cutoff:** the classes equal 37b's committed soft regions per word, exactly. S1: (1/5) ln(2K/μ) − 6/25. S2: −(1/15) ln(2K/μ) + 23/225. W1 + W2: (2/15) ln(2K/μ) − 31/225. W1 and W2 get the same coefficient. The same tensor code on the two-p class gives run 41's dipole unit exactly in ε, transverse and LS separately.
+- **In d dimensions, each class is exactly c_W(3) units of S, Mm c_W(3)/(6ε), with no constant at any order in ε**: S1 Mm/(10ε), S2 −Mm/(30ε), W Mm/(15ε). The transverse and LS parts alone are not; for S1 they are (3 − 2ε)/(6ε(5 − 2ε)) and 2/(15(5 − 2ε)). The transverse class divided by D4's c_W(d) is the same function of ε for all three words.
+- **The two-Coulomb amplitude.** On exact scattering states of energy E, D4's identities make each word a single-V operator. Its order-V² part comes from the Born terms of the states: a numerator N times the tree G₀(p₂) = 1/(E − p₂²/2).
+  - The split: the nonlocal part is N at p₂² = 2E, the on-shell vertex as a function of q² and E, times the tree; the local part is the rest, divided exactly by E − p₂²/2. Then the local part is symmetrized under p₂ → p₁ + p₃ − p₂ (46c).
+  - It is written in the basis s12 = q₁·q₂, Q4 = q₁² + q₂² (4-vectors) and E, which spans the symmetric local terms of degree 2 on the energy shell.
+  - **Local parts (s12, Q4, E): S1 (1, −1, 0), S2 (2, 0, 0), W1 + W2 (2, −1, 0).** The s12 coefficients equal R2's committed Z²/r₁⁴ contents of the three words (1, 2, 2; D4 by the bound-state route). Word A's Born term is (1, 0, 0).
+  - A second route, the direct Born series of ⟨AXB⟩, gives the same local parts. It differs from the identity route exactly by the external-leg terms −½(A₁B₁ + A₃B₃), which are nonlocal in any convention.
+- **The four-p words together: F4 = +Mm/(6ε) in s12 and −Mm/(6ε) in Q4, no E part.** So their s12 part is +1 unit of S exactly, with no constant.
+- **What is left for H_L's relativistic parts and the mirror of T⁽¹⁾'s subtraction:** s12: R − F4 = −Mm/(3ε), exactly −2 units of S (−1 dipole unit), with no constant; Q4: +Mm/(6ε); E: 0. The s12 part equals c₀(H_L1 + H_L2) of R2's Z²/r₁⁴ block, −2 units of S, exactly. Recorded, not a check.
+- **Controls**, each failing as it must:
+  - the T projector averaged without the P's direction, and the LS average taken pairwise, both miss 37b's values at d = 3;
+  - the direct route without its X → H₀ − E term gives S1 a different local part, (−1, −1, −8);
+  - the convention that keeps p₁·p₂ and p₂·p₃ as coordinates gives S1 (2, 0, 8), content 2 instead of D4's 1. So check 5 tests the convention as well as the algebra.
+- 6 of 6 checks pass on the first run. The output is identical under a second hash seed, apart from the timing.
+
+### 51c. What this settles
+
+- **R's first part is derived.** The four-p words give exactly +1 unit of S in the (∇V)² structure, with no constant, in the amplitude's own regulator.
+  - With word A (3 units plus its gap −1/3), they are the words of H = p²/2 + V that give local λ² terms in this convention. Two others give none, which is argued, not computed: the dipole word's single-V vertex is −q²/2, a function of q² alone, so it is all nonlocal; words with six p's start at λ⁴.
+  - So the four-p words add no constant, and the rest of R has none either. The soft region's constant, −1/3, is then word A's gap, provided H_L's parts and the subtraction's mirror make up that rest (part 2b).
+- **What H_L and the subtraction's mirror must give is now exact:** −2 units of S in s12 with no constant, +1 unit in Q4, nothing in E (q² convention). Step 3b's amplitude is pure s12, so their Q4 part must cancel the four-p words' −1 unit. The s12 target equals H_L's tail coefficient c₀ = −2 in Z²/r₁⁴. That is what 37c found at d = 3 with the cutoff: H_L's soft region is c₀S with no constant. Here it is a target, not yet derived.
+- 50c's reading said the four-p words give +1 unit and H_L gives −2, but compared only the logarithm. Now the first is derived with its constant, and the second is fixed exactly.
+- Each word's split into nonlocal and local parts is a convention; the control shows it. Only the total of all pieces is free of it. D4's bound-state contents match the q² convention, the one that mirrors T⁽¹⁾'s subtraction of form factors in q².
+- No value or verdict changes. The per-term table's counts are unchanged: 13 agree, 2 in between, 8 more than 3U apart (each with an earlier explanation), 4 waiting for E₂.
+
+### 51d. Limits
+
+- D4's eigenstate identities are applied to exact scattering states of energy E. That they hold there is argued (X ψ = 0 and ⟨ψ| X = 0). They are checked against the direct Born series only up to the external-leg terms.
+- The LS kernel is taken in d dimensions unchanged, as in part 1 (50d).
+- Words with six p's are left out: by the λ count they start at λ⁴. That is argued, not computed.
+- The magnetic coupling and the charge density's corrections are still argued, not computed (49d).
+
+### 51e. Mistakes and corrections in run 42
+
+None reached a committed output or file; one reached a commit message.
+- In my first draft of the rule, the control code held two leftover lines (one a no-op, one an odd weight), and the sphere check had a redundant line. All were cleaned before the push. No scratch run before the push.
+- In my first draft of the tests, the mpmath route used 30 digits and agreed only to 10⁻¹⁴ relative, against a tolerance of 10⁻²⁰. That is the endpoint limit run 41 documented in `quad_radial`. Raised to 60 digits before the commit; the final tests pass.
+- **A wrong word in a commit message.** The output's commit (a36f06b) says each four-p word is "a whole number of units of S". That is wrong: the multiples are D4's c_W(3), 3/5, −1/5 and 2/5. Only their sum weighted by the contents, +1 unit, is whole. The output itself is right. A pushed message cannot be changed without a force-push, so this line is the correction.
+
+### 51f. Status of the claims
+
+New claim P-256 (step 3d part 2a), at `derived`. Not checked by W5c or an expert.
+
+Tests: `tests/test_w5_d1_chi_mu_words4.py`, 6 fast tests (about 5 s alone):
+- the committed values as produced;
+- the three classes recomputed in mpmath at ε = 0.2 and 0.37 from their definitions: the measure from Ω_d/(2π)^d, the radial integrals by quadrature, the angular tensors contracted by hand. No code is shared with the script. Each equals c_W(3)/(6ε) to 10⁻²⁰;
+- the kernel split checked with explicit 3-vectors at random p₂: the operator definitions in components, the committed nonlocal and local parts, and the symmetrized local part against its committed (s12, Q4, E) coefficients;
+- the controls, the target against R2's committed c₀, and word A + F4 + the rest = run 41's soft region;
+- a rerun of the script that reproduces both files;
+- 51g's reading, arithmetic only, from the committed JSON, with a control (added after the first five were committed).
+
+All 6 pass. The fast set: see the journal entry.
+
+### 51g. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. Without that decision: step 3d part 2b. It should give, in the q² convention, −2 units of S in s12 with no constant, +1 unit in Q4 and nothing in E. Its two parts:
+   - H_L1 + H_L2: the first-order part in H⁽⁴⁾ of ⟨v·Xv⟩, v = p + δj (37c). Its class in d dimensions is the dipole unit. Its local part in the two-Coulomb amplitude needs the relativistic Born series (the p⁴ and Darwin terms).
+   - The mirror of T⁽¹⁾'s subtraction: the soft parts of F₁ and F₂ times T⁽⁰⁾'s relativistic numerator, split the same way.
+   - **A reading for its design** (from committed numbers, not a script; a fast test checks the arithmetic from the JSON): H_L's velocity correction δj = −p²p/2 (from −p⁴/8, v = i[H, r]) turns the dipole word into −½⟨W1 + W2⟩, at the dipole class, 2 units of S per unit ⟨v·Xv⟩ (run 41). With this run's W kernel (2, −1, 0), that is (−2, +1, 0) units: exactly what is left. If so, part 2b must show that the rest gives no local λ² part: H⁽⁴⁾ inside X (the p⁴ and Darwin terms), the relativistic Born series of the states, and the mirror of the subtraction.
+   - A method check; it changes no verdict. The owner may prefer to pause W5 until the decision.
