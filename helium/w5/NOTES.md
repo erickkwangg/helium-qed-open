@@ -3389,6 +3389,7 @@ Why this step: 48g item 1 waits for the owner. Item 2 is 45b's gate on step 3b's
 - **One scratch run before step 3c's push,** outside the repository: the radial-integral helper and its quadrature check alone. They read no target, and their numbers equal the committed ones.
 - **The swapped labels** in comparison row 5 (49c). The output is committed as produced.
 - In my first draft of the test file, the matrix test took 29 s (a nested symbolic series). I rewrote it as one series in a scaling variable before the commit; it now takes 1 s.
+- **A wrong tolerance in step 3c's docstring** (check 3). It says the radial integrals agree with quadrature to 10⁻²⁰ relative. That holds for the four convergent ones. For the two logarithmic ones the code uses 10⁻¹¹, because their closed form drops O(μ²/K²) at K = 10⁶; the code's comment says so. The committed differences are below 10⁻¹³. The pushed rule is left as it is.
 
 ### 49f. Status of the claims
 
