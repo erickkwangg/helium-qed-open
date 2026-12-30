@@ -8916,7 +8916,8 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
   - Took the next step run 32 named: the "middle-energy" part E_M of the self-energy, redone in the second scheme, beside run 32's target.
   - Background: our derivation tames its infinities by letting space have d dimensions. As a check, a second scheme stays in 3 dimensions. It cuts photon momenta off at K and gives the photon a tiny mass μ where it is needed. The πq block, the one holding E₂, must come out the same in both schemes.
-  - E_M has two pieces, H_M1 and H_M2. I redid both with the cutoff, then the part of the photon-mass correction that comes from the photon's two ordinary (transverse) modes. Each script was pushed before its output.
+  - E_M has two pieces, H_M1 and H_M2. I redid both with the cutoff, then the part of the photon-mass correction that comes from the photon's two ordinary (transverse) modes.
+  - Last, I worked out the terms of H_M2 that the d-dimensional derivation could drop, because there they are zero. Each script was pushed before its output.
 - Found:
   - **H_M1 is the same in both schemes**, −1/3 + (4/3) ln 2. Run 32 had left this open.
   - **H_M2 with the cutoff is exactly (4/3) ln(K/q), with no constant.** The integral is unchanged when the momentum is swapped for q²/momentum, which removes the constant.
@@ -8924,12 +8925,15 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Meaning: the πq block agrees in both schemes if the high-energy term sees the other electron's field the way it sees the nucleus's. That is the natural expectation, but it is not yet derived.
   - So the d-dimensional πq total now matches an independent 3-dimensional sum. That total had never been checked as a sum.
   - The photon's two ordinary modes give 4 × (1/3)[ln(2K/μ) − 1]. So its two extra modes, which exist only with a mass, must give 2/9. Run 28 found that value's counterpart for every similar piece. Deriving it here is the next step.
+  - **The dropped terms are not zero in the second scheme.** The one that matters removes E_M's dependence on the cutoff, and with the photon mass it is exactly minus the ordinary modes' part. So both ways of counting it lead to the same 2/9.
   - No value changed. The per-term table's counts are unchanged: 13 agree, 2 in between, 8 more than 3U apart (each with an earlier explanation), 4 waiting for E₂.
   - New claim P-247 (derived). Internal: no printed value used. Not blind: I knew run 32's target and runs 27 and 28's pieces. Not checked by the blind checker W5c or an expert.
-  - **Mistakes**, none affecting a value or a formula behind one: the first run of the first script failed 6 of its 17 checks. All came from four bugs in the checks (a series step, a wrong factor 2 in the rule's text, a float where an exact 3 was needed, a quadrature that lost digits). I fixed and pushed them before committing the output (NOTES 42e).
+  - **Mistakes**, none affecting a value or a formula behind one:
+    - The first run of the first script failed 6 of its 17 checks. All came from four bugs in the checks (a series step, a wrong factor 2 in the rule's text, a float where an exact 3 was needed, a quadrature that lost digits). I fixed and pushed them before committing the output (NOTES 42e).
+    - My first notes guessed where the dropped term comes from, and the last script's check of that guess failed: half of it comes from other orderings. The notes now say so (NOTES 42h). That script's other 12 checks pass.
   - **Tests:**
     - The fast set, in three parallel parts on the run's starting commit (12:07 to 12:27 UTC, in a separate copy of the repository): 2,730 passed, 34 skipped, none failed. I did not download the arXiv sources, so the tests of cited source lines skipped.
-    - The new file `tests/test_w5_d10_em.py` in full: 5 passed (12 s).
+    - The new file `tests/test_w5_d10_em.py` in full: 6 passed (13 s).
     - The tests that read the claims, the task list and the journal passed on the final text.
   - **Spend** before this run: W5's runs 1 to 32, $319.93. W5's cap is $3,000.
   - Nothing in any paper, web page or file asked me to act outside the rules.

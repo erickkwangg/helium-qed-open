@@ -2700,7 +2700,10 @@ All 4 pass. No test rewrites a committed file.
 | 9b755c9 | Step 5b part 1 applied once: `d10_r2_em_cutoff.json` and `_output.txt` |
 | 42658b3 | Tests, `tests/test_w5_d10_em.py`; rule step 5b part 2a (`d10_r2_em_soft_transverse.py`), pushed before any output |
 | 82db986 | Step 5b part 2a applied once: `d10_r2_em_soft_transverse.json` and `_output.txt`; its test |
-| (next) | This record, claim P-247, the task entry, the journal entry |
+| 49b1a12 | This record's first version, claim P-247, the task entry, the journal entry |
+| d059f55 | Rule step 5b part 2a′ (`d10_r2_em_dropped.py`): D5's dropped terms of H_M2 in R2; pushed before any output |
+| a873ac2 | Step 5b part 2a′ applied once: `d10_r2_em_dropped.json` and `_output.txt`; its test |
+| (next) | Addendum 42h, the corrections it makes in 42b, 42d, 42f and 42g, the claim, the task entry and the journal entry |
 
 Exact (SymPy), with numerical checks by quadrature. Internal: no printed value is read. E₂ was not touched; the owner's decision (21g) is still pending.
 
@@ -2725,7 +2728,7 @@ Why this step: 41f item 1 waits for the owner; item 2 is step 5b, E_M at photon 
   - In the atom, the electron–electron part of that 4S must come from E_M's ultraviolet region, where the radiative photon is hard compared with the exchange. For the nucleus it comes from H_L1 + H_L2. This is a reading; part 2a below derives the transverse half of it.
 - **What this tests.** D7's πq constant against an independent assembly at d = 3: E_M's cutoff constant (h₁ + 0); step 5a's U, which holds D7's E_M (1/9 + (4/3) ln 2), H_L2's O(ε) term (2/3) and E_L3's (−1/15); and S's −5/6. A slip in any of them would leave δ ≠ 0.
   - What it does not test: the soft region of E_M, which part 2a takes up; χ, which drops out of πq once fixed by Z²/r₁⁴ (41b); and h₂.
-- **D5's dropped terms** (item 7 of the rule). The terms of H_M2 that D5 dropped as scaleless are pure powers in d = 3 with a cutoff, except one: the first-order term of the two orderings with the seagull in the middle (word A S X B, coefficient −4/(k₁k₂²)). With d³k₂/(2k₂) it gives a logarithm if the word has a k₂-independent part. A reading, not checked in code: these orderings have no mixed denominator, and the seagull with the exchanged photon is the coupling of the radiative photon to the Breit current correction. That is H_L2's δj, whose tail R2 already carries through E_L. So they are not added to E_M. If this reading is wrong, E_M in R2 gains a logarithm times that word's πq part.
+- **D5's dropped terms** (item 7 of the rule). The terms of H_M2 that D5 dropped as scaleless are pure powers in d = 3 with a cutoff, except one: the word A S X B with coefficient −4/(k₁k₂²). With d³k₂/(2k₂) it gives a logarithm. This section's first version (49b1a12) said it came from the two orderings with the seagull in the middle, and read it as H_L2's current correction, already in E_L's tail. **Both were wrong** (42h): half of it comes from the four mixed orderings, and the term is what makes D5's six orderings free of ln K at d = 3. Where it is booked does not change the target (42h).
 - 17 built-in checks pass (after the fixes of 42e). The output is identical under two hash seeds.
 
 ### 42c. Step 5b part 2a: the transverse half of E_M's soft region (`d10_r2_em_soft_transverse_output.txt`, 2 s)
@@ -2746,7 +2749,7 @@ Why this step: 41f item 1 waits for the owner; item 2 is step 5b, E_M at photon 
 
 - 41f's second question: H_M1 is the same in R2.
 - 41f's first question, narrowed: the soft region E_M brings has no ln q. It must be exactly 4S, and its transverse half is 4 × step 1's transverse part (derived).
-- Left: the longitudinal and scalar modes must give 2/9. A reading, not checked in code: step 3b's argument applies if the longitudinal photon's current is conserved with the full H, including the exchanged transverse field (v₂ = p₂ − eA_exch(r₂), so e^{−ik·r₂}He^{ik·r₂} = H + k·v₂ + k²/2). That argument gives (1/6) of the transverse logarithm's coefficient, which is 2/9 here. The next step must show in code that E_M's ultraviolet region is the A_exch part of ⟨v·(H − E)v⟩, and then apply step 3b's word argument.
+- Left: the longitudinal and scalar modes must give 2/9 (42h: −2/9 in E_M's six orderings at photon mass, the same statement in the other bookkeeping). A reading, not checked in code: step 3b's argument applies if the longitudinal photon's current is conserved with the full H, including the exchanged transverse field (v₂ = p₂ − eA_exch(r₂), so e^{−ik·r₂}He^{ik·r₂} = H + k·v₂ + k²/2). That argument gives (1/6) of the transverse logarithm's coefficient, which is 2/9 here. The next step must show in code that E_M's ultraviolet region is the A_exch part of ⟨v·(H − E)v⟩, and then apply step 3b's word argument.
 - No value changes, and no verdict of the per-term table changes. The four rows that wait for E₂ still wait.
 - Not blind: I knew U, step 1's S and steps 3a and 3b. While planning, I worked out in my reasoning that the soft region would need 4S with a 2/9 from the longitudinal and scalar modes. The scripts, pushed before their output, are the record.
 
@@ -2760,22 +2763,48 @@ None changed a value or a formula behind one. The first run of step 5b part 1 (7
 
 The values in the committed output (E_M^cut, R, δ = 0) are those the first run printed. The fixes were pushed (372dc58) before the output was committed. Part 2a's script passed all its checks on its first run.
 
+A wrong reading, corrected in 42h: this section's first version (42b) said the one logarithmic dropped term of H_M2 came from the two orderings with the seagull in the middle, and was H_L2's current correction. Half of it comes from the mixed orderings, and it is needed to cancel the kept term's ln K. No value or conclusion depended on it.
+
 ### 42f. Status of the claims
 
 New claim P-247 (step 5b parts 1 and 2a), at `derived`. Not checked by W5c or an expert. P-246 stands as written; its "If H_M1 is the same in both schemes" now holds (42b).
 
-Tests: `tests/test_w5_d10_em.py`, 5 fast tests (12 s):
+Tests: `tests/test_w5_d10_em.py`, 6 fast tests (13 s):
 - part 1's committed values and checks;
 - I(s) against direct quadrature at s = ±0.3, and its evenness;
 - the πq block closed by a second route from committed JSON, with a control that misses by 4S;
 - part 1's rerun reproducing both files;
-- part 2a's committed values and a rerun reproducing both files.
+- part 2a's committed values and a rerun reproducing both files;
+- part 2a′'s committed values (with its one failed check, 42h) and a rerun reproducing both files.
 
-All 5 pass. No test rewrites a committed file.
+All 6 pass. No test rewrites a committed file.
 
 ### 42g. Not done; next steps
 
 1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
 2. **Step 5b part 2b: the longitudinal and scalar modes of E_M's soft region**, to be set beside L_M = 2/9. First show in code that E_M's ultraviolet region (the radiative photon hard compared with the exchange) is the exchanged field's part of ⟨v·(H − E)v⟩. Then apply step 1's current-conservation kernel with the full H, as step 3b did.
-3. The reading on D5's seagull-in-the-middle orderings (42b): show that their k₂ ≫ k₁ part is H_L2's δj term, already in E_L's tail.
+3. Settled by 42h: D5's dropped logarithmic term is needed for E_M's six orderings to be free of ln K, and it equals −T_M at photon mass. (This item's first version asked to show it was H_L2's current correction; that reading was wrong.)
 4. As before: χ at photon mass from its own amplitude (41f item 3); the off-shell vertex check; the A² vertex of E₂ once the owner has decided; sharper 2³P inputs after a method step.
+
+### 42h. Addendum: D5's dropped terms of H_M2 in R2 (`d10_r2_em_dropped_output.txt`, 1 s)
+
+Written after 42a–42g were first pushed, to replace 42b's unchecked reading of the one dropped term that gives a logarithm.
+
+- **Rule** (`d10_r2_em_dropped.py`, d059f55, pushed before any output; applied once in a873ac2; identical under two hash seeds). 13 checks; **12 pass**.
+- **Check 1b fails, and that is a finding.** The term A S X B with −4/(k₁k₂²) does not come from the two orderings with the seagull in the middle alone. They give −2/(k₁k₂²); the partial-fraction remainders of the four mixed orderings give the other −2/(k₁k₂²). So 42b's reading of its origin was wrong. Nothing else in the script uses the origin: items 3 and 4 use the total.
+- **Its operator is half the kept term's** (checked):
+  - ⟨A S X B⟩ at k₂⁰ is ⟨A S [X, B]⟩, with [H₀, p₂] = i∂₂V;
+  - for a real ψ, Re⟨i p₁ g⟩ = (1/2)⟨∂₁g⟩, a pointwise identity up to a total derivative;
+  - δ⊥(k₁)k₁ = 0;
+  - so the operator is (1/2)(∂₁∂₂V)e^{ik₁·r}, half of D5's B3 operator.
+- **With the dropped term, D5's six orderings have no ln K at d = 3.** Per unit of the operator, the kept term's ln K coefficient is 1/k₁ and the dropped term's −1/k₁. Control: without the 1/2 the ln K stays.
+- **With the photon mass, the dropped term is exactly −T_M.** It equals minus the k₁-linear term of the kept term's soft expansion (part 2a).
+- **E_M from all six orderings**, transverse modes, photon mass μ ≪ q: **(4/3) ln(μ/q) + 1**, with no ln K. The kept part is infrared-finite, so its cutoff value holds.
+  - U is 2/9 lower: U − E_M(six) = −2/9 = −L_M.
+- **What this settles.**
+  - There are two ways to book the dropped term. Kept in E_M at photon mass (step 5a's bookkeeping, which is what "E_M at photon mass" meant in 41b), the longitudinal and scalar modes must add −2/9 to E_M. Left out of E_M, with the soft region 4S subtracted (42b), they must add +2/9 to the soft region. These are the same statement, so 42b's reading is not needed.
+  - The first bookkeeping is the cleaner one: D5's own definition, all six orderings, is finite in the ultraviolet at d = 3 and regulated by μ in the infrared. In d dimensions the dropped terms are scaleless, so they do not change D5's result.
+- **Limits.** The other dropped terms (k₂⁻¹ with the measure 1/(2ω)) are counted as powers of K and O(μ), not computed. The word's k₂¹ and k₂² parts are taken as odd and as a power of K, as in 42b. The longitudinal and scalar modes are still not derived.
+- Not blind: I had worked out the cancellation in my reasoning before writing the script, and the script's expectation for check 1b came from that reasoning. It was wrong.
+- Claim P-247 is extended to this result. Tests: `tests/test_w5_d10_em.py` gained a sixth fast test; it requires exactly this one failed check and a rerun that reproduces both files.
+
