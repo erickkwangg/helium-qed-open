@@ -1,0 +1,23 @@
+TRIAL (exploratory, not a rule): S_HR of 2^3P, a derivative-free p-wave piece U'' on both sides
+
+Values (order 8 unless marked):
+Omega  N    order  both               ket                bra                Q only             weak (run 46)      SP3's              SP1's            
+3      40   8      190.803388590      190.803671505      190.808931848      190.827031635      190.800446560      190.833185134      190.797217645    
+4      70   8      190.791166292      190.791613646      190.795149549      190.810010065      190.788756721      190.770804427      190.816866322    
+5      112  8      190.801144763      190.801581079      190.804138621      190.817046529      190.799407329      190.803773406      190.815135214    
+6      168  8      190.798047349      190.798532159      190.800424931      190.811773734      190.796674789      190.795449661      190.812273429    
+
+Checks: C3 (Laplacians vs points, vs kinetic), C4 (Hermiticity: <g_P|Q psi>, <g_P|U''>, lap1 by parts), D2 (dev, scale), E2 (max |dev| of the three earlier forms against run 46's rows)
+  Omega 3 order 8: C3 1.3e-07 3.2e-06; C4 +5.0e-08 +5.1e-09 +6.9e-09; D2 -1.1e-09 (scale 4.9e+05); E2 2.8e-13; noise(both) +1.3e-11; 198 s
+  Omega 4 order 8: C3 2.6e-07 6.7e-06; C4 +5.2e-08 +5.6e-09 +7.2e-09; D2 +5.8e-08 (scale 7.2e+05); E2 4.0e-13; noise(both) -8.5e-11; 277 s
+  Omega 5 order 8: C3 5.3e-07 1.3e-05; C4 +4.9e-08 +4.9e-09 +6.8e-09; D2 -2.1e-05 (scale 9.4e+09); E2 2.6e-13; noise(both) +2.6e-09; 375 s
+  Omega 6 order 8: C3 8.3e-07 2.2e-05; C4 +5.1e-08 +5.3e-09 +7.0e-09; D2 -1.4e-03 (scale 2.2e+11); E2 4.3e-13; noise(both) -2.7e-08; 451 s
+
+Steps at order 8, each form (same column order), and each step over the step of SP3's <psi|g_p>
+(a reading of NOTES 13e's K, not a result):
+  3 -> 4: -1.22e-02  -1.21e-02  -1.38e-02  -1.70e-02  -1.17e-02  -6.24e-02  +1.96e-02
+           K:      +3.9       +3.8       +4.4       +5.4       +3.7      +19.8       -6.2
+  4 -> 5: +9.98e-03  +9.97e-03  +8.99e-03  +7.04e-03  +1.07e-02  +3.30e-02  -1.73e-03
+           K:     +11.9      +11.8      +10.7       +8.4      +12.7      +39.2       -2.1
+  5 -> 6: -3.10e-03  -3.05e-03  -3.71e-03  -5.27e-03  -2.73e-03  -8.32e-03  -2.86e-03
+           K:     +11.5      +11.3      +13.8      +19.6      +10.1      +30.9      +10.6
