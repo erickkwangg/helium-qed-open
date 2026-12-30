@@ -9039,3 +9039,35 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without that decision: step 2, χ in d dimensions from the amplitude (NOTES 45g), likely one run or more; then χ with the photon mass. These are method checks, and none changes a verdict. The owner may prefer to pause W5 until the decision.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-30 15:46 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 37)
+- Did:
+  - CI's last run on main was cancelled (at 3f98b06), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Took step 2 of run 36's plan: deriving χ from the amplitude that defines it. χ is the strength of the self-energy's term in the square of the electric field. Until now its pole came from our pole cancellation and its constant from a match to a hydrogen result (F_H).
+  - The amplitude: an electron scatters twice off the nucleus while it emits and reabsorbs a photon. That is four diagrams, minus the part already counted by the electron's form factors. I used run 36's engine and pushed the script before its output.
+  - Then a short second script, from stored values only, and a comparison script written after both. Each was pushed before its output.
+- Found:
+  - **The four diagrams fit together as they should.** The singular parts cancel exactly. The Ward identity holds, and the lowest order cancels across the four. This also settles the "off-shell vertex check" on the list for a static field.
+  - **My first script's last two checks failed**, and its output is committed as it came out. The leftover had one extra term, exactly F₁′(0)(p₂² − 1). So χ read straight from it had the wrong pole (−1/2).
+  - **Why:** both photons come from the same nucleus. Swapping which photon is absorbed first is just a relabelling of the intermediate momentum, so only the average of the two orderings counts. Run 36's plan says this too, but its checks did not use it. In that average, the extra term turns exactly into a multiple of q₁·q₂.
+  - **Result: χ = 1/6 − 1/(3ε), exact in ε** (plus a new −(4/3)ε term). A second reading, with the electrons at rest, needs no averaging and gives the same χ.
+  - **Compared after the push: 6 of 6 rows equal.** These are our own earlier pole (−1/3) and constant (1/6), and the printed value in JCP05 eq. (eta1) and PYP21r line 339. All 7 quoted source lines were found, and both files match C8's hashes.
+  - So χ now has a route that does not lean on F_H. No value changed. The per-term table's counts are unchanged: 13 agree, 2 in between, 8 more than 3U apart (each with an earlier explanation), 4 waiting for E₂.
+  - New claim P-251 (derived). Not blind: I knew the printed χ. Not checked by the blind checker W5c or an expert.
+  - **Mistakes:**
+    - The two failed checks above. The averaging was added after I had seen the first output, so push-first protects that step less. Two things limit the risk: the averaging is forced by the two photons coming from the same nucleus, and the reading at rest needs none.
+    - Before the push, the script's docstring cited a NOTES section that did not exist yet. Fixed.
+    - In this record, I first gave the wrong sign for the removed term (NOTES 46c) and cited the wrong claim (P-206 for P-220). Both were fixed before the commit.
+  - **Tests:**
+    - The fast set, in three parallel parts on the run's starting commit (1c8a700, 15:18 to 15:33 UTC, in a separate copy of the repository): 2,748 passed, 34 skipped, none failed.
+    - The new file `tests/test_w5_d1_chi_hard.py` in full, with `tests/test_w5_d1_chi_engine.py`: 8 passed (100 s). The new file's self-energy test uses Feynman parameters, a route that shares no code with the engine.
+    - Again on the run's final code (badd22b, 15:40 to 15:54 UTC, in a fresh copy): 2,751 passed, 34 skipped, none failed. The 3 extra are the new file's fast tests. Later commits change only text. I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+    - The tests that read the claims, the task list and the journal passed on the final text.
+  - **Spend** before this run: W5's runs 1 to 36, $355.79. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 36: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Without that decision: step 4, the same amplitude in a second gauge (one run or less), then step 3, χ with a photon mass. These are method checks, and none changes a verdict. The owner may prefer to pause W5 until the decision.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

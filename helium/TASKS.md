@@ -1284,7 +1284,7 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - Spend: W3's 30 runs are logged at $571.68 and W3b's first five runs at $105.07; this run is logged by the workflow. Together they count under W3's cap of $2,000.
 
 ### W5 — Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation
-- Status: in progress (run 36, 2026-12-30, GitHub Actions run 52767212636, lead, claude-opus-5-5)
+- Status: in progress (run 37, 2026-12-30, GitHub Actions run 52778727587, lead, claude-opus-5-5)
 - Prerequisites: G2, W3
 - Notes: added by the owner on 2026-12-18. Preregistered, confirmatory for our own derivation's total (PREREGISTRATION.md section 0: H5 re-assembled these terms from the published formulas with our own expectation values; that comparison is exploratory and is not repeated here). Runs on Claude Opus 5.5 at max effort (the default). Blind checker: W5c. May span many runs; sub-tasks W5a, W5b, … if useful.
 - Sources (record the versions): PYP21 = arXiv:2103.01037v2: E_SE (lines 294–384; second order 331–383, spin traces 369–382), E_VP (386–404), E_rad2 (eq:QED2, 406–415), E_rad3 (eq:QED3, 417–429), He⁺ (679–682), Tables 2–5. PYP21r = arXiv:2012.00503v2: the derivation of E_SE and E_VP, and He⁺'s E_VP (lines 2215, 2224; the missing 1/π of C0's M2). Open questions from the setup checks: M3 (Table 5 needs the spin-dependent second-order rows of E_SE counted twice; PYP21r's `total2`, line 1955, lacks that factor 2), A2's row VP3 (a possible double count in E_VP's electron–electron coefficient, 52/63 against 26/63), and M4 (some Table 5 entries look truncated, not rounded).
@@ -1746,6 +1746,21 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - **Next** (NOTES 45g): the owner's decision on E₂. Without it, step 2: χ in d dimensions from the four diagrams. The engine needs the x and y directions, the exact tree propagator and three expanded propagators first. None changes a verdict.
   - Tests: `tests/test_w5_d1_chi_engine.py`, 4 tests. 3 are fast (under 1 s): the committed values against D1 with the controls, J against Γ functions at two ε, and five D-dimensional trace identities. The fourth, a rerun that reproduces both files, is slow (36 s). All 4 pass. The fast set: see the journal entry.
   - Spend before this run: W5's runs 1 to 35, $346.07 (`runs/log.jsonl`); W5's cap is $3,000.
+- Progress (2026-12-30, run 37, cloud): stage D1 part 2, step 2: χ of δH₃ in d dimensions from its own amplitude (45g item 2). Record: NOTES section 46; claim P-251 (derived). Exact (SymPy). Internal up to the comparison: step 2 reads only step 1's committed form factors. E₂ was not touched; the owner's decision (NOTES 21g) is still pending.
+  - **Rule step 2** (`d1_chi_hard.py`, b0c2039, pushed before any output; applied in 3aafa91, 54 s; identical under two hash seeds). It covers the four diagrams (box, two vertices, inner self-energy) in Feynman gauge and the on-shell scheme. The tree propagators are kept exact, and the tree with one vertex's form factor is subtracted, using step 1's own F₁ and F₂.
+    - No pole is left: the subtracted vertices and the renormalized self-energy divide exactly by p₂² − 1. This is the off-shell vertex check (NOTES 40d) for a static field.
+    - The Ward identity holds, and the λ⁰ part cancels across the four diagrams.
+    - **One ordering's λ² kernel is X q₁·q₂ + F₁′(0)(p₂² − 1)**, exact in ε. So the rule's checks 5 and 6, which asked this kernel to be a multiple of q₁·q₂, fail. The output is committed as produced.
+  - **Rule step 2b** (`d1_chi_sym.py`, 5fa9a03, pushed before any output; applied in e747bde; 7 checks pass). Both Coulomb photons come from the same potential, so only the kernel symmetrized under p₂ → p₁ + p₃ − p₂ enters the amplitude (NOTES 45b's own remark on the convolution). On the energy shell that turns p₂² − 1 into −q₁·q₂ exactly.
+    - **χ = −(ε − 1)(ε + 1)(2ε² − ε + 2)/(6ε(2ε − 1)(2ε + 1)) = −1/(3ε) + 1/6 − (4/3)ε + O(ε²)** (α/π, (4π)^εΓ(1 + ε) out).
+    - A second reading, with the external electrons at rest, needs no symmetrization and gives the same χ.
+  - **Compared after the push** (`compare_d1_chi.py`, 94748ad; output defae6b): **6 of 6 rows equal.** The pole equals 26b's −1/3 and the constant 26i's 1/6, and both equal the printed χ of JCP05 eq. (eta1) (arXiv:physics/0603123v1, lines 3050–3051) and PYP21r line 339 (arXiv:2012.00503v2). 7 of 7 cited fragments are on their lines, and both files' SHA-256 equal C8's.
+    - So χ₀ = 1/6 is now ours from its own amplitude, independent of F_H, and 45b's reading (the small-momenta expansion is the hard region) holds.
+    - No value or verdict changes: 26i already used 1/6.
+  - **Mistakes** (NOTES 46f): step 2's checks 5 and 6 asked one ordering's kernel for a form only the symmetrized kernel has. The reading (step 2b) was added after I had seen step 2's output, so push-first protects it less. Two things limit that: the symmetrization is forced by the two photons coming from the same potential, and the reading at rest needs no symmetrization.
+  - **Next** (NOTES 46h): the owner's decision on E₂. Without it: step 4, the second gauge (one run or less), then step 3, χ with a photon mass. None changes a verdict.
+  - Tests: `tests/test_w5_d1_chi_hard.py`, 4 tests. 3 are fast (under 2 s): the committed values and the kernel's form; the self-energy against a Feynman-parameter route, exact in ε through w³; the symmetrization with explicit vectors. The fourth, a rerun of all three scripts that reproduces the files, is slow (about a minute). All 4 pass. The fast set: see the journal entry.
+  - Spend before this run: W5's runs 1 to 36, $355.79 (`runs/log.jsonl`); W5's cap is $3,000.
 
 ### W5c — Blind check of W5 `checker`
 - Status: todo

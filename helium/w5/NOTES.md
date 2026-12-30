@@ -3076,3 +3076,93 @@ The fourth, a rerun that reproduces both files, is marked slow (36 s). All 4 pas
    A guess from step 1's 34 s: a few minutes per diagram.
 3. Steps 3 and 4 of 45b (χ_R2, the second gauge), the off-shell vertex check as part of step 2, and sharper 2³P inputs after a method step. None changes a verdict.
    - A precision for step 3, not stated in 45b: with the photon mass, the vertex and self-energy subgraphs still have ultraviolet poles. They keep ε for those, as R2's step 1 did (`d10_r2_hydrogen.json`: F₁(0) before renormalization is ln μ + 1 + 1/(4ε)). The poles cancel in the renormalized sum before χ_R2 is read.
+
+## 46. Run 37 (2026-12-30, GitHub Actions run 52778727587; Claude Opus 5.5, max effort)
+
+### 46a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| b0c2039 | Rule D1 part 2, step 2 (`d1_chi_hard.py`): χ in d dimensions from its own amplitude; pushed before any output |
+| 3aafa91 | The rule applied once: `d1_chi_hard.json` and `_output.txt`, committed as produced (checks 5 and 6 fail, 46b) |
+| 5fa9a03 | Rule step 2b (`d1_chi_sym.py`): χ from the kernel the second-order amplitude sees (46c); pushed before any output |
+| e747bde | Step 2b applied once: `d1_chi_sym.json` and `_output.txt` |
+| 94748ad | `compare_d1_chi.py`, written after e747bde; pushed before its output |
+| defae6b | The comparison applied once, with the arXiv sources |
+| badd22b | Tests, `tests/test_w5_d1_chi_hard.py` |
+| (next) | This record, claim P-251, the task entry, the journal entry |
+
+Exact (SymPy). Internal up to the comparison: step 2 reads only step 1's committed form factors, and step 2b only step 2's JSON. E₂ was not touched; the owner's decision (21g) is still pending.
+
+Why this step: 45g item 1 waits for the owner, and item 2 is this step.
+
+### 46b. Step 2: the amplitude (`d1_chi_hard_output.txt`, 54 s)
+
+- **What.** 45b's amplitude, in Feynman gauge with on-shell renormalization: the box B (the radiative photon across both Coulomb vertices), the vertex corrections V1 and V2 with the exact tree propagator S(p₂) outside the loop, and the inner self-energy SE between two exact S(p₂). The tree with one vertex's one-loop form factor is subtracted, in JCP05's eq. A1 form: (F₁(q²) − F₁(0))γ⁰ + F₂(q²)(1/4)[q̸, γ⁰], q the momentum the electron absorbs, with step 1's own F₁ (through Q²) and F₂ (through Q¹).
+- **How.** Step 1's engine with a basis t, u₁, u₂, u₃, k in place of t, z, k. The electron momenta are pᵢ = Et + λuᵢ with uᵢ spatial, and the six products uᵢ·uⱼ are symbols, with u₃·u₃ = u₁·u₁ built in. Then p₂² − 1 = λ²(s22 − s11) and q₁·q₂ = s12 − s13 − s22 + s23. The isotropic average of k⊥ in D − 1 dimensions is done by the pairing formula, which needs no coordinate directions. Σ is computed in the rest frame of p as A(w)p̸ + B(w), w = p² − 1, through w³, and inserted exactly. The exact propagators are divided out by exact polynomial division in W = s22 − s11.
+- **Results, exact in ε:**
+  - T⁽⁰⁾'s numerator is 2 at λ⁰: the kernel 2/(p₂² − 1) ≈ 1/(E − E₂).
+  - The Ward identity: δZ from Σ equals −F₁(0) before renormalization from step 1, (2ε − 3)/(4ε(2ε − 1)). Also δm = −δZ, which is 3/(4ε) + 1 through ε⁰.
+  - **No pole is left.** The subtracted V1 and V2 numerators vanish at p₂² = 1 at every order through λ⁴, and SE's to second order. This is the off-shell vertex check of 40d item 2, for a static field: the off-shell parts of the vertex and the self-energy give only local terms.
+  - **No λ⁰ part:** B and SE each give (ε + 1)(2ε − 3)/(4ε(2ε − 1)(2ε + 1)), and V1 and V2 each give minus that. Odd orders vanish identically.
+  - **At λ², the kernel is K = X q₁·q₂ + f₁₁(p₂² − 1)**, with f₁₁ = F₁′(0) exactly (step 1's Q¹ coefficient, (6ε² − 5ε + 4)/(24ε(2ε − 1))) and X = −(8ε⁴ − 16ε³ + 4ε² + ε − 12)/(24ε(2ε − 1)(2ε + 1)) = −1/(2ε) + 1/24 + O(ε).
+- **Checks:** 1 to 4 and 7 pass, and the output is identical under two hash seeds. **Checks 5 and 6 fail.** Check 5 asked that K itself be a multiple of q₁·q₂, and check 6 read χ from K's s12 coefficient, X, whose pole is −1/2. 46c says why that reading was wrong. The controls fail as they must: F₂ with the wrong sign leaves V1's pole, V2's subtraction left out leaves V2's pole, and the box left out leaves a λ⁰ part.
+
+### 46c. Step 2b: the kernel the amplitude sees (`d1_chi_sym_output.txt`, under 1 s)
+
+- **The reading.** Both Coulomb photons come from the same potential V. The second-order amplitude is ∫d³p₂ V(p₁ − p₂) K V(p₂ − p₃). The change of variable p₂ → p₁ + p₃ − p₂ swaps the two V's. So only the symmetrized kernel (K + K′)/2 enters, K′ being K at p₂′ = p₁ + p₃ − p₂. 45b already says one ordering suffices because "the convolution over q₁ at fixed q₁ + q₂ covers the other". That is the same symmetrization. But 45b's check, and step 2's check 5, asked it of K alone. That was my mistake (46f).
+- **The identity behind it.** On the energy shell (|p₁| = |p₃|), (W + W′)/2 = −q₁·q₂ exactly, W = p₂² − 1. So the f₁₁ term becomes −f₁₁ q₁·q₂, and the symmetrized kernel is (X − f₁₁) q₁·q₂.
+- **Result: χ = X − f₁₁ = −(ε − 1)(ε + 1)(2ε² − ε + 2)/(6ε(2ε − 1)(2ε + 1)) = −1/(3ε) + 1/6 − (4/3)ε + O(ε²)**, in α/π with (4π)^εΓ(1 + ε) pulled out.
+- **A second reading that needs no symmetrization.** At p₁ = p₃ = 0, the external electrons at rest, W = −q₁·q₂ holds for K itself. There, χ = −(K's s22 coefficient), the same function of ε.
+- **What the symmetrization removes** is f₁₁(W + q₁·q₂) = f₁₁ q⃗₁·(p⃗₁ + p⃗₃). Its symmetrized form is (f₁₁/2)(p⃗₁² − p⃗₃²), zero on the energy shell. (Both signs checked with explicit vectors while writing this record.)
+- **Checks:** 7 of 7 pass, the same under two hash seeds:
+  - the map is an involution and keeps q₁·q₂;
+  - the identity above;
+  - the symmetrized kernel is exactly χ q₁·q₂;
+  - the removed part is f₁₁(W + q₁·q₂), with step 1's f₁₁;
+  - the reading at rest agrees;
+  - χ's pole is our own −1/3 (26b);
+  - two controls fail as they must: K itself, and K symmetrized under u₂ → −u₂, which is not the relabelling.
+- The JSON also records each diagram's symmetrized form. None alone is a multiple of q₁·q₂. For them, the field "q1.q2_coefficient" holds just the s12 coefficient, so its label is loose.
+
+### 46d. Compared after the push (`compare_d1_chi_output.txt`): 6 of 6 rows equal
+
+- χ₋₁ = −1/3 equals 26b's (the pole cancellation in E_SE), and χ₀ = 1/6 equals 26i's (the matching to F_H).
+- Both equal the printed one-loop χ, (α/π)(1/6 − 1/(3ε)): JCP05 eq. (eta1), lines 3050–3051, and PYP21r line 339 (same convention, lines 341–342). These are single transcriptions, to be re-transcribed blind by W5c.
+- JCP05's T⁽ⁱ⁾ = q₁·q₂χ⁽ⁱ⁾ (line 3039) holds for our symmetrized kernel, not for one ordering's.
+- The source-line check finds 7 of 7 fragments on their lines. The SHA-256 of both files equals task C8's record (arXiv:physics/0603123v1 and arXiv:2012.00503v2, downloaded in this run).
+
+### 46e. What this settles
+
+- **χ is now ours from its own amplitude**, pole and constant, independent of F_H. Before, its pole came from the pole cancellation (26b) and its constant from the matching to F_H (26i). Three routes now give χ₀ = 1/6.
+- **The reading of 45b is supported.** JCP05's small-momenta expansion is the hard region in d dimensions: its pole is the infrared −1/3 that E_L's ultraviolet pole needs.
+- The off-shell vertex check (40d item 2) is done for a static field. The transverse-photon parts are not covered.
+- No value or verdict changes, since 26i already used χ₀ = 1/6. The per-term table's counts are unchanged: 13 agree, 2 in between, 8 more than 3U apart (each with an earlier explanation), 4 waiting for E₂.
+- χ's O(ε) term, −4/3, is new here. PYP21r keeps χ through ε⁰ (line 339). Whether an O(ε) term of χ could matter depends on poles of the E² matrix elements in d dimensions. That was not examined, and nothing here uses it.
+
+### 46f. Mistakes and corrections in run 37
+
+- **Step 2's checks 5 and 6 tested the wrong kernel.** They asked one ordering's kernel K to be a multiple of q₁·q₂, and read χ from it. Only the symmetrized kernel enters (46c), as 45b's own remark about the convolution implies. Step 2's output is committed as produced, with the two failures. The reading was added as a separate rule, pushed before its output, after I had seen step 2's output.
+  - The protection is therefore weaker than push-first for this one step. I knew the target, and I found the identity (W + W′)/2 = −q₁·q₂ by looking at why check 5 failed.
+  - Two things limit the risk. The symmetrization is forced by the two potentials being the same V. And step 2b's reading at rest gives χ with no symmetrization at all.
+- **Before step 2's push:** its docstring cited a NOTES section for the vertex normalization that did not yet exist. I replaced the citation with the normalization itself.
+- **A loose label in step 2b's JSON** (46c, last item). Not fixed, since the output is committed. No value is affected.
+- No scratch run at full order before the push. One scratch run outside the repository, at λ⁰ only, checked the pole cancellation and the λ⁰ cancellation. χ is not visible at that order.
+
+### 46g. Status of the claims
+
+New claim P-251 (steps 2 and 2b, and the comparison), at `derived`. Not checked by W5c or an expert.
+
+Tests: `tests/test_w5_d1_chi_hard.py`, 4 tests. The 3 fast ones take under 2 s:
+- the committed values: step 2's checks as produced, the pieces adding up, K = Xq₁·q₂ + f₁₁W with step 1's f₁₁, step 2b's χ = X − f₁₁ with its Laurent coefficients, and the comparison's rows and source check;
+- a second route to the self-energy: Feynman parameters, Taylor-expanded in w under the integral (Beta functions). It shares no code with the engine. It equals A(w) and B(w) through w³, exact in ε, and gives δm = 3/(4ε) + 1;
+- the symmetrization with explicit rational 3-vectors, not the symbol map.
+
+The fourth, a rerun of all three scripts that reproduces the files, is slow (about a minute). All 4 pass.
+
+### 46h. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **Step 4 of 45b, the second gauge.** The general covariant gauge term (1 − ξ)k^μk^ν/k⁴ in all four diagrams, with δZ from Σ in that gauge (the Ward identity), and step 1's F₁ − F₁(0) and F₂, which are gauge-independent on the shell. The ξ terms must cancel in the symmetrized λ² kernel, not in each diagram. One run or less: the engine needs only the extra traces with k̸ ⋯ k̸ and a second power of 1/k².
+3. **Step 3 of 45b, χ_R2 with a photon mass.** J_μ(a, b) is needed first, and 45g item 3's precision applies: the subgraphs keep ε for their ultraviolet poles. It also needs the symmetrization of 46c.
+4. As before: sharper 2³P inputs after a method step. None of 2 to 4 changes a verdict.
