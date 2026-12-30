@@ -3647,3 +3647,116 @@ The sixth, a rerun that reproduces both files, is slow (about 20 s alone). All 6
 
 1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
 2. Without that decision, D1 part 2 is done, its optional third route included. What is left changes no verdict: the corrections still argued (the magnetic coupling and the charge density's corrections at μ⁰, the LS kernel in d dimensions), and sharper 2³P inputs after a method step (49g). A judgment: none of these is urgent; the owner may prefer to pause W5 until the decision.
+
+## 53. Run 44 (2026-12-30, GitHub Actions run 52830050948; Claude Opus 5.5, max effort)
+
+### 53a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| cdcaab4 | Rule PT1 (`pt1_spin_rows_p.py`) with its tool `pt_transformed_p.py` and `tests/test_w5_pt1.py`: a transformed second-order sum for 2³P's ³Pᵒ (Q_B) and ¹Pᵒ (Q_C) spin rows; pushed before any production row |
+| e538695 | PT1 applied once: the four production rows (`pt1_rows/`), `pt1_value.json`, `pt1_value_output.txt`, committed as produced; no comparison yet |
+| 623e4f9 | The comparison, `compare_pt1.py` and its output, run after that push; tests of the committed outputs |
+| (next) | This record, claim P-258, the task entry, the journal entry |
+
+Estimates (double-precision quadrature; convergence with the basis). Internal up to the comparison: rule PT1 reads only our own code and PS1's committed rows (check E). E₂ was not touched; the owner's decision (21g) is still pending.
+
+**Why this step.** 52g item 1 waits for the owner, and D1 part 2 is done. Of what is left, the item that touches a preregistered row is "sharper 2³P inputs after a method step" (35b, 39h). 2³P's total has u 6.67 × 10⁻³ α⁷m; the spin rows give 3.0 × 10⁻³ of it, and 2.5 × 10⁻³ of that comes from PS1's two Pᵒ rows (³Pᵒ 1.9 × 10⁻³, ¹Pᵒ 6.0 × 10⁻⁴), whose u is the slow tail of plain sums. 15d also said M3's answer for 2³P rests on PS1's tail term. A transformed sum, as SO1 had for 2³S, was the method step 15g and 35b named.
+
+Not blind: I knew the printed rows (³Pᵒ −0.008 025, ¹Pᵒ −0.028 515), M3's reading, PS1's values and u, and the scratch trials of 53c before the rule was pushed (the rule's docstring lists those at Ω = 4 and 5; 53h).
+
+### 53b. The method (`pt_transformed_p.py`)
+
+- **The identity** (R3's and SO1's, with SH1's reduced form): for unit sources f_c, any functions u_c of the family's symmetry and g_c = (H − E)u_c, ⟨f_c|G|f_d⟩ = ⟨f_c − g_c|G|f_d − g_d⟩ − ⟨f_c|Pu_d⟩ − ⟨Pu_c|f_d⟩ + ⟨g_c|Pu_d⟩, with P = 1 for ¹Pᵒ and the projector off the state for ³Pᵒ (G′g = −Pu). It holds for any u; u only changes how fast the basis sum converges.
+- **Weak form, new here.** g is never formed at the points. Its basis projections are ⟨(H − E)B_n|u⟩, with the basis functions' Laplacians, and ⟨g|u⟩ is the kinetic form ½⟨∇u·∇u⟩ + ⟨u(V − E)u⟩. So u needs only Ψ's Hessian, not third derivatives. SO1 and SH1 instead used g = [H, Q]ψ, which assumes the basis state is exact.
+- **u.** The sources behave like 1/r_a² at a nucleus (the vector part of r_a × ∇_aΨ/r_a³), and Q_B's electron–electron source like 1/r² where the electrons meet. u keeps each term's position vector and gradient and changes its scalar factor: 1/r_a³ → 1/r_a (SO1's nuclear part), and for Q_B's electron–electron term 1/r³ → w/(2r), with w = 4r₁²r₂²/(r₁² + r₂²)², which is 1 − O(r²) where the electrons meet and vanishes like r_a² at each nucleus. Q_C's electron–electron source is only 1/r there (the state is a triplet), so it gets no u, as in SO1.
+- **Two variants**, both exact rewritings of the same sum: "nuclear" (u for the nuclear unit only) and "full" (also Q_B's electron–electron u). For ¹Pᵒ they are the same.
+- **Built-in checks**, none using a printed number: (A) the source's vector part by a closed formula equals PS1's tensor split; (B) the source vectors by this file's basis fields equal PS1's projection; (C) the basis projections of g by the Laplacian and by the kinetic routes agree; (D) with u replaced by a random combination of basis functions, the projections of g equal 3(H − ES)y from the exact matrices, and the transformed sum equals the plain sum (an identity in the basis that tests the assembly, the projector and the normalization); (E) the plain rows reproduce PS1's committed rows; (F) the state's norm.
+- **Speed.** The contractions use the primitives directly, without the (points × basis × 3 × 3) arrays: the same sums to 10⁻¹⁶, 1.7 times faster at Ω = 3.
+
+### 53c. Before the rule: scratch trials and diagnostics (never production rows)
+
+- **Ω = 3, order 6** (the first run of the tool, before the variants existed, so its rows are "full"): ³Pᵒ −0.014 445 (plain −0.011 782), ¹Pᵒ −0.057 046 (plain −0.055 820). Checks A and B passed; C and D were at the 10⁻³ level. A diagnostic at Ω = 2 showed this is quadrature error, not a bug: against the exact matrices, the Laplacian route is off by 4.5 × 10⁻⁵, 2.2 × 10⁻⁷ and 7.0 × 10⁻¹⁰ at orders 6, 8 and 10, the kinetic route by 9.3 × 10⁻⁴, 5.6 × 10⁻⁶ and 2.0 × 10⁻⁸. So production uses order 8, with an order-10 row.
+- **Ω = 4 and 5, order 8** (N = 70 and 112). Every check passes (C at 7 × 10⁻⁶ and 1.3 × 10⁻⁵ relative; D's projections at about 1 × 10⁻⁶ and its identity at about 5 × 10⁻⁵). Rows:
+
+| Row | Ω = 4 | Ω = 5 | step |
+|---|---|---|---|
+| ³Pᵒ "nuclear" | −0.014 548 031 | −0.014 843 123 | −2.95 × 10⁻⁴ |
+| ³Pᵒ "full" | −0.015 032 601 | −0.015 517 431 | −4.85 × 10⁻⁴ |
+| ³Pᵒ plain | −0.012 570 175 | −0.013 175 835 | −6.06 × 10⁻⁴ |
+| ¹Pᵒ (both variants) | −0.057 031 071 | −0.057 029 924 | +1.1 × 10⁻⁶ |
+| ¹Pᵒ plain | −0.056 017 555 | −0.056 188 046 | −1.7 × 10⁻⁴ |
+
+  - For ¹Pᵒ the transformation works as for 2³S: the row moves by 1 × 10⁻⁶ while the plain sum moves by 1.7 × 10⁻⁴.
+  - For ³Pᵒ the nuclear–nuclear entry moves by 4 × 10⁻⁵ (plain: 2.8 × 10⁻³), but the electron–electron entry moves by −2.9 × 10⁻³ in "full" and −1.8 × 10⁻³ in "nuclear" (which is the plain entry). PS1's plain electron–electron entry at Ω = 10 is −0.2504, above "full"'s −0.2509 at Ω = 5, so "full" may be further along, not worse. Which variant converges better at the production bases was not known, so the rule decides by u, fixed before any production row.
+- I first drafted the rule to take "nuclear" for both rows, after the first look at Ω = 4 and 5. I changed that before the push to "the variant with the smaller u", with a check that the two variants agree within their u.
+
+### 53d. Rule PT1 (docstring of `pt1_spin_rows_p.py`, pushed in cdcaab4 before any production row)
+
+- Production rows (Ω, order) = (6, 8), (8, 8), (10, 8), (6, 10); value at (10, 8); for each variant, u = the basis term (the largest of twice the last step, a geometric tail and PS1's power-law tail) + twice the quadrature step + the noise term + half the asymmetry.
+- Checks (1) to (6) as in 53b (norm, A, B, C, D, E with set tolerances); (7) Cauchy–Schwarz, negative diagonal forms and shrinking steps; (8) the transformed row's last step smaller than the plain row's, noise and asymmetry under 1 %; (9) for ³Pᵒ, the two variants agree within the sum of their u.
+- Applied once (e538695): the rows took 398 s (Ω = 6), 701 s (Ω = 8), 874 s (Ω = 10) and 687 s (order 10), side by side on the runner's four cores. **All nine checks pass**; both rows have a value.
+  - Check C: 1.2 × 10⁻⁴ relative at order 8, 1.2 × 10⁻⁷ at order 10; check D: 9.1 × 10⁻⁶ and 1.1 × 10⁻⁴; check E: the plain rows equal PS1's to 2.8 × 10⁻¹².
+
+| Row | Ω = 6 | Ω = 8 | Ω = 10 | u | the variant's basis term |
+|---|---|---|---|---|---|
+| ³Pᵒ "full" (the value) | −0.015 730 237 | −0.015 896 784 | **−0.015 961 474** | 1.29 × 10⁻⁴ | geometric tail, ρ = 0.39 |
+| ³Pᵒ "nuclear" | −0.015 038 925 | −0.015 285 383 | −0.015 436 703 | 6.72 × 10⁻⁴ | power tail, p = 0.91 |
+| ³Pᵒ plain (PS1's rows) | −0.013 581 929 | −0.014 140 143 | −0.014 495 443 | | |
+| ¹Pᵒ (the value) | −0.057 031 008 | −0.057 030 415 | **−0.057 030 328** | 1.75 × 10⁻⁷ | twice the last step, ρ = 0.15 |
+| ¹Pᵒ plain (PS1's rows) | −0.056 297 858 | −0.056 456 779 | −0.056 559 454 | | |
+
+  - ³Pᵒ: "full" has the smaller u, so it is the value. The two variants differ by 5.3 × 10⁻⁴, within the sum of their u (8.0 × 10⁻⁴; check 9). The order-10 row moves "full" by 2.7 × 10⁻⁹.
+  - ¹Pᵒ: the transformed row moves by 5.9 × 10⁻⁷ and then 8.7 × 10⁻⁸, while the plain row still moves by 1.0 × 10⁻⁴.
+  - So the u of these two rows falls from PS1's 2.49 × 10⁻³ to 1.29 × 10⁻⁴, almost all of it ³Pᵒ's remaining electron–electron tail.
+
+### 53e. Compared after the push (`compare_pt1_output.txt`)
+
+- **Against PS1** (our own plain sums; U = both u): ³Pᵒ −1.47 × 10⁻³ (U 2.0 × 10⁻³), ¹Pᵒ −4.71 × 10⁻⁴ (U 6.0 × 10⁻⁴): both agree. PS1's tail terms covered the plain sums' gaps, as 15b hoped, though with little margin for ¹Pᵒ.
+- **Against the printed rows** (u(ref) = half the last digit): both are more than 3U from the rows as labelled, at 1.989 (³Pᵒ) and 2.0000 (¹Pᵒ) times them.
+- **Against twice the printed rows** (M3's reading b): **both agree**: ³Pᵒ +8.9 × 10⁻⁵ (U 1.3 × 10⁻⁴), ¹Pᵒ −3.3 × 10⁻⁷ (U 1.2 × 10⁻⁶).
+
+### 53f. What this settles
+
+- **M3 for 2³P no longer rests on a judged tail term** (15d's weak point). The ¹Pᵒ row equals twice the printed one within the printed digits (−3.3 × 10⁻⁷, U 1.2 × 10⁻⁶), and the ³Pᵒ row within its own u. So, for 2³P as for 2³S, Table 3 prints these rows at half the sums their labels state, and Table 5's count (every row twice) is the right one. As before (15f), this is a labelling slip that changes no published energy; under POLICIES.md it stays in this repository.
+- **2³P's preregistered total gets sharper, once a rule uses these rows.** No rule does yet, and the per-term table is unchanged. A reading, not applied: with PT1's two rows in place of PS1's, E_SE(2³P) and the total move by −1.94 × 10⁻³ α⁷m (−0.26 kHz), and the total's u falls from 6.67 × 10⁻³ to about 4.3 × 10⁻³ α⁷m (0.91 to about 0.59 kHz), if its parts add linearly as before. S_HR (3.05 × 10⁻³) is then the largest part.
+- The method is checked internally (A to F, 53b), and a rerun at quadrature order 10 moves no row by more than 3 × 10⁻⁹. No printed value was used before the comparison.
+
+### 53g. Limits
+
+- ³Pᵒ's u (1.29 × 10⁻⁴) rests on three bases and the geometric tail; its electron–electron entry still converges slowly in both variants. Why "full"'s u does not remove more of it is not understood. Candidates: the 1/r terms that f − g keeps where the electrons meet, or the cutoff w's structure where both electrons are at the nucleus.
+- The D families (³Dᵒ, ¹Dᵒ: u 1.1 × 10⁻⁴ together) and PS2's Q_D rows (u 2.2 × 10⁻⁴, counted twice) are still plain sums. Transforming the D families needs the D bases' Laplacians, which do not exist yet.
+- The rule was not blind (53a); the variant criterion was fixed after the two scratch trials and before any production row.
+
+### 53h. Mistakes and corrections in run 44
+
+None reached a committed value.
+- In the first draft of the tool, ⟨a_c|u_d⟩ was summed only when both units had a u. That would have dropped ⟨a_E|u_N⟩ for Q_C. Fixed before the first trial.
+- The tool's first trial (Ω = 3, order 6) showed checks C and D at 10⁻³. I tested whether this was a bug before going on: it is quadrature error (53c).
+- The production rows first started at 20:40:51 with numpy's threads unlimited, next to the fast set; the load reached 12 on four cores. To restart them with one thread each, I ran a kill command whose search pattern also matched its own shell, so the shell died before it could start the new rows. Only my own processes were affected: the four rows (none had finished or written a file) and that shell. I relaunched them from a script at 20:43, with the same arguments. Each row was produced once.
+- I first drafted the rule to take "nuclear" for both rows, reading the trial steps as "full converges worse than plain". That reading was too quick (53c). Changed before the push.
+- A pull before the second push failed because an edited test file was not staged; I stashed it, pulled, pushed and restored it. Nothing was lost.
+- The rule's docstring lists the scratch trials at Ω = 4 and 5 as what was known, but not the first one at Ω = 3 (order 6), whose rows I also saw. 53c records them; the pushed rule is left unchanged.
+
+### 53i. Status of the claims
+
+New claim P-258 (rule PT1 and its comparison), at `derived`. Not checked by W5c or an expert. Our own transformed 2³P rows did not exist at the registration commit, so the comparison is not excluded from H1 (section 0); W5's preregistered row is the total.
+
+Tests: `tests/test_w5_pt1.py`, 14 tests (13 fast, about 3 s; one slow, a whole row at Ω = 2, about 20 s). All pass.
+- The vector-part formula against the ε contraction.
+- u's gradient against central differences, on a synthetic field.
+- The scalar factors' gradients against central differences.
+- The cutoff's limits.
+- The triplet basis fields against `second_order.basis_fields`.
+- The fast contractions against the full arrays, for both signs.
+- u's exchange symmetry for both families.
+- The committed value reproduced from the committed rows; the rule's checks on the committed rows.
+- The value arithmetic reimplemented without the rule's code.
+- The comparison output regenerated.
+
+### 53j. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **Rule S11**: rules S5 to S10 re-applied with PT1's two rows in place of PS1's, and the per-term table switched to it (as S8 to S10 did for Q₅₇). Small, and it does not wait for the owner. Pushed before its values, as before.
+3. Optional, sharper still: transformed sums for the D families (³Dᵒ, ¹Dᵒ; their bases' Laplacians first) and PS2's Q_D rows; and why ³Pᵒ's electron–electron entry converges slowly (53g). S_HR(2³P) would then be the main part of the u (35b: extended-precision sums first).
+

@@ -9282,3 +9282,40 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without that decision, the χ derivation (D1 part 2) is done, its optional checks included. What is left changes no verdict (NOTES 52g). The owner may prefer to pause W5 until the decision.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-30 21:10 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 44)
+- Did:
+  - CI's last completed run on main was cancelled (at f69906d), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Run 43 finished the optional χ check. Of what is left, one item touches a preregistered number: sharper inputs for 2³P's total. I took it.
+  - Background: two "spin rows" of 2³P (PYP21 Table 3) carried 2.5 × 10⁻³ α⁷m of the total's uncertainty (u 6.7 × 10⁻³). They were plain sums that converge slowly, because their sources blow up at the nucleus and where the electrons meet.
+  - I wrote a transformed sum for them. It is an exact rewriting that removes those blow-ups before the sum is taken, as was done for 2³S in run 2. It has six built-in checks, none using a published number. I pushed it with its rule before any production row.
+- Found:
+  - **All nine checks of the rule pass.** The plain sums inside it reproduce our earlier values to 3 × 10⁻¹².
+  - **The two rows are now about 15 and 3,400 times sharper:**
+    - ³Pᵒ: −0.015 961 474, u 1.3 × 10⁻⁴ (before: 1.9 × 10⁻³);
+    - ¹Pᵒ: −0.057 030 328, u 1.8 × 10⁻⁷ (before: 6.0 × 10⁻⁴).
+  - **Compared after the push:**
+    - Both agree with our earlier plain values, within the old uncertainty.
+    - Both agree with twice the printed rows: ¹Pᵒ to 3 × 10⁻⁷, ³Pᵒ to 9 × 10⁻⁵.
+    - So the old finding (M3) now holds sharply for 2³P too. The paper prints these rows at half the sums their labels state, but its final table counts them correctly. No published energy changes.
+  - **Not yet used:** no rule puts these rows into E_SE yet, so the per-term table is unchanged. A reading: they would move 2³P's total by −0.26 kHz and cut its uncertainty from about 0.91 to 0.59 kHz.
+  - **Limits:** ³Pᵒ still converges slowly in its electron–electron part, for a reason I have not found. Five smaller rows are still plain sums.
+  - New claim P-258 (derived). Not blind: I knew the printed rows, the earlier values and small trial runs (recorded). Not checked by the blind checker W5c or an expert.
+  - **Mistakes:**
+    - One summation slip in my first draft of the code, fixed before any run.
+    - While restarting the first production rows (none had finished), my kill command also matched its own shell. Only my own processes stopped; I relaunched the rows, and each was produced once.
+    - My first reading of the trial runs was too quick; I changed the rule before pushing it.
+  - **Tests:**
+    - The fast set, in three parallel parts on the run's starting commit (2d729e4, 20:30 to 20:47 UTC, in a separate copy of the repository): 2,786 passed, 34 skipped, none failed.
+    - Again on the run's final code (623e4f9: the rule, its rows and value, the comparison and the tests), 21:00 to 21:10 UTC, in a fresh copy: 2,799 passed, 34 skipped, none failed. The 13 extra are the new file's fast tests. The commit after it changes only the record's text.
+    - The new file `tests/test_w5_pt1.py` in full: 14 passed (about 22 s).
+    - The tests that read the claims, the task list and the journal passed on the final text.
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 43, $411.55. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 43: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Without that decision: a small rule (S11) that puts PT1's two rows into 2³P's E_SE and the per-term table (NOTES 53j).
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress
