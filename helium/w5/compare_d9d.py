@@ -210,7 +210,7 @@ def main(argv):
            "source_check": (None if bad is None else {"missing": bad,
                                                       "n_fragments": len(FRAGMENTS) + len(FRAGMENTS_R)})}
     (HERE / "compare_d9d.json").write_text(json.dumps(out, indent=1) + "\n")
-    return 0
+    return 0 if (n_eq == len(compared) and same_keys and t_first and t_sec and not bad) else 1
 
 
 if __name__ == "__main__":
