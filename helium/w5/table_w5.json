@@ -28,7 +28,13 @@
   "S11 changes only 2^3P's E_SE and total": true,
   "PT1 checks and values": true,
   "PT1's two rows in the table are the ones S11 used": true,
-  "PT1 changes only 2^3P's 3Po (Q_B) and 1Po (Q_C) rows": true
+  "PT1 changes only 2^3P's 3Po (Q_B) and 1Po (Q_C) rows": true,
+  "S12 guards": true,
+  "S12 replaces S11's stored 2^3P E_SE and total and S10's E_VP": true,
+  "S12 changes only 2^3P's E_VP, E_SE and total": true,
+  "SP5 checks and value": true,
+  "SP5's S_HR row in the table is the value and u S12 used": true,
+  "SP5 changes only 2^3P's S_HR row": true
  },
  "terms": [
   {
@@ -72,18 +78,18 @@
   {
    "row": "E_VP",
    "state": "2^3P",
-   "ours": "-34.3838406116456",
-   "u": "7.12e-5",
+   "ours": "-34.3838725759529",
+   "u": "2.75e-5",
    "printed": "-34.381",
    "u_ref": "5.0e-4",
-   "diff": "-0.0028406116456",
-   "U": "0.00057118",
-   "ratio": "4.97",
-   "u_exact": "0.00007118",
+   "diff": "-0.0028725759529",
+   "U": "0.00052750",
+   "ratio": "5.45",
+   "u_exact": "0.00002750",
    "verdict": "more than 3U apart (unconfirmed)",
    "status": "exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration)",
-   "first_compared_by": "this script (S10's value; S8's value: this script; S5's value: compare_s5.py)",
-   "rule": "S10"
+   "first_compared_by": "this script (S12's value; S10's and S8's values: this script; S5's value: compare_s5.py)",
+   "rule": "S12"
   },
   {
    "row": "E_VP",
@@ -252,14 +258,14 @@
   {
    "row": "E_SE",
    "state": "2^3P",
-   "A": "-359.261378309355",
-   "u_num_A": "4.38e-3",
+   "A": "-359.259783182788",
+   "u_num_A": "2.20e-3",
    "B": "-0.013798147643141",
    "u_B": "3.16e-9",
    "printed": "-359.257",
    "u_ref": "5.0e-4",
    "status": "exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration)",
-   "rule": "S11"
+   "rule": "S12"
   },
   {
    "row": "total of the four",
@@ -277,14 +283,14 @@
   {
    "row": "total of the four",
    "state": "2^3P",
-   "A": "-462.528559602482",
-   "u_num_A": "4.31e-3",
+   "A": "-462.526996440222",
+   "u_num_A": "2.17e-3",
    "B": "-0.013798147643141",
    "u_B": "3.16e-9",
    "printed": "-462.521",
    "u_ref": "2.0e-3",
    "status": "preregistered (section 0: W5's total by our own derivation)",
-   "rule": "S11",
+   "rule": "S12",
    "u_B50_not_in_U": "4.17e-04"
   }
  ],
@@ -372,18 +378,18 @@
   {
    "row": "S_HR",
    "state": "2^3P",
-   "ours": "190.797771735",
-   "u": "1.47e-3",
+   "ours": "190.79852487624655",
+   "u": "4.41e-4",
    "printed": "190.798218",
    "u_ref": "3.0e-6",
-   "diff": "-0.000446265",
-   "U": "0.001473",
-   "ratio": "0.30",
-   "u_exact": "0.00147",
+   "diff": "0.00030687624655",
+   "U": "0.0004440304318338554",
+   "ratio": "0.69",
+   "u_exact": "0.0004410304318338554",
    "verdict": "agree",
    "status": "not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP)",
-   "first_compared_by": "compare_sp2.py (SP3's row)",
-   "rule": "SP3",
+   "first_compared_by": "this script (SP5's row; SP3's row: compare_sp2.py)",
+   "rule": "SP5",
    "location": "Table 3 (tab:sec:2P1), row '$\\,\\sum_n^{\\prime}\\frac1{E_0-E_n}{}\\big<^3\\!P^i \\big| H_R' \\big| n^3\\!P^i\\big>\\, \\big<n^3\\!P^k\\big| H_R \\big|^3\\!P^k\\big>$ $^3\\!P^o$', column '2^3P'"
   },
   {
@@ -758,6 +764,72 @@
     "U": "0.0005963519131637351",
     "verdict": "agree"
    }
+  }
+ ],
+ "replaced_by_S12": {
+  "rows": [
+   {
+    "row": "E_VP",
+    "state": "2^3P",
+    "ours": "-34.3838406116456",
+    "u": "7.12e-5",
+    "printed": "-34.381",
+    "u_ref": "5.0e-4",
+    "diff": "-0.0028406116456",
+    "U": "0.00057118",
+    "ratio": "4.97",
+    "u_exact": "0.00007118",
+    "verdict": "more than 3U apart (unconfirmed)",
+    "status": "exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration)",
+    "first_compared_by": "this script (S10's value; S8's value: this script; S5's value: compare_s5.py)",
+    "rule": "S10"
+   }
+  ],
+  "pending": [
+   {
+    "row": "E_SE",
+    "state": "2^3P",
+    "A": "-359.261378309355",
+    "u_num_A": "4.38e-3",
+    "B": "-0.013798147643141",
+    "u_B": "3.16e-9",
+    "printed": "-359.257",
+    "u_ref": "5.0e-4",
+    "status": "exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration)",
+    "rule": "S11"
+   },
+   {
+    "row": "total of the four",
+    "state": "2^3P",
+    "A": "-462.528559602482",
+    "u_num_A": "4.31e-3",
+    "B": "-0.013798147643141",
+    "u_B": "3.16e-9",
+    "printed": "-462.521",
+    "u_ref": "2.0e-3",
+    "status": "preregistered (section 0: W5's total by our own derivation)",
+    "rule": "S11",
+    "u_B50_not_in_U": "4.17e-04"
+   }
+  ]
+ },
+ "replaced_by_SP5": [
+  {
+   "row": "S_HR",
+   "state": "2^3P",
+   "ours": "190.797771735",
+   "u": "1.47e-3",
+   "printed": "190.798218",
+   "u_ref": "3.0e-6",
+   "diff": "-0.000446265",
+   "U": "0.001473",
+   "ratio": "0.30",
+   "u_exact": "0.00147",
+   "verdict": "agree",
+   "status": "not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP)",
+   "first_compared_by": "compare_sp2.py (SP3's row)",
+   "rule": "SP3",
+   "location": "Table 3 (tab:sec:2P1), row '$\\,\\sum_n^{\\prime}\\frac1{E_0-E_n}{}\\big<^3\\!P^i \\big| H_R' \\big| n^3\\!P^i\\big>\\, \\big<n^3\\!P^k\\big| H_R \\big|^3\\!P^k\\big>$ $^3\\!P^o$', column '2^3P'"
   }
  ]
 }
