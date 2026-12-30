@@ -1,0 +1,19 @@
+W5 run 30: rule QP2's Q57 of 2^3P against rule QP1's value and against PYP21 Table 4
+Ours: helium/w5/qp2_value.json (pushed before this script was run). Estimates.
+
+1. QP2 against QP1 (both ours; does QP1's u cover the rest of its quadrature-order convergence?)
+   QP2 24.5257509380 (u 1.65e-05: basis 1.42e-05, order 2.26e-06)
+   QP1 24.5257486756 (u 5.71e-05: basis 1.43e-05, order 4.28e-05)
+   QP2 - QP1 = +2.262e-06; u(QP2) + u(QP1) = 7.35e-05: within; |diff| / u(QP1) = 0.04
+
+2. Exploratory: QP2 against PYP21 Table 4 (H5 compared Q57 with Table 4 before W5 started)
+   record: Table 4 (oprsQ1), row '$Q_{57}$ $1/r_1^4$', column '2^3P' (2103.01037v2)
+   ours 24.5257509380 (u 1.65e-05); printed 24.525751 (u(ref) 5.0e-07, half a unit)
+   ours - printed = -6.204e-08, U = 1.70e-05: agree; |diff| / U = 0.00
+   (QP1's value: ours - printed = -2.324e-06, U = 5.76e-05: agree)
+
+3. What the change does to 2^3P's E_SE, E_VP and total (units alpha^7 m; 1 alpha^7 m = 136.1544 kHz,
+   rule S5's constants)
+   E_SE: change 3.02617e-5 (+0.0041 kHz); u 7.278e-03 -> 6.735e-03 (rule S10)
+   E_VP: change 1.92034e-7 (+0.0000 kHz); u 7.462e-05 -> 7.118e-05 (rule S10)
+   total A_T: -462.526653150062 -> -462.526622696279 (+0.0041 kHz); joint u 7.214e-03 -> 6.667e-03 (rule S10), in kHz 0.98 -> 0.91
