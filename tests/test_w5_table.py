@@ -1,4 +1,5 @@
-"""Tests of W5's per-term table (helium/w5/table_w5.py, W5 runs 24, 25, 29 and 30). Fast: the script only reads stored values."""
+"""Tests of W5's per-term table (helium/w5/table_w5.py, W5 runs 24, 25, 29, 30 and 45). Fast: the script only reads stored
+values."""
 
 import copy
 import json
@@ -175,15 +176,17 @@ def test_2_3S_rows_take_rule_s9s_values():
 
 
 def test_2_3P_rows_take_rule_s10s_values():
-    """From W5 run 30 the 2^3P E_VP, E_SE and total are rule S10's (Q57 of 2^3P from rule QP2)."""
+    """From W5 run 30 the 2^3P E_VP, E_SE and total were rule S10's (Q57 of 2^3P from rule QP2). From run 45 its E_VP
+    still is; S10's E_SE and total stay on record under replaced_by_S11."""
     d = json.loads((W5 / "table_w5.json").read_text())
     s6, s7 = T.load("s6_values.json"), T.load("s7_values.json")
     s9, s10 = T.load("s9_values.json"), T.load("s10_values.json")
     v = s10["values"]["2^3P"]
-    pend = {(p["row"], p["state"]): p for p in d["pending"]}
+    pend = {(p["row"], p["state"]): p for p in d["replaced_by_S11"]["pending"]}
     assert pend[("E_SE", "2^3P")]["rule"] == "S10" and pend[("E_SE", "2^3P")]["A"] == v["E_SE"]["A"]
     assert pend[("total of the four", "2^3P")]["rule"] == "S10"
     assert pend[("total of the four", "2^3P")]["A"] == v["total"]["A_T"]
+    assert d["replaced_by_S11"]["rows"] == []  # S11 replaces no compared row (E_VP stays S10's)
     assert all(d["guards"][k] for k in ("S10 guards", "S10 replaces S8's stored 2^3P values",
                                          "S10 changes only 2^3P's E_VP, E_SE and total"))
     vp = [r for r in d["terms"] if r["row"] == "E_VP" and r["state"] == "2^3P"][0]
@@ -202,6 +205,106 @@ def test_2_3P_rows_take_rule_s10s_values():
         assert Decimal(se["ours"]) == Decimal(w["E_SE"]["A"]) + Decimal(s6["values"][st]["B"]) * h2
         tot = [r for r in rows if r["row"] == "total of the four" and r["state"] == st][0]
         assert Decimal(tot["ours"]) == Decimal(w["total"]["A_T"]) + Decimal(s7["values"][st]["B"]) * h2
+
+
+def test_2_3P_rows_take_rule_s11s_values():
+    """From W5 run 45 the 2^3P E_SE and total are rule S11's (rule PT1's 3P^o and 1P^o spin rows in S_spin); E_VP
+    stays rule S10's."""
+    d = json.loads((W5 / "table_w5.json").read_text())
+    s8, s9, s10, s11 = (T.load(f"s{k}_values.json") for k in (8, 9, 10, 11))
+    v, v10 = s11["values"]["2^3P"], s10["values"]["2^3P"]
+    pend = {(p["row"], p["state"]): p for p in d["pending"]}
+    assert pend[("E_SE", "2^3P")]["rule"] == "S11" and pend[("E_SE", "2^3P")]["A"] == v["E_SE"]["A"]
+    assert pend[("E_SE", "2^3P")]["u_num_A"] == f"{Decimal(v['E_SE']['u_num_A']):.2e}"
+    assert pend[("total of the four", "2^3P")]["rule"] == "S11"
+    assert pend[("total of the four", "2^3P")]["A"] == v["total"]["A_T"]
+    assert pend[("total of the four", "2^3P")]["u_num_A"] == f"{Decimal(v['total']['u_num_A_T_joint']):.2e}"
+    vp = [r for r in d["terms"] if r["row"] == "E_VP" and r["state"] == "2^3P"][0]
+    assert vp["rule"] == "S10" and vp["ours"] == v10["terms"]["E_VP"]["value"] == v["terms"]["E_VP"]["value"]
+    assert all(d["guards"][k] for k in ("S11 guards", "S11 replaces S10's stored 2^3P values and keeps its E_VP",
+                                         "S11 changes only 2^3P's E_SE and total"))
+    # S11's change of E_SE and of the total is its change of S_spin (coefficient 1); B is S10's
+    ds = Decimal(repr(v["S_spin"]["change"]))
+    for new, old in ((v["E_SE"]["A"], v10["E_SE"]["A"]), (v["total"]["A_T"], v10["total"]["A_T"])):
+        assert abs(Decimal(new) - Decimal(old) - ds) < Decimal("1e-12")
+    assert v["E_SE"]["B"] == v10["E_SE"]["B"] and v["total"]["B"] == v10["total"]["B"]
+    # the --h2 path on made-up printed values uses S11's A for 2^3P, S9's for 2^3S, and S6's B for both
+    t5, s5, s6, s7 = inputs()
+    fake = copy.deepcopy(t5)
+    for key in fake:
+        fake[key]["value"], fake[key]["uncertainty"] = "1.000", ""
+    h2 = Decimal("0.5")
+    o10 = T.overlay_s10(*T.overlay_s9(*T.overlay_s8(s5, s6, s7, s8), s9), s10)
+    rows, _ = T.term_rows(fake, *T.overlay_s11(*o10, s11), h2)
+    for st, sx in (("2^3S", s9), ("2^3P", s11)):
+        w = sx["values"][st]
+        se = [r for r in rows if r["row"] == "E_SE" and r["state"] == st][0]
+        assert Decimal(se["ours"]) == Decimal(w["E_SE"]["A"]) + Decimal(s6["values"][st]["B"]) * h2
+        assert Decimal(se["U"]) == Decimal(w["E_SE"]["u_num_A"]) + h2 * Decimal(s6["values"][st]["u_B"]) + Decimal("0.0005")
+        tot = [r for r in rows if r["row"] == "total of the four" and r["state"] == st][0]
+        assert Decimal(tot["ours"]) == Decimal(w["total"]["A_T"]) + Decimal(s7["values"][st]["B"]) * h2
+
+
+def test_second_order_rows_take_pt1s_two_rows():
+    """From W5 run 45 the 2^3P 3P^o (Q_B) and 1P^o (Q_C) rows are rule PT1's; PS1's stay under replaced_by_PT1."""
+    d = json.loads((W5 / "table_w5.json").read_text())
+    pt1, ps1 = T.load("pt1_value.json"), T.load("ps1_value.json")
+    rows = {(r["state"], r["row"]): r for r in d["second_order"]}
+    rep = {r["row"]: r for r in d["replaced_by_PT1"]}
+    assert sorted(rep) == ["1Po (Q_C)", "3Po (Q_B)"]
+    for label, key in (("3Po (Q_B)", "3Po"), ("1Po (Q_C)", "1Po")):
+        r = rows[("2^3P", label)]
+        assert r["rule"] == "PT1" and r["first_compared_by"] == "compare_pt1.py"
+        assert Decimal(r["ours"]) == Decimal(repr(pt1["rows"][key]["value"]))
+        assert Decimal(r["u_exact"]) == Decimal(repr(pt1["rows"][key]["u"]))
+        # section 2's rule by hand: U = u + half a unit of the printed last digit (doubled for twice the printed)
+        printed = Decimal(r["printed"])
+        assert Decimal(r["U"]) == Decimal(r["u_exact"]) + Decimal("0.0000005")
+        m = r["M3_twice_printed"]
+        d2 = Decimal(r["ours"]) - 2 * printed
+        assert Decimal(m["diff"]) == d2 and m["verdict"] == ("agree" if abs(d2) <= Decimal(m["U"]) else "not agree")
+        assert r["verdict"] == "more than 3U apart (unconfirmed)"
+        old = rep[label]
+        assert old["rule"] == "PS1" and old["first_compared_by"] == "compare_ps1.py"
+        assert Decimal(old["ours"]) == Decimal(repr(ps1["rows"][key]["value"]))
+        assert old["printed"] == r["printed"]
+    # the D-family rows stay PS1's, the Q_D rows PS2's
+    assert rows[("2^3P", "3Do (Q_B)")]["rule"] == rows[("2^3P", "1Do (Q_C)")]["rule"] == "PS1"
+    assert {rows[("2^3P", k)]["rule"] for k in ("3Po (Q_D)", "3Do (Q_D)", "3Fo (Q_D)")} == {"PS2"}
+    assert all(d["guards"][k] for k in ("PT1 checks and values", "PT1's two rows in the table are the ones S11 used",
+                                         "PT1 changes only 2^3P's 3Po (Q_B) and 1Po (Q_C) rows"))
+    # the counts did not change with the switch (W5 run 30's: 13, 2, 8; 4 pending)
+    assert d["verdict_counts"] == {"agree": 13, "in between": 2, "more than 3U apart (unconfirmed)": 8}
+
+
+def test_s11_guard_catches_a_changed_e_vp(monkeypatch, tmp_path):
+    real = T.load
+
+    def tampered(name):
+        d = real(name)
+        if name == "s11_values.json":
+            d = copy.deepcopy(d)
+            d["values"]["2^3P"]["terms"]["E_VP"]["value"] = "-34.0"  # S11 must keep S10's E_VP
+        return d
+
+    monkeypatch.setattr(T, "load", tampered)
+    assert T.main(["--outdir", str(tmp_path)]) == 1
+    assert not (tmp_path / "table_w5.json").exists()
+
+
+def test_pt1_guard_catches_a_row_that_s11_did_not_use(monkeypatch, tmp_path):
+    real = T.load
+
+    def tampered(name):
+        d = real(name)
+        if name == "pt1_value.json":
+            d = copy.deepcopy(d)
+            d["rows"]["1Po"]["value"] = -0.05703  # not the row rule S11 put in S_spin
+        return d
+
+    monkeypatch.setattr(T, "load", tampered)
+    assert T.main(["--outdir", str(tmp_path)]) == 1
+    assert not (tmp_path / "table_w5.json").exists()
 
 
 def test_s10_guard_catches_a_replaced_value_that_is_not_s8s(monkeypatch, tmp_path):

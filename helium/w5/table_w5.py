@@ -11,13 +11,16 @@ What it reads (nothing is recomputed; every value was pushed by its own rule bef
   rule S7 (s7_values.json: their total, with the joint u of the shared inputs); for 2^3P, E_VP, E_SE and the total
   were rule S8's from W5 run 25 (s8_values.json: rules S5 to S7 with Q57 of 2^3P from rule QP1, on bases up to
   Omega = 16) and are rule S10's from W5 run 30 (s10_values.json: rules S5 to S9 with Q57 of 2^3P from rule QP2, at
-  quadrature order 12). The rows of S5 to S7 that S8 replaced, and S8's rows that S10 replaces, stay in the output
-  and the JSON ("replaced_by_S8", "replaced_by_S10"). For 2^3S, E_VP, E_SE and the total are rule S9's
-  (s9_values.json, W5 run 29: rules S5 to S8 with Q57 of 2^3S from rule QS1, at quadrature order 12); the rows S9
-  replaces stay too ("replaced_by_S9");
+  quadrature order 12). From W5 run 45, 2^3P's E_SE and total are rule S11's (s11_values.json: rules S5 to S10
+  with the 3P^o and 1P^o spin rows of 2^3P from rule PT1 in S_spin); its E_VP stays rule S10's (S11 does not change
+  it). The rows of S5 to S7 that S8 replaced, S8's rows that S10 replaced and S10's rows that S11 replaces stay in
+  the output and the JSON ("replaced_by_S8", "replaced_by_S10", "replaced_by_S11"). For 2^3S, E_VP, E_SE and the
+  total are rule S9's (s9_values.json, W5 run 29: rules S5 to S8 with Q57 of 2^3S from rule QS1, at quadrature
+  order 12); the rows S9 replaces stay too ("replaced_by_S9");
 - the second-order sums: rule SH2 (sh2_value.json, S_HR of 2^3S), rule SP3 (sp3_value.json, S_HR of 2^3P),
   rule SO1 (so1_value.json, the three spin rows of 2^3S), rules PS1 and PS2 (ps1_value.json, ps2_value.json, the
-  seven spin rows of 2^3P);
+  seven spin rows of 2^3P); from W5 run 45, 2^3P's 3P^o (Q_B) and 1P^o (Q_C) rows are rule PT1's (pt1_value.json,
+  a transformed sum, W5 run 44; the rows rule S11 uses), and PS1's two rows stay on record ("replaced_by_PT1");
 - the printed values: PYP21 = arXiv:2103.01037v2, Tables 2, 3 and 5, from helium/targets/reference_values.yaml
   (task S3's transcription, checked blind by S4; claim T-002), with C0's reader, records named by `location`.
 
@@ -59,8 +62,11 @@ value; S7's terms equal S5's and S6's stored values; the rows that compare_s5.py
 are reproduced from their JSON (verdicts exactly; differences to within 1e-8, which covers the rounding of their
 stored strings), on the values of rules S5 to S7 as stored; S8's guards pass, the values S8 says it replaces are
 S5's, S6's and S7's stored ones, and S8 changes no row but 2^3P's E_VP, E_SE and total; the same for S9 and 2^3S
-(S9's changes are checked against the table with S8 alone); and for S10 and 2^3P, whose replaced values are S8's
-stored ones (S10's changes are checked against the table with S8 and S9).
+(S9's changes are checked against the table with S8 alone); for S10 and 2^3P, whose replaced values are S8's
+stored ones (S10's changes are checked against the table with S8 and S9); for S11 and 2^3P, whose replaced values
+are S10's stored ones and which changes nothing but 2^3P's E_SE and total (checked against the table with S8 to
+S10); and PT1's checks pass, its two rows are the ones S11 put in S_spin, and they change no second-order row but
+2^3P's 3P^o (Q_B) and 1P^o (Q_C).
 """
 
 import argparse
@@ -108,6 +114,11 @@ S8_STATE = "2^3P"
 S8_ROWS = ("E_VP", "E_SE", "total of the four")
 S9_STATE = "2^3S"  # rule S9 (W5 run 29): the same rows of 2^3S, with Q57 of 2^3S from rule QS1
 S10_STATE = "2^3P"  # rule S10 (W5 run 30): 2^3P's rows again, with Q57 of 2^3P from rule QP2 in place of QP1's
+S11_STATE = "2^3P"  # rule S11 (W5 run 45): 2^3P's E_SE and total, with PT1's 3P^o and 1P^o spin rows in S_spin
+S11_ROWS = ("E_SE", "total of the four")  # S11 does not change E_VP (it does not contain S_spin)
+# second-order rows that rule PT1 (W5 run 44) supplies from run 45 on: (state, label) -> (rule, key, first compared by)
+PT1_SECOND = {("2^3P", "3Po (Q_B)"): ("PT1", "3Po", "compare_pt1.py"),
+              ("2^3P", "1Po (Q_C)"): ("PT1", "1Po", "compare_pt1.py")}
 
 
 def overlay_rule(s5, s6, s7, sx, state):
@@ -136,6 +147,11 @@ def overlay_s10(s5, s6, s7, s10):
     return overlay_rule(s5, s6, s7, s10, S10_STATE)
 
 
+def overlay_s11(s5, s6, s7, s11):
+    """As overlay_rule, with rule S11's 2^3P values; its E_VP is S10's unchanged (s11_guards checks that)."""
+    return overlay_rule(s5, s6, s7, s11, S11_STATE)
+
+
 def mark_rule(rows, state, rule):
     """Label the rows of one state that take rule S8's or S9's values."""
     for r in rows:
@@ -161,6 +177,14 @@ def mark_s10(rows):
             r["rule"] = "S10"
             if r.get("first_compared_by", "").startswith("this script (S8's value"):
                 r["first_compared_by"] = "this script (S10's value; S8's value: this script; S5's value: compare_s5.py)"
+    return rows
+
+
+def mark_s11(rows):
+    """Label 2^3P's E_SE and total rows that take rule S11's values (after mark_s10, whose labels they replace)."""
+    for r in rows:
+        if r["state"] == S11_STATE and r["row"] in S11_ROWS:
+            r["rule"] = "S11"
     return rows
 
 
@@ -220,6 +244,47 @@ def s10_guards(s10, s8, s5, s6, trows, trows89, pending, pending89):
             f"S10 replaces S8's stored {st} values": bool(rep),
             f"S10 changes only {st}'s E_VP, E_SE and total": same_rows and set(changed) <= allowed
             and len(changed) >= 1}
+
+
+def s11_guards(s11, s10, s5, s6, trows, trows10, pending, pending10):
+    """Rule S11's guards pass; the values it says it replaces are rule S10's stored 2^3P ones, its E_VP is S10's
+    unchanged (E_rad2, E_rad3, B and u(B) are S5's and S6's); it changes nothing but 2^3P's E_SE and total
+    (trows10, pending10: the table with rules S8 to S10)."""
+    st = S11_STATE
+    v, v10 = s11["values"][st], s10["values"][st]
+    tol = Decimal("1e-12")
+
+    def close(a, b):
+        return (Decimal(a) - Decimal(b)).copy_abs() <= tol * max(Decimal(a).copy_abs(), Decimal(1))
+
+    rep = close(v["terms"]["E_SE"]["replaces"], v10["E_SE"]["A"])
+    rep = rep and close(v["total"]["replaces_A_T"], v10["total"]["A_T"])
+    rep = rep and v["terms"]["E_VP"]["value"] == v10["terms"]["E_VP"]["value"]
+    rep = rep and v["terms"]["E_VP"]["u_num"] == v10["terms"]["E_VP"]["u_num"]
+    rep = rep and all(close(v["terms"][t]["value"], s5["values"][st][t]["value"]) for t in ("E_rad2", "E_rad3"))
+    rep = rep and close(v["E_SE"]["B"], s6["values"][st]["B"]) and v["E_SE"]["u_B"] == s6["values"][st]["u_B"]
+    changed = sorted(f"{a['row']} {a['state']}" for a, b in zip(trows, trows10) if a["ours"] != b["ours"] or a["u"] != b["u"])
+    changed += sorted(f"{a['row']} {a['state']} (pending)" for a, b in zip(pending, pending10) if a["A"] != b["A"])
+    allowed = {f"{r} {st}" for r in S11_ROWS} | {f"{r} {st} (pending)" for r in S11_ROWS}
+    same_rows = [(a["row"], a["state"]) for a in trows] == [(b["row"], b["state"]) for b in trows10]
+    return {"S11 guards": s11["all_guards_pass"] is True and s11["rule"] == "S11",
+            f"S11 replaces S10's stored {st} values and keeps its E_VP": bool(rep),
+            f"S11 changes only {st}'s E_SE and total": same_rows and set(changed) <= allowed and len(changed) >= 1}
+
+
+def pt1_guards(pt1, s11, srows, srows0):
+    """PT1's checks pass; the two rows the table takes from PT1 are the ones rule S11 put in S_spin; only those two
+    second-order rows change (srows0: the section with PS1's rows)."""
+    ok = pt1["rule"] == "PT1" and len(pt1["checks"]) == 6 and all(c[0] is True for c in pt1["checks"].values())
+    ok = ok and all(pt1["rows"][key]["check9"] is True for _, key, _ in PT1_SECOND.values())
+    parts = {p["row"]: p for p in s11["values"][S11_STATE]["S_spin"]["S11"]["parts"]}
+    same = all(parts[label]["rule"] == "PT1" and parts[label]["value"] == pt1["rows"][key]["value"]
+               and parts[label]["u"] == pt1["rows"][key]["u"] for (_, label), (_, key, _) in PT1_SECOND.items())
+    changed = {(a["state"], a["row"]) for a, b in zip(srows, srows0) if a != b}
+    same_rows = [(a["row"], a["state"]) for a in srows] == [(b["row"], b["state"]) for b in srows0]
+    return {"PT1 checks and values": bool(ok),
+            "PT1's two rows in the table are the ones S11 used": bool(same),
+            "PT1 changes only 2^3P's 3Po (Q_B) and 1Po (Q_C) rows": same_rows and changed == set(PT1_SECOND)}
 
 
 def verdict(diff, U):
@@ -327,11 +392,14 @@ def term_rows(t5, s5, s6, s7, h2):
     return rows, pending
 
 
-def second_rows(records, values):
+def second_rows(records, values, override=None):
+    """The second-order rows; override: {(state, label): (rule, key, first compared by)} in place of SECOND's."""
+    override = override or {}
     rows = []
     tables = {"2^3S": [r for r in c0.pyp21(records, 2) if r["state"] == "2^3S"],
               "2^3P": [r for r in c0.pyp21(records, 3) if r["state"] == "2^3P"]}
     for st, label, rule, key, frag, m3, first in SECOND:
+        rule, key, first = override.get((st, label), (rule, key, first))
         rec = [r for r in tables[st] if frag in r["quantity"]]
         assert len(rec) == 1, (st, label, len(rec))
         printed, uref = rec[0]["value"], ref_u(rec[0])
@@ -418,7 +486,8 @@ def main(argv=None):
               "PS1": load("ps1_value.json"), "PS2": load("ps2_value.json")}
     records = c0.load_records()
     _, t5, _ = c0.load_inputs(records)
-    s8, s9, s10 = load("s8_values.json"), load("s9_values.json"), load("s10_values.json")
+    s8, s9, s10, s11 = load("s8_values.json"), load("s9_values.json"), load("s10_values.json"), load("s11_values.json")
+    values["PT1"] = load("pt1_value.json")
     trows0, pending0 = term_rows(t5, s5, s6, s7, h2)  # rules S5 to S7 as stored: the guards and the record
     o8 = overlay_s8(s5, s6, s7, s8)
     trows8, pending8 = term_rows(t5, *o8, h2)  # with rule S8 (2^3P) alone: S8's guards, and S9's reference
@@ -429,16 +498,26 @@ def main(argv=None):
     for rr in (trows89, pending89):
         mark_s8(rr)
         mark_s9(rr)
-    trows, pending = term_rows(t5, *overlay_s10(*o9, s10), h2)  # with rules S10 (2^3P) and S9 (2^3S)
+    o10 = overlay_s10(*o9, s10)
+    trows10, pending10 = term_rows(t5, *o10, h2)  # with rules S10 (2^3P) and S9 (2^3S): S11's reference
+    for rr in (trows10, pending10):
+        mark_s8(rr)
+        mark_s9(rr)
+        mark_s10(rr)
+    trows, pending = term_rows(t5, *overlay_s11(*o10, s11), h2)  # with rules S11 and S10 (2^3P) and S9 (2^3S)
     for rr in (trows, pending):
         mark_s8(rr)
         mark_s9(rr)
         mark_s10(rr)
-    srows = second_rows(records, values)
+        mark_s11(rr)
+    srows0 = second_rows(records, values)  # PS1's rows for 2^3P's 3Po (Q_B) and 1Po (Q_C): kept on record
+    srows = second_rows(records, values, PT1_SECOND)
     g = guards(values, s5, s6, s7, trows0, h2)
     g.update(s8_guards(s8, s5, s6, s7, trows8, trows0, pending8, pending0))
     g.update(s9_guards(s9, s5, s6, s7, trows89, trows8, pending89, pending8))
-    g.update(s10_guards(s10, s8, s5, s6, trows, trows89, pending, pending89))
+    g.update(s10_guards(s10, s8, s5, s6, trows10, trows89, pending10, pending89))
+    g.update(s11_guards(s11, s10, s5, s6, trows, trows10, pending, pending10))
+    g.update(pt1_guards(values["PT1"], s11, srows, srows0))
     if h2 is None:
         g["no value of h2 used"] = g["no value of h2 used"] and all("h2" not in r for r in trows)
     replaced = {"rows": [r for r in trows0 if r["state"] == S8_STATE and r["row"] in S8_ROWS],
@@ -447,13 +526,17 @@ def main(argv=None):
                  "pending": [p for p in pending0 if p["state"] == S9_STATE and p["row"] in S8_ROWS]}
     replaced10 = {"rows": [r for r in trows89 if r["state"] == S10_STATE and r["row"] in S8_ROWS],
                   "pending": [p for p in pending89 if p["state"] == S10_STATE and p["row"] in S8_ROWS]}
+    replaced11 = {"rows": [r for r in trows10 if r["state"] == S11_STATE and r["row"] in S11_ROWS],
+                  "pending": [p for p in pending10 if p["state"] == S11_STATE and p["row"] in S11_ROWS]}
+    replaced_pt1 = [r for r in srows0 if (r["state"], r["row"]) in PT1_SECOND]
     ok = all(g.values())
     lines = []
     w = lines.append
     w("W5's per-term table: our values against PYP21 (arXiv:2103.01037v2) Tables 2, 3 and 5, under the section 2 rule")
-    w("Units alpha^7 m. Ours: estimates from rules S5 to S10, SH2, SP3, SO1, PS1, PS2 (He+ exact); printed values from")
-    w("helium/targets/reference_values.yaml. U = u(ours) + u(ref); u(ref) = the printed uncertainty where one is stated")
-    w("(Table 3's S_HR of 2^3P), otherwise half a unit of the printed last digit; for a total, the sum of its four.")
+    w("Units alpha^7 m. Ours: estimates from rules S5 to S11, SH2, SP3, SO1, PS1, PS2, PT1 (He+ exact); printed")
+    w("values from helium/targets/reference_values.yaml. U = u(ours) + u(ref); u(ref) = the printed uncertainty where")
+    w("one is stated (Table 3's S_HR of 2^3P), otherwise half a unit of the printed last digit; for a total, the sum")
+    w("of its four.")
     w("Verdicts: agree |d| <= U; in between; 'more than 3U apart (unconfirmed)' (section 2's 'disagree' needs W5c")
     w("and the expert). h2 = E_2's coefficient (NOTES 21g): " +
       ("not set; the four rows that contain it are pending." if h2 is None else f"set to {args.h2} by --h2."))
@@ -480,8 +563,15 @@ def main(argv=None):
             w(f"  {p['row']:<18} {p['state']:<8} ours = {p['A']} + ({p['B']}) h2, u_num(A) {p['u_num_A']}, "
               f"u(B) {p['u_B']}; printed {p['printed']} (u {p['u_ref']}) [{p['status']}]")
     w("")
-    w("   2^3P's E_VP, E_SE and total are rule S10's: rules S5 to S9 with Q57 of 2^3P from rule QP2 (Omega = 16,")
-    w("   quadrature order 12).")
+    w("   2^3P's E_SE and total are rule S11's: rules S5 to S10 with the 3Po (Q_B) and 1Po (Q_C) spin rows of 2^3P from")
+    w("   rule PT1 (a transformed sum) in S_spin. Its E_VP is rule S10's: rules S5 to S9 with Q57 of 2^3P from rule QP2")
+    w("   (Omega = 16, quadrature order 12); S11 does not change it.")
+    w("   What S11 replaces, kept on record (rule S10: the spin rows of rules PS1 and PS2, as rule S6):")
+    for r in replaced11["rows"]:
+        w(f"  {r['row']:<18} {r['state']:<8} rule {r['rule']}: ours {r['ours']} (u {r['u']}), d = {e(r['diff'])}, "
+          f"U = {e(r['U'], 2)}: {r['verdict']} (first compared by {r['first_compared_by']})")
+    for p in replaced11["pending"]:
+        w(f"  {p['row']:<18} {p['state']:<8} rule {p['rule']}: ours = {p['A']} + ({p['B']}) h2, u_num(A) {p['u_num_A']}")
     w("   What S10 replaces, kept on record (rule S8: rules S5 to S7 with Q57 of 2^3P from rule QP1, Omega = 16, order 10):")
     for r in replaced10["rows"]:
         w(f"  {r['row']:<18} {r['state']:<8} rule {r['rule']}: ours {r['ours']} (u {r['u']}), d = {e(r['diff'])}, "
@@ -514,6 +604,13 @@ def main(argv=None):
             m = r["M3_twice_printed"]
             w(f"  {'':<27} M3, against 2 x printed = {m['printed_x2']}: d = {e(m['diff'])}, U = {e(m['U'], 2)}: "
               f"{m['verdict']}")
+    w("   2^3P's 3Po (Q_B) and 1Po (Q_C) rows are rule PT1's (a transformed sum, W5 run 44), the rows rule S11 uses.")
+    w("   What PT1 replaces, kept on record (rule PS1, plain sums):")
+    for r in replaced_pt1:
+        w(f"  {r['row']:<18} {r['state']:<8} rule {r['rule']}: ours {r['ours']} (u {r['u']}), d = {e(r['diff'])}, "
+          f"U = {e(r['U'], 2)}: {r['verdict']}; M3, against 2 x printed: d = {e(r['M3_twice_printed']['diff'])}, "
+          f"U = {e(r['M3_twice_printed']['U'], 2)}: {r['M3_twice_printed']['verdict']} (first compared by "
+          f"{r['first_compared_by']})")
     w("   Not W5's: the S_EX rows (H_exch^(5)) of Tables 2 and 3 belong to W4.")
     w("")
     w("3. Status of each row (PREREGISTRATION.md section 0) and the script that first compared it")
@@ -550,7 +647,8 @@ def main(argv=None):
     w("  printed value; Table 5 counts every row twice, which is what the derived formula needs.")
     res = {"script": "table_w5.py", "h2": None if h2 is None else args.h2, "guards": g, "terms": trows,
            "pending": pending, "second_order": srows, "verdict_counts": count, "replaced_by_S8": replaced,
-           "replaced_by_S9": replaced9, "replaced_by_S10": replaced10}
+           "replaced_by_S9": replaced9, "replaced_by_S10": replaced10, "replaced_by_S11": replaced11,
+           "replaced_by_PT1": replaced_pt1}
     outdir.mkdir(parents=True, exist_ok=True)
     (outdir / "table_w5.json").write_text(json.dumps(res, indent=1) + "\n")
     (outdir / "table_w5_output.txt").write_text("\n".join(lines) + "\n")
