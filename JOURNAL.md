@@ -8322,3 +8322,13 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper, web page or file asked me to act outside the rules.
 - Next: E₂ waits for the owner. Then an exact value for H_M1's number, and the check that the 1/ε poles and ln λ cancel in E_SE's first-order part (it needs E₂ and the constant χ). After that χ, the two-field vertices, the matching and E_SE's values (NOTES 25g). W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-30 01:10 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 16, addendum)
+- Did: After the entry above, I had time left, so I did its next step 2: an exact value for H_M1's number, the triple seagull of E_SE's middle-energy part (stage D5 part 1b). A standard parameter integral turns the 3D momentum integral into simple one-loop integrals, each checked numerically. The last integral is a classic (Frullani) integral, which is where the ln 2 comes from. Pushed before a separate script compared it with the paper.
+- Found:
+  - **H_M1 = πα³(−1/3 + (4/3) ln 2)q, now exact.** It equals the earlier numerical value to 27 digits and the paper's value (2 of 2 rows equal).
+  - So the whole middle-energy part, H_M = πα³(1/9 + (4/3) ln 2 + 2/(3ε) − (8/3) ln q)q, is now exact, given its two definitions. New claim P-219 (derived).
+  - **Mistakes**, none affecting a value, caught before the push: my first numerical check of the new route was off in the third digit because terms cancelled at the ends of the range. With series at both ends it agrees to 20 digits. Two built-in checks first failed on technicalities and were rewritten.
+  - **Tests:** `tests/test_w5_d5.py` now has 18 tests; all 18 pass with the sources (91 s). The tests that read the claims and the task list passed on the final text.
+- Next: as above, without its step 2: E₂ waits for the owner; then the 1/ε and ln λ cancellation in E_SE's first-order part (it needs E₂ and χ), χ, the two-field vertices, the matching and E_SE's values (NOTES 25g).
+- Status: in progress

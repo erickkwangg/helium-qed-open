@@ -1286,3 +1286,17 @@ New claims P-217 (H_M1) and P-218 (H_M2 and the total H_M), at `derived`. Not ch
 3. Not checked: that E_M1 and E_M2 are the whole middle-energy region (the paper checked this with a scattering amplitude), and the vertices and time orderings of the two definitions themselves.
 4. With E_L (24), E_M (here) and E_H, the cancellation of 1/ε and ln λ in E_SE's first-order part can be checked (eq:setot:1, eq:setot:2). E_H still lacks E₂ (owner) and χ (22f item 2).
 5. Then the on-shell check of the two-field vertices (22f item 3), D7 (matching and the Fourier transform), step 5 for E_SE and the total of the four terms, D10.
+
+### 25h. Stage D5, part 1b: H_M1's constant exactly (`d5_m1_exact.py`, 7 s), added after 25a–25g
+
+This settles 25g item 2. In push order: cda65e1 (the derivation, pushed before its comparison), c7576db (`compare_d5b.py`), 3f65411 (tests).
+
+- **Route.** Part 1 left J = ∫d³k [(1 + c²)ln(k₂/k₁)/(k₁² − k₂²) + 1/k²] at q = 1 (25b), with H_M1 = (4/(3π²))α³qJ.
+  - Both terms get a parameter integral: ln(k₂/k₁)/(k₁² − k₂²) = −(1/2)∫₀^∞dt/((t + k₁²)(t + k₂²)) and 1/k² = ∫₀^∞dt/(k² + t)² (antiderivative checked by differentiation). So J = ∫₀^∞dt Φ(t).
+  - At fixed t the k integral converges absolutely. With c² = (1 − k₁² − k₂²)²/(4k₁²k₂²) and partial fractions, Φ(t) is a sum of 3D one-loop integrals: bubbles 2π² atan(1/(m₁ + m₂)) with masses 0 or √t (checked by numerical Feynman-parameter integration), tadpoles −2π²m (dimensional regularization) and π²/√t. Φ(t) equals a direct numerical integral at t = 1 and 1/10 to 10⁻¹⁵.
+  - The exchange of the t and k integrals holds after the angular average. It is also checked by the result: the exact J equals part 1's two quadratures, done in the original order, to 2.6 × 10⁻²⁷.
+  - With t = s², the 1/s terms are a Frullani integral, 2π²∫₀^∞(atan(1/s) − atan(1/(2s)))/s ds = π³ ln 2 (checked numerically). This is where ln 2 comes from. The rest has an elementary antiderivative (SymPy, checked by differentiation), with value −π³/4.
+- **Result: J = π³(4 ln 2 − 1)/4, so H_M1 = πα³(−1/3 + (4/3) ln 2)q exactly.** It equals part 1's PSLQ identification. H_M's finite constant 1/9 + (4/3) ln 2 is now exact too.
+- **Compared after the push** (`compare_d5b_output.txt`): both rows equal the paper's (H_M1, line 1132; H_M's constant, line 1204). Both cited fragments are on their lines.
+- **A mistake on the way**, caught before the push: my first numerical integration of Φ gave J = 13.748 instead of 13.740. The cause was cancellation in the integrand at small and large s, not the formula. With series at both ends, the route agrees to 3 × 10⁻²⁰. Two built-in checks first failed on technicalities (a SymPy form of a definite integral, an endpoint singularity in a quadrature); both rewritten.
+- Claim P-219 (derived). Tests: `tests/test_w5_d5.py` now has 18 tests (two slow); all 18 pass with the sources (91 s in full; the fast part 9 s).

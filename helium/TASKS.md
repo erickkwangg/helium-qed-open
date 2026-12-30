@@ -1480,6 +1480,7 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - **Next** (NOTES 25g): E₂ waits for the owner; an exact value of H_M1's constant; the 1/ε and ln λ cancellation in E_SE's first-order part (needs E₂ and χ); χ, the two-field vertices, D7, step 5 for E_SE, D10.
   - Tests: `tests/test_w5_d5.py`, 15 tests (two slow); all 15 pass with the sources (84 s in full; the fast part 3 s). The fast set, in four parallel parts (00:33 to 00:46 UTC, before the new tests existed): 2,595 passed, 6 skipped, none failed.
   - Spend before this run: W5's runs 1 to 15, $164.37 (`runs/log.jsonl`); W5's cap is $3,000.
+  - **D5 part 1b, added after the rest of this note** (`d5_m1_exact.py`, pushed in cda65e1 before `compare_d5b.py`, c7576db; NOTES 25h). H_M1's constant is now exact, not only a PSLQ identification. A parameter integral turns the k integral into 3D one-loop bubbles and tadpoles, checked numerically at fixed t. The remaining t integral is a Frullani integral plus an elementary one. **J = π³(4 ln 2 − 1)/4, so H_M1 = πα³(−1/3 + (4/3) ln 2)q exactly**; it equals part 1's quadratures to 2.6 × 10⁻²⁷. Compared after the push: 2 of 2 rows equal (lines 1132, 1204). So NOTES 25g item 2 is done. Claim P-219 (derived). Tests: `tests/test_w5_d5.py` now 18 tests; all pass with the sources (91 s).
 
 ### W5c — Blind check of W5 `checker`
 - Status: todo
