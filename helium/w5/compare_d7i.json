@@ -1,0 +1,66 @@
+{
+ "compared_with": "JCP05 arXiv:physics/0603123v1 nrqed4.tex eq. (resnS), lines 1191-1206 (PYP21r's 'eq. (3.43)'), without the Bethe-logarithm part, Z = 1 in the logarithm",
+ "transcription": "single reading in this script (not yet re-transcribed blind)",
+ "chi0_ours": "1/6",
+ "rows": [
+  {
+   "n": 2,
+   "part": "without the logarithm",
+   "ours": "30923/7200 - 163*log(2)/30",
+   "JCP05": "30923/7200 - 163*log(2)/30",
+   "equal": true
+  },
+  {
+   "n": 2,
+   "part": "coefficient of ln(alpha^-2/2)",
+   "ours": "197/60 - 4*log(2)",
+   "JCP05": "197/60 - 4*log(2)",
+   "equal": true
+  },
+  {
+   "n": 3,
+   "part": "without the logarithm",
+   "ours": "157367/24300 - 163*log(3)/30",
+   "JCP05": "157367/24300 - 163*log(3)/30",
+   "equal": true
+  },
+  {
+   "n": 3,
+   "part": "coefficient of ln(alpha^-2/2)",
+   "ours": "1966/405 - 4*log(3)",
+   "JCP05": "1966/405 - 4*log(3)",
+   "equal": true
+  },
+  {
+   "n": 4,
+   "part": "without the logarithm",
+   "ours": "15341/1920 - 163*log(2)/15",
+   "JCP05": "15341/1920 - 163*log(2)/15",
+   "equal": true
+  },
+  {
+   "n": 4,
+   "part": "coefficient of ln(alpha^-2/2)",
+   "ours": "95/16 - 8*log(2)",
+   "JCP05": "95/16 - 8*log(2)",
+   "equal": true
+  },
+  {
+   "n": 5,
+   "part": "without the logarithm",
+   "ours": "137413/15000 - 163*log(5)/30",
+   "JCP05": "137413/15000 - 163*log(5)/30",
+   "equal": true
+  },
+  {
+   "n": 5,
+   "part": "coefficient of ln(alpha^-2/2)",
+   "ours": "847/125 - 4*log(5)",
+   "JCP05": "847/125 - 4*log(5)",
+   "equal": true
+  }
+ ],
+ "rows_equal": 8,
+ "rows_total": 8,
+ "lnlambda_is_minus_2_L": true
+}

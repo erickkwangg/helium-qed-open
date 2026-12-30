@@ -1,0 +1,21 @@
+W5: stage D7 part 4's normalized nS difference, with our chi0, against JCP05 eq. (resnS) (PYP21r's 'eq. (3.43)')
+
+[sources] 16 of 16 cited fragments found on their lines
+[sources] jcp05/nrqed4.tex SHA-256 9004ca20a063235513619f2c54461922b94936b0c6b7d5ff9d3f66b5fd5adef0; equals task C8's recorded hash: True
+
+Ours: d7_hydrogen_diff.json (stage D7 part 4) with chi0 = 1/6 from d7_matching.json (stage D7 part 5), lambda -> 1; the logarithm ln(alpha^-2/2) = L/2.
+JCP05: without L(nS) - L(1S), Z = 1 in the logarithm (PYP21r lines 1889-1894); gamma + Psi(n) = H_(n-1).
+
+| n | part | ours | JCP05 | equal |
+|---|---|---|---|---|
+| 2 | without the logarithm | 30923/7200 - 163*log(2)/30 | 30923/7200 - 163*log(2)/30 | yes |
+| 2 | coefficient of ln(alpha^-2/2) | 197/60 - 4*log(2) | 197/60 - 4*log(2) | yes |
+| 3 | without the logarithm | 157367/24300 - 163*log(3)/30 | 157367/24300 - 163*log(3)/30 | yes |
+| 3 | coefficient of ln(alpha^-2/2) | 1966/405 - 4*log(3) | 1966/405 - 4*log(3) | yes |
+| 4 | without the logarithm | 15341/1920 - 163*log(2)/15 | 15341/1920 - 163*log(2)/15 | yes |
+| 4 | coefficient of ln(alpha^-2/2) | 95/16 - 8*log(2) | 95/16 - 8*log(2) | yes |
+| 5 | without the logarithm | 137413/15000 - 163*log(5)/30 | 137413/15000 - 163*log(5)/30 | yes |
+| 5 | coefficient of ln(alpha^-2/2) | 847/125 - 4*log(5) | 847/125 - 4*log(5) | yes |
+
+ours: the ln(lambda) coefficient is -2 x the L coefficient at every n (so lambda enters only through L - 2 ln(lambda) = -2 ln(Lambda) - 2 ln 2): True
+8 of 8 rows equal
