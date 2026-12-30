@@ -1,0 +1,10 @@
+W5 stage D9 part 4b (d9_ident.json, pushed in 08f25b3) against PYP21's identity (ident), lines 262-266
+Our derivation's own checks: all pass = True; solved form Q64 = A/2 + 2*pi*D/3
+
+term                           ours       printed    line  verdict
+p delta^3(r) p                 2*pi/3     2*pi/3     264   equal
+(r1/r1^3 - r2/r2^3).r/r^3      Z/4        Z/4        265   equal
+1/r^4                          -1/2       -1/2       266   equal
+
+Rows: 3; equal: 3
+Cited fragments on their lines: 5 of 5

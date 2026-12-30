@@ -1,0 +1,28 @@
+{
+ "rows": [
+  {
+   "term": "p delta^3(r) p",
+   "ours": "2*pi/3",
+   "printed": "2*pi/3",
+   "line": 264,
+   "verdict": "equal"
+  },
+  {
+   "term": "(r1/r1^3 - r2/r2^3).r/r^3",
+   "ours": "Z/4",
+   "printed": "Z/4",
+   "line": 265,
+   "verdict": "equal"
+  },
+  {
+   "term": "1/r^4",
+   "ours": "-1/2",
+   "printed": "-1/2",
+   "line": 266,
+   "verdict": "equal"
+  }
+ ],
+ "equal": 3,
+ "n_rows": 3,
+ "source_check_missing": []
+}
