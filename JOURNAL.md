@@ -8943,3 +8943,34 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without that decision: the photon's two extra modes in E_M, set beside 2/9 (NOTES 42g). It is a method check and changes no verdict. The owner may prefer to pause W5 until the decision.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-30 13:44 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 34)
+- Did:
+  - CI's last run on main was cancelled (at e692c2a), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Took the next step run 33 named: the photon's two extra modes in the "middle-energy" part E_M, in the second scheme.
+  - Background: as a check, the second scheme gives the photon a tiny mass μ. A photon with mass has two extra modes (longitudinal and scalar) besides its two ordinary ones. Run 33 found the extra modes must give exactly −2/9 (or +2/9 in the other bookkeeping) for the πq block, the one that holds E₂, to agree between the schemes.
+  - Used charge conservation. It ties the extra modes to the same matrix element as the ordinary modes. I checked in code that it still holds when the electron also moves in the field of the photon exchanged with the other electron.
+  - Then a short second script, from stored values only, on a question my first notes left open. Each script was pushed before its output.
+- Found:
+  - **The extra modes always give 1/6 of the ordinary modes' logarithm coefficient.** This reproduces the earlier one-electron value (1/18) and run 28's (1/9).
+  - **Applied to E_M, they give exactly the −2/9 run 33 required**, and +2/9 in the other bookkeeping. So the πq block agrees in both schemes.
+  - With that, all 11 blocks the second scheme can treat are done. Nine are real tests, and all agree. Of the other two, one defines a constant (χ at photon mass) and one agrees automatically.
+  - One step is a reading, not built in code. When the photon mass is much smaller than the electrons' momentum, I take the result to come from the simpler theory in which the exchanged photon acts instantly. The scalings that support this are checked.
+  - **The second script:** the term that the derivation D5 dropped (run 33) is, by its coefficient, the overlap with a known low-energy piece: H_L2's correction from the magnetic interaction between the electrons. Two separate derivations give the same −4/3 for it: D5 and the low-energy stage D4.
+  - **That corrects run 33.** Run 33 first read the term this way. It then dropped the reading because it had the term's origin among the time orderings wrong. The origin does not decide which piece a term belongs to. I corrected run 33's notes, its task bullet and claim P-247. Run 33's journal entry is frozen; this entry records the correction.
+  - No value changed. The per-term table's counts are unchanged: 13 agree, 2 in between, 8 more than 3U apart (each with an earlier explanation), 4 waiting for E₂.
+  - New claim P-248 (derived). Internal: no printed value used. Not blind: I knew both targets. Not checked by the blind checker W5c or an expert.
+  - **Mistakes**, none affecting a value: one negative control in my first draft could not have failed. It tested an identity that holds for any Hamiltonian. I replaced it before the push.
+  - **Tests:**
+    - The fast set, in three parallel parts on the run's starting commit (13:06 to 13:18 UTC, in a separate copy of the repository): 2,736 passed, 34 skipped, none failed. I did not download the arXiv sources, so the tests of cited source lines skipped.
+    - Again on the run's final code (8da29ac, 13:32 to 13:44 UTC, in a fresh copy): 2,741 passed, 34 skipped, none failed. The 5 extra are the new file's.
+    - The new file `tests/test_w5_d10_em_ls.py` in full: 5 passed (4 s). With `tests/test_w5_d10_em.py`: 11 passed.
+    - The tests that read the claims, the task list and the journal passed on the final text.
+  - **Spend** before this run: W5's runs 1 to 33, $330.36. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 33: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Without that decision, the second scheme's checks are done except χ at photon mass from its own amplitude (several runs; a method check that changes no verdict). The owner may prefer to pause W5 until the decision.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

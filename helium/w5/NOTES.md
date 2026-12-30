@@ -2851,7 +2851,7 @@ Why this step: 42g item 1 waits for the owner; item 2 is step 5b part 2b, the on
 - **R2's πq block now equals D7's**, with E_M derived in R2 with all four modes of the massive photon (steps 5a and 5b). In d dimensions this block's constant sits partly in O(ε) factors next to poles (H_L2's 2/3, E_L3's −1/15) and in E_M's d-dimensional constant. In R2 it comes from E_M's cutoff integrals and the massive photon's modes. A slip in either scheme's bookkeeping would have left δ ≠ 0.
 - With steps 1 to 5, **all 11 blocks of the pole map (35g) are done in R2.** Nine of them are tests (the four dEV rows share one coefficient, 37h). Z²/r₁⁴ fixes χ at photon mass, so it is a definition, and N₁·F agrees automatically (41b).
 - Still untested by R2: χ at photon mass from its own amplitude, which would test word A's gap (37b). h₂ (E₂) is the same in both schemes, so it drops out of every R2 comparison.
-- A reading, not checked in code: the six orderings' soft region vanishes. That fits the eigenstate identity M^{ii} = (1/2)⟨[v₂ⁱ, [H, v₂ⁱ]]⟩, whose right side is a local operator.
+- A reading, not checked in code: that the six orderings' soft region is zero (item 4a) fits the eigenstate identity M^{ii} = (1/2)⟨[v₂ⁱ, [H, v₂ⁱ]]⟩, whose right side is a local operator.
 - No value changes, and no verdict of the per-term table changes. The four rows that wait for E₂ still wait.
 - Not blind: I knew both targets (42c, 42h). While planning, I worked out in my reasoning that the 1/6 rule would give them. The script, pushed before its output, is the record.
 
@@ -2864,7 +2864,7 @@ Why this step: 42g item 1 waits for the owner; item 2 is step 5b part 2b, the on
 
 ### 43e. Mistakes and corrections in run 34
 
-None changed a value or reached a pushed file. Before the push I replaced one negative control that could not have failed. It added a one-sided −eA·p₂ term, but D1 = i[H, k·r₂] holds for any H, so that control would have passed as an identity. The control in the pushed rule is the current without the exchange field.
+None changed a value or reached a pushed file. Before the push I replaced one negative control that could not have shown anything. It compared D1 with k·(p₂ − eA) for an H with a one-sided −eA·p₂ term. Since D1 = i[H, k·r₂] for any H, the two agree there too. The control in the pushed rule is the current without the exchange field.
 
 ### 43f. Status of the claims
 
