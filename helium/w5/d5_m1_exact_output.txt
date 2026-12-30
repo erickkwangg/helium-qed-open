@@ -1,0 +1,18 @@
+W5 stage D5 part 1b: H_M1's constant exactly (d5_m1_exact.py)
+  Phi(t) = pi**2*(4*t**(7/2)*(-4*atan(1/(2*sqrt(t))) + atan(1/sqrt(t))) + 8*t**(5/2)*(-atan(1/(2*sqrt(t))) + atan(1/sqrt(t))) + t**(3/2)*(-2*atan(1/(2*sqrt(t))) + 4*atan(1/sqrt(t)) - pi) + 4*t**3)/(8*t**(7/2))
+  Phi(1): closed 1.69009588802314083, direct 1.69009588802314083
+  Phi(1/10): closed 15.4068594478777657, direct 15.4068594478777657
+  2s Phi(s^2) = -4*pi**2*s*atan(1/(2*s)) + pi**2*s*atan(1/s) + pi**2 - 2*pi**2*atan(1/(2*s))/s + 2*pi**2*atan(1/s)/s - pi**2*atan(1/(2*s))/(2*s**3) + pi**2*atan(1/s)/s**3 - pi**3/(4*s**3)
+  J = pi**3*(-1 + log(16))/4 = 13.7403440905364460548962257974
+  |J - part 1's quadratures| = 2.58e-27, 2.58e-27
+  h1 = 4 J/(3 pi^3) = -1/3 + 4*log(2)/3, so H_M1 = pi alpha^3 (-1/3 + 4*log(2)/3) q (exact)
+  1_t_representation: True
+  2_tadpole_dimreg_is_-2pi^2m: True
+  2_bubble_numeric: True
+  2_Phi_direct_t=1: True
+  2_Phi_direct_t=1/10: True
+  3_frullani_numeric: True
+  3_antiderivative_by_differentiation: True
+  4_equals_part1_quadratures_1e-25: True
+  4_equals_part1_PSLQ_identification: True
+all checks pass: True   (7 s)
