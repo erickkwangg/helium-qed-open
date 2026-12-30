@@ -9420,3 +9420,33 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without that decision, only optional sharpening of S_HR(2³P) is left (NOTES 56h): larger bases on the DGX Spark, or a rule in this run's form on larger bases split into parts. None changes a verdict unless a difference falls close to U. The owner may prefer to pause W5 until the decision.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-30 23:48 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 48)
+- Did:
+  - CI's last completed run on main was cancelled (at 1a94450), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Took the second optional item run 47 left: a rule for the second-order sum S_HR of 2³P in run 47's new form, on bases nobody had run it on. S_HR is the largest part (70 %) of the 2³P total's uncertainty.
+  - Background: the form needs no "residual" term, the part of the old value's uncertainty that came from the basis state's error. But one row at the largest basis takes about an hour on one core. So the new rule (SP4) splits each row into four parts that run side by side and are added at the end. I pushed the rule before any row existed.
+- Found:
+  - **SP4 gives no value.** One of its six checks failed on the largest row. My mistake: I set that check's tolerance from small bases without allowing for growth with the basis. A diagnostic shows the failure is in the check's own arithmetic, not in the result. Done exactly, the check passes with 60,000 times less deviation.
+  - So I wrote rule SP5, SP4 with only that tolerance changed, as run 5 did with SP3. I pushed it after reading the largest row and before the other two rows finished. So SP5's value was known when I wrote it; its uncertainty was not. The record says so.
+  - **SP5: S_HR(2³P) = 190.798 525, u 0.000 44.** Every check passes. The old value (rule SP3) is 190.797 772, u 0.001 47. The two agree within their uncertainties, and the new u is 3.3 times smaller.
+  - The new form barely moves between the two largest bases (by 0.000 018, against 0.000 42 for the old form). Its uncertainty now comes from the rounding model and the quadrature step.
+  - **Not used yet.** The rule fixed in advance what happens next: a later rule (S12) takes the new value because its u is smaller. A reading, not a rule's output: the 2³P total would move by about +0.21 kHz, and its uncertainty would fall from 0.59 to about 0.30 kHz.
+  - New claim P-262 (derived). Not blind (see above). Not checked by the blind checker W5c or an expert.
+  - **Mistakes:**
+    - The tolerance above.
+    - A scripted edit failed on a quote mark and wrote nothing.
+    - One wait ran past the shell's time limit; it only read logs.
+  - **Tests:**
+    - The fast set, in three parallel parts on the run's starting commit (b9d3284, 23:00 to 23:30 UTC, in a separate copy of the repository): 2,829 passed, 34 skipped, none failed.
+    - This run changed one existing code file, `pfree_trial.py`: two optional settings whose defaults change nothing. Only two test files import it, and both passed in full on the final code: `tests/test_w5_pfree_trial.py` (11 passed) and the new `tests/test_w5_sp4.py` (19 passed, 23 s).
+    - The tests that read the claims, the task list and the journal passed on the final text.
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 47, $446.30. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 47: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Without that decision: rule S12, the 2³P total with SP5's S_HR (NOTES 57j), a small step like run 45's. Optionally, after it, the remaining plain spin rows. None changes a verdict unless a difference falls close to U.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

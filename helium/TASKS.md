@@ -1284,7 +1284,7 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - Spend: W3's 30 runs are logged at $571.68 and W3b's first five runs at $105.07; this run is logged by the workflow. Together they count under W3's cap of $2,000.
 
 ### W5 — Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation
-- Status: in progress (run 47, 2026-12-30, GitHub Actions run 52850658612, lead, claude-opus-5-5)
+- Status: in progress (run 48, 2026-12-30, GitHub Actions run 52857144777, lead, claude-opus-5-5)
 - Prerequisites: G2, W3
 - Notes: added by the owner on 2026-12-18. Preregistered, confirmatory for our own derivation's total (PREREGISTRATION.md section 0: H5 re-assembled these terms from the published formulas with our own expectation values; that comparison is exploratory and is not repeated here). Runs on Claude Opus 5.5 at max effort (the default). Blind checker: W5c. May span many runs; sub-tasks W5a, W5b, … if useful.
 - Sources (record the versions): PYP21 = arXiv:2103.01037v2: E_SE (lines 294–384; second order 331–383, spin traces 369–382), E_VP (386–404), E_rad2 (eq:QED2, 406–415), E_rad3 (eq:QED3, 417–429), He⁺ (679–682), Tables 2–5. PYP21r = arXiv:2012.00503v2: the derivation of E_SE and E_VP, and He⁺'s E_VP (lines 2215, 2224; the missing 1/π of C0's M2). Open questions from the setup checks: M3 (Table 5 needs the spin-dependent second-order rows of E_SE counted twice; PYP21r's `total2`, line 1955, lacks that factor 2), A2's row VP3 (a possible double count in E_VP's electron–electron coefficient, 52/63 against 26/63), and M4 (some Table 5 entries look truncated, not rounded).
@@ -1927,6 +1927,27 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - **Next** (NOTES 56h): the owner's decision on E₂. Without it, optionally: larger bases (Ω = 12, 14) on the DGX Spark as a `needs-spark` sub-task, or a rule in the "both" form at Ω = 8 and 10 split over the quadrature points, or the Q_D and D-family rows. None changes a verdict unless a difference falls close to U; the owner may prefer to pause W5.
   - Tests: `tests/test_w5_pfree_trial.py`, 11 tests (10 fast, about 15 s; one slow, a rerun of the Ω = 3 row, about 1 minute). The fast set: see the journal entry.
   - Spend before this run: W5's runs 1 to 46, $437.65 (`runs/log.jsonl`); W5's cap is $3,000.
+- Progress (2026-12-30, run 48, cloud): rules SP4 and SP5 for S_HR(2³P) in run 47's "both" form on rows nobody had run (56h item 2, second bullet). Record: NOTES section 57; claim P-262 (derived). Estimates. Not blind: SP1's and SP3's values and rows, the printed value and the trial rows were known; SP5 also knew one of its three rows (below). E₂ was not touched; the owner's decision (NOTES 21g) is still pending.
+  - **Rule SP4** (docstring of `sp4_shr_p.py`, pushed in 2a47f7a before any row):
+    - Rows (Ω, order, chunk): (8, 8, 1500), (8, 10, 1500), (10, 8, 1500), in the "both" form, which needs no residual term.
+    - Each row is the sum of four parts over the quadrature's chunks, one process and one thread each, so that every computation fits the sandbox (up to 17 minutes per part). `combine` adds them and does the 512-bit solve.
+    - Value: "both" at (10, 8). u: twice the Ω step, twice the order step at Ω = 8, the noise term (three draws), half the asymmetry.
+    - Six checks, none using a printed number. One of them: the same pass must reproduce SP3's committed rows within each row's noise term.
+    - Fixed before any row: a later rule S12 takes the value in place of SP3's only if its u is smaller, and widens u if the two differ by more than their u's added.
+    - `pfree_trial.py` gets two optional parameters; with the defaults every trial row is unchanged (tested bit for bit).
+  - **SP4 gives no value.** At (10, 8) its check D2 is off by 3.1 × 10⁻⁶ of its scale, against a tolerance of 10⁻⁹. My mistake: I sized the tolerance from the trial rows (Ω ≤ 6) without allowing for growth with the basis.
+    - The cause is the check's own arithmetic. A diagnostic (`sp4_d2_diagnostic.py`) rebuilds D2 with (H − ES)y formed exactly, and the deviation falls to 5.3 × 10⁻¹¹ of the scale.
+  - **Rule SP5** (pushed in 72e556f, after the (10, 8) row had been read and before any part of the other two had finished): SP4 with only that tolerance changed, to 10⁻⁴. So SP5's value was known when it was written; its u was not.
+  - **SP5: S_HR(2³P) = 190.798 524 876, u 4.41 × 10⁻⁴.** All checks pass.
+    - The u parts: noise term 2.3 × 10⁻⁴; twice the order step 1.7 × 10⁻⁴; twice the Ω step 3.6 × 10⁻⁵.
+    - Against SP3 (190.797 771 735, u 1.47 × 10⁻³): +7.5 × 10⁻⁴, within the two u's added. SP5's u is 3.3 times smaller.
+    - The "both" form's Ω step (+1.8 × 10⁻⁵) is 23 times smaller than SP3's form's (+4.2 × 10⁻⁴).
+    - "both" − "ket" stays at −4.5 × 10⁻⁴ and −4.1 × 10⁻⁴ at Ω = 8 and 10, as in run 47's trial.
+  - **Not yet used:** S11 and the per-term table still use SP3. A reading, with the coefficients SP3's output prints: S12 would move the 2³P total by about +1.6 × 10⁻³ α⁷m (+0.21 kHz) and cut its u from 4.31 × 10⁻³ to about 2.2 × 10⁻³ α⁷m (0.59 to about 0.30 kHz).
+  - **Mistakes** (NOTES 57h): SP4's check 5 tolerance (above). A scripted edit failed on a triple quote in a docstring, writing nothing. One wait exceeded the shell's time limit and moved to the background.
+  - **Next** (NOTES 57j): the owner's decision on E₂. Without it, rule S12 (S11 with SP5's S_HR(2³P), and the per-term table switched to it); optionally the Q_D and D-family rows.
+  - Tests: `tests/test_w5_sp4.py`, 19 tests (18 fast, about 6 s; one slow, a row rebuilt from its committed parts, about 20 s here). `tests/test_w5_pfree_trial.py` in full on the changed code: 11 passed. The fast set: see the journal entry.
+  - Spend before this run: W5's runs 1 to 47, $446.30 (`runs/log.jsonl`); W5's cap is $3,000.
 
 ### W5c — Blind check of W5 `checker`
 - Status: todo

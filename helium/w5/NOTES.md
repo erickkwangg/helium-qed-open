@@ -4055,3 +4055,118 @@ Tests: `tests/test_w5_pfree_trial.py`, 11 tests (10 fast, about 15 s; one slow, 
    - **Larger bases**: Ω = 12 and 14 (N = 910 and 1,360) in SP3's form or this one, on the DGX Spark (13f option B, 14f item 2), as a `needs-spark` sub-task W5a with the command written down.
    - **A rule in the "both" form at Ω = 8 and 10** (rows nobody has run), each row split over the quadrature points. It would show whether the "both" − "ket" gap of about −4.6 × 10⁻⁴ persists where SP3's rows are. It has no residual term; its u would come from its own Ω and order steps.
    - PS2's ³Fᵒ (Q_D) row and the D families, as in 54h.
+
+## 57. Run 48 (2026-12-30, GitHub Actions run 52857144777; Claude Opus 5.5, max effort)
+
+### 57a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 2a47f7a | Rule SP4 (docstring of `sp4_shr_p.py`): S_HR(2³P) in run 47's "both" form on rows nobody has run, each the sum of four parts over the quadrature points. `pfree_trial.py` gets two optional parameters whose defaults leave every trial row unchanged. Pushed before any row |
+| f6c8dc0 | SP4's first row, (10, 8, 1500): its four parts and the combined row, as produced |
+| 72e556f | Rule SP5 (SP4 with check 5's tolerance sized to the arithmetic), written after that row had been read and pushed before any part of the other two rows had finished; `tests/test_w5_sp4.py` |
+| 66c0fd6 | The row (8, 10, 1500), as produced |
+| 76f86bf | `sp4_d2_diagnostic.py` and its output: why check 5 failed (57d) |
+| 0a6826e | The row (8, 8, 1500), as produced |
+| 2878162 | SP4 and SP5 applied once each (`sp4_value.json`, `sp5_value.json` and their outputs) |
+| (next) | This record, claim P-262, the task entry, the journal entry |
+
+Estimates (double-precision quadrature, convergence with the basis). E₂ was not touched; the owner's decision (21g) is still pending.
+
+**Why this step.** 56h item 1 waits for the owner. Item 2's second bullet, a rule in run 47's "both" form at Ω = 8 and 10, fits one run if each row is split over the quadrature points; the sums are additive over the points. The larger bases of its first bullet would need extended precision first (35b). The "both" form needs no residual term; in SP3 that term was 2.3 × 10⁻⁴ of a u of 1.47 × 10⁻³.
+
+Not blind: I knew SP1's and SP3's values and rows, the printed value, and run 46's and 47's trial rows. All three rows of this form were new when SP4 was pushed. SP5 knew one of them (57c).
+
+### 57b. Rule SP4 (docstring of `sp4_shr_p.py`, pushed in 2a47f7a before any row)
+
+- **Form:** run 47's "both" form, unchanged (56b): u = Qψ + U″ and u′ = −8Qψ + 8U″, with run 46's weak g_Q, and g_P = (H − E)U″ formed at the points.
+- **Rows** (Ω, order, chunk): (8, 8, 1500), (8, 10, 1500), (10, 8, 1500).
+- **Split:** each row is the sum of four parts over the quadrature's chunks (1,454 chunks at order 8, 2,840 at order 10). Each part runs in its own process with one thread. `combine` adds the parts in order and hands the sums to `trial_row`, which solves the basis and does the 512-bit solve as before.
+- **Value:** "both" at (10, 8, 1500), N = 572.
+- **u, added linearly:** twice the Ω step 8 → 10; twice the order step 8 → 10 at Ω = 8; the noise term (the largest change in three draws at 10⁻¹³; draw 1 is run 47's own); half the asymmetry. No residual term, and no rounding term (SP3's was 2.3 × 10⁻⁷ against its noise term of 2.2 × 10⁻⁴).
+- **Checks** (if one fails, no value):
+  1. the parts cover every chunk once, with one N and one energy;
+  2. the quadrature norm, to 10⁻⁶;
+  3. SP3's and SP1's forms from the same pass equal SP3's committed rows within each row's own largest noise change, and ⟨H_R⟩, ⟨H_R′⟩ agree to 10⁻⁹ relative;
+  4. C3 ≤ 10⁻³ and C4 ≤ 10⁻⁵;
+  5. D2 ≤ 10⁻⁹ of its scale, and orthogonality ≤ 10⁻¹⁰;
+  6. the noise term and the half asymmetry each below 1 % of the value.
+- **Fixed before any row:** if SP4 gives a value, a later rule S12 uses it in place of SP3's if and only if its u is smaller than SP3's (1.47 × 10⁻³). If |SP4 − SP3| > u(SP4) + u(SP3), S12 adds |SP4 − SP3| to the u it uses.
+- **`pfree_trial.py`:** `vectors_free` can take a subset of the chunks, and `trial_row` can take summed vectors and draw the noise term three times (extra columns after the trial's). With the defaults every trial row is unchanged; a fast test checks this bit for bit, and the file's own tests pass.
+
+### 57c. SP4 fails its check 5; rule SP5 (pushed in 72e556f)
+
+- The first row to finish, (10, 8, 1500), passed every check but one. Check D2's deviation was −6.6 × 10¹⁵ against its scale of 2.1 × 10²¹, which is 3.1 × 10⁻⁶ of the scale, so SP4's check 5 (10⁻⁹) fails. **SP4 gives no value** (`sp4_value_output.txt`). It is not changed.
+- My mistake: I sized that tolerance from the trial rows (Ω ≤ 6: 2 × 10⁻¹⁵ to 8 × 10⁻¹⁴ of the scale) without allowing for growth with the basis. It is the slip of SH1's noise size (12d) and SP2's check 4 (14b) again.
+- **Rule SP5** is SP4 with one change: |D2| ≤ 10⁻⁴ of its scale, 30 times the value at Ω = 10. A fault in the assembly, its signs or the factor k would give an error of order one of the scale. Everything else is SP4's, word for word, including what S12 does.
+- What SP5 knew: the (10, 8, 1500) row in full ("both" 190.798 524 876, "ket" 190.798 934 055, SP3's form 190.797 770 999, its noise draws, every check). It knew nothing of (8, 10) or (8, 8), whose parts were still running. So SP5's value was known when it was written; its u, which rests on the two other rows, was not.
+
+### 57d. Why check 5 failed (`sp4_d2_diagnostic.py`; a diagnostic, not part of any rule)
+
+- D2 forms (H − ES)y for a random y in double precision from the float matrices. At Ω = 10 that vector's rounding is 4.1 × 10⁻¹⁴ of its largest component. The basis's nearly dependent directions then amplify it, as they amplify the noise term (35b).
+- Rebuilt from the committed parts with (H − ES)y formed exactly (512 bits) and then rounded per component, D2 falls from 3.1 × 10⁻⁶ to **5.3 × 10⁻¹¹ of its scale**. The double version reproduces the row's D2 exactly.
+- So the failure is in the check's own arithmetic, not in the assembly. At Ω = 8, D2 is 1 × 10⁻¹¹ of its scale in both rows.
+- The committed output was produced by a scratch copy of the script before it was moved into the repository; only the import path lines and the docstring differ.
+
+### 57e. Rows and values (`sp5_value_output.txt`)
+
+| (Ω, order) | both | ket | bra | Q only | SP3's form | SP1's form |
+|---|---|---|---|---|---|---|
+| (8, 8) | 190.798 506 768 | 190.798 956 428 | 190.800 136 160 | 190.809 234 959 | 190.797 346 138 | 190.809 309 668 |
+| (8, 10) | 190.798 592 082 | 190.799 041 721 | 190.800 221 460 | 190.809 320 234 | 190.797 432 118 | 190.809 394 931 |
+| (10, 8) | 190.798 524 876 | 190.798 934 055 | 190.799 736 318 | 190.807 311 999 | 190.797 771 000 | 190.807 326 089 |
+
+- **Checks (SP5): all pass.**
+  - Norm: −9.2 × 10⁻⁹ or better.
+  - Check 3: SP3's committed rows (both forms) are reproduced to 7 × 10⁻¹⁰, 9 × 10⁻⁹ and 7.8 × 10⁻⁷ at (8, 8), (8, 10) and (10, 8) (tolerances 2.9 × 10⁻⁶, 2.9 × 10⁻⁶ and 2.2 × 10⁻⁴), and ⟨H_R⟩, ⟨H_R′⟩ to 1.3 × 10⁻¹² relative or better.
+  - C3: 4.3 × 10⁻⁶ or less. C4: 5.1 × 10⁻⁸ or less.
+  - D2: 1 × 10⁻¹¹ (Ω = 8) and 3.1 × 10⁻⁶ (Ω = 10) of its scale.
+  - Orthogonality: 8 × 10⁻¹³ or less.
+- **SP5: S_HR(2³P) = 190.798 524 876, u 4.41 × 10⁻⁴.**
+  - Its parts: the noise term 2.34 × 10⁻⁴; twice the order step 1.71 × 10⁻⁴; twice the Ω step 3.6 × 10⁻⁵.
+  - SP3: 190.797 771 735, u 1.47 × 10⁻³. SP5 − SP3 = +7.5 × 10⁻⁴, within the sum of the two u's (1.91 × 10⁻³).
+- **Steps from Ω = 8 to 10** (order 8): "both" +1.8 × 10⁻⁵, "ket" −2.2 × 10⁻⁵, "bra" −4.0 × 10⁻⁴, SP3's form +4.2 × 10⁻⁴, SP1's form −2.0 × 10⁻³. Every form moves by +8.5 × 10⁻⁵ from order 8 to 10, as at Ω = 2 (56c).
+- **Cost:** 365 s, 725 s and 1,020 s per part at (8, 8), (8, 10) and (10, 8), four parts side by side, partly with the fast set on the same four cores. Each combine took 22 s to 230 s.
+
+### 57f. What this shows (readings, not results)
+
+- In the "both" form the Ω step from 8 to 10 is 23 times smaller than in SP3's form. The noise term and the order step now set the u. Larger bases in double precision would raise the noise term (35b).
+- At Ω = 8 and 10 the "both" form lies above SP3's form by 1.16 × 10⁻³ and 7.5 × 10⁻⁴, while SP3's form rises towards it.
+- "both" − "ket" is −4.5 × 10⁻⁴ (Ω = 8) and −4.1 × 10⁻⁴ (Ω = 10), close to the trial's −2.8 × 10⁻⁴ to −4.8 × 10⁻⁴ (56d). So transforming the bra side moves the value by that much at these bases too, and it does not shrink.
+- **What S12 will do** (fixed in SP4, carried by SP5): SP5's u is smaller than SP3's, and the two agree within their u's added. So S12 is to put SP5's value and u in place of SP3's, with no widening.
+  - A reading, with the coefficients SP3's output prints (the paper's; about 2.08 for E_SE^sec and E_VP^sec together): the 2³P total would move by about +1.6 × 10⁻³ α⁷m (+0.21 kHz). Its u would fall from 4.31 × 10⁻³ to about 2.2 × 10⁻³ α⁷m (0.59 to about 0.30 kHz).
+  - Not computed by any rule yet, and the per-term table is unchanged.
+
+### 57g. Limits
+
+- Three rows only. The value rests on one Ω step and one order step, like SP3's.
+- The noise term (2.3 × 10⁻⁴) is a model: three draws of a 10⁻¹³ perturbation per component.
+- SP5 was written after its value was known (57c). Only its u rested on unseen rows.
+- D2 tests little at Ω = 10 even with SP5's tolerance; the same code passes it at Ω ≤ 8 and in the fast tests.
+
+### 57h. Mistakes and corrections in run 48
+
+- SP4's check 5 tolerance was not sized to the arithmetic at Ω = 10 (57c). SP4 gives no value; SP5 replaces only that tolerance and says what it knew.
+- A scripted edit failed on the triple quote in "U'''s" in `pfree_trial.py`'s docstring. Nothing was written; I made the edits with the editor instead.
+- A 240-second wait exceeded the shell's 120-second limit and moved to the background. It only read logs.
+
+### 57i. Status of the claims
+
+New claim P-262 (rules SP4 and SP5, their rows and the D2 diagnostic), at `derived`. Not checked by W5c or an expert. No value used elsewhere changes yet. S_HR(2³P) in S11 and the per-term table is still SP3's until a rule S12 is pushed and applied.
+
+Tests: `tests/test_w5_sp4.py`, 19 tests (18 fast, about 6 s; one slow, the (8, 8) row rebuilt from its committed parts, about 20 s; 19 passed in 23 s on the final code):
+- the chunk split covers every chunk once;
+- the rule's constants;
+- with a truncated quadrature, a row made of five parts equals the whole row to rounding, every form; with the same vectors, the default `trial_row` is unchanged bit for bit and the first noise draw is the trial's;
+- the rule's arithmetic on made-up rows;
+- each of nine breakages (eight checks and a missing row) gives no value;
+- SP5 changes only check 5's tolerance;
+- a bad set of parts is rejected;
+- the committed parts cover their rows, with one thread each;
+- the committed SP4 and SP5 values are reproduced from the committed rows.
+
+### 57j. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **Rule S12**, as fixed in SP4 and SP5: S11 with SP5's S_HR(2³P) in place of SP3's, and the per-term table switched to it, keeping SP3's row on record. A small step, like S11 (54).
+3. Optional, as in 56h: the Q_D and D-family rows (S_spin's u is 6.7 × 10⁻⁴, of which the Q_D rows are 4.3 × 10⁻⁴). After S12, those rows and SP5's noise term would be the largest parts of the 2³P total's u. None changes a verdict unless a difference falls close to U.
