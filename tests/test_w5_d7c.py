@@ -3,7 +3,9 @@ and d -> 3 (helium/w5/d7_sum.py), and its comparison with PYP21r's eq:setot:1 an
 (helium/w5/compare_d7c.py); and stage D7 part 4: the one-electron limit and the normalized difference
 n^3 E(nS) - E(1S) (helium/w5/d7_hydrogen_diff.py), compared with PYP21r (compare_d7d.py) and with A61 from
 CODATA22 and YPP19 (compare_d7e.py); and stage D7 part 5: delta by matching to F_H, and chi0 from delta's
-independence of Z (helium/w5/d7_matching.py), compared with PYP21r (compare_d7f.py)."""
+independence of Z (helium/w5/d7_matching.py), compared with PYP21r (compare_d7f.py); and stage D7 part 6:
+E_SE^B in coordinate space for triplet states (helium/w5/d7_coord.py), compared with PYP21r's SE:coord without
+the coefficients E_2 reaches (compare_d7g.py)."""
 
 import json
 import os
@@ -22,6 +24,8 @@ sys.path.insert(0, str(W5))
 import compare_d7c  # noqa: E402
 import compare_d7d  # noqa: E402
 import compare_d7f  # noqa: E402
+import compare_d7g  # noqa: E402
+import d7_coord  # noqa: E402
 
 R = sp.Rational
 INPUTS = ["d3_second_order.json", "d3_x3.json", "d4_l3.json", "d5_middle_energy.json", "d5_m1_exact.json",
@@ -275,3 +279,67 @@ def test_cited_source_lines():
     assert compare_d7c.check_sources(os.environ["W5_SOURCES"]) == []
     assert compare_d7d.check_sources(os.environ["W5_SOURCES"]) == []
     assert compare_d7f.check_sources(os.environ["W5_SOURCES"]) == []
+    assert compare_d7g.check_sources(os.environ["W5_SOURCES"]) == []
+
+
+def _layout6(tmp_path):
+    work = tmp_path / "w5"
+    work.mkdir()
+    for name in ("d7_coord.py", "compare_d7g.py", "d7_sum.json", "d7_matching.json"):
+        shutil.copy(W5 / name, work / name)
+    return work
+
+
+def test_part6_stored_output():
+    ours = json.loads((W5 / "d7_coord.json").read_text())
+    assert ours["all_checks_pass"]
+    assert len(ours["checks"]) == 13 and all(c["pass"] for c in ours["checks"])
+    assert ours["chi0_used"] == "1/6"
+    res = json.loads((W5 / "compare_d7g.json").read_text())
+    assert res["n_equal"] == res["n_rows"] == 6
+    assert res["source_check_missing"] == []
+
+
+def test_part6_scripts_reproduce_stored_output(tmp_path):
+    work = _layout6(tmp_path)
+    out = _run(work, "d7_coord.py")
+    assert out.returncode == 0, out.stdout + out.stderr
+    assert json.loads((work / "d7_coord.json").read_text()) == json.loads((W5 / "d7_coord.json").read_text())
+    assert out.stdout == (W5 / "d7_coord_output.txt").read_text()
+    out = _run(work, "compare_d7g.py")
+    assert out.returncode == 0, out.stdout + out.stderr
+    assert json.loads((work / "compare_d7g.json").read_text())["rows"] == json.loads((W5 / "compare_d7g.json").read_text())["rows"]
+
+
+def test_part6_transforms_exact():
+    ok_coul, ok_r2, ok_r4, ok_lnr4, c4, d4 = d7_coord.power_formula()
+    assert ok_coul and ok_r2 and ok_r4 and ok_lnr4
+    assert d7_coord.tensor_transform_check()
+
+
+def test_part6_E2_only_in_the_r4_coefficient_and_never_compared():
+    ours = json.loads((W5 / "d7_coord.json").read_text())["operators"]
+    h2 = sp.Symbol("h2")
+    for k, v in ours.items():
+        e = sp.sympify(v, locals={"h2": h2})
+        assert (e.coeff(h2) == -1 / sp.pi) if k == "1/r^4" else not e.has(h2), k
+    res = json.loads((W5 / "compare_d7g.json").read_text())
+    assert [r["row"] for r in res["rows"]] == [
+        "p delta^3(r) p", "P^i P^j (delta^ij r^2 - 3 r^i r^j)/r^5", "p^i (delta^ij r^2 - 3 r^i r^j)/r^5 p^j",
+        "ln r/r^4", "1/r^4: the ln(alpha^-2) coefficient", "1/r^4: the gamma coefficient"]
+    assert not any("h2" in r["ours"] or "h2" in r["printed"] for r in res["rows"])
+
+
+def test_part6_comparison_detects_a_changed_kernel(tmp_path):
+    """Negative control: with the (P1.q)(P2.q)/q^2 coefficient -4/15 changed to -4/17, the derivation still passes its
+    own checks, and the comparison reports the two tensor rows and p delta^3(r) p as different."""
+    work = _layout6(tmp_path)
+    d = json.loads((work / "d7_sum.json").read_text())
+    d["E_SE_B"]["(P1.q)(P2.q)/q^2"]["constant"] = "-4/17"
+    (work / "d7_sum.json").write_text(json.dumps(d))
+    out = _run(work, "d7_coord.py")
+    assert out.returncode == 0, out.stdout + out.stderr
+    out = _run(work, "compare_d7g.py")
+    assert out.returncode != 0
+    for row in ("p delta^3(r) p", "P^i P^j (delta^ij", "p^i (delta^ij"):
+        assert f"DIFFERENT {row}" in out.stdout
