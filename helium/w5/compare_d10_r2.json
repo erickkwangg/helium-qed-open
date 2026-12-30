@@ -1,0 +1,42 @@
+{
+ "stage": "D10 part 5, step 1 comparison",
+ "rows": [
+  {
+   "row": "1 whole H'(5)_SE, R2 vs D2 part 1 (d -> 3)",
+   "R2": "-2*log(alpha)/3 - log(lambda)/3 - log(2)/3 + 5/18",
+   "other": "-2*log(alpha)/3 - log(lambda)/3 - log(2)/3 + 5/18",
+   "equal": true
+  },
+  {
+   "row": "2 whole H'(5)_SE, R2 vs D3 part 1's c0",
+   "R2": "-2*log(alpha)/3 - log(lambda)/3 - log(2)/3 + 5/18",
+   "other": "-2*log(alpha)/3 - log(lambda)/3 - log(2)/3 + 5/18",
+   "equal": true
+  },
+  {
+   "row": "3a vertex part's constant: R2 above K (at ln K = 0) vs D2's E_H0 finite part",
+   "R2": "5/18 - log(2)/3",
+   "other": "0",
+   "equal": null
+  },
+  {
+   "row": "3b the tail: R2's T(Lambda, K) (its constant, at ln K = ln Lambda = 0) vs I_eps of D3 part 1 (pole; finite part)",
+   "R2": "ln_K/3 - ln_Lambda/3 (constant 0)",
+   "other": "1/6/eps; -log(Lambda)/3 - log(2)/3 + 5/18",
+   "equal": null
+  }
+ ],
+ "checks": {
+  "1_R2_equals_D2": true,
+  "2_R2_equals_D3_c0": true,
+  "D2_split_is_I_eps_plus_E_H0": true,
+  "R2_inputs_all_checks_pass": true,
+  "D2_all_checks_pass": true
+ },
+ "all_checks_pass": true,
+ "inputs": [
+  "d10_r2_hydrogen.json (927f70b)",
+  "d2_h5_se.json",
+  "d3_second_order.json (c0)"
+ ]
+}
