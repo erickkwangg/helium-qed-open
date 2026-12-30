@@ -1,0 +1,13 @@
+W5 D1 part 2, step 3c: the gate of 45b (step 3b's 1/mu term against R2's NRQED soft region)
+  X^1 words, mu^0 (per unit <pXp>): transverse 2*ln_K/3 - 2*ln_mu/3 - 2/3 + 2*log(2)/3, LS 1/9; 37c's committed soft region 2*ln_K/3 - 2*ln_mu/3 - 5/9 + 2*log(2)/3
+  X^2 words, mu^0 (word A, per unit <pX^2p>): transverse ln_K - ln_mu - 4/3 + log(2), LS 1/6; gap beyond 3S -1/3; 37b's ln_K - ln_mu - 7/6 + log(2), gap -1/3
+  X^2 words, mu^-1 (per unit <pX^2p> = <(grad V)^2>): transverse -pi/6/mu, LS -pi/48/mu, sum -3*pi/16/mu
+  step 3b's committed 1/mu term: -3*pi/16 q1.q2/mu
+  radial integrals against quadrature: {"k^2/omega^3": 5.551994983636816e-14, "k^2/omega^5": 0.0, "k^4/omega^5": 9.487432427139513e-14, "k^4/omega^7": 0.0, "k^2/omega^4": 0.0, "k^2/omega^6": 0.0}
+  identity: {"commutator_[H,p_i]=i_d_iV": true, "oscillator_is_eigenstate": true, "oscillator_<pX^2p>": "3/2", "oscillator_<(gradV)^2>": "3/2", "ok": true}
+  census at mu^-1: {"T: p^2 X^2": {"lam_order_at_V2": 2, "example": "XX", "count": 1}, "T: p^2 X^3": {"lam_order_at_V2": 4, "example": "XXXK", "count": 4}, "T: p^4 X^2": {"lam_order_at_V2": 4, "example": "XXPP", "count": 6}, "T: p^2 X^4": {"lam_order_at_V2": 6, "example": "XXXXKK", "count": 15}, "T: p^4 X^3": {"lam_order_at_V2": 6, "example": "XXXPPK", "count": 60}, "T: p^6 X^2": {"lam_order_at_V2": 6, "example": "XXPPPP", "count": 15}, "LS: p^2 X^2": {"lam_order_at_V2": 2, "example": "PXXP", "count": 1}, "LS: p^2 X^3": {"lam_order_at_V2": 4, "example": "PXXXPK", "count": 6}, "LS: p^4 X^2": {"lam_order_at_V2": 4, "example": "PXXPPP", "count": 6}}
+  cutoff integrals: {"k^2/omega^4": {"dK_series_in_mu": "K**(-2) - 2*mu**2/K**4", "integral_to_infinity": "pi/(4*mu)"}, "mu^2 k^2/omega^6": {"dK_series_in_mu": "mu**2/K**4", "integral_to_infinity": "pi/(16*mu)"}}
+  controls: {"transverse_alone_times_mu": "-pi/6", "transverse_alone_matches_3b": false, "wrong_scalar_sign_X1_LS": "2*ln_K/3 - 2*ln_mu/3 - 7/9 + 2*log(2)/3", "wrong_scalar_sign_X1_matches_37c": false, "wrong_scalar_sign_mu^-1_matches_3b": false, "polarization_sum_1_X1_matches_37c": false}
+  checks: 1_X1_words_give_37c_soft_per_unit_vXv pass, 2_X2_mu0_words_give_37b_word_A_and_its_gap pass, 3_radial_integrals_against_quadrature pass, 4_identity_pX2p_equals_gradV2_on_eigenstates pass, 5_born_term_of_gradV2_is_4vector_q1.q2 pass, 6_census_only_pXXp_at_mu^-1_and_lam2 pass, 7_NRQED_X2_mu^-1_equals_step_3b_1/mu_term pass, 8_1/mu_coefficient_independent_of_K pass, 9_negative_controls_fail pass
+  gate open: True; chi_R2 read: -2*ln_mu/3 - 1/6
+  4.0 s
