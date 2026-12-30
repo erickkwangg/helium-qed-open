@@ -1,0 +1,7 @@
+W5 D1 part 2, step 3 comparison (internal; exact values agree only by equality)
+  1_chi_R2_equals_41b: ours -2*ln_mu/3 - 1/6; against -2*ln_mu/3 - 1/6; pass
+  2_constant_equals_41b: ours -1/6; against -1/6; pass
+  3_ln_mu_coefficient_is_2_chi_m1: ours -2/3; against -2/3; pass
+  4_word_A_gap_equals_chi_R2_const_minus_chi0: ours -1/3; against -1/3; pass
+  5_control_word_A_without_gap_differs: ours 1/6 - 2*ln_mu/3; against -2*ln_mu/3 - 1/6; pass
+  all rows pass: True
