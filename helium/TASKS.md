@@ -1284,7 +1284,7 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - Spend: W3's 30 runs are logged at $571.68 and W3b's first five runs at $105.07; this run is logged by the workflow. Together they count under W3's cap of $2,000.
 
 ### W5 — Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation
-- Status: in progress (run 39, 2026-12-30, GitHub Actions run 52795308236, lead, claude-opus-5-5)
+- Status: in progress (run 40, 2026-12-30, GitHub Actions run 52804368913, lead, claude-opus-5-5)
 - Prerequisites: G2, W3
 - Notes: added by the owner on 2026-12-18. Preregistered, confirmatory for our own derivation's total (PREREGISTRATION.md section 0: H5 re-assembled these terms from the published formulas with our own expectation values; that comparison is exploratory and is not repeated here). Runs on Claude Opus 5.5 at max effort (the default). Blind checker: W5c. May span many runs; sub-tasks W5a, W5b, … if useful.
 - Sources (record the versions): PYP21 = arXiv:2103.01037v2: E_SE (lines 294–384; second order 331–383, spin traces 369–382), E_VP (386–404), E_rad2 (eq:QED2, 406–415), E_rad3 (eq:QED3, 417–429), He⁺ (679–682), Tables 2–5. PYP21r = arXiv:2012.00503v2: the derivation of E_SE and E_VP, and He⁺'s E_VP (lines 2215, 2224; the missing 1/π of C0's M2). Open questions from the setup checks: M3 (Table 5 needs the spin-dependent second-order rows of E_SE counted twice; PYP21r's `total2`, line 1955, lacks that factor 2), A2's row VP3 (a possible double count in E_VP's electron–electron coefficient, 52/63 against 26/63), and M4 (some Table 5 entries look truncated, not rounded).
@@ -1797,6 +1797,23 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - **Next** (NOTES 48g): the owner's decision on E₂. Without it: 45b's gate. Compute the soft region of the four diagrams with static electron propagators, beside R2's NRQED soft region with the same photon, and show whether the 1/μ term belongs to the orders in binding/μ that R2 drops. Only then read χ_R2 and compare it with 41b. None changes a verdict.
   - Tests: `tests/test_w5_d1_chi_mu_engine.py`, 9 tests. 8 are fast (about 1 s): the committed values against the targets; the self-energy against a Feynman-parameter route at D = 4 and μ = 10⁻⁵ (no shared code); J_μ's ε expansion at D = 4 against quadrature. The ninth, a rerun that reproduces the files, is slow (about 30 s). `tests/test_w5_d1_chi_mu_hard.py`, 4 tests. 3 are fast (about 1 s) and pin the record as produced; the fourth, a rerun that reproduces the files, is slow (about 3 minutes). The fast set: see the journal entry.
   - Spend before this run: W5's runs 1 to 38, $370.78 (`runs/log.jsonl`); W5's cap is $3,000.
+- Progress (2026-12-30, run 40, cloud): stage D1 part 2, step 3c: 45b's gate on step 3b's term −(3π/16) q₁·q₂/μ (48g item 2), then χ at photon mass read and compared. Record: NOTES section 49; claim P-254 (derived). Exact (SymPy), with quadrature checks. Internal: no printed value is read. E₂ was not touched; the owner's decision (NOTES 21g) is still pending.
+  - **Rule step 3c** (`d1_chi_mu_gate.py`, b281fc2, pushed before any output; applied in 93e5fa3, 4 s): 9 of 9 checks pass; identical under a second hash seed.
+    - R2's low-energy soft region with the same massive photon: the transverse modes, and the longitudinal minus scalar modes in 37b's kernel. Both are expanded in words of X, k·p and k²/2, through six letters.
+    - **Normalization first:** at the orders R2 keeps, the same code gives our committed soft regions exactly: 37c's (2/3)(ln(2K/μ) − 1) + 1/9 per unit ⟨v·Xv⟩, and 37b's word A, ln(2K/μ) − 7/6 with gap −1/3.
+    - At the order R2 drops (X², μ⁻¹, one more power of binding/μ), only the word pX²p reaches the two-Coulomb amplitude at λ². On eigenstates it equals ⟨(∇V)²⟩, whose Born term is q₁·q₂.
+    - **It gives −π/(6μ) (transverse) − π/(48μ) (longitudinal and scalar) = −(3π/16)/μ, exactly step 3b's term.** Independent of the cutoff K.
+    - Controls fail as they must: transverse alone; the scalar mode's sign flipped; polarization sum 1.
+    - **So the gate opens:** the 1/μ term is the high-energy side's copy of an order that R2's soft regions drop, and χ_R2 is step 3b's μ⁰ part, −(2/3) ln μ − 1/6.
+  - **Compared after the push** (`compare_d1_chi_mu.py`, 7e1d58e; a crash fix before any output in 274bd5f; output d736bb6): **5 of 5 rows pass.**
+    - χ_R2 equals 41b's required value (P-246); its ln μ coefficient is 2χ₋₁.
+    - χ_R2's constant minus χ₀ is −1/3, which is word A's gap (37b). No block of R2 tested that gap before (41c).
+    - A control with word A without its gap differs. In that row the output's labels are swapped (NOTES 49c).
+  - **What it settles:** 45b's step 3 is done, so χ now has its own amplitude in both regularizations. Not tested: the μ⁰ soft region word by word, the magnetic coupling and the charge density's corrections (argued to scale as μ¹ or higher). No value or verdict changes.
+  - **Mistakes** (NOTES 49e): a crash in the comparison before it wrote anything; one scratch run of the integral helper before the push (it reads no target); the swapped labels above.
+  - **Next** (NOTES 49g): the owner's decision on E₂. Without it, D1 part 2 is done except its optional parts: the μ⁰ soft region word by word in d dimensions; sharper 2³P inputs after a method step. None changes a verdict.
+  - Tests: `tests/test_w5_d1_chi_mu_gate.py`, 5 fast tests (about 6 s): the committed values as produced; the word expansion with explicit rational matrices (no code shared with the script); the 1/μ coefficients by quadrature at a second photon mass; reruns of both scripts that reproduce the files. All 5 pass. The fast set: see the journal entry.
+  - Spend before this run: W5's runs 1 to 39, $379.71 (`runs/log.jsonl`); W5's cap is $3,000.
 
 ### W5c — Blind check of W5 `checker`
 - Status: todo

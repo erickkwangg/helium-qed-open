@@ -9143,3 +9143,43 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without that decision: the gate (NOTES 48g). Compute the part of the same diagrams from photon momenta near μ on its own, and set it beside the scheme's low-energy theory. Only then read χ with a photon mass and compare it with run 32's value. A method check; it changes no verdict. The owner may prefer to pause W5 until the decision.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-30 18:02 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 40)
+- Did:
+  - CI's last run on main was cancelled (at 273d304), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Took the gate that run 39 left open. Background: χ is the strength of the self-energy's term in the square of the electric field. Run 39 derived it with a tiny photon mass μ (our scheme "R2"). Besides the expected finite part, one extra term survived that grows like 1/μ. Run 36's plan said: if that happens, rethink before reading χ.
+  - The question: does R2's own low-energy theory, with the same massive photon, contain the same 1/μ term at an order R2 drops? If so, the two copies cancel and χ can be read.
+  - I wrote a script for the low-energy side and pushed it before its output. A separate comparison script came after that output; it too was pushed before its own output.
+- Found:
+  - **First, a calibration.** At the orders R2 keeps, the new code reproduces two of our stored R2 results exactly (both from run 28).
+  - **The low-energy theory gives exactly the same 1/μ term**, −(3π/16)/μ. The photon's two transverse modes give 8/9 of it; its longitudinal and scalar modes give the other 1/9.
+  - This term sits one step further in binding energy over μ than the terms R2 keeps. So both sides carry the same copy, and dropping it from both is exact. **The gate opens.**
+  - So χ at photon mass is run 39's finite part, −(2/3) ln μ − 1/6.
+  - **Compared after the push: 5 of 5 rows pass.**
+    - It equals the value our R2 bookkeeping needed (run 32).
+    - Its constant minus the ordinary χ constant is −1/3. That matches a small mismatch ("word A's gap") found in run 28. Until now nothing had tested that mismatch; now it has an independent check.
+    - A control that leaves the gap out fails, as it should.
+  - The checks that must fail do fail: transverse modes alone, the scalar mode with the wrong sign, the wrong polarization count.
+  - No value changed. The per-term table's counts are unchanged: 13 agree, 2 in between, 8 more than 3U apart (each with an earlier explanation), 4 waiting for E₂.
+  - New claim P-254 (derived). Internal: no printed value used. Not blind: I knew the targets. Not checked by the blind checker W5c or an expert.
+  - **Limits:**
+    - Which terms can reach the amplitude is argued by counting powers, not derived from the amplitude.
+    - The magnetic and charge-density corrections are argued to be smaller; they are not computed.
+    - The finite part was compared only as a total, not piece by piece.
+  - **Mistakes:**
+    - The comparison script's first run crashed while reading an input, before it wrote anything. Fixed before any output.
+    - One scratch run of the integral routine before the push; it reads no target.
+    - In one row of the comparison's output the two labels are swapped. The output is committed as produced, and NOTES 49c says so.
+  - **Tests:**
+    - The fast set, in three parallel parts on the run's starting commit (8925ba1, 17:49 to 18:00 UTC, in a separate copy of the repository): 2,765 passed, 34 skipped, none failed. This run changed no existing code file. It added two scripts and one test file.
+    - The new file `tests/test_w5_d1_chi_mu_gate.py` in full: 5 passed (about 6 s). One test checks the word expansion with explicit matrices and shares no code with the script.
+    - The tests that read the claims, the task list and the journal passed on the final text.
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 39, $379.71. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 39: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Without that decision, the χ derivation (D1 part 2) is done except its optional parts. One method check is left, and it changes no verdict: the finite soft part, piece by piece. The owner may prefer to pause W5 until the decision.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

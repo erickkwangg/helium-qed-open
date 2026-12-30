@@ -3327,3 +3327,82 @@ The ninth, a rerun that reproduces both files, is slow (about 30 s). All 9 pass.
 1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
 2. **45b's gate: the term −(3π/16) q₁·q₂/μ.** Compute the soft region of the same four diagrams with static electron propagators (k ~ μ; 45b's optional third route). Set it beside R2's NRQED soft region with the same massive photon (37b, 41b). Show whether the 1/μ term belongs to the orders in binding/μ that R2 drops, and whether R2's soft regions keep exactly the μ⁰ parts. Only then read χ_R2. Then compare it with 41b's −(2/3) ln μ − 1/6 by a separate script, and with it word A's gap (37b).
 3. As before: sharper 2³P inputs after a method step. None of 2 and 3 changes a verdict.
+
+## 49. Run 40 (2026-12-30, GitHub Actions run 52804368913; Claude Opus 5.5, max effort)
+
+### 49a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| b281fc2 | Rule D1 part 2, step 3c (`d1_chi_mu_gate.py`): 45b's gate, step 3b's 1/μ term beside R2's NRQED soft region; pushed before any output |
+| 93e5fa3 | Step 3c applied once: `d1_chi_mu_gate.json` and `_output.txt` |
+| 7e1d58e | `compare_d1_chi_mu.py`, written after step 3c's output; pushed before its own output |
+| 274bd5f | A fix before any output: the comparison's first run crashed while reading an input (49e) |
+| d736bb6 | The comparison applied once: `compare_d1_chi_mu.json` and `_output.txt` |
+| 859d236 | Tests, `tests/test_w5_d1_chi_mu_gate.py` |
+| (next) | This record, claim P-254, the task entry, the journal entry |
+
+Exact (SymPy), with quadrature checks of the radial integrals. Internal: every input is our own committed output; no printed value is read. E₂ was not touched; the owner's decision (21g) is still pending.
+
+Why this step: 48g item 1 waits for the owner. Item 2 is 45b's gate on step 3b's term −(3π/16) q₁·q₂/μ.
+
+### 49b. Step 3c: the gate (`d1_chi_mu_gate_output.txt`, 4 s)
+
+- **What.** R2's low-energy theory with the same massive Feynman-gauge photon (35d, 37b, 37c), as second-order energy shifts of an eigenstate ψ of H = p²/2 + V (X = H − E, Xψ = 0):
+  - the two transverse modes, E_T = −∫k²dk/ω (2/3)⟨p(Y + ω)⁻¹p⟩ (units α/π, dipole letters);
+  - the longitudinal mode minus the scalar one, combined by current conservation into 37b's kernel, E_LS = −∫k²dk/ω (μ²/k²)⟨(Y + ω)⁻¹⟩, its state-independent part dropped;
+  - Y = X + k·p + k²/2, the photon's e^{ik·r} moved through H.
+- **Words.** (Y + ω)⁻¹ expanded in words of X, P = k·p and K₂ = k²/2, all words through six letters. A word with a powers of k and n letters scales as μ^(a+1−n); R2 keeps a = n − 1 (37b).
+- **Normalization first, at the orders R2 keeps**, against our committed soft regions. Both exact:
+  - the X¹ words give 37c's (2/3)(ln(2K/μ) − 1) + 1/9 per unit ⟨v·Xv⟩;
+  - the X² words at μ⁰ give 37b's word A: ln(2K/μ) − 4/3 (transverse) plus 1/6 (longitudinal and scalar), so its gap beyond 3S is −1/3.
+- **Which words reach step 3b's term.** Step 3b's kernel is the two-Coulomb amplitude at order V², with V stripped, at λ². In a word each p is O(λ). Two of its X's supply the two potentials; each further X is H₀ − E, O(λ²). So only words with two p's and two X's, the operator pX²p, give local λ² terms. The census through six letters finds exactly one such word at μ⁻¹ in each kernel: XX between the transverse p's, and PXXP. All other classes at μ⁻¹ are λ⁴ or beyond (listed in the JSON). This λ counting is argued in the docstring, not derived from the amplitude.
+- **The identity.** On an eigenstate, (H − E)p_iψ = i(∂_iV)ψ, so ⟨pX²p⟩ = ⟨(∇V)²⟩. The same holds for scattering states of energy E. Checked for a generic V on a test function, and on the 3D oscillator, where both sides are 3/2. The order-V² part is the Born term of (∇V)², whose kernel is the 4-vector q₁·q₂ (checked). So a word that gives c⟨pX²p⟩ is the term c q₁·q₂ of step 3b's stripped amplitude, in the normalization in which step 3b's μ⁰ part is χ (45b; step 2b's χ equals the printed one, 46d).
+- **Result.** At μ⁻¹ the transverse modes give −π/(6μ) and the longitudinal and scalar modes −π/(48μ) per unit ⟨(∇V)²⟩. **The sum, −(3π/16)/μ, equals step 3b's term −(3π/16) q₁·q₂/μ exactly.** The cutoff K adds only a power 1/K, with no μ.
+- **Controls**, each failing as it must:
+  - the transverse modes alone (−π/6);
+  - the scalar mode with the wrong sign (fails both the normalization and the comparison);
+  - polarization sum 1 in place of 2/3 (fails the normalization).
+- 9 of 9 checks pass. The output is identical under a second hash seed, apart from the timing.
+- **The reading.** Step 3b's 1/μ term is R2's own soft region at the order X² with a = n − 2. Against the kept X¹ word it has one more X (a binding energy) per power of 1/μ, so it is one order of binding/μ beyond what R2 keeps. R2 takes (high-energy rows at photon mass) minus (soft region below K). If both kept this order, it would cancel exactly. R2's soft regions drop it, so the high-energy row is read without it. **So 45b's gate opens, and χ_R2 is step 3b's μ⁰ part, −(2/3) ln μ − 1/6.**
+
+### 49c. Compared after the push (`compare_d1_chi_mu_output.txt`): 5 of 5 rows pass
+
+- χ_R2 from its own amplitude equals 41b's χ_R2, the value R2's Z²/r₁⁴ block requires (P-246): −(2/3) ln μ − 1/6. The constants are both −1/6.
+- Its ln μ coefficient is 2χ₋₁ = −2/3, with step 2b's χ₋₁.
+- **Word A's gap is tested.** χ_R2's constant minus step 2b's χ₀ is −1/6 − 1/6 = −1/3. That equals 37b's gap for word A (P-241). 41c had found that no block of R2 tests this gap; only an independent χ_R2 could. This is that test.
+- Control: 41b's χ_R2 with word A taken without its gap, 1/6 − (2/3) ln μ, differs from ours. In this one row the output prints the control under "ours" and our value under "against". The test itself is as stated.
+
+### 49d. What this settles
+
+- 45b's step 3 is done. With run 37's χ in d dimensions (P-251) and run 38's gauge check (P-252), χ now has its own amplitude in both regularizations, and the two agree with our bookkeeping in each.
+- The 1/μ term is not a problem of the design. It is the high-energy side's copy of an order that R2's low-energy side drops, and the copies are equal.
+- **What this rests on, and what it does not test:**
+  - The μ⁰ part of the amplitude's soft region was not split word by word. Besides word A, other words, H_L's parts and relativistic corrections enter the (∇V)² block at μ⁰ (41b). Only the total was compared, step 3b's μ⁰ part against 41b's requirement.
+  - The magnetic coupling and the charge density's own corrections scale as μ¹ or higher at this λ order. That is argued, not computed.
+  - Both χ_R2 values are ours, and I knew both before this run.
+- No value or verdict changes. The per-term table's counts are unchanged: 13 agree, 2 in between, 8 more than 3U apart (each with an earlier explanation), 4 waiting for E₂.
+
+### 49e. Mistakes and corrections in run 40
+
+- **A crash before writing.** The comparison's first run (7e1d58e) stopped while reading step 2b's stored Laurent series, which is a dictionary, not a string. It printed and wrote nothing. Fixed in 274bd5f before any output.
+- **One scratch run before step 3c's push,** outside the repository: the radial-integral helper and its quadrature check alone. They read no target, and their numbers equal the committed ones.
+- **The swapped labels** in comparison row 5 (49c). The output is committed as produced.
+- In my first draft of the test file, the matrix test took 29 s (a nested symbolic series). I rewrote it as one series in a scaling variable before the commit; it now takes 1 s.
+
+### 49f. Status of the claims
+
+New claim P-254 (step 3c and the comparison), at `derived`. Not checked by W5c or an expert.
+
+Tests: `tests/test_w5_d1_chi_mu_gate.py`, 5 fast tests (about 6 s):
+- the committed values as produced;
+- the word expansion with explicit rational matrices, no code shared with the script. With Xv = 0, the s²x² coefficient of ⟨v|(xX + sP + ω + K₂)⁻¹|v⟩ is ⟨PXXP⟩/ω⁵, and its K₂ term is −5⟨PXXP⟩/ω⁶ (five placements of K₂). The transverse side's terms are ⟨uX²u⟩/ω³ and −3⟨uX²u⟩/ω⁴;
+- the two 1/μ coefficients by quadrature at μ = 0.37, with the transverse-only control;
+- reruns of both scripts in a temporary directory that reproduce the committed files.
+
+All 5 pass.
+
+### 49g. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. Without that decision, D1 part 2 is done except its optional parts. A method check left, which changes no verdict: the amplitude's soft region at μ⁰, word by word, against R2's words in d dimensions (45b's optional third route). Also, as before, sharper 2³P inputs after a method step. The owner may prefer to pause W5 until the decision.
