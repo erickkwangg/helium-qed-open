@@ -1284,7 +1284,7 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - Spend: W3's 30 runs are logged at $571.68 and W3b's first five runs at $105.07; this run is logged by the workflow. Together they count under W3's cap of $2,000.
 
 ### W5 — Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation
-- Status: in progress (run 40, 2026-12-30, GitHub Actions run 52804368913, lead, claude-opus-5-5)
+- Status: in progress (run 41, 2026-12-30, GitHub Actions run 52810754276, lead, claude-opus-5-5)
 - Prerequisites: G2, W3
 - Notes: added by the owner on 2026-12-18. Preregistered, confirmatory for our own derivation's total (PREREGISTRATION.md section 0: H5 re-assembled these terms from the published formulas with our own expectation values; that comparison is exploratory and is not repeated here). Runs on Claude Opus 5.5 at max effort (the default). Blind checker: W5c. May span many runs; sub-tasks W5a, W5b, … if useful.
 - Sources (record the versions): PYP21 = arXiv:2103.01037v2: E_SE (lines 294–384; second order 331–383, spin traces 369–382), E_VP (386–404), E_rad2 (eq:QED2, 406–415), E_rad3 (eq:QED3, 417–429), He⁺ (679–682), Tables 2–5. PYP21r = arXiv:2012.00503v2: the derivation of E_SE and E_VP, and He⁺'s E_VP (lines 2215, 2224; the missing 1/π of C0's M2). Open questions from the setup checks: M3 (Table 5 needs the spin-dependent second-order rows of E_SE counted twice; PYP21r's `total2`, line 1955, lacks that factor 2), A2's row VP3 (a possible double count in E_VP's electron–electron coefficient, 52/63 against 26/63), and M4 (some Table 5 entries look truncated, not rounded).
@@ -1814,6 +1814,19 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - **Next** (NOTES 49g): the owner's decision on E₂. Without it, D1 part 2 is done except its optional parts: the μ⁰ soft region word by word in d dimensions; sharper 2³P inputs after a method step. None changes a verdict.
   - Tests: `tests/test_w5_d1_chi_mu_gate.py`, 5 fast tests (about 6 s): the committed values as produced; the word expansion with explicit rational matrices (no code shared with the script); the 1/μ coefficients by quadrature at a second photon mass; reruns of both scripts that reproduce the files. All 5 pass. The fast set: see the journal entry.
   - Spend before this run: W5's runs 1 to 39, $379.71 (`runs/log.jsonl`); W5's cap is $3,000.
+- Progress (2026-12-30, run 41, cloud): stage D1 part 2, step 3d part 1 (49g item 2, 45b's optional third route): the hard and soft regions of step 3b's amplitude exactly in ε, and R2's words in d = 3 − 2ε beside the soft region. Record: NOTES section 50; claim P-255 (derived). Exact (SymPy), with quadrature checks. Internal: no printed value is read. E₂ was not touched; the owner's decision (NOTES 21g) is still pending.
+  - **Rule step 3d part 1** (`d1_chi_mu_regions.py`, 4d7f088, pushed before any output; applied in 0244f73, 111 s): 8 of 8 checks pass; identical under a second hash seed.
+    - Step 3b's integrals split into a hard region (k ~ m) and a soft one (k ~ μ, carrying Mm = μ^(−2ε)). Step 3b's code is rerun unchanged, and its committed μ⁰ components are reproduced.
+    - R2's words (step 3c's kernels) in d dimensions with dimensional regularization, the amplitude's own regulator: measure √π/(2Γ(3/2 − ε)Γ(1 + ε)), polarization average (d − 1)/d, angular average 1/d, radial integrals as Γ functions.
+    - **The hard region at μ⁰ is step 2b's χ, exactly in ε.** The soft region at μ⁰ is Mm(1 − ε)/(3ε).
+    - **The 1/μ term equals the X² words at every order in ε**: both are −(3√π/16)Γ(1/2 + ε)/Γ(1 + ε) Mm/μ. Three controls fail at O(ε): the d = 3 averages 2/3 or 1/3, or the measure 1, kept in d dimensions.
+    - Word A in d dimensions: Mm[(1 − ε)/(2ε) + 1/6]. The dipole unit (37c's 2S): Mm/(3ε).
+    - **Soft region minus word A = −Mm/(6ε) = −½ dipole unit, exactly**, with no constant at ε⁰. Word A's gap in d dimensions is −Mm/3 exactly; at ε⁰ that is 37b's −1/3.
+  - **What it settles:** the soft region at μ⁰ is not word A alone (its ln μ coefficient is −2/3, word A's −1). Its constant is word A's gap, which is why run 40 found χ_R2 − χ₀ = the gap. Run 40's 1/μ match now holds at every order in ε. Not derived: which words make up the remainder (41b's candidates). No value or verdict changes.
+  - **Mistakes** (NOTES 50e): a quadrature tolerance that two slow integrals could not meet, found by scratch runs of the word routine before the push and fixed then; two slips in the first draft of the tests; placeholders for the run ID and the spend in the first drafts of this record. None reached a committed output.
+  - **Next** (NOTES 50g): the owner's decision on E₂. Without it: step 3d part 2, the remainder from words. First the X¹ classes with four p's, with their local λ² part in the one-electron two-Coulomb amplitude from the Born series; then, if needed, the relativistic corrections. None changes a verdict.
+  - Tests: `tests/test_w5_d1_chi_mu_regions.py`, 4 fast tests (about 5 s): the committed values; the six word classes recomputed in mpmath at two values of ε from their definitions, with no code shared with the script; the controls. A slow test reruns the script and reproduces both files. All 5 pass (86 s). The fast set: see the journal entry.
+  - Spend before this run: W5's runs 1 to 40, $385.79 (`runs/log.jsonl`); W5's cap is $3,000.
 
 ### W5c — Blind check of W5 `checker`
 - Status: todo

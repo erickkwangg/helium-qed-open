@@ -3407,3 +3407,83 @@ All 5 pass.
 
 1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
 2. Without that decision, D1 part 2 is done except its optional parts. A method check left, which changes no verdict: the amplitude's soft region at μ⁰, word by word, against R2's words in d dimensions (45b's optional third route). Also, as before, sharper 2³P inputs after a method step. The owner may prefer to pause W5 until the decision.
+
+## 50. Run 41 (2026-12-30, GitHub Actions run 52810754276; Claude Opus 5.5, max effort)
+
+### 50a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 4d7f088 | Rule D1 part 2, step 3d part 1 (`d1_chi_mu_regions.py`): the two regions of step 3b's amplitude exactly in ε, and R2's words in d = 3 − 2ε beside the soft region; pushed before any output |
+| 0244f73 | Step 3d part 1 applied once: `d1_chi_mu_regions.json` and `_output.txt`, committed as produced |
+| c8eceb4 | Tests, `tests/test_w5_d1_chi_mu_regions.py` |
+| (next) | This record, claim P-255, the task entry, the journal entry |
+
+Exact (SymPy), with quadrature checks. Internal: every input is our own committed output or code; no printed value is read. E₂ was not touched; the owner's decision (21g) is still pending.
+
+Why this step: 49g item 1 waits for the owner. Item 2 is 45b's optional third route: the amplitude's soft region at μ⁰, word by word, against R2's words in d dimensions.
+
+Not blind: I knew step 3b's and step 3c's values. While planning, I also estimated the d-dimensional word classes in my reasoning (not in code), including R = −½ dipole unit, before writing the script. The script, pushed before its output, is the record.
+
+### 50b. Step 3d part 1: the regions and the words in d dimensions (`d1_chi_mu_regions_output.txt`, 111 s)
+
+- **The split.** Step 3a's J_μ is a sum of two regions. The hard one (k ~ m) carries no μ^(−2ε); the soft one (k ~ μ) carries Mm = μ^(−2ε). Step 3b kept them apart and stored both μ⁰ components exactly in ε. This step reruns step 3b's code unchanged (107 s), reads every component, and checks the μ⁰ ones against the committed file (check 1).
+- **The words in d dimensions.** Step 3c's two kernels and its word rules, with dimensional regularization in place of the cutoff K, the regulator the amplitude's soft region has:
+  - the measure n(ε) = √π/(2Γ(3/2 − ε)Γ(1 + ε)), from (4πα)∫dᵈk/((2π)ᵈ2ω) in units α/π with (4π)^εΓ(1 + ε) pulled out; n(0) = 1;
+  - the transverse polarization average (d − 1)/d, and the LS words' angular average 1/d;
+  - the radial integrals as Γ functions, continued in d.
+  - The LS kernel (μ²/k²)⟨(Y + ω)⁻¹⟩ is kept as it is: it uses only current conservation and the sign of g₀₀ (a reading).
+- **Results, exact in ε** (χ = the q₁·q₂ coefficient; words per unit ⟨pXⁿp⟩):
+  - **Hard region at μ⁰ = step 2b's χ, exactly** (check 2). So at this order the photon mass enters only through the soft region, as the split predicts.
+  - **Soft region at μ⁰: Mm (1 − ε)/(3ε).**
+  - **The 1/μ term: −(3√π/16) Rh Mm/μ, with no other ε-dependence.** The X² words in d dimensions give exactly this: transverse −√π(1 − ε)/(2(3 − 2ε)), LS −√π(1 + 2ε)/(16(3 − 2ε)), whose sum is −3√π/16 for every ε (check 5). So step 3c's comparison, made at d = 3, holds at every order in ε.
+  - **Word A in d dimensions, at μ⁰: Mm [(1 − ε)/(2ε) + 1/6]** (transverse (1 − ε)/(2ε), LS 1/6 exactly).
+  - **The dipole unit** (37c's 2S, the X¹ words per unit ⟨v·Xv⟩): **Mm/(3ε) exactly** (transverse (1 − ε)/(ε(3 − 2ε)), LS 1/(3(3 − 2ε))).
+  - **The remainder R = soft − word A = −Mm/(6ε) = −½ × the dipole unit, exactly.**
+  - Through ε⁰: soft 1/(3ε) − (2/3) ln μ − 1/3; word A 1/(2ε) − ln μ − 1/3; R −1/(6ε) + (1/3) ln μ, with no constant. Hard plus soft gives step 3b's χ_R2 = −(2/3) ln μ − 1/6 (check 6).
+  - **Word A's gap in d dimensions**, A − (3/2) × dipole unit, is −Mm/3 exactly, with no pole. At ε⁰ it equals 37b's −1/3, found at d = 3 with the cutoff (check 7). The gap is ultraviolet finite, so the two regulators must agree on it.
+- **Other checks:**
+  - the radial formulas against quadrature at d = 2.6, where every one converges (k = tan θ, 120 digits): at most 2 × 10⁻⁵⁰ relative;
+  - n(ε) against its definition at ε = 0.2 and 0.37;
+  - every class's rational form against its Γ-function form;
+  - at ε = 0 the classes give step 3c's committed −π/6, −π/48, 1/9 and 1/6 (check 4).
+- **Controls**, each failing check 5 as it must, while still passing at ε = 0: the polarization average 2/3 kept in d dimensions, n(ε) = 1, the LS angular average 1/3 kept. So check 5 tests the d-dimensional pieces, which step 3c's test at d = 3 could not.
+- 8 of 8 checks pass. The output is identical under a second hash seed, apart from the timing.
+
+### 50c. What this settles
+
+- **The soft region at μ⁰ is not word A alone.** Word A carries ln μ with coefficient −1; the amplitude's soft region carries −2/3. The difference R is exactly −½ of a dipole unit.
+- **Word A alone sets the constant.** R has no constant at ε⁰ in dimensional regularization. So the soft region's constant, −1/3, is word A's, and that is word A's gap. This is why run 40 found χ_R2 − χ₀ = −1/3 = the gap: in d dimensions, χ_R2 − χ = soft = dipole unit + gap, term by term.
+- **Run 40's 1/μ match holds at every order in ε**, with the d-dimensional measure, polarization sum and angular average. That tests those pieces, which the d = 3 match could not see.
+- What R is made of is not derived. 41b names the candidates: R2's other words, H_L's parts and the relativistic corrections, which enter the (∇V)² block at μ⁰. A reading, not checked: in step 3c's census at μ⁰, the X¹ classes with four p's (the transverse pPXPp and the LS words with four P's) can reach the two-Coulomb amplitude at λ². Their second potential comes from the external states' Born terms, and p₂²G₀(p₂) = 2EG₀ − 2 leaves a local part. Step 3c's λ count assigned them no λ order (it counted only words with two X's).
+- No value or verdict changes. The per-term table's counts are unchanged: 13 agree, 2 in between, 8 more than 3U apart (each with an earlier explanation), 4 waiting for E₂.
+
+### 50d. Limits
+
+- The LS kernel is taken to hold in d dimensions unchanged. It is not re-derived there. The check of the 1/μ term at every ε supports it only as a whole with the other d-dimensional pieces.
+- The words are those of H = p²/2 + V. The magnetic coupling and the charge density's corrections are still argued, not computed (49d).
+- The rerun of step 3b uses its code unchanged. The check against its committed file tests reproducibility, not its correctness.
+
+### 50e. Mistakes and corrections in run 41
+
+None reached a committed output.
+- **Before the push**, scratch runs of the word routine and its quadrature, outside the repository (they read no target and write nothing): four, counting three trials of the quadrature alone. The push's commit message says "a scratch run". The first showed that two quadratures with slow tails at d = 2.6 reached only 2 × 10⁻²² relative at 50 digits, against the check's tolerance of 10⁻²⁵. The tanh-sinh nodes stop near 10^(−dps), which leaves (10^(−dps))^0.4 of a φ^(−0.6) endpoint. Fixed before the push: k = tan θ, both endpoints moved to 0, 120 digits, tolerance 10⁻⁴⁰. A first try with the substitution alone at 50 digits did not help; the docstring of `quad_radial` says why.
+- In my first draft of the tests, the powers of ω in the mpmath route were one too high, and the working precision was too low for the same endpoint reason. Both were fixed before the commit; the final tests pass.
+- In my first draft of this section, the heading's Actions run ID was a placeholder, not read from the environment (run 36's slip again). Fixed before the commit.
+- In my first draft of the task entry, the spend before this run was a placeholder, not summed from `runs/log.jsonl`. The log gives $385.79 for W5's runs 1 to 40. Fixed before the commit.
+
+### 50f. Status of the claims
+
+New claim P-255 (step 3d part 1), at `derived`. Not checked by W5c or an expert.
+
+Tests: `tests/test_w5_d1_chi_mu_regions.py`. The 4 fast tests take about 5 s:
+- the committed values as produced;
+- the six word classes recomputed in mpmath at ε = 0.2 and 0.37 from their definitions: the measure from Ω_d/(2π)^d, the averages, the radial integrals by quadrature and the word coefficients from a series of 1/(ω + x + κ). No code is shared with the script. The same test checks R = −½ dipole unit, the gap −1/3 and the 1/μ sum −3√π/16 at those ε;
+- the controls, and that each vanishes at ε → 0.
+
+A slow test reruns the script in a temporary directory and reproduces both files. Results: the journal entry.
+
+### 50g. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. Without that decision: step 3d part 2, R from words. Take step 3c's μ⁰ classes beyond word A, in d dimensions: first the X¹ classes with four p's. Find each one's local λ² part in the one-electron two-Coulomb amplitude from the Born series of the scattering states (plane waves, G₀ = (E − p²/2)⁻¹, symmetrized under p₂ → p₁ + p₃ − p₂ as in 46c). Then see whether they sum to R = −Mm/(6ε). If they do not, the relativistic corrections (H_L) are next. A method check; it changes no verdict. The owner may prefer to pause W5 until the decision.

@@ -9184,3 +9184,34 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without that decision, the χ derivation (D1 part 2) is done except its optional parts. One method check is left, and it changes no verdict: the finite soft part, piece by piece. The owner may prefer to pause W5 until the decision.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-30 18:44 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 41)
+- Did:
+  - CI's last run on main was cancelled (at 273d304), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Took the optional check run 40 left: the low-momentum part of χ's amplitude, piece by piece.
+  - Background: χ is the strength of the self-energy's term in the square of the electric field. Run 39 derived it with a tiny photon mass μ (our scheme "R2"). Its loop integrals split into two parts: photon momenta near the electron mass ("hard") and near μ ("soft"). The earlier code kept the two apart, so each can be read on its own.
+  - I wrote one script that reads both parts exactly, for any number of dimensions. It sets the soft part beside R2's low-energy theory, computed in the same dimensional scheme. I pushed it before its output.
+- Found:
+  - **The hard part is exactly the χ we derived without a photon mass** (run 37), in any dimension. So the photon mass changes only the soft part, as it should.
+  - **Run 40's 1/μ match holds in any dimension**, not only in three. This tests the dimension-dependent pieces of the low-energy theory, which run 40 could not see. Three deliberately wrong versions fail.
+  - **The soft part is not one term of the low-energy theory alone.** The main term ("word A") gives the soft part's constant exactly, and that constant is the small mismatch run 40 matched. The rest is exactly −½ of another standard piece (the "dipole unit"). It changes how χ depends on μ, not its constant.
+  - Which pieces of the low-energy theory make up that rest is not derived yet. That is the next step.
+  - All 8 checks pass. The output is the same under a second hash seed.
+  - No value changed. The per-term table's counts are unchanged: 13 agree, 2 in between, 8 more than 3U apart (each with an earlier explanation), 4 waiting for E₂.
+  - New claim P-255 (derived). Internal: no printed value used. Not blind: I knew the earlier values and estimated the result in my head before writing the script. Not checked by the blind checker W5c or an expert.
+  - **Mistakes:**
+    - Before the push, scratch runs of one routine showed that two numerical integrals could not meet the script's tolerance. I fixed the method before the push.
+    - In the first drafts of the tests and of this record: two slips in the tests, and placeholders for the Actions run ID and the spend. All were fixed before the commit.
+  - **Tests:**
+    - The fast set, in three parallel parts on the run's starting commit (5c1f841, 18:31 to 18:46 UTC, in a separate copy of the repository): 2,770 passed, 34 skipped, none failed. This run changed no existing code file. It added one script and one test file, whose fast tests are not in that count.
+    - The new file `tests/test_w5_d1_chi_mu_regions.py` in full: 5 passed (86 s). One test recomputes every piece in a different library from its definition, with no code shared with the script.
+    - The tests that read the claims, the task list and the journal passed on the final text.
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 40, $385.79. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 40: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Without that decision: the rest of the soft part from the low-energy theory's other terms (NOTES 50g). A method check; it changes no verdict. The owner may prefer to pause W5 until the decision.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress
