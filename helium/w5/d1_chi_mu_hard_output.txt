@@ -1,0 +1,21 @@
+W5 stage D1 part 2, step 3b: chi of delta H_3 at photon mass from its own amplitude (NOTES 45b, 48f)
+Units: alpha/pi; photon mass mu, mu -> 0 with O(mu) dropped, ln_mu = ln(mu/m), m = 1; D = 4 - 2 eps for the ultraviolet poles only; (4 pi)^eps Gamma(1 + eps) pulled out; T^(1) = chi q1.q2 at lam^2
+
+  mu^0 part of the symmetrized lam^2 kernel (through eps^0): {'s11': '0', 's22': '2*ln_mu/3 + 1/6', 's12': '-2*ln_mu/3 - 1/6', 's13': '2*ln_mu/3 + 1/6', 's23': '-2*ln_mu/3 - 1/6'}
+  chi_R2 (mu^0, through eps^0): -2*ln_mu/3 - 1/6   gated by check 7: True
+  reading at rest: -2*ln_mu/3 - 1/6
+  negative-power parts (symmetrized, lam^2): {"(-1, 1, 1)": {"at_eps0": {"s11": "0", "s22": "3*pi/16", "s12": "-3*pi/16", "s13": "3*pi/16", "s23": "-3*pi/16"}, "q1q2_coefficient": "-3*pi/16", "is_multiple_of_q1q2": true}}
+  lam^0 negative-power parts: {}
+  dm, dZ (mu^0): {'dm_mu0': '1 + 3/(4*epsilon)', 'dZ_mu0': '-ln_mu - 1 - 1/(4*epsilon)'}
+  negative controls: {'F2_wrong_sign_V1_pole_free': False, 'hard_region_alone_chi_mu0': '1/6 - 1/(3*epsilon)'}
+
+  check 1_T0_numerator_is_2_at_lam0: True
+  check 2_Ward_dZ_equals_minus_F1(0)_per_component: True
+  check 3_no_pole_left_per_component: True
+  check 4_no_lam1_and_no_lam0_at_mu0: True
+  check 5_mu0_symmetrized_kernel_is_chi_q1.q2: True
+  check 6_ln_mu_coefficient_is_2_chi_m1: True
+  check 7_gate_no_negative_power_q1.q2_part: False
+  check 8_reading_at_rest_agrees: True
+  check 9_negative_controls_fail: True
+All checks pass: False

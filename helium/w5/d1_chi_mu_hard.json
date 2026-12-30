@@ -1,0 +1,79 @@
+{
+ "all_checks_pass": false,
+ "checks": {
+  "1_T0_numerator_is_2_at_lam0": true,
+  "2_Ward_dZ_equals_minus_F1(0)_per_component": true,
+  "3_no_pole_left_per_component": true,
+  "4_no_lam1_and_no_lam0_at_mu0": true,
+  "5_mu0_symmetrized_kernel_is_chi_q1.q2": true,
+  "6_ln_mu_coefficient_is_2_chi_m1": true,
+  "7_gate_no_negative_power_q1.q2_part": false,
+  "8_reading_at_rest_agrees": true,
+  "9_negative_controls_fail": true
+ },
+ "chi_R2_gated_by_check_7": true,
+ "chi_R2_mu0_through_eps0": "-2*ln_mu/3 - 1/6",
+ "chi_at_rest_mu0_through_eps0": "-2*ln_mu/3 - 1/6",
+ "inputs": [
+  "helium/w5/d1_chi_engine.py, d1_chi_hard.py, d1_chi_sym.py, d1_chi_mu_engine.py (imported unchanged; step 3a's form factors and self-energy recomputed here, exact in eps per component)"
+ ],
+ "lam0_negative_power_parts": {},
+ "method": "step 2's amplitude (Feynman gauge, on-shell scheme, exact tree propagators, form factors subtracted) with step 3a's J_mu; every component (power of mu, mu^(-2 eps), Gamma(1/2 + eps)) carried separately through the division by p2^2 - 1 and step 2b's symmetrization",
+ "mu0_components_structure": {
+  "(0, 0, 0)": {
+   "coefficients": {
+    "s11": "0",
+    "s12": "-(epsilon - 1)*(epsilon + 1)*(2*epsilon**2 - epsilon + 2)/(6*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+    "s13": "(epsilon - 1)*(epsilon + 1)*(2*epsilon**2 - epsilon + 2)/(6*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+    "s22": "(epsilon - 1)*(epsilon + 1)*(2*epsilon**2 - epsilon + 2)/(6*epsilon*(2*epsilon - 1)*(2*epsilon + 1))",
+    "s23": "-(epsilon - 1)*(epsilon + 1)*(2*epsilon**2 - epsilon + 2)/(6*epsilon*(2*epsilon - 1)*(2*epsilon + 1))"
+   },
+   "multiple_of_q1q2": true
+  },
+  "(0, 1, 0)": {
+   "coefficients": {
+    "s11": "0",
+    "s12": "-(epsilon - 1)/(3*epsilon)",
+    "s13": "(epsilon - 1)/(3*epsilon)",
+    "s22": "(epsilon - 1)/(3*epsilon)",
+    "s23": "-(epsilon - 1)/(3*epsilon)"
+   },
+   "multiple_of_q1q2": true
+  }
+ },
+ "mu0_symmetrized_kernel_through_eps0": {
+  "s11": "0",
+  "s12": "-2*ln_mu/3 - 1/6",
+  "s13": "2*ln_mu/3 + 1/6",
+  "s22": "2*ln_mu/3 + 1/6",
+  "s23": "-2*ln_mu/3 - 1/6"
+ },
+ "negative_controls": {
+  "F2_wrong_sign_V1_pole_free": false,
+  "hard_region_alone_chi_mu0": "1/6 - 1/(3*epsilon)"
+ },
+ "negative_power_parts_symmetrized_lam2": {
+  "(-1, 1, 1)": {
+   "at_eps0": {
+    "s11": "0",
+    "s12": "-3*pi/16",
+    "s13": "3*pi/16",
+    "s22": "3*pi/16",
+    "s23": "-3*pi/16"
+   },
+   "is_multiple_of_q1q2": true,
+   "q1q2_coefficient": "-3*pi/16"
+  }
+ },
+ "pole_free": {
+  "SE": true,
+  "V1": true,
+  "V2": true
+ },
+ "renormalization": {
+  "dZ_mu0": "-ln_mu - 1 - 1/(4*epsilon)",
+  "dm_mu0": "1 + 3/(4*epsilon)"
+ },
+ "stage": "W5 D1 part 2, step 3b (NOTES 45b step 3, 48f): chi of delta H_3 at photon mass from its own amplitude",
+ "units": "alpha/pi; photon mass mu, mu -> 0 with O(mu) dropped, ln_mu = ln(mu/m), m = 1; D = 4 - 2 eps for the ultraviolet poles only; (4 pi)^eps Gamma(1 + eps) pulled out; T^(1) = chi q1.q2 at lam^2"
+}
