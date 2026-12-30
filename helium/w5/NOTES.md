@@ -1456,3 +1456,139 @@ This does the first half of 26h item 5. In push order: 64bd17a (the derivation, 
   - a negative control: a changed (P₁·q)(P₂·q)/q² coefficient passes the derivation's own checks but fails three comparison rows.
 - New claim P-223 (derived). Not checked by W5c or an expert.
 - **Next**, replacing the first half of 26h item 5: step 5, E_SE's values for 2³S and 2³P from E_SE^A (26b), this coordinate form and δ (26i), with E₂ kept as a symbol until the owner decides. Then the total of the four terms, the two-field vertices on the energy shell, and D10. 26h items 1 and 4, and 26i's next steps, stand.
+
+## 27. Run 18 (2026-12-30, GitHub Actions run 52659870111; Claude Opus 5.5, max effort)
+
+### 27a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| a1aab40 | Stage D9 part 4 derived: `d9_se_qbasis.py` with its output (`d9_se_qbasis.json`, `_output.txt`); pushed before its comparison |
+| 71d4585 | Its comparison: `compare_d9d.py`, `_output.txt`, `compare_d9d.json` (with its source-line check, and a check against C0's transcription) |
+| c5923b6 | Tests, `tests/test_w5_d9d.py`; `compare_d9d.py` now exits with an error when a row differs (its output unchanged) |
+| 3ca28db | Rule S6 (docstring of `s6_se.py`), task step 5 part 2, pushed before any value (a dry run on made-up inputs tested the code) |
+| f98a3b2 | Rule S6 applied once: `s6_values.json`, `_output.txt` |
+| 5d6bea4 | Its comparison for He⁺ only: `compare_s6.py`, `_output.txt`, `compare_s6.json` (with its source-line check) |
+| 2d3895e | Tests, `tests/test_w5_s6.py` |
+| 08f25b3 | Stage D9 part 4b derived: `d9_ident.py` with its output (`d9_ident.json`, `_output.txt`); pushed before its comparison |
+| 52410ed | Its comparison: `compare_d9e.py`, `_output.txt`, `compare_d9e.json` (with its source-line check) |
+| 31cfeac | Tests of part 4b (in `tests/test_w5_d9d.py`) |
+
+D9 parts 4 and 4b are exact (SymPy), except one numerical check of an identity (an estimate). Rule S6's helium values are estimates; He⁺ is exact. Not blind: I had read PYP21's printed E_SE (lines 297–334), the identity (ident) and Table 5. While planning, in my reasoning and not in code, I had converted several of our blocks to the Q basis and seen that they give the printed coefficients. The protection is the order of work: the derivation before its comparison, and the rule before its values.
+
+E₂ was not touched; the owner's decision (21g) is still pending. E₂ enters only as the symbol h₂. No value of h₂ is used anywhere in this run, ours or the paper's.
+
+### 27b. Stage D9 part 4: E_SE's first-order part in PYP21's Q basis (`d9_se_qbasis.py`, under 1 s)
+
+- **Inputs, all ours:** E_SE^A (26b, `d7_sum.json`), E_SE^B in coordinate form (26j, `d7_coord.json`), χ₀ = 1/6 and δ (26i, `d7_matching.json`).
+- **Conventions.**
+  - LP = ln(α⁻²/2), PYP21's logarithm. So 26b's L = 2LP, and ln α = −(LP + ln 2)/2.
+  - λ is kept in every coefficient. Each is also given at λ → 1, PYP21r's convention (line 1787). For δ, λ → 1 is the substitution ln Λ → ln α² that 26i records as the paper's step. That λ cancels against E_L (W3) and E_exch (W4) is C1's row 8, still not done.
+  - On triplets σ₁^{ij}σ₂^{ij} = 2 (the convention of `d6_e5_e6.py`); this enters the σ₁·σ₂ N·F block.
+- **Conversion.** Only Table 4's definitions (lines 754–832) and the 1 ↔ 2 symmetry of |ψ|² are used:
+  - πZδ³(r₁) = (Z/4) × Q₁'s operator;
+  - N₁·F = Z × Q₁₈'s operator;
+  - the u₁ and Y₁ blocks expand into monomials in 1/r₁, 1/r₂ and 1/r;
+  - p δ³(r) p = Q₆T/(4π);
+  - P^iP^j(δ^ij r² − 3r^ir^j)/r⁵ = −Q₂₅'s operator;
+  - ln r/r⁴ = Q₅₄ − γQ₁₀, so γ cancels in Q₁₀ (a check);
+  - E_δ = δZ³⟨δ³(r₁) + δ³(r₂)⟩ = (1/π)(δZ³/2)Q₁.
+- **Two forms.**
+  - "Own": our operator set, with Q₆₄ = p^i(δ^ij r² − 3r^ir^j)/r⁵p^j kept. It uses no identity.
+  - "Paper basis": Q₆₄ replaced by PYP21's identity (ident) (lines 262–266), Q₆₄ = Q₆T/6 + (Z/2)Q₁₈ − Q₁₀/2. The identity was derived afterwards, in part 4b (27c2). This script checks it numerically on our own expectation values (an estimate): the residual is 1.05 × 10⁻¹⁰ for 2³S (sum of u 3.3 × 10⁻¹⁰) and 5.6 × 10⁻⁷ for 2³P (sum of u 6.6 × 10⁻⁷).
+- **Result** (inside (1/π){…}, λ → 1, paper basis), for example:
+  - Q₆T: −1039/1350 − (49/45)LP;
+  - Q₁₈: −(1271/360)Z − (8/3)LP·Z;
+  - Q₂₅: 1/60; Q₅₄: −4/3; Q₅₇: (163/120 + LP)Z²;
+  - Q₁₀: 761/180 − (2/3) ln 2 + 2LP − h₂;
+  - the S_HR coefficient: 5/9 + (2/3)LP.
+  - The form "own" differs only in Q₆T (−527/675 − (49/45)LP), Q₁₀ (767/180 − (2/3) ln 2 + 2LP − h₂), Q₁₈ (−(1283/360)Z − (8/3)LP·Z) and Q₆₄ (1/15).
+  - The rest is in `d9_se_qbasis_output.txt`.
+- **h₂ enters only Q₁₀'s coefficient, as −h₂** (a check).
+- 10 built-in checks; all pass. The output is the same under three hash seeds.
+
+### 27c. Compared after the push (`compare_d9d_output.txt`): 48 of 48 rows equal
+
+- Compared with PYP21's lines 297–326 and the S_HR coefficient of line 333: each coefficient's constant, LP and LP² parts.
+- The transcription in the script is identical to C0's (`formulas.py`, SE_FIRST and SE_SEC's S_HR coefficient). C0 checked its transcription mechanically, and C0c re-assembled Table 5 blind.
+- Both sides have the same operator set. All 40 cited fragments are on their lines.
+- **Not compared: Q₁₀'s constant (its rational and ln 2 parts).** It contains −h₂, and E₂'s comparison waits for the owner (21g). Q₁₀'s LP part (2) is compared; E₂ cannot reach it.
+- What this tests: the conversion of our sum (26b, 26i, 26j) into the paper's operator basis. The identity (ident) was its only outside step, and part 4b (27c2) now derives it.
+
+### 27c2. Stage D9 part 4b: the identity (ident), derived (`d9_ident.py`, 30 s), added after 27c
+
+- **Route.** W = F·p + p·F with F = r/r³, in the relative coordinate r (p = (p₁ − p₂)/2 is conjugate to r, and p₁²/2 + p₂²/2 = P²/4 + p²). On an eigenstate of H₀, ⟨[H₀, W]⟩ = 0.
+- **Steps, each checked in code:**
+  - the commutators [p², W] and [V, W] = 2iF·∇V, on a test function at a point away from r = 0;
+  - helium's F·∇ᵣV = (Z/2)(r₁/r₁³ − r₂/r₂³)·r/r³ − 1/r⁴;
+  - the distributions at r = 0, from exact fluxes through a small sphere: ∂ⱼ(rⁱ/r³) has (4π/3)δⁱʲδ³(r), and ∇²(1/r) = −4πδ³(r);
+  - the rule ∫ψ²∇²δ³ = 2⟨p δ³(r) p⟩ for ψ(0) = 0;
+  - then ⟨[H₀, W]⟩ = 0, solved for Q₆₄ in SymPy from those fluxes: **Q₆₄ = (2π/3)⟨p δ³(r) p⟩ + ⟨F·∇V⟩/2**.
+- **Exact model checks.** The general form holds on two solvable p-wave states of one particle: z e^(−r²/2) of p² + r² (both sides 4π/3) and z e^(−r/2) of p² − 2/r, a Coulomb case (both sides 2π). It fails without the 2π/3 term, and it fails for z e^(−r²), which is not an eigenstate.
+- 18 built-in checks; all pass. The output is the same under two hash seeds.
+- **Compared after the push** (`compare_d9e_output.txt`) with lines 262–266: **3 of 3 terms equal** (2π/3, Z/4, −1/2). All 5 cited fragments are on their lines.
+- So the comparison of 27c no longer rests on an underived step. Our values (rule S6) use the form "own", which never needed the identity.
+- Not blind: I knew the printed identity, and I had worked out the route in my reasoning before writing code.
+
+### 27d. Task step 5, part 2: E_SE with u (rule S6; `s6_se.py`, 3 s)
+
+- **Inputs** (named in the rule before any value):
+  - the coefficients of 27b, form "own", at λ → 1;
+  - rule S5's helium inputs, imported unchanged (Q_k with u from H3 and H5, S_HR from SH2 and SP3, E₀, E⁽⁴⁾, α);
+  - the spin-dependent second-order part by the derived formula: SO1's 2³S sum (³Pᵉ + ¹Pᵉ + 2 × ³Dᵉ), and for 2³P PS1's Q_B and Q_C rows plus twice PS2's three Q_D rows (15e);
+  - h₂ kept as a symbol.
+- **Form.** E_SE = A + B·h₂, with B = −Q₁₀/π.
+- **u.** u_num(A) = Σ|∂A/∂x| u(x), as in rule S5; u(B) = u(Q₁₀)/π.
+- **Guards; all pass.** Among them: the forms "own" and "paper basis" give A within the identity's u; h₂ sits only in Q₁₀; He⁺'s value equals (Z⁶/π)F_H at ln Λ = 2 ln α.
+- **Values** (α⁷m):
+
+| | A | u_num(A) | B (× h₂) | u(B) |
+|---|---|---|---|---|
+| 2³S | −379.062 701 | 1.6 × 10⁻³ | −0.008 456 470 | 8 × 10⁻¹¹ |
+| 2³P | −359.258 519 | 1.1 × 10⁻² | −0.013 798 148 | 3 × 10⁻⁹ |
+| He⁺(1s) | −367.553 512 208 (exact; E₂ does not enter) | 0 | — | — |
+
+  - In kHz: A = −51 611.054 (u 0.22) for 2³S and −48 914.628 (u 1.45) for 2³P. B is −1.151 kHz per unit of h₂ for 2³S and −1.879 kHz for 2³P.
+  - Parts at h₂ = 0, 2³S: first order −809.107 234, S_HR term +430.055 109, spin part −0.010 576.
+  - Parts at h₂ = 0, 2³P: first order −763.283 530, S_HR term +404.102 944, spin part −0.077 932.
+  - The largest parts of u: for 2³S, S_HR (1.0 × 10⁻³) and Q₅₇ (5.6 × 10⁻⁴); for 2³P, Q₅₇ (4.1 × 10⁻³), S_HR (3.1 × 10⁻³) and the spin rows (3.0 × 10⁻³).
+
+### 27e. Compared after the push (`compare_s6_output.txt`): He⁺ only
+
+- **He⁺(1s): agree.** Ours −367.553 512 against Table 5's −367.554 (line 847), |d|/U = 0.98, with U half a unit of the last digit.
+- This is no independent test of He⁺: by the matching (26i) our value is F_H at Λ → α². Ours minus PYP21's printed He⁺ formula (C0's transcription, lines 679–682, at ln Λ = ln α², line 689) is 4 × 10⁻¹³, which is the rounding of the 15 stored digits.
+- **Not compared: E_SE of 2³S and 2³P.** Every helium value is A + B·h₂, so a comparison needs a value of h₂. Rule S6 leaves that choice to the owner's decision on E₂ (21g). The two choices:
+  - the paper's printed E₂, which would test everything in E_SE except E₂;
+  - ours, which would also compare E₂ with the paper.
+- All 3 cited fragments are on their lines.
+
+### 27f. Mistakes and corrections in run 18
+
+None changed a value. All were caught before a push of the affected file.
+- The first `d9_se_qbasis.py` cited two wrong Table 4 lines (823 for Q₅₇, 830 for Q₆₄). I found them by searching the source before the first run.
+- It also held an unused helper function and an output label that called the product E⁽⁴⁾⟨1/r⟩ "1/r". Both were fixed.
+- The first `compare_s6.py` had two cited fragments in the wrong form (the He⁺ formula's label and the Λ → α² phrase). Its own source check caught both.
+- The first dry run of `s6_se.py` stopped on a wrong key name.
+- `compare_d9d.py` first exited with 0 even when a row differed. I changed it in c5923b6, so that its negative-control test can see the failure. Its output did not change.
+- The first `d9_ident.py` did step 5's short algebra in its docstring, not in code (CLAUDE.md: no hand algebra). Before the push it was moved into code, solved from the computed fluxes.
+- Two harmless slips in my commands. I ran `d9_ident.py` under two hash seeds at the same time, so both wrote the same output file; I checked the file afterwards. And one `git pull --rebase` refused to run because the record files were still being edited; it ran again with `--autostash`.
+
+Tests: `tests/test_w5_d9d.py`, 10 tests (one slow, the 30 s re-run of `d9_ident.py`); all pass with the sources (33 s; 3 s without the slow one). `tests/test_w5_s6.py`, 7 tests; all pass with the sources (8 s). No test rewrites a committed file: the scripts run in a temporary copy of the folder layout, S6's values are recomputed in memory, and its dry run writes nothing (a test checks the file times). Negative controls:
+- a changed N·F constant passes the derivation's own checks but fails exactly one comparison row, Q₁₈'s constant;
+- a 2³P Q₆₄ moved by 10⁻⁵ fails the identity check;
+- a solved form with π/3 in place of 2π/3 fails exactly one row of `compare_d9e.py`;
+- an h₂ moved into another coefficient breaks the form B = −Q₁₀/π.
+
+### 27g. Status of the claims
+
+New claims P-224 (D9 part 4 with its comparison), P-225 (rule S6's values and the He⁺ comparison) and P-226 (D9 part 4b, the identity), at `derived`. Not checked by W5c or an expert.
+
+### 27h. Not done; next steps
+
+1. **The owner's decision on E₂ (21g).** Once it is made:
+   - compare E_SE of 2³S and 2³P with Table 5 (A + B·h₂ at the chosen h₂, U = u_num(A) + |h₂|u(B) + half a unit);
+   - form the total of the four terms (S5 and S6, with u from the joint budget, not the sum of the four u), which is W5's preregistered row;
+   - add Q₁₀'s constant to 27c and the q block's constant to 26c.
+2. The λ cancellation with W3 and W4 (C1's row 8), which also covers the paper's ln Λ → ln α² step (26i).
+3. The two-field vertices on the energy shell, then D10 (A2's check C3: the two-electron contact operators in a second scheme).
+4. Sharper 2³P inputs: the spin rows (15g) and Q₅₇. They set 2³P's u (1.1 × 10⁻², about 1.5 kHz).

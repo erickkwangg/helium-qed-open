@@ -8380,3 +8380,38 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - New claim P-223 (derived). Tests: `tests/test_w5_d7c.py` now has 25 tests; all pass with the sources (11 s).
 - Next: E_SE's values for 2³S and 2³P (step 5), with E₂ kept as a symbol until the owner decides. Then the cancellation of the cutoff λ, the ln Λ → ln α² step and the total of the four terms (NOTES 26h to 26j).
 - Status: in progress
+
+## 2026-12-30 02:40 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 18)
+- Did:
+  - CI's last run on main was cancelled (at 801ce04), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. In this run E₂ enters only as an unknown symbol, h₂. No value of h₂ is used anywhere, ours or the paper's.
+  - Rewrote E_SE's first-order part, built from our own pieces in runs 7 to 17, in the paper's list of standard operators, its Table 4 (stage D9 part 4). The paper prints E_SE in that form, and our expectation values exist for those operators.
+  - Wrote rule S6 for E_SE's values with uncertainties, pushed it, then applied it once (task step 5, part 2).
+  - Derived in code an identity between expectation values that the paper uses to simplify its formula (stage D9 part 4b).
+  - Each step was pushed before a separate script compared it.
+- Found:
+  - **Our E_SE formula equals the paper's printed one: 48 of 48 compared coefficients.** Not compared: one constant that contains E₂.
+  - **The paper's identity follows from our derivation: 3 of 3 terms equal.** It also holds exactly on two solvable test cases, and fails where it should.
+  - **E_SE's values, with E₂ as the symbol h₂** (units α⁷m):
+    - 2³S: −379.062 701 − 0.008 456 h₂ (u 0.0016);
+    - 2³P: −359.258 519 − 0.013 798 h₂ (u 0.011);
+    - one unit of h₂ moves 2³S by 1.15 kHz and 2³P by 1.88 kHz.
+  - He⁺(1s): −367.553 512, which agrees with Table 5's −367.554. This is no independent test: by construction it is the known hydrogen-like result.
+  - **The helium values are not compared with Table 5 yet.** That needs a value of h₂, which is part of the owner's decision on E₂.
+  - No new error found. Not blind: I had read the printed formula, the identity and Table 5 before writing code. Not checked by the blind checker W5c or an expert. New claims P-224 to P-226 (derived).
+  - **Mistakes**, none affecting a value, all caught before the affected file was pushed:
+    - two wrong line numbers and two wrong quoted fragments;
+    - a wrong key name and an unused helper;
+    - one short step of algebra first written in a comment, now in code;
+    - a comparison script that first exited without an error when a row differed (fixed; its output is unchanged).
+  - **Tests:**
+    - The fast set, in four parallel parts (02:18 to 02:29): 2,643 passed, 6 skipped, none failed.
+    - The new files in full, with the sources: `tests/test_w5_d9d.py` 10 passed (33 s); `tests/test_w5_s6.py` 7 passed (8 s).
+    - The tests that read the claims and the task list passed on the final text.
+  - **Spend** before this run: W5's runs 1 to 17, $188.63. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner** (part of the E₂ decision): which value of h₂ should the helium E_SE comparison use? The paper's printed E₂ would test everything except E₂. Ours would also compare E₂ with the paper. Or both.
+  - Then that comparison, and the total of the four terms, which is W5's preregistered result. After that, the cancellation of the cutoff λ with W3 and W4, and the rest of NOTES 27h.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress
