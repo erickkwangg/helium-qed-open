@@ -8714,3 +8714,14 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - No number changed. Claim P-239 and the task entry now say this. The preview's tests pass, including its slow rerun.
 - Next: as in the entry above; step 2 has one assumption left to derive (NOTES 36g, 36h).
 - Status: in progress
+
+## 2026-12-30 09:00 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 27, second addendum)
+- Did: with time left, took step 2 of the second scheme: the first two-electron piece, the spin–spin (σ₁·σ₂q²) part of the self-energy. I derived the preview's last assumption, about how the soft photons treat that piece.
+- Found:
+  - **The spin–spin piece is the same in both schemes**: 43/216 − (2/9)(ln 2 + ln Λ). The photon mass and the cutoff drop out.
+  - Step 1's method works unchanged with the spin-dependent interaction between the electrons. The soft photon's own coupling to the spin adds only a term that grows with the cutoff, and it cancels against the same term from the other side.
+  - So the −2/27 that the earlier audit (A2, row SE16) flagged is not a slip in our assembly: a scheme without it gives the same total.
+  - New claim P-240 (derived). Internal: no printed value used. Not blind: the preview had already shown what the answer had to be. Not checked by W5c or an expert.
+  - Tests: the new test reruns the script (3 s); the test file passes in full (6 fast, 2 slow).
+- Next: the owner's E₂ decision, as above; then step 3, the q² and P₁·P₂ pieces (NOTES 36g).
+- Status: in progress

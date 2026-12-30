@@ -2252,8 +2252,7 @@ New claim P-239 (steps 1 and the preview, 36b–36d), at `derived`. Internal; no
 ### 36g. Not done; next steps
 
 1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
-2. D10 part 5, step 2: derive assumption B of 36d in code (A follows from D6's kernel; 36h).
-   - B: the soft loop with the Fermi contact term as the potential. That means its scalar and longitudinal parts, and the soft photon's own spin coupling σ·B. That coupling should add only powers of K, which cancel against the tail's; this must be shown, not assumed.
+2. D10 part 5, step 2 is done (36i): the σ₁·σ₂q² block agrees in both schemes. Next is step 3, the q² and P₁·P₂ blocks.
    - Then the q² and P₁·P₂ blocks (step 3). H₉'s P₁·P₂ row is exactly 8F₁′. Its q² row comes from the kernel F₁′/2 + F₁″ + F₂′/2 (d6_e9_e11.json, `ee_kernel_over_e2`), so its d-dependence must be paired with the tail's the same way as in 36d.
 3. As before (35f items 3 and 4): sharper 2³P inputs only after a method step; Q₅₇ of 2³S at quadrature order 12; the off-shell vertex check; the A² vertex of E₂ once the owner has decided; E₉ in d = 5.
 
@@ -2267,4 +2266,23 @@ Tests: `tests/test_w5_d10_r2.py`, 5 fast tests (about 2 s) and 2 slow ones (the 
   - so only the form factors and the isotropic 1/d carry the regulator, and at d = 3 with photon mass H₉ = (4/3)c(F(μ)) = (2/3)(F₁′ + F₂′)_μ. That is assumption A.
 - So of 36d's two assumptions only B is left. 36g item 2 said to derive A and B; it now says B, because A is settled here. The preview's numbers are unchanged.
 - Tests: `tests/test_w5_d10_r2.py` now also checks the new flag; all 7 pass (the preview's slow rerun again).
+
+### 36i. Second addendum: step 2, the σ₁·σ₂q² block in R2 (`d10_r2_ss_block_output.txt`, 3 s)
+
+- **What.** The block's two sources with a pole are redone in R2: the low-energy tail and H₉. The pole-free group (1/24) is the same in both schemes. So R2's block is H₉(μ) − S_block + T_block + 1/24.
+  - H₉(μ) is D6's kernel at d = 3 with step 1's form factors (36h): −(2/9) ln μ − 1/36.
+  - T_block is the d = 3 tail, c_T(3)·T, with c_T(d) = 2/d from D4's E_L1 coefficient: (2/9)(ln K − ln Λ).
+  - S_block is the soft region below K. It is derived here (assumption B of 36d), in two parts.
+- **B1, the potential.** The soft loop on electron a sees the rest of H⁽⁴⁾ as a potential; here that is the Fermi contact term H_F, a function of r₁ − r₂ times a constant spin matrix. Every identity step 1 used holds for such a potential, for both electrons, checked on a generic two-electron function: the double commutator, current conservation, and the commutator with k·p_a. So step 1's transverse, longitudinal and scalar parts carry over: S_block = c_T(3)·S = (2/9)[ln(2K/μ) − 5/6].
+- **B2, the soft photon's own spin coupling** −(e/2)σ_a·B, which a spin-independent potential does not see:
+  - its cross term with the p·A coupling averages to zero over the polarizations and directions;
+  - its square gives, at first order in H_F, ∫₀^K k⁴/ω³ dk → K²/2 as μ → 0: a pure power, with no ln K, no ln μ and no constant;
+  - the massless tail gives (K² − Λ²)/2, so K² cancels in T − S; Λ² is a power of the cutoff, dropped as in every low-energy part;
+  - the term is there (Σᵢ[σ₁ⁱ,[σ₁·σ₂, σ₁ⁱ]] = −8σ₁·σ₂ with explicit matrices); only its form makes it harmless.
+- **Result:** R2's block = 43/216 − (2/9)(ln 2 + ln Λ), **equal to D7's block** (from the pole map, in Λ). ln μ and ln K cancel. 18 built-in checks pass.
+- **Term by term the schemes differ.** In d dimensions H₉ is −11/108 − 1/(9ε) and the tail 7/27 + … + 1/(9ε). In R2 H₉ is −1/36 − (2/9) ln μ and the tail has no constant. The 5/6 again comes from the soft region, and SE16's ±2/27 do not occur at d = 3. Only the sums agree.
+- **What this settles.** A2's row SE16 (the O(ε) part of the spin average in H₉) is not a slip in our assembly. In d dimensions it is paired with the tail's (36d), and a scheme without it gives the same block. The block enters E_SE through ⟨σ₁·σ₂ q²⟩, so this tests a two-electron piece of E_SE's logarithm-carrying constant, not only the one-electron limit.
+- **Limits and how it was done.** Not blind: the preview (36d) had already shown what B had to give, and B was derived after it. The derivation and its internal comparison with D7 are in one script, since D7's value is our own, as in step 0. Recoil in the soft region is dropped at leading order in 1/m; terms of second order in H⁽⁴⁾ are not included. The magnetic reduction of H₉ is D6's (explicit Clifford matrices), not redone.
+- **36g item 2 was wrong after this step** (it said to derive B); it now points to step 3.
+- Tests: `tests/test_w5_d10_r2.py` gained a fast test that reruns the script (3 s) and checks the block; 6 fast tests and 2 slow ones, all pass.
 
