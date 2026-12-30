@@ -2972,6 +2972,21 @@ All 4 pass. No test rewrites a committed file.
 
 ## 45. Run 36 (2026-12-30, GitHub Actions run 52767212636; Claude Opus 5.5, max effort)
 
+### 45a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 1498540 | Design of D1 part 2 (45b): χ of δH₃ from its own amplitude, in both regularizations; pushed before any of its code |
+| 2c51054 | Rule D1 part 2, step 1 (`d1_chi_engine.py`): the engine, checked on the one-loop vertex; pushed before any output |
+| 5f4c988 | Fixes to its checks and its slow step, before any output (45e) |
+| d9c51a9 | The rule applied once: `d1_chi_engine.json` and `_output.txt` |
+| 1614305 | Tests, `tests/test_w5_d1_chi_engine.py` |
+| (next) | This record, claim P-250, the task entry, the journal entry |
+
+Exact (SymPy), with numerical checks of the integral table. Internal: the targets are our own committed D1 form factors; no printed value is read. E₂ was not touched; the owner's decision (21g) is still pending.
+
+Why this step: 44g item 1 waits for the owner. Item 2, χ at photon mass from its own amplitude, takes several runs and starts with a design step. The design (45b) covers both regularizations, because the same amplitude gives χ in d dimensions too, which has so far rested on F_H (26i). Step 1 of the design fitted the rest of the run.
+
 ### 45b. Design of D1 part 2: χ from its own amplitude, in both regularizations (pushed before any of its code)
 
 - **Purpose.** χ is the coefficient of PYP21r's δH₃ = (e²/m³)E²χ, χ = (α/π)(1/6 − 1/(3ε)) (PYP21r lines 324–342, taken from JCP05). Here it has two routes so far, both resting on the same group's results: its pole from our own pole cancellation (26b) and its constant from the matching to F_H (26i), with JCP05's n-dependence as a consistency check (compare_d7i). Its photon-mass counterpart χ_R2 = −(2/3) ln(μ/m) − 1/6 is a definition fixed by R2's Z²/r₁⁴ block (41b), not a test. This stage derives both from the amplitude that defines χ. It would make χ₀ ours independently of F_H, and it would test word A's gap (37b), which only an independent χ_R2 can test (41c).
@@ -3012,3 +3027,52 @@ All 4 pass. No test rewrites a committed file.
 - **What it does not do:** χ's two-loop part and the vacuum-polarization diagram (not used by PYP21r, line 341); the transverse-photon parts of the off-shell vertex check; any helium value.
 - **Cost:** symbolic, a few minutes per step on the cloud runner (a judgment): traces of up to about twelve γ matrices, expansions in about seven variables to η⁴. If SymPy is too slow, FORM (CLAUDE.md allows it). No `needs-spark` part.
 - **Not blind:** I know both targets (1/6 − 1/(3ε) and 41b's χ_R2) and 37b's gap. The protection is the order of work: each script is pushed before its output, and each comparison script is written after.
+
+### 45c. Step 1: the engine, checked on the one-loop vertex (`d1_chi_engine_output.txt`, 34 s)
+
+- **What.** The one-loop vertex of an on-shell electron in Feynman gauge, with the engine 45b describes: D-dimensional traces by contraction identities, the hard-region expansion of both electron propagators around t, the on-shell integrals J(a, b), the Breit frame with explicit components, and the projections on γ^μ, P^μ and q^μ solved as power series in s = |q⃗|.
+- **Results, exact in ε**, against D1's committed forms (`d1_form_factors.json`, Feynman parameters):
+  - F₁(Q) − F₁(0) at Q¹ and Q², and F₂ at Q⁰, Q¹ and Q²: **all five equal D1's**, as rational functions of ε. At ε = 0 this includes F₂(0) = 1/2 and the slope pole −1/(6ε).
+  - F₁(0) before renormalization: (2ε − 3)/(4ε(2ε − 1)) = 3/(4ε) + 1 + O(ε), which is −δZ₂ on the shell and D1's stored value.
+  - c₃ = 0 at every order (current conservation); the projection's 1/Q and odd terms cancel.
+- **Checks:** 6 of 6 pass. The traces agree with explicit 4 × 4 matrices at D = 4 (exact integer arithmetic), including words with two interleaved contracted pairs. J(a, b) agrees with a one-parameter quadrature at D = 5.3 at four index pairs. Two controls change their targets: a wrong sign of the 2k·P terms changes F₁ at Q¹, and D = 4 in the contraction identities changes F₂(0). The output is identical under two hash seeds.
+- **What is independent of D1, and what is shared.** Independent: the Dirac algebra (D1 substitutes indices inside its trace routine; this engine removes each contracted pair first), the integrals (D1 shifts the loop momentum and uses Beta functions; this engine expands around t and uses J), and the frame (D1 is covariant). Shared: the projection method and the Gordon identity, and the Feynman-rule constant, which both compute in code.
+
+### 45d. What this settles
+
+- The engine works on the one piece of χ's amplitude whose answer we already have. That piece holds the parts step 2 needs: traces with interleaved contracted pairs, the on-shell integral table and the propagator expansion around t.
+- It is also a second route to D1's form factors through q⁴, with their O(ε) terms. So step 2 can subtract the form factors with the engine's own F₁ and F₂, as 45b asks.
+- χ itself is not computed yet. No value or verdict changes.
+
+### 45e. Mistakes and corrections in run 36
+
+None changed a value. All were fixed before any output was committed.
+- **A timeout.** The first full run of 2c51054 stopped at its 900 s timeout and wrote nothing. A scratch copy outside the repository, run one order lower, showed where the time went: 161 s in the 4 × 4 check (SymPy matrices), and most of the rest in the symbolic inverse of the projection matrix. Fixed in 5f4c988: exact integer numpy matrices, and a power-series solve. The full run now takes 34 s.
+- **Two faults in the checks,** found by the same scratch run:
+  - J's quadrature lost digits at the x^(−0.7) endpoint, 7 × 10⁻¹¹ relative against a 10⁻¹⁵ tolerance, while the closed and rational forms agreed. A change of variable removes the endpoint power.
+  - A negative control that could not fail: a wrong sign of 2k·P leaves F₂(0) unchanged at the lowest order. It now acts on F₁'s Q¹ coefficient, which it changes (it changes F₂'s Q¹ too).
+- **A crash before writing:** numpy booleans in the JSON.
+- The scratch runs' form factors equal the committed ones.
+- **In the design's draft, before its push:** three cited line ranges were off by one or two lines (PYP21r 325 for 324; JCP05 2919 for 2918 and 3031 for 3029). And the section's first heading had a wrong Actions run ID that I had not read from the environment. Both were fixed before the push.
+
+### 45f. Status of the claims
+
+New claim P-250 (the design and step 1), at `derived`. Not checked by W5c or an expert.
+
+Tests: `tests/test_w5_d1_chi_engine.py`, 4 tests. The 3 fast ones take under 1 s:
+- the committed values against D1, with the controls;
+- J(a, b) against the Γ-function form at two values of ε, for a from −2 to 2 and b from 1 to 6;
+- five D-dimensional trace identities that the D = 4 check cannot see.
+
+The fourth, a rerun that reproduces both files, is marked slow (36 s). All 4 pass.
+
+### 45g. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **D1 part 2, step 2 (45b):** χ in d dimensions from B, V1, V2 and SE, with on-shell counterterms and the engine's own form-factor subtraction. What the engine still needs:
+   - spatial basis vectors x and y beside z, for 32b's kinematics, with the isotropic moments ⟨k_x^(2a) k_y^(2b) k_z^(2c)⟩ in place of the single-direction formula;
+   - the tree propagator S(p₂) kept exact, with the exact division by p₂² − 1 as the check;
+   - three expanded propagators in B, and Σ's hard part.
+   A guess from step 1's 34 s: a few minutes per diagram.
+3. Steps 3 and 4 of 45b (χ_R2, the second gauge), the off-shell vertex check as part of step 2, and sharper 2³P inputs after a method step. None changes a verdict.
+   - A precision for step 3, not stated in 45b: with the photon mass, the vertex and self-energy subgraphs still have ultraviolet poles. They keep ε for those, as R2's step 1 did (`d10_r2_hydrogen.json`: F₁(0) before renormalization is ln μ + 1 + 1/(4ε)). The poles cancel in the renormalized sum before χ_R2 is read.

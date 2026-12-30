@@ -1284,7 +1284,7 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - Spend: W3's 30 runs are logged at $571.68 and W3b's first five runs at $105.07; this run is logged by the workflow. Together they count under W3's cap of $2,000.
 
 ### W5 — Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation
-- Status: in progress (run 35, 2026-12-30, GitHub Actions run 52762769215, lead, claude-opus-5-5)
+- Status: in progress (run 36, 2026-12-30, GitHub Actions run 52767212636, lead, claude-opus-5-5)
 - Prerequisites: G2, W3
 - Notes: added by the owner on 2026-12-18. Preregistered, confirmatory for our own derivation's total (PREREGISTRATION.md section 0: H5 re-assembled these terms from the published formulas with our own expectation values; that comparison is exploratory and is not repeated here). Runs on Claude Opus 5.5 at max effort (the default). Blind checker: W5c. May span many runs; sub-tasks W5a, W5b, … if useful.
 - Sources (record the versions): PYP21 = arXiv:2103.01037v2: E_SE (lines 294–384; second order 331–383, spin traces 369–382), E_VP (386–404), E_rad2 (eq:QED2, 406–415), E_rad3 (eq:QED3, 417–429), He⁺ (679–682), Tables 2–5. PYP21r = arXiv:2012.00503v2: the derivation of E_SE and E_VP, and He⁺'s E_VP (lines 2215, 2224; the missing 1/π of C0's M2). Open questions from the setup checks: M3 (Table 5 needs the spin-dependent second-order rows of E_SE counted twice; PYP21r's `total2`, line 1955, lacks that factor 2), A2's row VP3 (a possible double count in E_VP's electron–electron coefficient, 52/63 against 26/63), and M4 (some Table 5 entries look truncated, not rounded).
@@ -1731,6 +1731,21 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - **Next** (NOTES 44g): the owner's decision on E₂. Without it: χ at photon mass from its own amplitude (several runs, starting with a design step); the off-shell vertex check. None changes a verdict.
   - Tests: `tests/test_w5_d10_em_identity.py`, 4 fast tests (about 17 s): the committed values; a second route from the raw definitions, with a control; I_C at d = 3 by direct quadrature; a rerun that reproduces both files. All 4 pass. The fast set: see the journal entry.
   - Spend before this run: W5's runs 1 to 34, $340.46 (`runs/log.jsonl`); W5's cap is $3,000.
+- Progress (2026-12-30, run 36, cloud): the design of stage D1 part 2, χ of δH₃ from its own amplitude in both regularizations (44g item 2), and its step 1, the engine, checked on the one-loop vertex. Record: NOTES section 45; claim P-250 (derived). Exact (SymPy), with numerical checks of the integral table. Internal: the targets are our own D1 form factors; no printed value is read. E₂ was not touched; the owner's decision (NOTES 21g) is still pending.
+  - **The design** (NOTES 45b, 1498540, pushed before any of its code). χ is defined by JCP05's Appendix B (arXiv:physics/0603123v1, lines 2897–3080): the two-Coulomb scattering amplitude at one loop, minus the tree with one vertex's form factor, expanded at small momenta, T⁽¹⁾ = q₁·q₂χ. Our reading: in d dimensions that expansion is the hard region. Its pole must then be our own −1/3 (26b), or the design is revisited.
+    - The same diagrams (across both vertices, across one, the inner self-energy) with a photon mass give χ_R2. That would test 41b's −(2/3) ln μ − 1/6, and with it word A's gap (37b).
+    - Checks without printed values: our own form factors from the engine; exact division by p₂² − 1 (the off-shell vertex check for a static field); the η² structure; a second gauge; negative controls.
+    - If χ₀ is not 1/6: our own slip is the first suspect, and POLICIES.md's confirm-first rule applies.
+  - **Rule step 1** (`d1_chi_engine.py`, 2c51054, pushed before any output; fixes to its checks and its slow step in 5f4c988 before any output, NOTES 45e; applied in d9c51a9): 6 checks pass; identical under two hash seeds; 34 s.
+    - The engine: D-dimensional traces by contraction identities, the hard-region expansion around rest with on-shell integrals J(a, b), a power-series solve of the projections.
+    - **F₁ and F₂ through q⁴, exact in ε, equal D1's committed forms**, and F₁(0) before renormalization is −δZ₂. D1 used Feynman parameters and a different trace routine, so this is a second route to D1, and the engine is ready for χ.
+  - **Mistakes** (NOTES 45e), none affecting a value, all fixed before any output:
+    - the first full run stopped at its timeout and wrote nothing;
+    - two faults in the checks: a quadrature that lost digits, and a negative control that could not fail at the order it was applied;
+    - a crash before writing.
+  - **Next** (NOTES 45g): the owner's decision on E₂. Without it, step 2: χ in d dimensions from the four diagrams. The engine needs the x and y directions, the exact tree propagator and three expanded propagators first. None changes a verdict.
+  - Tests: `tests/test_w5_d1_chi_engine.py`, 4 tests. 3 are fast (under 1 s): the committed values against D1 with the controls, J against Γ functions at two ε, and five D-dimensional trace identities. The fourth, a rerun that reproduces both files, is slow (36 s). All 4 pass. The fast set: see the journal entry.
+  - Spend before this run: W5's runs 1 to 35, $346.07 (`runs/log.jsonl`); W5's cap is $3,000.
 
 ### W5c — Blind check of W5 `checker`
 - Status: todo
