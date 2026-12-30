@@ -1,0 +1,301 @@
+{
+ "stage": "W5 D7 part 7: lambda cancellation with our own E_SE coefficients (C1 row 8, with the pure delta terms)",
+ "inputs": {
+  "E_SE": "d7_sum.json (ln(lambda) parts of E_SE^A, E_SE^B), d7_matching.json (delta)",
+  "E_L": "helium/checks/c1/c1_lambda.py: E_bethe_lambda_from_YPP18(), ln2_lambda_coefficient() (YPP18)",
+  "E_exch": "helium/checks/c1/c1_lambda.py: E_exch_lambda_PYP20() (PYP20)",
+  "transforms": "c1_lambda.py: to_coordinate(), apply_Z2r14_identity(keep_delta=True)"
+ },
+ "units": "atomic units, alpha^7 m pulled out; symbols as in c1_lambda.py (X(1) + X(2) for labelled operators)",
+ "E_SE_lnlambda_ours_C1_basis": "-2*<H_R' G' H_R>/(3*pi) + 8*E0*E4/(3*pi) - 4*E4*<1/r>/(3*pi) - 2*W Z^2/r1^2/(3*pi) - 2*W^2 Z/r1/(3*pi) + 22*Z*piZd1/r2/(15*pi) + 4*Z r1.r/(r1^3 r^3)/(3*pi) - Z^2/r1^4/(2*pi) - 8*[P1.P2]/3 + 8*pi*[q]/3 - 16*[q^2]/15 - 2*[sigma1.sigma2 q^2]/9 - p1.Z^2/r1^2.p1/(3*pi) - 11*p1.piZd1.p1/(15*pi) + p1^2 Z/r1 p2^2/(3*pi) - 2*p1^i Z/(r1 r)(d^ij+r^i r^j/r^2) p2^j/(3*pi) - p2^2 Z^2/r1^2/(3*pi) - 2*piZd1*<1/r>/(3*pi) + 2*piZd1*E0/(15*pi) - 11*piZd1*p2^2/(15*pi) - 2*piZd1/r2/(15*pi)",
+ "E_SE_lnlambda_ours_coordinate": "-8*1/r^4/(3*pi) - 2*<H_R' G' H_R>/(3*pi) + 8*E0*E4/(3*pi) - 4*E4*<1/r>/(3*pi) - 2*W Z^2/r1^2/(3*pi) - 2*W^2 Z/r1/(3*pi) + 22*Z*piZd1/r2/(15*pi) + 4*Z r1.r/(r1^3 r^3)/(3*pi) - Z^2/r1^4/(2*pi) - 8*[P1.P2]/3 - 2*[sigma1.sigma2 q^2]/9 + 32*p.delta(r).p/15 - p1.Z^2/r1^2.p1/(3*pi) - 11*p1.piZd1.p1/(15*pi) + p1^2 Z/r1 p2^2/(3*pi) - 2*p1^i Z/(r1 r)(d^ij+r^i r^j/r^2) p2^j/(3*pi) - p2^2 Z^2/r1^2/(3*pi) - 2*piZd1*<1/r>/(3*pi) + 2*piZd1*E0/(15*pi) - 11*piZd1*p2^2/(15*pi) - 2*piZd1/r2/(15*pi)",
+ "lnlambda_table": [
+  {
+   "operator": "1/r^4",
+   "E_L (YPP18)": "32/(15*pi)",
+   "E_SE (ours, without delta)": "-8/(3*pi)",
+   "E_exch (PYP20)": "8/(15*pi)",
+   "Z^2/r1^4 identity": "0",
+   "E_SE: delta (ours)": "0",
+   "sum": "0"
+  },
+  {
+   "operator": "<H_R' G' H_R> (second order)",
+   "E_L (YPP18)": "2/(3*pi)",
+   "E_SE (ours, without delta)": "-2/(3*pi)",
+   "E_exch (PYP20)": "0",
+   "Z^2/r1^4 identity": "0",
+   "E_SE: delta (ours)": "0",
+   "sum": "0"
+  },
+  {
+   "operator": "E0 E^(4)",
+   "E_L (YPP18)": "-8/(3*pi)",
+   "E_SE (ours, without delta)": "8/(3*pi)",
+   "E_exch (PYP20)": "0",
+   "Z^2/r1^4 identity": "0",
+   "E_SE: delta (ours)": "0",
+   "sum": "0"
+  },
+  {
+   "operator": "E^(4) <1/r>",
+   "E_L (YPP18)": "4/(3*pi)",
+   "E_SE (ours, without delta)": "-4/(3*pi)",
+   "E_exch (PYP20)": "0",
+   "Z^2/r1^4 identity": "0",
+   "E_SE: delta (ours)": "0",
+   "sum": "0"
+  },
+  {
+   "operator": "W Z^2/r1^2",
+   "E_L (YPP18)": "-1/(3*pi)",
+   "E_SE (ours, without delta)": "-2/(3*pi)",
+   "E_exch (PYP20)": "0",
+   "Z^2/r1^4 identity": "1/pi",
+   "E_SE: delta (ours)": "0",
+   "sum": "0"
+  },
+  {
+   "operator": "W^2 Z/r1 (W = E0 + Z/r2 - 1/r)",
+   "E_L (YPP18)": "2/(3*pi)",
+   "E_SE (ours, without delta)": "-2/(3*pi)",
+   "E_exch (PYP20)": "0",
+   "Z^2/r1^4 identity": "0",
+   "E_SE: delta (ours)": "0",
+   "sum": "0"
+  },
+  {
+   "operator": "Z r1.r/(r1^3 r^3)",
+   "E_L (YPP18)": "-6/(5*pi)",
+   "E_SE (ours, without delta)": "4/(3*pi)",
+   "E_exch (PYP20)": "-2/(15*pi)",
+   "Z^2/r1^4 identity": "0",
+   "E_SE: delta (ours)": "0",
+   "sum": "0"
+  },
+  {
+   "operator": "Z (d^ij/r1^3 - 3 r1^i r1^j/r1^5) r^i r^j/r^3",
+   "E_L (YPP18)": "-1/(15*pi)",
+   "E_SE (ours, without delta)": "0",
+   "E_exch (PYP20)": "1/(15*pi)",
+   "Z^2/r1^4 identity": "0",
+   "E_SE: delta (ours)": "0",
+   "sum": "0"
+  },
+  {
+   "operator": "Z^2/r1^4",
+   "E_L (YPP18)": "0",
+   "E_SE (ours, without delta)": "-1/(2*pi)",
+   "E_exch (PYP20)": "0",
+   "Z^2/r1^4 identity": "1/(2*pi)",
+   "E_SE: delta (ours)": "0",
+   "sum": "0"
+  },
+  {
+   "operator": "Z^3/r1^3",
+   "E_L (YPP18)": "-1/pi",
+   "E_SE (ours, without delta)": "0",
+   "E_exch (PYP20)": "0",
+   "Z^2/r1^4 identity": "1/pi",
+   "E_SE: delta (ours)": "0",
+   "sum": "0"
+  },
+  {
+   "operator": "[P1.P2] (momentum space)",
+   "E_L (YPP18)": "0",
+   "E_SE (ours, without delta)": "-8/3",
+   "E_exch (PYP20)": "8/3",
+   "Z^2/r1^4 identity": "0",
+   "E_SE: delta (ours)": "0",
+   "sum": "0"
+  },
+  {
+   "operator": "[sigma1.sigma2 q^2] (momentum space)",
+   "E_L (YPP18)": "0",
+   "E_SE (ours, without delta)": "-2/9",
+   "E_exch (PYP20)": "2/9",
+   "Z^2/r1^4 identity": "0",
+   "E_SE: delta (ours)": "0",
+   "sum": "0"
+  },
+  {
+   "operator": "p delta^3(r) p",
+   "E_L (YPP18)": "-8/5",
+   "E_SE (ours, without delta)": "32/15",
+   "E_exch (PYP20)": "-8/15",
+   "Z^2/r1^4 identity": "0",
+   "E_SE: delta (ours)": "0",
+   "sum": "0"
+  },
+  {
+   "operator": "p1 Z^2/r1^2 p1",
+   "E_L (YPP18)": "5/(6*pi)",
+   "E_SE (ours, without delta)": "-1/(3*pi)",
+   "E_exch (PYP20)": "0",
+   "Z^2/r1^4 identity": "-1/(2*pi)",
+   "E_SE: delta (ours)": "0",
+   "sum": "0"
+  },
+  {
+   "operator": "p1 pi Z delta(r1) p1",
+   "E_L (YPP18)": "11/(15*pi)",
+   "E_SE (ours, without delta)": "-11/(15*pi)",
+   "E_exch (PYP20)": "0",
+   "Z^2/r1^4 identity": "0",
+   "E_SE: delta (ours)": "0",
+   "sum": "0"
+  },
+  {
+   "operator": "p1^2 (Z/r1) p2^2",
+   "E_L (YPP18)": "-1/(3*pi)",
+   "E_SE (ours, without delta)": "1/(3*pi)",
+   "E_exch (PYP20)": "0",
+   "Z^2/r1^4 identity": "0",
+   "E_SE: delta (ours)": "0",
+   "sum": "0"
+  },
+  {
+   "operator": "p1^i Z/(r1 r)(d^ij + r^i r^j/r^2) p2^j",
+   "E_L (YPP18)": "2/(3*pi)",
+   "E_SE (ours, without delta)": "-2/(3*pi)",
+   "E_exch (PYP20)": "0",
+   "Z^2/r1^4 identity": "0",
+   "E_SE: delta (ours)": "0",
+   "sum": "0"
+  },
+  {
+   "operator": "p2^2 Z^2/r1^2",
+   "E_L (YPP18)": "5/(6*pi)",
+   "E_SE (ours, without delta)": "-1/(3*pi)",
+   "E_exch (PYP20)": "0",
+   "Z^2/r1^4 identity": "-1/(2*pi)",
+   "E_SE: delta (ours)": "0",
+   "sum": "0"
+  },
+  {
+   "operator": "pi Z delta(r1) (pure electron-nucleus delta)",
+   "E_L (YPP18)": "-12*Z**2/(5*pi) + 10*Z**2*log(2)/(3*pi)",
+   "E_SE (ours, without delta)": "0",
+   "E_exch (PYP20)": "0",
+   "Z^2/r1^4 identity": "6*Z**2/pi",
+   "E_SE: delta (ours)": "-18*Z**2/(5*pi) - 10*Z**2*log(2)/(3*pi)",
+   "sum": "0"
+  },
+  {
+   "operator": "pi Z delta(r1) <1/r>",
+   "E_L (YPP18)": "2/(3*pi)",
+   "E_SE (ours, without delta)": "-2/(3*pi)",
+   "E_exch (PYP20)": "0",
+   "Z^2/r1^4 identity": "0",
+   "E_SE: delta (ours)": "0",
+   "sum": "0"
+  },
+  {
+   "operator": "pi Z delta(r1) E0",
+   "E_L (YPP18)": "-2/(15*pi)",
+   "E_SE (ours, without delta)": "2/(15*pi)",
+   "E_exch (PYP20)": "0",
+   "Z^2/r1^4 identity": "0",
+   "E_SE: delta (ours)": "0",
+   "sum": "0"
+  },
+  {
+   "operator": "pi Z delta(r1) p2^2",
+   "E_L (YPP18)": "11/(15*pi)",
+   "E_SE (ours, without delta)": "-11/(15*pi)",
+   "E_exch (PYP20)": "0",
+   "Z^2/r1^4 identity": "0",
+   "E_SE: delta (ours)": "0",
+   "sum": "0"
+  },
+  {
+   "operator": "pi Z delta(r1)/r2",
+   "E_L (YPP18)": "-22*Z/(15*pi) - 82/(45*pi)",
+   "E_SE (ours, without delta)": "22*Z/(15*pi) - 2/(15*pi)",
+   "E_exch (PYP20)": "88/(45*pi)",
+   "Z^2/r1^4 identity": "0",
+   "E_SE: delta (ours)": "0",
+   "sum": "0"
+  }
+ ],
+ "lnlambda_pure_delta_by_part": {
+  "E_L (YPP18)": "-12*Z**2/(5*pi) + 10*Z**2*log(2)/(3*pi)",
+  "E_SE (ours, without delta)": "0",
+  "E_exch (PYP20)": "0",
+  "Z^2/r1^4 identity": "6*Z**2/pi",
+  "E_SE: delta (ours)": "-18*Z**2/(5*pi) - 10*Z**2*log(2)/(3*pi)"
+ },
+ "ln2lambda_by_part": {
+  "E_L (YPP18)": "-Z**2/pi",
+  "E_SE: delta (ours)": "Z**2/pi"
+ },
+ "delta_lnlambda_coefficient": "-18/5 - 10*log(2)/3",
+ "delta_ln2lambda_coefficient": "1",
+ "delta_at_lambda_1": "-4*lnalpha**2 - 32*lnalpha*log(2)/3 - 53*lnalpha/30 - 362*log(2)/45 - 5*pi**2/18 + log(2)**2 + 3641/1800 + 5*zeta(3)/2",
+ "lnlambda_total": "0",
+ "ln2lambda_total": "0",
+ "not_checked": "power-law terms in lambda (E_L drops them; PYP21r and PYP20 print none)",
+ "checks": [
+  {
+   "check": "every block of d7_sum.json's E_SE^A and E_SE^B is mapped",
+   "pass": true
+  },
+  {
+   "check": "our ln(lambda) coefficients are rational numbers (no ln(alpha), no ln 2, no symbol)",
+   "pass": true
+  },
+  {
+   "check": "d7_sum.json and d7_matching.json passed their own checks",
+   "pass": true
+  },
+  {
+   "check": "C1's imported E_exch: its ln(2 lambda) part equals the printed pairs of PYP20's total (C1's [12])",
+   "pass": true
+  },
+  {
+   "check": "C1's Schroedinger rewrite holds at its exact points (used for no block of ours, only as C1's test)",
+   "pass": true
+  },
+  {
+   "check": "ln(lambda): every operator's coefficient sums to 0, the pure delta term included",
+   "pass": true
+  },
+  {
+   "check": "ln(lambda): nothing is left outside the operator list",
+   "pass": true
+  },
+  {
+   "check": "ln(lambda), pure delta dropped as in C1's row 8: 0",
+   "pass": true
+  },
+  {
+   "check": "ln^2(lambda): E_L's C_i terms and delta's ln^2(Lambda) term cancel",
+   "pass": true
+  },
+  {
+   "check": "ln(alpha) ln(lambda): delta's -4 ln(alpha) ln(Lambda) and its ln^2(Lambda) cancel",
+   "pass": true
+  },
+  {
+   "check": "delta at lambda = 1 equals the value d7_matching.json recorded after the substitution ln(Lambda) -> ln(alpha^2)",
+   "pass": true
+  },
+  {
+   "check": "our N1.F ln(lambda) coefficient + 1/3 leaves exactly one operator, Z r1.r/(r1^3 r^3)",
+   "pass": true
+  },
+  {
+   "check": "delta's ln^2(Lambda) coefficient 1 -> 2 leaves the ln^2(lambda) row and the ln(alpha) ln(lambda) row",
+   "pass": true
+  },
+  {
+   "check": "the identity without its delta term leaves only the pure delta row",
+   "pass": true
+  },
+  {
+   "check": "our q^2 ln(lambda) coefficient + 1/15 leaves exactly one operator, p delta^3(r) p",
+   "pass": true
+  }
+ ],
+ "all_checks_pass": true
+}
