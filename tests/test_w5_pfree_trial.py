@@ -159,6 +159,53 @@ def test_free_parts_agree(tiny):
     assert abs(fs["L1Upsi"] + fs["gU1gp1"]) < 1e-2 * max(abs(fs["L1Upsi"]), abs(fs["gU1gp1"]))
 
 
+def test_the_free_code_path_with_a_basis_combination_in_place_of_upp(tiny, monkeypatch):
+    """vectors_free's own lines for U'' (its sums and projections), run with upp_fields patched to return
+    u_y = sum_N y_N Phi_N (value, gradient, Laplacians from second_order.basis_fields at the same points), must give
+    what other code paths give for u_y: <u_y|f> = b . y (b's formula, so this tests the by-parts form of <U''|f> that the
+    bra side uses), <f'|u_y> = bp . y, <(H - E) Phi|u_y> = check D's vector, <g_Q|u_y> = (gv + <Phi|Q R>) . y,
+    <(H - E) u_y|Q psi> = <(H - E) Phi|Q psi> . y, and <psi|u_y> = x . S . y (the exact matrix; quadrature at order 4)."""
+    import second_order as so
+    st, S, H, y, _, new = tiny
+    b, bp, gv, gp, sums, weak, _, _ = new
+    yz = np.random.default_rng(4747).standard_normal(len(st.basis))
+    last = {}
+    real_phi_fields = pf.phi_fields
+
+    def keep_points(ev, r1, r2, r12):
+        # the chunk's own r12: recomputing it from the frame's positions loses precision where r1 or r2 is ~1e-14
+        last["pts"] = (r1, r2, r12)
+        return real_phi_fields(ev, r1, r2, r12)
+
+    def fake(u1, u2, a1, a2, *_):
+        r1, r2, r12 = last["pts"]
+        assert r1 is a1 and r2 is a2
+        val, g1, g2, l1, l2 = so.basis_fields(st.basis, st.sym, r1, r2, r12)
+        grad = np.concatenate([np.einsum("nNmj,N->nmj", g1, yz), np.einsum("nNmj,N->nmj", g2, yz)], axis=2)
+        return (np.einsum("nNm,N->nm", val, yz), grad, np.einsum("nNm,N->nm", l1, yz), np.einsum("nNm,N->nm", l2, yz))
+
+    monkeypatch.setattr(pf, "phi_fields", keep_points)
+    monkeypatch.setattr(pf, "upp_fields", fake)
+    out = pf.vectors_free(st, st.energy.mid(), n=4, y=y)
+    free, fs = out[6], out[7]
+
+    def close(a, b_, tol=1e-11):
+        return abs(a - b_) <= tol * max(1.0, abs(a), abs(b_))
+
+    assert close(fs["Uf"], b @ yz)
+    assert close(fs["fpU"], bp @ yz)
+    assert close(fs["gQU"], (gv + weak["qr"]) @ yz)
+    assert close(fs["gPq"], weak["gq_lap"] @ yz)
+    Sf, Hf = pf.pk.to_float(S), pf.pk.to_float(H)
+    exact = Hf @ yz - float(st.energy.mid()) * (Sf @ yz)          # (H - E S) yz from the exact matrices
+    assert np.max(np.abs(free["gP_lap"] - exact)) < 5e-2 * np.max(np.abs(exact))      # order 4 is coarse
+    assert np.max(np.abs(free["gP_pt"] - exact)) < 1e-1 * np.max(np.abs(exact))
+    x = np.array([float(v.mid()) for v in st.x])
+    assert abs(fs["U"] - x @ Sf @ yz) < 1e-2 * max(1.0, abs(x @ Sf @ yz))
+    # control: a factor 2 on one by-parts term of <U''|f> would be seen
+    assert not close(fs["Uf"] + 0.125 * fs["Uf_l12"], b @ yz, tol=1e-6)
+
+
 def test_scalars_reduce_to_the_known_forms():
     """scalars_free with a = k = 0 is the weak g_Q's form -c qf - qfp + c qg_w; each U'' term enters with its sign."""
     sc = {"qf": 1.3, "qfp": -0.7, "qg_w": 0.2, "Ufp": 0.11, "Uf": -0.05, "gQ_U": 0.013, "gP_Q": 0.017, "gP_U": 0.019}
