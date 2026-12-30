@@ -40,7 +40,9 @@ def main():
     ours = sp.sympify(gate["chi_R2_read"], locals=LOC)
     req = sp.sympify(blocks["chi_R2"], locals=LOC)
     req_c = sp.sympify(blocks["chi_R2_constant"])
-    laur = json.loads(symj["chi_laurent"].replace("'", '"'))
+    laur = symj["chi_laurent"]
+    if isinstance(laur, str):
+        laur = json.loads(laur.replace("'", '"'))
     chi_m1, chi_0 = sp.Rational(laur["eps^-1"]), sp.Rational(laur["eps^0"])
     gap_A = sp.Rational(l3["A_word_gap"])
     ctl = sp.sympify(blocks["control_chi_R2_word_A_without_gap"], locals=LOC)
