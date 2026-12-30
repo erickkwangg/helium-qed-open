@@ -8415,3 +8415,41 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Then that comparison, and the total of the four terms, which is W5's preregistered result. After that, the cancellation of the cutoff λ with W3 and W4, and the rest of NOTES 27h.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-30 03:04 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 19)
+- Did:
+  - CI's last run on main passed (at 9ccb1ee), so I went straight to the task.
+  - The owner's decision on E₂ (run 12's addendum) is still open. In this run E₂ enters only as an unknown symbol, h₂. No value of h₂ is used anywhere, ours or the paper's.
+  - Checked that the cutoff λ cancels when the self-energy part is ours (stage D7 part 7). The paper splits the radiative photon's momentum at a cutoff λ. Three parts of the α⁷ energy depend on it, and their sum must not. Task C1 had checked this with the three papers' printed formulas. Here the self-energy side is our own derivation, and the other two sides are C1's transcriptions.
+  - Wrote rule S7 for the total of the four radiative terms, pushed it, then applied it once (task step 5, part 3). This total is W5's preregistered result.
+  - Compared our hydrogen-limit formula from run 17 with its original 2005 source (Jentschura, Czarnecki and Pachucki), which the paper cites but nobody here had read.
+  - Each step was pushed before a separate script compared it.
+- Found:
+  - **λ cancels exactly: all 23 operator coefficients add to zero.** That includes the electron–nucleus contact terms the paper handles separately.
+  - So setting λ = 1 is allowed. For one coefficient, δ, that is the paper's step ln Λ → ln α², which run 17 had taken from the paper. It now follows from our derivation for helium; the paper shows it only for hydrogen.
+  - **Our λ-dependent part equals the paper's printed one (its eq. D1): 22 of 22 compared rows.**
+  - **A harmless slip in the paper's wording** (line 2699): it says to drop "the second term" of an identity, but only dropping the third term, the contact term, makes the sum vanish (checked in code).
+  - **Our hydrogen-limit formula equals the 2005 paper's: 8 of 8 rows**, for n = 2 to 5. Treated as an unknown, the constant χ₀ comes out 1/6 at every n. That is the value run 17 got another way. Both routes come from the same group's work, so this shows consistency, not independence.
+  - **The total of the four terms, with E₂ as h₂** (units α⁷m):
+    - 2³S: −487.406 696 − 0.008 456 h₂ (u 0.0016);
+    - 2³P: −462.525 694 − 0.013 798 h₂ (u 0.011);
+    - He⁺(1s): −471.939 655, exact.
+    - In kHz: −66 362.57 (u 0.22) for 2³S and −62 974.91 (u 1.44) for 2³P.
+  - **The helium totals are not compared with the paper yet.** That needs a value of h₂, which is part of the owner's decision on E₂.
+  - No new error in a result. Not blind: I had read the paper's appendix on λ, C1's report and Table 5. Not checked by the blind checker W5c or an expert. New claims P-227 to P-229 (derived).
+  - **Mistakes**, none affecting a value:
+    - a log printed in an unreadable form, and two all-zero table rows (both fixed before the push);
+    - a first comparison script that could not read its input back (fixed before the push);
+    - my background test command ended with a `tail` option this machine rejects, so the job showed "failed" although every test part passed;
+    - one script run in place while timing it, which rewrote a file with identical content.
+  - **Tests:**
+    - The fast set, in four parallel parts (02:46 to 02:57, before this run's new code existed): 2,652 passed, 6 skipped, none failed.
+    - The new files in full, with the sources: `tests/test_w5_d7d.py` 11 passed (12 s); `tests/test_w5_s7.py` 5 passed (4 s).
+  - **Spend** before this run: W5's runs 1 to 18, $198.81. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner** (part of the E₂ decision, as in run 18): which value of h₂ should the helium comparisons use? The paper's printed E₂ would test everything except E₂. Ours would also compare E₂ with the paper. Or both. Once decided, one script compares E_SE and the total with Table 5. That finishes W5's preregistered row.
+  - For the checker W5c: a blind re-transcription of the 2005 formula.
+  - Then the two-photon vertices, the second-scheme check D10, and sharper 2³P inputs (NOTES 28h).
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

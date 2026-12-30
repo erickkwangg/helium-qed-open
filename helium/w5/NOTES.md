@@ -1592,3 +1592,107 @@ New claims P-224 (D9 part 4 with its comparison), P-225 (rule S6's values and th
 2. The λ cancellation with W3 and W4 (C1's row 8), which also covers the paper's ln Λ → ln α² step (26i).
 3. The two-field vertices on the energy shell, then D10 (A2's check C3: the two-electron contact operators in a second scheme).
 4. Sharper 2³P inputs: the spin rows (15g) and Q₅₇. They set 2³P's u (1.1 × 10⁻², about 1.5 kHz).
+
+## 28. Run 19 (2026-12-30, GitHub Actions run 52664619503; Claude Opus 5.5, max effort)
+
+### 28a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 3524d6b | Stage D7 part 7: `d7_lambda.py` with its output (`d7_lambda.json`, `_output.txt`), the cutoff λ's cancellation with our own E_SE coefficients; pushed before its comparison |
+| 651ae9b | Its comparison with PYP21r's appendix app:lambda: `compare_d7h.py`, `_output.txt`, `compare_d7h.json` (with its source-line check) |
+| 2e0a052 | Tests, `tests/test_w5_d7d.py` |
+| e24456e | Rule S7 (docstring of `s7_total.py`), task step 5 part 3, pushed before any value (a dry run on made-up inputs tested the code) |
+| 9c32c9f | Rule S7 applied once: `s7_values.json`, `_output.txt` |
+| 81f195a | Tests, `tests/test_w5_s7.py` |
+| 5613ccb | Stage D7 part 4's normalized nS difference compared with JCP05: `compare_d7i.py`, `_output.txt`, `compare_d7i.json` (with its source-line and file-hash checks) |
+| 2c26357 | Its tests (in `tests/test_w5_d7d.py`) |
+| 9f4dccd | `compare_d7i.py` also solves for χ₀ from JCP05 at each n; its rows unchanged |
+
+All exact (SymPy) except rule S7's helium values, which are estimates. E₂ was not touched; the owner's decision (21g) is still pending. E₂ enters only as the symbol h₂, and no value of h₂ is used anywhere in this run.
+
+### 28b. Stage D7 part 7: the cutoff λ cancels with our own E_SE coefficients (`d7_lambda.py`, 9 s)
+
+This is the check that the plan (section 3, row D4) and 26h, 27h item 2 list: C1's row 8, but with our own E_SE in place of PYP21r's printed one.
+- **Inputs.**
+  - Ours: the ln λ part of every block of E_SE^A and E_SE^B (26b, `d7_sum.json`), and δ with its ln Λ and ln²Λ terms (26i, `d7_matching.json`), with Λ = α²λ.
+  - C1's transcriptions, imported unchanged from `helium/checks/c1/c1_lambda.py`: E_L's dropped terms (YPP18 = arXiv:1808.00806v3: (2/3π)D₁ + (4/3π)D₂ + (2/3π)D₃ at ln λ, with their pure δ parts, and the C_i at ln²λ) and E_exch's ln(2λ) terms (PYP20 = arXiv:2004.12728v2, the momentum-space total). With the four sources on disk, C1's 151 cited fragments are all on their lines (checked this run; the e-print hashes match C1's).
+  - W3 and W4 did not derive these E_L and E_exch terms; nothing of PYP21r's E_SE is used.
+- **Steps, all in code.**
+  - Our blocks go into C1's operator basis. Our u₁ is C1's W, and our N₁·F is C1's Zr1r. Our s1s2 = σ₁^{ij}σ₂^{ij} is the papers' σ₁·σ₂ (PYP21r line 1950, PYP20 line 1760).
+  - C1's transforms take everything to coordinate space for triplet states. Our blocks hold no [((P₁ − P₂)·q)²/q²]; stage D7 part 3 had already turned it into N₁·F and πq.
+  - PYP21r's identity Z²/r₁⁴ = −2Z³/r₁³ − 2Y₁ − 12Z³πδ(r₁) is applied with its δ term kept.
+  - δ enters as (Z²/π)δ × ⟨πZδ(r₁) + (1↔2)⟩, with ln Λ = 2 ln α + ln λ.
+- **Result: every coefficient is 0.**
+  - At ln λ: 23 operators, the pure δ term included (table in `d7_lambda_output.txt`).
+  - The pure δ row: E_L gives Z²(−12/5 + (10/3) ln 2)/π, the identity's δ term gives 6Z²/π, and δ gives Z²(−18/5 − (10/3) ln 2)/π.
+  - At ln²λ: E_L's −Z²/π against δ's +Z²/π.
+  - At ln α·ln λ: inside δ, its −4 ln α ln Λ cancels the 4 ln α ln λ from its ln²Λ.
+- **So the total does not depend on λ, and λ may be set to 1 in every part.** For δ that is the paper's ln Λ → ln α² (26i), which is now derived for helium's operators, not only in the hydrogenic limit (the paper's app:hydr2). The script checks that δ at λ = 1 is the value 26i recorded after the substitution.
+- **Not checked:** the power-law terms in λ that E_L drops; PYP21r and PYP20 print none (as in C1).
+- 15 built-in checks; all pass. Negative controls: our N₁·F or q² coefficient changed leaves exactly that operator; δ's ln²Λ coefficient changed leaves the ln²λ and ln α·ln λ rows; the identity without its δ term leaves only the pure δ row (−6Z²/π). The output is the same under three hash seeds.
+
+### 28c. Compared after the push (`compare_d7h_output.txt`): 22 of 22 rows equal
+
+- **20 rows: our ln λ part without δ equals PYP21r's E_rad^λ, eq. D1 (lines 2589–2613)**, operator by operator in coordinate space. The paper's side is C1's transcription. D1 keeps [((P₁ − P₂)·q)²/q²], which C1's Schrödinger rewrite takes to coordinate space. So this row also checks that this route and our identity 2ph:to:3ph agree.
+- **2 rows: the paper's statements hold with our E_SE.** One is E^λ + E_Bethe^λ = 0 with the identity's δ term dropped (lines 2697–2701). The other is that δ's cutoff dependence disappears with the Bethe logarithm, so ln Λ → ln α² (lines 1935–1937).
+- **A reading of the wording, not an error:** line 2699 says to drop "the second term on the right-hand side" of the identity. As printed, the second term is −2Y₁ and the δ term is the third. With −2Y₁ dropped, 3 operators are left (the Y₁ parts). With the δ term dropped, the sum is 0, so the δ term is meant, as C1 read it. No expression of the paper changes.
+- All 21 cited fragments are on their lines. Not blind: I had read app:lambda and C1's report, and while planning I had matched our coefficients to D1 in my reasoning, before the code did it.
+
+### 28d. Stage D7 part 4 against JCP05 (`compare_d7i_output.txt`): 8 of 8 rows equal
+
+- **What.** Our normalized difference (π/Z⁶)[n³E(nS) − E(1S)] of run 17 (26d), with our χ₀ = 1/6 (26i) and λ → 1, against its original source. That source is Jentschura, Czarnecki and Pachucki 2005 (JCP05 = arXiv:physics/0603123v1, `nrqed4.tex`, eq. resnS, lines 1191–1206), which PYP21r cites as "eq. (3.43)" (lines 1889–1894). That resnS is the published (3.43) is my reading.
+- The file is the one task C8 read: its SHA-256 equals C8's.
+- As PYP21r says, the Bethe-logarithm part is left out, and Z = 1 is set in the logarithm because the two papers scale the Bethe logarithm differently. The logarithm is then ln(α⁻²/2) = L/2. γ + Ψ(n) is the harmonic number H_{n−1}, exactly.
+- **Rows, at n = 2 to 5: the part without the logarithm, and the coefficient of ln(α⁻²/2). 8 of 8 equal.** For example, at n = 2: 30923/7200 − (163/30) ln 2 and 197/60 − 4 ln 2.
+- **χ₀ treated as an unknown is fixed by JCP05's constant at every n: 1/6.** So χ₀ now has two routes, the matching to F_H (26i) and JCP05's n-dependence. Both come from the same group's work, so this is consistency, not independence.
+- What it adds to run 17: the constant parts against a source other than PYP21r. JCP05's formula is the same as PYP21r's printed hydrogen:diff, which run 17 compared.
+- **The transcription is a single reading,** in the script. It counts as checked only after W5c re-transcribes it blind. All 16 cited fragments are on their lines.
+
+### 28e. Task step 5, part 3: the total of the four terms (rule S7; `s7_total.py`, 2 s)
+
+- **Rule** (docstring, pushed in e24456e before any value). E_rad = E_SE + E_VP + E_rad2 + E_rad3, as one SymPy expression. It uses rules S6's and S5's expressions and inputs unchanged, with E₂ kept as the symbol h₂. Its form is E_rad = A_T + B·h₂, with B = −Q₁₀/π.
+- **u is from the joint budget:** Σ|∂A_T/∂x| u(x) over the shared inputs, so an input used by several terms (Q₁, S_HR, E₀, …) enters once. u_B50 is listed apart, as in rule S5.
+- λ → 1 is justified by 28b.
+- **Guards; all 34 pass.** Among them: each term equals its rule's stored value to 10⁻¹² relative, h₂ enters only through E_SE, and the joint u is not larger than the sum of the four.
+- **Values** (α⁷m; estimates except He⁺):
+
+| | A_T | u_num (joint) | sum of the four u_num | u_B50 | B (× h₂) |
+|---|---|---|---|---|---|
+| 2³S | −487.406 696 | 1.6 × 10⁻³ | 1.6 × 10⁻³ | 4.4 × 10⁻⁴ | −0.008 456 470 |
+| 2³P | −462.525 694 | 1.1 × 10⁻² | 1.1 × 10⁻² | 4.2 × 10⁻⁴ | −0.013 798 148 |
+| He⁺(1s) | −471.939 655 (exact) | 0 | 0 | 4.2 × 10⁻⁴ | — |
+
+  - In kHz: A_T = −66 362.566 (u 0.22) for 2³S and −62 974.908 (u 1.44) for 2³P. B is −1.151 and −1.879 kHz per unit of h₂.
+  - The joint budget barely changes u (2³S: 1.59 against 1.63 × 10⁻³). S_HR and Q₅₇ dominate it, and S_HR's derivative comes almost all from E_SE.
+- **Not compared.** The helium rows need a value of h₂, which waits for the owner's decision on E₂ (21g). He⁺ needs none, but every He⁺ term was compared on its own in runs 10 and 18, so I left its total for the comparison script that will compare all rows.
+
+### 28f. Mistakes and corrections in run 19
+
+None changed a value. All were caught before a push of the affected file, except the last two, which touched no file.
+- The first output of `d7_lambda.py` printed 25 ln 2 as log(33554432). SymPy had combined the logs; the display now expands them.
+- Its first table had two rows that are zero in every column, [q] and [q²]. The operator list was taken from our momentum-space blocks too; it is now taken from the transformed parts only.
+- The first `compare_d7h.py` tried to read the stored expression back with `sympify`. C1's symbol names contain `*` and `<…>`, so they cannot be read back that way. It now rebuilds our side from `d7_lambda.py`'s functions and checks it against the stored string.
+- My background command for the fast set ended with `tail -3`, which this machine's `tail` rejects. So the job reported "failed", although each of the four parts had exited with 0.
+- While timing `compare_d7h.py` I ran it once in place, which rewrote `compare_d7h.json`. The content was identical; git showed no change.
+
+Tests: `tests/test_w5_d7d.py`, 11 tests (two slow, the script re-runs); all pass with the sources (12 s; 5 s without the slow ones). `tests/test_w5_s7.py`, 5 tests (4 s); all pass. No test rewrites a committed file: the scripts run in a temporary copy of the folder layout, rule S7's values are recomputed in memory, and its dry run and negative control write nothing (a test checks the file times). Negative controls:
+- a changed N₁·F coefficient fails the λ check and exactly one D1 row;
+- χ₀ = 1/5 fails exactly the four constant rows of the JCP05 comparison;
+- a changed E_VP stops rule S7 at its guard before any file is written.
+
+### 28g. Status of the claims
+
+New claims P-227 (stage D7 part 7 with its comparison), P-228 (rule S7's values) and P-229 (the JCP05 comparison and χ₀'s second route), at `derived`. Not checked by W5c or an expert.
+
+### 28h. Not done; next steps
+
+1. **The owner's decision on E₂ (21g).** Once it is made:
+   - compare E_SE (rule S6) and the total (rule S7) of 2³S and 2³P with Table 5, in one per-term table made by a script. That is W5's "Done when" table and its preregistered row;
+   - U = u_num + |h₂|u(B) + half a unit of each printed last digit used;
+   - add Q₁₀'s constant to 27c and the q block's constant to 26c.
+2. For W5c: re-transcribe blind JCP05's eq. resnS (28d), and C1's E_L and E_exch λ terms if W5c's rules ask for it.
+3. The two-field vertices on the energy shell, then D10 (A2's check C3: the two-electron contact operators in a second scheme).
+4. Sharper 2³P inputs: Q₅₇, S_HR and the spin rows set 2³P's u (1.1 × 10⁻², about 1.4 kHz).
+
+27h item 2 (the λ cancellation) is done (28b). Its remaining part is W4's: when W4 derives E_exch's λ terms, they replace C1's PYP20 transcription in the same script.

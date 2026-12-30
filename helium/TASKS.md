@@ -1284,7 +1284,7 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - Spend: W3's 30 runs are logged at $571.68 and W3b's first five runs at $105.07; this run is logged by the workflow. Together they count under W3's cap of $2,000.
 
 ### W5 — Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation
-- Status: in progress (run 18, 2026-12-30, GitHub Actions run 52659870111, lead, claude-opus-5-5)
+- Status: in progress (run 19, 2026-12-30, GitHub Actions run 52664619503, lead, claude-opus-5-5)
 - Prerequisites: G2, W3
 - Notes: added by the owner on 2026-12-18. Preregistered, confirmatory for our own derivation's total (PREREGISTRATION.md section 0: H5 re-assembled these terms from the published formulas with our own expectation values; that comparison is exploratory and is not repeated here). Runs on Claude Opus 5.5 at max effort (the default). Blind checker: W5c. May span many runs; sub-tasks W5a, W5b, … if useful.
 - Sources (record the versions): PYP21 = arXiv:2103.01037v2: E_SE (lines 294–384; second order 331–383, spin traces 369–382), E_VP (386–404), E_rad2 (eq:QED2, 406–415), E_rad3 (eq:QED3, 417–429), He⁺ (679–682), Tables 2–5. PYP21r = arXiv:2012.00503v2: the derivation of E_SE and E_VP, and He⁺'s E_VP (lines 2215, 2224; the missing 1/π of C0's M2). Open questions from the setup checks: M3 (Table 5 needs the spin-dependent second-order rows of E_SE counted twice; PYP21r's `total2`, line 1955, lacks that factor 2), A2's row VP3 (a possible double count in E_VP's electron–electron coefficient, 52/63 against 26/63), and M4 (some Table 5 entries look truncated, not rounded).
@@ -1512,6 +1512,27 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - **Next** (NOTES 27h): the owner's decision on E₂. Then the helium E_SE comparison and the total of the four terms (the preregistered row), the λ cancellation (C1 row 8), the two-field vertices, D10, and sharper 2³P inputs.
   - Tests: `tests/test_w5_d9d.py` (10 tests, one slow; 33 s in full) and `tests/test_w5_s6.py` (7 tests, 8 s); all pass with the sources. The fast set, in four parallel parts (02:18 to 02:29 UTC; it included `test_w5_d9d.py`'s first 7 tests, not `test_w5_s6.py`, which came later): 2,643 passed, 6 skipped, none failed.
   - Spend before this run: W5's runs 1 to 17, $188.63 (`runs/log.jsonl`); W5's cap is $3,000.
+- Progress (2026-12-30, run 19, cloud): stage D7 part 7 (the cutoff λ's cancellation with our own E_SE coefficients, C1's row 8, with the pure δ terms), task step 5 part 3 (rule S7: the total of the four terms, E₂ kept as a symbol), and stage D7 part 4 compared with JCP05. Record: NOTES section 28; claims P-227, P-228 and P-229 (derived). D7 part 7 and the JCP05 comparison are exact (SymPy); rule S7's helium values are estimates, He⁺ exact. Not blind: I had read PYP21r's app:lambda, C1's report, JCP05's formula (through PYP21r's copy of it) and Table 5. E₂ was not touched: it enters only as the symbol h₂, and no value of h₂ is used, ours or the paper's (NOTES 21g).
+  - **D7 part 7** (`d7_lambda.py`, pushed in 3524d6b before `compare_d7h.py`, 651ae9b; NOTES 28b). Our ln λ coefficients of E_SE^A and E_SE^B (26b) and δ's ln Λ terms (26i, Λ = α²λ) are combined with C1's transcriptions of E_L's dropped terms (YPP18's D₁, D₂, D₃ and C_i) and E_exch's ln(2λ) terms (PYP20). Everything goes through C1's transforms to coordinate space (triplet rules), and PYP21r's identity for Z²/r₁⁴ is applied with its δ term kept.
+    - **Every coefficient is 0:** 23 operators at ln λ, the pure δ term included (E_L Z²(−12/5 + (10/3) ln 2)/π, identity 6Z²/π, δ Z²(−18/5 − (10/3) ln 2)/π); ln²λ (E_L −Z²/π, δ +Z²/π); and ln α·ln λ, inside δ.
+    - So the total does not depend on λ, and **the paper's ln Λ → ln α² in δ (26i) is derived for helium**, as the choice λ = 1. The paper shows it only in the hydrogenic limit.
+    - Not checked: the power-law terms in λ (none printed on the E_SE and E_exch side). 15 built-in checks pass, with negative controls.
+  - **Compared after the push: 22 of 22 rows equal.** 20 are our ln λ part against PYP21r's eq. D1 (lines 2589–2613, C1's transcription), operator by operator in coordinate space. 2 are the paper's statements (lines 2697–2701 and 1935–1937), which hold with our E_SE. All 21 cited fragments are on their lines.
+  - **A reading of line 2699's wording, not an error.** It says to drop "the second term" of the identity, but the δ term is printed third. Dropping −2Y₁ instead leaves 3 operators; dropping the δ term gives 0. No expression changes.
+  - **D7 part 4 against JCP05** (`compare_d7i.py`, 5613ccb and 9f4dccd; NOTES 28d). Our normalized difference (π/Z⁶)[n³E(nS) − E(1S)] (26d), with our χ₀ = 1/6 and λ → 1, is compared with JCP05 = arXiv:physics/0603123v1, eq. resnS (lines 1191–1206; the file C8 read, same SHA-256), which PYP21r cites as eq. (3.43). The Bethe-logarithm part is left out and Z = 1 is set in the logarithm, as PYP21r says.
+    - **8 of 8 rows equal** (n = 2 to 5: the constant and the ln(α⁻²/2) coefficient).
+    - **χ₀ solved from JCP05's constant is 1/6 at every n**, a second route beside the matching to F_H. Same group, so consistency, not independence.
+    - The transcription is a single reading; W5c should re-transcribe it blind.
+  - **Rule S7** (`s7_total.py`, pushed in e24456e before its values, 9c32c9f; NOTES 28e). E_rad = E_SE + E_VP + E_rad2 + E_rad3, from rules S6's and S5's expressions and inputs unchanged, as A_T + B·h₂. u comes from the joint budget, so a shared input enters once. All 34 guards pass.
+    - 2³S: A_T = −487.406 696 (u 1.6 × 10⁻³), B = −0.008 456 470.
+    - 2³P: A_T = −462.525 694 (u 1.1 × 10⁻²), B = −0.013 798 148.
+    - He⁺(1s): −471.939 655, exact.
+    - In kHz: −66 362.566 (u 0.22) and −62 974.908 (u 1.44); B is −1.151 and −1.879 kHz per unit of h₂.
+    - **Not compared:** the helium rows need a value of h₂ (the owner's decision on E₂).
+  - **Mistakes**, none affecting a value (NOTES 28f): a log display that SymPy had combined (25 ln 2 printed as log(33554432)); two all-zero table rows; a first comparison that tried to read C1's symbol names back from a string; a `tail -3` that made my background test job report "failed" although every part passed; one in-place run of `compare_d7h.py` that rewrote its JSON with identical content. The first three were fixed before the push.
+  - **Next** (NOTES 28h): the owner's decision on E₂. Then one per-term table of E_SE and the total against Table 5, made by a script (W5's "Done when" and its preregistered row). Then W5c's blind re-transcriptions (JCP05's resnS), the two-field vertices, D10, and sharper 2³P inputs.
+  - Tests: `tests/test_w5_d7d.py` (11 tests, two slow; 12 s in full, with the sources) and `tests/test_w5_s7.py` (5 tests, 4 s); all pass. The fast set, in four parallel parts (02:46 to 02:57 UTC, before this run's new scripts and tests existed): 2,652 passed, 6 skipped, none failed.
+  - Spend before this run: W5's runs 1 to 18, $198.81 (`runs/log.jsonl`); W5's cap is $3,000.
 
 ### W5c — Blind check of W5 `checker`
 - Status: todo
