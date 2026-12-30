@@ -16,7 +16,8 @@ What is derived here, in exact arithmetic (SymPy), with no printed coefficient:
 
   1. What q0 is at the slope vertex. The hard loop is short-lived on the atomic time scale, so its
      q0 dependence is a time-derivative expansion of the field it absorbs: F1(t) - 1 = F1p t with
-     t = q0^2 - |q|^2 means F1p times (d/dt)^2 of the field at the vertex, plus the Laplacian.
+     t = q0^2 - |q|^2 means F1p times -(d/dt)^2 + Laplacian (minus the d'Alembertian) of the field
+     at the vertex.
      With the slopes at electron 1, the field is electron 2's Coulomb field at a fixed point x,
      A(x) ~ exp(i q.(x - r2))/|q|^2. In the atom its time derivatives are Heisenberg derivatives
      with the atomic H0 = (p1^2 + p2^2)/2 + W (W any multiplicative potential): -d^2/dt^2 A(x) =

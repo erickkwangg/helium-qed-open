@@ -8505,3 +8505,31 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Then E₉ off the energy shell (NOTES 30f item 2), D10's second regularization for the other self-energy terms, the two-field vertices, and sharper 2³P inputs.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-30 05:08 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 22)
+- Did:
+  - CI's last run on main passed (at ee92546), so I went straight to the task.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂, so the final per-term table still waits.
+  - Took run 21's next step (stage D10 part 4): E₉ off the energy shell. E₉ is the one self-energy term the paper computes in a different gauge (Feynman gauge) from the rest (Coulomb gauge). Run 20 found that the switch changes nothing for free electrons. In an atom, though, the answer seemed to depend on how one factor, the photon's energy squared, is written. That factor multiplies a divergence (a 1/ε pole).
+  - Worked out in code what that photon energy means in an atom. The loop at the electron is very short-lived, so it sees the photon's energy as the rate of change of the other electron's field, as that electron moves in the atom.
+- Found:
+  - **In an atom, the two gauges give the same E₉.** Their difference is a rate-of-change term (a commutator with the atom's energy operator). Such a term averages to exactly zero in any stationary state.
+  - So the paper's gauge switch for E₉ is harmless in the atom too, not only for free electrons, and the divergence it touches multiplies zero. Our E₉ formula from run 11 stands.
+  - All four ways run 20 tried of writing the photon's energy agree once each is written as a rate of change in the atom. Written for free electrons, three of them miss a force term; that is why they differed in run 20.
+  - Checked on an exactly solvable two-particle model (one dimension, harmonic forces, two stationary states): the four forms agree exactly. The free-electron form, and a state that is not stationary, do not.
+  - **Limits.** Treating the short-lived loop this way is the field's standard method (NRQED); I used it, I did not derive it. E₉ is needed only at first order, which is what this covers.
+  - Exact computer algebra, with 54 built-in checks, including deliberately broken versions that fail. New claim P-233 (derived). Internal: no printed value was used. Not blind: I knew runs 20 and 21's results.
+  - **Mistakes**, none affecting a value:
+    - my first broken test case in the model was too symmetric to fail; I replaced it before the push;
+    - a sign slip in the pushed script's description of the method (corrected; code and results unchanged).
+  - **Tests:**
+    - The fast set, in four parallel parts (04:52 to 05:05, after the new script, before its test file existed): 2,652 passed, 32 skipped, none failed. As in runs 20 and 21, the arXiv sources were not downloaded, so the tests of cited source lines skipped.
+    - The new file `tests/test_w5_d10c.py` in full: 6 passed (114 s).
+    - The tests that read the claims and the task list passed on the final text.
+  - **Spend** before this run: W5's runs 1 to 21, $224.87. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 21: which value of E₂ should the helium comparisons use? Then one script makes the per-term table, which finishes W5's preregistered row.
+  - Then D10's second regularization for the other self-energy terms, a check of the loop method off the shell, the two-field vertices, and sharper 2³P inputs (NOTES 31f).
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

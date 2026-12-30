@@ -1832,3 +1832,72 @@ New claim P-232 (stage D10 part 3), at `derived`. Not checked by W5c or an exper
 2. **E₉ off the shell** (30c). Derive the time-ordered form of the hard vertex loop with the Coulomb vertex inside it, or show that the gauge-invariant NRQED operator is the right bound-state form. This decides whether SE8's gauge switch is harmless off the shell.
 3. D10 for E_SE's other two-electron operators: a second regularization (29f item 3). E₉ in d = 5 is a cheap extra.
 4. The two-field vertices on the energy shell, and sharper 2³P inputs (28h items 3 and 4).
+
+## 31. Run 22 (2026-12-30, GitHub Actions run 52680219126; Claude Opus 5.5, max effort)
+
+### 31a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| f04787f | Stage D10 part 4: `d10_e9_boundstate.py` with its output (`d10_e9_boundstate.json`, `_output.txt`), E₉'s photon energy in a bound state, Coulomb against Feynman gauge off the energy shell |
+| d320910 | Tests, `tests/test_w5_d10c.py` |
+| (next) | This record, the task entry, claim P-233 and the journal entry |
+
+Exact (SymPy). Internal: no printed value is used or compared. E₂ was not touched; the owner's decision (21g) is still pending, so the per-term table of 28h item 1 still waits.
+
+Why this step: 30f item 1 waits for the owner. Item 2 is next. It is the question 29c2 and 30c left open for E₉, whose gauge difference multiplies F₁′'s 1/ε pole.
+
+### 31b. Stage D10 part 4: E₉'s photon energy in a bound state (`d10_e9_boundstate.py`, 30 s)
+
+- **The question (29c2, 30c).** Part 2 found Coulomb minus Feynman for E₉ to be −2F₁′(ω₁ω₂ − q₀²)/|q|² (both diagrams, J⁰ → 1). Here ω₁ = P₁·q is the energy electron 1 gains and ω₂ = P₂·q the energy electron 2 loses, at leading order. q₀ is the photon energy in the slope vertex's t = q₀² − |q|². As free kernels this vanishes only for q₀² = q₀₁q₀₂ (prescription (c)). For E₉ the q₀ sits in the hard loop at one vertex, so part 3's time-ordered argument for the dressed line does not apply.
+- **What q₀ is at the slope vertex (the method).** The hard loop is short-lived on the atomic time scale. So its q₀ dependence is a time-derivative expansion of the field it absorbs: F₁′t means F₁′ times −∂ₜ² + ∇² (minus the d'Alembertian) of the field at the vertex. This is the NRQED derivative expansion of a hard loop, taken as the method, not derived here.
+  - With the slopes on electron 1, the absorbed field is electron 2's Coulomb field at a fixed point x. In the atom its time derivatives are Heisenberg derivatives with the atomic H₀ = (p₁² + p₂²)/2 + W. So q₀²V₂ → [H₀, [H₀, V₂]] (V₁ = e^{iq·r₁}, V₂ = e^{−iq·r₂}).
+  - Checked on a generic function: at a fixed point only electron 2's kinetic term acts in the first commutator. The second carries the force on electron 2, [H₀, [H₀, V₂]] = [T, [T, V₂]] − iV₂q·∇₂W.
+  - With the slopes on electron 2, q₀²V₁ → [H₀, [H₀, V₁]].
+  - The current factors are exact bound-state operators, as in part 3: ω₁V₁ → [H₀, V₁] = ½{q·p₁, V₁} and ω₂V₂ → −[H₀, V₂]. So ω₁ω₂V₁V₂ → −[H₀, V₁][H₀, V₂].
+- **The result.** Per diagram, Coulomb minus Feynman in the atom is F₁′/|q|² times
+  - diagram 1: V₁[H₀, [H₀, V₂]] + [H₀, V₁][H₀, V₂] = [H₀, V₁[H₀, V₂]];
+  - diagram 2: [H₀, [H₀, V₁]]V₂ + [H₀, V₁][H₀, V₂] = [H₀, [H₀, V₁]V₂].
+  - Together, F₁′/|q|² × [H₀, [H₀, V₁V₂]]. Each is a commutator with H₀ (the Leibniz rule, checked as operators on a generic function, with W any multiplicative potential).
+  - The expectation value of a commutator with H₀ vanishes in any eigenstate of H₀ (exact noncommutative algebra, as in part 3).
+  - **So E₉'s first-order energy is the same in Coulomb and Feynman gauge in the atom, off the energy shell too. F₁′'s 1/ε pole multiplies zero, and H₉ (P-206) stands.** In words: the difference is F₁′ times the time derivative, along electron 1's motion, of the rate at which electron 2's Coulomb field changes at electron 1. A stationary state has no such average.
+- **All four prescriptions agree as Heisenberg forms.** (a) [H₀, [H₀, V₁]]V₂, (b) V₁[H₀, [H₀, V₂]], (c) −[H₀, V₁][H₀, V₂] and (d) their mean ((a) + (b) + 2(c))/4 differ from (c) by commutators with H₀. So all four have the same expectation value in an eigenstate.
+  - On plane waves they reduce to part 2's free kernels ω₁², ω₂², ω₁ω₂ and ((ω₁ + ω₂)/2)².
+  - **Part 2's stored off-shell differences (d = 3 and 4, read from `d10_e9_gauge.json`) are exactly 2F₁′/|q|² times the plane-wave kernels of [H₀, [H₀, V₁]V₂], [H₀, V₁[H₀, V₂]] and ¼[H₀, [H₀, V₁V₂]].** Their factor ω₁ − ω₂ is the energy that free scattering would fail to conserve.
+- **Why free kernels differ off the shell.** A single commutator [H₀, V_a] is the free kinetic one, since W drops out. So (c) is the same as a free kernel and as a Heisenberg form; that is why parts 1 to 3 found it "identical". A double commutator is not free: it carries the force term. Used as a free kernel in a bound state, ω₂² misses that term, and its expectation value differs from (c).
+- **Exactly solvable check.** Two particles in one dimension with W = (x₁² + x₂²)/2 + (3/4)(x₁ − x₂)², so the force on particle 2 depends on particle 1. Exact eigenstates: ψ_S = exp(−(x₁ + x₂)²/4 − (x₁ − x₂)²/2) (E₀ = 3/2) and the antisymmetric ψ_A = (x₁ − x₂)ψ_S (E₀ = 7/2, the analogue of a spatial triplet). Gaussian integrals in closed form, as functions of q:
+  - ψ_S: ⟨(a)⟩ = ⟨(b)⟩ = ⟨(c)⟩ = ⟨(d)⟩ = −q²e^{−q²/4}/4. The free kernel ⟨V₁[T, [T, V₂]]⟩ = 3q²e^{−q²/4}/4 differs by the force term.
+  - ψ_A: all four = q²(q² − 10)e^{−q²/4}/8; the free kernel differs.
+  - Negative control: in (1 + x₁)ψ_S, which mixes eigenstates of different energies, ⟨(b)⟩ ≠ ⟨(c)⟩.
+- 54 built-in checks pass. The JSON is identical under hash seeds 0 and 1.
+- **Limits.**
+  - E₉'s first-order energy only. E₉ is of order mα⁷ and enters only at first order.
+  - The slope vertex as the time-derivative expansion of the absorbed field: the standard NRQED form of a hard loop, taken as the method. The off-shell parts of the one-loop vertex function proportional to the Dirac equation are not computed.
+  - Leading currents (J⁰ → 1 and the convection current), as in part 2. There the Pauli-term current drops out (q·T = 0).
+  - Each commutator's operator must have an expectation value. These operators are a gradient of a Coulomb-like kernel times a momentum, which is integrable in d = 3; in the model all values are finite.
+  - The model is a one-dimensional harmonic system. It tests the algebra on genuine eigenstates with a two-body force, not helium.
+- Not blind: I knew parts 2 and 3's results.
+
+### 31c. What this settles
+
+- **A2's row SE8 (the gauge switch) for E₉.** On the energy shell, part 2 showed the switch is harmless. With this part it is harmless in the atom too, at first order, whatever form the photon energy is given, as long as it is written as Heisenberg time derivatives with the atomic H₀. Run 17's 1/ε cancellation (26b), done with the Feynman-gauge E₉, is unaffected: the reading in 29c2 (that a gauge difference could spoil it) does not arise.
+- **The same holds for part 3's dressed Coulomb line**: part 3 derived (c) from time ordering, and here (a), (b) and (d) as Heisenberg forms give the same expectation value. So parts 1 to 4 agree: in the atom, the gauge choice changes neither VP3's 26/63 (P-232) nor H₉.
+
+### 31d. Mistakes and corrections in run 22
+
+None reached a pushed file or changed a value.
+- My first negative control for the model used the product Gaussian exp(−x₁² − x₂²). It is not an eigenstate, but its symmetry makes these particular commutators average to zero, so the check failed. I replaced it with (1 + x₁)ψ_S, which mixes eigenstates of different energies, before the push. The code says why.
+- The pushed docstring of `d10_e9_boundstate.py` (f04787f) said F₁′t means "F₁′ times (d/dt)² of the field, plus the Laplacian". The sign of the time-derivative term was wrong: t = q₀² − |q|² is −∂ₜ² + ∇². Corrected in the docstring with this record; the code, its JSON and its output are unchanged (the code uses q₀²V₂ → [H₀, [H₀, V₂]], which is −∂ₜ²V₂).
+
+Tests: `tests/test_w5_d10c.py`, 4 fast tests and 2 slow tests (the operator identities on a generic function, and the script re-run in a temporary folder, which must reproduce the committed JSON and output exactly). All 6 pass (114 s on the loaded runner). No test rewrites a committed file.
+
+### 31e. Status of the claims
+
+New claim P-233 (stage D10 part 4), at `derived`. Not checked by W5c or an expert.
+
+### 31f. Not done; next steps
+
+1. **The owner's decision on E₂ (21g)**, then the per-term table (28h item 1). Unchanged.
+2. D10 for E_SE's other two-electron operators: a second regularization (29f item 3). E₉ in d = 5 is a cheap extra.
+3. The limit of 31b: the one-loop vertex off the mass shell at small momenta, to show that its parts proportional to the Dirac equation give only commutators with H₀ or contact terms at this order. A check of the method, not needed by the result if NRQED is accepted.
+4. The two-field vertices on the energy shell, and sharper 2³P inputs (28h items 3 and 4).
