@@ -9355,3 +9355,35 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without that decision, only optional sharpening is left (NOTES 54h): S_HR of 2³P after a method step, and transformed sums for the remaining plain spin rows. None changes a verdict. The owner may prefer to pause W5 until the decision.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-30 22:15 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 46)
+- Did:
+  - CI's last completed run on main was cancelled (at 2d729e4), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Of the optional items run 45 left, I took the one that matters most for the 2³P total's uncertainty: the second-order sum S_HR of 2³P. It is 70 % of that uncertainty.
+  - Background: our value of S_HR(2³P) comes from rule SP3 (run 5). Its uncertainty is mostly how much it still moves with the basis. Run 4 traced the moves to one shortcut: a piece of the sum is built as if the basis state were exact. Run 44 used a "weak form" that avoids that shortcut for other rows.
+  - I wrote a trial tool that puts SP3's piece in the weak form. It is exploratory, not a rule: it ran only on small bases (Ω = 3 to 6), so a later rule can still use bases nobody has run.
+- Found:
+  - **All built-in checks pass.** The tool reproduces run 4's committed trial rows of SP3's form to 3 × 10⁻¹³. Its two routes to the same integrals agree, and they agree better as the quadrature gets finer.
+  - **The weak form helps, but only partly.** It swings 3 to 6 times less than SP3's form from basis to basis, but still in step with the basis state's error. It keeps about a third of SP3's sensitivity to that error.
+  - Part of why, checked in SymPy: the basis state misses the exact behaviour at the nucleus (the "cusp"). SP3's shortcut turns that miss into a term that slows the sum; the weak form does not. A smaller term of the same kind is in every form, and the rest of the swings is not explained.
+  - **No value changes.** The trial's value at Ω = 6 (190.7967) lies within SP3's uncertainty of SP3's value (190.7978). The per-term table's counts are unchanged: 13 agree, 2 in between, 8 more than 3U apart (each with an earlier explanation), 4 waiting for E₂.
+  - **A next route, proposed and not built:** a piece made from the state's own parts that takes no derivative of the state (NOTES 55h). Its main gain would be on the other side of the sum, which no form so far improves. It would not fix the smaller cusp term.
+  - New claim P-260 (derived, exploratory). Not blind: I knew SP3's values, the printed value and the earlier trial rows, and I read SP3's rows before writing the code. Not checked by the blind checker W5c or an expert.
+  - **Mistakes:**
+    - My first reading of SP3's rows used a constant that is defined from those same rows, so the reading proved nothing. I caught it before writing the code; the docstring says so.
+    - One check in my first scratch rows could not test what it was meant to. I added a version that can, and reran every committed row on the final code. The values came out bit for bit the same.
+    - My first draft of this record explained the swings the wrong way round. A SymPy check of the leading terms caught it before the commit, and the text was corrected.
+    - My first test bound for one check was tighter than the arithmetic allows, and the summary step first read the wrong folder. It stopped before writing anything. Both were fixed before the commit.
+  - **Tests:**
+    - The fast set, in three parallel parts on the run's starting commit (5a6020e, 21:47 to 22:02 UTC, in a separate copy of the repository): 2,812 passed, 34 skipped, none failed. This run changed no existing code file. It added one script, its rows and one test file, whose tests are not in that count.
+    - The new file `tests/test_w5_pweak_trial.py` in full: 8 passed (61 s; the slow rerun of a committed row took 55 s). One test checks ∇U_p against finite differences, and one checks the leading terms near a nucleus in SymPy.
+    - The tests that read the claims, the task list and the journal passed on the final text.
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 45, $429.77. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 45: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Without that decision, optional sharpening only (NOTES 55h): a trial of the derivative-free piece for S_HR(2³P), then a rule on unseen bases. None changes a verdict unless a difference falls close to U. The owner may prefer to pause W5 until the decision.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

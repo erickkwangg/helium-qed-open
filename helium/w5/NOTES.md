@@ -3850,3 +3850,100 @@ Tests: `tests/test_w5_s11.py`, 9 fast tests (about 17 s on this runner):
 2. Optional, sharper still, none of which changes a verdict unless the difference falls close to U:
    - S_HR(2³P), now 3.05 × 10⁻³ of the 2³P total's 4.31 × 10⁻³. It needs a method step first (35b: extended-precision U_p sums).
    - PS2's ³Fᵒ (Q_D) row (u 1.75 × 10⁻⁴, counted twice) and the D families (1.1 × 10⁻⁴), by transformed sums. These need the D and F bases' Laplacians first (53g).
+
+
+## 55. Run 46 (2026-12-30, GitHub Actions run 52845428541; Claude Opus 5.5, max effort)
+
+### 55a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 1764347 | `pweak_trial.py`, a trial (exploratory, not a rule) of S_HR(2³P) with SP3's p-wave piece in the weak form; its rows at Ω = 3 to 6 (`pweak_trial_rows/`), an order check at Ω = 2 (`pweak_trial_rows/order_check/`), the side-by-side summary; `tests/test_w5_pweak_trial.py` |
+| (next) | This record, claim P-260, the task entry, the journal entry |
+
+Estimates (double-precision quadrature, convergence with the basis). Exploratory: a trial is not a rule, and its rows may not enter any rule (as 13e). E₂ was not touched; the owner's decision (21g) is still pending.
+
+**Why this step.** 54h item 1 waits for the owner. Of item 2, S_HR(2³P) is 70 % of the 2³P total's u (3.05 × 10⁻³ of 4.31 × 10⁻³). SP3's u (1.5 × 10⁻³ in S_HR) is mostly its Ω step (8.5 × 10⁻⁴) and its residual term (2.3 × 10⁻⁴), and 13e traced SP3's swings to the commutator g_p = μΣₐ[H, ∂_{rₐ}]ψ, which equals (H − E)U_p only for the exact state. Run 44's weak form (PT1) avoids that gap. 35b's other route, extended-precision sums at Ω = 12, takes hours per row. So a one-run trial of the weak form came first, on small bases only.
+
+Not blind: I knew SP1's and SP3's values and rows, the printed value, and run 4's trial rows. Before writing the code I read SP3's committed rows. With the trial's K = 40 (13e), value − K⟨ψ|g_p⟩ is 190.797 808 at Ω = 8 and 190.797 870 at Ω = 10 (a step of 6.3 × 10⁻⁵ against 4.3 × 10⁻⁴). With SP3's own K = 46.9 the two agree, but only by construction, since that K is defined from those two rows. The docstring says so.
+
+### 55b. The method (`pweak_trial.py`)
+
+- **What changes against SP3** (14b): only how g is formed. ⟨Φₙ|g_p⟩ := ⟨(H − E)Φₙ|U_p⟩, from the basis functions' Laplacians, so no third derivative of ψ is needed. For Q, (H − E)(Qψ) = [H, Q]ψ + QR at the points, with R = (H − E)ψ, which needs only ψ's Hessian. So ⟨Φₙ|g_Q⟩, ⟨u_Q|g_Q⟩ and ⟨g_Q|u_p⟩ are SP1's and SP3's sums plus ⟨Φₙ|QR⟩, ⟨Qψ|QR⟩ and ⟨QR|U_p⟩. With these, g = (H − E)u holds exactly (weakly) for the basis state's own u, and SH1's bilinear identity has no residual term. ⟨g′|ψ⟩ = ⟨u′|R⟩ is kept through the projector, as PT1 keeps x·s_g. The H_R′ side is still SP1's (transforming it needs third derivatives of ψ, as in 13e).
+- **One pass.** The file copies `pwave_trial.vectors_pwave`'s lines in their order and adds the new sums, so every row also gives SP3's form and SP1's form. A fast test checks that the copied part is bit for bit `vectors_pwave`'s (Ω = 1). A pass costs about 1.3 times `vectors_pwave`'s (10.6 s against 7.9 s at Ω = 1, order 4, on a loaded machine).
+- **Built-in checks**, none using a printed number:
+  - C1: ⟨(H − E)Φₙ|U_p⟩ by the Laplacians against the kinetic form ½⟨∇Φₙ·∇U_p⟩ + ⟨Φₙ(V − E)U_p⟩. This tests ∇U_p, from ψ's Hessian; a fast test also checks it against central differences on a synthetic function.
+  - C2: ⟨Φₙ|(H − E)(Qψ)⟩ at the points against ⟨(H − E)Φₙ|Qψ⟩ by the Laplacians.
+  - D: for u_y = Σ y_m Φ_m (y random), the quadrature's ⟨(H − E)Φₙ|u_y⟩ against (H − ES)y from the exact matrices. With (H − ES)y itself, the ket side transformed with u_y must give the plain sum, which tests the assembly with the projector.
+  - E: SP3's form from this pass against run 4's committed trial row (13e) at the same Ω, order and chunk.
+
+### 55c. Trial rows (exploratory; order 8, chunk 1500; `pweak_trial_rows/summary_output.txt`)
+
+| Ω (N) | weak form | SP3's form | SP1's form | ⟨ψ\|g_p⟩ (SP3's) | x·g_p, weak (= ⟨R\|U_p⟩) |
+|---|---|---|---|---|---|
+| 3 (40) | 190.800 447 | 190.833 185 | 190.797 218 | +2.5 × 10⁻³ | −3.9 × 10⁻⁶ |
+| 4 (70) | 190.788 757 | 190.770 804 | 190.816 866 | −6.4 × 10⁻⁴ | −7.1 × 10⁻⁷ |
+| 5 (112) | 190.799 407 | 190.803 773 | 190.815 135 | +2.1 × 10⁻⁴ | −1.7 × 10⁻⁸ |
+| 6 (168) | 190.796 675 | 190.795 450 | 190.812 273 | −6.2 × 10⁻⁵ | −7.3 × 10⁻⁸ |
+
+- **Checks.** E: SP3's form equals run 4's rows to 3 × 10⁻¹³ (Ω = 4, 5, 6). C1: 1.1 × 10⁻⁴ to 9.4 × 10⁻⁴ relative, growing with Ω. C2: 6 × 10⁻⁷ to 5 × 10⁻⁶. D: projections 6 × 10⁻⁷ to 1.5 × 10⁻⁶. With the exact (H − ES)y the assembly identity holds to 6 × 10⁻⁹ of its scale or better (8 × 10⁻¹³ at Ω = 3, 6 × 10⁻⁹ at Ω = 6). That is the double-precision rounding of (H − ES)y, amplified by the resolvent; a wrong projector or normalization would be of order 1. With the quadrature's vector it is off by the quadrature error, amplified by the resolvent (recorded, `checkD_T_dev`). The quadrature norm agrees to 9 × 10⁻⁹. The noise term at 10⁻¹³ is at most 1.2 × 10⁻⁹ in the weak form, against 1.5 × 10⁻⁸ for SP3's form in the same Ω = 6 row. That bears on 35b's limit, where SP3's noise term grows about 70 to 180 times per two basis steps (a reading from one row).
+- **Order check at Ω = 2** (`order_check/`): from order 6 to 8 to 10, C1 falls 8.8 × 10⁻³ → 4.2 × 10⁻⁵ → 1.2 × 10⁻⁷, C2 9.3 × 10⁻⁵ → 3.9 × 10⁻⁷ → 6.3 × 10⁻⁹, D 9.6 × 10⁻⁵ → 4.4 × 10⁻⁷ → 1.3 × 10⁻⁹. Every form's value moves by 8.5 × 10⁻⁵ to 8.6 × 10⁻⁵ from order 8 to 10, so that step sits in the parts the forms share.
+- The weak form's own residual measure, x·g_p = ⟨R|U_p⟩, is 100 to 10,000 times smaller than SP3's ⟨ψ|g_p⟩, as it should be: R is orthogonal to the basis.
+
+### 55d. What this shows (readings, not results)
+
+- **The weak form swings less, but it still swings with the residual.** From Ω = 3 to 6 its steps are −0.0117, +0.0107 and −0.0027. SP3's form steps −0.0624, +0.0330 and −0.0083. Both change sign with SP3's ⟨ψ|g_p⟩.
+  - Per unit change of ⟨ψ|g_p⟩, the weak form moves by K ≈ 4, 13 and 10. SP3's form moves by 20, 39 and 31 (`summary_output.txt`).
+  - So from Ω = 4 to 6 the weak form keeps about a third of SP3's sensitivity to the state's residual. It does not remove it.
+- **Part of why, from the leading terms near a nucleus** (SymPy, a fast test in the new file). Take a radial s-wave part f = A(1 − b r + …), with cusp −b (exact for b = Z).
+  - SP3's commutator [H, ∂_r]f has a 1/r² term A(b − Z), zero only at the exact cusp.
+  - The weak form's (H − E)∂_r f has none for any b, because ∂_r f is a constant at the nucleus.
+  - f − g_Q has A Z(b − Z)/4 per 1/r² in every form (SP1's, SP3's and the weak one), from H_Rψ and [H, Q]ψ as the code forms them.
+  - With μ = −Z/4, SP3's ket side therefore carries twice the weak form's cusp-error term. That points the same way as the rows: from these terms alone the weak form would keep half of SP3's sensitivity, and the rows show about a third (Ω = 4 to 6).
+  - What is left is not explained. It may be the term f − g_Q still carries, which no form here removes, but SP1's form shows no clear swings with it. This is a judgment.
+- **No sign against SP3.** At Ω = 6 the weak form is 190.796 675, within SP3's u of SP3's value (190.797 772 ± 0.0015). No value changes, and no rule uses these rows.
+- **Cost of a rule in this form.** One Ω = 10 row would take about 1.3 times SP3's 1,769 s, near the sandbox's 30-minute limit per computation. Its sums are additive over quadrature points, so a row can be split.
+
+### 55e. Limits
+
+- Trials on small bases only (N ≤ 168). The sensitivities K are readings from three steps.
+- C1 grows with Ω at order 8 (9.4 × 10⁻⁴ at Ω = 6). The value uses the Laplacian route, which PT1 found the more accurate one (53c), but a rule should run an order-10 row.
+- 55d explains only part of the swings, from leading terms; the rest is not known.
+
+### 55f. Mistakes and corrections in run 46
+
+None reached a committed value.
+- My first reading of SP3's rows used SP3's own K = 46.9, with which the corrected values at Ω = 8 and 10 agree by construction. I caught it before writing the code; the docstring uses the trial's K = 40 and says why.
+- In the first scratch rows, check D's identity used the quadrature's vector, where the resolvent amplifies the quadrature error of a random u_y. That cannot test the assembly. I added the same identity with the exact (H − ES)y and reran the four rows and the order check on the final code. Every field of the final rows is bit for bit the scratch rows', except `ortho_check`, a maximum over the columns, which now include one more. The scratch rows were never committed.
+- I moved ∇U_p's lines into a function (`grad_up`) after the scratch rows had started, so a test could reach them. Same arithmetic; the final rows match the scratch rows bit for bit.
+- `summarize` first read its rows from run 4's folder (`pwave_trial_rows/`), because I reused that folder's constant. It stopped with an error before writing anything, and run 4's folder is unchanged; it now reads `pweak_trial_rows/`.
+- My first test bound for check D's identity (10⁻⁹ of its scale) was not sized to the arithmetic: the Ω = 6 row is at 6 × 10⁻⁹. The test now allows 10⁻⁶; an assembly error would be of order 1.
+- My first draft of this record explained the weak form's swings the wrong way round. It said the weak g_p carries the cusp error as a 1/rₐ² term. A SymPy check of the leading terms, before the record was committed, shows that the commutator form carries it and the weak form does not (55d). The text and the tests were corrected before the commit.
+- My first `tail` command used a flag this runner's `tail` does not accept. No effect.
+
+### 55g. Status of the claims
+
+New claim P-260 (the trial and its readings), at `derived`, labelled exploratory. Not checked by W5c or an expert. It changes no value: S_HR(2³P) is SP3's, and the per-term table is unchanged.
+
+Tests: `tests/test_w5_pweak_trial.py`, 8 tests (7 fast, about 7 s; one slow, a rerun of the Ω = 3 row, about 1 minute):
+- ∇U_p against central differences on a synthetic function, with a control;
+- 55d's leading 1/r² terms near a nucleus in SymPy (both g_p forms, f − g_Q, and that `pwave_trial`'s commutator formula is [H, ∂_r]);
+- the copied lines are bit for bit `vectors_pwave`'s (Ω = 1, order 4);
+- the weak parts agree at the points (x·⟨(H − E)Φ|U_p⟩ = ⟨R|U_p⟩; the weak g_Q is the commutator plus QR), and the weak and commutator g_p differ for this basis state;
+- check D's projections against the exact matrices, with a sign control;
+- the committed rows pass their checks, check E included, and each value is its smooth part plus its scalars;
+- the committed summary matches the rows.
+
+### 55h. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. Optional, for S_HR(2³P) (none changes a verdict unless the difference falls close to U):
+   - **A p-wave piece that takes no derivative of the state** (proposed here; not built). Write ψ^m = x₁_m φ − x₂_m φ̃ and take U_p″ = μ[(x₁_m/r₁)φ − (x₂_m/r₂)φ̃]: each term's own Cartesian factor over its own rₐ.
+     - Near r₁ = 0 it has the same p-wave 1/r₁² cancellation as U_p for the 2p electron's own term, and it does not act on the other term's s-wave part.
+     - It is formed at the points from φ's value, gradient and Laplacian (PT1's `primitive_fields`), so no weak form or commutator is needed.
+     - Its main use: the H_R′ side, whose p-wave 1/rₐ² term every form so far leaves in place, can be transformed too. ⟨U_p″|∇₁²∇₂²ψ⟩ = ⟨∇₁²U_p″|∇₂²ψ⟩ needs only second derivatives of φ (U_p would need third derivatives of ψ).
+     - It does not touch the cusp-error term that f − g_Q keeps (55d). A Q adapted to the basis state's own cusp would, but that cusp varies with the other electron's position.
+     - What it misses: p-wave parts that come from correlation (the r₁₂ dependence of the other term).
+     - First a trial on small bases like this one, then a rule with unseen rows (Ω = 8, 10 and an order-10 row), each row split over the quadrature points if needed.
+   - Or a rule in this run's weak form at Ω = 8 and 10 (rows nobody has run), with a residual term sized from the two forms' difference at the same basis. 55d suggests it would cut SP3's residual part about threefold, not remove it.
+   - PS2's ³Fᵒ (Q_D) row and the D families, as in 54h.

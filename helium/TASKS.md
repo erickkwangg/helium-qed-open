@@ -1284,7 +1284,7 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - Spend: W3's 30 runs are logged at $571.68 and W3b's first five runs at $105.07; this run is logged by the workflow. Together they count under W3's cap of $2,000.
 
 ### W5 — Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation
-- Status: in progress (run 45, 2026-12-30, GitHub Actions run 52840718939, lead, claude-opus-5-5)
+- Status: in progress (run 46, 2026-12-30, GitHub Actions run 52845428541, lead, claude-opus-5-5)
 - Prerequisites: G2, W3
 - Notes: added by the owner on 2026-12-18. Preregistered, confirmatory for our own derivation's total (PREREGISTRATION.md section 0: H5 re-assembled these terms from the published formulas with our own expectation values; that comparison is exploratory and is not repeated here). Runs on Claude Opus 5.5 at max effort (the default). Blind checker: W5c. May span many runs; sub-tasks W5a, W5b, … if useful.
 - Sources (record the versions): PYP21 = arXiv:2103.01037v2: E_SE (lines 294–384; second order 331–383, spin traces 369–382), E_VP (386–404), E_rad2 (eq:QED2, 406–415), E_rad3 (eq:QED3, 417–429), He⁺ (679–682), Tables 2–5. PYP21r = arXiv:2012.00503v2: the derivation of E_SE and E_VP, and He⁺'s E_VP (lines 2215, 2224; the missing 1/π of C0's M2). Open questions from the setup checks: M3 (Table 5 needs the spin-dependent second-order rows of E_SE counted twice; PYP21r's `total2`, line 1955, lacks that factor 2), A2's row VP3 (a possible double count in E_VP's electron–electron coefficient, 52/63 against 26/63), and M4 (some Table 5 entries look truncated, not rounded).
@@ -1892,6 +1892,22 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - **Next** (NOTES 54h): the owner's decision on E₂; then one command finishes W5's "Done when". Optional, without it: S_HR(2³P) after its method step, and transformed sums for PS2's ³Fᵒ (Q_D) row and the D families. None changes a verdict unless the difference falls close to U.
   - Tests: `tests/test_w5_s11.py`, 9 fast tests (about 17 s): a rerun reproduces both files; S_spin's parts recomputed by hand from the committed rule files; S11 changes only 2³P's E_SE and total, each by S_spin's change; the split against S6's own function; the dry run and four failing PT1 files write nothing. `tests/test_w5_table.py` gains four tests (S11's overlay with the `--h2` arithmetic on made-up printed values; PT1's rows in section 2, with section 2's rule redone by hand; two guards that stop the script); its S10 test now finds S10's E_SE and total under `replaced_by_S11`. All pass. The fast set: see the journal entry.
   - Spend before this run: W5's runs 1 to 44, $423.84 (`runs/log.jsonl`); W5's cap is $3,000.
+- Progress (2026-12-30, run 46, cloud): a trial (exploratory, not a rule) of S_HR(2³P) with SP3's p-wave piece in the weak form (54h item 2; 13e's residual gap, PT1's weak form). Record: NOTES section 55; claim P-260 (derived, exploratory). Estimates. Not blind: SP1's and SP3's values and rows, the printed value and run 4's trial rows were known, and I read SP3's rows before writing the code (55a). No value changes. E₂ was not touched; the owner's decision (NOTES 21g) is still pending.
+  - **Method** (`pweak_trial.py`):
+    - SP3's identity (14b) with g formed so that g = (H − E)u holds exactly for the basis state. ⟨Φₙ|g_p⟩ := ⟨(H − E)Φₙ|U_p⟩, from the basis functions' Laplacians. g_Q = [H, Q]ψ + QR at the points, with R = (H − E)ψ.
+    - The H_R′ side stays SP1's.
+    - One pass copies `pwave_trial.vectors_pwave`'s lines, so each row also gives SP3's and SP1's forms.
+    - Checks, none using a printed number: C1, ⟨(H − E)Φₙ|U_p⟩ by the Laplacians against the kinetic form; C2, the same for Qψ, at the points against by parts; D, a random u_y in the basis against the exact matrices, including the assembly identity; E, SP3's form against run 4's committed trial rows.
+  - **Trial rows** (order 8; `pweak_trial_rows/`): weak form 190.800 447, 190.788 757, 190.799 407, 190.796 675 at Ω = 3, 4, 5, 6 (N = 40 to 168). SP3's form in the same rows: 190.833 185, 190.770 804, 190.803 773, 190.795 450.
+    - Check E: run 4's rows reproduced to 3 × 10⁻¹³.
+    - C1: 1 × 10⁻⁴ to 9 × 10⁻⁴; C2 and D: 5 × 10⁻⁶ or better; the assembly identity to rounding (6 × 10⁻⁹ of its scale or better).
+    - An order check at Ω = 2 shows every check falling about 200-fold per two orders.
+  - **Reading, not a result:** the weak form swings 3 to 6 times less than SP3's form, but still in step with SP3's ⟨ψ|g_p⟩. Per unit of that quantity it moves by about 4, 13 and 10, against SP3's 20, 39 and 31. So it keeps about a third of the residual sensitivity.
+    - Part of why, from the leading terms near a nucleus (SymPy, in the tests): SP3's commutator g_p carries the basis state's cusp error as a 1/rₐ² term; the weak form's does not. f − g_Q carries a cusp-error term of half that size in every form. So SP3's ket side carries twice the weak form's term. The rest of the swings is not explained.
+    - Nothing here argues against SP3's value (Ω = 6: 190.796 675, within SP3's u of 190.797 772).
+  - **Next** (NOTES 55h): the owner's decision on E₂. Without it, optionally a p-wave piece that takes no derivative of the state: U_p″ = μ[(x₁_m/r₁)φ − (x₂_m/r₂)φ̃]. It is formed from φ's derivatives up to second order at the points, and it also lets the H_R′ side be transformed, which no form so far does. A trial first, then a rule on unseen rows. Or a rule in this weak form at Ω = 8 and 10.
+  - Tests: `tests/test_w5_pweak_trial.py`, 8 tests (7 fast, about 7 s; one slow, a rerun of the Ω = 3 row, about 1 minute): ∇U_p against central differences, with a control; the leading 1/r² terms near a nucleus in SymPy; the copy is bit for bit `vectors_pwave`'s; the weak parts agree at the points; check D against the exact matrices; the committed rows' checks, check E and the value arithmetic; the summary against the rows. The fast set: see the journal entry.
+  - Spend before this run: W5's runs 1 to 45, $429.77 (`runs/log.jsonl`); W5's cap is $3,000.
 
 ### W5c — Blind check of W5 `checker`
 - Status: todo

@@ -61,6 +61,37 @@ def test_grad_up_against_central_differences():
     assert np.max(np.abs(bad - fd)) > 1e-4
 
 
+def test_leading_inverse_square_terms_near_a_nucleus_sympy():
+    """NOTES 55d's reading, in SymPy, for a radial s-wave part f = A (1 - b r + c r^2) near a nucleus (cusp -b; exact
+    for b = Z), with H = -lap/2 - Z/r: SP3's commutator [H, d_r] f has the 1/r^2 term A (b - Z); the weak form's
+    (H - E) d_r f has none for any b; f - g_Q (the code's H_R psi and [H, Q] psi) has A Z (b - Z)/4 in every form. With
+    mu = -Z/4, SP3's ket side f - g_Q - g_p therefore carries twice the weak form's term. Also: pwave_trial's commutator
+    formula equals [H, d_r] on such f."""
+    sp = pytest.importorskip("sympy")
+    r, A, b, c, Z, E = sp.symbols("r A b c Z E", positive=True)
+    f = A * (1 - b * r + c * r**2)
+
+    def lap(g):
+        return sp.diff(g, r, 2) + 2 * sp.diff(g, r) / r
+
+    def H(g):
+        return -sp.Rational(1, 2) * lap(g) - Z * g / r
+
+    comm = H(sp.diff(f, r)) - sp.diff(H(f), r)
+    weak = H(sp.diff(f, r)) - E * sp.diff(f, r)
+    assert sp.simplify(sp.limit(r**2 * comm, r, 0) - A * (b - Z)) == 0
+    assert sp.limit(r**2 * weak, r, 0) == 0
+    formula = sp.diff(f, r) / r**2 + (sp.diff(f, r, 2) - lap(f)) / r - Z * f / r**2
+    assert sp.simplify(formula - comm) == 0
+    lam = Z**2 / 2
+    hpsi = -sp.Rational(1, 2) * (E + Z / r) ** 2 * f - (Z / 4) * sp.diff(f, r) / r**2
+    gpsi = -(lam / 2) * f / r**2 - lam * sp.diff(f, r) / r
+    fg = sp.limit(r**2 * (hpsi - gpsi), r, 0)
+    assert sp.simplify(fg - A * Z * (b - Z) / 4) == 0
+    mu = -Z / 4
+    assert sp.simplify((fg - mu * A * (b - Z)) - 2 * fg) == 0           # SP3's ket side: twice the weak form's
+
+
 @pytest.fixture(scope="module")
 def tiny():
     import pwave_trial as pw
