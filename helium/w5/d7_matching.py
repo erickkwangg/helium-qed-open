@@ -64,7 +64,8 @@ def main():
           sp.expand(e1s_cut).coeff(LNA) == 0, sp.expand(e1s_cut).coeff(LNA))
     fh = logs_expanded((c8.HEP_SE * sp.pi / c8.Zs ** 6).subs({c8.Zs: Z}).subs(
         {c8.lnZa: sp.log(Z) + LNA, c8.lnLam: LNBIG}))
-    check("F_H as imported depends only on ln(Z alpha) and ln(Lambda)", fh.free_symbols <= {Z, LNA, LNBIG}, fh.free_symbols)
+    check("F_H as imported depends only on ln(Z alpha) and ln(Lambda)", fh.free_symbols <= {Z, LNA, LNBIG},
+          sorted(str(s) for s in fh.free_symbols))
     delta = logs_expanded(fh - e1s_cut)
     lnz = sp.log(Z)
     dz = sp.expand(delta.coeff(lnz))

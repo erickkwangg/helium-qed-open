@@ -1,6 +1,6 @@
 W5 stage D7 part 5: delta by matching the 1S limit to F_H (C8's transcription), and chi0 from delta's Z-independence
   [pass] our 1S value has no ln(alpha) once written with the cutoff Lambda (L' = -2 ln Lambda - 2 ln 2)
-  [pass] F_H as imported depends only on ln(Z alpha) and ln(Lambda): {lnalpha, lnLambda, Z}
+  [pass] F_H as imported depends only on ln(Z alpha) and ln(Lambda): ['Z', 'lnLambda', 'lnalpha']
   [pass] ln(Z) appears only linearly in delta
   [pass] the ln(Lambda) ln Z term cancels with no free parameter
   [pass] the ln 2 ln Z term cancels with no free parameter

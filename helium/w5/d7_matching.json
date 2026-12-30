@@ -17,7 +17,7 @@
   {
    "check": "F_H as imported depends only on ln(Z alpha) and ln(Lambda)",
    "pass": true,
-   "detail": "{lnalpha, lnLambda, Z}"
+   "detail": "['Z', 'lnLambda', 'lnalpha']"
   },
   {
    "check": "ln(Z) appears only linearly in delta",
