@@ -2253,7 +2253,7 @@ New claim P-239 (steps 1 and the preview, 36b–36d), at `derived`. Internal; no
 
 1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
 2. D10 part 5, step 2 is done (36i): the σ₁·σ₂q² block agrees in both schemes. Next is step 3, the q² and P₁·P₂ blocks.
-   - Then the q² and P₁·P₂ blocks (step 3). H₉'s P₁·P₂ row is exactly 8F₁′. Its q² row comes from the kernel F₁′/2 + F₁″ + F₂′/2 (d6_e9_e11.json, `ee_kernel_over_e2`), so its d-dependence must be paired with the tail's the same way as in 36d.
+   - Then the q² and P₁·P₂ blocks (step 3). H₉'s P₁·P₂ row is exactly 8F₁′. Its q² row comes from the kernel F₁′/2 + F₁″ + F₂′/2 (d6_e9_e11.json, `ee_kernel_over_e2`). Neither row carries 1/d; the O(ε) part these blocks need sits in E_L3, the k² terms of the low-energy part (36j).
 3. As before (35f items 3 and 4): sharper 2³P inputs only after a method step; Q₅₇ of 2³S at quadrature order 12; the off-shell vertex check; the A² vertex of E₂ once the owner has decided; E₉ in d = 5.
 
 Tests: `tests/test_w5_d10_r2.py`, 5 fast tests (about 2 s) and 2 slow ones (the two scripts rerun in a temporary folder under another hash seed, about a minute each). All 7 pass.
@@ -2286,3 +2286,18 @@ Tests: `tests/test_w5_d10_r2.py`, 5 fast tests (about 2 s) and 2 slow ones (the 
 - **36g item 2 was wrong after this step** (it said to derive B); it now points to step 3.
 - Tests: `tests/test_w5_d10_r2.py` gained a fast test that reruns the script (3 s) and checks the block; 6 fast tests and 2 slow ones, all pass.
 
+### 36j. Third addendum: targets for step 3, the q² and P₁·P₂ blocks (`d10_r2_step3_targets_output.txt`, about 90 s)
+
+- **What it is.** A short script on committed JSON (D1, D4 part 2, D6, the pole map, step 1) and step 1's vertex code. It derives no soft region, so it is a target, not a result, and not a claim. 17 built-in checks, all pass.
+- **H₉'s rows.** H₉'s P₁·P₂ row is 4 × 2F₁′ and its q² row is 4(F₁′/2 + F₁″ + F₂′/2), both exactly in d, with no 1/d. Here F₁″ is twice D1's Q² coefficient of F₁; the script tries the factors 1 and 2, and only 2 fits.
+- **E_L's parts.** D7's E_L entry for each block is H_L1 + H_L2 + E_L3 of D4 part 2 (`d4_l3.json`); the sums are checked exactly against D4's H_L and the pole map. By D4's rule c(ε)I_ε = c₀(5/18 + lnΛ_ε/6) + c₁/6, each part's O(ε) term is c₁/6.
+  - For P₁·P₂ and q², H_L1's and H_L2's coefficients carry no d (c₁ = 0). E_L3's do, through the transverse angular tensor: c₁/6 = −4/5 for P₁·P₂ and −4/75 for q².
+  - For σ₁·σ₂q², the only O(ε) term is H_L1's +2/27, the partner of SE16 found in 36d.
+- **The P₁·P₂ target.** In R2, H₉ = 8F₁′(μ) = −1 − (8/3) ln μ; the d = 3 tail is 8T; the pole-free group (1/2) is unchanged. For R2's block to equal D7's, 83/90 − (8/3)(ln 2 + ln Λ), the soft region below K must be 8S + δ with δ = 4/5. δ has no logarithm, and the script checks that it is minus E_L3's O(ε) term.
+  - So the recipe of step 2 (soft region = c₀S) is not enough here. Step 3 must derive the soft regions at photon mass of E_L3's k² terms, and of H_L1 and H_L2 for this block (a velocity-dependent potential; the corrected current). Together they must give 4/5 beyond 8S.
+- **The q² block.** It also needs F₁″(μ). The script runs step 1's vertex code through Q², with its module constant ORDER set to 2 for that call only (step 1's file is unchanged). No w-integral falls outside the rules of 36b, and the 1/Q terms vanish.
+  - The Q¹ coefficients equal step 1's. The Q² coefficients are F₁: −(1/20) ln μ − 11/240 and F₂: 1/60. The ln μ coefficient of each F₁ coefficient is twice D1's ε pole, the rule that holds at Q¹.
+  - Then H₉ = 4(F₁′/2 + F₁″ + F₂′/2)_μ = −(16/15) ln μ − 9/20; the tail is (16/5)T; the group (1/8) is unchanged. D7's block is 919/1800 − (16/15)(ln 2 + ln Λ). The soft region R2 needs is (16/5)S + δ with δ = 4/75, again minus E_L3's O(ε) term.
+- **So in both blocks the d-dimensional scheme hides the same thing in the same place.** Step 3 has one target per block, and in each the constant beyond c₀S equals minus E_L3's O(ε) term.
+- **Corrections.** 36g item 2 said H₉'s q² row's d-dependence must be paired with the tail's as in 36d. That was wrong: neither H₉ row carries 1/d, and the pairing is with E_L3's O(ε) part; the item now says so. The task entry's test count (5 fast) was out of date after step 2 added a sixth; it now reads 7 fast and 3 slow.
+- Tests: `tests/test_w5_d10_r2.py` gained a fast test on the committed values (both δ, E_L3's O(ε) terms, the factor of F₁″, the vertex's Q² coefficients) and a slow one that reruns the script under another hash seed. 7 fast tests and 3 slow ones.

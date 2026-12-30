@@ -8725,3 +8725,17 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Tests: the new test reruns the script (3 s); the test file passes in full (6 fast, 2 slow).
 - Next: the owner's E₂ decision, as above; then step 3, the q² and P₁·P₂ pieces (NOTES 36g).
 - Status: in progress
+
+## 2026-12-30 09:13 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 27, third addendum)
+- Did: with time left, set the targets for step 3, the next two two-electron pieces (q² and P₁·P₂), in a short script (`d10_r2_step3_targets.py`). It derives nothing new about soft photons, so it is a target, not a result, and there is no new claim.
+- Found:
+  - In the standard scheme, the small leftover term that these two pieces need sits in E_L3, one part of the low-energy contribution (the photon's short-wavelength corrections). It does not sit in the vertex part, as my earlier note said.
+  - So the second scheme must find that term, exactly 4/5 for P₁·P₂ and 4/75 for q², in E_L3's soft region. Step 2's shortcut would miss it.
+  - For q², the vertex was run one order further. Its new terms obey the same rule as before.
+- Corrections:
+  - NOTES 36g item 2 pointed at the wrong place, the vertex part (fixed; NOTES 36j).
+  - The task entry's test count was out of date (fixed).
+  - The headers of the two addenda above say 08:58 and 09:00, but git shows those commits at 08:54 and 08:58 UTC.
+- Tests: the test file passes in full (7 fast, 3 slow).
+- Next: the owner's E₂ decision; then step 3 against these two targets.
+- Status: in progress
