@@ -1,0 +1,51 @@
+{
+ "rows": [
+  {
+   "row": "p delta^3(r) p",
+   "ours": "-196*lnalpham2/45 - 2108/675 + 196*log(2)/45",
+   "printed": "-196*lnalpham2/45 - 2108/675 + 196*log(2)/45",
+   "result": "equal",
+   "note": "line 2026"
+  },
+  {
+   "row": "P^i P^j (delta^ij r^2 - 3 r^i r^j)/r^5",
+   "ours": "-1/(60*pi)",
+   "printed": "-1/(60*pi)",
+   "result": "equal",
+   "note": "line 2028"
+  },
+  {
+   "row": "p^i (delta^ij r^2 - 3 r^i r^j)/r^5 p^j",
+   "ours": "1/(15*pi)",
+   "printed": "1/(15*pi)",
+   "result": "equal",
+   "note": "line 2028"
+  },
+  {
+   "row": "ln r/r^4",
+   "ours": "-4/(3*pi)",
+   "printed": "-4/(3*pi)",
+   "result": "equal",
+   "note": "line 2029"
+  },
+  {
+   "row": "1/r^4: the ln(alpha^-2) coefficient",
+   "ours": "2/pi",
+   "printed": "2/pi",
+   "result": "equal",
+   "note": "line 2029; E_2 cannot reach it"
+  },
+  {
+   "row": "1/r^4: the gamma coefficient",
+   "ours": "-4/(3*pi)",
+   "printed": "-4/(3*pi)",
+   "result": "equal",
+   "note": "line 2029; from the transform of q ln q (line 2847)"
+  }
+ ],
+ "n_equal": 6,
+ "n_rows": 6,
+ "not_compared": "the rational and ln 2 parts of the 1/r^4 coefficient (they contain E_2, whose comparison waits for the owner, NOTES 21g)",
+ "source_check_missing": [],
+ "source": "PYP21r = arXiv:2012.00503v2, hela7rad_corrected2.tex"
+}

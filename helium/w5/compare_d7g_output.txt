@@ -1,0 +1,11 @@
+W5 stage D7 part 6 against PYP21r's SE:coord (lines 2024-2031), E_2-free coefficients only
+source-line check: 20 of 20 fragments found
+lambda: our ln(lambda) coefficients are -2 times the L coefficients, so lambda -> 1 (line 1787) is lnLambda_eps -> L
+  equal     p delta^3(r) p: ours -196*lnalpham2/45 - 2108/675 + 196*log(2)/45; printed -196*lnalpham2/45 - 2108/675 + 196*log(2)/45  (line 2026)
+  equal     P^i P^j (delta^ij r^2 - 3 r^i r^j)/r^5: ours -1/(60*pi); printed -1/(60*pi)  (line 2028)
+  equal     p^i (delta^ij r^2 - 3 r^i r^j)/r^5 p^j: ours 1/(15*pi); printed 1/(15*pi)  (line 2028)
+  equal     ln r/r^4: ours -4/(3*pi); printed -4/(3*pi)  (line 2029)
+  equal     1/r^4: the ln(alpha^-2) coefficient: ours 2/pi; printed 2/pi  (line 2029; E_2 cannot reach it)
+  equal     1/r^4: the gamma coefficient: ours -4/(3*pi); printed -4/(3*pi)  (line 2029; from the transform of q ln q (line 2847))
+6 of 6 rows equal
+not compared: the rational and ln 2 parts of the 1/r^4 coefficient (they contain E_2; NOTES 21g)
