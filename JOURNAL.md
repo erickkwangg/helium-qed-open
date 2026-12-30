@@ -8880,3 +8880,32 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without that decision, W5's later runs can only do the multi-run method checks of NOTES 40d. The owner may prefer to pause W5 until the decision.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-30 12:05 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 32)
+- Did:
+  - CI's last run on main was cancelled (at 9c87d5a), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Took the item run 31 named as the most useful: the "χ blocks" of the second scheme.
+  - Background: our derivation tames its infinities by letting space have d dimensions. As a check, a second scheme gives the photon a tiny mass instead. Pieces that depend on the scheme must add up to the same total in both. Runs 27 and 28 showed this for six blocks of the self-energy.
+  - Three blocks were left: Z²/r₁⁴, N₁·F and πq. Their infinities pair with χ, a constant of the electron that we take from Jentschura et al. 2005.
+  - Before anyone derives the missing piece, this run worked out from stored values what each block can test. The missing piece is the "middle-energy" part E_M, redone with the photon mass. I pushed the script before its output.
+- Found:
+  - **N₁·F can test nothing.** In every piece that depends on the scheme, it is exactly −2 times Z²/r₁⁴. So it agrees in both schemes automatically. Run 31's notes had guessed it would become a test; it does not.
+  - **χ with a photon mass** must be −(2/3) ln(μ/m) − 1/6 for the Z²/r₁⁴ block to agree. That fixes χ; it does not test it. Only computing χ from scratch would.
+  - **πq is a real test, but narrower than hoped.** The low-energy pieces cancel out of it. What is left is E_M with the photon mass, which must come out as (4/3) ln(μ/q) + 7/9. That is the target for the next step.
+  - So a slip in run 28's per-word constants could not show up in any of the three blocks. Only an independent χ could catch one.
+  - 26 built-in checks pass, the same under two hash seeds. A second route in the tests gives the same target.
+  - No value changed. The per-term table's counts are unchanged: 13 agree, 2 in between, 8 more than 3U apart (each with an earlier explanation), 4 waiting for E₂.
+  - New claim P-246 (derived). Internal: no printed value used. Not blind: I knew the stored blocks and runs 27 and 28's results. Not checked by the blind checker W5c or an expert.
+  - **Mistakes:** none affecting a value or a pushed file. One correction of a reading, run 31's guess about N₁·F (NOTES 41d).
+  - **Tests:**
+    - The fast set, in three parallel parts on the run's starting commit (11:43 to 12:03 UTC, in a separate copy of the repository): 2,726 passed, 34 skipped, none failed. I did not download the arXiv sources, so the tests of cited source lines skipped.
+    - The new file `tests/test_w5_d10_chi.py` in full: 4 passed (2 s).
+    - The tests that read the claims, the task list and the journal passed on the final text.
+  - **Spend** before this run: W5's runs 1 to 31, $313.17. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 31: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Without that decision: E_M with the photon mass, set beside the new target, takes several runs (NOTES 41f). So does χ from scratch. Neither changes a verdict. The owner may prefer to pause W5 until the decision.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

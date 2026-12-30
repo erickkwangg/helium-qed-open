@@ -2609,3 +2609,82 @@ The slow test runs the script's worker in d = 3 for (c), (b) and the control, an
 
 1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
 2. Without the owner, only 40d's multi-run method checks are left. A judgment: of those, the χ blocks' πq is the most informative, because it would test the one E_SE sum not compared with the paper.
+
+## 41. Run 32 (2026-12-30, GitHub Actions run 52742475438; Claude Opus 5.5, max effort)
+
+### 41a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| ed3c67a | Rule D10 part 5, step 5a (`d10_r2_chi_blocks.py`): the three χ blocks in R2, from committed JSON only; pushed before any output |
+| cc70acd | The rule applied once: `d10_r2_chi_blocks.json` and `_output.txt` |
+| 18b4b50 | Tests, `tests/test_w5_d10_chi.py` |
+| (next) | This record, claim P-246, the task entry, the journal entry |
+
+Exact (SymPy). Internal: no printed value is read. Nothing new is derived: the step combines stored pieces. E₂ was not touched; the owner's decision (21g) is still pending.
+
+Why this step: 40g item 1 waits for the owner. Item 2 names the χ blocks' πq as the most informative of the multi-run method checks (40d item 1). Before E_M is derived at photon mass, this step sets out what each χ block can test in R2, and the target E_M must meet. Run 27 did the same for step 3 (36j).
+
+### 41b. Step 5a: the χ blocks in R2 (`d10_r2_chi_blocks_output.txt`, 2 s)
+
+- **The three blocks.** Z²/r₁⁴, N₁·F and πq are the pole map's blocks whose poles pair with χ (35g), the coefficient of (∇V)² in δH₃. In R2 each block is assembled as in step 3 (36j): the high-energy rows at photon mass, plus the tail c₀T, plus the pole-free sources, minus the soft region below K. The soft region is c₀(H_L1 + H_L2)·S (step 3b: no constant) plus each word's stored soft region (step 3a), weighted by the word's content in the block.
+- **Word content, checked against D4.** Word A enters as (∇V)² = NN − 2NF + 2F·F, so (1, −2, −2) in (Z²/r₁⁴, N₁·F, πq). S1, S2 and W1 + W2 enter through their electron–nucleus parts and their Y kernel, which part 1b's identity moves into N₁·F and πq. Their Y coefficients are −4, −8, −8, which makes them (1, −2, −2), (2, −4, −4) and (2, −4, −4). Built-in checks: these contents reproduce D4's tail coefficients c₀ and its O(ε) terms in all three blocks.
+- **N₁·F tests nothing beyond Z²/r₁⁴.**
+  - In every piece that differs between the schemes, N₁·F is exactly −2 × Z²/r₁⁴: each of E_L's three parts, each word, H₁₂ and H₁₃.
+  - Z²/r₁⁴'s only extra source, the second-order leftover, has no pole.
+  - So R2's N₁·F equals D7's whatever the soft regions are. Checked by shifting every word's soft region, and H_L's, by a symbol.
+  - 40d's reading said N₁·F would become a test once χ is fixed. It does not.
+- **χ at photon mass, as Z²/r₁⁴ requires it: χ_R2 = −(2/3) ln(μ/m) − 1/6** (units α/π; D7's χ is −1/(3ε) + 1/6).
+  - Its ln μ coefficient is 2χ₋₁, the rule the other rows follow (37h).
+  - No ln K, ln Λ or ln α is left.
+  - Its constant moves with the words' soft regions, by x_A + x_S1 + 2x_S2 + 2x_W. Control: word A without step 3a's gap gives +1/6.
+  - So χ_R2 is a definition, not a test. A χ at photon mass from its own amplitude would test it, and with it word A's gap.
+- **πq tests something, but not E_L's words.**
+  - Every word enters πq as −2 × its Z²/r₁⁴ content, the same ratio as χ. Once χ_R2 is fixed by Z²/r₁⁴, the words' soft regions drop out of πq. Checked by the same symbolic shifts; control: word A without its gap leaves πq unchanged.
+  - Only H_L1 + H_L2 break the ratio: their c₀ is −2 in Z²/r₁⁴ and 0 in πq. So πq depends on step 3b's result. A constant y in H_L's soft region would move U (below) by −4y; the control with y = 1/9 moves it.
+- **The target for E_M at photon mass.** U is the part of R2's πq block that no step has derived: E_M at photon mass, with the soft region it brings.
+  - **U = (4/3) ln(μ/q) + 7/9**, in πα³q.
+  - No ln K, ln Λ, ln α, h₂ or χ₀ is left. Its ln μ coefficient is twice E_M's d-dimensional pole (2/3), as the bookkeeping requires.
+  - D7's E_M, for comparison: 2/(3ε) + 1/9 + (4/3) ln 2 − (8/3) ln q.
+  - H_M1 is finite, so it should be the same in both schemes (not yet shown). Then H_M2 at photon mass must give (4/3) ln(μ/q) − (4/3) ln 2 + 10/9.
+  - A second route in the tests gets U from the blocks' totals without the words: πq + 2 × Z²/r₁⁴, minus the pole-free pieces, minus [c₀(πq) + 2c₀(Z²/r₁⁴)](T − S), plus H_L's part. It gives the same U.
+- 26 built-in checks pass. The output is identical under two hash seeds.
+- **Assumptions**, as in steps 3 and 4:
+  - pole-free sources are the same in both schemes;
+  - H₁₂ uses κ = F₂(0) = 1/2 at photon mass (step 1);
+  - each block is compared as the coefficient of its operator. How [Z²/r₁⁴]_ε becomes PYP21's Q operator (D3 part 2a, D9 part 4) is taken as common to both schemes;
+  - steps 3a and 3b are used, not redone.
+
+### 41c. What this settles
+
+- In R2 the three χ blocks test only two things, both through U: E_M at photon mass with its soft region, and step 3b's claim that H_L's soft region has no constant.
+- Word A's gap (37b) and step 3a's other word constants are tested by none of the three blocks. They are absorbed into χ_R2. Only an independent χ at photon mass would test them.
+- No value changes, and no verdict of the per-term table changes. The four rows that wait for E₂ still wait.
+- Not blind: I knew D7's blocks and steps 3a and 3b. I also worked the main numbers out in my reasoning before writing the script, to plan it. The script and its checks, pushed before its output, are the record.
+
+### 41d. Mistakes and corrections in run 32
+
+- None changed a value or reached a pushed file.
+- **A correction of a reading.** 40d item 1 said that once χ at photon mass is fixed from Z²/r₁⁴, N₁·F and πq would become tests. N₁·F does not (41b). πq does, but it does not test E_L's words. 40d labelled its reading "not checked", so it stays as written; this section replaces it.
+
+### 41e. Status of the claims
+
+New claim P-246 (D10 part 5, step 5a), at `derived`. Not checked by W5c or an expert. P-241 and P-242 stand as written.
+
+Tests: `tests/test_w5_d10_chi.py`, 4 fast tests (2 s):
+- the committed values and checks;
+- the second route to U, with a control that drops H_L's part;
+- the recorded controls;
+- a rerun that must reproduce both committed files.
+
+All 4 pass. No test rewrites a committed file.
+
+### 41f. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **Step 5b: E_M at photon mass**, to be set beside U. Questions to settle before any code:
+   - Which soft region E_M brings. In d dimensions E_M's pole is ultraviolet, from the radiative photon's k₂ → ∞ (25c). In R2 its counterpart is ln K, which must cancel against a soft region on the high-energy side. U says the net must be (4/3) ln(μ/q) + 7/9.
+   - Whether H_M1 is the same in both schemes. Its k₃ integral's logarithms cancel among the partial fractions, as B_d = 0 does at d = 3 (25b); to be shown.
+   - Whether the massive photon's longitudinal and scalar modes enter E_M's soft region, as they did in E_L3's (37b).
+3. **χ at photon mass from its own amplitude** (the one-loop low-energy scattering off a Coulomb field). It would test χ_R2 = −(2/3) ln(μ/m) − 1/6, and with it word A's gap.
+4. As before: the off-shell vertex check (40d item 2); the A² vertex of E₂ once the owner has decided; sharper 2³P inputs after a method step (39h item 2).
