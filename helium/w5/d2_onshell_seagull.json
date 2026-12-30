@@ -1,0 +1,110 @@
+{
+ "stage": "W5 D2 part 5: on-shell second-order amplitude, a static field and a transverse photon (Dirac, Pauli term)",
+ "units": "m = 1; unit amplitudes (V = e A^0 = e^{iq.x}, e A = eps e^{ik.x - i omega t}); T2 = sum N_D/(eta^2 D)",
+ "kinematics": {
+  "p": "(P1, P2, P3)",
+  "q": "(a1, a2, a3)",
+  "k": "(0, 0, K3)",
+  "eps": "(e1, e2, 0)",
+  "p'": "p + q + k",
+  "omega": "E(p') - E(p)"
+ },
+ "orders": {
+  "C_first": {
+   "D_over_eta2": "-2*P1*a1 - 2*P2*a2 - 2*P3*a3 - a1**2 - a2**2 - a3**2",
+   "N_D": {
+    "0": [
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "1": [
+     "-2*P1*e1 - 2*P2*e2 - 2*a1*e1 - 2*a2*e2",
+     "I*K3*e2*kappa + I*K3*e2",
+     "-I*K3*e1*kappa - I*K3*e1",
+     "0"
+    ],
+    "2": [
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "3": [
+     "K3**2*P1*e1*kappa/4 + K3**2*P1*e1/2 + K3**2*P2*e2*kappa/4 + K3**2*P2*e2/2 + K3**2*a1*e1*kappa/4 + K3**2*a1*e1/2 + K3**2*a2*e2*kappa/4 + K3**2*a2*e2/2 + K3*P1*P3*e1 + K3*P1*a3*e1*kappa**2/2 + 3*K3*P1*a3*e1*kappa/4 + 5*K3*P1*a3*e1/4 + K3*P2*P3*e2 + K3*P2*a3*e2*kappa**2/2 + 3*K3*P2*a3*e2*kappa/4 + 5*K3*P2*a3*e2/4 - K3*P3*a1*e1*kappa**2/2 - 3*K3*P3*a1*e1*kappa/4 + 3*K3*P3*a1*e1/4 - K3*P3*a2*e2*kappa**2/2 - 3*K3*P3*a2*e2*kappa/4 + 3*K3*P3*a2*e2/4 + K3*a1*a3*e1 + K3*a2*a3*e2 + P1**2*a1*e1 + P1*P2*a1*e2 + P1*P2*a2*e1 + P1*P3*a3*e1 + 5*P1*a1**2*e1/4 - P1*a1*a2*e2*kappa/2 + P1*a1*a2*e2/2 + P1*a2**2*e1*kappa/2 + 3*P1*a2**2*e1/4 + P1*a3**2*e1*kappa/2 + 3*P1*a3**2*e1/4 + P2**2*a2*e2 + P2*P3*a3*e2 + P2*a1**2*e2*kappa/2 + 3*P2*a1**2*e2/4 - P2*a1*a2*e1*kappa/2 + P2*a1*a2*e1/2 + 5*P2*a2**2*e2/4 + P2*a3**2*e2*kappa/2 + 3*P2*a3**2*e2/4 - P3*a1*a3*e1*kappa/2 + P3*a1*a3*e1/2 - P3*a2*a3*e2*kappa/2 + P3*a2*a3*e2/2 + a1**3*e1*kappa/4 + a1**3*e1/2 + a1**2*a2*e2*kappa/4 + a1**2*a2*e2/2 + a1*a2**2*e1*kappa/4 + a1*a2**2*e1/2 + a1*a3**2*e1*kappa/4 + a1*a3**2*e1/2 + a2**3*e2*kappa/4 + a2**3*e2/2 + a2*a3**2*e2*kappa/4 + a2*a3**2*e2/2",
+     "-3*I*K3**3*e2*kappa/8 - 3*I*K3**3*e2/8 - I*K3**2*P3*e2*kappa - I*K3**2*P3*e2 - I*K3**2*a3*e2*kappa - I*K3**2*a3*e2 + I*K3*P1*P2*e1*kappa/2 - I*K3*P1*a1*e2*kappa - I*K3*P1*a1*e2/2 - I*K3*P1*a2*e1*kappa**2/2 - I*K3*P1*a2*e1*kappa/4 - I*K3*P1*a2*e1/4 + I*K3*P2**2*e2*kappa/2 + I*K3*P2*a1*e1*kappa**2/2 + 5*I*K3*P2*a1*e1*kappa/4 + I*K3*P2*a1*e1/4 - I*K3*P2*a2*e2/2 - I*K3*P3**2*e2*kappa/2 - I*K3*P3**2*e2/2 - 2*I*K3*P3*a3*e2*kappa - 3*I*K3*P3*a3*e2/2 - I*K3*a1**2*e2*kappa**2/4 - 7*I*K3*a1**2*e2*kappa/8 - 3*I*K3*a1**2*e2/8 + I*K3*a1*a2*e1*kappa/2 - I*K3*a2**2*e2*kappa**2/4 - 3*I*K3*a2**2*e2*kappa/8 - 3*I*K3*a2**2*e2/8 - I*K3*a3**2*e2*kappa**2/4 - 11*I*K3*a3**2*e2*kappa/8 - 7*I*K3*a3**2*e2/8 + I*P1*P2*a3*e1*kappa + I*P1*P2*a3*e1/2 - I*P1*P3*a1*e2*kappa - I*P1*P3*a2*e1*kappa - I*P1*P3*a2*e1/2 - 3*I*P1*a1*a3*e2*kappa/2 - I*P1*a1*a3*e2/2 + I*P2**2*a3*e2*kappa + I*P2**2*a3*e2/2 - 2*I*P2*P3*a2*e2*kappa - I*P2*P3*a2*e2/2 + I*P2*a1*a3*e1*kappa + I*P2*a1*a3*e1/2 - I*P2*a2*a3*e2*kappa/2 - I*P3**2*a3*e2*kappa - I*P3*a1**2*e2*kappa/2 - I*P3*a1*a2*e1*kappa - I*P3*a1*a2*e1/2 - 3*I*P3*a2**2*e2*kappa/2 - I*P3*a2**2*e2/2 - 2*I*P3*a3**2*e2*kappa - I*P3*a3**2*e2/2 - 3*I*a1**2*a3*e2*kappa/4 - I*a1**2*a3*e2/4 - 3*I*a2**2*a3*e2*kappa/4 - I*a2**2*a3*e2/4 - 3*I*a3**3*e2*kappa/4 - I*a3**3*e2/4",
+     "3*I*K3**3*e1*kappa/8 + 3*I*K3**3*e1/8 + I*K3**2*P3*e1*kappa + I*K3**2*P3*e1 + I*K3**2*a3*e1*kappa + I*K3**2*a3*e1 - I*K3*P1**2*e1*kappa/2 - I*K3*P1*P2*e2*kappa/2 + I*K3*P1*a1*e1/2 - I*K3*P1*a2*e2*kappa**2/2 - 5*I*K3*P1*a2*e2*kappa/4 - I*K3*P1*a2*e2/4 + I*K3*P2*a1*e2*kappa**2/2 + I*K3*P2*a1*e2*kappa/4 + I*K3*P2*a1*e2/4 + I*K3*P2*a2*e1*kappa + I*K3*P2*a2*e1/2 + I*K3*P3**2*e1*kappa/2 + I*K3*P3**2*e1/2 + 2*I*K3*P3*a3*e1*kappa + 3*I*K3*P3*a3*e1/2 + I*K3*a1**2*e1*kappa**2/4 + 3*I*K3*a1**2*e1*kappa/8 + 3*I*K3*a1**2*e1/8 - I*K3*a1*a2*e2*kappa/2 + I*K3*a2**2*e1*kappa**2/4 + 7*I*K3*a2**2*e1*kappa/8 + 3*I*K3*a2**2*e1/8 + I*K3*a3**2*e1*kappa**2/4 + 11*I*K3*a3**2*e1*kappa/8 + 7*I*K3*a3**2*e1/8 - I*P1**2*a3*e1*kappa - I*P1**2*a3*e1/2 - I*P1*P2*a3*e2*kappa - I*P1*P2*a3*e2/2 + 2*I*P1*P3*a1*e1*kappa + I*P1*P3*a1*e1/2 + I*P1*a1*a3*e1*kappa/2 - I*P1*a2*a3*e2*kappa - I*P1*a2*a3*e2/2 + I*P2*P3*a1*e2*kappa + I*P2*P3*a1*e2/2 + I*P2*P3*a2*e1*kappa + 3*I*P2*a2*a3*e1*kappa/2 + I*P2*a2*a3*e1/2 + I*P3**2*a3*e1*kappa + 3*I*P3*a1**2*e1*kappa/2 + I*P3*a1**2*e1/2 + I*P3*a1*a2*e2*kappa + I*P3*a1*a2*e2/2 + I*P3*a2**2*e1*kappa/2 + 2*I*P3*a3**2*e1*kappa + I*P3*a3**2*e1/2 + 3*I*a1**2*a3*e1*kappa/4 + I*a1**2*a3*e1/4 + 3*I*a2**2*a3*e1*kappa/4 + I*a2**2*a3*e1/4 + 3*I*a3**3*e1*kappa/4 + I*a3**3*e1/4",
+     "I*K3**2*P1*e2*kappa/4 + I*K3**2*P1*e2/4 - I*K3**2*P2*e1*kappa/4 - I*K3**2*P2*e1/4 + I*K3**2*a1*e2*kappa/4 + I*K3**2*a1*e2/4 - I*K3**2*a2*e1*kappa/4 - I*K3**2*a2*e1/4 + I*K3*P1*P3*e2*kappa/2 + I*K3*P1*P3*e2/2 - I*K3*P1*a3*e2*kappa**2/2 - I*K3*P1*a3*e2*kappa/4 + I*K3*P1*a3*e2/4 - I*K3*P2*P3*e1*kappa/2 - I*K3*P2*P3*e1/2 + I*K3*P2*a3*e1*kappa**2/2 + I*K3*P2*a3*e1*kappa/4 - I*K3*P2*a3*e1/4 + I*K3*P3*a1*e2*kappa**2/2 + 5*I*K3*P3*a1*e2*kappa/4 + 3*I*K3*P3*a1*e2/4 - I*K3*P3*a2*e1*kappa**2/2 - 5*I*K3*P3*a2*e1*kappa/4 - 3*I*K3*P3*a2*e1/4 + I*K3*a1*a3*e2*kappa/2 + I*K3*a1*a3*e2/2 - I*K3*a2*a3*e1*kappa/2 - I*K3*a2*a3*e1/2 + I*P1**2*a1*e2*kappa + I*P1**2*a2*e1*kappa + I*P1**2*a2*e1/2 - 2*I*P1*P2*a1*e1*kappa - I*P1*P2*a1*e1/2 + 2*I*P1*P2*a2*e2*kappa + I*P1*P2*a2*e2/2 + I*P1*P3*a3*e2*kappa + 2*I*P1*a1**2*e2*kappa + I*P1*a1**2*e2/2 - I*P1*a1*a2*e1*kappa/2 + 3*I*P1*a2**2*e2*kappa/2 + I*P1*a2**2*e2/2 + I*P1*a3**2*e2*kappa/2 - I*P2**2*a1*e2*kappa - I*P2**2*a1*e2/2 - I*P2**2*a2*e1*kappa - I*P2*P3*a3*e1*kappa - 3*I*P2*a1**2*e1*kappa/2 - I*P2*a1**2*e1/2 + I*P2*a1*a2*e2*kappa/2 - 2*I*P2*a2**2*e1*kappa - I*P2*a2**2*e1/2 - I*P2*a3**2*e1*kappa/2 + 3*I*P3*a1*a3*e2*kappa/2 + I*P3*a1*a3*e2/2 - 3*I*P3*a2*a3*e1*kappa/2 - I*P3*a2*a3*e1/2 + 3*I*a1**3*e2*kappa/4 + I*a1**3*e2/4 - 3*I*a1**2*a2*e1*kappa/4 - I*a1**2*a2*e1/4 + 3*I*a1*a2**2*e2*kappa/4 + I*a1*a2**2*e2/4 + 3*I*a1*a3**2*e2*kappa/4 + I*a1*a3**2*e2/4 - 3*I*a2**3*e1*kappa/4 - I*a2**3*e1/4 - 3*I*a2*a3**2*e1*kappa/4 - I*a2*a3**2*e1/4"
+    ]
+   }
+  },
+  "g_first": {
+   "D_over_eta2": "2*K3*a3 + 2*P1*a1 + 2*P2*a2 + 2*P3*a3 + a1**2 + a2**2 + a3**2",
+   "N_D": {
+    "0": [
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "1": [
+     "-2*P1*e1 - 2*P2*e2",
+     "I*K3*e2*kappa + I*K3*e2",
+     "-I*K3*e1*kappa - I*K3*e1",
+     "0"
+    ],
+    "2": [
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "3": [
+     "K3**2*P1*e1*kappa/4 - K3**2*P1*e1/2 + K3**2*P2*e2*kappa/4 - K3**2*P2*e2/2 - K3**2*a1*e1*kappa**2/2 - 3*K3**2*a1*e1*kappa/4 - K3**2*a1*e1/4 - K3**2*a2*e2*kappa**2/2 - 3*K3**2*a2*e2*kappa/4 - K3**2*a2*e2/4 - K3*P1*P3*e1 + K3*P1*a3*e1*kappa**2/2 + 3*K3*P1*a3*e1*kappa/4 - 3*K3*P1*a3*e1/4 - K3*P2*P3*e2 + K3*P2*a3*e2*kappa**2/2 + 3*K3*P2*a3*e2*kappa/4 - 3*K3*P2*a3*e2/4 - K3*P3*a1*e1*kappa**2/2 - 3*K3*P3*a1*e1*kappa/4 - K3*P3*a1*e1/4 - K3*P3*a2*e2*kappa**2/2 - 3*K3*P3*a2*e2*kappa/4 - K3*P3*a2*e2/4 - K3*a1*a3*e1*kappa/2 - K3*a1*a3*e1/2 - K3*a2*a3*e2*kappa/2 - K3*a2*a3*e2/2 - P1**2*a1*e1 - P1*P2*a1*e2 - P1*P2*a2*e1 - P1*P3*a3*e1 - 3*P1*a1**2*e1/4 - P1*a1*a2*e2*kappa/2 - P1*a1*a2*e2/2 + P1*a2**2*e1*kappa/2 - P1*a2**2*e1/4 + P1*a3**2*e1*kappa/2 - P1*a3**2*e1/4 - P2**2*a2*e2 - P2*P3*a3*e2 + P2*a1**2*e2*kappa/2 - P2*a1**2*e2/4 - P2*a1*a2*e1*kappa/2 - P2*a1*a2*e1/2 - 3*P2*a2**2*e2/4 + P2*a3**2*e2*kappa/2 - P2*a3**2*e2/4 - P3*a1*a3*e1*kappa/2 - P3*a1*a3*e1/2 - P3*a2*a3*e2*kappa/2 - P3*a2*a3*e2/2 - a1**3*e1*kappa/4 - a1**3*e1/4 - a1**2*a2*e2*kappa/4 - a1**2*a2*e2/4 - a1*a2**2*e1*kappa/4 - a1*a2**2*e1/4 - a1*a3**2*e1*kappa/4 - a1*a3**2*e1/4 - a2**3*e2*kappa/4 - a2**3*e2/4 - a2*a3**2*e2*kappa/4 - a2*a3**2*e2/4",
+     "I*K3**3*e2*kappa/8 + I*K3**3*e2/8 + I*K3**2*a3*e2/2 + I*K3*P1*P2*e1*kappa/2 + I*K3*P1*a1*e2/2 + I*K3*P1*a2*e1*kappa**2/2 - I*K3*P1*a2*e1*kappa/4 - I*K3*P1*a2*e1/4 + I*K3*P2**2*e2*kappa/2 - I*K3*P2*a1*e1*kappa**2/2 - 3*I*K3*P2*a1*e1*kappa/4 - I*K3*P2*a1*e1/4 - I*K3*P2*a2*e2*kappa - I*K3*P3**2*e2*kappa/2 - I*K3*P3**2*e2/2 - I*K3*P3*a3*e2*kappa + I*K3*P3*a3*e2/2 - I*K3*a1**2*e2*kappa**2/4 - 3*I*K3*a1**2*e2*kappa/8 + I*K3*a1**2*e2/8 - I*K3*a2**2*e2*kappa**2/4 - 3*I*K3*a2**2*e2*kappa/8 + I*K3*a2**2*e2/8 - I*K3*a3**2*e2*kappa**2/4 + I*K3*a3**2*e2*kappa/8 + 5*I*K3*a3**2*e2/8 + I*P1*P2*a3*e1*kappa + I*P1*P2*a3*e1/2 - I*P1*P3*a1*e2*kappa - I*P1*P3*a2*e1*kappa - I*P1*P3*a2*e1/2 + I*P1*a1*a3*e2*kappa/2 + I*P1*a1*a3*e2/2 + I*P2**2*a3*e2*kappa + I*P2**2*a3*e2/2 - 2*I*P2*P3*a2*e2*kappa - I*P2*P3*a2*e2/2 + I*P2*a2*a3*e2*kappa/2 + I*P2*a2*a3*e2/2 - I*P3**2*a3*e2*kappa - I*P3*a1**2*e2*kappa/2 - I*P3*a2**2*e2*kappa/2 + I*P3*a3**2*e2/2 + I*a1**2*a3*e2*kappa/4 + I*a1**2*a3*e2/4 + I*a2**2*a3*e2*kappa/4 + I*a2**2*a3*e2/4 + I*a3**3*e2*kappa/4 + I*a3**3*e2/4",
+     "-I*K3**3*e1*kappa/8 - I*K3**3*e1/8 - I*K3**2*a3*e1/2 - I*K3*P1**2*e1*kappa/2 - I*K3*P1*P2*e2*kappa/2 + I*K3*P1*a1*e1*kappa + I*K3*P1*a2*e2*kappa**2/2 + 3*I*K3*P1*a2*e2*kappa/4 + I*K3*P1*a2*e2/4 - I*K3*P2*a1*e2*kappa**2/2 + I*K3*P2*a1*e2*kappa/4 + I*K3*P2*a1*e2/4 - I*K3*P2*a2*e1/2 + I*K3*P3**2*e1*kappa/2 + I*K3*P3**2*e1/2 + I*K3*P3*a3*e1*kappa - I*K3*P3*a3*e1/2 + I*K3*a1**2*e1*kappa**2/4 + 3*I*K3*a1**2*e1*kappa/8 - I*K3*a1**2*e1/8 + I*K3*a2**2*e1*kappa**2/4 + 3*I*K3*a2**2*e1*kappa/8 - I*K3*a2**2*e1/8 + I*K3*a3**2*e1*kappa**2/4 - I*K3*a3**2*e1*kappa/8 - 5*I*K3*a3**2*e1/8 - I*P1**2*a3*e1*kappa - I*P1**2*a3*e1/2 - I*P1*P2*a3*e2*kappa - I*P1*P2*a3*e2/2 + 2*I*P1*P3*a1*e1*kappa + I*P1*P3*a1*e1/2 - I*P1*a1*a3*e1*kappa/2 - I*P1*a1*a3*e1/2 + I*P2*P3*a1*e2*kappa + I*P2*P3*a1*e2/2 + I*P2*P3*a2*e1*kappa - I*P2*a2*a3*e1*kappa/2 - I*P2*a2*a3*e1/2 + I*P3**2*a3*e1*kappa + I*P3*a1**2*e1*kappa/2 + I*P3*a2**2*e1*kappa/2 - I*P3*a3**2*e1/2 - I*a1**2*a3*e1*kappa/4 - I*a1**2*a3*e1/4 - I*a2**2*a3*e1*kappa/4 - I*a2**2*a3*e1/4 - I*a3**3*e1*kappa/4 - I*a3**3*e1/4",
+     "I*K3**2*P1*e2*kappa/4 + I*K3**2*P1*e2/4 - I*K3**2*P2*e1*kappa/4 - I*K3**2*P2*e1/4 - I*K3**2*a1*e2*kappa**2/2 - 3*I*K3**2*a1*e2*kappa/4 - I*K3**2*a1*e2/4 + I*K3**2*a2*e1*kappa**2/2 + 3*I*K3**2*a2*e1*kappa/4 + I*K3**2*a2*e1/4 + I*K3*P1*P3*e2*kappa/2 + I*K3*P1*P3*e2/2 + I*K3*P1*a3*e2*kappa**2/2 + 7*I*K3*P1*a3*e2*kappa/4 + I*K3*P1*a3*e2/4 - I*K3*P2*P3*e1*kappa/2 - I*K3*P2*P3*e1/2 - I*K3*P2*a3*e1*kappa**2/2 - 7*I*K3*P2*a3*e1*kappa/4 - I*K3*P2*a3*e1/4 - I*K3*P3*a1*e2*kappa**2/2 - 3*I*K3*P3*a1*e2*kappa/4 - I*K3*P3*a1*e2/4 + I*K3*P3*a2*e1*kappa**2/2 + 3*I*K3*P3*a2*e1*kappa/4 + I*K3*P3*a2*e1/4 - I*K3*a1*a3*e2*kappa/2 - I*K3*a1*a3*e2/2 + I*K3*a2*a3*e1*kappa/2 + I*K3*a2*a3*e1/2 + I*P1**2*a1*e2*kappa + I*P1**2*a2*e1*kappa + I*P1**2*a2*e1/2 - 2*I*P1*P2*a1*e1*kappa - I*P1*P2*a1*e1/2 + 2*I*P1*P2*a2*e2*kappa + I*P1*P2*a2*e2/2 + I*P1*P3*a3*e2*kappa - I*P1*a1**2*e2/2 + I*P1*a1*a2*e1*kappa/2 + I*P1*a1*a2*e1/2 + I*P1*a2**2*e2*kappa/2 + I*P1*a3**2*e2*kappa/2 - I*P2**2*a1*e2*kappa - I*P2**2*a1*e2/2 - I*P2**2*a2*e1*kappa - I*P2*P3*a3*e1*kappa - I*P2*a1**2*e1*kappa/2 - I*P2*a1*a2*e2*kappa/2 - I*P2*a1*a2*e2/2 + I*P2*a2**2*e1/2 - I*P2*a3**2*e1*kappa/2 - I*P3*a1*a3*e2*kappa/2 - I*P3*a1*a3*e2/2 + I*P3*a2*a3*e1*kappa/2 + I*P3*a2*a3*e1/2 - I*a1**3*e2*kappa/4 - I*a1**3*e2/4 + I*a1**2*a2*e1*kappa/4 + I*a1**2*a2*e1/4 - I*a1*a2**2*e2*kappa/4 - I*a1*a2**2*e2/4 - I*a1*a3**2*e2*kappa/4 - I*a1*a3**2*e2/4 + I*a2**3*e1*kappa/4 + I*a2**3*e1/4 + I*a2*a3**2*e1*kappa/4 + I*a2*a3**2*e1/4"
+    ]
+   }
+  }
+ },
+ "contact_Z_eta1": {
+  "1": "0",
+  "sx": "I*a3*e2*(kappa + 1)/2",
+  "sy": "-I*a3*e1*(kappa + 1)/2",
+  "sz": "-I*(kappa + 1)*(a1*e2 - a2*e1)/2"
+ },
+ "contact_Z_eta1_over_sigma.(q x eps)": "-I*(kappa + 1)/2",
+ "checks": [
+  [
+   "1a photon vertex at eta^1 = -(1/2)(p + p').eps - (i/2)(1 + kappa) sigma.(k x eps)",
+   true
+  ],
+  [
+   "2 split N_D = U U (E_int + E_k) + D Z through eta^3, C_first",
+   true
+  ],
+  [
+   "3a numerator vanishes at eta^0, C_first",
+   true
+  ],
+  [
+   "2 split N_D = U U (E_int + E_k) + D Z through eta^3, g_first",
+   true
+  ],
+  [
+   "3a numerator vanishes at eta^0, g_first",
+   true
+  ],
+  [
+   "3b Z has no eta^0 part",
+   true
+  ],
+  [
+   "4 Z at eta^1: no spin-independent part; linear in q and in eps",
+   true
+  ]
+ ],
+ "notes": "Exact. Internal: no printed expression used."
+}

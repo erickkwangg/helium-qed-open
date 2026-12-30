@@ -1,0 +1,17 @@
+W5 stage D2 part 5: on-shell second-order amplitude, one static field and one transverse photon, Dirac with the Pauli term
+python 3.12.16, sympy 1.14.0
+No printed expression of the paper is used or compared.
+
+check 1a (textbook photon vertex) passed; the static vertex was checked in part 4
+amplitude built (94 s)
+check 2 (positive/negative-energy split) passed for both orders
+
+Contact (Z-graph) part of T2 at eta^1, coefficients of 1, sigma^x, sigma^y, sigma^z:
+  1: 0
+  sx: I*a3*e2*(kappa + 1)/2
+  sy: -I*a3*e1*(kappa + 1)/2
+  sz: -I*(kappa + 1)*(a1*e2 - a2*e1)/2
+  so Z at eta^1 = (-I*(kappa + 1)/2) sigma.(q x eps)
+
+checks: 7 passed, 0 failed
+runtime 94.7 s
