@@ -1,0 +1,26 @@
+W5 stage D10 part 5, step 1: one-electron check of R2 (photon mass mu, momentum cutoff K, d = 3) (d10_r2_hydrogen.py)
+Units: alpha/pi times nabla^2 V per electron, m = 1; mu -> 0 with O(mu) dropped; Lambda << K << m.
+
+A. The one-loop vertex at photon mass mu (Feynman gauge; D1's Dirac algebra; D = 4 - 2 eps for the UV only):
+   F1(0), unrenormalized = ln_mu + 1 + 1/(4*epsilon)
+   F1'(0) (coefficient of Q = q^2 in F1 - F1(0)) = -ln_mu/3 - 1/8
+   F2(0) = 1/2
+
+B. Self-energy at photon mass mu: Sigma = (1/(4 eps)) int dx [a pslash + b] Delta_Sigma^-eps, a = D*xs - D - 2*xs + 2, b = D, Delta_Sigma = P2*xs**2 - P2*xs - mu**2*xs + mu**2 + xs
+   delta Z2 = dSigma/dpslash on shell = -ln_mu - 1 - 1/(4*epsilon);  F1(0) + delta Z2 = 0
+   D2 part 1's static reduction (its JSON: radiative = F1p + kappa/4) at photon mass mu: -ln_mu/3
+
+C. Soft region |k| < K, NR electron, massive Feynman-gauge photon (binding << mu << K):
+   transverse integrand k**2/(3*(k**2 + mu**2)**(3/2)), integral to K: -K/(3*sqrt(K**2 + mu**2)) + asinh(K/mu)/3  ->  ln_K/3 - ln_mu/3 - 1/3 + log(2)/3
+   longitudinal + scalar integrand k**2*mu**2/(6*(k**2 + mu**2)**(5/2)) (kernel's resolvent coefficient -mu**2/k**2), integral to K: K**3/(18*(K**2 + mu**2)**(3/2))  ->  1/18
+   S(mu, K) = ln_K/3 - ln_mu/3 - 5/18 + log(2)/3
+
+D. Tail Lambda -> K (massless transverse, d = 3): ln_K/3 - ln_Lambda/3; second route (w-linear term of the dipole integral): ln_K/3 - ln_Lambda/3
+
+Vertex above K: [F1' + F2/4]_mu - S = -ln_K/3 - log(2)/3 + 5/18
+R2 = [F1' + F2/4]_mu - S + T = -ln_Lambda/3 - log(2)/3 + 5/18   (coefficient of (alpha/pi) nabla^2 V; ln Lambda = ln of Lambda/m)
+Negative controls (differences from R2; each must be nonzero): transverse_only_soft_part: 1/18, no_F2/4_in_the_vertex: -1/8
+w-integral rules used: 8; largest deviation from quadrature at mu = 1e-12: 3.14e-12
+
+Checks: 4a_denominators_Delta_mu: pass, 3a_1/Q_term_integrates_to_zero: pass, 3b_q_mu_projection_vanishes: pass, prefactors_as_D1: pass, 1_F2(0)_is_1/2_no_ln_mu: pass, 4b_denominators_Delta_Sigma: pass, 2_Ward_F1(0)=-dZ2: pass, 6_C1_[P,[V,P]]=(a.grad)^2V: pass, 6_C1_[H,rho]=rho(k.p+k^2/2): pass, 6_C1_current_conservation: pass, 6_C2_matrix_model: pass, 6_C3_polarization_averages_2/3_1/3: pass, 6_C4_longitudinal_scalar_identity: pass, 7_mu0_longitudinal_scalar_state_independent: pass, 7_negative_control_wrong_A0_sign_fails: pass, 9_tail_two_routes_agree: pass, 9_tail_integrand_is_transverse_at_mu0: pass, 8_ln_mu_cancels: pass, 8_ln_K_cancels: pass, negative_controls_differ: pass, 5_w_integral_rules_numerical: pass
+All checks pass: True

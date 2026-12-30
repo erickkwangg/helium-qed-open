@@ -1,0 +1,89 @@
+{
+ "stage": "D10 part 5, step 1",
+ "units": "alpha/pi times nabla^2 V per electron; m = 1; mu -> 0 (O(mu) dropped); Lambda << K << m; ln_mu = ln(mu/m), ln_K = ln(K/m), ln_Lambda = ln(Lambda/m)",
+ "F1_0_unrenormalized": "ln_mu + 1 + 1/(4*epsilon)",
+ "delta_Z2": "-ln_mu - 1 - 1/(4*epsilon)",
+ "F1p_mu": "-ln_mu/3 - 1/8",
+ "F2_0_mu": "1/2",
+ "vertex_F1p_plus_F2_over_4_mu": "-ln_mu/3",
+ "soft_transverse": "ln_K/3 - ln_mu/3 - 1/3 + log(2)/3",
+ "soft_longitudinal_plus_scalar": "1/18",
+ "soft_S": "ln_K/3 - ln_mu/3 - 5/18 + log(2)/3",
+ "vertex_above_K": "-ln_K/3 - log(2)/3 + 5/18",
+ "tail_T": "ln_K/3 - ln_Lambda/3",
+ "R2": "-ln_Lambda/3 - log(2)/3 + 5/18",
+ "negative_controls": {
+  "transverse_only_soft_part": "1/18",
+  "no_F2/4_in_the_vertex": "-1/8"
+ },
+ "w_integrals_used": [
+  [
+   "log",
+   0,
+   0
+  ],
+  [
+   "log",
+   1,
+   0
+  ],
+  [
+   "pow",
+   1,
+   1
+  ],
+  [
+   "pow",
+   2,
+   1
+  ],
+  [
+   "pow",
+   3,
+   1
+  ],
+  [
+   "pow",
+   3,
+   2
+  ],
+  [
+   "pow",
+   4,
+   2
+  ],
+  [
+   "pow",
+   5,
+   2
+  ]
+ ],
+ "checks": {
+  "4a_denominators_Delta_mu": true,
+  "3a_1/Q_term_integrates_to_zero": true,
+  "3b_q_mu_projection_vanishes": true,
+  "prefactors_as_D1": true,
+  "1_F2(0)_is_1/2_no_ln_mu": true,
+  "4b_denominators_Delta_Sigma": true,
+  "2_Ward_F1(0)=-dZ2": true,
+  "6_C1_[P,[V,P]]=(a.grad)^2V": true,
+  "6_C1_[H,rho]=rho(k.p+k^2/2)": true,
+  "6_C1_current_conservation": true,
+  "6_C2_matrix_model": true,
+  "6_C3_polarization_averages_2/3_1/3": true,
+  "6_C4_longitudinal_scalar_identity": true,
+  "7_mu0_longitudinal_scalar_state_independent": true,
+  "7_negative_control_wrong_A0_sign_fails": true,
+  "9_tail_two_routes_agree": true,
+  "9_tail_integrand_is_transverse_at_mu0": true,
+  "8_ln_mu_cancels": true,
+  "8_ln_K_cancels": true,
+  "negative_controls_differ": true,
+  "5_w_integral_rules_numerical": true
+ },
+ "all_checks_pass": true,
+ "inputs": [
+  "d1_form_factors.py (imported unchanged: traces, projections, prefactors)",
+  "d2_h5_se.json (radiative = F1p + kappa/4, the static reduction)"
+ ]
+}
