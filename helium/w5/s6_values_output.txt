@@ -1,0 +1,15 @@
+W5 task step 5, part 2 (rule S6, s6_se.py): E_SE from our own coefficients, sums and expectation values
+Units alpha^7 m. Estimates (u_num: numerical u of our inputs, combined linearly); He+ exact.
+E_SE = A + B h2, h2 = E_2's coefficient (a symbol; no value of it is used here, NOTES 21g); B = -Q10/pi.
+alpha^-1 = 137.035999206, R_inf c = 3.2898419602508e15 Hz (PYP21 Table 6 caption); 1 alpha^7 m = 0.1361543989 MHz; lambda -> 1 (PYP21r line 1787)
+Guards: d9_se_qbasis_checks: pass, h2_only_in_Q10_as_minus_h2: pass, 2^3S: S_HR_rule: pass, 2^3S: E0_vs_Aznabaev: pass, 2^3S: E4_vs_PYP16: pass, 2^3S: SO1_checks: pass, 2^3S: finite: pass, 2^3S: own and paper-basis forms agree within the identity's u: pass, 2^3P: E4_rule_guards: pass, 2^3P: S_HR_rule: pass, 2^3P: E0_vs_Aznabaev: pass, 2^3P: E4_vs_PYP16: pass, 2^3P: PS1_checks: pass, 2^3P: PS2_checks: pass, 2^3P: PS2_rows_are_3Po_3Do_3Fo: pass, 2^3P: finite: pass, 2^3P: own and paper-basis forms agree within the identity's u: pass, He+: (Z^6/pi)(E1S + delta) equals (Z^6/pi) F_H at ln(Lambda) = 2 ln(alpha): pass
+All guards pass: True
+
+state                       A  u_num(A)           B (x h2)      u(B)          A (kHz)        B (kHz)
+2^3S        -379.062701065315  1.60e-03 -0.00845646968796548  7.71e-11     -51611.05419   -1.151385547
+2^3P        -359.258518520297  1.06e-02 -0.013798147643141  3.16e-09     -48914.62762   -1.878678498
+He+(1S): E_SE = -367.553512208453 (-50044.0275 kHz), exact; equals F_H by the matching; E_2 does not enter
+2^3S: parts at h2 = 0: first-order -809.10723398712, S_HR term 430.055108788983, S_spin -0.0105758671775552 (u 3.46e-07)
+2^3S: largest u parts of A: S_HR 1.0e-03, Q57 5.6e-04, Q22 1.4e-06, Q28 1.3e-06
+2^3P: parts at h2 = 0: first-order -763.283530329543, S_HR term 404.10294367793, S_spin -0.0779318686836177 (u 3.03e-03)
+2^3P: largest u parts of A: Q57 4.1e-03, S_HR 3.1e-03, S_spin 3.0e-03, E4 3.1e-04
