@@ -1,0 +1,19 @@
+W5 run 25: rule QP1's Q57 of 2^3P against H5's value and against PYP21 Table 4
+Ours: helium/w5/qp1_value.json (pushed before this script was run). Estimates.
+
+1. QP1 against H5 (both ours; does H5's u cover the rest of its basis convergence?)
+   QP1 24.5257486756 (u 5.71e-05: basis 1.43e-05, order 4.28e-05)
+   H5  24.5258199322 (u 3.08e-04)
+   QP1 - H5 = -7.126e-05; u(QP1) + u(H5) = 3.65e-04: within; |diff| / u(H5) = 0.23
+
+2. Exploratory: QP1 against PYP21 Table 4 (H5 compared Q57 with Table 4 before W5 started)
+   record: Table 4 (oprsQ1), row '$Q_{57}$ $1/r_1^4$', column '2^3P' (2103.01037v2)
+   ours 24.5257486756 (u 5.71e-05); printed 24.525751 (u(ref) 5.0e-07, half a unit)
+   ours - printed = -2.324e-06, U = 5.76e-05: agree; |diff| / U = 0.04
+   (H5's value: ours - printed = +6.893e-05, U = 3.08e-04: agree)
+
+3. What the change does to 2^3P's E_SE, E_VP and total (units alpha^7 m; 1 alpha^7 m = 136.1544 kHz,
+   rule S5's constants)
+   E_SE: change -0.000953145 (-0.1298 kHz); u 1.063e-02 -> 7.278e-03 (rule S8)
+   E_VP: change -6.04844e-6 (-0.0008 kHz); u 9.590e-05 -> 7.462e-05 (rule S8)
+   total A_T: -462.525693957014 -> -462.526653150062 (-0.1306 kHz); joint u 1.06e-02 -> 7.214e-03 (rule S8), in kHz 1.44 -> 0.98
