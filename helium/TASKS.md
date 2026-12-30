@@ -1284,7 +1284,7 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - Spend: W3's 30 runs are logged at $571.68 and W3b's first five runs at $105.07; this run is logged by the workflow. Together they count under W3's cap of $2,000.
 
 ### W5 — Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation
-- Status: in progress (run 26, 2026-12-30, GitHub Actions run 52705304514, lead, claude-opus-5-5)
+- Status: in progress (run 27, 2026-12-30, GitHub Actions run 52710290214, lead, claude-opus-5-5)
 - Prerequisites: G2, W3
 - Notes: added by the owner on 2026-12-18. Preregistered, confirmatory for our own derivation's total (PREREGISTRATION.md section 0: H5 re-assembled these terms from the published formulas with our own expectation values; that comparison is exploratory and is not repeated here). Runs on Claude Opus 5.5 at max effort (the default). Blind checker: W5c. May span many runs; sub-tasks W5a, W5b, … if useful.
 - Sources (record the versions): PYP21 = arXiv:2103.01037v2: E_SE (lines 294–384; second order 331–383, spin traces 369–382), E_VP (386–404), E_rad2 (eq:QED2, 406–415), E_rad3 (eq:QED3, 417–429), He⁺ (679–682), Tables 2–5. PYP21r = arXiv:2012.00503v2: the derivation of E_SE and E_VP, and He⁺'s E_VP (lines 2215, 2224; the missing 1/π of C0's M2). Open questions from the setup checks: M3 (Table 5 needs the spin-dependent second-order rows of E_SE counted twice; PYP21r's `total2`, line 1955, lacks that factor 2), A2's row VP3 (a possible double count in E_VP's electron–electron coefficient, 52/63 against 26/63), and M4 (some Table 5 entries look truncated, not rounded).
@@ -1625,6 +1625,20 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - **Next** (NOTES 35f): the owner's decision on E₂, then the four pending rows; D10 part 5 step 1 (the one-electron check of R2's machinery); sharper 2³P inputs only after a method step.
   - Tests: `tests/test_w5_noise_table.py` and `tests/test_w5_d10_polemap.py`, 4 fast tests each; all 8 pass (4 s). The fast set: see the journal entry.
   - Spend before this run: W5's runs 1 to 25, $259.91 (`runs/log.jsonl`); W5's cap is $3,000.
+- Progress (2026-12-30, run 27, cloud): stage D10 part 5, step 1, the one-electron check of the second regularization R2 (NOTES 35f item 2), and a preview of step 2. Record: NOTES section 36; claim P-239 (derived). Exact (SymPy). Internal: no printed value is read. E₂ was not touched; the owner's decision (NOTES 21g) is still pending.
+  - **Step 1** (`d10_r2_hydrogen.py`, pushed in 927f70b before its comparison; NOTES 36b). It rebuilds the one-electron operator H′⁽⁵⁾_SE (the ∇²V coefficient; for hydrogen nS the α(Zα)⁴ constant beside E_L) in R2: d = 3, a photon mass μ in the vertex, a photon-momentum cutoff K.
+    - The vertex at photon mass reuses D1's Dirac algebra unchanged: F₁′(0) = −1/8 − (1/3) ln μ, F₂(0) = 1/2. The Ward identity F₁(0) = −δZ₂ holds, with δZ₂ from the self-energy at photon mass, derived in the same script.
+    - The soft region below K, from the NR theory with the massive Feynman-gauge photon: S = (1/3)[ln(2K/μ) − 5/6]. The transverse photons give −1; the longitudinal and scalar ones, combined by current conservation, give +1/6. At μ = 0 their kernel has no state-dependent part (gauge invariance mode by mode); with the wrong sign for A⁰ it has one (negative control).
+    - The tail (1/3) ln(K/Λ), by two routes. ln μ and ln K cancel. 21 built-in checks; every μ → 0 integral rule is checked by quadrature at μ = 10⁻¹².
+  - **Compared after the push** (`compare_d10_r2.py`, a5b9527; NOTES 36c): **R2 = 5/18 − (1/3) ln 2 − (1/3) ln Λ equals D2 part 1's d-dimensional result and D3 part 1's c₀** at Λ = α²λ. So the one-electron constant holds in two schemes. Term by term they differ: in d dimensions 5/18 sits in the tail, in R2 in the vertex above K. A transverse-only soft part would miss 1/18.
+  - **Preview of step 2** (`d10_r2_ee_preview.py`, 2c765ac; NOTES 36d). Exact from committed files:
+    - H₉'s σ₁·σ₂q² row is (2/d)(F₁′ + F₂′) and the low-energy tail's coefficient is (2/d)I_ε;
+    - so the O(ε) part of 2/d, A2's row SE16 (−2/27 in H₉), is paired with +2/27 in the tail and cancels.
+    - Under two assumptions not yet derived (H₉ at photon mass = (2/3)(F₁′ + F₂′)_μ; the block's soft region = (2/3)S), R2's block equals D7's 43/216 − (2/9)(ln 2 + ln Λ). Step 2 must derive both.
+  - **Mistakes**, none affecting a value or a pushed file (NOTES 36e): SymPy has no asinh series at infinity (now rewritten as a logarithm first); "lambda" in stored strings broke the parser (renamed before parsing); a confusing row label (now read from D3's JSON); a typed target (now computed from the pole map).
+  - **Next** (NOTES 36g): the owner's decision on E₂, then the four pending rows; step 2 (derive assumptions A and B); then the q² and P₁·P₂ blocks.
+  - Tests: `tests/test_w5_d10_r2.py`, 5 fast tests (2 s) and 2 slow ones (both scripts rerun in a temporary folder under other hash seeds); all 7 pass. The fast set: see the journal entry.
+  - Spend before this run: W5's runs 1 to 26, $269.01 (`runs/log.jsonl`); W5's cap is $3,000.
 
 ### W5c — Blind check of W5 `checker`
 - Status: todo

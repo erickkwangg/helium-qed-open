@@ -8670,3 +8670,38 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Meanwhile: step 1 of the second scheme, a check on hydrogen that its machinery gives the known one-electron answer (NOTES 35d, 35f).
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-30 08:51 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 27)
+- Did:
+  - CI's last run on main was cancelled (at 4a0321e), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Took run 26's next step: step 1 of the second way of taming the self-energy's infinities (stage D10 part 5). Results that cannot depend on that choice must come out the same both ways. That tests the bookkeeping of each.
+  - Step 1 is the one-electron case: the self-energy constant of hydrogen-like S states. Until now our value came from one scheme, in which space has 3 − 2ε dimensions. This run redid it in ordinary 3 dimensions, with a small photon mass and a cutoff on the photon's momentum.
+  - The derivation was pushed before its comparison.
+  - I also checked, from stored results only, what step 2, the first two-electron piece, will need.
+- Found:
+  - **The one-electron constant is the same in both schemes**, exactly: 5/18 − (1/3) ln 2 − (1/3) ln Λ, in the earlier stages' units.
+  - The pieces differ between the schemes, as expected; only their sum agrees.
+    - In the new scheme the constant comes from photons below the cutoff.
+    - There the photon's two extra parts, scalar and longitudinal, add +1/6 to the transverse part's −1. Leaving them out would change the result by 1/18.
+  - The built-in checks pass. Among them: charge conservation (the Ward identity) at photon mass, and both the photon mass and the cutoff dropping out of the sum.
+  - **For step 2.** An earlier audit (A2, row SE16) had flagged a −2/27 that comes from averaging the spins in 3 − 2ε dimensions.
+    - It is exactly paired with a +2/27 in another piece, and the two cancel.
+    - With two assumptions still to be derived, the new scheme gives that two-electron piece's constant, 43/216.
+  - New claim P-239 (derived). Internal: no printed value was used. Not blind: I knew the earlier results. Not checked by the blind checker W5c or an expert.
+  - **Mistakes**, none affecting a value or a pushed file:
+    - SymPy could not expand one function (asinh) at infinity; I rewrote it as a logarithm first;
+    - the word "lambda" in stored formulas broke the parser; it is renamed before parsing;
+    - one row label was confusing; it now reads its values from the stored file;
+    - one target was typed by hand; it is now computed.
+  - **Tests:**
+    - The fast set, in four parallel parts (08:30 to 08:50 UTC, before the new test file existed): 2,690 passed, 34 skipped, none failed. I did not download the arXiv sources, so the tests of cited source lines skipped.
+    - The new file `tests/test_w5_d10_r2.py` in full: 7 passed (the 5 fast ones in 2 s; the 2 slow reruns in about a minute each).
+    - The tests that read the claims and the task list passed on the final text.
+  - **Spend** before this run: W5's runs 1 to 26, $269.01. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 26: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Meanwhile: step 2, deriving the preview's two assumptions in code (NOTES 36g).
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

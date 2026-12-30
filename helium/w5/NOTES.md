@@ -2193,3 +2193,69 @@ New claim P-238 (step 0, 35g), at `derived`: a map of our own pieces, with no ne
 - Not blind: I knew D7's output.
 
 Tests: `tests/test_w5_d10_polemap.py`, 4 fast tests (about 4 s). They check that a rerun reproduces both committed files and leaves `d7_sum.json` untouched; that every block's poles cancel with χ₋₁ = −1/3; the three electron–electron blocks' two poles; and that the dEV rows carry dEV's poles. All 4 pass.
+
+## 36. Run 27 (2026-12-30, GitHub Actions run 52710290214; Claude Opus 5.5, max effort)
+
+### 36a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 927f70b | Stage D10 part 5, step 1: `d10_r2_hydrogen.py` with its output (`d10_r2_hydrogen.json`, `_output.txt`), pushed before its comparison |
+| a5b9527 | `compare_d10_r2.py` with its output: step 1 against D2 part 1's d-dimensional operator and D3 part 1's c₀ |
+| 2c765ac | `d10_r2_ee_preview.py` with its output: a preview of step 2 (the σ₁·σ₂q² block), with two labelled assumptions; `tests/test_w5_d10_r2.py` |
+| (next) | This record, claim P-239, the task entry, the journal entry |
+
+Why this step: 35f item 1 (E₂) still waits for the owner; item 2 is D10 part 5's step 1 (35d).
+
+### 36b. Step 1: the one-electron operator in R2 (`d10_r2_hydrogen_output.txt`, about a minute)
+
+- **What.** The spin-independent coefficient of ∇²V per electron in H′⁽⁵⁾_SE (units α/π, m = 1; for hydrogen nS this is the α(Zα)⁴ constant beside E_L), in R2: d = 3, a photon mass μ in the vertex, a photon-momentum cutoff K, binding ≪ Λ ≪ K ≪ m. R2 = [F₁′ + F₂/4]_μ − S(μ, K) + T(Λ, K).
+- **The vertex at photon mass μ** (part A). D1's Dirac algebra is imported unchanged (traces, projections, prefactors). Only the photon denominator changes; Δ = (1 − z)² − xyQ + zμ² is derived from the denominators. Every w integral is ∫w^p B^−j or ∫w^p ln B, B = w² + (1 − w)μ², taken for μ → 0 by three rules. Each rule is checked against mpmath quadrature at μ = 10⁻¹² (largest deviation 3 × 10⁻¹²). Results: F₁(0) unrenormalized = 1/(4ε) + 1 + ln μ; **F₁′(0) = −1/8 − (1/3) ln μ; F₂(0) = 1/2**, with no ln μ. With D2 part 1's static reduction (F₁′ + κ/4), the vertex gives −(1/3) ln μ.
+- **The Ward identity** (part B). The self-energy at photon mass μ is derived from its Feynman rules with D1's trace routine, and its Feynman parameters are derived too. δZ₂ = dΣ/dp̸ on shell = −1/(4ε) − 1 − ln μ. So F₁(0) + δZ₂ = 0, UV pole and ln μ included.
+- **The soft region below K** (part C). This is second-order perturbation theory for the NR electron with one massive Feynman-gauge photon. The binding is ≪ μ there, so the resolvents are expanded in (H − E)/ω.
+  - Transverse: integrand k²/(3ω³), integral (1/3)[ln(2K/μ) − 1].
+  - Longitudinal + scalar: by current conservation ((1/2){k·p, e^{ik·r}} = [H, e^{ik·r}], checked on a generic function), the two modes combine to e²⟨ρ†F(X)ρ⟩/(2ω), with F = −(X − ω)/k² − (μ²/k²)/(X + ω), X = H − E. The first part is state-independent. The second vanishes at μ = 0, so there Feynman and Coulomb gauge agree mode by mode. Its term linear in V gives the integrand k²μ²/(6ω⁵), whose integral is **1/18**.
+  - **S(μ, K) = (1/3)[ln(2K/μ) − 5/6]**: the transverse photons give −1, the longitudinal and scalar ones +1/6.
+  - Checked: the operator identities on a generic function; ⟨P(H − E)P⟩ = ½⟨[P,[H,P]]⟩ and ⟨(d + H − E)³⟩ = ⟨d³⟩ + ⟨d(H − E)d⟩ on an exact matrix model; the polarization averages 2/3 and 1/3 by integration over the sphere; the kernel identity.
+  - Negative control: with the wrong sign for A⁰, the μ = 0 kernel keeps a state-dependent part.
+- **The tail** (part D): (1/3) ln(K/Λ), by two routes. One is the transverse integrand at μ = 0. The other is the term linear in w of D3 part 1's single-level dipole integral.
+- **Sum:** vertex above K = (1/3)[ln(1/(2K)) + 5/6]; **R2 = 5/18 − (1/3) ln 2 − (1/3) ln Λ**. ln μ and ln K cancel (built-in checks). Negative controls: a transverse-only soft part is off by 1/18, and dropping F₂/4 is off by −1/8.
+- 21 built-in checks, all pass. The output is identical under two hash seeds (the default and 4242, and 7 in the slow test).
+- **Limits.** Only the coefficient of ∇²V is derived. Kinetic and state-independent terms of the soft region are mass renormalization (in the longitudinal + scalar part they are O(μ) or linear in K); they are named, not computed. Recoil in the soft region (ω′ = ω + k²/2) is dropped at leading order in 1/m. The static reduction is D2 part 1's, read from its JSON.
+
+### 36c. Compared after the push (`compare_d10_r2_output.txt`)
+
+- **R2 equals D2 part 1's d → 3 limit and D3 part 1's c₀**, as functions of Λ = α²λ: −(2/3) ln α − (1/3) ln λ − (1/3) ln 2 + 5/18 in all three. Internal: no printed value is read here. D3 part 1 had fixed c₀ by matching CODATA 2022's hydrogen self-energy, and D2 part 1 derived it from the Feynman rules in d dimensions. So the one-electron constant now holds in two regularization schemes.
+- **Term by term the schemes differ, as 35d expected.** In d dimensions, E_H0 = F₁′ + κ/4 is a pure pole and the constant 5/18 sits in the tail I_ε. In R2 the tail has no constant, and 5/18 = (1/3)(5/6) sits in the vertex above K, from the soft region's −5/6. That −5/6 is where a treatment without the massive photon's scalar and longitudinal parts would go wrong: it would give −1, which shifts the constant by 1/18.
+
+### 36d. A preview of step 2: the σ₁·σ₂q² block (`d10_r2_ee_preview_output.txt`, about a minute)
+
+- **Exact, from committed files:**
+  - H₉'s σ₁·σ₂q² row (d6_e9_e11.json) equals (2/d)(F₁′ + F₂′) exactly, with D1's F₁′(ε) and F₂′(ε);
+  - the low-energy tail's σ₁·σ₂q² coefficient (E_L1, d4_low_energy.json) is (2/d)I_ε exactly;
+  - so the O(ε) part of 2/d, the 1/d of the spin average that A2's row SE16 flagged, enters E_L as +2/27 and H₉ as −2/27, and the two cancel. This is what must happen when an infrared and an ultraviolet pole cancel with the same d-dependent coefficient. So SE16's −2/27 is not a loose O(ε) term in our assembly: it is paired.
+- **Preview, with two assumptions not derived:** (A) H₉ at d = 3 with the photon mass is (2/3)(F₁′ + F₂′)_μ, with F₂′(μ) = 1/12 from step 1's vertex code; (B) the block's soft region below K is (2/3)S(μ, K), with the Fermi contact term as the potential in step 1's soft loop. With the d = 3 tail (2/3)T and the pole-free group's 1/24 unchanged, R2's block is 43/216 − (2/9)(ln 2 + ln Λ), equal to D7's block (computed from the pole map, L = 2 ln α⁻² − 2 ln 2).
+- **What this is and is not.** It is arithmetic with step 1's pieces, under A and B. Step 2 must derive A and B in code before this counts as a check. That means the magnetic coupling of the exchanged photon at the one-loop vertex at photon mass, and the soft loop's scalar and longitudinal parts with a spin-dependent potential. If A or B fails, the preview says what the sum would need instead.
+
+### 36e. Mistakes and corrections in run 27
+
+None changed a value or reached a pushed file.
+- SymPy has no series of asinh at infinity, so my first test of the soft integral's asymptotics failed. The script rewrites asinh as a logarithm before the series (done before its first full run).
+- The comparison script first could not parse D2's stored strings, because "lambda" is a Python keyword. It now renames it before parsing (fixed before the push).
+- Its row 3b first described I_ε "at Λ = 1/2", which was confusing. It now reads I_ε's pole and finite part from D3's JSON (before the push).
+- The preview's D7 target was first typed from D7's definition of L. It is now computed from the pole map (before the push).
+
+### 36f. Status of the claims
+
+New claim P-239 (steps 1 and the preview, 36b–36d), at `derived`. Internal; not blind (I knew D2's and D3's results and the pole map). Not checked by W5c or an expert. P-238 stands as written.
+
+### 36g. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. D10 part 5, step 2: derive assumptions A and B of 36d in code.
+   - A: the one-loop vertex at photon mass for the magnetic part of the exchanged photon (step 1's vertex code already gives F₁′(μ), F₂′(μ); what is new is the reduction to σ₁·σ₂q² at d = 3).
+   - B: the soft loop with the Fermi contact term as the potential, its scalar and longitudinal parts included.
+   - Then the q² and P₁·P₂ blocks (step 3). H₉'s P₁·P₂ row is exactly 8F₁′. Its q² row comes from the kernel F₁′/2 + F₁″ + F₂′/2 (d6_e9_e11.json, `ee_kernel_over_e2`), so its d-dependence must be paired with the tail's the same way as in 36d.
+3. As before (35f items 3 and 4): sharper 2³P inputs only after a method step; Q₅₇ of 2³S at quadrature order 12; the off-shell vertex check; the A² vertex of E₂ once the owner has decided; E₉ in d = 5.
+
+Tests: `tests/test_w5_d10_r2.py`, 5 fast tests (about 2 s) and 2 slow ones (the two scripts rerun in a temporary folder under another hash seed, about a minute each). All 7 pass.
