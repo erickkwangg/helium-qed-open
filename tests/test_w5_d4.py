@@ -1,6 +1,6 @@
-"""Tests of W5 run 14, stage D4 parts 1 and 1b: E_L1^Lambda and E_L2^Lambda (A, B, C, the identity 2ph:to:3ph and the
-assembled H_L2) of E_SE's low-energy part (helium/w5/d4_low_energy.py, d4_l2c.py) and their comparison with PYP21r
-(helium/w5/compare_d4.py, compare_d4b.py)."""
+"""Tests of W5 runs 14 and 15, stage D4 parts 1, 1b and 2: E_L1^Lambda and E_L2^Lambda (A, B, C, the identity 2ph:to:3ph
+and the assembled H_L2), E_L3^Lambda and the low-energy total H_L of E_SE's low-energy part (helium/w5/d4_low_energy.py,
+d4_l2c.py, d4_l3.py) and their comparison with PYP21r (helium/w5/compare_d4.py, compare_d4b.py, compare_d4c.py)."""
 
 import json
 import os
@@ -18,7 +18,9 @@ sys.path.insert(0, str(W5))
 
 import compare_d4  # noqa: E402
 import compare_d4b  # noqa: E402
+import compare_d4c  # noqa: E402
 import d4_l2c as d4b  # noqa: E402
+import d4_l3 as d4c  # noqa: E402
 import d4_low_energy as d4  # noqa: E402
 import d6_e5_e6 as d64  # noqa: E402
 
@@ -95,6 +97,7 @@ def test_comparison_detects_a_changed_coefficient(tmp_path):
 def test_source_lines():
     assert compare_d4.check_sources(os.environ["W5_SOURCES"]) == []
     assert compare_d4b.check_sources(os.environ["W5_SOURCES"]) == []
+    assert compare_d4c.check_sources(os.environ["W5_SOURCES"]) == []
 
 
 # ---- part 1b ----
@@ -162,4 +165,103 @@ def test_part1b_whole_script_reproduces_stored_output(tmp_path):
     subprocess.run([sys.executable, str(work / "d4_l2c.py")], check=True, capture_output=True, cwd=tmp_path)
     new = json.loads((work / "d4_l2c.json").read_text())
     old = json.loads((W5 / "d4_l2c.json").read_text())
+    assert new == old
+
+
+# ---- part 2 (run 15) ----
+
+def test_part2_stored_output_and_comparison():
+    ours = json.loads((W5 / "d4_l3.json").read_text())
+    assert ours["all_checks_pass"] and all(ours["checks"].values())
+    assert len(ours["checks"]) == 34
+    res = json.loads((W5 / "compare_d4c.json").read_text())
+    assert res["n_equal"] == res["n_rows"] == 82
+    assert res["source_check_missing"] == []
+    # line 1007 as printed (-2 P1.P1): its two kernel rows and the paper's own sum differ; with -2 P1.P2 all are equal
+    assert len(res["line_1007_as_printed"]) == 3
+    assert all(r["result"] == "DIFFERENT" for r in res["line_1007_as_printed"])
+
+
+def test_part2_k2_terms_and_shift():
+    ok, k2, k1 = d4c.k2_terms()
+    assert ok
+    assert d4c.check_shift(2)
+
+
+def test_part2_angular_tensor():
+    a, b = d4c.tensor_symbolic_d()
+    assert sp.simplify(a - (d4.D + 1) / (d4.D * (d4.D + 2))) == 0
+    assert sp.simplify(b + 1 / (d4.D * (d4.D + 2))) == 0
+    assert d4c.check_tensor_explicit(3)
+
+
+def test_part2_contractions():
+    D = d4.D
+    cB = d4c.contract([[["i", "m"], ["n", "j"]]])
+    cC = d4c.contract([[["i", "m", "n"], ["j"]], [["i"], ["m", "n", "j"]]])
+    assert sp.simplify(cB["S1"] - 1 / (D + 2)) == 0 and sp.simplify(cB["S2"] + 1 / (D * (D + 2))) == 0
+    assert set(cC) == {"W1", "W2"}
+    assert all(sp.simplify(v - (D - 1) / (D * (D + 2))) == 0 for v in cC.values())
+
+
+def test_part2_matrix_model_with_negative_control():
+    assert d4c.matrix_model() < 1e-10
+    assert d4c.matrix_model(seed=5) < 1e-10
+    assert d4c.matrix_model(eigen=False) > 1e-3
+
+
+def test_part2_pointwise_identities_d2():
+    assert d4c.check_S1_identity(2) == (True, False)       # holds as Hermitian parts only
+    assert d4c.check_p2v1p2(2)
+    assert not d4c.check_p2v1p2(2, coef=2)                  # negative control
+    assert d4c.check_herm_p2f(2)
+    assert d4c.check_commutator_squares(2)
+
+
+def test_part2_grad_squares_with_negative_control():
+    assert d4c.check_grad_squares()
+    assert not d4c.check_grad_squares(sign_cross=2)
+
+
+def test_part2_kernels_two_routes_and_basis():
+    ek = d4c.ee_kernels()
+    assert sp.expand(ek["S1"] - ek["S1_route2"]) == 0
+    for k in ("S1", "S2", "W"):
+        b = d4c.to_basis(sp.expand(4 * ek[k] / d4.qq))
+        assert set(b) == {"(P1-P2)^2", "P1.P2", "q^2", "Y", "(P1.q)(P2.q)/q^2"}
+    with pytest.raises(AssertionError):
+        d4c.to_basis(d4.P1P1)                               # not symmetric under 1 <-> 2
+
+
+def test_part2_expansion_rule_and_Y_identity():
+    # the rule against part 1's direct expansion, for one d-dependent coefficient
+    c = 2 / (d4.D + 2)
+    direct = d4.expand_with_I(c.subs(d4.D, 3 - 2 * d4.EPS))
+    assert d4c.expand_coef(c) == (sp.expand(direct[0]), sp.expand(direct[1]))
+    assert d4c.expand_coef(c) == (R(31, 225), R(1, 15))
+    raw = d4c.move_Y({"en": {}, "ee": {"Y": sp.Integer(8)}, "q": 0})
+    assert raw["en"]["NF"] == 2 and raw["q"] == 4 and "Y" not in raw["ee"]
+
+
+def test_part2_comparison_detects_a_changed_coefficient(tmp_path):
+    src = json.loads((W5 / "d4_l3.json").read_text())
+    src["H_L"]["en"]["NN"]["finite"] = "1/2"
+    work = tmp_path / "w5"
+    work.mkdir()
+    shutil.copy(W5 / "compare_d4c.py", work / "compare_d4c.py")
+    (work / "d4_l3.json").write_text(json.dumps(src))
+    out = subprocess.run([sys.executable, str(work / "compare_d4c.py")], capture_output=True, text=True, cwd=tmp_path)
+    assert out.returncode == 1
+    assert "DIFFERENT H_L NN: finite" in out.stdout
+
+
+@pytest.mark.slow
+def test_part2_whole_script_reproduces_stored_output(tmp_path):
+    work = tmp_path / "w5"
+    work.mkdir()
+    for f in list(W5.glob("d*.py")) + list(W5.glob("d*.json")):     # the stage scripts it imports and their outputs
+        shutil.copy(f, work / f.name)
+    subprocess.run([sys.executable, str(work / "d4_l3.py")], check=True, capture_output=True, cwd=tmp_path)
+    new = json.loads((work / "d4_l3.json").read_text())
+    old = json.loads((W5 / "d4_l3.json").read_text())
     assert new == old
