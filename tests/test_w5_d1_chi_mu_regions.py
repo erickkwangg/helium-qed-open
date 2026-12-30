@@ -4,8 +4,8 @@
 Fast (a few seconds): the committed values as produced; the six word classes recomputed in mpmath at two values of
 eps from their definitions (the measure from Omega_d/(2 pi)^d, the polarization and angular averages from explicit
 traces in d dimensions, the radial integrals by quadrature, the word coefficients from a series), with no code shared
-with the script; the exact relations the record states (R = -1/2 dipole unit, the gap -1/3) at those eps; the
-controls. Slow (about two minutes): a rerun in a temporary directory that reproduces the committed files.
+with the script; the exact relations the record states (R = -1/2 dipole unit, the gap -1/3) at those eps; the size of R against
+R2's committed block contents (a reading, NOTES 50c); the controls. Slow (about two minutes): a rerun in a temporary directory that reproduces the committed files.
 """
 
 import json
@@ -128,6 +128,26 @@ def test_classes_from_definitions_in_mpmath(e):
         assert abs((soft - A) - (-D / 2)) < mp.mpf(10) ** -35
         assert abs(A - mp.mpf(3) / 2 * D + mp.mpf(1) / 3) < mp.mpf(10) ** -35
         assert abs(ours["T_X2_mu-1"] + ours["LS_X2_mu-1"] + 3 * mp.sqrt(mp.pi) / 16) < mp.mpf(10) ** -35
+
+
+def test_remainder_size_matches_R2_block_contents():
+    """A reading (NOTES 50c), not a derivation: in R2's Z^2/r1^4 block (41b; the one-electron (grad V)^2 part), the
+    soft region's logarithm is carried by c0 units of S = (1/3) ln(2K/mu) + const: E_L3's words with their contents
+    (word A, S1, S2, W) and H_L1 + H_L2. Without word A, the rest is (E_L3's c0 - word A's) + H_L's c0 units of S.
+    In d dimensions S is half the dipole unit, so that rest has the size of step 3d's remainder R, exactly in eps.
+    Only the logarithm's coefficient is compared, not the constants."""
+    blocks = _load("d10_r2_chi_blocks.json")
+    l3 = _load("d10_r2_l3_soft.json")
+    ln_k = sp.Symbol("ln_K")
+    c_w = {w: 3 * sp.sympify(v["soft"], locals={"ln_K": ln_k}).coeff(ln_k) for w, v in l3["per_word"].items()}
+    content = {w: sp.Rational(v["NN"]) for w, v in blocks["word_content"].items()}
+    el3 = sum(c_w[w] * content[w] for w in c_w)
+    assert el3 == sp.Rational(blocks["c0"]["NN"]["E_L3"]) == 4
+    rest_units = el3 - c_w["A"] * content["A"] + sp.Rational(blocks["c0"]["NN"]["H_L1+H_L2"])
+    assert rest_units == -1
+    m0 = _load("d1_chi_mu_regions.json")["results"]["mu0"]
+    dipole = _f(m0["dipole_unit_d_dim_per_Mm"]["sum"])
+    assert sp.cancel(rest_units * dipole / 2 - _f(m0["R_soft_minus_word_A_per_Mm"])) == 0
 
 
 def test_controls_recorded_and_vanish_at_eps0():

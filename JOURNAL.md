@@ -9196,7 +9196,7 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **The hard part is exactly the χ we derived without a photon mass** (run 37), in any dimension. So the photon mass changes only the soft part, as it should.
   - **Run 40's 1/μ match holds in any dimension**, not only in three. This tests the dimension-dependent pieces of the low-energy theory, which run 40 could not see. Three deliberately wrong versions fail.
   - **The soft part is not one term of the low-energy theory alone.** The main term ("word A") gives the soft part's constant exactly, and that constant is the small mismatch run 40 matched. The rest is exactly −½ of another standard piece (the "dipole unit"). It changes how χ depends on μ, not its constant.
-  - Which pieces of the low-energy theory make up that rest is not derived yet. That is the next step.
+  - Which pieces of the low-energy theory make up that rest is not derived yet. That is the next step. R2's own bookkeeping gives the rest the same size, from two kinds of terms (a reading, checked by a test from committed files; only the logarithm is compared).
   - All 8 checks pass. The output is the same under a second hash seed.
   - No value changed. The per-term table's counts are unchanged: 13 agree, 2 in between, 8 more than 3U apart (each with an earlier explanation), 4 waiting for E₂.
   - New claim P-255 (derived). Internal: no printed value used. Not blind: I knew the earlier values and estimated the result in my head before writing the script. Not checked by the blind checker W5c or an expert.
@@ -9205,7 +9205,7 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
     - In the first drafts of the tests and of this record: two slips in the tests, and placeholders for the Actions run ID and the spend. All were fixed before the commit.
   - **Tests:**
     - The fast set, in three parallel parts on the run's starting commit (5c1f841, 18:31 to 18:46 UTC, in a separate copy of the repository): 2,770 passed, 34 skipped, none failed. This run changed no existing code file. It added one script and one test file, whose fast tests are not in that count.
-    - The new file `tests/test_w5_d1_chi_mu_regions.py` in full: 5 passed (86 s). One test recomputes every piece in a different library from its definition, with no code shared with the script.
+    - The new file `tests/test_w5_d1_chi_mu_regions.py` in full: 5 passed (86 s). One test recomputes every piece in a different library from its definition, with no code shared with the script. A sixth test, added later for the reading above, passes too (under 1 s).
     - The tests that read the claims, the task list and the journal passed on the final text.
     - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
   - **Spend** before this run: W5's runs 1 to 40, $385.79. W5's cap is $3,000.

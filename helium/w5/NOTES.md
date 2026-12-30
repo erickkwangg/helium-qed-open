@@ -3456,6 +3456,7 @@ Not blind: I knew step 3b's and step 3c's values. While planning, I also estimat
 - **Word A alone sets the constant.** R has no constant at ε⁰ in dimensional regularization. So the soft region's constant, −1/3, is word A's, and that is word A's gap. This is why run 40 found χ_R2 − χ₀ = −1/3 = the gap: in d dimensions, χ_R2 − χ = soft = dipole unit + gap, term by term.
 - **Run 40's 1/μ match holds at every order in ε**, with the d-dimensional measure, polarization sum and angular average. That tests those pieces, which the d = 3 match could not see.
 - What R is made of is not derived. 41b names the candidates: R2's other words, H_L's parts and the relativistic corrections, which enter the (∇V)² block at μ⁰. A reading, not checked: in step 3c's census at μ⁰, the X¹ classes with four p's (the transverse pPXPp and the LS words with four P's) can reach the two-Coulomb amplitude at λ². Their second potential comes from the external states' Born terms, and p₂²G₀(p₂) = 2EG₀ − 2 leaves a local part. Step 3c's λ count assigned them no λ order (it counted only words with two X's).
+- **R2's own bookkeeping gives R the same size** (a reading, added after the output; a fast test now checks it from the committed JSON). In R2's Z²/r₁⁴ block, the one-electron (∇V)² part (41b), the soft region's logarithm is carried by units of S, half a dipole unit. E_L3's words give 4 units: word A 3, and S1, S2, W with contents 1, 2, 2 and coefficients 3/5, −1/5, 2/5 give 1. H_L1 + H_L2 give −2. Without word A that leaves −1 unit, which is −½ dipole unit, the size of R. So R should be made of two kinds of terms: the words S1, S2, W (+1 unit) and H_L's relativistic parts (−2 units). Only the logarithm is compared here, not the constants.
 - No value or verdict changes. The per-term table's counts are unchanged: 13 agree, 2 in between, 8 more than 3U apart (each with an earlier explanation), 4 waiting for E₂.
 
 ### 50d. Limits
@@ -3476,9 +3477,10 @@ None reached a committed output.
 
 New claim P-255 (step 3d part 1), at `derived`. Not checked by W5c or an expert.
 
-Tests: `tests/test_w5_d1_chi_mu_regions.py`. The 4 fast tests take about 5 s:
+Tests: `tests/test_w5_d1_chi_mu_regions.py`. The 5 fast tests take about 5 s:
 - the committed values as produced;
 - the six word classes recomputed in mpmath at ε = 0.2 and 0.37 from their definitions: the measure from Ω_d/(2π)^d, the averages, the radial integrals by quadrature and the word coefficients from a series of 1/(ω + x + κ). No code is shared with the script. The same test checks R = −½ dipole unit, the gap −1/3 and the 1/μ sum −3√π/16 at those ε;
+- R's size against R2's committed block contents (50c's reading);
 - the controls, and that each vanishes at ε → 0.
 
 A slow test reruns the script in a temporary directory and reproduces both files. Results: the journal entry.
@@ -3486,4 +3488,6 @@ A slow test reruns the script in a temporary directory and reproduces both files
 ### 50g. Not done; next steps
 
 1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
-2. Without that decision: step 3d part 2, R from words. Take step 3c's μ⁰ classes beyond word A, in d dimensions: first the X¹ classes with four p's. Find each one's local λ² part in the one-electron two-Coulomb amplitude from the Born series of the scattering states (plane waves, G₀ = (E − p²/2)⁻¹, symmetrized under p₂ → p₁ + p₃ − p₂ as in 46c). Then see whether they sum to R = −Mm/(6ε). If they do not, the relativistic corrections (H_L) are next. A method check; it changes no verdict. The owner may prefer to pause W5 until the decision.
+2. Without that decision: step 3d part 2, R from words, in d dimensions. By 50c's reading, R has two parts: the X¹ classes with four p's (R2's S1, S2, W, +1 unit of S) and H_L's relativistic parts (−2 units). Find each one's local λ² part in the one-electron two-Coulomb amplitude from the Born series of the scattering states (plane waves, G₀ = (E − p²/2)⁻¹, symmetrized under p₂ → p₁ + p₃ − p₂ as in 46c), and see whether they sum to R = −Mm/(6ε), constant included.
+   - A precision for its design: T⁽¹⁾ subtracts the form factors times the full tree T⁽⁰⁾, and F₁ at photon mass has a soft part (its ln μ). So the low-energy side must mirror T⁽¹⁾'s subtractions and counterterms, not only the eigenstate words. H_L's part is where the tree's relativistic structure enters.
+   - A method check; it changes no verdict. The owner may prefer to pause W5 until the decision.
