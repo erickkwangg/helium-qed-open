@@ -1,0 +1,23 @@
+W5 stage D10 part 5, step 3b: the soft regions of H_L1 and H_L2 at photon mass (d10_r2_l12_soft.py)
+Units as in step 3a (alpha/pi per operator; blocks in alpha^2 times the kernel). Internal.
+
+1. D1 = O(k) part of e^{-ik.r1} O e^{ik.r1} - O, against k.(i[O, r1]); D2 = its O(k^2) part:
+   p^4 term: D1 = k.v True; D2 = 0 False
+   local potential (Darwin delta terms): D1 = k.v True; D2 = 0 True
+   orbit-orbit form p1^x f p2^y + h.c.: D1 = k.v True; D2 = 0 True
+2. order-k^2 words of (X + D1 + D2)^3: ['X X D2', 'X D1 D1', 'X D2 X', 'D1 X D1', 'D1 D1 X', 'D2 X X']; surviving: ['D1 X D1']
+3. per unit <v.X v>: transverse 2/3 x (ln_K - ln_mu - 1 + log(2)); longitudinal + scalar 1/9; soft = 2*ln_K/3 - 2*ln_mu/3 - 5/9 + 2*log(2)/3
+   d = 3 tail (2/3) ln(K/Lambda) = 2*ln_K/3 - 2*ln_Lambda/3; soft/2 - S = 0; tail/2 - T = 0
+
+4. blocks (alpha^2 times the kernel):
+   P1.P2: soft(H_L1 + H_L2) = (8 + 8) S; soft(E_L3) = -8*ln_K/3 + 8*ln_mu/3 - 8*log(2)/3 + 136/45 (step 3a)
+      soft total = 8*ln_K/3 - 8*ln_mu/3 - 64/45 + 8*log(2)/3; required (run 27) = 8*ln_K/3 - 8*ln_mu/3 - 64/45 + 8*log(2)/3
+      R2 block = -8*ln_Lambda/3 - 8*log(2)/3 + 83/90; D7 block = -8*ln_Lambda/3 - 8*log(2)/3 + 83/90
+      control (longitudinal photon blind to dj): R2 - D7 = 4/9
+   q^2: soft(H_L1 + H_L2) = (2 + 2) S; soft(E_L3) = -4*ln_K/15 + 4*ln_mu/15 - 4*log(2)/15 + 62/225 (step 3a)
+      soft total = 16*ln_K/15 - 16*ln_mu/15 - 188/225 + 16*log(2)/15; required (run 27) = 16*ln_K/15 - 16*ln_mu/15 - 188/225 + 16*log(2)/15
+      R2 block = -16*ln_Lambda/15 - 16*log(2)/15 + 919/1800; D7 block = -16*ln_Lambda/15 - 16*log(2)/15 + 919/1800
+      control (longitudinal photon blind to dj): R2 - D7 = 1/9
+
+Checks: 1a_D1_equals_k.v_for_each_piece: pass, 1b_orbit_orbit_D2_zero_and_local_D2_zero: pass, 1c_p4_term_D2_not_zero_(so_2b_is_needed): pass, 2_only_D1_X_D1_survives: pass, 3a_polarization_averages_2/3_1/3: pass, 3b_LS_integral_1/9_per_unit: pass, 3c_soft_is_2S_and_tail_is_2T_per_unit: pass, 4a_P1.P2_soft_equals_required: pass, 4b_P1.P2_R2_block_equals_D7: pass, 4c_P1.P2_R2_block_free_of_ln_mu_ln_K: pass, 4d_P1.P2_control_no_LS_for_H_L2_misses: pass, 4a_q^2_soft_equals_required: pass, 4b_q^2_R2_block_equals_D7: pass, 4c_q^2_R2_block_free_of_ln_mu_ln_K: pass, 4d_q^2_control_no_LS_for_H_L2_misses: pass
+All checks pass: True

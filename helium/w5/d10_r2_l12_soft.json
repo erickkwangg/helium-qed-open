@@ -1,0 +1,71 @@
+{
+ "stage": "D10 part 5, step 3b (soft regions of H_L1 and H_L2 at photon mass; q^2 and P1.P2 blocks in R2)",
+ "checks": {
+  "1a_D1_equals_k.v_for_each_piece": true,
+  "1b_orbit_orbit_D2_zero_and_local_D2_zero": true,
+  "1c_p4_term_D2_not_zero_(so_2b_is_needed)": true,
+  "2_only_D1_X_D1_survives": true,
+  "3a_polarization_averages_2/3_1/3": true,
+  "3b_LS_integral_1/9_per_unit": true,
+  "3c_soft_is_2S_and_tail_is_2T_per_unit": true,
+  "4a_P1.P2_soft_equals_required": true,
+  "4b_P1.P2_R2_block_equals_D7": true,
+  "4c_P1.P2_R2_block_free_of_ln_mu_ln_K": true,
+  "4d_P1.P2_control_no_LS_for_H_L2_misses": true,
+  "4a_q^2_soft_equals_required": true,
+  "4b_q^2_R2_block_equals_D7": true,
+  "4c_q^2_R2_block_free_of_ln_mu_ln_K": true,
+  "4d_q^2_control_no_LS_for_H_L2_misses": true
+ },
+ "all_checks_pass": true,
+ "bch": {
+  "p^4 term": {
+   "D1_equals_k.v": true,
+   "D2_is_zero": false
+  },
+  "local potential (Darwin delta terms)": {
+   "D1_equals_k.v": true,
+   "D2_is_zero": true
+  },
+  "orbit-orbit form p1^x f p2^y + h.c.": {
+   "D1_equals_k.v": true,
+   "D2_is_zero": true
+  }
+ },
+ "words_k2_surviving": [
+  "D1 X D1"
+ ],
+ "per_unit_vXv": {
+  "soft": "2*ln_K/3 - 2*ln_mu/3 - 5/9 + 2*log(2)/3",
+  "tail": "2*ln_K/3 - 2*ln_Lambda/3"
+ },
+ "blocks": {
+  "P1.P2": {
+   "c0_H_L1": "8",
+   "c0_H_L2": "8",
+   "soft_H_L1_plus_H_L2": "16*ln_K/3 - 16*ln_mu/3 - 40/9 + 16*log(2)/3",
+   "soft_E_L3": "-8*ln_K/3 + 8*ln_mu/3 - 8*log(2)/3 + 136/45",
+   "soft_total": "8*ln_K/3 - 8*ln_mu/3 - 64/45 + 8*log(2)/3",
+   "soft_required": "8*ln_K/3 - 8*ln_mu/3 - 64/45 + 8*log(2)/3",
+   "R2_block": "-8*ln_Lambda/3 - 8*log(2)/3 + 83/90",
+   "D7_block": "-8*ln_Lambda/3 - 8*log(2)/3 + 83/90",
+   "control_no_LS_for_H_L2_R2_minus_D7": "4/9"
+  },
+  "q^2": {
+   "c0_H_L1": "2",
+   "c0_H_L2": "2",
+   "soft_H_L1_plus_H_L2": "4*ln_K/3 - 4*ln_mu/3 - 10/9 + 4*log(2)/3",
+   "soft_E_L3": "-4*ln_K/15 + 4*ln_mu/15 - 4*log(2)/15 + 62/225",
+   "soft_total": "16*ln_K/15 - 16*ln_mu/15 - 188/225 + 16*log(2)/15",
+   "soft_required": "16*ln_K/15 - 16*ln_mu/15 - 188/225 + 16*log(2)/15",
+   "R2_block": "-16*ln_Lambda/15 - 16*log(2)/15 + 919/1800",
+   "D7_block": "-16*ln_Lambda/15 - 16*log(2)/15 + 919/1800",
+   "control_no_LS_for_H_L2_R2_minus_D7": "1/9"
+  }
+ },
+ "inputs": [
+  "d10_r2_hydrogen.py and .json (S, T, kernel, averages)",
+  "d10_r2_l3_soft.json (step 3a)",
+  "d10_r2_step3_targets.json (c0 of H_L1 and H_L2, H_9(mu), tail, group, D7's block)"
+ ]
+}
