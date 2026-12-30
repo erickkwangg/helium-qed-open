@@ -1,16 +1,16 @@
 W5's per-term table: our values against PYP21 (arXiv:2103.01037v2) Tables 2, 3 and 5, under the section 2 rule
-Units alpha^7 m. Ours: estimates from rules S5, S6, S7, S8, SH2, SP3, SO1, PS1, PS2 (He+ exact); printed values from
+Units alpha^7 m. Ours: estimates from rules S5 to S9, SH2, SP3, SO1, PS1, PS2 (He+ exact); printed values from
 helium/targets/reference_values.yaml. U = u(ours) + u(ref); u(ref) = the printed uncertainty where one is stated
 (Table 3's S_HR of 2^3P), otherwise half a unit of the printed last digit; for a total, the sum of its four.
 Verdicts: agree |d| <= U; in between; 'more than 3U apart (unconfirmed)' (section 2's 'disagree' needs W5c
 and the expert). h2 = E_2's coefficient (NOTES 21g): not set; the four rows that contain it are pending.
-Guards: S5 guards: pass, S6 guards: pass, S7 guards: pass, SH2 checks: pass, SP3 checks: pass, SO1 checks: pass, PS1 checks and values: pass, PS2 checks and values: pass, 2^3S: S7's terms equal S5's and S6's stored values: pass, 2^3P: S7's terms equal S5's and S6's stored values: pass, rows compared before reproduce compare_s5.json and compare_s6.json: pass, no value of h2 used: pass, S8 guards: pass, S8 replaces S5's, S6's and S7's stored 2^3P values: pass, S8 changes only 2^3P's E_VP, E_SE and total: pass
+Guards: S5 guards: pass, S6 guards: pass, S7 guards: pass, SH2 checks: pass, SP3 checks: pass, SO1 checks: pass, PS1 checks and values: pass, PS2 checks and values: pass, 2^3S: S7's terms equal S5's and S6's stored values: pass, 2^3P: S7's terms equal S5's and S6's stored values: pass, rows compared before reproduce compare_s5.json and compare_s6.json: pass, no value of h2 used: pass, S8 guards: pass, S8 replaces S5's, S6's and S7's stored 2^3P values: pass, S8 changes only 2^3P's E_VP, E_SE and total: pass, S9 guards: pass, S9 replaces S5's, S6's and S7's stored 2^3S values: pass, S9 changes only 2^3S's E_VP, E_SE and total: pass
 
 1. The four radiative terms and their total (Table 5)
   row                state                    ours         u      printed   u(ref) ours-printed         U  |d|/U  verdict
   E_SE               He+(1S)     -367.553512208453 0 (exact)     -367.554   5.0e-4    4.878e-4   5.00e-4   0.98  agree
-  E_VP               2^3S        -36.0957497378472   2.44e-5      -36.094   5.0e-4   -1.750e-3   5.24e-4   3.34  more than 3U apart (unconfirmed)
-                              M4, printed read as truncated (centre -36.0945): d = -1.250e-3, U = 5.24e-4: in between
+  E_VP               2^3S        -36.0957495641212   2.12e-5      -36.094   5.0e-4   -1.750e-3   5.21e-4   3.36  more than 3U apart (unconfirmed)
+                              M4, printed read as truncated (centre -36.0945): d = -1.250e-3, U = 5.21e-4: in between
   E_VP               2^3P        -34.3838408036799   7.46e-5      -34.381   5.0e-4   -2.841e-3   5.75e-4   4.94  more than 3U apart (unconfirmed)
   E_VP               He+(1S)     -34.7160039603045 0 (exact)      -34.716   5.0e-4   -3.960e-6   5.00e-4   0.01  agree
   E_rad2             2^3S        -72.4716592187208  4.37e-10      -72.471   5.0e-4   -6.592e-4   5.00e-4   1.32  in between
@@ -25,9 +25,9 @@ Guards: S5 guards: pass, S6 guards: pass, S7 guards: pass, SH2 checks: pass, SP3
                               M4, printed read as truncated (centre -471.9405): d = 8.448e-4, U = 2.00e-3: agree
 
    Pending (they contain h2; which value to use is the owner's decision, NOTES 21g):
-  E_SE               2^3S     ours = -379.062701065315 + (-0.00845646968796548) h2, u_num(A) 1.60e-3, u(B) 7.71e-11; printed -379.061 (u 5.0e-4) [exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration)]
+  E_SE               2^3S     ours = -379.06267368868 + (-0.00845646968796548) h2, u_num(A) 1.09e-3, u(B) 7.71e-11; printed -379.061 (u 5.0e-4) [exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration)]
   E_SE               2^3P     ours = -359.259471664901 + (-0.013798147643141) h2, u_num(A) 7.28e-3, u(B) 3.16e-9; printed -359.257 (u 5.0e-4) [exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration)]
-  total of the four  2^3S     ours = -487.406695505189 + (-0.00845646968796548) h2, u_num(A) 1.59e-3, u(B) 7.71e-11; printed -487.403 (u 2.0e-3) [preregistered (section 0: W5's total by our own derivation)]
+  total of the four  2^3S     ours = -487.406667954828 + (-0.00845646968796548) h2, u_num(A) 1.07e-3, u(B) 7.71e-11; printed -487.403 (u 2.0e-3) [preregistered (section 0: W5's total by our own derivation)]
   total of the four  2^3P     ours = -462.526653150062 + (-0.013798147643141) h2, u_num(A) 7.21e-3, u(B) 3.16e-9; printed -462.521 (u 2.0e-3) [preregistered (section 0: W5's total by our own derivation)]
 
    2^3P's E_VP, E_SE and total are rule S8's: rules S5 to S7 with Q57 of 2^3P from rule QP1 (Omega = 16).
@@ -35,6 +35,12 @@ Guards: S5 guards: pass, S6 guards: pass, S7 guards: pass, SH2 checks: pass, SP3
   E_VP               2^3P     rule S5: ours -34.3838347552363 (u 9.59e-5), d = -2.835e-3, U = 5.96e-4: more than 3U apart (unconfirmed) (first compared by compare_s5.py)
   E_SE               2^3P     rule S6: ours = -359.258518520297 + (-0.013798147643141) h2, u_num(A) 1.06e-2
   total of the four  2^3P     rule S7: ours = -462.525693957014 + (-0.013798147643141) h2, u_num(A) 1.06e-2
+   2^3S's E_VP, E_SE and total are rule S9's: rules S5 to S8 with Q57 of 2^3S from rule QS1 (quadrature order 12).
+   What S9 replaces, kept on record (rules S5 to S7, Q57 from H5 at Omega = 12, order 10):
+  E_VP               2^3S     rule S5: ours -36.0957497378472 (u 2.44e-5), d = -1.750e-3, U = 5.24e-4: more than 3U apart (unconfirmed) (first compared by compare_s5.py)
+                              M4, printed read as truncated (centre -36.0945): d = -1.250e-3, U = 5.24e-4: in between
+  E_SE               2^3S     rule S6: ours = -379.062701065315 + (-0.00845646968796548) h2, u_num(A) 1.60e-3
+  total of the four  2^3S     rule S7: ours = -487.406695505189 + (-0.00845646968796548) h2, u_num(A) 1.59e-3
 
 2. The second-order sums (Tables 2 and 3); Q_B and Q_C rows also against twice the printed value (M3)
   row                state                    ours         u      printed   u(ref) ours-printed         U  |d|/U  verdict
@@ -60,7 +66,7 @@ Guards: S5 guards: pass, S6 guards: pass, S7 guards: pass, SH2 checks: pass, SP3
 
 3. Status of each row (PREREGISTRATION.md section 0) and the script that first compared it
   E_SE               He+(1S)  rule S6   outside H1 (He+); a check of the one-electron limit; first: compare_s6.py (He+); helium pending
-  E_VP               2^3S     rule S5   exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration); first: compare_s5.py
+  E_VP               2^3S     rule S9   exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration); first: this script (S9's value; S5's value: compare_s5.py)
   E_VP               2^3P     rule S8   exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration); first: this script (S8's value; S5's value: compare_s5.py)
   E_VP               He+(1S)  rule S5   outside H1 (He+); a check of the one-electron limit; first: compare_s5.py
   E_rad2             2^3S     rule S5   exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration); first: compare_s5.py
@@ -82,9 +88,9 @@ Guards: S5 guards: pass, S6 guards: pass, S7 guards: pass, SH2 checks: pass, SP3
   3Po (Q_D)          2^3P     rule PS2  not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP); first: compare_ps2.py
   3Do (Q_D)          2^3P     rule PS2  not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP); first: compare_ps2.py
   3Fo (Q_D)          2^3P     rule PS2  not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP); first: compare_ps2.py
-  E_SE               2^3S     rule S6   exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration); pending
+  E_SE               2^3S     rule S9   exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration); pending
   E_SE               2^3P     rule S8   exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration); pending
-  total of the four  2^3S     rule S7   preregistered (section 0: W5's total by our own derivation); pending
+  total of the four  2^3S     rule S9   preregistered (section 0: W5's total by our own derivation); pending
   total of the four  2^3P     rule S8   preregistered (section 0: W5's total by our own derivation); pending
 
 4. Summary
