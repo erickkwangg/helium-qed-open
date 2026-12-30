@@ -1382,3 +1382,37 @@ New claims P-220 (D7 part 3) and P-221 (D7 part 4 with its two comparisons), at 
 3. χ₀: derive it (the one-loop low-energy scattering off a Coulomb field), or test it with eq. (3.43) of JCP05 (physics/0603123v1, which C8 lists). The constant part of 26d's difference depends on χ₀ (for example 5 − 8 ln 2 at n = 2), so that comparison would pin χ₀, with W5c re-transcribing the source blind.
 4. The λ cancellation with E_exch (W4) and the Bethe-logarithm part (W3): C1's row 8.
 5. The Fourier transform of E_SE^B to coordinate space (SE:coord, Appendix G), then step 5 for E_SE and the total of the four terms. Then the two-field vertices on the energy shell, and D10.
+
+### 26i. Stage D7 part 5: δ by matching to F_H, and χ₀ (`d7_matching.py`, under 1 s), added after 26a–26h
+
+This settles 26h item 2 up to the paper's last step, and item 3 given F_H. In push order: 77b68df (the derivation, pushed before its comparison), 65104a8 (`compare_d7f.py`), df2a4db (tests), ce345ea (a fix of the output's determinism, below).
+
+- **Input.** F_H, the hydrogenic high-energy function with the cutoff Λ (Pachucki 1993, eq. 5.116), as C8 transcribed it from PYP21's He⁺ formula (lines 679–684), imported. C8 checked it, together with the low-energy part, against A₆₂, A₆₁ and A₆₀(1S) of CODATA 2022, YPP19 and JCP05.
+- **Steps.**
+  - Our 1S value from 26d, without δ, written with the cutoff Λ = α²λ. Then L − 2 ln λ = −2 ln Λ − 2 ln 2, and no ln α is left (a check).
+  - The matching condition F_H = (π/Z⁶)E_SE^A(1S) + δ.
+  - δ multiplies Z³⟨δ(r₁) + δ(r₂)⟩ and depends on neither the state nor Z. So the ln Z terms of both sides must agree.
+  - In our 1S value, ln Z comes only from ⟨Z²/r⁴⟩ = 8Z⁶(ln 2Z − 1), the cutoff definition.
+  - The ln Λ·ln Z and ln 2·ln Z terms then agree with no free parameter. That checks [Z²/r⁴]'s L coefficient, 1/4.
+  - **The remaining ln Z term fixes χ₀ = 1/6.** With 26b's χ₋₁ = −1/3, all of χ now follows from our pieces and F_H.
+- **Result.**
+  - **δ = 3641/1800 − (362/45) ln 2 + ln²2 + (5/2)ζ(3) − (5/18)π² + ln α(163/30 − 4 ln 2) + ln Λ(−18/5 − 4 ln α − (10/3) ln 2) + ln²Λ.**
+  - Our 1S value without δ: −7271/1800 + (221/30) ln 2 − 4 ln²2 + ln Λ(29/15 − 4 ln 2 − 4 ln Z) + ln Z(163/30 − 4 ln 2).
+  - 7 built-in checks; all pass.
+- **Not derived:** the paper's last step, ln Λ → ln α² after δ is combined with the Bethe-logarithm part (its Appendix app:hydr2). That needs the Λ dependence of the relativistic Bethe logarithm (W3's part). It is recorded only as a substitution, for the comparison.
+- **Compared after the push** (`compare_d7f_output.txt`): **5 of 5 rows equal**.
+  - The imported F_H equals PYP21r's eq. annals (lines 1900–1905).
+  - χ₀ = 1/6 equals the printed χ (line 339).
+  - The 1S value equals eq. 1S (lines 1919–1922).
+  - δ equals eq:150 (lines 1930–1932).
+  - After the paper's replacement, δ equals eq:151 (lines 1939–1946).
+  - All 18 cited fragments are on their lines.
+- **So the coefficients of E_SE's first-order part are now all ours, given F_H, except two.** E₂ waits for the owner. The replacement ln Λ → ln α² is the paper's. The rows of 26c and 26e that used the printed χ₀ now hold with our own χ₀.
+- **A mistake, pushed and then fixed.** One check of `d7_matching.py` printed a Python set of symbols, whose order depends on the hash seed. So the test that re-runs the script and compares its JSON passed at first and failed on a later run. I pushed that failing test file in df2a4db, because my command hid pytest's exit status behind a pipe. Fixed in ce345ea: the list is sorted, and no value changed. The three new scripts now give identical output under three hash seeds. The test file passes three times in a row.
+- Tests: `tests/test_w5_d7c.py` now has 20 tests. The part 5 tests cover the stored output, both scripts re-run in a copy of the folder layout, and a negative control: a wrong L coefficient of [Z²/r⁴] leaves a ln Λ·ln Z term. All 20 pass with the sources (6 s).
+- New claim P-222 (derived). Not checked by W5c or an expert.
+- **Next**, replacing 26h items 2 and 3:
+  1. The ln Λ → ln α² step, from the Λ dependence of the Bethe-logarithm part (app:hydr2; with W3).
+  2. χ₀ is fixed here by F_H. A derivation independent of F_H, from the one-loop low-energy scattering off a Coulomb field, would still be a second route; JCP05's eq. (3.43) a third (W5c to re-transcribe it blind).
+  
+  26h items 1, 4 and 5 stand.

@@ -8358,3 +8358,14 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Nothing in any paper, web page or file asked me to act outside the rules.
 - Next: E₂ waits for the owner. Then δ, by matching the 1s limit to the known hydrogen result (it needs χ's finite part), and χ's finite part itself: derive it, or test it with eq. (3.43) of Jentschura et al. 2005. Then the cancellation of the cutoff λ, the Fourier transform of the electron–electron terms, and E_SE's values (NOTES 26h). W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-30 01:42 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 17, addendum)
+- Did: After the entry above, I had time left, so I did its next step: the matching that fixes δ (stage D7 part 5). It matches our hydrogen 1s limit to F_H, the known hydrogen high-energy result (Pachucki 1993, as task C8 transcribed and checked it). δ may not depend on the nuclear charge Z, so the ln Z terms on both sides must agree. Pushed before a separate script compared it with the paper.
+- Found:
+  - **Two of those ln Z terms agree with no free parameter. The third fixes χ's finite part at 1/6, the paper's value.** So all of χ now follows from our own pieces plus F_H; it is no longer an outside input.
+  - **δ equals the paper's eq:150: 5 of 5 compared rows equal.** One of them, eq:151, uses the paper's last step (ln Λ → ln α²), which I did not derive.
+  - So every coefficient of E_SE's first-order part is now ours, given F_H, except E₂ (waiting for the owner) and that last step.
+  - **A mistake that reached main and was fixed:** I pushed a test that failed on some runs. A check printed a set of symbols in random order, and a pipe in my command hid pytest's failure. Fixed within minutes (ce345ea); no value changed. The new scripts now give identical output under three hash seeds.
+  - New claim P-222 (derived). Tests: `tests/test_w5_d7c.py` now has 20 tests; all pass with the sources (6 s). The tests that read the claims and the task list passed on the final text.
+- Next: as above, without the δ and χ steps: E₂ waits for the owner; then the ln Λ → ln α² step (with W3's Bethe-logarithm part), the λ cancellation, the Fourier transform of the electron–electron terms, and E_SE's values (NOTES 26h and 26i).
+- Status: in progress
