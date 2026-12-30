@@ -9387,3 +9387,36 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without that decision, optional sharpening only (NOTES 55h): a trial of the derivative-free piece for S_HR(2³P), then a rule on unseen bases. None changes a verdict unless a difference falls close to U. The owner may prefer to pause W5 until the decision.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-30 22:54 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 47)
+- Did:
+  - CI's last completed run on main was cancelled (at 5a6020e), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Of the optional items run 46 left, I took the first: a new "piece" for the second-order sum S_HR of 2³P, the largest single source (70 %) of the 2³P total's uncertainty.
+  - Background: the sum converges slowly with the basis because its sources blow up near a nucleus. Earlier forms remove most of that with a helper function, but on one side of the sum only, and that helper's exact form needs third derivatives of the state, which the code does not compute.
+  - Run 46 proposed a helper that needs no such derivative and also works on the other side of the sum. I built it as a trial tool (exploratory, not a rule) and ran it on small bases (Ω = 3 to 6), with four variants side by side.
+- Found:
+  - **All built-in checks pass.** The tool reproduces run 46's committed rows to 4 × 10⁻¹³. A basis-only version of the same sum gives the plain sum to rounding. Its new integrals agree between two routes about 1,000 times more closely than run 46's did, in the same quadrature.
+  - **The new helper behaves like run 46's.** It swings with the basis almost exactly as run 46's weak form does (steps −0.0122, +0.0100, −0.0031 against −0.0117, +0.0107, −0.0027).
+  - **The swings are not from the helper at all.** A variant with no p-wave helper swings the same way. So the swings sit in what all these forms share. My judgment (not shown): they follow the basis state's own error, which no helper can remove.
+  - **Using the helper on the other side too changes little:** −3 × 10⁻⁴ to −5 × 10⁻⁴, steady on these bases. The earlier value may carry a part of that size, a third of its uncertainty; only larger bases can tell.
+  - **No value changes.** At Ω = 6 the new form gives 190.798 047, within the uncertainty of our value (190.797 772, u 0.0015). The per-term table is unchanged.
+  - While testing I found that the quadrature's positions lose precision within about 10⁻¹⁴ of a nucleus. This tool does not rely on them there, and those points carry about 5 × 10⁻²⁰ of the quadrature's weight (a new test checks both).
+  - New claim P-261 (derived, exploratory). Not blind: I knew our earlier values and rows, run 46's rows and the printed value. Not checked by the blind checker W5c or an expert.
+  - **Mistakes:**
+    - One check in my first draft held by symmetry and tested nothing. Replaced before any committed row.
+    - My first draft of one test recomputed a distance from the positions and failed; the fault was the test's, not the code's. Fixed before its commit. One of its bounds was also too tight.
+    - My first draft of this record misstated one check's range (as 6 × 10⁻¹⁵ or better; it is 2 × 10⁻¹⁵ to 8 × 10⁻¹⁴). Corrected before the commit.
+  - **Tests:**
+    - The fast set, in three parallel parts on the run's starting commit (1a94450, 22:16 to 22:33 UTC, in a separate copy of the repository): 2,819 passed, 34 skipped, none failed. The 7 extra over run 46's count are run 46's new file's fast tests, which came after its fast set.
+    - Again on the run's code (807a7a7: the tool, its rows, the summary and the tests), 22:41 to 22:53 UTC, in a fresh copy: 2,828 passed, 34 skipped, none failed. The 9 extra are the new file's fast tests. The one later code commit (af83170) adds one fast test, which passed in the file's full run below.
+    - The new file `tests/test_w5_pfree_trial.py` in full, on the final code: 11 passed (122 s while sharing the machine with the fast set; the slow rerun of a committed row took 94 s). Its fast part alone: 10 passed in 15 s.
+    - The tests that read the claims, the task list and the journal passed on the final text.
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 46, $437.65. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 46: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Without that decision, only optional sharpening of S_HR(2³P) is left (NOTES 56h): larger bases on the DGX Spark, or a rule in this run's form on larger bases split into parts. None changes a verdict unless a difference falls close to U. The owner may prefer to pause W5 until the decision.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

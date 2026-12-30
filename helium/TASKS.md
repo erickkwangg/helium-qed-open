@@ -1284,7 +1284,7 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - Spend: W3's 30 runs are logged at $571.68 and W3b's first five runs at $105.07; this run is logged by the workflow. Together they count under W3's cap of $2,000.
 
 ### W5 — Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation
-- Status: in progress (run 46, 2026-12-30, GitHub Actions run 52845428541, lead, claude-opus-5-5)
+- Status: in progress (run 47, 2026-12-30, GitHub Actions run 52850658612, lead, claude-opus-5-5)
 - Prerequisites: G2, W3
 - Notes: added by the owner on 2026-12-18. Preregistered, confirmatory for our own derivation's total (PREREGISTRATION.md section 0: H5 re-assembled these terms from the published formulas with our own expectation values; that comparison is exploratory and is not repeated here). Runs on Claude Opus 5.5 at max effort (the default). Blind checker: W5c. May span many runs; sub-tasks W5a, W5b, … if useful.
 - Sources (record the versions): PYP21 = arXiv:2103.01037v2: E_SE (lines 294–384; second order 331–383, spin traces 369–382), E_VP (386–404), E_rad2 (eq:QED2, 406–415), E_rad3 (eq:QED3, 417–429), He⁺ (679–682), Tables 2–5. PYP21r = arXiv:2012.00503v2: the derivation of E_SE and E_VP, and He⁺'s E_VP (lines 2215, 2224; the missing 1/π of C0's M2). Open questions from the setup checks: M3 (Table 5 needs the spin-dependent second-order rows of E_SE counted twice; PYP21r's `total2`, line 1955, lacks that factor 2), A2's row VP3 (a possible double count in E_VP's electron–electron coefficient, 52/63 against 26/63), and M4 (some Table 5 entries look truncated, not rounded).
@@ -1908,6 +1908,25 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - **Next** (NOTES 55h): the owner's decision on E₂. Without it, optionally a p-wave piece that takes no derivative of the state: U_p″ = μ[(x₁_m/r₁)φ − (x₂_m/r₂)φ̃]. It is formed from φ's derivatives up to second order at the points, and it also lets the H_R′ side be transformed, which no form so far does. A trial first, then a rule on unseen rows. Or a rule in this weak form at Ω = 8 and 10.
   - Tests: `tests/test_w5_pweak_trial.py`, 8 tests (7 fast, about 7 s; one slow, a rerun of the Ω = 3 row, about 1 minute): ∇U_p against central differences, with a control; the leading 1/r² terms near a nucleus in SymPy; the copy is bit for bit `vectors_pwave`'s; the weak parts agree at the points; check D against the exact matrices; the committed rows' checks, check E and the value arithmetic; the summary against the rows. The fast set: see the journal entry.
   - Spend before this run: W5's runs 1 to 45, $429.77 (`runs/log.jsonl`); W5's cap is $3,000.
+- Progress (2026-12-30, run 47, cloud): a trial (exploratory, not a rule) of S_HR(2³P) with a p-wave piece U″ that takes no derivative of the state, on both sides of the sum (55h item 2). Record: NOTES section 56; claim P-261 (derived, exploratory). Estimates. Not blind: SP1's and SP3's values and rows, run 46's trial rows and the printed value were known. No value changes. E₂ was not touched; the owner's decision (NOTES 21g) is still pending.
+  - **Method** (`pfree_trial.py`):
+    - ψ^m = x₁_m F − x₂_m G as `hessian.cartesian_derivatives` writes it; U″^m = μ[r̂₁_m F − r̂₂_m G], μ = −Z/4. It cancels H_Rψ's p-wave 1/rₐ² term; the bra side takes it with κ = 8, since H_R′ψ's p-wave coefficient is 8 times H_Rψ's (both in SymPy, in the tests).
+    - (H − E)U″ needs only F's and G's Hessians, so it is formed exactly at the points. With run 46's weak g_Q, g = (H − E)u holds for the basis state on both sides: no residual term.
+    - Variants from one pass: "Q only", "ket", "bra", "both". The pass copies `pweak_trial.vectors_weak`'s lines, so each row also gives run 46's weak form, SP3's and SP1's forms.
+    - Checks, none using a printed number: C3 (g_P's projections three ways), C4 (Hermiticity by the quadrature), D2 (a basis combination on both sides with the exact matrices must give the plain sum), E2 (run 46's committed rows reproduced), and a test of the U″ code path with a basis combination in its place.
+  - **Trial rows** (order 8; `pfree_trial_rows/`): "both" **190.803 389, 190.791 166, 190.801 145, 190.798 047** at Ω = 3, 4, 5, 6 (N = 40 to 168); "ket" 190.803 672, 190.791 614, 190.801 581, 190.798 532; "Q only" 190.827 032, 190.810 010, 190.817 047, 190.811 774; run 46's weak form in the same rows 190.800 447, 190.788 757, 190.799 407, 190.796 675.
+    - E2 to 4.3 × 10⁻¹³; D2 to 2 × 10⁻¹⁵ to 8 × 10⁻¹⁴ of its scale; C3 1.3 × 10⁻⁷ to 8.3 × 10⁻⁷ (run 46's C1: 1.1 × 10⁻⁴ to 9.4 × 10⁻⁴); C4 5 × 10⁻⁸ or better.
+    - An order check at Ω = 2: C3 falls about 300-fold per two orders; every form moves by +8.6 × 10⁻⁵ from order 8 to 10.
+  - **Reading, not a result:**
+    - U″ swings like the weak form (steps −0.0122, +0.0100, −0.0031 against −0.0117, +0.0107, −0.0027).
+    - The weak g_Q alone ("Q only", no p-wave piece) swings the same way; SP1's commutator form does not. So the swings sit in what the weak forms share, not in the p-wave piece. A judgment: they follow the basis state's own error, which no choice of u removes.
+    - Transforming the bra side moves the value by −2.8 × 10⁻⁴ to −4.8 × 10⁻⁴ ("both" − "ket"), with no trend on these bases, and changes no step by more than 1.6 × 10⁻⁴. SP3's form may carry a bra-side part of that size, a third of its u; only larger bases can tell.
+    - Nothing argues against SP3's value (Ω = 6: 190.798 047, within SP3's u of 190.797 772).
+  - **Limits:** small bases only; D2 is coarse in absolute terms at Ω = 5 and 6 (the random y's scale); the frame's positions lose precision within about 10⁻¹⁴ of a nucleus (56e; this code never relies on them there; those points carry about 5 × 10⁻²⁰ of the rule's weight).
+  - **Mistakes** (NOTES 56f): none reached a committed value. A convoluted first line for κ; a first C4 part that held by symmetry and tested nothing (replaced before any committed row); a first draft of the code-path test that recomputed r₁₂ from the positions; one order-4 test bound too tight; the summary first ignored the order-check rows.
+  - **Next** (NOTES 56h): the owner's decision on E₂. Without it, optionally: larger bases (Ω = 12, 14) on the DGX Spark as a `needs-spark` sub-task, or a rule in the "both" form at Ω = 8 and 10 split over the quadrature points, or the Q_D and D-family rows. None changes a verdict unless a difference falls close to U; the owner may prefer to pause W5.
+  - Tests: `tests/test_w5_pfree_trial.py`, 11 tests (10 fast, about 15 s; one slow, a rerun of the Ω = 3 row, about 1 minute). The fast set: see the journal entry.
+  - Spend before this run: W5's runs 1 to 46, $437.65 (`runs/log.jsonl`); W5's cap is $3,000.
 
 ### W5c — Blind check of W5 `checker`
 - Status: todo

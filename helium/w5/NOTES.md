@@ -3947,3 +3947,111 @@ Tests: `tests/test_w5_pweak_trial.py`, 8 tests (7 fast, about 7 s; one slow, a r
      - First a trial on small bases like this one, then a rule with unseen rows (Ω = 8, 10 and an order-10 row), each row split over the quadrature points if needed.
    - Or a rule in this run's weak form at Ω = 8 and 10 (rows nobody has run), with a residual term sized from the two forms' difference at the same basis. 55d suggests it would cut SP3's residual part about threefold, not remove it.
    - PS2's ³Fᵒ (Q_D) row and the D families, as in 54h.
+
+## 56. Run 47 (2026-12-30, GitHub Actions run 52850658612; Claude Opus 5.5, max effort)
+
+### 56a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 4a459ba | `pfree_trial.py`, a trial (exploratory, not a rule) of S_HR(2³P) with a p-wave piece U″ that takes no derivative of the state, on both sides of the sum (55h item 2); its rows at Ω = 3 to 6 (`pfree_trial_rows/`), an order check at Ω = 2 (`pfree_trial_rows/order_check/`), the side-by-side summary; `tests/test_w5_pfree_trial.py` |
+| e6555ab | One more test: the bra side's code path, with U″ replaced by a basis combination |
+| 807a7a7 | The summary also lists the order-check rows, the differences between forms in each row and the order steps at Ω = 2 (it reads only the committed rows) |
+| af83170 | One more fast test: the frame's loss of precision next to a nucleus, and its weight (56e) |
+| (next) | This record, claim P-261, the task entry, the journal entry |
+
+Estimates (double-precision quadrature, convergence with the basis). Exploratory: a trial is not a rule, and its rows may not enter any rule (as 13e and 55). E₂ was not touched; the owner's decision (21g) is still pending.
+
+**Why this step.** 55h item 1 waits for the owner. Of item 2, the derivative-free piece came first: it is the only route proposed so far that also transforms the H_R′ side, and a trial on small bases fits one run. A rule in run 46's weak form at Ω = 8 and 10 would need rows of about 1.3 times SP3's 1,769 s at Ω = 10, above the sandbox's limit per computation unless split.
+
+Not blind: I knew SP1's and SP3's values and rows, run 46's trial rows and the printed value.
+
+### 56b. The method (`pfree_trial.py`)
+
+- **The piece.** `hessian.cartesian_derivatives` writes the state as ψ^m = x₁_m F − x₂_m G, with F = φ(r₁, r₂, r₁₂) and G = φ(r₂, r₁, r₁₂). Take U″^m = μ[r̂₁_m F − r̂₂_m G], μ = −Z/4 (each term's own Cartesian factor over its own rₐ).
+  - Near r₁ = 0, −½∇₁²(r̂_m F) = r̂_m F/r₁² + O(1/r₁), because ∇²r̂_m = −2r̂_m/r². With this μ it cancels H_Rψ's p-wave term −(Z/4)(1/r₁²)∂_{r₁}ψ.
+  - H_R′ψ = −2Z Σₐ(1/rₐ²)∂_{rₐ}ψ has 8 times that coefficient, so the bra side takes the same piece with κ = 8.
+  - A SymPy test checks both cancellations on the full 3D Laplacian, for any cusp of F, and that they fix μ = −Z/4 and κ = 8.
+- **No derivative of the state.** U″'s value, gradient and Laplacians need only F's and G's value, gradient and Hessian. So g_P = (H − E)U″ is formed exactly at the points, for any F. With run 46's weak g_Q = [H, Q]ψ + QR, g = (H − E)u holds for the basis state's own u on both sides, and the identity has no residual term.
+- **The identity** (SH1's, with general pieces): S_HR = ⟨f′ − g′|G′|f − g⟩ − ⟨f′|Pu⟩ − ⟨Pu′|f⟩ + ⟨g′|Pu⟩, with u = Qψ + aU″ and u′ = cQψ + kU″ (c = −8). ⟨PU″|f⟩ needs ⟨U″|∇₁²∇₂²ψ⟩; it is taken by parts as (1/8)(⟨∇₁²U″|∇₂²ψ⟩ + ⟨∇₂²U″|∇₁²ψ⟩), the form the code uses for b.
+- **Four variants from one pass:** "Q only" (a = 0, k = 0: the weak g_Q alone), "ket" (a = 1, k = 0), "bra" (a = 0, k = 8), "both" (a = 1, k = 8).
+- **One pass.** The file copies `pweak_trial.vectors_weak`'s lines, with ψ assembled from F and G exactly as `cartesian_derivatives` does (a fast test checks both bit for bit). So each row also gives run 46's weak form, SP3's form and SP1's form.
+- **Built-in checks**, none using a printed number:
+  - C3: ⟨(H − E)Φₙ|U″⟩ by the Laplacians against ⟨Φₙ|(H − E)U″⟩ at the points, and against the kinetic form.
+  - C4: Hermiticity by the quadrature: ⟨g_P|Qψ⟩ against ⟨U″|g_Q⟩; ⟨g_P|U″⟩ against its kinetic form; ⟨∇₁²U″|ψ⟩ against −⟨∇₁U″·∇₁ψ⟩ (by parts across ∇₁²U″'s 1/r₁² term).
+  - D2: with U″ replaced by a random basis combination u_y on both sides (u = u_y, u′ = 8u_y) and the exact (H − ES)y, the assembled value must equal the plain sum. This tests the two-sided assembly, its projector and κ.
+  - E2: the copied lines must reproduce run 46's committed rows of the weak form, SP3's form and SP1's form.
+  - A fast test runs the U″ code path with U″ replaced by a basis combination, where the answers are known from other code: ⟨u_y|f⟩ = b·y (this tests the by-parts form of ⟨U″|f⟩ the bra side uses), ⟨f′|u_y⟩ = bp·y, and three more.
+
+### 56c. Trial rows (exploratory; order 8, chunk 1500; `pfree_trial_rows/summary_output.txt`)
+
+| Ω (N) | both | ket | bra | Q only | weak (run 46) | SP3's form | SP1's form |
+|---|---|---|---|---|---|---|---|
+| 3 (40) | 190.803 389 | 190.803 672 | 190.808 932 | 190.827 032 | 190.800 447 | 190.833 185 | 190.797 218 |
+| 4 (70) | 190.791 166 | 190.791 614 | 190.795 150 | 190.810 010 | 190.788 757 | 190.770 804 | 190.816 866 |
+| 5 (112) | 190.801 145 | 190.801 581 | 190.804 139 | 190.817 047 | 190.799 407 | 190.803 773 | 190.815 135 |
+| 6 (168) | 190.798 047 | 190.798 532 | 190.800 425 | 190.811 774 | 190.796 675 | 190.795 450 | 190.812 273 |
+
+- **Checks.**
+  - E2: run 46's three forms reproduced to 4.3 × 10⁻¹³ or better, in every row.
+  - D2: 1.7 × 10⁻¹¹ at Ω = 2 (scale 7 × 10²) and 1.1 × 10⁻⁹ at Ω = 3 (scale 4.9 × 10⁵); 2 × 10⁻¹⁵ to 8 × 10⁻¹⁴ of the scale in every row, which is rounding. At Ω = 5 and 6 the random y makes the scale 10¹⁰ to 10¹¹, so there D2 tests the assembly only to 2 × 10⁻⁵ and 1.4 × 10⁻³ absolute. The code is the same at every Ω.
+  - C3: 1.3 × 10⁻⁷ to 8.3 × 10⁻⁷ (the kinetic route 3 × 10⁻⁶ to 2 × 10⁻⁵). Run 46's C1 for U_p was 1.1 × 10⁻⁴ to 9.4 × 10⁻⁴, so U″'s projections are about 1,000 times more accurate in the same quadrature.
+  - C4: 5 × 10⁻⁸, 5 × 10⁻⁹ and 7 × 10⁻⁹ in every row at order 8.
+  - The noise term at 10⁻¹³ in the "both" form: 2.7 × 10⁻⁸ or less.
+  - Order check at Ω = 2: C3 falls 1.8 × 10⁻⁵ → 5.8 × 10⁻⁸ → 2.0 × 10⁻¹⁰ from order 6 to 8 to 10. Every form moves by +8.6 × 10⁻⁵ from order 8 to 10, so that step sits in the parts the forms share, as in 55c.
+- **Cost.** 198 s to 451 s per row (Ω = 3 to 6), four rows side by side with the fast test set on four cores.
+
+### 56d. What this shows (readings, not results)
+
+- **U″ behaves like run 46's weak form.** From Ω = 3 to 6, "both" steps −0.0122, +0.0100, −0.0031; the weak form −0.0117, +0.0107, −0.0027. Per unit change of SP3's ⟨ψ|g_p⟩ that is 3.9, 11.9 and 11.5, against the weak form's 3.7, 12.7 and 10.1. "both" lies above the weak form by 2.9 × 10⁻³ at Ω = 3, falling to 1.4 × 10⁻³ at Ω = 6.
+- **The swings do not come from the p-wave piece.**
+  - The weak g_Q alone ("Q only", with no p-wave piece) swings the same way: −0.0170, +0.0070, −0.0053.
+  - SP1's form, the same Q with the commutator g_Q, does not: +0.0196, −0.0017, −0.0029.
+  - So the swings of every weak form sit in what those forms share: the weak g_Q and the source itself. The difference "Q only" − SP1's form is +0.030, −0.0069, +0.0019, −0.0005 at Ω = 3 to 6.
+  - Inside the value, the scalar ⟨f′|P u_Q⟩ moves by −0.169, +0.043 and −0.015 from Ω = 3 to 6 (the rows' `scalars`), several times the value's swing. The smooth part cancels most of it.
+  - A judgment, not shown: every weak form has g = (H − E)u exactly for the basis state, so what they share follows the basis state's own error (its residual and its cusp, as in 55d). No choice of u can remove that.
+- **Transforming the bra side changes little.**
+  - "both" − "ket" is −2.8 × 10⁻⁴, −4.5 × 10⁻⁴, −4.4 × 10⁻⁴ and −4.8 × 10⁻⁴ at Ω = 3 to 6, with no trend these bases show. It changes no step by more than 1.6 × 10⁻⁴.
+  - The bra side's piece alone ("bra" − "Q only") lowers the value by 0.018 at Ω = 3, falling to 0.011 at Ω = 6. That is most of what the ket side's piece alone does (0.023 to 0.013). Removing the p-wave 1/rₐ² term from either side removes most of the sum's slow p-wave part; removing it from both adds only the few × 10⁻⁴ above.
+  - A reading: SP3's form (ket side only) may still carry a bra-side p-wave part of that size, a third of SP3's u (1.5 × 10⁻³). Only larger bases can tell whether the gap shrinks.
+- **No value changes.** At Ω = 6, "both" is 190.798 047, within SP3's u of SP3's value (190.797 772, u 0.0015). No rule uses these rows.
+- **Cost of a rule in this form.** At Ω = 6 a pass took 451 s against run 46's 316 s, with different loads. Scaled from SP3's 1,769 s, an Ω = 10 row would take about 50 minutes or more: it would have to be split over the quadrature points (the sums are additive) or run on the DGX Spark.
+
+### 56e. Limits
+
+- Trials on small bases only (N ≤ 168); every reading rests on three steps.
+- D2 at Ω = 5 and 6 is coarse in absolute terms, because of the random y's scale (56c).
+- The cause of the shared swing is a judgment; it is not shown.
+- While testing, I found that the frame's positions (`quadrature.frame`) lose precision where an electron is within about 10⁻¹⁴ of a nucleus (the log rule has such points): |v₁ − v₂| differs from r₁₂ by up to 1.3 × 10⁻³ relative there. This trial's code never recomputes r₁₂ from the positions. The directions r̂ₐ at those points come from the same frame in every existing row. Their weight is tiny: in the order-8 rule, the points where |v₁ − v₂| differs from r₁₂ by more than 10⁻¹⁰ relative carry 5 × 10⁻²⁰ of the total weight (a fast test in the new file checks both facts). I did not study the integrands' growth there.
+
+### 56f. Mistakes and corrections in run 47
+
+None reached a committed value.
+- My first line for κ was a needlessly convoluted expression (it gave 8). Rewritten before any row.
+- My first third part of C4 compared ⟨∇₁²U″|∇₂²ψ⟩ with ⟨∇₂²U″|∇₁²ψ⟩. That holds exactly at the points by the point set's 1 ↔ 2 symmetry (both functions are odd under it), so it tested nothing; a scratch row at Ω = 1 showed it as exactly 0. Replaced before any committed row by ⟨∇₁²U″|ψ⟩ = −⟨∇₁U″·∇₁ψ⟩.
+- My first draft of the code-path test recomputed r₁₂ from the frame's positions and failed at 4 × 10⁻⁵ (56e). The cause was the test, not the code; it now reuses the chunk's r₁₂ (e6555ab).
+- One bound in that test, at quadrature order 4, was tighter than that order allows (1.3 × 10⁻² against 10⁻²). Loosened to 5 × 10⁻².
+- The summary first ignored the order-check folder. Extended after the rows were committed (807a7a7); it reads only committed rows.
+
+### 56g. Status of the claims
+
+New claim P-261 (the trial and its readings), at `derived`, labelled exploratory. Not checked by W5c or an expert. It changes no value: S_HR(2³P) is SP3's, and the per-term table is unchanged.
+
+Tests: `tests/test_w5_pfree_trial.py`, 11 tests (10 fast, about 15 s; one slow, a rerun of the Ω = 3 row, about 1 minute):
+- U″'s gradient and both Laplacians against central differences on synthetic F and G, with a control;
+- the p-wave cancellations that fix μ and κ, in SymPy;
+- ψ from F and G is `cartesian_derivatives`' bit for bit, and the copied lines are `vectors_weak`'s bit for bit (Ω = 1, order 4);
+- the U″ parts agree (by parts at the points; the three projections of g_P; ∇₁² by parts);
+- the U″ code path with a basis combination in place of U″ (56b);
+- `scalars_free` reduces to the weak g_Q's form and has each U″ term's sign;
+- the committed rows pass their checks (D2, E2, C3, C4, the norm, the noise term), and each value is its smooth part plus its scalars;
+- the committed summary matches the rows;
+- the frame's loss of precision next to a nucleus is real and carries negligible weight (56e).
+
+### 56h. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. Optional, for S_HR(2³P). No form tried so far removes the swings on bases up to Ω = 6, and they are shared with the weak g_Q alone (56d). None of the following changes a verdict unless a difference falls close to U; the owner may prefer to pause W5 until the decision.
+   - **Larger bases**: Ω = 12 and 14 (N = 910 and 1,360) in SP3's form or this one, on the DGX Spark (13f option B, 14f item 2), as a `needs-spark` sub-task W5a with the command written down.
+   - **A rule in the "both" form at Ω = 8 and 10** (rows nobody has run), each row split over the quadrature points. It would show whether the "both" − "ket" gap of about −4.6 × 10⁻⁴ persists where SP3's rows are. It has no residual term; its u would come from its own Ω and order steps.
+   - PS2's ³Fᵒ (Q_D) row and the D families, as in 54h.
