@@ -2045,3 +2045,74 @@ New claim P-236 (the per-term table), at `derived`. Not checked by W5c or an exp
    - Q₅₇ fits the cloud runner. 2³P has been solved up to Ω = 18 (H3, H5: N = 2660), but Q₅₇'s log route (`helium/checks/h5/q57_log.py`) stops at Ω = 12. Its rows at Ω = 10 and 12 fall by about a factor 0.27 per step. So rows at Ω = 14 and 16, with the order check at the largest Ω, under a new rule pushed first, would likely cut Q₅₇'s u severalfold. A new rule would then re-apply S6 and S7 with it.
    - S_HR (Ω = 12) and the spin rows (Ω = 12; their Ω = 10 row took 12 minutes) are heavier and may need a `needs-spark` sub-task.
 5. E₉ in d = 5 (29c2) stays undone. Its Clifford matrices are 8 × 8, so its kernels are 64 × 64 symbolic matrices; that is too heavy for the cloud runner.
+
+## 34. Run 25 (2026-12-30, GitHub Actions run 52698092476; Claude Opus 5.5, max effort)
+
+### 34a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| e3eae0e | Rule QP1 (`qp1_q57_p.py`): Q₅₇ of 2³P on bases up to Ω = 16, H5's route unchanged; pushed before any of its rows |
+| 524bd2c | Rule S8 (`s8_q57p.py`): rules S5 to S7 re-applied with Q₅₇ of 2³P from QP1; pushed before QP1's value existed (its rows directory was still empty) |
+| 0165c0f | QP1 applied once: the four rows (`qp1_rows/`) and `qp1_value.json`, `qp1_value_output.txt`; no comparison yet |
+| f1e386a | S8 applied once: `s8_values.json`, `s8_values_output.txt` |
+| 68ff597 | `compare_qp1.py` and its output: QP1 against H5's value and against PYP21 Table 4 |
+| f69c98d | `table_w5.py` takes 2³P's E_VP, E_SE and total from S8; `tests/test_w5_qp1.py`; `tests/test_w5_table.py` extended |
+| (next) | This record, the task entry, claim P-237, the journal entry |
+
+Why this step: 33f item 1 (E₂) still waits for the owner, and items 2 and 3 are several runs each or wait for the owner too. Item 4's first part, Q₅₇ of 2³P, fits the cloud runner, and Q₅₇ was the largest part of the u of 2³P's total, the preregistered row (4.1 × 10⁻³ of 1.06 × 10⁻² α⁷m).
+
+### 34b. Rule QP1: Q₅₇ of 2³P at Ω = 16 (`qp1_value_output.txt`)
+
+- **Route.** H5's `q57_log.run_one` (integration by parts, `ea_prime.log_rule`), imported unchanged, on 2³P states from H3's solver (`states.solve_state`, 512 bits). The script writes only into `helium/w5/`.
+- **Rule** (docstring, e3eae0e): production rows (Ω, order) = (12, 10), (14, 10), (16, 10), (16, 8); value = the row (16, 10); u = `assemble_h3.basis_uncertainty` of the three n = 10 rows + |order 10 − order 8| at Ω = 16. That is H5's rule moved up two basis steps. H5's rows and run 1's subtraction-route rows enter neither the value nor u.
+- **Rows** (Q₅₇, order 10): 24.525 819 932 (Ω = 12), 24.525 762 993 (14), 24.525 748 676 (16). Steps −5.69 × 10⁻⁵ and −1.43 × 10⁻⁵ (ratio 0.25; the step before, from H5's rows, was −2.65 × 10⁻⁴). Order 8 at Ω = 16: 24.525 705 900.
+- **Value: Q₅₇(2³P) = 24.525 748 68, u 5.7 × 10⁻⁵** (basis 1.4 × 10⁻⁵, quadrature order 4.3 × 10⁻⁵). An estimate. H5's was 24.525 819 93, u 3.1 × 10⁻⁴. The quadrature-order step now sets u; it was 4.3 × 10⁻⁵ at Ω = 12 too.
+- **Checks, all pass:** (1) each row's energy equals H5's stored energy at its Ω to 4 × 10⁻²⁵, with H5's N; (2) the Ω = 12 row reproduces H5's committed row, Q₅₇ to 7 × 10⁻¹² and L2 to 1 × 10⁻¹²; (3) quadrature norms within 7.8 × 10⁻⁹ of the exact norm; (4) f(0) is H3's exact Q₁; (5) the steps fall.
+- Printed and not used: Q₅₇ with Kato's cusp, 24.525 749 57 at (16, 10), 9 × 10⁻⁷ from the basis' own f′(0); Q₅₆, −21.886 140 99 at (16, 10) (no rule of W5 uses Q₅₆).
+- **Cost:** with four rows side by side, one thread each, the Ω = 16 solves took 1,402 s and 1,426 s, their quadratures 153 s (order 10) and 83 s (order 8); Ω = 14 took 689 + 165 s, Ω = 12 took 300 + 129 s. H3's solve at Ω = 16 took 374 s in its own run, whose thread settings are not recorded.
+
+### 34c. Compared after the push (`compare_qp1_output.txt`)
+
+- **QP1 against H5** (both ours): QP1 − H5 = −7.1 × 10⁻⁵, a quarter of H5's u. So H5's u covered the rest of its basis convergence.
+- **Exploratory: QP1 against PYP21 Table 4** (24.525 751). H5, a `waived` task, compared Q₅₇ with Table 4 before W5 started. ours − printed = −2.3 × 10⁻⁶, U = 5.8 × 10⁻⁵: **agree** (|d|/U = 0.04). H5's value also agreed, with a U five times larger.
+
+### 34d. Rule S8 (`s8_values_output.txt`)
+
+- **What it does:** rules S5, S6 and S7, imported unchanged, with one input changed, Q₅₇ of 2³P (value and u) from QP1. Guards, all pass: QP1's checks; S5 to S7's guards; only Q₅₇ changes; the code reproduces S5 to S7's stored values with H5's Q₅₇, for both states; every term is linear in Q₅₇ (SymPy) and each change is the derivative times ΔQ₅₇; B unchanged; the joint u is not above the sum of the terms' u.
+- **2³P, units α⁷m** (estimates; h₂ still a symbol, no value of it used):
+  - E_SE = A + B h₂ with A = −359.259 471 665 (u 7.3 × 10⁻³). Was −359.258 518 520 (u 1.06 × 10⁻²).
+  - E_VP = −34.383 840 804 (u 7.5 × 10⁻⁵). Was −34.383 834 755 (u 9.6 × 10⁻⁵).
+  - Total = A_T + B h₂ with **A_T = −462.526 653 150 (joint u 7.2 × 10⁻³)**. Was −462.525 693 957 (u 1.06 × 10⁻²). B = −0.013 798 148, unchanged.
+  - In kHz (1 α⁷m = 136.154 kHz, rule S5's constants): the total moves by −0.13 kHz, and its u falls from 1.44 to 0.98 kHz.
+- **Largest parts of the u of 2³P's total now:** S_HR 3.05 × 10⁻³, the spin rows 3.03 × 10⁻³, Q₅₇ 7.7 × 10⁻⁴, E4 3.0 × 10⁻⁴.
+- 2³S and He⁺ are unchanged: none of their inputs changes.
+- **Effect on the preregistered row.** Once h₂ is set, 2³P's total is compared with U = u + |h₂| u(B) + 0.002 (the four printed half-units; u(B) is 3 × 10⁻⁹): 9.2 × 10⁻³ now, against 1.26 × 10⁻² with S7. So the comparison gets stricter, not looser. S8 was pushed before QP1's value existed. The total has still not been compared with Table 5.
+
+### 34e. The per-term table takes S8's 2³P values (`table_w5_output.txt`)
+
+- 2³P's E_VP row and its two pending rows (E_SE, the total) now carry rule S8's values. S5 to S7's replaced rows are printed under them and kept in the JSON (`replaced_by_S8`). The earlier guards (compare_s5.py's and compare_s6.py's rows reproduced) still run, on the stored S5 to S7 values. New guards: S8's guards pass, the values S8 says it replaces are the stored ones, and S8 changes no row but 2³P's E_VP, E_SE and total.
+- **Counts unchanged:** 13 agree, 2 in between, 8 more than 3U apart (unconfirmed); 4 pending. E_VP(2³P): d = −2.841 × 10⁻³, U = 5.7 × 10⁻⁴ (S5: −2.835 × 10⁻³, U 6.0 × 10⁻⁴). It is still explained by VP3's shift; the script quotes that shift from compare_s5.json, at S5's inputs.
+- The owner's command (33c) is unchanged: `python helium/w5/table_w5.py --h2=VALUE --outdir DIR`. It now uses S8's 2³P values.
+
+### 34f. Mistakes and corrections in run 25
+
+None changed a value. None reached a pushed file except as noted.
+- `compare_qp1.py` first printed "1 α⁷m = 136.04 kHz", a number I typed from memory. The value is 136.154 kHz. The script now reads it from rule S5's constants (in s7_values.json). Fixed before its push.
+- Memory. I ran all four rows at once, so the two Ω = 16 solves ran side by side, plus two parts of the fast test set. The solves peaked near 8 GB each. RAM filled and the 3 GB swap reached 3.06 GB at 07:19 UTC. I stopped my two test parts (by process ID) to make room. Both rows finished, and checks (1) to (5) pass. Next time: one Ω = 16 solve at a time on this runner, or one solve shared by both orders.
+- `git pull --rebase` refused to run while uncommitted edits were in the tree. I used `--autostash`; nothing was lost.
+- Before pushing the rule, I ran the script once on a tiny basis (Ω = 4, order 4), written to /tmp. That was not a production row and was not kept. It only tested the machinery.
+- Before their pushes: one guard in `s8_q57p.py` had a needlessly tangled conditional (simplified), and one line of `tests/test_w5_qp1.py` had a garbled expression for γ (it now uses q57_log's GAMMA).
+
+Tests: `tests/test_w5_qp1.py`, 8 fast tests. They re-apply QP1 to the committed rows. They show that QP1 refuses a missing row, growing steps, a changed Ω = 12 row and a different state. They check that the rows are H5's formulas, re-run S8 and its dry run in a temporary folder, check that S8 changes only 2³P and only through Q₅₇, and check that compare_qp1.py reproduces its committed output. `tests/test_w5_table.py` gains a test of the S8 overlay, and its earlier test now checks the replaced row against compare_s5.json. Both files: 16 passed in 19 s.
+
+### 34g. Status of the claims
+
+New claim P-237 (QP1, S8 and the table's switch), at `derived`. Not checked by W5c or an expert. P-236 (the table of run 24) stays as written. Its counts still hold, and its files now carry S8's 2³P values (34e).
+
+### 34h. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. Sharper 2³P inputs, the rest of 33f item 4. The u of 2³P's total (7.2 × 10⁻³) is now S_HR (3.05 × 10⁻³) and the spin rows (3.03 × 10⁻³). Both need Ω = 12 rows under new rules, and probably a W5a `needs-spark` sub-task: one S_HR row at Ω = 12 is about 50 minutes on one thread here (NOTES 14f), and the spin rows' Ω = 10 rows took 712 s (PS1) and 383 s (PS2). Q₅₇ of 2³P is now a small part (7.7 × 10⁻⁴); an order-12 quadrature row would shrink it further, but that needs another Ω = 16 solve.
+3. Q₅₇ of 2³S: its u (4.2 × 10⁻⁵) is the quadrature-order step at Ω = 12. Larger bases would not help; an order-12 row might. It is worth 5.6 × 10⁻⁴ of the 2³S total's u (1.59 × 10⁻³).
+4. D10's second regularization and the off-shell vertex check (33f item 2); the A² vertex of E₂ once the owner has decided (33f item 3); E₉ in d = 5 (33f item 5).

@@ -8607,3 +8607,36 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Meanwhile: a sharper Q₅₇ for 2³P (it fits the cloud runner), D10's second regularization and the off-shell vertex check (NOTES 33f).
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-30 07:41 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 25)
+- Did:
+  - CI's last completed run on main passed (at e87185b), so I went straight to the task.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Took the first "meanwhile" item from run 24: a sharper value of one input, Q₅₇, for the 2³P state. Q₅₇ is a regularized average of 1/r⁴, the electron's distance from the nucleus to the fourth power. It was the largest single source of numerical uncertainty in 2³P's total of the four radiative terms, which is W5's preregistered result.
+  - Wrote a rule for Q₅₇ and pushed it before computing anything. It is the earlier task H5's method, unchanged, on larger bases (up to 1,938 functions).
+  - Wrote and pushed a second rule that redoes E_SE, E_VP and the total with the new Q₅₇. It went in before the new Q₅₇ existed.
+  - Switched W5's per-term table to the new 2³P values. The old ones stay on record beside them.
+- Found:
+  - **Q₅₇(2³P) = 24.525 749, uncertainty 0.000 057.** That is five times sharper than H5's (0.000 31). It agrees with H5's value.
+  - It also agrees with the paper's Table 4 (24.525 751). That comparison is exploratory: H5 had made it before.
+  - **2³P's total of the four terms is now −462.526 653 + B·h₂** (units α⁷m; h₂ is E₂'s coefficient, still a symbol). Its uncertainty fell from 0.0106 to 0.0072, or from 1.44 to 0.98 kHz. The value moved by −0.13 kHz.
+  - So once the owner's E₂ choice lets this row be compared, the test will be stricter.
+  - The table's counts did not change: 13 agree, 2 in between, 8 more than 3U apart (each with an earlier explanation), 4 waiting for E₂.
+  - What is left of 2³P's uncertainty is mostly two second-order sums, about 0.003 each. Sharpening them needs bigger bases, probably on the DGX Spark.
+  - New claim P-237 (derived). Not blind: I knew H5's rows and Table 4. Not checked by the blind checker W5c or an expert.
+  - **Mistakes**, none affecting a value:
+    - I typed a unit factor from memory (136.04 kHz per α⁷m; it is 136.154). Fixed before the push; the script now reads it from the rules' constants.
+    - I ran two large solves side by side. With two test processes, they filled the machine's memory and its swap space. I stopped my two test processes to make room. Both rows finished and pass every check.
+    - A `git pull` refused because of uncommitted edits; I used `--autostash`.
+  - **Tests:**
+    - The fast set, in three parallel parts (07:23 to 07:40 UTC, after QP1's rows existed; without the two files below): 2,666 passed, 34 skipped, none failed. As in runs 20 to 22, I did not download the arXiv sources, so the tests of cited source lines skipped.
+    - A first start of two of those parts was stopped by me at 07:16 to free memory (above); they were rerun in full.
+    - The new and changed files in full: `tests/test_w5_qp1.py` and `tests/test_w5_table.py`, 16 passed (19 s).
+    - The tests that read the claims and the task list passed on the final text.
+  - **Spend** before this run: W5's runs 1 to 24, $251.90. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 24: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Meanwhile: rules for 2³P's two second-order sums at a larger basis, likely as a `needs-spark` sub-task W5a; then D10's second regularization (NOTES 34h).
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress
