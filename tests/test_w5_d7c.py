@@ -2,7 +2,8 @@
 and d -> 3 (helium/w5/d7_sum.py), and its comparison with PYP21r's eq:setot:1 and eq:setot:2
 (helium/w5/compare_d7c.py); and stage D7 part 4: the one-electron limit and the normalized difference
 n^3 E(nS) - E(1S) (helium/w5/d7_hydrogen_diff.py), compared with PYP21r (compare_d7d.py) and with A61 from
-CODATA22 and YPP19 (compare_d7e.py)."""
+CODATA22 and YPP19 (compare_d7e.py); and stage D7 part 5: delta by matching to F_H, and chi0 from delta's
+independence of Z (helium/w5/d7_matching.py), compared with PYP21r (compare_d7f.py)."""
 
 import json
 import os
@@ -20,6 +21,7 @@ sys.path.insert(0, str(W5))
 
 import compare_d7c  # noqa: E402
 import compare_d7d  # noqa: E402
+import compare_d7f  # noqa: E402
 
 R = sp.Rational
 INPUTS = ["d3_second_order.json", "d3_x3.json", "d4_l3.json", "d5_middle_energy.json", "d5_m1_exact.json",
@@ -220,7 +222,56 @@ def test_part4_printed_difference_formula():
     assert sp.simplify(c) == 0 and sp.simplify(l_) == 0
 
 
+def _layout5(tmp_path):
+    """A copy of the folders d7_matching.py and compare_d7f.py expect (helium/w5 and helium/checks/c8)."""
+    work = tmp_path / "helium" / "w5"
+    work.mkdir(parents=True)
+    for name in ("d7_matching.py", "compare_d7f.py", "d7_hydrogen_diff.json"):
+        shutil.copy(W5 / name, work / name)
+    c8dir = tmp_path / "helium" / "checks" / "c8"
+    c8dir.mkdir(parents=True)
+    shutil.copy(ROOT / "helium" / "checks" / "c8" / "c8_hydrogenic.py", c8dir / "c8_hydrogenic.py")
+    return work
+
+
+def test_part5_stored_output():
+    ours = json.loads((W5 / "d7_matching.json").read_text())
+    assert ours["all_checks_pass"]
+    assert len(ours["checks"]) == 7
+    assert ours["chi0"] == "1/6"
+    res = json.loads((W5 / "compare_d7f.json").read_text())
+    assert res["n_equal"] == res["n_rows"] == 5
+    assert res["source_check_missing"] == []
+
+
+def test_part5_scripts_reproduce_stored_output(tmp_path):
+    work = _layout5(tmp_path)
+    out = subprocess.run([sys.executable, str(work / "d7_matching.py")], capture_output=True, text=True, cwd=tmp_path)
+    assert out.returncode == 0, out.stdout + out.stderr
+    assert json.loads((work / "d7_matching.json").read_text()) == json.loads((W5 / "d7_matching.json").read_text())
+    assert out.stdout == (W5 / "d7_matching_output.txt").read_text()
+    out = subprocess.run([sys.executable, str(work / "compare_d7f.py")], capture_output=True, text=True, cwd=tmp_path)
+    assert out.returncode == 0, out.stdout + out.stderr
+    assert json.loads((work / "compare_d7f.json").read_text())["rows"] == json.loads((W5 / "compare_d7f.json").read_text())["rows"]
+
+
+def test_part5_a_wrong_r4_L_coefficient_leaves_ln_Lambda_ln_Z(tmp_path):
+    """Negative control: with [Z^2/r^4]'s L coefficient 1/4 changed to 1/3 in the 1S value, the ln(Lambda) ln Z
+    terms of the matching no longer cancel, and the script stops."""
+    work = _layout5(tmp_path)
+    d = json.loads((work / "d7_hydrogen_diff.json").read_text())
+    e = sp.sympify(d["per_state_without_delta_over_Z6_times_pi"]["1s"])
+    # <Z^2/r^4>_1s / Z^6 = 8 (ln 2Z - 1): add (1/3 - 1/4) L and its ln(lambda) partner to its coefficient
+    e = e + sp.Rational(1, 12) * (sp.Symbol("L") - 2 * sp.Symbol("lnlambda")) * 8 * (sp.log(2 * sp.Symbol("Z", positive=True)) - 1)
+    d["per_state_without_delta_over_Z6_times_pi"]["1s"] = str(e)
+    (work / "d7_hydrogen_diff.json").write_text(json.dumps(d))
+    out = subprocess.run([sys.executable, str(work / "d7_matching.py")], capture_output=True, text=True, cwd=tmp_path)
+    assert out.returncode != 0
+    assert "[FAIL] the ln(Lambda) ln Z term cancels" in out.stdout
+
+
 @pytest.mark.skipif(not os.environ.get("W5_SOURCES"), reason="W5_SOURCES (the LaTeX sources) not set")
 def test_cited_source_lines():
     assert compare_d7c.check_sources(os.environ["W5_SOURCES"]) == []
     assert compare_d7d.check_sources(os.environ["W5_SOURCES"]) == []
+    assert compare_d7f.check_sources(os.environ["W5_SOURCES"]) == []
