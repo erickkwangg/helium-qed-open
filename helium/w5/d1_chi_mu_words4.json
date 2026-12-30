@@ -1,0 +1,198 @@
+{
+ "all_checks_pass": true,
+ "checks": {
+  "1_isotropic_averages_against_sphere_integration_d3": true,
+  "2_d3_cutoff_classes_equal_37b_per_word_soft_regions": true,
+  "3_tensor_code_on_two_p_class_gives_run41_dipole_unit": true,
+  "4_d_dim_classes_ratio_to_D4_cW_poles_LS_finite_quadrature": true,
+  "5_two_Coulomb_kernels_two_routes_and_D4_contents": true,
+  "6_negative_controls_fail": true
+ },
+ "inputs": [
+  "helium/w5/d1_chi_mu_gate.py (words, classify, radial)",
+  "helium/w5/d1_chi_mu_regions.py (N_EPS, radial_gamma, quad_radial, num_equal) and .json (mu0)",
+  "helium/w5/d10_r2_l3_soft.json (per_word)",
+  "helium/w5/d4_l3.json (coefficients c_W(d))",
+  "helium/w5/d10_r2_chi_blocks.json (word_content, c0)"
+ ],
+ "results": {
+  "F4_four_p_words_per_Mm": {
+   "E": "0",
+   "Q4": "-1/(6*epsilon)",
+   "s12": "1/(6*epsilon)"
+  },
+  "F4_s12_in_units_of_S": "1",
+  "R_run41_per_Mm": "-1/(6*epsilon)",
+  "W1_equals_W2": true,
+  "c0_H_L1+H_L2_in_Z2/r1^4_units_of_S": "-2",
+  "d3_cutoff_37b_per_word": {
+   "S1": "ln_K/5 - ln_mu/5 - 6/25 + log(2)/5",
+   "S2": "-ln_K/15 + ln_mu/15 - log(2)/15 + 23/225",
+   "W": "2*ln_K/15 - 2*ln_mu/15 - 31/225 + 2*log(2)/15"
+  },
+  "d3_cutoff_per_word": {
+   "S1": "ln_K/5 - ln_mu/5 - 6/25 + log(2)/5",
+   "S2": "-ln_K/15 + ln_mu/15 - log(2)/15 + 23/225",
+   "W1": "2*ln_K/15 - 2*ln_mu/15 - 31/225 + 2*log(2)/15",
+   "W2": "2*ln_K/15 - 2*ln_mu/15 - 31/225 + 2*log(2)/15"
+  },
+  "d_dim_classes_per_Mm": {
+   "S1": {
+    "LS": "-2/(30*epsilon - 75)",
+    "equals_cW(3)_units_of_S_exactly": true,
+    "laurent_through_eps0": "1/(10*epsilon)",
+    "pole_residue": "1/10",
+    "sum": "1/(10*epsilon)",
+    "transverse": "(2*epsilon - 3)/(12*epsilon**2 - 30*epsilon)",
+    "transverse_over_D4_cW(d)": "(1 - epsilon)/(6*epsilon)"
+   },
+   "S2": {
+    "LS": "-1/(30*epsilon - 75)",
+    "equals_cW(3)_units_of_S_exactly": true,
+    "laurent_through_eps0": "-1/(30*epsilon)",
+    "pole_residue": "-1/30",
+    "sum": "-1/(30*epsilon)",
+    "transverse": "1/(12*epsilon**2 - 30*epsilon)",
+    "transverse_over_D4_cW(d)": "(1 - epsilon)/(6*epsilon)"
+   },
+   "W": {
+    "LS": "-1/(10*epsilon - 25)",
+    "equals_cW(3)_units_of_S_exactly": true,
+    "laurent_through_eps0": "1/(15*epsilon)",
+    "pole_residue": "1/15",
+    "sum": "1/(15*epsilon)",
+    "transverse": "(epsilon - 1)/(6*epsilon**2 - 15*epsilon)",
+    "transverse_over_D4_cW(d)": "(1 - epsilon)/(6*epsilon)"
+   }
+  },
+  "dipole_unit_this_code": {
+   "LS": "-1/(6*epsilon - 9)",
+   "transverse": "(epsilon - 1)/(2*epsilon**2 - 3*epsilon)",
+   "words": {
+    "LS": [
+     "PXP"
+    ],
+    "T": [
+     "X"
+    ]
+   }
+  },
+  "kernels": {
+   "A_born_(gradV)^2": {
+    "basis_s12_Q4_E": {
+     "E": "0",
+     "Q4": "0",
+     "s12": "1"
+    }
+   },
+   "S1": {
+    "N_direct": "-u**2 + x**2 + y**2",
+    "N_identity": "-4*E**2 - u**2 + x**2 + y**2",
+    "basis_rest": "0",
+    "basis_s12_Q4_E": {
+     "E": "0",
+     "Q4": "-1",
+     "s12": "1"
+    },
+    "direct_minus_identity": "4*E**2",
+    "external_leg_-(1/2)(A1B1+A3B3)": "-4*E**2",
+    "local_q2_convention": "-2*E + Q1 + Q2 + u",
+    "local_symmetrized": "-2*E + 3*Q1/2 + 3*Q2/2 + z",
+    "nonlocal_N0_q2_convention": "-(8*E*Q1 + 8*E*Q2 - Q1**2 - Q2**2)/4"
+   },
+   "S2": {
+    "N_direct": "4*E*u - u**2",
+    "N_identity": "-4*E**2 + 4*E*u - u**2",
+    "basis_rest": "0",
+    "basis_s12_Q4_E": {
+     "E": "0",
+     "Q4": "0",
+     "s12": "2"
+    },
+    "direct_minus_identity": "4*E**2",
+    "external_leg_-(1/2)(A1B1+A3B3)": "-4*E**2",
+    "local_q2_convention": "-4*E + 2*u",
+    "local_symmetrized": "-4*E + Q1 + Q2 + 2*z",
+    "nonlocal_N0_q2_convention": "0"
+   },
+   "W": {
+    "N_direct": "2*E*x + 2*E*y - 2*u**2 + u*x + u*y",
+    "N_identity": "-8*E**2 + 2*E*x + 2*E*y - 2*u**2 + u*x + u*y",
+    "basis_rest": "0",
+    "basis_s12_Q4_E": {
+     "E": "0",
+     "Q4": "-1",
+     "s12": "2"
+    },
+    "direct_minus_identity": "8*E**2",
+    "external_leg_-(1/2)(A1B1+A3B3)": "-8*E**2",
+    "local_q2_convention": "-4*E + Q1 + Q2 + 2*u",
+    "local_symmetrized": "-4*E + 2*Q1 + 2*Q2 + 2*z",
+    "nonlocal_N0_q2_convention": "-2*E*(Q1 + Q2)"
+   }
+  },
+  "left_for_H_L_and_subtraction_mirror_per_Mm": {
+   "E": "0",
+   "Q4": "1/(6*epsilon)",
+   "s12": "-1/(3*epsilon)"
+  },
+  "left_s12_in_units_of_S": "-2",
+  "left_s12_over_dipole_unit": "-1",
+  "negative_controls": {
+   "LS_pairwise": {
+    "S1": "ln_K/5 - ln_mu/5 - 2/9 + log(2)/5",
+    "S2": "-ln_K/15 + ln_mu/15 - log(2)/15 + 1/9",
+    "W1": "2*ln_K/15 - 2*ln_mu/15 - 1/9 + 2*log(2)/15",
+    "matches_37b": false
+   },
+   "T_no_direction": {
+    "S1": "2*ln_K/9 - 2*ln_mu/9 - 182/675 + 2*log(2)/9",
+    "S2": "1/75",
+    "W1": "2*ln_K/9 - 2*ln_mu/9 - 173/675 + 2*log(2)/9",
+    "matches_37b": false
+   },
+   "direct_route_without_X0_term_S1": {
+    "E": "-8",
+    "Q4": "-1",
+    "s12": "-1"
+   },
+   "direct_route_without_X0_term_matches": false,
+   "x_convention_S1": {
+    "E": "8",
+    "Q4": "0",
+    "s12": "2"
+   },
+   "x_convention_S1_rest": "0",
+   "x_convention_S1_s12_equals_D4_content": false
+  },
+  "radial_quadrature_relative_differences_eps_0.2": {
+   "k^(d-1+0)/omega^3": 1.6793186174986175e-50,
+   "k^(d-1+0)/omega^5": 1.5618350392498116e-121,
+   "k^(d-1+2)/omega^5": 1.9376753278830202e-50,
+   "k^(d-1+2)/omega^7": 1.5017644608171265e-121
+  },
+  "reading_left_s12_equals_c0_HL_units_of_S_exactly": true,
+  "soft_decomposition_check": {
+   "A_plus_F4_plus_left": "(1 - epsilon)/(3*epsilon)",
+   "equal": true,
+   "soft_run41": "(1 - epsilon)/(3*epsilon)",
+   "word_A_run41": "(3 - 2*epsilon)/(6*epsilon)"
+  },
+  "sphere_check_failures": [],
+  "words_used": {
+   "LS": [
+    "PXPPP",
+    "PPXPP",
+    "PPPXP"
+   ],
+   "T": [
+    "XPP",
+    "PXP",
+    "PPX"
+   ]
+  }
+ },
+ "seconds": 3.9,
+ "stage": "W5 D1 part 2, step 3d part 2a (NOTES 50g item 2): the four-p words S1, S2, W1 + W2 in d = 3 - 2 eps with the massive photon, and their local lam^2 part in the two-Coulomb amplitude",
+ "units": "alpha/pi; m = 1; Feynman-gauge photon of mass mu; (4 pi)^eps Gamma(1 + eps) pulled out; Mm = mu^(-2 eps); per Mm; one unit of S = Mm/(6 eps); s12 = q1.q2, Q4 = q1^2 + q2^2 (4-vectors), E"
+}
