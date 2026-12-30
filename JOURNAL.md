@@ -9008,3 +9008,34 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without that decision, only method checks are left, and each takes several runs: χ at photon mass from its own amplitude (the first run would be a design step), and the off-shell vertex check. Neither changes a verdict. The owner may prefer to pause W5 until the decision.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-30 15:15 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 36)
+- Did:
+  - CI's last run on main was cancelled (at 3f98b06), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Started the last check left on run 35's list: deriving χ ourselves. χ is one coefficient of the self-energy's high-energy part: the strength of a term in the square of the electric field. We took it from a 2005 paper (JCP05). So far it was confirmed only through other results of the same group.
+  - First a plan, pushed before any code (NOTES 45b). χ is defined by one amplitude: an electron scatters twice off the nucleus while it emits and reabsorbs a photon. The plan computes that amplitude in both of our schemes: d dimensions, and a photon with a small mass. It lists the checks that use no published number.
+  - Then step 1 of the plan: the calculating engine, tested where we already know the answer. That answer is the electron's one-loop "form factors", which run 10 (stage D1) computed by another method. I pushed the script before its output.
+- Found:
+  - **The engine reproduces run 10's form factors exactly.** Five coefficients agree as exact functions of the dimension, though the algebra and the integrals are done differently. The overall normalization agrees with the Ward identity.
+  - All 6 built-in checks pass, the same under two hash seeds. Two deliberately wrong versions give wrong answers, as they must.
+  - So the engine is ready for χ itself, the next step. χ is not computed yet.
+  - One step of the plan is a reading: JCP05's "small momenta expansion" is what we call the hard region. The next step tests it: the infinite part of χ must come out as our own −1/3.
+  - No value changed. The per-term table's counts are unchanged: 13 agree, 2 in between, 8 more than 3U apart (each with an earlier explanation), 4 waiting for E₂.
+  - New claim P-250 (derived). Internal: no printed value used. Not blind: run 10's values were the target by design. Not checked by the blind checker W5c or an expert.
+  - **Mistakes**, none affecting a value, all fixed before the output was committed:
+    - The first full run hit its 15-minute timeout and wrote nothing. A trial copy outside the repository found the slow parts; the fixed script takes 34 s.
+    - The same trial run found two faulty checks: a numerical integral that lost digits, and a control that could not fail where it was applied.
+    - Before the plan was pushed, I fixed three line numbers it cited and a wrong run ID in its heading.
+  - **Tests:**
+    - The fast set, in three parallel parts on the run's starting commit (d8808df, 14:19 to 14:40 UTC, in a separate copy of the repository): 2,745 passed, 34 skipped, none failed. I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+    - Again on the run's final code (1614305, 14:54 to 15:14 UTC, in a fresh copy): 2,748 passed, 34 skipped, none failed. The 3 extra are the new file's fast tests.
+    - The new file `tests/test_w5_d1_chi_engine.py` in full: 4 passed (36 s).
+    - The tests that read the claims, the task list and the journal passed on the final text.
+  - **Spend** before this run: W5's runs 1 to 35, $346.07. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 35: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Without that decision: step 2, χ in d dimensions from the amplitude (NOTES 45g), likely one run or more; then χ with the photon mass. These are method checks, and none changes a verdict. The owner may prefer to pause W5 until the decision.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress
