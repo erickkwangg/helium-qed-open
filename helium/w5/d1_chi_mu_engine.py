@@ -533,7 +533,7 @@ def main():
     lines.append(f"  vertex: negative powers of mu left: {negF}")
     lines.append(f"  self-energy: dm = {dm} (step 2, d dimensions: {dm_d_laurent}); dZ = {dZ} (d10_r2: {dZ2_r2})")
     for k, v in sig_rec.items():
-        lines.append(f"    {k}: mu^0 {v['mu^0_through_eps0']}; negative powers {v['negative_powers_of_mu_at_eps_0']}")
+        lines.append(f"    {k}: mu^0 {v['mu^0_through_eps^0']}; negative powers {v['negative_powers_of_mu_at_eps_0']}")
     lines.append("  J_mu(a, b) at D = 3.7, mu = 1/500: " + ", ".join(
         f"({r['a']},{r['b']}) {r['relative_difference']}" for r in rows1))
     lines.append(f"  J_mu pole structure: {len(used)} tables checked, failures {rows2}")
