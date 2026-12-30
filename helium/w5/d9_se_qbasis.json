@@ -1,0 +1,384 @@
+{
+ "stage": "W5 D9 part 4: E_SE's first-order part in PYP21's Q basis (triplet states)",
+ "units": "alpha^7 m, atomic units; E_SE = (1/pi){sum_k c_k Q_k + c[E0 E4] E0 E4 + c[E4 Q7] E4 Q7} + (1/pi) c_SHR S_HR + 2<H''(5) G' H''(4)> (the last term not in this file). LP = ln(alpha^-2/2); lnlambda = ln(lambda), Lambda = alpha^2 lambda; h2: H_2 = pi alpha^3 h2 q (E_2, a symbol, value not used); Q7 and E0, E4 as numbers where they multiply another operator.",
+ "Q_definitions": {
+  "Q1": "4 pi delta^3(r1)",
+  "Q3": "4 pi delta^3(r1)/r2",
+  "Q4": "4 pi delta^3(r1) p2^2",
+  "Q6T": "4 pi p delta^3(r) p",
+  "Q7": "1/r",
+  "Q10": "1/r^4",
+  "Q11": "1/r1^2",
+  "Q12": "1/(r1 r2)",
+  "Q13": "1/(r1 r)",
+  "Q14": "1/(r1 r2 r)",
+  "Q15": "1/(r1^2 r2)",
+  "Q16": "1/(r1^2 r)",
+  "Q17": "1/(r1 r^2)",
+  "Q18": "(r1.r)/(r1^3 r^3)",
+  "Q21": "p2^2/r1^2",
+  "Q22": "p1 (1/r1^2) p1",
+  "Q24": "p1^i (r^i r^j + delta^ij r^2)/(r1 r^3) p2^j",
+  "Q25": "P^i (3 r^i r^j - delta^ij r^2)/r^5 P^j",
+  "Q28": "p1^2 (1/r1) p2^2",
+  "Q51": "4 pi p1 delta^3(r1) p1",
+  "Q53": "1/r1",
+  "Q54": "1/r^4 (ln r + gamma)",
+  "Q57": "1/r1^4",
+  "Q64": "p^i (delta^ij r^2 - 3 r^i r^j)/r^5 p^j"
+ },
+ "Table4_lines_hea7lamb_v2": {
+  "Q1": 754,
+  "Q3": 756,
+  "Q4": 757,
+  "Q6T": 759,
+  "Q7": 760,
+  "Q10": 763,
+  "Q11": 764,
+  "Q12": 765,
+  "Q13": 766,
+  "Q14": 767,
+  "Q15": 768,
+  "Q16": 769,
+  "Q17": 770,
+  "Q18": 771,
+  "Q21": 774,
+  "Q22": 775,
+  "Q24": 777,
+  "Q25": 778,
+  "Q28": 783,
+  "Q51": 818,
+  "Q53": 820,
+  "Q54": 821,
+  "Q57": 824,
+  "Q64": 832
+ },
+ "chi0": "1/6",
+ "sigma1ij_sigma2ij_triplet": 2,
+ "coefficients_own_form": {
+  "E0 E4": "-8*LP/3 + 8*lnlambda/3 - 20/9",
+  "Q1": "-E0*LP*Z/15 + E0*Z*lnlambda/15 + 491*E0*Z/1800 - LP**2*Z**3/2 + LP*Q7*Z/3 + 53*LP*Z**3/120 + 5*LP*Z**3*log(2)/3 - Q7*Z*lnlambda/3 + 5*Q7*Z/18 + Z**3*lnlambda**2/2 - 9*Z**3*lnlambda/5 - 5*Z**3*lnlambda*log(2)/3 - 1289*Z**3*log(2)/360 - 5*pi**2*Z**3/36 + 3641*Z**3/3600 + 8*Z**3*log(2)**2/3 + 5*Z**3*zeta(3)/4",
+  "Q3": "-11*LP*Z**2/15 + LP*Z/15 + 11*Z**2*lnlambda/15 - 509*Z**2/1800 - Z*lnlambda/15 - 491*Z/1800",
+  "Q4": "11*LP*Z/30 - 11*Z*lnlambda/30 + 509*Z/3600",
+  "Q6T": "-49*LP/45 + 49*lnlambda/45 - 527/675",
+  "E4 Q7": "4*LP/3 - 4*lnlambda/3 + 10/9",
+  "Q10": "2*LP - h2 - 8*lnlambda/3 - 2*log(2)/3 + 767/180",
+  "Q11": "4*E0*LP*Z**2/3 - 4*E0*Z**2*lnlambda/3 + 10*E0*Z**2/9",
+  "Q12": "8*E0*LP*Z**2/3 - 8*E0*Z**2*lnlambda/3 + 20*E0*Z**2/9",
+  "Q13": "-8*E0*LP*Z/3 + 8*E0*Z*lnlambda/3 - 20*E0*Z/9",
+  "Q14": "-8*LP*Z**2/3 + 8*Z**2*lnlambda/3 - 20*Z**2/9",
+  "Q15": "8*LP*Z**3/3 - 8*Z**3*lnlambda/3 + 20*Z**3/9",
+  "Q16": "-4*LP*Z**2/3 + 4*Z**2*lnlambda/3 - 10*Z**2/9",
+  "Q17": "4*LP*Z/3 - 4*Z*lnlambda/3 + 10*Z/9",
+  "Q18": "-8*LP*Z/3 + 8*Z*lnlambda/3 - 1283*Z/360",
+  "Q21": "2*LP*Z**2/3 - 2*Z**2*lnlambda/3 + 5*Z**2/9",
+  "Q22": "2*LP*Z**2/3 - 2*Z**2*lnlambda/3 + 5*Z**2/9",
+  "Q24": "4*LP*Z/3 - 4*Z*lnlambda/3 + 10*Z/9",
+  "Q25": "1/60",
+  "Q28": "-2*LP*Z/3 + 2*Z*lnlambda/3 - 5*Z/9",
+  "Q51": "11*LP*Z/30 - 11*Z*lnlambda/30 + 779*Z/3600",
+  "Q53": "4*E0**2*LP*Z/3 - 4*E0**2*Z*lnlambda/3 + 10*E0**2*Z/9",
+  "Q54": "-4/3",
+  "Q57": "LP*Z**2 - Z**2*lnlambda + 163*Z**2/120",
+  "Q64": "1/15"
+ },
+ "coefficients_own_form_lambda_to_1": {
+  "E0 E4": "-8*LP/3 - 20/9",
+  "Q1": "-E0*LP*Z/15 + 491*E0*Z/1800 - LP**2*Z**3/2 + LP*Q7*Z/3 + 53*LP*Z**3/120 + 5*LP*Z**3*log(2)/3 + 5*Q7*Z/18 - 1289*Z**3*log(2)/360 - 5*pi**2*Z**3/36 + 3641*Z**3/3600 + 8*Z**3*log(2)**2/3 + 5*Z**3*zeta(3)/4",
+  "Q3": "-11*LP*Z**2/15 + LP*Z/15 - 509*Z**2/1800 - 491*Z/1800",
+  "Q4": "11*LP*Z/30 + 509*Z/3600",
+  "Q6T": "-49*LP/45 - 527/675",
+  "E4 Q7": "4*LP/3 + 10/9",
+  "Q10": "2*LP - h2 - 2*log(2)/3 + 767/180",
+  "Q11": "4*E0*LP*Z**2/3 + 10*E0*Z**2/9",
+  "Q12": "8*E0*LP*Z**2/3 + 20*E0*Z**2/9",
+  "Q13": "-8*E0*LP*Z/3 - 20*E0*Z/9",
+  "Q14": "-8*LP*Z**2/3 - 20*Z**2/9",
+  "Q15": "8*LP*Z**3/3 + 20*Z**3/9",
+  "Q16": "-4*LP*Z**2/3 - 10*Z**2/9",
+  "Q17": "4*LP*Z/3 + 10*Z/9",
+  "Q18": "-8*LP*Z/3 - 1283*Z/360",
+  "Q21": "2*LP*Z**2/3 + 5*Z**2/9",
+  "Q22": "2*LP*Z**2/3 + 5*Z**2/9",
+  "Q24": "4*LP*Z/3 + 10*Z/9",
+  "Q25": "1/60",
+  "Q28": "-2*LP*Z/3 - 5*Z/9",
+  "Q51": "11*LP*Z/30 + 779*Z/3600",
+  "Q53": "4*E0**2*LP*Z/3 + 10*E0**2*Z/9",
+  "Q54": "-4/3",
+  "Q57": "LP*Z**2 + 163*Z**2/120",
+  "Q64": "1/15"
+ },
+ "coefficients_paper_basis": {
+  "E0 E4": "-8*LP/3 + 8*lnlambda/3 - 20/9",
+  "Q1": "-E0*LP*Z/15 + E0*Z*lnlambda/15 + 491*E0*Z/1800 - LP**2*Z**3/2 + LP*Q7*Z/3 + 53*LP*Z**3/120 + 5*LP*Z**3*log(2)/3 - Q7*Z*lnlambda/3 + 5*Q7*Z/18 + Z**3*lnlambda**2/2 - 9*Z**3*lnlambda/5 - 5*Z**3*lnlambda*log(2)/3 - 1289*Z**3*log(2)/360 - 5*pi**2*Z**3/36 + 3641*Z**3/3600 + 8*Z**3*log(2)**2/3 + 5*Z**3*zeta(3)/4",
+  "Q3": "-11*LP*Z**2/15 + LP*Z/15 + 11*Z**2*lnlambda/15 - 509*Z**2/1800 - Z*lnlambda/15 - 491*Z/1800",
+  "Q4": "11*LP*Z/30 - 11*Z*lnlambda/30 + 509*Z/3600",
+  "Q6T": "-49*LP/45 + 49*lnlambda/45 - 1039/1350",
+  "E4 Q7": "4*LP/3 - 4*lnlambda/3 + 10/9",
+  "Q10": "2*LP - h2 - 8*lnlambda/3 - 2*log(2)/3 + 761/180",
+  "Q11": "4*E0*LP*Z**2/3 - 4*E0*Z**2*lnlambda/3 + 10*E0*Z**2/9",
+  "Q12": "8*E0*LP*Z**2/3 - 8*E0*Z**2*lnlambda/3 + 20*E0*Z**2/9",
+  "Q13": "-8*E0*LP*Z/3 + 8*E0*Z*lnlambda/3 - 20*E0*Z/9",
+  "Q14": "-8*LP*Z**2/3 + 8*Z**2*lnlambda/3 - 20*Z**2/9",
+  "Q15": "8*LP*Z**3/3 - 8*Z**3*lnlambda/3 + 20*Z**3/9",
+  "Q16": "-4*LP*Z**2/3 + 4*Z**2*lnlambda/3 - 10*Z**2/9",
+  "Q17": "4*LP*Z/3 - 4*Z*lnlambda/3 + 10*Z/9",
+  "Q18": "-8*LP*Z/3 + 8*Z*lnlambda/3 - 1271*Z/360",
+  "Q21": "2*LP*Z**2/3 - 2*Z**2*lnlambda/3 + 5*Z**2/9",
+  "Q22": "2*LP*Z**2/3 - 2*Z**2*lnlambda/3 + 5*Z**2/9",
+  "Q24": "4*LP*Z/3 - 4*Z*lnlambda/3 + 10*Z/9",
+  "Q25": "1/60",
+  "Q28": "-2*LP*Z/3 + 2*Z*lnlambda/3 - 5*Z/9",
+  "Q51": "11*LP*Z/30 - 11*Z*lnlambda/30 + 779*Z/3600",
+  "Q53": "4*E0**2*LP*Z/3 - 4*E0**2*Z*lnlambda/3 + 10*E0**2*Z/9",
+  "Q54": "-4/3",
+  "Q57": "LP*Z**2 - Z**2*lnlambda + 163*Z**2/120"
+ },
+ "coefficients_paper_basis_lambda_to_1": {
+  "E0 E4": "-8*LP/3 - 20/9",
+  "Q1": "-E0*LP*Z/15 + 491*E0*Z/1800 - LP**2*Z**3/2 + LP*Q7*Z/3 + 53*LP*Z**3/120 + 5*LP*Z**3*log(2)/3 + 5*Q7*Z/18 - 1289*Z**3*log(2)/360 - 5*pi**2*Z**3/36 + 3641*Z**3/3600 + 8*Z**3*log(2)**2/3 + 5*Z**3*zeta(3)/4",
+  "Q3": "-11*LP*Z**2/15 + LP*Z/15 - 509*Z**2/1800 - 491*Z/1800",
+  "Q4": "11*LP*Z/30 + 509*Z/3600",
+  "Q6T": "-49*LP/45 - 1039/1350",
+  "E4 Q7": "4*LP/3 + 10/9",
+  "Q10": "2*LP - h2 - 2*log(2)/3 + 761/180",
+  "Q11": "4*E0*LP*Z**2/3 + 10*E0*Z**2/9",
+  "Q12": "8*E0*LP*Z**2/3 + 20*E0*Z**2/9",
+  "Q13": "-8*E0*LP*Z/3 - 20*E0*Z/9",
+  "Q14": "-8*LP*Z**2/3 - 20*Z**2/9",
+  "Q15": "8*LP*Z**3/3 + 20*Z**3/9",
+  "Q16": "-4*LP*Z**2/3 - 10*Z**2/9",
+  "Q17": "4*LP*Z/3 + 10*Z/9",
+  "Q18": "-8*LP*Z/3 - 1271*Z/360",
+  "Q21": "2*LP*Z**2/3 + 5*Z**2/9",
+  "Q22": "2*LP*Z**2/3 + 5*Z**2/9",
+  "Q24": "4*LP*Z/3 + 10*Z/9",
+  "Q25": "1/60",
+  "Q28": "-2*LP*Z/3 - 5*Z/9",
+  "Q51": "11*LP*Z/30 + 779*Z/3600",
+  "Q53": "4*E0**2*LP*Z/3 + 10*E0**2*Z/9",
+  "Q54": "-4/3",
+  "Q57": "LP*Z**2 + 163*Z**2/120"
+ },
+ "c_SHR": "2*LP/3 - 2*lnlambda/3 + 5/9",
+ "c_SHR_lambda_to_1": "2*LP/3 + 5/9",
+ "identity_ident": {
+  "statement": "Q64 = Q6T/6 + (Z/2) Q18 - Q10/2 (PYP21 eq. ident, hea7lamb_v2.tex lines 262-266; not derived here)",
+  "numerical_check_estimate": {
+   "2^3S": {
+    "Q64": 0.0027309108936859703,
+    "Q6T/6 + (Z/2) Q18 - Q10/2": 0.002730910789183987,
+    "difference": 1.0450198345557382e-10,
+    "u_sum": 3.2644645016691176e-10,
+    "ratio": 0.3201198340559135
+   },
+   "2^3P": {
+    "Q64": 0.02153088897391664,
+    "Q6T/6 + (Z/2) Q18 - Q10/2": 0.021530329449229405,
+    "difference": 5.595246872353021e-07,
+    "u_sum": 6.58248809122325e-07,
+    "ratio": 0.8500200524196063
+   }
+  }
+ },
+ "contributions": {
+  "Q1": [
+   "A: pi Z delta(r1) <1/r>",
+   "A: pi Z delta(r1) E0",
+   "delta"
+  ],
+  "Q3": [
+   "A: pi Z delta(r1) Z/r2",
+   "A: pi Z delta(r1)/r2"
+  ],
+  "Q4": [
+   "A: pi Z delta(r1) p2^2"
+  ],
+  "Q51": [
+   "A: p1 pi Z delta(r1) p1"
+  ],
+  "Q15": [
+   "A: Y1",
+   "A: u1 Z^2/r1^2",
+   "A: u1^2 Z/r1"
+  ],
+  "Q14": [
+   "A: u1^2 Z/r1"
+  ],
+  "Q12": [
+   "A: u1^2 Z/r1"
+  ],
+  "Q17": [
+   "A: u1^2 Z/r1"
+  ],
+  "Q13": [
+   "A: u1^2 Z/r1"
+  ],
+  "Q53": [
+   "A: u1^2 Z/r1"
+  ],
+  "Q16": [
+   "A: Y1",
+   "A: u1 Z^2/r1^2"
+  ],
+  "Q11": [
+   "A: Y1",
+   "A: u1 Z^2/r1^2"
+  ],
+  "Q21": [
+   "A: Y1"
+  ],
+  "Q22": [
+   "A: Y1"
+  ],
+  "Q28": [
+   "A: p1^2 (Z/r1) p2^2"
+  ],
+  "Q24": [
+   "A: p1^i (Z/r1) X^ij p2^j"
+  ],
+  "Q57": [
+   "A: Z^2/r1^4"
+  ],
+  "Q18": [
+   "A: N1.F",
+   "A: s1s2 N1.F"
+  ],
+  "E0 E4": [
+   "A: E4 (2<1/r> - 4 E0)"
+  ],
+  "E4 Q7": [
+   "A: E4 (2<1/r> - 4 E0)"
+  ],
+  "Q6T": [
+   "B: p delta p"
+  ],
+  "Q25": [
+   "B: P P tensor"
+  ],
+  "Q64": [
+   "B: p p tensor"
+  ],
+  "Q10": [
+   "B: 1/r^4",
+   "B: ln r/r^4"
+  ],
+  "Q54": [
+   "B: ln r/r^4"
+  ]
+ },
+ "block_coefficients_E_SE_A": {
+  "pi Z delta(r1) E0": "-2*LP/15 + 2*lnlambda/15 + 491/900",
+  "pi Z delta(r1) <1/r>": "2*LP/3 - 2*lnlambda/3 + 5/9",
+  "pi Z delta(r1)/r2": "2*LP/15 - 2*lnlambda/15 - 491/900",
+  "u1^2 Z/r1": "2*LP/3 - 2*lnlambda/3 + 5/9",
+  "u1 Z^2/r1^2": "4*LP/3 - 4*lnlambda/3 + 10/9",
+  "Z^2/r1^4": "LP/2 - lnlambda/2 + 163/240",
+  "Y1": "-2*LP/3 + 2*lnlambda/3 - 5/9",
+  "p1^2 (Z/r1) p2^2": "-LP/3 + lnlambda/3 - 5/18",
+  "p1^i (Z/r1) X^ij p2^j": "2*LP/3 - 2*lnlambda/3 + 5/9",
+  "S_HR = <H_R' G' H_R> (total)": "2*LP/3 - 2*lnlambda/3 + 5/9",
+  "E4 (2<1/r> - 4 E0) (total)": "2*LP/3 - 2*lnlambda/3 + 5/9",
+  "N1.F": "-4*LP/3 + 4*lnlambda/3 - 589/360",
+  "p1 pi Z delta(r1) p1": "11*LP/15 - 11*lnlambda/15 + 779/1800",
+  "s1s2 N1.F": "-7/96",
+  "pi Z delta(r1) Z/r2": "-22*LP/15 + 22*lnlambda/15 - 509/900",
+  "pi Z delta(r1) p2^2": "11*LP/15 - 11*lnlambda/15 + 509/1800"
+ },
+ "coordinate_coefficients_E_SE_B": {
+  "p delta^3(r) p": "-196*LP/45 + 196*lnlambda/45 - 2108/675",
+  "P^i P^j (delta^ij r^2 - 3 r^i r^j)/r^5": "-1/(60*pi)",
+  "p^i (delta^ij r^2 - 3 r^i r^j)/r^5 p^j": "1/(15*pi)",
+  "1/r^4": "2*LP/pi - 4*gamma_E/(3*pi) - h2/pi - 8*lnlambda/(3*pi) - 2*log(2)/(3*pi) + 767/(180*pi)",
+  "ln r/r^4": "-4/(3*pi)"
+ },
+ "delta_lambda_kept": "-LP**2 + 53*LP/60 + 10*LP*log(2)/3 + lnlambda**2 - 18*lnlambda/5 - 10*lnlambda*log(2)/3 - 1289*log(2)/180 - 5*pi**2/18 + 3641/1800 + 16*log(2)**2/3 + 5*zeta(3)/2",
+ "lambda_dependence": {
+  "Q1": "E0*Z/15 - Q7*Z/3 + Z**3*lnlambda - 9*Z**3/5 - 5*Z**3*log(2)/3",
+  "Q3": "11*Z**2/15 - Z/15",
+  "Q4": "-11*Z/30",
+  "Q51": "-11*Z/30",
+  "Q15": "-8*Z**3/3",
+  "Q14": "8*Z**2/3",
+  "Q12": "-8*E0*Z**2/3",
+  "Q17": "-4*Z/3",
+  "Q13": "8*E0*Z/3",
+  "Q53": "-4*E0**2*Z/3",
+  "Q16": "4*Z**2/3",
+  "Q11": "-4*E0*Z**2/3",
+  "Q21": "-2*Z**2/3",
+  "Q22": "-2*Z**2/3",
+  "Q28": "2*Z/3",
+  "Q24": "-4*Z/3",
+  "Q57": "-Z**2",
+  "Q18": "8*Z/3",
+  "E0 E4": "8/3",
+  "E4 Q7": "-4/3",
+  "Q6T": "49/45",
+  "Q10": "-8/3"
+ },
+ "not_included": [
+  "2<H''(5) G' H''(4)>: the spin-dependent second-order rows (SO1 for 2^3S, run 6 for 2^3P)",
+  "the values: a later rule (step 5)"
+ ],
+ "checks": [
+  {
+   "check": "E_SE^A holds exactly the 16 blocks this conversion knows",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "E_SE^B (coordinate form) holds exactly the 5 operators this conversion knows",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "delta at lambda -> 1 equals d7_matching.json's recorded substitution ln(Lambda) -> 2 ln(alpha)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "h2 enters only Q10's coefficient, as -h2",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "gamma cancels between 1/r^4 and ln r/r^4 (Q10 has no gamma)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no ln(alpha), chi0 or L left (only LP)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "the operator set is the expected one",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "in E_SE^A and E_SE^B, ln(lambda) enters only as L - 2 ln(lambda)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "identity (ident) on our 2^3S values (estimate): |Q64 - (Q6T/6 + (Z/2)Q18 - Q10/2)| <= sum of u",
+   "pass": true,
+   "detail": "difference 1.05e-10, u sum 3.26e-10"
+  },
+  {
+   "check": "identity (ident) on our 2^3P values (estimate): |Q64 - (Q6T/6 + (Z/2)Q18 - Q10/2)| <= sum of u",
+   "pass": true,
+   "detail": "difference 5.60e-07, u sum 6.58e-07"
+  }
+ ],
+ "all_checks_pass": true,
+ "inputs": [
+  "d7_sum.json",
+  "d7_coord.json",
+  "d7_matching.json",
+  "helium/checks/h5/assemble_h5.json (only for the identity's numerical check)"
+ ]
+}

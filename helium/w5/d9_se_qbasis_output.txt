@@ -1,0 +1,71 @@
+W5 stage D9 part 4: E_SE's first-order part of helium triplet states from our own pieces, in PYP21's Q basis
+Exact (SymPy); one identity check is numerical (an estimate). Nothing here is compared with a printed
+coefficient; compare_d9d.py does that after this output is pushed.
+Inputs: d7_sum.json (E_SE^A), d7_coord.json (E_SE^B, coordinate form; chi0 used there: 1/6),
+        d7_matching.json (delta; chi0 = 1/6). h2 (E_2) is a symbol; its value is not used.
+Form: E_SE = (1/pi){sum_k c_k Q_k + ...} + (1/pi) c_SHR S_HR + 2<H''(5) G' H''(4)> (the last term not here).
+LP = ln(alpha^-2/2) (PYP21's logarithm); lnlambda = ln(lambda), lambda the cutoff of Lambda = alpha^2 lambda.
+
+  [pass] E_SE^A holds exactly the 16 blocks this conversion knows
+1. E_SE^A (electron-nucleus), each per-electron block doubled (1 <-> 2):
+   u1^2 Z/r1                        2*LP/3 - 2*lnlambda/3 + 5/9
+   Z^2/r1^4                         LP/2 - lnlambda/2 + 163/240
+   N1.F                             -4*LP/3 + 4*lnlambda/3 - 589/360
+   s1s2 N1.F                        -7/96
+   S_HR = <H_R' G' H_R> (total)     2*LP/3 - 2*lnlambda/3 + 5/9
+   (all 16 blocks in d9_se_qbasis.json)
+
+2. E_SE^B (electron-electron, coordinate form for triplet states), alpha^7 m x coefficient x operator:
+  [pass] E_SE^B (coordinate form) holds exactly the 5 operators this conversion knows
+   p delta^3(r) p                             -196*LP/45 + 196*lnlambda/45 - 2108/675
+   P^i P^j (delta^ij r^2 - 3 r^i r^j)/r^5     -1/(60*pi)
+   p^i (delta^ij r^2 - 3 r^i r^j)/r^5 p^j     1/(15*pi)
+   1/r^4                                      2*LP/pi - 4*gamma_E/(3*pi) - h2/pi - 8*lnlambda/(3*pi) - 2*log(2)/(3*pi) + 767/(180*pi)
+   ln r/r^4                                   -4/(3*pi)
+
+3. delta: E_delta = delta Z^3 <delta^3(r1) + delta^3(r2)> = (1/pi) (delta Z^3/2) Q1 (1 <-> 2 symmetry).
+   delta with Lambda = alpha^2 lambda, in LP and ln(lambda): -LP**2 + 53*LP/60 + 10*LP*log(2)/3 + lnlambda**2 - 18*lnlambda/5 - 10*lnlambda*log(2)/3 - 1289*log(2)/180 - 5*pi**2/18 + 3641/1800 + 16*log(2)**2/3 + 5*zeta(3)/2
+  [pass] delta at lambda -> 1 equals d7_matching.json's recorded substitution ln(Lambda) -> 2 ln(alpha)
+
+4. Checks:
+  [pass] h2 enters only Q10's coefficient, as -h2
+  [pass] gamma cancels between 1/r^4 and ln r/r^4 (Q10 has no gamma)
+  [pass] no ln(alpha), chi0 or L left (only LP)
+  [pass] the operator set is the expected one
+  [pass] in E_SE^A and E_SE^B, ln(lambda) enters only as L - 2 ln(lambda)
+   ln(lambda) parts (d/d ln lambda of each coefficient): Q1: E0*Z/15 - Q7*Z/3 + Z**3*lnlambda - 9*Z**3/5 - 5*Z**3*log(2)/3; Q3: 11*Z**2/15 - Z/15; Q4: -11*Z/30; Q51: -11*Z/30; Q15: -8*Z**3/3; Q14: 8*Z**2/3; Q12: -8*E0*Z**2/3; Q17: -4*Z/3; Q13: 8*E0*Z/3; Q53: -4*E0**2*Z/3; Q16: 4*Z**2/3; Q11: -4*E0*Z**2/3; Q21: -2*Z**2/3; Q22: -2*Z**2/3; Q28: 2*Z/3; Q24: -4*Z/3; Q57: -Z**2; Q18: 8*Z/3; E0 E4: 8/3; E4 Q7: -4/3; Q6T: 49/45; Q10: -8/3
+  [pass] identity (ident) on our 2^3S values (estimate): |Q64 - (Q6T/6 + (Z/2)Q18 - Q10/2)| <= sum of u: difference 1.05e-10, u sum 3.26e-10
+  [pass] identity (ident) on our 2^3P values (estimate): |Q64 - (Q6T/6 + (Z/2)Q18 - Q10/2)| <= sum of u: difference 5.60e-07, u sum 6.58e-07
+
+5. Result, lambda -> 1 (PYP21r line 1787), form 'paper basis' (Q64 by the identity (ident)):
+   E_SE = (1/pi){ sum of the terms below } + (1/pi) c_SHR S_HR + 2<H''(5) G' H''(4)>
+   E0 E4  -8*LP/3 - 20/9                                                                              (product of expectation values)
+   Q1     -E0*LP*Z/15 + 491*E0*Z/1800 - LP**2*Z**3/2 + LP*Q7*Z/3 + 53*LP*Z**3/120 + 5*LP*Z**3*log(2)/3 + 5*Q7*Z/18 - 1289*Z**3*log(2)/360 - 5*pi**2*Z**3/36 + 3641*Z**3/3600 + 8*Z**3*log(2)**2/3 + 5*Z**3*zeta(3)/4  (4 pi delta^3(r1))
+   Q3     -11*LP*Z**2/15 + LP*Z/15 - 509*Z**2/1800 - 491*Z/1800                                       (4 pi delta^3(r1)/r2)
+   Q4     11*LP*Z/30 + 509*Z/3600                                                                     (4 pi delta^3(r1) p2^2)
+   Q6T    -49*LP/45 - 1039/1350                                                                       (4 pi p delta^3(r) p)
+   E4 Q7  4*LP/3 + 10/9                                                                               (product of expectation values)
+   Q10    2*LP - h2 - 2*log(2)/3 + 761/180                                                            (1/r^4)
+   Q11    4*E0*LP*Z**2/3 + 10*E0*Z**2/9                                                               (1/r1^2)
+   Q12    8*E0*LP*Z**2/3 + 20*E0*Z**2/9                                                               (1/(r1 r2))
+   Q13    -8*E0*LP*Z/3 - 20*E0*Z/9                                                                    (1/(r1 r))
+   Q14    -8*LP*Z**2/3 - 20*Z**2/9                                                                    (1/(r1 r2 r))
+   Q15    8*LP*Z**3/3 + 20*Z**3/9                                                                     (1/(r1^2 r2))
+   Q16    -4*LP*Z**2/3 - 10*Z**2/9                                                                    (1/(r1^2 r))
+   Q17    4*LP*Z/3 + 10*Z/9                                                                           (1/(r1 r^2))
+   Q18    -8*LP*Z/3 - 1271*Z/360                                                                      ((r1.r)/(r1^3 r^3))
+   Q21    2*LP*Z**2/3 + 5*Z**2/9                                                                      (p2^2/r1^2)
+   Q22    2*LP*Z**2/3 + 5*Z**2/9                                                                      (p1 (1/r1^2) p1)
+   Q24    4*LP*Z/3 + 10*Z/9                                                                           (p1^i (r^i r^j + delta^ij r^2)/(r1 r^3) p2^j)
+   Q25    1/60                                                                                        (P^i (3 r^i r^j - delta^ij r^2)/r^5 P^j)
+   Q28    -2*LP*Z/3 - 5*Z/9                                                                           (p1^2 (1/r1) p2^2)
+   Q51    11*LP*Z/30 + 779*Z/3600                                                                     (4 pi p1 delta^3(r1) p1)
+   Q53    4*E0**2*LP*Z/3 + 10*E0**2*Z/9                                                               (1/r1)
+   Q54    -4/3                                                                                        (1/r^4 (ln r + gamma))
+   Q57    LP*Z**2 + 163*Z**2/120                                                                      (1/r1^4)
+   c_SHR = 2*LP/3 + 5/9
+   Form 'own' differs only in: Q6T: -49*LP/45 - 527/675, Q10: 2*LP - h2 - 2*log(2)/3 + 767/180, Q18: -8*LP*Z/3 - 1283*Z/360, Q64: 1/15
+
+6. The Q1 coefficient over Z, grouped: E0*(491/1800 - LP/15) - LP**2*Z**2/2 + LP*(53*Z**2/120 + 5*Z**2*log(2)/3) + Q7*(LP/3 + 5/18) - 1289*Z**2*log(2)/360 - 5*pi**2*Z**2/36 + 3641*Z**2/3600 + 8*Z**2*log(2)**2/3 + 5*Z**2*zeta(3)/4
+
+All 10 checks pass: True
