@@ -1,0 +1,37 @@
+W5 run 26: noise term of the S_HR rows against the basis size, read from committed rows (no new computation; no published value used)
+noise term = largest change of the value in three draws, right-hand sides x (1 + eps x normal); order 8, largest chunk at each Omega
+  SH1 (2^3S, double, SH1's transformed sum; helium/w5/sh1_rows):
+    Omega  6 (N  118), eps 1e-12 (SH1): noise 3.18e-08
+    Omega  8 (N  235), eps 1e-12 (SH1): noise 8.66e-06
+    Omega 10 (N  411), eps 1e-12 (SH1): noise 2.42e-01
+    ratio Omega 6 -> 8: 272
+    ratio Omega 8 -> 10: 2.79e+04
+  SH2 (2^3S, long double (x86-64, 80-bit), SH1's transformed sum; helium/w5/sh2_rows):
+    Omega 10 (N  411), eps 1e-16: noise 2.55e-08
+    Omega 12 (N  658), eps 1e-16: noise 1.90e-04
+    ratio Omega 10 -> 12: 7.43e+03
+  SP1 (2^3P, double, SP1's transformed sum; helium/w5/sp1_rows):
+    Omega  6 (N  168), eps 1e-13: noise 1.59e-08
+    Omega  8 (N  330), eps 1e-13: noise 2.92e-06
+    Omega 10 (N  572), eps 1e-13: noise 2.11e-04
+    ratio Omega 6 -> 8: 184
+    ratio Omega 8 -> 10: 72.1
+  SP2/SP3 (2^3P, double, the U_p form; helium/w5/sp2_rows):
+    Omega  8 (N  330), eps 1e-13: noise 2.89e-06
+    Omega 10 (N  572), eps 1e-13: noise 2.17e-04
+    ratio Omega 8 -> 10: 74.9
+factor per two Omega steps (arithmetic on the rows above):
+  SH1: 6->8 x272, 8->10 x2.79e+04
+  SH2: 10->12 x7.43e+03
+  SP1: 6->8 x184, 8->10 x72.1
+  SP2/SP3: 8->10 x74.9
+JUDGMENT, not a result: if the 2^3P noise term keeps growing by the factors seen from Omega 6 to 8 and 8 to 10 (x72.1 to x184 per two steps, so the square root per step), the U_p form in double precision with eps 1e-13 would carry a noise term of about 1.8e-03 to 2.9e-03 at Omega 12 and 1.6e-02 to 4.0e-02 at Omega 14, against rule SP3's whole u of 1.47e-3 at Omega 10.
+for comparison, 2^3S: double precision (SH1) went from 8.7e-06 at Omega 8 to 2.4e-01 at Omega 10; long double with eps 1e-16 (SH2) gave 2.6e-08 at Omega 10 and 1.9e-04 at Omega 12.
+2^3P spin rows: the parts of u (from the committed value files):
+  PS1 3Po: value -0.014495443, u 1.89e-03; largest part power_tail 1.89e-03 (power p 0.771); noise 8.1e-09
+  PS1 3Do: value -0.001033171, u 9.80e-05; largest part one_over_omega_tail 9.80e-05 (power p 1.277); noise 3.3e-11
+  PS1 1Po: value -0.056559454, u 5.95e-04; largest part power_tail 5.95e-04 (power p 0.713); noise 3.8e-10
+  PS1 1Do: value -0.000198981, u 1.42e-05; largest part one_over_omega_tail 1.42e-05 (power p 1.177); noise 2.5e-13
+  PS2 3Po: value -0.002397971, u 3.74e-05; largest part power_tail 3.74e-05 (power p 0.838); noise 2.9e-10
+  PS2 3Do: value -0.000013247, u 2.51e-06; largest part one_over_omega_tail 2.51e-06 (power p 1.089); noise 1.7e-14
+  PS2 3Fo: value -0.000411191, u 1.75e-04; largest part power_tail 1.75e-04 (power p 0.394); noise 4.1e-15

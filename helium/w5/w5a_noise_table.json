@@ -1,0 +1,289 @@
+{
+ "label": "W5 run 26: read from committed rows only; no new computation; ratios are arithmetic, the projection is a judgment",
+ "noise": {
+  "SH1": {
+   "rows_dir": "helium/w5/sh1_rows",
+   "state": "2^3S",
+   "arithmetic": "double",
+   "form": "SH1's transformed sum",
+   "by_omega": {
+    "6": {
+     "chunk": 1500,
+     "N": 118,
+     "noise": 3.184109687026648e-08,
+     "eps": null
+    },
+    "8": {
+     "chunk": 1500,
+     "N": 235,
+     "noise": 8.663257347052422e-06,
+     "eps": null
+    },
+    "10": {
+     "chunk": 1500,
+     "N": 411,
+     "noise": 0.24154279278087643,
+     "eps": null
+    }
+   },
+   "ratios": [
+    {
+     "from": 6,
+     "to": 8,
+     "ratio": 272.0778553059915
+    },
+    {
+     "from": 8,
+     "to": 10,
+     "ratio": 27881.290270461457
+    }
+   ]
+  },
+  "SH2": {
+   "rows_dir": "helium/w5/sh2_rows",
+   "state": "2^3S",
+   "arithmetic": "long double (x86-64, 80-bit)",
+   "form": "SH1's transformed sum",
+   "by_omega": {
+    "10": {
+     "chunk": 250,
+     "N": 411,
+     "noise": 2.5544977688696235e-08,
+     "eps": 1e-16
+    },
+    "12": {
+     "chunk": 250,
+     "N": 658,
+     "noise": 0.00018988885631188168,
+     "eps": 1e-16
+    }
+   },
+   "ratios": [
+    {
+     "from": 10,
+     "to": 12,
+     "ratio": 7433.510360665076
+    }
+   ]
+  },
+  "SP1": {
+   "rows_dir": "helium/w5/sp1_rows",
+   "state": "2^3P",
+   "arithmetic": "double",
+   "form": "SP1's transformed sum",
+   "by_omega": {
+    "6": {
+     "chunk": 1500,
+     "N": 168,
+     "noise": 1.589697262716072e-08,
+     "eps": 1e-13
+    },
+    "8": {
+     "chunk": 1500,
+     "N": 330,
+     "noise": 2.9204437339558353e-06,
+     "eps": 1e-13
+    },
+    "10": {
+     "chunk": 1500,
+     "N": 572,
+     "noise": 0.00021055571022543518,
+     "eps": 1e-13
+    }
+   },
+   "ratios": [
+    {
+     "from": 6,
+     "to": 8,
+     "ratio": 183.71068520091183
+    },
+    {
+     "from": 8,
+     "to": 10,
+     "ratio": 72.09716378963778
+    }
+   ]
+  },
+  "SP2/SP3": {
+   "rows_dir": "helium/w5/sp2_rows",
+   "state": "2^3P",
+   "arithmetic": "double",
+   "form": "the U_p form",
+   "by_omega": {
+    "8": {
+     "chunk": 1500,
+     "N": 330,
+     "noise": 2.890035403879665e-06,
+     "eps": 1e-13
+    },
+    "10": {
+     "chunk": 1500,
+     "N": 572,
+     "noise": 0.00021652986629305815,
+     "eps": 1e-13
+    }
+   },
+   "ratios": [
+    {
+     "from": 8,
+     "to": 10,
+     "ratio": 74.92291132571675
+    }
+   ]
+  }
+ },
+ "factor_per_two_steps": {
+  "SH1": [
+   {
+    "from": 6,
+    "to": 8,
+    "factor": 272.0778553059915
+   },
+   {
+    "from": 8,
+    "to": 10,
+    "factor": 27881.290270461457
+   }
+  ],
+  "SH2": [
+   {
+    "from": 10,
+    "to": 12,
+    "factor": 7433.510360665076
+   }
+  ],
+  "SP1": [
+   {
+    "from": 6,
+    "to": 8,
+    "factor": 183.71068520091183
+   },
+   {
+    "from": 8,
+    "to": 10,
+    "factor": 72.09716378963778
+   }
+  ],
+  "SP2/SP3": [
+   {
+    "from": 8,
+    "to": 10,
+    "factor": 74.92291132571675
+   }
+  ]
+ },
+ "projection_judgment": {
+  "omega12_double_eps1e-13": [
+   0.0018385561503075974,
+   0.0029348439641876597
+  ],
+  "omega14_double_eps1e-13": [
+   0.015611189235478981,
+   0.039778850103159534
+  ]
+ },
+ "spin_rows": {
+  "PS1 3Po": {
+   "value": -0.014495443060658718,
+   "u": 0.0018925997182282822,
+   "parts": {
+    "basis": 0.0018925915785184177,
+    "twice_step": 0.0007105991925520257,
+    "one_over_omega_tail": 0.0014211983851040513,
+    "power_tail": 0.0018925915785184177,
+    "power_p": 0.7710078317945233,
+    "order": 4.1218823493283097e-11,
+    "noise": 8.098491040969824e-09,
+    "half_asymmetry": 0.0
+   },
+   "largest_part": "power_tail"
+  },
+  "PS1 3Do": {
+   "value": -0.0010331714265705255,
+   "u": 9.79718618855411e-05,
+   "parts": {
+    "basis": 9.797182579262317e-05,
+    "twice_step": 4.8985912896311583e-05,
+    "one_over_omega_tail": 9.797182579262317e-05,
+    "power_tail": 7.431161591208052e-05,
+    "power_p": 1.276651749371697,
+    "order": 3.464193558747053e-12,
+    "noise": 3.2628724375149964e-11,
+    "half_asymmetry": 0.0
+   },
+   "largest_part": "one_over_omega_tail"
+  },
+  "PS1 1Po": {
+   "value": -0.05655945354803307,
+   "u": 0.0005953519131637351,
+   "parts": {
+    "basis": 0.0005953510562601592,
+    "twice_step": 0.00020534822832318778,
+    "one_over_omega_tail": 0.00041069645664637555,
+    "power_tail": 0.0005953510562601592,
+    "power_p": 0.7130115115232813,
+    "order": 4.770581291113629e-10,
+    "noise": 3.7984544676294973e-10,
+    "half_asymmetry": 0.0
+   },
+   "largest_part": "power_tail"
+  },
+  "PS1 1Do": {
+   "value": -0.00019898140596669557,
+   "u": 1.4191530632255353e-05,
+   "parts": {
+    "basis": 1.4191530073747577e-05,
+    "twice_step": 7.095765036873789e-06,
+    "one_over_omega_tail": 1.4191530073747577e-05,
+    "power_tail": 1.1812415295408602e-05,
+    "power_p": 1.1769777476064607,
+    "order": 3.111361537334878e-13,
+    "noise": 2.473716218844013e-13,
+    "half_asymmetry": 0.0
+   },
+   "largest_part": "one_over_omega_tail"
+  },
+  "PS2 3Po": {
+   "value": -0.0023979709477853586,
+   "u": 3.738222608839568e-05,
+   "parts": {
+    "basis": 3.7381922353677315e-05,
+    "twice_step": 1.5371259041262533e-05,
+    "one_over_omega_tail": 3.0742518082525067e-05,
+    "power_tail": 3.7381922353677315e-05,
+    "power_p": 0.8379148211578964,
+    "order": 1.7728680502815397e-11,
+    "noise": 2.8600603786330114e-10
+   },
+   "largest_part": "power_tail"
+  },
+  "PS2 3Do": {
+   "value": -1.3247492575359326e-05,
+   "u": 2.5052404979431856e-06,
+   "parts": {
+    "basis": 2.505240477029705e-06,
+    "twice_step": 1.2526202385148525e-06,
+    "one_over_omega_tail": 2.505240477029705e-06,
+    "power_tail": 2.277414250384846e-06,
+    "power_p": 1.0887766117950135,
+    "order": 4.135360538162422e-15,
+    "noise": 1.6778120098771485e-14
+   },
+   "largest_part": "one_over_omega_tail"
+  },
+  "PS2 3Fo": {
+   "value": -0.00041119118083360356,
+   "u": 0.000175381099676049,
+   "parts": {
+    "basis": 0.00017538109806350058,
+    "twice_step": 3.223306913198974e-05,
+    "one_over_omega_tail": 6.446613826397948e-05,
+    "power_tail": 0.00017538109806350058,
+    "power_p": 0.39398018178744154,
+    "order": 1.6084241143826672e-12,
+    "noise": 4.124305064134859e-15
+   },
+   "largest_part": "power_tail"
+  }
+ }
+}
