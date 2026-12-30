@@ -1300,3 +1300,85 @@ This settles 25g item 2. In push order: cda65e1 (the derivation, pushed before i
 - **Compared after the push** (`compare_d5b_output.txt`): both rows equal the paper's (H_M1, line 1132; H_M's constant, line 1204). Both cited fragments are on their lines.
 - **A mistake on the way**, caught before the push: my first numerical integration of Φ gave J = 13.748 instead of 13.740. The cause was cancellation in the integrand at small and large s, not the formula. With series at both ends, the route agrees to 3 × 10⁻²⁰. Two built-in checks first failed on technicalities (a SymPy form of a definite integral, an endpoint singularity in a quadrature); both rewritten.
 - Claim P-219 (derived). Tests: `tests/test_w5_d5.py` now has 18 tests (two slow); all 18 pass with the sources (91 s in full; the fast part 9 s).
+
+## 26. Run 17 (2026-12-30, GitHub Actions run 52652239243; Claude Opus 5.5, max effort)
+
+### 26a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| e34febd | Stage D7 part 3 derived: `d7_sum.py` with its output (`d7_sum.json`, `_output.txt`); pushed before its comparison |
+| 20208b9 | Its comparison: `compare_d7c.py`, `_output.txt`, `compare_d7c.json` (with a check of the cited source lines) |
+| d0cc4ca | Tests, `tests/test_w5_d7c.py` |
+| 02f3d96 | Stage D7 part 4 derived: `d7_hydrogen_diff.py` with its output; pushed before its comparisons |
+| 24c73a7 | Its comparison with PYP21r: `compare_d7d.py`, `_output.txt`, `compare_d7d.json` (with its source-line check) |
+| 334a94d | Its comparison with A₆₁ from CODATA 2022 and YPP19 (C8's transcriptions, imported): `compare_d7e.py`, `_output.txt`, `compare_d7e.json` |
+| dd4756e | Tests of part 4 (same file) |
+
+Exact (SymPy); nothing here is an estimate. Not blind: I had read eq:setot:1, eq:setot:2, eq. hydrogen and eq. hydrogen:diff (PYP21r lines 1770–1894) before writing code. While planning, in my reasoning and not in code, I had added several printed blocks (the q block, [Z²/r⁴], N·F, the δ bracket, the α² block) and seen that they give the printed totals. The protection is the order of work: each derivation was pushed before the script that compares it existed.
+
+E₂ was not touched; the owner's decision (21g) is still pending. E₂ enters only as a symbol, and no comparison row contains it.
+
+### 26b. Stage D7 part 3: E_SE's first-order sum, the poles, and d → 3 (`d7_sum.py`, 2 s)
+
+- **Pieces, all ours**, read from the committed outputs: E_sec,SE's first-order leftover with S_HR and X₁ (D3 parts 1 and 2b) under the coefficient 5/9 + (2/3) ln α⁻² − (2/3) ln 2λ; E_L^Λ (D4, 24b); E_M (D5, with H_M1 exact, 25h); E_H's rows H₁, H₄, H₇ + H₈, H₉, H₁₀, H₁₁, H₁₄, H₁₅, H₁₆, H₅ + H₆ and H₁₂'s κ part (D6). H₃ vanishes on triplets. The identity 2ph:to:3ph (D4 part 1b) removes the [(P₁ − P₂)·q]²/q² terms.
+- **Two inputs kept as symbols.** χ = (α/π)(χ₀ + χ₋₁/ε), the constant of δH₃ (PYP21r takes it from Jentschura et al. 2005), with both parts unknown. H₂ = πα³h₂q: E₂ is finite (its bubble integral converges at d = 3), and its value is not used.
+- **The poles.** "Cancel" means, as in PYP21r: in every operator except the pure electron–nucleus δ(rₐ) terms with state-independent coefficients, which the matching restores (the coefficient δ). Those include the δ part hidden in the d-dimensional [(Zα)²/r⁴]_ε (D3 part 2a).
+  - Before χ is fixed, every block's pole is zero except three: [Z²/r⁴], N·F and the q block.
+  - **Each of the three requires χ₋₁ = −1/3**, so χ's pole follows from the cancellation, three times over. With it, every pole cancels.
+  - ln λ enters only through ln Λ_ε, so its coefficient is −2 times the L coefficient everywhere.
+- **Result**, in atomic units with α⁷ pulled out, L = 2 ln α⁻² − 2 ln 2 (PYP21r's 𝓛), λ kept:
+  - E_SE^A (× 1/π, per electron with (1↔2)): [Z²/r₁⁴]: 41/80 + χ₀ + L/4; N·F: −469/360 − 2χ₀ − (2/3)L; σ₁·σ₂ N·F: −7/96; p₁πZδ(r₁)p₁: 779/1800 + (11/30)L; πZδ(r₁)[(491/900 − L/15)E₀ − (491/900 − L/15)/r₂ − (509/900 + 11L/15)Z/r₂ + (509/1800 + 11L/30)p₂² + (5/9 + L/3)⟨1/r⟩]; the leftover's six operators, S_HR and X₁ under (5/9 + L/3).
+  - E_SE^B (momentum-space kernels): −(2/5)(P₁ − P₂)² + (919/1800 + (8/15)L)q² + (83/90 + (4/3)L)P₁·P₂ − (4/15)(P₁·q)(P₂·q)/q² + σ₁·σ₂[(1/24)(P₁ − P₂)² + (1/6)P₁·P₂ + (43/216 + L/9)q²] + π(−589/360 − 2χ₀ + h₂ − (7/48)σ₁·σ₂ − (4/3)L − (4/3) ln q − (4/3) ln α)q.
+  - Every ln λ term is −2 × its L term (not written out).
+- 59 built-in checks; all pass. Among them: the electron–electron kernels of the E_H rows are symmetric, the identity's stored form, and the absence of 1/ε².
+
+### 26c. Compared after the push (`compare_d7c_output.txt`): 59 of 59 rows equal
+
+- χ's pole: the three required values equal the printed χ's −1/3 (line 339).
+- The poles cancel, as stated at lines 1779–1780.
+- eq:setot:1 (lines 1789–1825): the constant and L part of all 16 operators, and the operator sets are the same. The [Z²/r⁴] and N·F constants use the printed χ₀ = 1/6, which is not derived here.
+- eq:setot:2 (lines 1826–1835): every coefficient of the α² block, with no [(P₁ − P₂)·q]²/q² term left on either side, and the q block's σ₁·σ₂, L, ln q and ln α parts.
+- **Not compared: the q block's spin-independent constant.** It contains E₂, which waits for the owner (21g).
+- All 37 cited fragments are on their lines.
+- What this tests: the bookkeeping of the sum (which pieces add into which operator, the identity, the δ bracket's rewriting, the transition to d = 3) with our own pieces. The pieces were compared one by one in runs 7 to 16.
+
+### 26d. Stage D7 part 4: the one-electron limit and n³E(nS) − E(1S) (`d7_hydrogen_diff.py`, under 1 s)
+
+- **What.** Plan section 3, D7's check. The one-electron limit of 26b's E_SE^A for nS, n = 1 to 5, with our hydrogenic values: S_HR(nS) (D7 part 1) and the first-order operators in PYP21r's cutoff definitions of 1/r³ and 1/r⁴ (D7 part 2a), with ⟨pπZδ^d(r)p⟩ = 0 for nS.
+- Reducing the helium leftover to one electron gives D3 part 2b's separate one-electron pass exactly (a check).
+- **The normalized difference** (π/Z⁶)[n³E(nS) − E(1S)]: every pure electron–nucleus δ term is proportional to ⟨δ(r)⟩ = Z³/(πn³), so δ drops out. ln Z cancels at every n (a check). For example, at n = 2: 24923/7200 − (41/10) ln 2 + χ₀(5 − 8 ln 2) + L(197/120 − 2 ln 2). The Bethe-logarithm part is not included.
+- 16 built-in checks; all pass.
+
+### 26e. Compared after the push
+
+- **With PYP21r** (`compare_d7d_output.txt`): **23 of 23 rows equal**. They cover eq. hydrogen (lines 1863–1876), operator by operator, and eq. hydrogen:diff (lines 1880–1888) at n = 2 to 5, constant and L parts. The constant rows use the printed χ₀ = 1/6. All 15 cited fragments are on their lines.
+- **With A₆₁ from sources other than PYP21r** (`compare_d7e_output.txt`): **8 of 8 rows equal**.
+  - The sources are CODATA 2022 and YPP19, as C8 transcribed them; the expressions are imported, not retyped.
+  - The row tested: 2 × the L coefficient = A₆₁(nS) − A₆₁(1S), for n = 2 to 5.
+  - Why it must hold: PYP21r rescales its Bethe-logarithm part by α², so after λ → 1 that part has no ln α; at Z = 1 every ln α⁻² of the one-loop self-energy sits in E_SE^A's L terms.
+  - What it tests: the L coefficients that survive in hydrogen (S_HR's, the leftover's, [Z²/r⁴]'s and the E₀δ term's), with our own hydrogenic values. It does not test χ₀ or the constant parts.
+  - This is the first check of E_SE's first-order part against sources other than PYP21r. YPP19 shares authors with PYP21r; CODATA 2022 is a compilation.
+
+### 26f. Mistakes and corrections in run 17
+
+None changed a value. All were caught before a push of the affected file.
+- The first `d7_sum.py` held a dead line (a no-op expression), removed.
+- It also had a "check" with no reason behind it: that no ln 2 is left in the q block's constant. It is now reported as an observation (the coefficient is 0).
+- In `compare_d7c.py`, two cited line numbers were wrong (1779 for 1780, 1844 for 1841). In `compare_d7d.py`, one cited fragment had the wrong form (line 2786 has no ⟨⟩). The source-line checks caught all three.
+- A first version of one test re-ran `compare_d7e.py` inside the repository folder, which rewrote a committed file (with the same content). The test now runs in a temporary copy.
+- My sources folder first lacked the `pyp21r/` and `pyp21/` subfolders the tests expect. I added them a minute after starting the fast set; no test failed.
+
+Tests: `tests/test_w5_d7c.py`, 17 tests (none slow): the stored outputs and their checks; both scripts re-run in a temporary folder and equal to their committed output; negative controls (a changed low-energy pole, a high-energy coefficient without its pole, a wrong ln Z in one hydrogenic value, changed coefficients in both comparisons); the symbols χ₀ and h₂ in exactly their blocks; no comparison row for the q constant; the cited source lines. All 17 pass with the sources (5 s).
+
+### 26g. Status of the claims
+
+New claims P-220 (D7 part 3) and P-221 (D7 part 4 with its two comparisons), at `derived`. Not checked by W5c or an expert.
+
+### 26h. Not done; next steps
+
+1. E₂ waits for the owner (21g). Once decided, the q block's constant is one more row of 26c.
+2. The coefficient δ: match the 1S limit to F_H (PYP21r line 1898, Pachucki 1993 eq. 5.116; C8 checked its constant against JCP05, CODATA22 and YPP19), then the replacement ln Λ → ln α² (Appendix app:hydr2). It needs χ₀.
+3. χ₀: derive it (the one-loop low-energy scattering off a Coulomb field), or test it with eq. (3.43) of JCP05 (physics/0603123v1, which C8 lists). The constant part of 26d's difference depends on χ₀ (for example 5 − 8 ln 2 at n = 2), so that comparison would pin χ₀, with W5c re-transcribing the source blind.
+4. The λ cancellation with E_exch (W4) and the Bethe-logarithm part (W3): C1's row 8.
+5. The Fourier transform of E_SE^B to coordinate space (SE:coord, Appendix G), then step 5 for E_SE and the total of the four terms. Then the two-field vertices on the energy shell, and D10.

@@ -8332,3 +8332,29 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Tests:** `tests/test_w5_d5.py` now has 18 tests; all 18 pass with the sources (91 s). The tests that read the claims and the task list passed on the final text.
 - Next: as above, without its step 2: E₂ waits for the owner; then the 1/ε and ln λ cancellation in E_SE's first-order part (it needs E₂ and χ), χ, the two-field vertices, the matching and E_SE's values (NOTES 25g).
 - Status: in progress
+
+## 2026-12-30 01:36 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 17)
+- Did:
+  - CI's last run on main was cancelled (at 801ce04), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. In this run E₂ enters only as an unknown symbol, and no comparison contains it.
+  - Added up E_SE's first-order part from our own pieces, derived in runs 7 to 16: the second-order leftover and the low-, middle- and high-energy parts (stage D7 part 3). Two inputs stayed unknown: E₂, and χ, a constant of the electron's effective Hamiltonian that the paper takes from another paper.
+  - Then took the one-electron (hydrogen) limit for 1s to 5s and formed n³E(nS) − E(1S). In that difference the term the paper fixes by matching (δ) drops out (stage D7 part 4).
+  - Each step was pushed before a separate script compared it.
+- Found:
+  - **The 1/ε poles cancel in every term, as they must, if and only if χ's pole is −1/3.** Three separate terms each require that value, and it is the paper's. So χ's pole now follows from our derivation; χ's finite part is still an input.
+  - **Our sum equals the paper's totals (PYP21r's eq:setot:1 and eq:setot:2): 59 of 59 compared rows.** Two of them use the paper's finite part of χ. Not compared: one constant that contains E₂.
+  - **The hydrogen limit equals the paper's: 23 of 23 rows.**
+  - **Its ln α part equals the known one-loop coefficient A₆₁ of hydrogen nS, from CODATA 2022 and from YPP19: 8 of 8 rows.** This is the first check of this part of E_SE against sources other than the paper.
+  - No new error found. Not blind: I had read these equations before writing code. Not checked by the blind checker W5c or an expert. New claims P-220 and P-221 (derived).
+  - **Mistakes**, none affecting a value, all caught before the affected file was pushed:
+    - a "check" with no reason behind it, now reported as an observation;
+    - three wrong line numbers or fragments in comparison scripts, caught by their own source checks;
+    - a test that rewrote a committed file (with the same content), now run in a temporary copy.
+  - **Tests:**
+    - The fast set, in four parallel parts (01:14 to 01:26, before the new tests existed): 2,611 passed, 6 skipped, none failed.
+    - The new file `tests/test_w5_d7c.py` in full, with the sources: 17 passed (5 s).
+    - The tests that read the claims and the task list passed on the final text.
+  - **Spend** before this run: W5's runs 1 to 16, $174.36. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next: E₂ waits for the owner. Then δ, by matching the 1s limit to the known hydrogen result (it needs χ's finite part), and χ's finite part itself: derive it, or test it with eq. (3.43) of Jentschura et al. 2005. Then the cancellation of the cutoff λ, the Fourier transform of the electron–electron terms, and E_SE's values (NOTES 26h). W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress
