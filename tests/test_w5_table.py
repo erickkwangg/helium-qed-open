@@ -1,4 +1,4 @@
-"""Tests of W5's per-term table (helium/w5/table_w5.py, W5 run 24). Fast: the script only reads stored values."""
+"""Tests of W5's per-term table (helium/w5/table_w5.py, W5 runs 24 and 25). Fast: the script only reads stored values."""
 
 import copy
 import json
@@ -56,11 +56,21 @@ def test_rows_agree_with_their_rules_and_earlier_comparisons():
     d = json.loads((W5 / "table_w5.json").read_text())
     s5 = T.load("s5_values.json")
     cs5 = T.load("compare_s5.json")
+    s8 = T.load("s8_values.json")
     for r in d["terms"]:
+        if r["row"] == "E_VP" and r["state"] == "2^3P":  # rule S8's value (W5 run 25)
+            assert r["rule"] == "S8" and r["ours"] == s8["values"]["2^3P"]["terms"]["E_VP"]["value"]
+            continue
         if r["row"] in ("E_VP", "E_rad2", "E_rad3"):
             assert r["ours"] == s5["values"][r["state"]][r["row"]]["value"]
             c = cs5[f"{r['row']} {r['state']}"]
             assert abs(Decimal(c["diff"]) - Decimal(r["diff"])) < Decimal("1e-8")
+    # the row S8 replaces stays on record and reproduces compare_s5.py's comparison
+    rep = d["replaced_by_S8"]["rows"]
+    assert [(r["row"], r["state"], r["rule"]) for r in rep] == [("E_VP", "2^3P", "S5")]
+    c = cs5["E_VP 2^3P"]
+    assert abs(Decimal(c["diff"]) - Decimal(rep[0]["diff"])) < Decimal("1e-8")
+    assert c["verdict"].replace("disagree (unconfirmed)", "more than 3U apart (unconfirmed)") == rep[0]["verdict"]
     he = [r for r in d["terms"] if r["row"] == "total of the four"][0]
     s7 = T.load("s7_values.json")
     assert he["state"] == "He+(1S)" and he["ours"] == s7["values"]["He+(1S)"]["total"]
@@ -93,6 +103,32 @@ def test_h2_path_arithmetic_on_made_up_printed_values():
         assert Decimal(tot["ours"]) == Decimal(w["A_T"]) + Decimal(w["B"]) * h2
         assert Decimal(tot["printed"]) == Decimal("4.000") and Decimal(tot["U"]) == (
             Decimal(w["u_num_A_T_joint"]) + h2 * Decimal(w["u_B"]) + Decimal("0.002"))
+
+
+def test_2_3P_rows_take_rule_s8s_values():
+    """From W5 run 25 the 2^3P E_VP, E_SE and total are rule S8's; S5 to S7's stay under replaced_by_S8."""
+    d = json.loads((W5 / "table_w5.json").read_text())
+    s6, s7, s8 = T.load("s6_values.json"), T.load("s7_values.json"), T.load("s8_values.json")
+    v = s8["values"]["2^3P"]
+    pend = {(p["row"], p["state"]): p for p in d["pending"]}
+    assert pend[("E_SE", "2^3P")]["rule"] == "S8" and pend[("E_SE", "2^3P")]["A"] == v["E_SE"]["A"]
+    assert pend[("total of the four", "2^3P")]["A"] == v["total"]["A_T"]
+    assert pend[("E_SE", "2^3S")]["rule"] == "S6" and pend[("E_SE", "2^3S")]["A"] == s6["values"]["2^3S"]["A"]
+    assert pend[("total of the four", "2^3S")]["A"] == s7["values"]["2^3S"]["A_T"]
+    rp = {(p["row"], p["state"]): p for p in d["replaced_by_S8"]["pending"]}
+    assert rp[("E_SE", "2^3P")]["A"] == s6["values"]["2^3P"]["A"]
+    assert rp[("total of the four", "2^3P")]["A"] == s7["values"]["2^3P"]["A_T"]
+    # the --h2 path on made-up printed values uses S8's A for 2^3P and S6's B
+    t5, s5, s6, s7 = inputs()
+    fake = copy.deepcopy(t5)
+    for key in fake:
+        fake[key]["value"], fake[key]["uncertainty"] = "1.000", ""
+    h2 = Decimal("0.5")
+    rows, _ = T.term_rows(fake, *T.overlay_s8(s5, s6, s7, s8), h2)
+    se = [r for r in rows if r["row"] == "E_SE" and r["state"] == "2^3P"][0]
+    assert Decimal(se["ours"]) == Decimal(v["E_SE"]["A"]) + Decimal(s6["values"]["2^3P"]["B"]) * h2
+    tot = [r for r in rows if r["row"] == "total of the four" and r["state"] == "2^3P"][0]
+    assert Decimal(tot["ours"]) == Decimal(v["total"]["A_T"]) + Decimal(s7["values"]["2^3P"]["B"]) * h2
 
 
 def test_h2_refuses_to_write_into_w5():

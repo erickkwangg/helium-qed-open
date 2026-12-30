@@ -13,7 +13,10 @@
   "2^3S: S7's terms equal S5's and S6's stored values": true,
   "2^3P: S7's terms equal S5's and S6's stored values": true,
   "rows compared before reproduce compare_s5.json and compare_s6.json": true,
-  "no value of h2 used": true
+  "no value of h2 used": true,
+  "S8 guards": true,
+  "S8 replaces S5's, S6's and S7's stored 2^3P values": true,
+  "S8 changes only 2^3P's E_VP, E_SE and total": true
  },
  "terms": [
   {
@@ -57,18 +60,18 @@
   {
    "row": "E_VP",
    "state": "2^3P",
-   "ours": "-34.3838347552363",
-   "u": "9.59e-5",
+   "ours": "-34.3838408036799",
+   "u": "7.46e-5",
    "printed": "-34.381",
    "u_ref": "5.0e-4",
-   "diff": "-0.0028347552363",
-   "U": "0.0005959",
-   "ratio": "4.76",
-   "u_exact": "0.0000959",
+   "diff": "-0.0028408036799",
+   "U": "0.00057462",
+   "ratio": "4.94",
+   "u_exact": "0.00007462",
    "verdict": "more than 3U apart (unconfirmed)",
    "status": "exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration)",
-   "first_compared_by": "compare_s5.py",
-   "rule": "S5"
+   "first_compared_by": "this script (S8's value; S5's value: compare_s5.py)",
+   "rule": "S8"
   },
   {
    "row": "E_VP",
@@ -237,14 +240,14 @@
   {
    "row": "E_SE",
    "state": "2^3P",
-   "A": "-359.258518520297",
-   "u_num_A": "1.06e-2",
+   "A": "-359.259471664901",
+   "u_num_A": "7.28e-3",
    "B": "-0.013798147643141",
    "u_B": "3.16e-9",
    "printed": "-359.257",
    "u_ref": "5.0e-4",
    "status": "exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration)",
-   "rule": "S6"
+   "rule": "S8"
   },
   {
    "row": "total of the four",
@@ -262,14 +265,14 @@
   {
    "row": "total of the four",
    "state": "2^3P",
-   "A": "-462.525693957014",
-   "u_num_A": "1.06e-2",
+   "A": "-462.526653150062",
+   "u_num_A": "7.21e-3",
    "B": "-0.013798147643141",
    "u_B": "3.16e-9",
    "printed": "-462.521",
    "u_ref": "2.0e-3",
    "status": "preregistered (section 0: W5's total by our own derivation)",
-   "rule": "S7",
+   "rule": "S8",
    "u_B50_not_in_U": "4.17e-04"
   }
  ],
@@ -519,5 +522,52 @@
   "agree": 13,
   "more than 3U apart (unconfirmed)": 8,
   "in between": 2
+ },
+ "replaced_by_S8": {
+  "rows": [
+   {
+    "row": "E_VP",
+    "state": "2^3P",
+    "ours": "-34.3838347552363",
+    "u": "9.59e-5",
+    "printed": "-34.381",
+    "u_ref": "5.0e-4",
+    "diff": "-0.0028347552363",
+    "U": "0.0005959",
+    "ratio": "4.76",
+    "u_exact": "0.0000959",
+    "verdict": "more than 3U apart (unconfirmed)",
+    "status": "exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration)",
+    "first_compared_by": "compare_s5.py",
+    "rule": "S5"
+   }
+  ],
+  "pending": [
+   {
+    "row": "E_SE",
+    "state": "2^3P",
+    "A": "-359.258518520297",
+    "u_num_A": "1.06e-2",
+    "B": "-0.013798147643141",
+    "u_B": "3.16e-9",
+    "printed": "-359.257",
+    "u_ref": "5.0e-4",
+    "status": "exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration)",
+    "rule": "S6"
+   },
+   {
+    "row": "total of the four",
+    "state": "2^3P",
+    "A": "-462.525693957014",
+    "u_num_A": "1.06e-2",
+    "B": "-0.013798147643141",
+    "u_B": "3.16e-9",
+    "printed": "-462.521",
+    "u_ref": "2.0e-3",
+    "status": "preregistered (section 0: W5's total by our own derivation)",
+    "rule": "S7",
+    "u_B50_not_in_U": "4.17e-04"
+   }
+  ]
  }
 }

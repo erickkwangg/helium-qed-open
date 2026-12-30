@@ -8,7 +8,9 @@ script, under PREREGISTRATION.md section 2.
 
 What it reads (nothing is recomputed; every value was pushed by its own rule before any comparison existed):
 - the four radiative terms: rule S5 (s5_values.json: E_VP, E_rad2, E_rad3), rule S6 (s6_values.json: E_SE),
-  rule S7 (s7_values.json: their total, with the joint u of the shared inputs);
+  rule S7 (s7_values.json: their total, with the joint u of the shared inputs); for 2^3P, E_VP, E_SE and the total
+  are rule S8's instead (s8_values.json, W5 run 25: rules S5 to S7 with Q57 of 2^3P from rule QP1, on bases up to
+  Omega = 16). The rows of S5 to S7 that S8 replaces stay in the output and the JSON ("replaced_by_S8");
 - the second-order sums: rule SH2 (sh2_value.json, S_HR of 2^3S), rule SP3 (sp3_value.json, S_HR of 2^3P),
   rule SO1 (so1_value.json, the three spin rows of 2^3S), rules PS1 and PS2 (ps1_value.json, ps2_value.json, the
   seven spin rows of 2^3P);
@@ -51,10 +53,12 @@ Status column (PREREGISTRATION.md section 0; my reading, for the humans to confi
 Guards (any failure: the script stops before writing): every rule's own guards or checks pass and every row has a
 value; S7's terms equal S5's and S6's stored values; the rows that compare_s5.py and compare_s6.py already compared
 are reproduced from their JSON (verdicts exactly; differences to within 1e-8, which covers the rounding of their
-stored strings).
+stored strings), on the values of rules S5 to S7 as stored; S8's guards pass, the values S8 says it replaces are
+S5's, S6's and S7's stored ones, and S8 changes no row but 2^3P's E_VP, E_SE and total.
 """
 
 import argparse
+import copy
 import json
 import sys
 from decimal import Decimal
@@ -92,6 +96,56 @@ SECOND = [
     ("2^3P", "3Do (Q_D)", "PS2", "3Do", "i\\epsilon^{ikl} Q^{jk}_D", False, "compare_ps2.py"),
     ("2^3P", "3Fo (Q_D)", "PS2", "3Fo", "n^3\\!F^{ijk} \\big|Q^{ij}_D", False, "compare_ps2.py"),
 ]
+
+
+S8_STATE = "2^3P"
+S8_ROWS = ("E_VP", "E_SE", "total of the four")
+
+
+def overlay_s8(s5, s6, s7, s8):
+    """Copies of rules S5, S6 and S7's values with 2^3P's E_VP, E_SE (A, u_num_A) and total (A_T, its joint u_num,
+    its terms) replaced by rule S8's. Nothing else changes (E_rad2, E_rad3, B and u(B) do not depend on Q57)."""
+    s5c, s6c, s7c = copy.deepcopy(s5), copy.deepcopy(s6), copy.deepcopy(s7)
+    v = s8["values"][S8_STATE]
+    s5c["values"][S8_STATE]["E_VP"].update(value=v["terms"]["E_VP"]["value"], u_num=v["terms"]["E_VP"]["u_num"])
+    s6c["values"][S8_STATE].update(A=v["E_SE"]["A"], u_num_A=v["E_SE"]["u_num_A"])
+    s7c["values"][S8_STATE].update(A_T=v["total"]["A_T"], u_num_A_T_joint=v["total"]["u_num_A_T_joint"],
+                                   terms={t: {"value": v["terms"][t]["value"], "u_num": v["terms"][t]["u_num"]}
+                                          for t in TERMS})
+    return s5c, s6c, s7c
+
+
+def mark_s8(rows):
+    """Label the rows that take rule S8's values."""
+    for r in rows:
+        if r["state"] == S8_STATE and r["row"] in S8_ROWS:
+            r["rule"] = "S8"
+            if r.get("first_compared_by") == FIRST["E_VP"]:
+                r["first_compared_by"] = "this script (S8's value; S5's value: compare_s5.py)"
+    return rows
+
+
+def s8_guards(s8, s5, s6, s7, trows, trows0, pending, pending0):
+    """S8's guards pass; the values S8 says it replaces are the stored ones; S8 changes nothing else."""
+    v = s8["values"][S8_STATE]
+    tol = Decimal("1e-12")
+
+    def close(a, b):
+        return (Decimal(a) - Decimal(b)).copy_abs() <= tol * max(Decimal(a).copy_abs(), Decimal(1))
+
+    rep = close(v["terms"]["E_VP"]["replaces"], s5["values"][S8_STATE]["E_VP"]["value"])
+    rep = rep and close(v["terms"]["E_SE"]["replaces"], s6["values"][S8_STATE]["A"])
+    rep = rep and close(v["total"]["replaces_A_T"], s7["values"][S8_STATE]["A_T"])
+    rep = rep and all(close(v["terms"][t]["value"], s5["values"][S8_STATE][t]["value"]) for t in ("E_rad2", "E_rad3"))
+    rep = rep and close(v["E_SE"]["B"], s6["values"][S8_STATE]["B"]) and v["E_SE"]["u_B"] == s6["values"][S8_STATE]["u_B"]
+    changed = sorted(f"{a['row']} {a['state']}" for a, b in zip(trows, trows0) if a["ours"] != b["ours"] or a["u"] != b["u"])
+    changed += sorted(f"{a['row']} {a['state']} (pending)" for a, b in zip(pending, pending0) if a["A"] != b["A"])
+    allowed = {f"{r} {S8_STATE}" for r in S8_ROWS} | {f"{r} {S8_STATE} (pending)" for r in S8_ROWS}
+    same_rows = [(a["row"], a["state"]) for a in trows] == [(b["row"], b["state"]) for b in trows0]
+    return {"S8 guards": s8["all_guards_pass"] is True and s8["rule"] == "S8",
+            "S8 replaces S5's, S6's and S7's stored 2^3P values": bool(rep),
+            "S8 changes only 2^3P's E_VP, E_SE and total": same_rows and set(changed) <= allowed
+            and len(changed) >= 1}
 
 
 def verdict(diff, U):
@@ -290,14 +344,23 @@ def main(argv=None):
               "PS1": load("ps1_value.json"), "PS2": load("ps2_value.json")}
     records = c0.load_records()
     _, t5, _ = c0.load_inputs(records)
-    trows, pending = term_rows(t5, s5, s6, s7, h2)
+    s8 = load("s8_values.json")
+    trows0, pending0 = term_rows(t5, s5, s6, s7, h2)  # rules S5 to S7 as stored: the guards and the record
+    trows, pending = term_rows(t5, *overlay_s8(s5, s6, s7, s8), h2)
+    mark_s8(trows)
+    mark_s8(pending)
     srows = second_rows(records, values)
-    g = guards(values, s5, s6, s7, trows, h2)
+    g = guards(values, s5, s6, s7, trows0, h2)
+    g.update(s8_guards(s8, s5, s6, s7, trows, trows0, pending, pending0))
+    if h2 is None:
+        g["no value of h2 used"] = g["no value of h2 used"] and all("h2" not in r for r in trows)
+    replaced = {"rows": [r for r in trows0 if r["state"] == S8_STATE and r["row"] in S8_ROWS],
+                "pending": [p for p in pending0 if p["state"] == S8_STATE and p["row"] in S8_ROWS]}
     ok = all(g.values())
     lines = []
     w = lines.append
     w("W5's per-term table: our values against PYP21 (arXiv:2103.01037v2) Tables 2, 3 and 5, under the section 2 rule")
-    w("Units alpha^7 m. Ours: estimates from rules S5, S6, S7, SH2, SP3, SO1, PS1, PS2 (He+ exact); printed values from")
+    w("Units alpha^7 m. Ours: estimates from rules S5, S6, S7, S8, SH2, SP3, SO1, PS1, PS2 (He+ exact); printed values from")
     w("helium/targets/reference_values.yaml. U = u(ours) + u(ref); u(ref) = the printed uncertainty where one is stated")
     w("(Table 3's S_HR of 2^3P), otherwise half a unit of the printed last digit; for a total, the sum of its four.")
     w("Verdicts: agree |d| <= U; in between; 'more than 3U apart (unconfirmed)' (section 2's 'disagree' needs W5c")
@@ -325,6 +388,14 @@ def main(argv=None):
         for p in pending:
             w(f"  {p['row']:<18} {p['state']:<8} ours = {p['A']} + ({p['B']}) h2, u_num(A) {p['u_num_A']}, "
               f"u(B) {p['u_B']}; printed {p['printed']} (u {p['u_ref']}) [{p['status']}]")
+    w("")
+    w("   2^3P's E_VP, E_SE and total are rule S8's: rules S5 to S7 with Q57 of 2^3P from rule QP1 (Omega = 16).")
+    w("   What S8 replaces, kept on record (rules S5 to S7, Q57 from H5 at Omega = 12):")
+    for r in replaced["rows"]:
+        w(f"  {r['row']:<18} {r['state']:<8} rule {r['rule']}: ours {r['ours']} (u {r['u']}), d = {e(r['diff'])}, "
+          f"U = {e(r['U'], 2)}: {r['verdict']} (first compared by {r['first_compared_by']})")
+    for p in replaced["pending"]:
+        w(f"  {p['row']:<18} {p['state']:<8} rule {p['rule']}: ours = {p['A']} + ({p['B']}) h2, u_num(A) {p['u_num_A']}")
     w("")
     w("2. The second-order sums (Tables 2 and 3); Q_B and Q_C rows also against twice the printed value (M3)")
     w(head)
@@ -361,7 +432,7 @@ def main(argv=None):
         if r["row"] == "E_VP" and cs5.get(f"E_VP {r['state']}", {}).get("explained") is True:
             c = cs5[f"E_VP {r['state']}"]
             why.append(f"VP3: ours minus the printed formula at our inputs is {c['ours_minus_formula']}, exactly "
-                       f"VP3's (13/126 - 13/63) Q6T/pi (compare_s5.json)")
+                       f"VP3's (13/126 - 13/63) Q6T/pi (compare_s5.json, at rule S5's inputs)")
         w(f"    {r['row']} {r['state']}: {r['verdict']}; " + ("; ".join(why) if why else "no reading found earlier"))
     w("  VP3 (NOTES 10b, 19, 29, 30): our E_VP electron-electron coefficient is 26/63, the printed one 52/63; the")
     w("  two E_VP rows above that are more than 3U apart differ from the printed formula at our inputs by exactly")
@@ -369,7 +440,7 @@ def main(argv=None):
     w("  M3 (NOTES 11d, 15d): every Q_B and Q_C row agrees with twice its printed value, the Q_D rows with the")
     w("  printed value; Table 5 counts every row twice, which is what the derived formula needs.")
     res = {"script": "table_w5.py", "h2": None if h2 is None else args.h2, "guards": g, "terms": trows,
-           "pending": pending, "second_order": srows, "verdict_counts": count}
+           "pending": pending, "second_order": srows, "verdict_counts": count, "replaced_by_S8": replaced}
     outdir.mkdir(parents=True, exist_ok=True)
     (outdir / "table_w5.json").write_text(json.dumps(res, indent=1) + "\n")
     (outdir / "table_w5_output.txt").write_text("\n".join(lines) + "\n")
