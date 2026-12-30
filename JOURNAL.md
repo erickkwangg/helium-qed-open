@@ -9071,3 +9071,38 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without that decision: step 4, the same amplitude in a second gauge (one run or less), then step 3, χ with a photon mass. These are method checks, and none changes a verdict. The owner may prefer to pause W5 until the decision.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-30 16:46 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 38)
+- Did:
+  - CI's last run on main was cancelled (at 1c8a700), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Took step 4 of run 36's plan: χ in a second gauge.
+  - Background: run 37 derived χ from the amplitude that defines it. χ is the strength of the self-energy's term in the square of the electric field. Run 37 used one choice of "gauge" for the photon (Feynman gauge). A physical result must not depend on that choice.
+  - In a general covariant gauge the photon carries an extra term with a free parameter. I computed that term in all four diagrams and in the constants that fix the electron's mass and normalization, with run 36's engine. I pushed the script before its output.
+  - Then a short second script that redoes one faulty check. I pushed it before its output too.
+- Found:
+  - **χ is the same in every covariant gauge**, exact in ε: 1/6 − 1/(3ε), plus run 37's −(4/3)ε term.
+  - **The extra term cancels between diagrams, as the script predicted before it ran.** Each diagram's extra term reduces to one simpler integral G: −G for the box and the inner self-energy, +G for the two vertex corrections. This holds exactly at every order computed. Each piece is nonzero; only the sum vanishes.
+  - Run 36's plan expected the cancellation only after run 37's averaging over the two orderings. It happens before.
+  - The mass shift and the electron's normalization do not depend on the gauge either.
+  - The controls fail as they must. For example, with the outer electrons slightly off their mass shell, the sum no longer cancels.
+  - **One check in the first script failed, but the check itself was faulty.** It tested whether the vertex's extra term is zero with a SymPy call ("expand") that does not combine fractions with different denominators. That left 179 and 84 terms that in fact sum to zero.
+  - The second script uses a proper test ("cancel"). It finds the term zero at every order, and its own control shows the proper test can fail. A second check in the first script failed only because it depended on the faulty one. Both outputs are committed as produced.
+  - **What this does not test:** the cancellation follows from an identity. So it cannot catch an error confined to the Feynman-gauge part of run 37's calculation. It does test the engine on a new kind of integral, the kinematics and the renormalization.
+  - No value changed. The per-term table's counts are unchanged: 13 agree, 2 in between, 8 more than 3U apart (each with an earlier explanation), 4 waiting for E₂.
+  - New claim P-252 (derived). Internal: no printed value used. Not blind: I knew the target. Not checked by the blind checker W5c or an expert.
+  - **Mistakes:**
+    - The faulty zero test above. I wrote the fix after seeing the output, so push-first protects it less. The fix reproduces both the failure and the zero from the same routine.
+    - Before the push, a quick run at the lowest order printed decimals. The engine's sign factor became a Python float, but only for the new integrals. The new script got exact copies of the three integral routines. Earlier steps are unchanged, and their outputs contain no decimals.
+    - Before the push, one control in my draft could not fail. I replaced it.
+  - **Tests:**
+    - The fast set, in three parallel parts on the run's final code (4282f45, 16:22 to 16:46 UTC, in a separate copy of the repository): 2,754 passed, 34 skipped, none failed. The 3 extra over run 37 are the new file's fast tests. Later commits change only text. I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+    - The new file `tests/test_w5_d1_chi_gauge.py` in full, under a second hash seed: 4 passed (17.5 minutes while sharing the machine with the fast set). Its slow test reruns both scripts and reproduces their files exactly, so both outputs are the same under two hash seeds.
+    - The tests that read the claims, the task list and the journal passed on the final text.
+  - **Spend** before this run: W5's runs 1 to 37, $363.14. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 37: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Without that decision: step 3, χ with a photon mass, likely more than one run. It is a method check and changes no verdict. The owner may prefer to pause W5 until the decision.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

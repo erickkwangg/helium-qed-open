@@ -1284,7 +1284,7 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - Spend: W3's 30 runs are logged at $571.68 and W3b's first five runs at $105.07; this run is logged by the workflow. Together they count under W3's cap of $2,000.
 
 ### W5 — Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation
-- Status: in progress (run 37, 2026-12-30, GitHub Actions run 52778727587, lead, claude-opus-5-5)
+- Status: in progress (run 38, 2026-12-30, GitHub Actions run 52785944829, lead, claude-opus-5-5)
 - Prerequisites: G2, W3
 - Notes: added by the owner on 2026-12-18. Preregistered, confirmatory for our own derivation's total (PREREGISTRATION.md section 0: H5 re-assembled these terms from the published formulas with our own expectation values; that comparison is exploratory and is not repeated here). Runs on Claude Opus 5.5 at max effort (the default). Blind checker: W5c. May span many runs; sub-tasks W5a, W5b, … if useful.
 - Sources (record the versions): PYP21 = arXiv:2103.01037v2: E_SE (lines 294–384; second order 331–383, spin traces 369–382), E_VP (386–404), E_rad2 (eq:QED2, 406–415), E_rad3 (eq:QED3, 417–429), He⁺ (679–682), Tables 2–5. PYP21r = arXiv:2012.00503v2: the derivation of E_SE and E_VP, and He⁺'s E_VP (lines 2215, 2224; the missing 1/π of C0's M2). Open questions from the setup checks: M3 (Table 5 needs the spin-dependent second-order rows of E_SE counted twice; PYP21r's `total2`, line 1955, lacks that factor 2), A2's row VP3 (a possible double count in E_VP's electron–electron coefficient, 52/63 against 26/63), and M4 (some Table 5 entries look truncated, not rounded).
@@ -1761,6 +1761,28 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - **Next** (NOTES 46h): the owner's decision on E₂. Without it: step 4, the second gauge (one run or less), then step 3, χ with a photon mass. None changes a verdict.
   - Tests: `tests/test_w5_d1_chi_hard.py`, 4 tests. 3 are fast (under 2 s): the committed values and the kernel's form; the self-energy against a Feynman-parameter route, exact in ε through w³; the symmetrization with explicit vectors. The fourth, a rerun of all three scripts that reproduces the files, is slow (about a minute). All 4 pass. The fast set: see the journal entry.
   - Spend before this run: W5's runs 1 to 36, $355.79 (`runs/log.jsonl`); W5's cap is $3,000.
+- Progress (2026-12-30, run 38, cloud): stage D1 part 2, step 4: χ of δH₃ in a general covariant gauge (46h item 2, 45b's "second gauge"). Record: NOTES section 47; claim P-252 (derived). Exact (SymPy). Internal: steps 4 and 4b read only our own committed outputs of steps 2 and 2b; no printed value is read. E₂ was not touched; the owner's decision (NOTES 21g) is still pending.
+  - **Rule step 4** (`d1_chi_gauge.py`, 180a408, pushed before any output; applied in 5c24f0e, 351 s). The photon propagator is −i[g − a kk/k²]/k², a = 1 − ξ. Its gauge part, the coefficient of a, is the pair γ^ν ⋯ γ_ν replaced by −k̸ ⋯ k̸ with one more 1/k². It is computed in all four diagrams, in Σ and in the on-shell vertex (step 1's Breit frame, through s⁶), with step 2's hard region, exact tree propagators and on-shell scheme.
+    - **Σ's gauge part is not zero, but δm_a = δZ_a = 0** (one ε for both poles). So the Ward identity holds in every covariant gauge.
+    - **The Ward pattern, a prediction stated in the rule, holds exactly:** B_a = SE_a = −G and V1_a = V2_a = +G at λ⁰, λ¹ and λ², with G a one-propagator integral; G at λ⁰ is −(2ε − 3)/(8ε(2ε − 1)(2ε + 1)). Each part is nonzero, and none is a multiple of q₁·q₂ even after symmetrization.
+    - **The sum is zero before any symmetrization**, at every order through λ². The combined numerator is zero through λ⁶ with no division. The V_a numerators divide by p₂² − 1, and SE_a's by (p₂² − 1)².
+    - Controls fail as they must: the box's term alone, V1's with the wrong sign, and the external legs off the shell (the combined numerator is then ∝ c at λ⁴).
+    - **Check 1 failed** (the vertex's gauge part vanishes through s⁶), and **check 7** (χ(a) = step 2b's χ) failed through its gate on check 1. The output is committed as produced. Checks 2 to 6, 8 and 9 pass.
+  - **Why check 1 failed:** its test, sp.expand(v) == 0, is not a zero test for sums of rational functions of ε. It left 179 and 84 terms that sum to zero. A scratch run after the output found every λ coefficient zero over a common denominator.
+  - **Rule step 4b** (`d1_chi_gauge_vertex.py`, f5c97cd, pushed before any output; applied in cc00e46, 120 s): 5 of 5 checks pass.
+    - The vertex's gauge part is zero under sp.cancel through s⁶. Step 4's test is false on the same routine, which reproduces the failure.
+    - Control: with both legs off the shell by c, the γ and P projections are ∝ c at λ², and zero at c = 0.
+    - 48 nonzero single terms each cancel in the γ and P projections.
+    - Step 4's off-shell control is retested with sp.cancel.
+    - **χ(a) equals step 2b's χ for every a**, exact in ε: −1/(3ε) + 1/6 − (4/3)ε + O(ε²).
+  - **What it settles:** χ, δm, δZ₂, F₁(0), F₁ − F₁(0) and F₂ are the same in every covariant gauge, and 45b's step 4 is done. The gauge term cancels by an identity, so this tests the engine on 1/k⁴ integrals, the kinematics and the renormalization. It cannot catch an error confined to the Feynman-gauge numerator (NOTES 47d). No value or verdict changes.
+  - **Mistakes** (NOTES 47e):
+    - check 1's zero test, above;
+    - floats from the engine's sign factor (−1) ** n for n < 0, which only 1/k⁴ reaches; found by the λ⁰ quick run and fixed before the push with exact copies of the three integral routines (steps 1 and 2 unchanged, and their outputs free of decimals);
+    - a control in the draft that could not fail, replaced before the push.
+  - **Next** (NOTES 47g): the owner's decision on E₂. Without it: step 3, χ with a photon mass (J_μ first; every zero test with sp.cancel). None changes a verdict.
+  - Tests: `tests/test_w5_d1_chi_gauge.py`, 4 tests. 3 are fast (about 4 s): the committed values as produced, with step 4b's; G at λ⁰ against Γ functions (mpmath) at two ε; Σ's gauge part against its Ward form with a fresh integral table. The fourth, a rerun of both scripts that reproduces the files, is slow (about 8 minutes). All 4 pass. The fast set: see the journal entry.
+  - Spend before this run: W5's runs 1 to 37, $363.14 (`runs/log.jsonl`); W5's cap is $3,000.
 
 ### W5c — Blind check of W5 `checker`
 - Status: todo

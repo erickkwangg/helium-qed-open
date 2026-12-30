@@ -3166,3 +3166,80 @@ The fourth, a rerun of all three scripts that reproduces the files, is slow (abo
 2. **Step 4 of 45b, the second gauge.** The general covariant gauge term (1 − ξ)k^μk^ν/k⁴ in all four diagrams, with δZ from Σ in that gauge (the Ward identity), and step 1's F₁ − F₁(0) and F₂, which are gauge-independent on the shell. The ξ terms must cancel in the symmetrized λ² kernel, not in each diagram. One run or less: the engine needs only the extra traces with k̸ ⋯ k̸ and a second power of 1/k².
 3. **Step 3 of 45b, χ_R2 with a photon mass.** J_μ(a, b) is needed first, and 45g item 3's precision applies: the subgraphs keep ε for their ultraviolet poles. It also needs the symmetrization of 46c.
 4. As before: sharper 2³P inputs after a method step. None of 2 to 4 changes a verdict.
+
+## 47. Run 38 (2026-12-30, GitHub Actions run 52785944829; Claude Opus 5.5, max effort)
+
+### 47a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 180a408 | Rule D1 part 2, step 4 (`d1_chi_gauge.py`): χ in a general covariant gauge; pushed before any output |
+| 5c24f0e | The rule applied once: `d1_chi_gauge.json` and `_output.txt`, committed as produced (checks 1 and 7 fail, 47c) |
+| f5c97cd | Rule step 4b (`d1_chi_gauge_vertex.py`): check 1 with a valid zero test, check 7 without its gate; pushed before any output |
+| cc00e46 | Step 4b applied once: `d1_chi_gauge_vertex.json` and `_output.txt` |
+| 4282f45 | Tests, `tests/test_w5_d1_chi_gauge.py` |
+| (next) | This record, claim P-252, the task entry, the journal entry |
+
+Exact (SymPy). Internal: steps 4 and 4b read only our own committed outputs of steps 2 and 2b; no printed value is read. E₂ was not touched; the owner's decision (21g) is still pending.
+
+Why this step: 46h item 1 waits for the owner, and item 2 (45b's step 4, the second gauge) fits one run.
+
+### 47b. Step 4: the gauge term in all four diagrams (`d1_chi_gauge_output.txt`, 351 s)
+
+- **What.** The photon propagator in a general covariant gauge is −i[g_μν − a k_μk_ν/k²]/k², with a = 1 − ξ (a = 0 is Feynman gauge, a = 1 Landau). Every one-loop piece is linear in a. Its gauge part, the coefficient of a, is step 2's piece with the pair γ^ν ⋯ γ_ν replaced by −k̸ ⋯ k̸ and one more 1/k², so the on-shell integrals J(2, b) enter. Everything else is step 2's: the hard region, the exact tree propagators S(p₂), on-shell renormalization and the form-factor subtraction. The gauge parts of the counterterms are computed too: Σ's, and the on-shell vertex's in step 1's Breit frame through s⁶.
+- **A prediction, stated in the rule before the run.** Next to an on-shell spin projector, k̸ = (p̸ − 1) − (p̸ − k̸ − 1) removes one propagator, and (p̸₁ + 1)(p̸₁ − 1) = p₁² − 1 = 0. The same holds next to the numerator p̸₂ + 1 of the exact S(p₂). Scaleless integrals are zero. So each diagram's gauge part reduces to one integral, G = (1/4)∫_J (1/8)Tr[(p̸₁ + 1)γ⁰(p̸₂ − k̸ + 1)γ⁰(p̸₃ + 1)]/(k⁴((p₂ − k)² − 1)), with B_a = SE_a = −G and V1_a = V2_a = +G. They should cancel in the sum with no symmetrization. 45b asked only that the gauge term drop out of the sum.
+- **Results, exact in ε:**
+  - **Σ's gauge part is not zero, but δm_a = δZ_a = 0.** A_a(w) and B_a(w) are nonzero through w³. So in dimensional regularization with one ε, the on-shell mass and Z₂ have no gauge part, and the Ward identity δZ = −F₁(0) holds in every covariant gauge.
+  - **The Ward pattern holds exactly:** B_a = SE_a = −G and V1_a = V2_a = +G at λ⁰, λ¹ (zero) and λ². G at λ⁰ is −(2ε − 3)/(8ε(2ε − 1)(2ε + 1)). Each diagram's gauge part is nonzero, and none is a multiple of q₁·q₂ even after symmetrization. So the cancellation is between diagrams: B against V1, and V2 against SE.
+  - **The sum is zero at λ⁰, λ¹ and λ², before any symmetrization.** The combined numerator λ⁴W²B_a + λ²W(V1_a + V2_a) + SE_a, with no division, is zero through λ⁶. The V_a numerators divide exactly by p₂² − 1, and SE_a's by (p₂² − 1)².
+  - So χ(a), from step 2's committed kernel plus a times the gauge part, symmetrized as in step 2b, is step 2b's χ for every a. The output prints both. But check 7 reports false, because it was gated on check 1 (47c).
+- **Controls**, each failing as it must:
+  - the box's gauge term alone leaves a nonzero sum;
+  - V1's gauge part with the wrong sign leaves a nonzero sum;
+  - with both external electrons off the shell (p₁² − 1 = p₃² − 1 = λ²c), the combined numerator is not zero. It first appears at λ⁴, the order that gives T at λ⁰: c(2ε − 3)(s11 − s22 − c)/(4ε(2ε − 1)(2ε + 1)).
+- **Checks:** 2 to 6, 8 and 9 pass. **Check 1 fails** for the γ and P projections of the vertex, and **check 7 fails** through its gate on check 1. 47c gives the reason. The output is committed as produced.
+- **Exactness (check 9).** The quick λ⁰ run before the push printed decimals. The engine writes the sign of kk^i/B0^b as Python's (−1) ** (i + b). That is the float −1.0 when the exponent is negative, which happens only with 1/k⁴ (a0 = 2). With a0 = 1, as in steps 1 and 2, the exponent is never negative where J is nonzero. Before the push, step 4 got exact copies of the three integral routines; steps 1 and 2 were not changed. No committed JSON of steps 1 to 4b has a decimal number in a symbolic field (checked while writing this record).
+
+### 47c. Step 4b: check 1 with a valid zero test (`d1_chi_gauge_vertex_output.txt`, 120 s)
+
+- **The fault.** Check 1 tested sp.expand(v) == 0. That is not a valid zero test for sums of rational functions of ε: expand does not combine terms with different denominators. It left the γ projection as 179 nonzero terms and the P projection as 84, though each sum is zero. The q projection was already zero.
+- **How it was found.** A scratch run after step 4's output, outside any rule and writing nothing, put each λ coefficient over a common denominator. All three projections were zero at every order_s from 2 to 6. The λ⁰ quick run before the push had passed check 1 only because the terms through s² happened to combine under expand.
+- **Rule step 4b** (`d1_chi_gauge_vertex.py`, f5c97cd, pushed before any output; applied in cc00e46): 5 of 5 checks pass.
+  - 1′: every λ coefficient of the three projections through s⁶ is zero under sp.cancel. Step 4's own test is false for γ and P, so the same routine reproduces step 4's failure.
+  - 2′, a control that can fail: with both legs off the shell by c (p² = p′² = 1 + λ²c), the γ and P projections are not zero. They first appear at λ², as 2c(2ε − 3)/((2ε − 1)(2ε + 1)) and −2c(2ε − 3)/(ε(2ε − 1)(2ε + 1)), and they vanish at c = 0.
+  - 3′: 48 single terms of each of the γ and P projections integrate to nonzero values. Step 4's count of 49 included one false nonzero from the same zero test.
+  - 4′: step 4's control 8c (the off-shell combined numerator), tested with sp.expand != 0, is nonzero under sp.cancel too. Step 4's check 4b also used sp.expand, but == 0 can only err toward "nonzero", so its pass stands. Step 4's other zero tests used sp.cancel.
+  - 5′: check 7 without its gate. With 1′, the vertex counterterm and the form-factor subtraction have no gauge part. So step 4's assembly is the whole gauge part, and χ(a) equals step 2b's χ for every a.
+- **So, on the shell and in the hard region,** F₁ − F₁(0) (through Q²), F₂ and F₁(0) before renormalization have no gauge part. Step 2's subtraction is the same in every covariant gauge.
+
+### 47d. What this settles
+
+- **χ is the same in every covariant gauge,** exact in ε: −(ε − 1)(ε + 1)(2ε² − ε + 2)/(6ε(2ε − 1)(2ε + 1)) = −1/(3ε) + 1/6 − (4/3)ε + O(ε²). The gauge term cancels diagram against diagram by the Ward identity, before the symmetrization of 46c. 45b's step 4 is done.
+- The renormalization constants used in step 2 (δm, δZ₂, F₁(0)) and the subtracted form factors have no gauge part in this scheme.
+- **What it does not test.** The gauge part cancels by an identity. So this check exercises the engine on a new class of integrals (1/k⁴), the on-shell kinematics, the exact tree propagators and the renormalization. It cannot detect an error confined to the Feynman-gauge numerator. That part rests on step 1's agreement with D1 and on step 2's own checks.
+- No value or verdict changes. The per-term table's counts are unchanged: 13 agree, 2 in between, 8 more than 3U apart (each with an earlier explanation), 4 waiting for E₂.
+
+### 47e. Mistakes and corrections in run 38
+
+- **Check 1's zero test** (47c). Step 4's output is committed as produced, with checks 1 and 7 failing. Step 4b was written after I had seen the output and a scratch run, so push-first protects this reading less. Two things limit that: step 4b's check 1′ reproduces both the failure and the zero from step 4's own routine, and its off-shell control shows that the corrected test can fail.
+- **Floats** in the quick λ⁰ run, before the push (47b). Fixed before the push.
+- **A control that could not fail**, in my first draft, before the push: it asked for the vertex's single λ⁰ term to be nonzero. At λ⁰ that term is the whole projection, which must vanish. I replaced it with the count of nonzero single terms (later redone with sp.cancel in 3′).
+- No scratch run at full order before the push. The λ⁰ quick run is the only run before it, and it printed the λ⁰ pieces.
+
+### 47f. Status of the claims
+
+New claim P-252 (steps 4 and 4b), at `derived`. Not checked by W5c or an expert.
+
+Tests: `tests/test_w5_d1_chi_gauge.py`, 4 tests. The 3 fast ones take about 4 s:
+- the committed values as produced (step 4's two failing checks named, the Ward pattern and the zero sum read back from the JSON, the off-shell control), and step 4b's;
+- G at λ⁰ against Γ functions evaluated by mpmath at two values of ε, from a formula written in the test;
+- Σ's gauge part against its Ward form −(p̸ − 1)G′(p)(p̸ − 1), G′(p) = (1/4)∫_J (p̸ − k̸ + 1)/(k⁴((p − k)² − 1)), with a fresh integral table (SymPy Γ functions, not the engine's), through w³.
+
+The fourth reruns both scripts and must reproduce the files. It is slow (about 8 minutes). All 4 pass; see the journal entry for the second hash seed.
+
+### 47g. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **Step 3 of 45b, χ_R2 with a photon mass.** J_μ(a, b) comes first. 45g item 3's precision applies (the subgraphs keep ε for their ultraviolet poles), and so does 46c's symmetrization. It also needs step 4b's lesson: every zero test over a common denominator (sp.cancel). Likely more than one run.
+3. A second gauge that does test the Feynman-gauge numerator would have to be non-covariant, for example Coulomb gauge. The engine has no such propagator. A judgment: not worth building while step 3 is open.
+4. As before: sharper 2³P inputs after a method step. None of 2 to 4 changes a verdict.
