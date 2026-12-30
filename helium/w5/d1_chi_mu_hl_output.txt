@@ -1,0 +1,31 @@
+W5 D1 part 2, step 3d part 2b: H_L's dipole class and the mirror of the subtraction
+(units: alpha/pi; m = 1; Feynman-gauge photon of mass mu; (4 pi)^eps Gamma(1 + eps) pulled out; per Mm = mu^(-2 eps); one unit of S = Mm/(6 eps); dipole unit Mm/(3 eps); s12 = q1.q2, Q4 = q1^2 + q2^2 (4-vectors), E = p1^2/2; Qv = q-vector squared at one vertex)
+
+Soft vertex from step 3a's engine (per Mm): {'F1_Q^0_unrenormalized': '-1/(2*epsilon)', 'F1_Q^1': '1/(6*epsilon)', 'F1_Q^2': '1/(40*epsilon)', 'F2_Q^0': '0', 'F2_Q^1': '0', 'F2_Q^2': '0'}
+  F1 soft slope over the dipole unit: 1/2
+Spinor factor S through lam^2: 1 - Qv/8
+Low-energy on-shell vertex (per Mm): {'Qv^1': '-1/(6*epsilon)', 'Qv^2': '11/(240*epsilon)'}
+QED soft vertex times S (per Mm):   {'Qv^1': '-1/(6*epsilon)', 'Qv^2': '11/(240*epsilon)'}
+Tree numerator: 3*E + x/2 + y/2 - z/2 + 2; local part: -1/2
+Two-Coulomb local parts per dipole unit (s12, Q4, E):
+  a_dj: {'s12': '-1', 'Q4': '1/2', 'E': '0'}
+  b_Darwin_in_commutator: {'s12': '0', 'Q4': '0', 'E': '0'}
+  c_G_FW: {'s12': '0', 'Q4': '-1/4', 'E': '0'}
+  c_V_FW_Darwin: {'s12': '0', 'Q4': '0', 'E': '0'}
+  c1: E/2 + u/4
+Mirror's local lam^2 part (per Mm): {'s12': '0', 'Q4': '-1/(12*epsilon)', 'E': '0'}
+Pieces in units of S: {'a_dj': {'s12': '-2', 'Q4': '1', 'E': '0'}, 'c_G_FW': {'s12': '0', 'Q4': '-1/2', 'E': '0'}, 'minus_mirror': {'s12': '0', 'Q4': '1/2', 'E': '0'}}
+Rest = dip x (a + b + c) - mirror (per Mm): {'s12': '-1/(3*epsilon)', 'Q4': '1/(6*epsilon)', 'E': '0'}; units of S: {'s12': '-2', 'Q4': '1', 'E': '0'}
+Part 2a's left for H_L and the mirror (per Mm): {'E': '0', 'Q4': '1/(6*epsilon)', 's12': '-1/(3*epsilon)'}
+Word A + F4 + rest (per Mm): {'s12': '(1 - epsilon)/(3*epsilon)', 'Q4': '0', 'E': '0'}; run 41's soft region: (1 - epsilon)/(3*epsilon)
+Negative controls: {"dj_wrong_sign": false, "mirror_left_out": false, "G_FW_correction_left_out": false, "S_without_Darwin_term_matches": false, "vertex_without_four_p_words_matches": false, "vertex_without_four_p_words_E_dependence": "Qv/(3*epsilon)"}
+
+check 1_velocities_and_Darwin_factor_from_the_definitions: pass
+check 2_engine_regions_hard_equals_D1_and_sum_equals_committed_photon_mass: pass
+check 3_F2_soft_components_vanish: pass
+check 4_single_potential_matching_exact_in_eps_no_E_dependence: pass
+check 5_tree_from_its_trace_and_its_local_part: pass
+check 6_kernels_dj_Darwin_relativistic_Born_series: pass
+check 7_rest_equals_left_and_words_give_the_soft_region: pass
+check 8_negative_controls_fail: pass
+all checks pass: True  (20.0 s)
