@@ -10417,3 +10417,39 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without those (NOTES 84h): rule PT10, a new row on the larger basis in four parts, with Y1 as check D's test vector, pushed before its parts. It needs a small change so the code takes the test vector as an input. Its forecast must allow for failure, as Y1 is only marginal. It needs a run of its own. Or the other entries of 84h.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-31 21:01 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 76)
+- Did:
+  - CI's last completed run on main was cancelled (at 55def71), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - A self-check (check D) has blocked the largest piece of the 2³P spin sum on the larger basis three times. The cause is rounding of one input, built from a random test vector y.
+  - Run 75's rule PT9 found one other test vector that could pass, but only just: the same random y with equal weight on each basis function (Y1).
+  - Rule PT10 forms the two rows on the larger basis again, in four parts, with Y1 as check D's test vector. Everything else is as in run 69's rule PT4. The code now takes the test vector as an input; without it, it runs exactly as before (tested).
+  - PT10 was pushed at 20:25 UTC, before any part ran, with its checks and a forecast fixed. The forecast allowed for failure.
+  - The four parts ran at once for about 21 minutes, then the merge for 10 minutes. Each output was committed as produced.
+- Found:
+  - **Every check passed, so PT10 gives a value for both rows.** With Y1, check D's gap is 1.6 × 10⁻⁴ (³Pᵒ) and 2.1 × 10⁻⁶ (¹Pᵒ), against its limit of 10⁻³. With the old y, on the same points and the same CPU type, it was 3.0 × 10⁻⁴ and 2.9 × 10⁻³.
+  - The rows are exactly the candidates of run 69's PT4. Nothing in them depends on the test vector, and every other sum repeated PT4's bit for bit.
+  - **The ³Pᵒ row, the largest piece of the 2³P spin sum's uncertainty, gets sharper:** −0.015 992 641, u 6.3 × 10⁻⁵ α⁷m, against the row in use, −0.015 961 474, u 1.29 × 10⁻⁴. Its uncertainty halves.
+  - The ¹Pᵒ row moves by 2 × 10⁻⁸; its uncertainty rises from 1.8 to 3.3 × 10⁻⁷, as its noise term grows with the basis.
+  - The ³Pᵒ margin is thin: its gap is 6.3 times below the limit. Run 75 called Y1 "marginal", and it was.
+  - Nothing changes in any total or table yet. A later rule must put these rows in. By arithmetic, the 2³P total would then move by −0.0042 kHz. It cannot matter for the anomaly (477 kHz).
+  - The forecast was right on every check, on the range of both gaps, on the rows and on the times.
+  - New claim P-292 (derived). Not blind: PT4's rows were known, so only check D's numbers were new. Not checked by the blind checker W5c or an expert.
+  - **Mistakes** (none changed a value):
+    - The parts' recorded times leave out the state (about 4 minutes), unlike PT4's. The rule's text does not say so.
+    - My small-basis test first had limits too tight for its crude quadrature. I fixed it before the push.
+  - **Tests:**
+    - The fast set ran in three parallel parts on the run's starting commit (ad4bdff, 20:14 to 20:56 UTC, in a separate copy of the repository, beside the rule's steps): 3,740 passed, 34 skipped, none failed.
+    - Two existing code files were changed: check D's test vector became an optional input. The ten earlier PT test files and S11's ran in full on the changed code: 189 passed.
+    - New: the rule and `tests/test_w5_pt10.py`, 11 tests (10 fast, about 1 s; one slow, about 30 s). All 11 ran before the push and pass.
+    - The tests that read the claims, the task list and the journal passed on the final text (`test_agent_tools.py`, `test_w2_gate_summary.py`, `test_w3c_el2p_value.py`, `test_n2_tn_assembly.py`, `test_w2_bethe_spark.py`).
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 75, $667.25. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 75: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Also for the owner, unchanged (NOTES 72h item 2): how S_HR's uncertainty is set.
+  - Without those (NOTES 85h): rule S19, which puts PT10's two rows into the 2³P spin sum and the per-term table, pushed before its values. Then the other entries of 85h.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

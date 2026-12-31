@@ -6925,3 +6925,99 @@ Tests: `tests/test_w5_pt9.py`, 10 tests (one slow: the whole rule on a small bas
 3. **Without those:**
    - **Rule PT10:** PT1's ³Pᵒ and ¹Pᵒ rows at (Ω, order) = (12, 10) formed anew in four parts, with check D's y = Y1 for each family (its own S's diagonal), pushed before its parts. That needs `quadrature_sums` (and `pt_split_p`'s parts) to take one y per family as input, instead of drawing one y from its fixed seed. The scale factor can be applied exactly at assembly, as the forms are bilinear. Check D's limit stays PT1's 10⁻³. The forecast must allow for failure: Y1 is only "marginal". About 30 minutes of parts plus the merge, so it needs a run of its own.
    - As before: PS2's ³Pᵒ (Q_D) row on a larger ³Pᵒ basis (read PS2's code first); the ³Dᵒ (Q_B) row at Ω_D = 13 or the ¹Dᵒ (Q_C) row, each in a run of its own; the ³Fᵒ row at Ω_F = 12 and double-double rows for a fourth 2³S step (both `needs-spark`).
+
+## 85. Run 76 (2026-12-31, GitHub Actions run 53030876192; Claude Opus 5.5, max effort)
+
+### 85a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 0963b53 | Rule PT10 (`pt10_spin_rows_y1_p.py`), its vectors file (`pt10_rows/pt10_vectors.json`, formed once by the rule's `vectors` step, 422 s, no quadrature number), check D's y as an optional input of `pt_transformed_p.quadrature_sums` and `pt_split_p`, and `tests/test_w5_pt10.py` (11 tests, one slow, all run before the push); pushed at 20:25:52 UTC, before any part |
+| a269a45 | PT10's four parts (`pt10_rows/parts/`), committed as produced |
+| df00c0d | PT10's row, merged once from the four parts (`pt10_rows/pt10_O12_n10.json`), committed as produced |
+| 2c3181e | PT10 applied once: `pt10_value.json` and `pt10_value_output.txt`, committed as produced: **every check passes, so PT10 gives a value for both rows** |
+| (next) | This record, claim P-292, the task entry, the journal entry |
+
+Estimates. Internal: PT10 reads only our own committed rows, parts and values; no printed value enters. PT10 changes no total or table. E₂ was not touched; the owner's decision (21g) is still pending.
+
+**Why this step.** 84h items 1 and 2 wait for the owner. Item 3's first entry was rule PT10: PT1's ³Pᵒ (Q_B) and ¹Pᵒ (Q_C) rows of 2³P at (Ω, order) = (12, 10) formed anew in four parts, with check D's test vector y = Y1 of PT9 for each family. PT9's reading RF made Y1 (PT1's y with each component divided by √S_mm, scaled so the check's corrections have the rows' size) the only candidate, and only "marginal" (84c, 84d). PT9 measured rounding models, not the code's own rounding; only a row formed with Y1 shows whether check D then passes. If it does, PT1's two rows get one state basis further (PT4's candidate u of the ³Pᵒ row is 6.3 × 10⁻⁵, against PT1's 1.29 × 10⁻⁴, the largest piece of u(S_spin(2³P))).
+
+Not blind. Known before PT10 was written: PT1's to PT9's rows, values, u, check numbers and outputs, among them PT4's committed parts and row at (12, 10) with PT1's y. So PT10's rows, u and every check except check D's numbers were foreseen (PT10's docstring says so). No quadrature with Y1, or with any y other than PT1's, existed before the push. Before the push the rule's code ran end to end only on a tiny basis (Ω = 2, order 3), and the vectors file was formed (it holds no quadrature number).
+
+### 85b. Rule PT10 (docstring of `pt10_spin_rows_y1_p.py`, pushed in 0963b53)
+
+- **The one change from PT4: check D's y.** `pt_transformed_p.quadrature_sums` takes it as an optional input, one y per family; without it the code path is PT1's (tested bit for bit at a tiny basis). `pt_split_p.run_part` passes it through, and `merge_sums` requires each family's y to be the same in every part, as it did for PT1's one y. `assemble_variant` reads the family's own y; nothing else in it changed.
+- **The vectors** (formed once, committed with the rule, `pt10_rows/pt10_vectors.json`): per family, y = λ × Y1, Y1_m = y0_m / √S_mm, y0 PT1's y (seed 20261230), S the family's exact overlap matrix at Ω = 12 in 512 bits, λ PT9's committed scale factor for Y1 (5.78 × 10⁻⁴ for ³Pᵒ, 9.96 × 10⁻⁴ for ¹Pᵒ), rounded to doubles.
+- **Row:** (12, 10), from exactly four one-thread parts (chunks c with c mod 4 = k), merged once on two threads; PT1's settings otherwise unchanged.
+- **Value, u and checks (7) to (9):** PT4's, unchanged (`pt4.variant_value`).
+- **Checks (1) to (6):** PT1's (1) to (5) (check D with Y1, its limits PT1's: s_g to 10⁻⁴, transformed = plain to 10⁻³ of the forms' scale); PT4's (6a) to (6c) and (6e); (6d) PT4's with PT10's parts; (6f) the vectors: PT10's file, the row's state, PT9's λ exactly, PT9's checks pass and RF gives Y1 a candidate, and every part holds each family's y equal to the file's, with no part holding PT1's single y.
+- **Information:** check D's numbers beside PT4's (PT1's y, the same points and CPU type) and PT7's; PT9's M1 power law for Y1 at PT5's ε*; each part's y-free sums against PT4's committed part; the rows' change from PT4's candidates.
+- **Use:** PT10 changes no total or table; if it gives a value for a row, a later rule, pushed before its values, may put it in S_spin(2³P) in place of PT1's.
+- **Forecast** (not part of the rule; Y1 is only "marginal", so it allows for failure): check D's s_g part below 10⁻⁶; its gap between 10⁻⁶ and 5 × 10⁻⁴ for both families (PT9's M1 law at ε*: 2.0 × 10⁻⁵ and 9.2 × 10⁻⁵), check D passing, with about one chance in three of a failure for at least one family; every other check passes; the y-free sums equal PT4's exactly, so the rows equal PT4's candidates ('full' ³Pᵒ −0.015 992 641 179, u 6.29 × 10⁻⁵; ¹Pᵒ −0.057 030 349 120, u 3.32 × 10⁻⁷); parts 20 to 35 minutes, merge 8 to 15 minutes.
+
+### 85c. The parts, row and result (`pt10_value_output.txt`; estimates)
+
+- **The vectors:** 422 s (the state 253 s, the singlet matrices 168 s), beside the fast test set, AMD EPYC 9V74. N = 910 and PT4's energy string.
+- **The parts:** four processes at once, one thread each, 20:25:56 to about 20:47 UTC, peak 1.97 GB each, AMD EPYC 9V74, 710 chunks and 1,065,000 points each (part 3: 1,064,960). Each part records 1,017 to 1,019 s: that excludes the state, which PT10 forms before it calls `pt_split_p.run_part`, to check it against the vectors file (PT4's records include it). **The merge:** 619 s (the state and exact matrices 219 s), two threads, peak 2.43 GB, 20:47:30 to 20:58:50 UTC.
+- **Every check passes.** (1) norm 2.4 × 10⁻¹¹; (2) check A 2.3 × 10⁻¹⁶; (3) check B 2.9 × 10⁻¹⁵; (4) check C 2.7 × 10⁻⁶; **(5) check D with Y1: s_g 1.2 × 10⁻⁷, transformed = plain 1.6 × 10⁻⁴ (largest over both families and variants), against the limits 10⁻⁴ and 10⁻³**; (6a) to (6f), among them (6f): PT9's λ exactly, and all 8 part vectors equal the file's; and, per variant, (7), (8) and (9).
+- **Check D's gap** (variant 'full'; the same for 'nuclear'), information:
+
+| Family | PT10 (Y1) | PT4 (PT1's y; same points, same CPU type) | PT7 (PT1's y; chunks of 1000, Intel) | PT10 / PT4 | PT9's M1 median for Y1 at PT5's ε* |
+|---|---|---|---|---|---|
+| ³Pᵒ, transformed = plain | 1.59 × 10⁻⁴ | 2.96 × 10⁻⁴ | 7.45 × 10⁻⁵ | 0.54 | 2.0 × 10⁻⁵ |
+| ¹Pᵒ, transformed = plain | 2.10 × 10⁻⁶ | 2.87 × 10⁻³ | 1.38 × 10⁻⁴ | 7.3 × 10⁻⁴ | 9.2 × 10⁻⁵ |
+| s_g part (both) | 1.18 × 10⁻⁷, 1.19 × 10⁻⁷ | 5.21 × 10⁻⁸ | 5.21 × 10⁻⁸ | | |
+
+- **The y-free sums equal PT4's committed sums exactly** (all 43 keys of each part, relative difference 0). So the rows are PT4's candidates, bit for bit:
+
+| Row, variant | V(12, 10) | D12 | ρ | p | u (its largest part) | PT1's value, u |
+|---|---|---|---|---|---|---|
+| **³Pᵒ 'full' (the value)** | **−0.015 992 641 179** | −3.117 × 10⁻⁵ | 0.482 | 2.58 | **6.29 × 10⁻⁵** (2 \|D12\| 6.23 × 10⁻⁵) | −0.015 961 474 493, 1.29 × 10⁻⁴ |
+| ³Pᵒ 'nuclear' | −0.015 539 258 112 | −1.026 × 10⁻⁴ | 0.678 | 0.92 | 5.66 × 10⁻⁴ (power tail) | |
+| **¹Pᵒ 'nuclear' (the value)** | **−0.057 030 349 120** | −2.07 × 10⁻⁸ | 0.238 | none | **3.32 × 10⁻⁷** (noise 2.90 × 10⁻⁷) | −0.057 030 328 319, 1.75 × 10⁻⁷ |
+
+  - ³Pᵒ: 'full' has the smaller u, so it is the value; the variants differ by 4.5 × 10⁻⁴, within the sum of their u (6.3 × 10⁻⁴; check 9). Against PT1's value: −3.12 × 10⁻⁵, and u falls by 51 %.
+  - ¹Pᵒ: against PT1's value −2.1 × 10⁻⁸; its u rises from 1.75 to 3.32 × 10⁻⁷, as the noise term grows with the basis (PT4's reading, 78d).
+- **The forecast** was right on every check, the s_g part (below 10⁻⁶), both gaps (inside 10⁻⁶ to 5 × 10⁻⁴), the y-free sums (equal to PT4's exactly), the rows and u, the times (vectors 7.0 minutes; parts about 21 minutes of wall time; merge 10.3 minutes) and the memory. Its anchor, PT9's M1 median, was 8 times too low for ³Pᵒ and 44 times too high for ¹Pᵒ.
+
+### 85d. What this shows (readings, not results)
+
+- **With Y1 as its test vector, check D passes at (12, 10), so PT1's two rows have a value one state basis further.** The rows themselves are PT4's candidates exactly: nothing in them depends on y, and the sums repeat PT4's bit for bit on the same CPU type. What changed is only that the check which blocked them now passes.
+- **The ³Pᵒ row is the one that matters:** its u falls from 1.29 to 0.63 × 10⁻⁴ α⁷m. It cannot matter for the anomaly (0.477 MHz): 1.29 × 10⁻⁴ α⁷m is about 0.018 kHz.
+- **Arithmetic, applied by no rule:** if a later rule puts PT10's two rows in S_spin(2³P) in place of PT1's (each counted once, coefficient 1 in E_SE and the total, as S11 to S18), S_spin and the 2³P total move by −3.12 × 10⁻⁵ α⁷m (−0.0042 kHz), and S_spin's u, added linearly over its rows, falls by 6.6 × 10⁻⁵, from 3.85 to about 3.19 × 10⁻⁴.
+- **The margin is thin for ³Pᵒ.** Its gap is 1.6 × 10⁻⁴ against the limit 10⁻³, a factor 6.3; on PT9's M1 slope (1.6) that is a factor of about 3 in the rounding error. That is what RF's "marginal" said. ¹Pᵒ, which blocked PT4, now has a margin of about 500.
+- **PT9's models predicted the order of magnitude, not the numbers.** For ¹Pᵒ the real gap is 44 times below the M1 median, for ³Pᵒ 8 times above it. One draw of the code's own rounding against a median of four model draws that spread over a factor of about 20; the models remain calibrated on PT1's y only.
+
+### 85e. Limits
+
+- Check D still tests the identity with one test vector, now Y1; a pass with one y is evidence about the assembly, not a proof. PT10 used the vector that PT8 and PT9 selected from the same matrices, so its pass is not independent of that choice.
+- The rows rest on PT1's code at a basis where PT4 and PT7 showed that the rows' own rounding is 40 to 1,100 times below their noise terms (80d). PT10 does not test that further: its y-free sums are PT4's.
+- The u of the ³Pᵒ row is set by twice the last basis step, at one order; the quadrature term at Ω = 12 is carried from Ω = 6 and 10, not measured there (PT4's rule, unchanged).
+- The parts, the merge and PT4's parts all ran on an AMD EPYC 9V74; PT10 does not show how check D with Y1 behaves on another CPU.
+
+### 85f. Mistakes and corrections in run 76
+
+None changed a value.
+- The parts' recorded times (1,017 to 1,019 s) exclude the state, unlike PT4's, because PT10 forms the state before it calls `pt_split_p.run_part`. The rule's text does not say so; the wall time was about 21 minutes (85c).
+- Before the push, my tiny-basis test first asserted limits too tight for an order-3 quadrature (check D's s_g part is that quadrature's error there, 2 × 10⁻³ to 10⁻²). I set the limits from the quadrature's accuracy before the push; the rule was not changed.
+
+### 85g. Status of the claims
+
+New claim P-292 (rule PT10: every check passes; values for both rows at (12, 10); ³Pᵒ −0.015 992 641 179, u 6.29 × 10⁻⁵; ¹Pᵒ −0.057 030 349 120, u 3.32 × 10⁻⁷), at `derived`. P-285 (PT4) and P-287 (PT7) stand as their rules' records: PT10's rows are PT4's candidates, and PT4's and PT7's "no value" are unchanged. P-291 (PT9) stands. PT1's rows (P-258) stay the ones in use in S_spin(2³P) until a later rule switches them. Not checked by W5c or an expert.
+
+Tests: `tests/test_w5_pt10.py`, 11 tests (10 fast, about 1 s; one slow, about 30 s), all run before the push:
+- the constants; PT1's y; PT9's λ and its candidate test, with two made-up failures;
+- the forecast's anchor against 84d's numbers;
+- per-family y through encode, decode and merge_sums, and a refusal when a part's y differs by one unit in the last place;
+- check (6f) passing and failing five ways; check (6d) refusing PT4's parts; seven refusals;
+- the committed vectors (N, energy, λ, digests, the sign and size of 1/√S_mm, PT9's max |Y1|);
+- the whole chain at (Ω, order) = (2, 3) (slow): the y input with PT1's y gives PT1's sums bit for bit; bad inputs refused; the vectors against a float computation; two parts with Y1 merged into rows equal to PT1's unsplit rows to 10⁻¹², with check D holding to the quadrature's accuracy.
+Also run in full on the changed code: the ten earlier PT test files and S11's (189 passed, the slow tests included).
+
+### 85h. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **For the owner (72h item 2):** how S_HR's u is set; unchanged.
+3. **Without those:**
+   - **Rule S19:** rule S18 re-applied for 2³P with PT10's ³Pᵒ (Q_B) and ¹Pᵒ (Q_C) rows in S_spin in place of PT1's, everything else S18's, pushed before its values; then the per-term table switched to it (PT10's rows first compared with Table 3 there). Small; a run of its own or the start of one. Its effect is known as arithmetic (85d).
+   - Then S_spin(2³P)'s largest u parts are the ³Fᵒ (Q_D) row 1.04 × 10⁻⁴ (twice), PS2's ³Pᵒ (Q_D) row 7.5 × 10⁻⁵ (twice), PT10's ³Pᵒ row 6.3 × 10⁻⁵ and PS7's ³Dᵒ row 5.7 × 10⁻⁵. As before: PS2's ³Pᵒ (Q_D) row on a larger ³Pᵒ basis (read PS2's code first); the ³Dᵒ row at Ω_D = 13 or the ¹Dᵒ row; the ³Fᵒ row at Ω_F = 12 and double-double rows for a fourth 2³S step (both `needs-spark`).
