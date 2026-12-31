@@ -1,0 +1,22 @@
+Rule PQ1: the 3P^o (Q_D) spin row of 2^3P by PT1's transformed sum with u = T1(u_D) (estimates)
+
+Checks:
+  (1) norm: pass (max |norm_ratio - 1| = 9.2e-09)
+  (2) check A: pass (split of X 5.8e-16, of u_D 1.1e-16 (relative))
+  (3) check B: pass (max relative difference 8.9e-16)
+  (4) check C: pass (max relative difference 9.7e-07 (order 8), 9.8e-10 (order 10))
+  (5) check D: pass (s_g 9.1e-06, transformed = plain 1.1e-04 (relative))
+  (6) check E: pass (PS2's rows found for all rows: True; max |plain - PS2| = 2.1232690085304373e-12)
+  (7) negative, rho < 1: pass (T, T_plain < 0 in every row: True; rho = 0.439)
+  (8) helps, noise small: pass (|D10| 3.04e-06 against plain 7.69e-06; noise 1.1e-10 against 1 % of |value| 2.4e-05)
+  (9) below the plain bound: pass (value - u = -0.002430736215 against V_plain(10, 8) = -0.002397970946)
+
+3Po (Q_D): rows (Omega, order) -> transformed | plain | correction
+    (6,8): -0.002414674274 | -0.002378000419 | -4.356740e-03
+    (8,8): -0.002421608316 | -0.002390285318 | -4.356515e-03
+    (10,8): -0.002424650901 | -0.002397970946 | -4.356457e-03
+    (6,10): -0.002414674292 | -0.002378000427 | -4.356740e-03
+  D8 = -6.934e-06, D10 = -3.043e-06 (plain -7.686e-06), rho = 0.439, power tail 4.79e-06 (p = 2.20)
+  candidate -0.002424650901, u 6.09e-06 (basis 6.09e-06, quadrature 3.60e-11, noise 1.10e-10)
+  => 3Po (Q_D): value -0.002424650901, u 6.09e-06
+  RA: PQ1 - PS2 = -2.668e-05 (PS2 -0.002397970948, u 3.74e-05): consistent
