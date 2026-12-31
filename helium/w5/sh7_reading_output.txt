@@ -1,0 +1,30 @@
+W5 run 63: rule SH7, a fourth basis step of S_HR(2^3S) at Omega = 16 with compensated long-double sums (helium/w5/sh7_shr_ld_comp16.py); estimates; a measurement, no value; not blind
+check 1, the rows: chunk 250: N 1413, E -2.175229378236791296714, summation 'pairwise within chunks, Neumaier across chunks', host Intel(R) Xeon(R) 6975P-C, threads 1: ok; chunk 150: N 1413, E -2.175229378236791296714, summation 'pairwise within chunks, Neumaier across chunks', host Intel(R) Xeon(R) 6975P-C, threads 1: ok
+check 2, <H_R'>/(2 Z Q1) - 1, <H_R> - E4, <psi|g>, Cauchy-Schwarz plain / transformed: chunk 250: -1.37e-10, +4.98e-08, psi_g +1.0e-08, CS 0.912267002 / 0.910286649; chunk 150: -1.37e-10, +4.98e-08, psi_g +1.0e-08, CS 0.912225757 / 0.909923596
+check 3, |chunk 150 - chunk 250| of the integrals over the state: H_R 0.0e+00, H_R_prime 3.0e-12, H_R_prime_direct 0.0e+00, Q_mean 0.0e+00, Q_f 0.0e+00, Q_fprime 5.0e-12, Q_g 5.7e-11, norm_ratio 5.6e-16, psi_g 3.1e-11, psi_g_direct 1.2e-15
+check 4, SH6's file: rule SH6, reading F, D14c -4.5430440991367504e-05, checks 1_rows pass, 2_row_checks pass, 3_state_integrals pass, 4_sh5_reading pass, 5_sh2_inputs pass, 6_plain_falls pass
+check 5, plain <f|G'|f>, <f'|G'|f'> at Omega 14 and 16: -16.520240582, -2591.624280860; -16.623017770, -2598.877882294
+check 6, E at Omega 14 and 16: -2.175229378236791261728, -2.175229378236791296714
+checks: 1_rows pass, 2_row_checks pass, 3_state_integrals FAIL, 4_sh6_reading pass, 5_plain_falls pass, 6_energy_falls pass
+
+transformed S_HR, order 8, long double (Omega = 12: SH2's value row; 14: SH6's compensated rows; 16: this rule's compensated rows):
+  Omega 12, chunk 250 (SH2): 203.051122898149
+  chunk 250: Omega 14 203.051077467708, Omega 16 203.058376030821 (step +7.2986e-03)
+  chunk 150: Omega 14 203.051077215479, Omega 16 203.039396739090 (step -1.1680e-02)
+D14c = -4.5430e-05 (SH6); D16c = +7.2986e-03; r = D16c/D14c = -160.6536
+R16c = |chunk 150 - chunk 250| at Omega 16 = 1.898e-02 = 2.60e+00 |D16c|; at Omega 14 (SH6) R14c = 2.522e-07; ratio 7.52e+04
+noise model (SH2's three draws at 1e-16, information): Omega 16 9.3063e+03, 1.1270e+02, 4.4751e+04; largest 4.475e+04, 2.74e+04 times Omega 14's 1.632e+00
+every stored form: step 14 -> 16 (chunk 250), regrouping at 16 (150 - 250):
+  S_HR_transformed           +7.2986e-03 -1.898e-02
+  S_HR_plain                 +8.3460e-01 -1.028e-02
+  EA_prime_transformed       -2.6503e-04 -3.384e-03
+  EA_prime_plain             -1.0278e-01 -1.742e-03
+  T_primeprime_transformed   -4.4792e-01 -3.989e-02
+  plain_primeprime           -7.2536e+00 +4.240e-01
+  smooth_RR                  -2.6503e-04 -3.384e-03
+  smooth_PR                  +7.2986e-03 -1.898e-02
+  smooth_RP                  +7.2986e-03 -1.898e-02
+  smooth_PP                  -4.4792e-01 -3.989e-02
+
+rule SH7 gives no reading: a check failed
+No value, u, total or table changes (rule SH7's use clause).

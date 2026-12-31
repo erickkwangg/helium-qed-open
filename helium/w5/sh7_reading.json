@@ -1,0 +1,209 @@
+{
+ "rule": "SH7",
+ "checks": {
+  "1_rows": true,
+  "2_row_checks": true,
+  "3_state_integrals": false,
+  "4_sh6_reading": true,
+  "5_plain_falls": true,
+  "6_energy_falls": true
+ },
+ "all_checks_pass": false,
+ "reading": null,
+ "reading_text": null,
+ "S_HR_long_double": {
+  "12 (SH2, chunk 250)": "203.051122898149",
+  "14 (chunk 250, SH6)": "203.051077467708",
+  "14 (chunk 150, SH6)": "203.051077215479",
+  "16 (chunk 250)": "203.058376030821",
+  "16 (chunk 150)": "203.039396739090"
+ },
+ "D14c": -4.5430440991367504e-05,
+ "D16c": 0.007298563112982492,
+ "D16c_chunk150": -0.011680476389017258,
+ "r": -160.6535827897716,
+ "R16c": 0.018979291731000103,
+ "R16c_over_D16c": 2.6004148264800557,
+ "R14c": 2.5222900035259954e-07,
+ "R16c_over_R14c": 75246.27106505715,
+ "noise_model_omega16": 44750.95247120554,
+ "noise_model_omega14": 1.6322226322220672,
+ "noise_growth_14_to_16": 27417.186594381867,
+ "noise_draws_1e-16": {
+  "250": [
+   9306.312188196376,
+   112.69506246249603,
+   44750.95247120554
+  ],
+  "150": [
+   9092.292136316744,
+   154.47022226876973,
+   44966.8531652719
+  ]
+ },
+ "forms": {
+  "S_HR_transformed": {
+   "step_14_to_16": 0.007298563112982492,
+   "regrouping_150_minus_250": -0.018979291731000103
+  },
+  "S_HR_plain": {
+   "step_14_to_16": 0.8345977991889981,
+   "regrouping_150_minus_250": -0.010281099715001574
+  },
+  "EA_prime_transformed": {
+   "step_14_to_16": -0.00026503238800046347,
+   "regrouping_150_minus_250": -0.00338388062499817
+  },
+  "EA_prime_plain": {
+   "step_14_to_16": -0.10277718760600152,
+   "regrouping_150_minus_250": -0.001741769051999853
+  },
+  "T_primeprime_transformed": {
+   "step_14_to_16": -0.44791817966324743,
+   "regrouping_150_minus_250": -0.039889876038159855
+  },
+  "plain_primeprime": {
+   "step_14_to_16": -7.253601434219036,
+   "regrouping_150_minus_250": 0.4239508691048286
+  },
+  "smooth_RR": {
+   "step_14_to_16": -0.0002650256939999984,
+   "regrouping_150_minus_250": -0.003383880682000004
+  },
+  "smooth_PR": {
+   "step_14_to_16": 0.007298566801999806,
+   "regrouping_150_minus_250": -0.018979291271999932
+  },
+  "smooth_RP": {
+   "step_14_to_16": 0.007298566801999806,
+   "regrouping_150_minus_250": -0.018979291271999932
+  },
+  "smooth_PP": {
+   "step_14_to_16": -0.4479186670629929,
+   "regrouping_150_minus_250": -0.039889879747022405
+  }
+ },
+ "hosts": {
+  "250": {
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+   "numpy": "2.5.5",
+   "python": "3.12.16",
+   "commit": "c5e5ef566749d368bbdf1b8b52549dd0e6cf74cb",
+   "cpu_count": 4,
+   "openblas_kernel": "SkylakeX",
+   "numpy_cpu_features": [
+    "AVX",
+    "AVX2",
+    "AVX512BF16",
+    "AVX512BITALG",
+    "AVX512BW",
+    "AVX512CD",
+    "AVX512DQ",
+    "AVX512F",
+    "AVX512FP16",
+    "AVX512IFMA",
+    "AVX512VBMI",
+    "AVX512VBMI2",
+    "AVX512VL",
+    "AVX512VNNI",
+    "AVX512VPOPCNTDQ",
+    "AVX512_CLX",
+    "AVX512_CNL",
+    "AVX512_ICL",
+    "AVX512_SKX",
+    "AVX512_SPR",
+    "BMI",
+    "BMI2",
+    "CX16",
+    "F16C",
+    "FMA3",
+    "GFNI",
+    "LAHF",
+    "LZCNT",
+    "MMX",
+    "MOVBE",
+    "POPCNT",
+    "SSE",
+    "SSE2",
+    "SSE3",
+    "SSE41",
+    "SSE42",
+    "SSSE3",
+    "VAES",
+    "VPCLMULQDQ",
+    "X86_V2",
+    "X86_V3",
+    "X86_V4"
+   ],
+   "openblas_coretype_env": null,
+   "omp_num_threads": "1",
+   "openblas_num_threads": "1"
+  },
+  "150": {
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+   "numpy": "2.5.5",
+   "python": "3.12.16",
+   "commit": "c5e5ef566749d368bbdf1b8b52549dd0e6cf74cb",
+   "cpu_count": 4,
+   "openblas_kernel": "SkylakeX",
+   "numpy_cpu_features": [
+    "AVX",
+    "AVX2",
+    "AVX512BF16",
+    "AVX512BITALG",
+    "AVX512BW",
+    "AVX512CD",
+    "AVX512DQ",
+    "AVX512F",
+    "AVX512FP16",
+    "AVX512IFMA",
+    "AVX512VBMI",
+    "AVX512VBMI2",
+    "AVX512VL",
+    "AVX512VNNI",
+    "AVX512VPOPCNTDQ",
+    "AVX512_CLX",
+    "AVX512_CNL",
+    "AVX512_ICL",
+    "AVX512_SKX",
+    "AVX512_SPR",
+    "BMI",
+    "BMI2",
+    "CX16",
+    "F16C",
+    "FMA3",
+    "GFNI",
+    "LAHF",
+    "LZCNT",
+    "MMX",
+    "MOVBE",
+    "POPCNT",
+    "SSE",
+    "SSE2",
+    "SSE3",
+    "SSE41",
+    "SSE42",
+    "SSSE3",
+    "VAES",
+    "VPCLMULQDQ",
+    "X86_V2",
+    "X86_V3",
+    "X86_V4"
+   ],
+   "openblas_coretype_env": null,
+   "omp_num_threads": "1",
+   "openblas_num_threads": "1"
+  }
+ },
+ "seconds": {
+  "250": 1935,
+  "150": 1766
+ },
+ "peak_rss_kB": {
+  "250": 5429172,
+  "150": 5429048
+ },
+ "label": "estimates; a fourth basis step of S_HR(2^3S) at Omega = 16 with compensated long-double sums, a measurement, no value of S_HR; rule SH7 applied once; not blind"
+}
