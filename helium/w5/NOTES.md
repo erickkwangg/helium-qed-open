@@ -4170,3 +4170,100 @@ Tests: `tests/test_w5_sp4.py`, 19 tests (18 fast, about 6 s; one slow, the (8, 8
 1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
 2. **Rule S12**, as fixed in SP4 and SP5: S11 with SP5's S_HR(2³P) in place of SP3's, and the per-term table switched to it, keeping SP3's row on record. A small step, like S11 (54).
 3. Optional, as in 56h: the Q_D and D-family rows (S_spin's u is 6.7 × 10⁻⁴, of which the Q_D rows are 4.3 × 10⁻⁴). After S12, those rows and SP5's noise term would be the largest parts of the 2³P total's u. None changes a verdict unless a difference falls close to U.
+
+
+## 58. Run 49 (2026-12-31, GitHub Actions run 52865037484; Claude Opus 5.5, max effort)
+
+### 58a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 4a65cab | Rule S12 (`s12_shr_p.py`): rules S5 to S11 re-applied with SP5's S_HR(2³P) in place of SP3's, under the use rule fixed in SP4 (57b); everything else unchanged; pushed before any value of S12 |
+| f02de0d | S12 applied once: `s12_values.json`, `s12_values_output.txt`, committed as produced |
+| 44fd5b0 | `table_w5.py` takes 2³P's E_VP, E_SE and total from S12 and the 2³P S_HR row from SP5, with the replaced rows on record; `tests/test_w5_table.py` updated and extended |
+| a9b6bd3 | `tests/test_w5_s12.py` |
+| (next) | This record, claim P-263, the task entry, the journal entry |
+
+Estimates, as rules S5 to S11. Internal: S12 reads only our own committed values; no printed value enters it. E₂ was not touched; the owner's decision (21g) is still pending.
+
+**Why this step.** 57j item 1 waits for the owner. Item 2 was rule S12, fixed in advance by SP4 and SP5: SP5's sharper S_HR(2³P) existed, but no rule used it, so the 2³P total still carried SP3's. It does not wait for the owner, and it fits in one run.
+
+Not blind, and it cannot be: SP5's value and u, SP3's, and 57f's reading of S12's effect (+1.6 × 10⁻³ α⁷m, u to about 2.2 × 10⁻³) were committed before S12 was written. I also knew the printed S_HR(2³P), so I knew that SP5's row agrees with it, as SP3's does. What the rule fixes, as S8 to S11 did, is which input changes and nothing else. The rule's docstring says so.
+
+### 58b. Rule S12 (`s12_values_output.txt`)
+
+- **What changes:** for 2³P only, the input S_HR (value and u), which S5 to S11 took from SP3. S12 applies SP4's use rule in code (`use_rule`): SP5 replaces SP3 if and only if u(SP5) < u(SP3), and u is widened by |SP5 − SP3| if and only if |SP5 − SP3| > u(SP5) + u(SP3). Otherwise SP3 stays and nothing is written.
+- **Applied:** u(SP5) = 4.41 × 10⁻⁴ < u(SP3) = 1.47 × 10⁻³, so SP5 replaces SP3. |SP5 − SP3| = 7.53 × 10⁻⁴ ≤ 1.91 × 10⁻³, so there is no widening. **S_HR(2³P) = 190.798 524 876, u 4.41 × 10⁻⁴**, SP5's as stored.
+- **Everything else is S11's:** S_spin built by S11's own functions (checked equal to S11's stored value), Q₅₇ from QP2, and S5 to S7's code imported unchanged, with S8's and S10's helpers.
+- **Guards, all pass (28):**
+  - SP5's six checks pass and its value is finite; SP4 has no value; SP3 is SP3's and is the S_HR that S5's `helium_inputs` gives;
+  - S5 to S11 passed their guards; PT1's file passes S11's guard (1);
+  - with SP3's S_HR, S11's stored 2³P values are reproduced to 10⁻¹², and with QS1's Q₅₇ S9's 2³S values;
+  - only S_HR changes from those inputs;
+  - S_HR enters E_SE with coefficient exactly (5/9 + (2/3) ln(α⁻²/2))/π, E_VP with exactly −2/(15π), and nothing else (SymPy); each change from S11 is that derivative times S_HR's change, to 10⁻¹²;
+  - h₂ only in E_SE, B equal to S6's; the total's joint u not larger than the sum of the terms' u.
+- **The derivatives** (α⁻¹ = 137.035999206): dE_SE/dS_HR = 2.117 964 691, dE_VP/dS_HR = −0.042 441 318, the total 2.075 523 373.
+
+### 58c. Values for 2³P (units α⁷m; estimates; h₂ still a symbol, no value of it used)
+
+| Term | S12 | u | S11 (E_VP: S10) | u |
+|---|---|---|---|---|
+| E_SE = A + B h₂, A | −359.259 783 183 | 2.20 × 10⁻³ | −359.261 378 309 | 4.38 × 10⁻³ |
+| E_VP | −34.383 872 576 | 2.75 × 10⁻⁵ | −34.383 840 612 | 7.12 × 10⁻⁵ |
+| E_rad2, E_rad3 | unchanged | | | |
+| **Total, A_T** | **−462.526 996 440** | **2.17 × 10⁻³** (joint) | −462.528 559 602 | 4.31 × 10⁻³ |
+
+- B = −0.013 798 148, unchanged. 2³S and He⁺: unchanged.
+- In kHz (rule S5's constants): the total moves by **+0.213 kHz**, and its u falls from 0.59 to **0.30 kHz** (50 %). As 57f's reading said.
+- **What is left of that u:** S_HR 9.2 × 10⁻⁴ (SP5's noise term alone 4.9 × 10⁻⁴ of it, its order step 3.5 × 10⁻⁴), S_spin 6.7 × 10⁻⁴, E⁽⁴⁾ 3.0 × 10⁻⁴, Q₅₇ 2.2 × 10⁻⁴, the rest under 3 × 10⁻⁵ each.
+- **Effect on the preregistered row.** Once h₂ is set, 2³P's total is compared with U = u + |h₂| u(B) + 0.002 = 4.17 × 10⁻³ (u(B) is 3 × 10⁻⁹), against 6.31 × 10⁻³ with S11: about 34 % stricter. The total has still not been compared with Table 5.
+
+### 58d. The per-term table takes S12's values and SP5's row (`table_w5_output.txt`)
+
+- 2³P's E_VP, E_SE and total now carry S12's values. The rows S12 replaces (S11's E_SE and total, S10's E_VP) are printed under them and kept in the JSON (`replaced_by_S12`).
+- Section 2 lists SP5's S_HR(2³P) row in place of SP3's; SP3's row is printed under the section and kept (`replaced_by_SP5`). No script had compared SP5's value with Table 3, so the table is the first.
+- New guards, all pass:
+  - S12's: its guards pass; the values it replaces are S11's stored E_SE and total and S10's stored E_VP; E_rad2, E_rad3, B and u(B) are S5's and S6's; only 2³P's E_VP, E_SE and total change against the table with S8 to S11.
+  - SP5's: its six checks pass; the row the table shows is the value and u S12 used, not widened; only that second-order row changes.
+- **E_VP(2³P):** d = −2.873 × 10⁻³, U = 5.28 × 10⁻⁴: more than 3U apart (unconfirmed), as before (S10's: d = −2.841 × 10⁻³, U = 5.71 × 10⁻⁴). VP3's reading is unchanged: ours minus the printed formula at our inputs is VP3's (13/126 − 13/63) Q6T/π, which does not contain S_HR. A reading: with that term taken out, d would be −3.3 × 10⁻⁴, within U.
+- **S_HR(2³P):** SP5's row against the printed 190.798 218(3): d = +3.07 × 10⁻⁴, U = 4.44 × 10⁻⁴ (u(ref) is Table 3's stated 3 × 10⁻⁶): **agree** (|d|/U = 0.69). SP3's row, on record: d = −4.46 × 10⁻⁴, U = 1.47 × 10⁻³: agree (0.30).
+- **Counts unchanged:** 13 agree, 2 in between, 8 more than 3U apart (unconfirmed, each with its earlier reading), 4 pending.
+- The owner's command (33c) is unchanged: `python helium/w5/table_w5.py --h2=VALUE --outdir DIR`. It now uses S9's 2³S values and S12's 2³P values.
+
+### 58e. What this settles
+
+- 2³P's preregistered total now uses our sharpest S_HR. Its u halves, from 4.31 × 10⁻³ to 2.17 × 10⁻³ α⁷m, and its value moves by +1.56 × 10⁻³ α⁷m (+0.21 kHz), as 57f's reading said.
+- No verdict changes. The helium E_SE and totals still wait for the owner's decision on E₂.
+
+### 58f. Limits
+
+- S12 takes SP5 as it is: its u rests on one Ω step, one order step and a noise model, and SP5 was written after its value row was known (57c, 57g).
+- u is still combined linearly over all inputs, as in S5 to S11. S_HR enters E_SE and E_VP with coefficients of opposite sign; linear addition over the inputs counts its u once in the total's joint u, with the total's own derivative.
+- S12 computes nothing new: it is arithmetic on committed values.
+
+### 58g. Mistakes and corrections in run 49
+
+None changed a value or reached a pushed output.
+- My first draft of S12's dry run used a made-up SP5 value close to the real one (190.7985, u 5 × 10⁻⁴), the slip of 54f. I changed it before the first run to 190.70, u 10⁻³, which also exercises the widening path. The dry run writes no file.
+- My first draft of one test expected widening for a made-up value (190.80) whose difference from SP3's (2.23 × 10⁻³) is below the two u's added (2.47 × 10⁻³). The rule's code was right; the test's numbers were wrong. Fixed (190.801) before the test file's commit, with the no-widening case added.
+- The new test file took 21 to 22 s in full on the shared runner, near CLAUDE.md's 20-second line. Two of its four tests that run all of S12 are marked slow, so its fast part takes about 12 s.
+
+### 58h. Status of the claims
+
+New claim P-263 (S12 and the table's switch), at `derived`. Not checked by W5c or an expert. P-262 stands as written; its "Not used yet" is now out of date, and this claim records the use.
+
+Tests:
+- `tests/test_w5_s12.py`, 11 tests (9 fast, about 12 s; 2 slow, about 5 s each):
+  - a rerun of S12 in a temporary folder reproduces both committed files;
+  - the use rule redone by hand from the committed SP3, SP4 and SP5 files, and the `use_rule` function on made-up numbers (replace, widen, no widening, SP3 stays, no value);
+  - each 2³P value moves by its exact S_HR coefficient (recomputed in mpmath) times S_HR's change, and each u by the coefficient times u's change; E_rad2, E_rad3, B, Q₅₇ and S_spin are S11's;
+  - the dry run writes nothing;
+  - S12 writes nothing when guard (1) or the use rule fails, five ways.
+- `tests/test_w5_table.py` gains six tests: S12's rows with section 2's rule redone by hand and the `--h2` arithmetic on made-up printed values; SP5's S_HR row with section 2's rule by hand; four that stop the script (S12 changing E_rad2, a replaced value that is not S11's, an SP5 value S12 did not use, a failed SP5 check). Its S10 and S11 tests now find those rules' rows under `replaced_by_S12`. The file: 22 passed in about 1 s.
+
+### 58i. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. Optional, none of which changes a verdict unless a difference falls close to U:
+   - the Q_D and D-family rows (S_spin's u 6.7 × 10⁻⁴, of which the Q_D rows are 4.3 × 10⁻⁴), by transformed sums; they need the D and F bases' Laplacians first (53g);
+   - SP5's noise term (4.9 × 10⁻⁴ of the total's u) needs extended-precision sums (35b), and its order step (3.5 × 10⁻⁴) an order-12 row at Ω = 8. Each would be a new rule on new rows.
