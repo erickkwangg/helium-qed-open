@@ -9927,3 +9927,37 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without those: a third basis step for S_HR(2³S) at Ω = 14 (one run), under a rule pushed first; then S_spin's D-family and Q_D rows of 2³P (several runs).
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-31 10:50 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 62)
+- Did:
+  - CI's last completed run on main was cancelled (at 41f1839), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Took the next item for the second-order sum S_HR of 2³S (NOTES 70j item 3): a third step in basis size, from Ω = 12 to Ω = 14 (658 to 988 functions), to see whether the steps start to get smaller. The last two did not (−7.6, then −7.0 × 10⁻⁵).
+  - Rule SH5 (pushed 10:03 UTC, before its rows): the existing long-double code at Ω = 14, plus a second row that adds up the same numbers in a different grouping, to measure rounding. Two rows of 17 minutes.
+  - SH5 could not read the step (below). Rule SH6 (pushed 10:28 UTC, before its rows): the same two rows with only the way the sums are added changed: pairwise sums, and compensated sums that keep the low bits a plain sum drops. Two rows of 14 minutes.
+  - Each output was committed as produced.
+- Found:
+  - **SH5: rounding as big as the step.** Every check passes, but the two groupings differ by 4.0 × 10⁻⁵, more than the step itself (3.6 × 10⁻⁵). At Ω = 12 they differed by only 3 × 10⁻¹⁰. So that code cannot go beyond Ω = 12 for this sum.
+  - **The cause: the code adds its sums one term after another.** Changing only that (SH6) shrinks the rounding 159 times, to 2.5 × 10⁻⁷.
+  - **SH6: the step gets smaller.** Every check passes. The third step is −4.5 × 10⁻⁵, 0.65 of the one before. The rule's line was 2/3: below it, twice the last step covers what further steps would add if they keep shrinking at that rate. So, by the reading fixed in advance, 2³S's steps fall. 2³P's did not (runs 58, 59).
+  - A reading, applied by no rule: with this row, S_HR(2³S)'s uncertainty would drop from 3.3 × 10⁻⁴ to about 0.9 × 10⁻⁴. Its table row would go from "agree" (0.8 U) to "in between" (2.3 U), since our value stays above the paper's. The 2³S total's uncertainty would shrink about threefold, to about 0.03 kHz.
+  - Nothing changes in a value, total or table. Both rules say their rows may be used only once the owner decides how S_HR's uncertainty is set. It cannot matter for the anomaly (0.477 MHz).
+  - The 2³P code (run 52's SP6) adds its sums the same way. But there, regrouping moved the Ω = 14 value by only 3 × 10⁻⁶ (run 59), so this is not why 2³P's steps did not fall.
+  - New claim P-275 (derived). Not blind: the earlier rows, values and the paper's value were known; SH6 also knew SH5's output. Not checked by the blind checker W5c or an expert.
+  - **Mistakes** (none changed a value):
+    - SH5's forecast (rounding at most 10⁻⁶) was 40 times too small. I had taken the tiny rounding at Ω = 12 as a sign the code was safe one size up, without checking how it adds its sums.
+    - One threshold in my first draft of SH6's tests was too tight; I loosened it before the commit.
+  - **Tests:**
+    - The fast set, in two parallel halves on the run's starting commit (c45f061, 09:59 to 10:15 UTC, in a separate copy of the repository, beside SH5's rows): 3,232 passed, 34 skipped, none failed.
+    - No existing code or test file was changed; the run only added files (two rules, their tests, rows, readings and the record).
+    - The new files `tests/test_w5_sh5.py` and `tests/test_w5_sh6.py` in full, on the final code with the committed rows and readings: 93 passed (about 4 s).
+    - The tests that read the claims, the task list and the journal passed on the final text: 30 passed (`test_agent_tools.py`, `test_w2_gate_summary.py`, `test_w3c_el2p_value.py`, `test_n2_tn_assembly.py`, `test_w2_bethe_spark.py`).
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 61, $561.94. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 61: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Also for the owner (NOTES 71j item 2): how S_HR's uncertainty is set. For 2³S the steps now fall, so the usual rule (twice the last step) is no longer contradicted there; for 2³P the question stands.
+  - Without those: a fourth step for 2³S at Ω = 16 with the new sums (too long for one cloud row: parts, or the DGX Spark); then the 2³P spin rows, the largest part of the 2³P total's uncertainty.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress
