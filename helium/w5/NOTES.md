@@ -5734,3 +5734,147 @@ Tests: `tests/test_w5_ps3.py`, 26 tests (25 fast, about 1.5 s; one slow): the ru
    - PS1's plain ³Dᵒ (Q_B) row (u 9.8 × 10⁻⁵, now the next plain piece): the same measurement on larger D bases (PS1 stopped at Ω_D = 8, N_d = 495), with a D-only version of PS1's code.
    - As before: double-double rows for a fourth 2³S step (`needs-spark`); 2³P's Ω = 14 row of S_HR with compensated sums.
 4. Noted for later rules: a power tail fitted on tiny bases can mislead. PS2's (Ω_F = 2 to 4) put 1.75 × 10⁻⁴ beyond Ω_F = 4; PS3's rows and its two extrapolations leave 0.74 to 1.20 × 10⁻⁴ there. Local exponents over several bases say more than one fit.
+
+## 74. Run 65 (2026-12-31, GitHub Actions run 52961704147; Claude Opus 5.5, max effort)
+
+### 74a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| adb1af6 | Rule S15 (`s15_spin_ps3.py`): rule S14 re-applied for 2³P with rule PS3's ³Fᵒ (Q_D) spin row in place of PS2's in S_spin (still counted twice), everything else unchanged; pushed at 12:12 UTC, before any value of S15 |
+| 430f8ad | S15 applied once: `s15_values.json`, `s15_values_output.txt`, committed as produced: **all guards pass** |
+| 8de1cd6 | `table_w5.py` takes 2³P's E_SE and total from S15 and its ³Fᵒ (Q_D) row from PS3, with S14's and PS2's rows on record; `tests/test_w5_s15.py`; `tests/test_w5_table.py` updated and extended |
+| 3b55897 | Rule PS4 (`ps4_fo_omega9_p.py`): PS3's ³Fᵒ row at Ω_F = 9 (N_f = 1,320), the value row and a state step; PS3's code unchanged; value, u, seven checks, a forecast and a use clause fixed before any row; pushed at 12:20 UTC |
+| eaedccf | `tests/test_w5_ps4.py`, written after the push and before either row finished; the rule unchanged |
+| 8ef7c6f, 063cf67 | PS4's two rows (`ps4_rows/`), then PS4 applied once: `ps4_value.json` and `ps4_value_output.txt`, each committed as produced: **every check passes** |
+| 96a21e0 | Rule PS5 (`ps5_fo_omega10_p.py`): the same row at Ω_F = 10 (N_f = 1,716), one row at the value row's state; PS4's state term and PS3's order term carried; pushed at 12:33 UTC, before the row |
+| dd9aa3d | `tests/test_w5_ps5.py`, written after the push and before the row finished; the rule unchanged |
+| 33f7db0, e6e1573 | PS5's row (`ps5_rows/`), then PS5 applied once: `ps5_value.json` and `ps5_value_output.txt`, each committed as produced: **every check passes** |
+| (next) | This record, claims P-278 and P-279, the task entry, the journal entry |
+
+Estimates. Internal: S15 reads only our own committed values; PS4 and PS5 read only our own committed rows and values; no printed value enters any of the three. The table's ³Fᵒ comparison uses PS3's row, the one S15 uses. E₂ was not touched; the owner's decision (21g) is still pending.
+
+**Why this step.** 73h items 1 and 2 wait for the owner. Item 3's first entry was rule S15: PS3's sharper ³Fᵒ row existed, but no rule used it. It does not wait for the owner and is small. Item 3's second entry was the ³Fᵒ row further, to test whether the local power exponent keeps rising: PS3's timings put Ω_F = 9 within a cloud row (about 20 minutes, which turned out to be 9). With PS4's rows done in 9 minutes, Ω_F = 10 fit too (rule PS5). Ω_F = 11 (N_f = 2,184) would need about 10 GB and was not tried.
+
+Not blind, and S15 cannot be: PS3's and PS2's values, NOTES 73d's reading of S15's effect (S_spin −6.74 × 10⁻⁵, its u from 6.72 to 4.93 × 10⁻⁴) and its arithmetic for the table's row (0.58 U), and the printed row (−0.000495) were known before S15 was written, so S15's values were known in advance, as arithmetic on committed numbers. What S15 fixes, as S11 to S14 did, is which input changes and nothing else. For PS4, PS3's rows, steps and local exponents were known; for PS5, PS4's too. No ³Fᵒ row beyond Ω_F = 8 existed before PS4's push, nor beyond 9 before PS5's.
+
+### 74b. Rule S15 (docstring of `s15_spin_ps3.py`, pushed in adb1af6)
+
+- **What changes:** for 2³P only, one of the seven parts of S_spin: the ³Fᵒ (Q_D) row, value and u, is PS3's (P-277) in place of PS2's, still counted twice. This is the use PS3's docstring allows ("a later rule, pushed before its values, may put PS3's value and u in place of PS2's ³Fᵒ row in the 2³P assembly … as rule S11 did with PT1's rows"). PS3's clause sets no condition on u or a widening, and S15 adds none. The other six parts stay as S11 built them (PT1's ³Pᵒ and ¹Pᵒ, PS1's ³Dᵒ and ¹Dᵒ, PS2's ³Pᵒ and ³Dᵒ of Q_D), and u is still combined linearly.
+- **Everything else is S14's:** S_HR is SP7's as S14 used it, Q₅₇ is QP2's, and S5 to S7's code is imported unchanged with S8's, S10's and S11's helpers. 2³S is not touched (its values stay S13's); He⁺ is copied from S7.
+- **Guards** (any failure: no value): (1) PS3's file: its seven checks pass and it has a value; its value is its value row's and the last of its sequence; its u is exactly the sum of its basis, state, order and noise terms, and its basis term the largest of its three tails; its first row and the PS2 row of its check 5 are PS2's stored ³Fᵒ value, exactly; (2) S5 to S14 passed their guards; QP2's and PT1's files pass; the S_HR S14 used is SP7's stored value and u, not widened; (3) S11's functions give S14's stored S_spin exactly; exactly one part is "3Fo (Q_D)", PS2's, factor 2; S15's parts differ from S11's in that part only; (4) with S14's inputs the code reproduces S14's stored 2³P values to 10⁻¹²; (5) only S_spin changes; (6) S_spin enters E_SE and the total with coefficient exactly 1 and nothing else (SymPy), each value moves by its derivative times S_spin's change, and E_VP, E_rad2 and E_rad3 are exactly (4)'s; (7) h₂ only in E_SE, B is S6's; (8) the joint u is not above the sum of the terms' u.
+- **As information only:** PS3 − PS2 for the ³Fᵒ row against u(PS3) + u(PS2), and whether u(PS3) < u(PS2).
+- **Use:** S15's E_SE and total of 2³P replace S14's wherever W5 compares them; 2³P's E_VP stays S14's. The table's switch is a separate change (74d).
+
+### 74c. S15's values (`s15_values_output.txt`; estimates)
+
+Every guard passes (21 of 21).
+
+| 2³P (α⁷m) | S15 | u | Before (S14) | u |
+|---|---|---|---|---|
+| S_spin | −0.079 936 210 | 4.93 × 10⁻⁴ | −0.079 868 775 | 6.72 × 10⁻⁴ |
+| E_SE = A + B h₂, A | −359.259 658 | 1.18 × 10⁻³ | −359.259 591 | 1.36 × 10⁻³ |
+| total = A_T + B h₂, A_T | −462.526 875 | 1.17 × 10⁻³ (joint) | −462.526 808 | 1.35 × 10⁻³ |
+
+- The parts of S_spin: only the ³Fᵒ (Q_D) row changes, −0.000 411 191 (u 1.75 × 10⁻⁴; PS2) to −0.000 444 909 (u 8.58 × 10⁻⁵; PS3), each counted twice. S_spin moves by −6.743 × 10⁻⁵ and its u by −1.792 × 10⁻⁴.
+- E_VP, E_rad2, E_rad3, B and u(B) are S14's, exactly. In kHz the total is −62 975.069 (u 0.159; S14: u 0.183); it moves by −0.009 kHz.
+- The largest parts of the total's u: S_spin 4.93 × 10⁻⁴, E⁽⁴⁾ 3.02 × 10⁻⁴, Q₅₇ 2.22 × 10⁻⁴, S_HR 9.0 × 10⁻⁵, Q₂₈ 2.5 × 10⁻⁵.
+- As information: PS3 − PS2 = −3.37 × 10⁻⁵, inside u(PS3) + u(PS2) = 2.61 × 10⁻⁴; u(PS3) < u(PS2).
+- These are 73d's numbers, as expected: S15 is arithmetic on committed values.
+
+### 74d. The per-term table takes S15's values and PS3's row (`table_w5_output.txt`)
+
+- 2³P's E_SE and total (pending until h₂ is set) now carry S15's values; S14's are printed under them and kept in the JSON (`replaced_by_S15`). 2³P's E_VP stays S14's, and 2³S's rows S13's.
+- Section 2: 2³P's ³Fᵒ (Q_D) row is PS3's, first compared with PYP21 (arXiv:2103.01037v2) Table 3 here: −0.000 444 909 (u 8.58 × 10⁻⁵) against the printed −0.000495 (u 5 × 10⁻⁷, half a unit): d = +5.01 × 10⁻⁵, U = 8.63 × 10⁻⁵, **0.58 U: agree**. PS2's row, on record (`replaced_by_PS3`): 0.48 U, agree. The ratio rises because the u halves while the value moves only 8 % toward the printed one.
+- Counts unchanged: 12 agree, 2 in between, 9 more than 3U apart (unconfirmed), 4 pending.
+- New guards: S15's guards pass; it left 2³S unchanged; it replaces S14's stored E_SE and total and keeps S14's E_VP, value and u; E_rad2, E_rad3, B and u(B) are S5's and S6's; it changes nothing but 2³P's E_SE and total (against the table with S8 to S14). PS3's seven checks pass and it has a value; the row the table shows is the value and u S15 used (factor 2); it changes no second-order row but 2³P's ³Fᵒ (Q_D).
+- Once h₂ is set, 2³P's total is compared with U = u + |h₂| u(B) + 0.002 = 3.17 × 10⁻³ (u(B) is 3 × 10⁻⁹), against 3.35 × 10⁻³ with S14. The total has still not been compared with Table 5.
+- The owner's command (33c) is unchanged: `python helium/w5/table_w5.py --h2=VALUE --outdir DIR`. It now uses S15's values for 2³P's E_SE and total.
+
+### 74e. Rule PS4 (docstring of `ps4_fo_omega9_p.py`, pushed in 3b55897)
+
+- **Rows**, fixed in the rule, (Ω, Ω_F, order): (10, 9, 8), the value row, and (8, 9, 8), a state step at the same ³Fᵒ basis. Each once, one thread. PS3's committed rows (10, 7, 8) and (10, 8, 8) complete the sequence; they are read, not rerun.
+- **Code:** PS3's row (`ps3_fo_rows_p.fo_row`), imported unchanged; only the ³Fᵒ basis is new (Ω_F = 9, N_f = 1,320).
+- **Value:** V(10, 9, 8). **u**, added linearly: the basis term, the largest of 2|D9|, 8|D9| (the 1/Ω_F tail after 9) and the power tail through Ω_F = 7, 8, 9 (PS3's function); the state term 4|V(10, 9, 8) − V(8, 9, 8)|; PS3's order term, carried (1.75 × 10⁻¹², measured at Ω_F = 6); the noise term.
+- **Checks** (any failure: no value): (1) the quadrature gives the state's norm; (2) the split holds; (3) T < 0; (4) noise at most 1 % of |value|; (5) PS3's file passes its seven checks, its last two rows are its committed rows, the new rows have the N and energy of PS3's rows at the same state, and PS3's chunk, precision and noise; (6) every arb radius at most 10⁻²⁰ of its form; (7) D8 and D9 of one sign and |D9| < 0.8821 |D8|.
+- **Use:** PS4 changes no total or table. A later rule may put its row in S_spin in place of PS3's.
+
+### 74f. PS4's rows and result (`ps4_value_output.txt`; estimates)
+
+- **The rows:** 536 s and 509 s, peak 3.50 and 3.42 GB, one thread each, side by side, AMD EPYC 9V45, at 3b55897 (12:20 to 12:30 UTC). Half the time I had estimated: PS3's rows had run three at a time beside the fast set, and PS4's two ran alone, so PS3's timings overstated the cost.
+- **Every check passes.** Largest arb radius 1.5 × 10⁻¹²³ of its form.
+- V(10, 9, 8) = −0.000 449 650 323; **D9 = −4.742 × 10⁻⁶, D9/D8 = 0.823**.
+- **The local power exponent rises again:** through Ω_F = 7, 8, 9, p = 0.554 (PS3's: 0.30, 0.41, 0.49), tail 7.03 × 10⁻⁵.
+- **³Fᵒ (Q_D) = −0.000 449 650 323, u 7.03 × 10⁻⁵** (the power tail; 8|D9| is 3.79 × 10⁻⁵; state term 4.2 × 10⁻⁹; order term 1.8 × 10⁻¹²; noise 2.8 × 10⁻¹¹), against PS3's −0.000 444 909 (u 8.58 × 10⁻⁵).
+- **The forecast was right on every count:** D9/D8 between 0.78 and 0.88; p above 0.49 and below 0.75; the value between −4.56 and −4.48 × 10⁻⁴; u between 5 × 10⁻⁵ and 8.5 × 10⁻⁵; the state term below 10⁻⁶; each row under 30 minutes.
+
+### 74g. Rule PS5 (docstring of `ps5_fo_omega10_p.py`, pushed in 96a21e0)
+
+- **Row**, fixed in the rule: (10, 10, 8), once, one thread. PS3's committed row (10, 8, 8) and PS4's (10, 9, 8) complete the sequence.
+- **Code:** PS3's row, imported unchanged, as PS4 used it; only the ³Fᵒ basis is new (Ω_F = 10, N_f = 1,716).
+- **Value:** V(10, 10, 8). **u**, added linearly: the basis term, the largest of 2|D10|, 9|D10| and the power tail through Ω_F = 8, 9, 10; PS4's state term, carried (4.17 × 10⁻⁹, measured at Ω_F = 9); PS3's order term, carried; the noise term.
+- **Checks** as PS4's, on one row: (5) PS4's file passes its seven checks, its last two rows are the committed ones, and the new row has the N and energy of PS4's (10, 9, 8) row and PS3's chunk, precision and noise; (7) D9 and D10 of one sign and |D10| < 0.8945 |D9|.
+- **Use:** PS5 changes no total or table. A later rule may put its row in S_spin in place of PS3's (the row S15 uses), and would take PS5's row, not PS4's; if PS5 gives no value, PS4's.
+
+### 74h. PS5's row and result (`ps5_value_output.txt`; estimates)
+
+- **The row:** 825 s (state 34 s, quadrature 70 s, exact matrices 576 s, 512-bit solve 145 s), peak 5.82 GB, one thread, AMD EPYC 9V45, at 96a21e0 (12:33 to 12:47 UTC).
+- **Every check passes.** Largest arb radius 5.2 × 10⁻¹²⁰ of its form.
+- V(10, 10, 8) = −0.000 453 612 949; **D10 = −3.963 × 10⁻⁶, D10/D9 = 0.836.**
+- **The local power exponent rises again:** through Ω_F = 8, 9, 10, p = 0.610, tail 5.97 × 10⁻⁵.
+- **³Fᵒ (Q_D) = −0.000 453 612 949, u 5.97 × 10⁻⁵** (the power tail; 9|D10| is 3.57 × 10⁻⁵; PS4's state term 4.2 × 10⁻⁹; PS3's order term 1.8 × 10⁻¹²; noise 2.4 × 10⁻¹⁰), against PS4's −0.000 449 650 (u 7.03 × 10⁻⁵).
+- **The forecast was right on every count:** D10/D9 between 0.80 and 0.89; p above 0.554 and below 0.8; the value between −4.56 and −4.52 × 10⁻⁴; u between 4 × 10⁻⁵ and 7.0 × 10⁻⁵; the row under 30 minutes and under 8 GB.
+
+| Ω_F (N_f) | V(10, Ω_F, 8) | step | ratio | local p (and tail) through the last three |
+|---|---|---|---|---|
+| 8 (990), PS3 | −0.000 444 908 521 | −5.76 × 10⁻⁶ | 0.808 | 0.487 (8.58 × 10⁻⁵) |
+| 9 (1,320), PS4 | −0.000 449 650 323 | −4.74 × 10⁻⁶ | 0.823 | 0.554 (7.03 × 10⁻⁵) |
+| 10 (1,716), PS5 | −0.000 453 612 949 | −3.96 × 10⁻⁶ | 0.836 | 0.610 (5.97 × 10⁻⁵) |
+
+### 74i. What this shows (readings, not results)
+
+- **The ³Fᵒ row's u falls step by step, by PS3's convention:** 1.75 × 10⁻⁴ (PS2, Ω_F ≤ 4), 8.58 × 10⁻⁵ (PS3, 8), 7.03 × 10⁻⁵ (PS4, 9), 5.97 × 10⁻⁵ (PS5, 10). The local exponent has risen at every basis (0.30, 0.41, 0.49, 0.55, 0.61), each time by a little less (0.10, 0.08, 0.07, 0.06), so each power tail overstates the next one's. The 1/Ω_F tail (3.57 × 10⁻⁵) stays the low end; the two extrapolations put the limit between −4.89 and −5.13 × 10⁻⁴.
+- **Arithmetic, applied by no rule** (PS5's use clause): with PS5's row in place of PS3's in S_spin (counted twice), S_spin(2³P) would move by −1.74 × 10⁻⁵ α⁷m (−0.002 kHz) and its u would fall from 4.93 to 4.41 × 10⁻⁴; the 2³P total's joint u from 1.17 to 1.12 × 10⁻³ (0.152 kHz). The table's ³Fᵒ row would go from 0.58 U to 0.69 U from the printed −0.000495, still "agree". It cannot matter for the anomaly (0.477 MHz).
+- With PS5's row, the ³Fᵒ row (1.19 × 10⁻⁴ counted twice) would no longer be the largest single piece of S_spin's u: PT1's ³Pᵒ (Q_B) row is (1.29 × 10⁻⁴), then PS1's plain ³Dᵒ (Q_B) row (9.8 × 10⁻⁵) and the ³Pᵒ (Q_D) row (7.5 × 10⁻⁵ counted twice).
+
+### 74j. Limits
+
+- S15 computes nothing new: it is arithmetic on committed values, and its effect was known in advance (73d).
+- The ³Fᵒ row's u rests on a power law through three rows whose local exponent is still changing. It is PS1's to PS3's convention, not a bound. PS4's and PS5's u are smaller than PS3's by that convention, not by a different method.
+- PS4 measured the state step at Ω_F = 9; PS5 carries it to Ω_F = 10, and both carry PS3's order term from Ω_F = 6. Both are 10⁴ times or more below the basis term.
+- One machine (AMD EPYC 9V45), one quadrature rule (the log rule), plain sums. A transformed sum (53g) remains the route to a much smaller u.
+
+### 74k. Mistakes and corrections in run 65
+
+None changed a value.
+- To check the table script's `--h2` path after the switch, I ran it once with h₂ = −1/4 on the real printed values, writing only to a temporary folder. Earlier runs ran that path only on made-up printed values. I did not read its comparison rows (I searched its output for the rule labels only) and deleted the folder. The value of h₂ stays the owner's decision; no comparison of the helium E_SE or totals with Table 5 exists.
+- As pushed, S15 stops with a TypeError, not a clean return code, when guard (1) finds PS3's value or u inconsistent: it puts NaN in place of the row and mpmath stops on it, as S11 does (54f). I had read 54f and did not avoid it. Nothing is written either way, which is what the rule needs; I did not change the pushed rule, and the test accepts the error and checks that no file is written.
+- PS4's docstring first gave check 7's limit as 0.8820; ln(9/8)/ln(8/7) = 0.88206. Fixed before the push (the code used the exact value).
+- My first test of PS4's check 7 moved the row but not its noise row, so check 4 failed too. Fixed in the test before its commit; the rule unchanged.
+- I put Ω_F = 9 near 20 minutes from PS3's timings; it took 9. PS3's rows had run three at a time beside the fast set.
+- One wait passed the shell's two-minute limit and moved to the background; it only slept and read logs.
+
+### 74l. Status of the claims
+
+New claims, at `derived`, not checked by W5c or an expert:
+- **P-278** (rule S15 and the table's switch): S_spin(2³P) −0.079 936 210, u 4.93 × 10⁻⁴; the 2³P total −462.526 875 + B h₂, joint u 1.17 × 10⁻³; the ³Fᵒ (Q_D) row of PS3 against Table 3, 0.58 U, agree.
+- **P-279** (rules PS4 and PS5): the ³Fᵒ (Q_D) row of 2³P at Ω_F = 9 and 10.
+
+P-277 (PS3) stands; its "a later rule may switch" is now done by P-278. P-191 (PS1 and PS2) stands; PS2's ³Fᵒ row is on record, no longer in use.
+
+Tests:
+- `tests/test_w5_s15.py`, 11 tests (7 fast, about 9 s; 4 slow, each running all of S15): a rerun reproduces both files; the dry run writes nothing; S_spin by hand from the committed files, without S15's or S11's code; E_SE and the total move by S_spin's change and nothing else does; `replace_row`; five ways guard (1) fails (two of them the TypeError above); the output.
+- `tests/test_w5_table.py`, 46 tests (was 37): S15's E_SE and total of 2³P with the `--h2` arithmetic on made-up printed values; PS3's ³Fᵒ row with section 2's rule by hand (0.58 U); four ways S15's guards stop the script; three ways PS3's do. Its S14 test now finds S14's E_SE and total under `replaced_by_S15`, and its PT1 test no longer expects PS2's ³Fᵒ row.
+- `tests/test_w5_ps4.py`, 27 tests (about 0.4 s): constants and PS3's code imported unchanged; PS3's committed inputs; the value and u on made-up rows; the power tail on 7, 8, 9; seven ways to fail a check; the inputs check's fields and PS3's last two rows; the power-law boundary; refusals; applied once; the committed rows and value reproduced.
+- `tests/test_w5_ps5.py`, 24 tests (about 0.4 s): the same, for PS5's one row (PS4's committed inputs; PS4's state term and PS3's order term carried).
+
+### 74m. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **For the owner (72h item 2):** how S_HR's u is set; unchanged.
+3. **Without those:**
+   - **Rule S16** (small; it does not wait for the owner): rule S15 re-applied with PS5's ³Fᵒ row in place of PS3's in S_spin(2³P), and the table switched to it, as S15 did for PS3. Pushed before its values. It would take PS5's row, not PS4's (PS5's use clause).
+   - The ³Fᵒ row further: Ω_F = 11 (N_f = 2,184) needs about 10 GB and 25 minutes on one thread by PS5's timings (matrices about N_f², solve about N_f³); it fits a cloud row alone. Or the transformed sum (53g).
+   - The other large pieces of S_spin's u: PT1's ³Pᵒ (Q_B) row (1.29 × 10⁻⁴; three bases and a geometric tail, 53g) and PS1's plain ³Dᵒ (Q_B) row (9.8 × 10⁻⁵; PS1 stopped at Ω_D = 8), each on larger bases, as PS3 to PS5 did for ³Fᵒ. The ³Dᵒ row needs a D-only version of PS1's code.
+   - As before: double-double rows for a fourth 2³S step (`needs-spark`); 2³P's Ω = 14 row of S_HR with compensated sums.
+4. Noted for later rules: PS3's timings, taken beside other processes, put PS4's rows at twice their real cost. Time a row alone before planning around it.

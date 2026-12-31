@@ -10027,3 +10027,39 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without those (NOTES 73h): rule S15, which puts this row into the 2³P total and the table (small, one run). Then this row on still larger bases, or the next plain spin row (³Dᵒ of Q_B) on larger bases.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-31 12:52 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 65)
+- Did:
+  - CI's last completed run on main was cancelled (at 36bedc6), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - First, the small step run 64 left: rule S15 puts run 64's sharper ³Fᵒ spin row into the 2³P total and into the per-term table. Pushed at 12:12 UTC, before its values; then the table.
+  - Then the same row on larger bases, to see whether its convergence keeps speeding up: rule PS4 (Ω_F = 9, 1,320 functions; pushed 12:20 UTC; two rows of 9 minutes) and rule PS5 (Ω_F = 10, 1,716 functions; pushed 12:33 UTC; one row of 14 minutes). Each rule fixed its value, uncertainty, checks and a forecast before its rows.
+  - Each output was committed as produced.
+- Found:
+  - **S15: every guard passes.** The uncertainty of 2³P's spin sum falls from 6.7 to 4.9 × 10⁻⁴ α⁷m. The 2³P total's falls from 1.35 to 1.17 × 10⁻³ (0.18 to 0.16 kHz); its value moves by −0.009 kHz. This was known in advance: S15 is arithmetic on committed numbers.
+  - **The table:** the ³Fᵒ row, now run 64's, still agrees with the paper (0.58 U; before, 0.48 U). The counts do not change.
+  - **PS4 and PS5: every check passes.** The row's uncertainty falls again: 8.6 × 10⁻⁵ (run 64), 7.0 × 10⁻⁵ (Ω_F = 9), 6.0 × 10⁻⁵ (Ω_F = 10).
+  - **The convergence keeps speeding up.** The fitted power-law exponent rises at every basis: 0.30, 0.41, 0.49, 0.55, 0.61. So each uncertainty set by that fit is probably on the safe side.
+  - Both forecasts were right on every count.
+  - A reading, applied by no rule: with PS5's row, the 2³P total's uncertainty would fall to 1.12 × 10⁻³, and the table's row would read 0.69 U, still "agree". It cannot matter for the anomaly (0.477 MHz).
+  - PS4 and PS5 change no value, total or table. A later rule may switch the spin sum to PS5's row.
+  - New claims P-278 (S15 and the table) and P-279 (PS4 and PS5), both derived. Not blind: the earlier rows and values and the printed row were known. Not checked by the blind checker W5c or an expert.
+  - **Mistakes** (none changed a value):
+    - To check the table script after the switch, I ran its h₂ option once on the paper's real values, with a made-up h₂, into a temporary folder. Earlier runs used only made-up paper values there. I did not read its comparison rows and deleted the folder. No comparison of the 2³P or 2³S totals with the paper exists.
+    - S15 stops with an error, not a clean "no value", if PS3's file is inconsistent. Run 54 found the same flaw in rule S11, and I did not avoid it. Nothing is written either way; the test accepts it.
+    - I first rounded one of PS4's limits wrongly in its text (fixed before the push), and one PS4 test changed a row without its noise row (fixed before its commit).
+    - I estimated PS4's rows at 20 minutes from run 64's timings; they took 9. Run 64's rows ran beside other jobs.
+    - One wait passed the shell's time limit; it only slept and read logs.
+  - **Tests:**
+    - The fast set, in two parallel halves on the run's starting commit (b0d4806, 12:10 to 12:21 UTC, in a separate copy of the repository): 3,399 passed, 34 skipped, none failed.
+    - Changed: `table_w5.py` and `tests/test_w5_table.py` (46 passed, about 1.6 s). New: the three rules, `tests/test_w5_s15.py` (11 passed, about 17 s; 4 marked slow), `tests/test_w5_ps4.py` (27 passed) and `tests/test_w5_ps5.py` (24 passed), all in full on the final code with the committed rows and values. The fast parts of `tests/test_w5_ps3.py` and `tests/test_w5_s14.py`: 32 passed.
+    - The tests that read the claims, the task list and the journal passed on the final text (`test_agent_tools.py`, `test_w2_gate_summary.py`, `test_w3c_el2p_value.py`, `test_n2_tn_assembly.py`, `test_w2_bethe_spark.py`).
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 64, $582.97. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 64: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Also for the owner, unchanged (NOTES 72h item 2): how S_HR's uncertainty is set.
+  - Without those (NOTES 74m): rule S16, which puts PS5's row into the 2³P total and the table (small). Then the other large pieces of the spin sum's uncertainty, PT1's ³Pᵒ row and PS1's ³Dᵒ row, on larger bases.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress
