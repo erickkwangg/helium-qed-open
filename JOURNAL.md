@@ -9599,3 +9599,46 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without that decision: rule S14, which puts SP7's value into the 2³P total and the table (NOTES 61j), a small step like run 51's. Then, for this row: a larger basis (Ω = 12, a DGX Spark task), the integration's outer edge, and W5c's own S_HR.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-31 02:44 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 53)
+- Did:
+  - CI's last completed run on main was cancelled (at d3d5e21), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Took the small step run 52 left: rule S14. Run 52 made the second-order sum S_HR of 2³P 6.3 times sharper (rule SP7), but nothing used it yet.
+  - Background: S_HR enters two of the four terms, E_SE and E_VP, so it moves the 2³P total (a preregistered number). Rule SP6 had fixed in advance when a later rule takes the new value: only if its uncertainty is smaller, and with a wider uncertainty if old and new disagree.
+  - I wrote rule S14: rule S13's assembly for 2³P, with only S_HR swapped and that condition applied by S13's own code. Its guards check that nothing else changes. Pushed before its output, then applied once.
+  - Then switched the per-term table to it, keeping the replaced rows on record.
+  - Last, I timed what one part of a larger-basis row of S_HR (Ω = 12) would cost, with a small probe that computes no value. Run 52 had guessed it needed the DGX Spark.
+- Found:
+  - **All guards pass.** With the old S_HR put back, the old values are reproduced to 12 digits. SP7's value is taken, with no widening.
+  - **2³P's total (still with E₂'s coefficient h₂ as a symbol):**
+    - −462.526 808 + B h₂ α⁷m, u 1.35 × 10⁻³ (before: −462.526 810, u 1.82 × 10⁻³);
+    - in frequency it moves by +0.000 3 kHz, and its u falls from 0.25 to 0.18 kHz.
+  - Once the owner sets h₂, the 2³P total will be compared with a margin of 3.35 × 10⁻³ instead of 3.82 × 10⁻³, 12 % stricter. 2³S does not change.
+  - **One verdict changes.** The table compares SP7's S_HR with the paper's printed value for the first time:
+    - ours is 4.0 × 10⁻⁴ (2 parts per million) above the printed 190.798 218, 8.6 times the margin U: **"more than 3U apart (unconfirmed)"**. With the previous value (SQ1) it was "in between" (1.44 U).
+    - The value barely moved; the margin shrank 6 times. Run 52's notes predicted this.
+    - The preregistration counts a disagreement only once the blind checker (W5c) and the expert confirm it. Neither has looked, so nothing is claimed about the printed value. If both confirm it, private disclosure to the authors (POLICIES.md) is for the humans.
+    - It cannot matter for the anomaly: 0.11 kHz in the 2³P total, about 0.02 % of the anomaly. It is a test of our second-order code, or of the paper's digits.
+  - The table's counts: 12 agree, 2 in between, 9 more than 3U apart (8 with an earlier explanation; this one has none yet), 4 waiting for E₂.
+  - **The larger basis fits here.** One of four parts of an Ω = 12 row takes about 25 minutes and 2 GB. The same probe at Ω = 10 is within 5 % of run 52's measured parts. So four parts on four cores fit the sandbox's 30-minute limit, narrowly; eight parts in two waves give about 14 minutes each. No DGX Spark task is needed.
+  - New claim P-267 (derived). Not blind: the new value, the old one, the expected effect and the expected verdict were all committed before S14. Not checked by the blind checker W5c or an expert.
+  - **Mistakes:**
+    - A new test expected the wrong last line of S14's output in one failure path. The fault was the test's; fixed before its commit.
+    - The probe's first version timed each chunk together with a set-up that a real part does only once, so it read 4 times too slow at Ω = 10. I stopped it before it wrote anything and fixed it.
+    - The probe's output says the three other processes on the machine were single-threaded. They were the fast set's; I did not check their thread count.
+    - One wait passed the shell's time limit; it only slept and read logs.
+  - **Tests:**
+    - The fast set, in three parallel parts on the run's starting commit (3098ca4, 02:16 to 02:28 UTC, in a separate copy of the repository): 2,911 passed, 34 skipped, none failed.
+    - Again on the run's final code (3d5d207: the rule, its output, the table and the tests), in three parallel parts, 02:30 to 02:44 UTC, in a fresh copy: 2,926 passed, 34 skipped, none failed. The 15 extra are this run's new fast tests (7 in the new file, 8 in the table's).
+    - The probe (0e5b413) has no test: it forms no value, and nothing uses it.
+    - The new file `tests/test_w5_s14.py` in full: 11 passed (16 s). The changed file `tests/test_w5_table.py` in full: 37 passed (about 1.4 s).
+    - The tests that read the claims, the task list and the journal passed on the final text.
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 52, $488.02. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 52: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Without that decision, for the S_HR(2³P) row (NOTES 62i): the Ω = 12 row under a rule pushed first (it fits the sandbox, above), then a check of the integration's outer edge, and W5c's own S_HR.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

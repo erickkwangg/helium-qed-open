@@ -4586,3 +4586,111 @@ Tests: `tests/test_w5_sp6.py`, 27 tests (26 fast, about 20 s while sharing the m
 2. **Rule S14:** S13 re-applied with SP7's S_HR(2³P) under SP6's use rule, and the per-term table switched to it, as S13 did for SQ1. Small; it does not wait for the owner. Its S_HR(2³P) row would then be "more than 3U apart (unconfirmed)" (61f).
 3. Then, for that row: an Ω = 12 row of the "both" form (a `needs-spark` task: N about 900; the long-double code here makes it cheaper than the double one), the quadrature's outer radius, and W5c's independent S_HR.
 4. Optional, as before: the D-family and Q_D rows of 2³P (S_spin's u, 53g); 2³S's noise term needs better than long double at (12, 8) (59i).
+
+## 62. Run 53 (2026-12-31, GitHub Actions run 52884820249; Claude Opus 5.5, max effort)
+
+### 62a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 7c314d8 | Rule S14 (`s14_shr_sp7.py`): rule S13 for 2³P with SP7's S_HR in place of SQ1's, under the use rule fixed in SP6 (61c) and carried to SP7; everything else unchanged; pushed before any value of S14 |
+| 8a54526 | S14 applied once: `s14_values.json`, `s14_values_output.txt`, committed as produced |
+| e8ccbb4 | `table_w5.py` takes 2³P's E_VP, E_SE and total from S14 and its S_HR row from SP7, with the replaced rows on record; `tests/test_w5_table.py` updated and extended |
+| 3d5d207 | `tests/test_w5_s14.py` |
+| 0e5b413 | `omega12_timing_probe.py` and its output: the time and memory of one part of an Ω = 12 row in SP6's long-double form, calibrated at Ω = 10 (not a rule; no value of S_HR; 62i) |
+| (next) | This record, claim P-267, the task entry, the journal entry |
+
+Estimates, as rules S5 to S13. Internal: S14 reads only our own committed values; no printed value enters it. E₂ was not touched; the owner's decision (21g) is still pending.
+
+**Why this step.** 61j item 1 waits for the owner. Item 2 was rule S14, fixed in advance by SP6's use rule: SP7's sharper S_HR(2³P) existed, but no rule used it. It does not wait for the owner, and it fits in one run.
+
+Not blind, and it cannot be: SP7's and SP6's values and u, SQ1's, and 61f's reading of S14's effect were committed before S14 was written, and so was 61f's arithmetic for the table's row (8.6 U, "more than 3U apart"). The use rule was fixed by SP6 before its row existed (run 52), and S14 applies it as fixed. The rule's docstring says all of this.
+
+### 62b. Rule S14 (`s14_values_output.txt`)
+
+- **What changes:** for 2³P only, the input S_HR (value and u): SQ1's, which S13 used. SP7's replaces it if and only if its u is smaller, with u widened by their difference if that exceeds the two u's added. S14 applies that with S13's own `use_rule`, imported unchanged (SP6's words are SQ1's). If SQ1 stays, S14 writes nothing.
+- **Why SP7 and not SP6** (a decision of run 52, 61j, taken here): the two have the same value; SP7's u is the one SP6's text describes (61e), and it is also the larger (4.3403 × 10⁻⁵ against 4.3375 × 10⁻⁵). Guard (1) checks that the two files differ in the noise part of u only.
+- **Applied:** u(SP7) = 4.34 × 10⁻⁵ < u(SQ1) = 2.72 × 10⁻⁴, and |SP7 − SQ1| = 9.6 × 10⁻⁷ ≤ 3.15 × 10⁻⁴: replaced, not widened. So **S_HR(2³P) = 190.798 615 831, u 4.34 × 10⁻⁵**, SP7's as stored.
+- **Everything else is S13's:** S11's S_spin and QP2's Q₅₇ for 2³P; S5 to S7's code imported unchanged, with S8's and S10's helpers. 2³S is not touched (its values stay S13's). He⁺ copied from S7.
+- **Guards, all pass:**
+  - (1) SP7's nine checks pass; its value and u are finite, u is the sum of its parts, and the value is s_LD plus its stored SQ1 correction; the SQ1 value, u and correction SP7 stored are SQ1's stored 2³P ones, exactly; SP6's eight checks pass, its value is SP7's exactly, and every part of its u but the noise term is SP7's; SQ1's file passes its guards, and its 2³P S_HR is the one S13 used, not widened;
+  - (3) S5 to S13 passed their guards; QP2's checks pass; PT1 passes S11's guard (1);
+  - (4) S11's functions give S11's stored S_spin of 2³P, which S13 also stored;
+  - (5) with SQ1's S_HR, S13's stored 2³P values are reproduced to 10⁻¹²;
+  - (6) only S_HR changes from those inputs;
+  - (7) S_HR enters E_SE and E_VP with the exact coefficients (SymPy), and each change is that derivative times S_HR's change, to 10⁻¹²;
+  - (8) h₂ only in E_SE, B equal to S6's; (9) the joint u not larger than the sum of the terms' u.
+- **The dry run** uses a made-up value far from any real one (190.70, u 10⁻⁴: replaced and widened) and writes nothing. Before the push I also ran guard (1) alone on the real files, without writing anything.
+
+### 62c. Values for 2³P (units α⁷m; estimates; h₂ still a symbol, no value of it used)
+
+| Term | S14 | u | Before (S13) | u |
+|---|---|---|---|---|
+| E_SE = A + B h₂, A | −359.259 590 543 | 1.36 × 10⁻³ | −359.259 592 578 | 1.84 × 10⁻³ |
+| E_VP | −34.383 876 436 | 1.06 × 10⁻⁵ | −34.383 876 395 | 2.03 × 10⁻⁵ |
+| **Total, A_T** | **−462.526 807 661** | **1.35 × 10⁻³** (joint) | −462.526 809 655 | 1.82 × 10⁻³ |
+
+- E_rad2, E_rad3, B, 2³S and He⁺: unchanged.
+- In kHz (rule S5's constants): 2³P's total moves by **+0.000 27 kHz**, and its u falls from 0.248 to **0.183 kHz** (26 %). As 61f's reading said.
+- **What is left of 2³P's u:** S_spin 6.7 × 10⁻⁴ (now half of it), E⁽⁴⁾ 3.0 × 10⁻⁴, Q₅₇ 2.2 × 10⁻⁴, S_HR 9.0 × 10⁻⁵, Q₂₈ 2.5 × 10⁻⁵.
+- **Effect on the preregistered row.** Once h₂ is set, the 2³P total is compared with U = u + |h₂| u(B) + 0.002 = 3.35 × 10⁻³ (S13: 3.82 × 10⁻³), 12 % stricter. The totals have still not been compared with Table 5.
+
+### 62d. The per-term table takes S14's values and SP7's row (`table_w5_output.txt`)
+
+- 2³P's E_VP, E_SE and total now carry S14's values. S13's 2³P rows are printed under them and kept in the JSON (`replaced_by_S14`). 2³S's rows stay S13's.
+- Section 2 lists SP7's S_HR(2³P) row in place of SQ1's; SQ1's row is printed under the section and kept (`replaced_by_SP7`). No script had compared SP7's value with Table 3, so the table is the first.
+- New guards, all pass:
+  - S14's: its guards pass; it replaced S_HR of 2³P and left 2³S unchanged; the values it replaces are S13's stored 2³P values; E_rad2, E_rad3, B and u(B) are S5's and S6's; only 2³P's E_VP, E_SE and total change against the table with S8 to S13.
+  - SP7's: its nine checks pass and it has a value; the row the table shows is the value and u S14 used, not widened; only 2³P's S_HR row changes.
+- **S_HR(2³P):** SP7's row against the printed 190.798 218(3) (Table 3): d = +3.978 × 10⁻⁴, U = 4.64 × 10⁻⁵ (u + 3 × 10⁻⁶): **more than 3U apart (unconfirmed)** (8.57). SQ1's row, on record: d = +3.969 × 10⁻⁴, U = 2.75 × 10⁻⁴: in between (1.44). The value barely moved (9.6 × 10⁻⁷); U fell 5.9 times.
+- **E_VP(2³P):** d = −2.876 × 10⁻³, U = 5.11 × 10⁻⁴ (5.63; S13's row 5.53): still more than 3U apart (unconfirmed), with VP3's reading unchanged (it does not contain S_HR).
+- **Counts:** 12 agree; **2 in between** (E_rad2 of 2³S and of He⁺, each with M4's reading); **9 more than 3U apart (unconfirmed)**: two E_VP rows with VP3's reading, six Q_B and Q_C rows with M3's, and now S_HR of 2³P, which the table lists with "no reading found earlier"; 4 pending.
+- The owner's command (33c) is unchanged: `python helium/w5/table_w5.py --h2=VALUE --outdir DIR`. It now uses S14's values for 2³P and S13's for 2³S.
+
+### 62e. What "more than 3U apart" means for this row
+
+- Section 2 of the preregistration: "Disagree: |ours − reference| > 3U, confirmed by the independent checker and by the expert reviewer." Neither has looked, so the table writes "more than 3U apart (unconfirmed)", and nothing is claimed about whether the printed S_HR(2³P) is right. If both confirm it, section 2 and POLICIES.md send it through private disclosure to the authors first; that is for the humans.
+- The "in between" of S13's table is resolved in section 2's sense: refining (SP6, SP7) moved it away from agreement, not toward it, as 60e and 61f expected.
+- It cannot matter for the anomaly: d moves the 2³P total by 8.3 × 10⁻⁴ α⁷m (0.11 kHz), about 0.02 % of the anomaly. It matters as a test of our second-order code (or of the paper's digits).
+- **Readings, not results** (from 60e and 61f; none tested here):
+  - Our u now rests on one basis step (Ω 8 → 10; 88 % of u). With one step there is no check that the convergence is regular; a second step (Ω = 12) is the direct test.
+  - The quadrature's outer radius is fixed, and no step tests it.
+  - Both our S_HR values lie above the printed ones (2³S by 1.3 ppm, within its U, whose largest part is still SH2's noise model; 2³P by 2.1 ppm). That pattern fits something common to both states (a definition, a constant, or a common part of our code) as well as the basis, but it is not a test.
+  - The blind checker W5c computes S_HR on its own; that is the independent route section 2 asks for.
+
+### 62f. Limits
+
+- S14 takes SP7 as it is (61g): its u is twice one Ω step plus small parts; the Ω = 8 rows' rounding is still covered by their double-precision noise model.
+- u is still combined linearly over all inputs, as in S5 to S13.
+- S14 computes nothing new: it is arithmetic on committed values.
+- If guard (1) leaves SP7 without a value, S14 stops at the use rule and its last line says the use rule kept SQ1; the guards line above it shows which guard failed (as in S13). The outcome is the same (no value, nothing written); a test covers it.
+
+### 62g. Mistakes and corrections in run 53
+
+None changed a value or reached a pushed output.
+- One new test expected the last line "No value (a guard failed)." when SP7's u is not the sum of its parts; S14 prints the use rule's line in that case (62f). The fault was the test's; fixed before its commit.
+- The timing probe's first version called `vectors_free_ld` once per chunk, so each chunk's time included the set-up that a part does once (the whole quadrature, the evaluator, the long-double basis): 7.25 s per chunk at Ω = 10 against 1.73 s in SP6's parts. I stopped it during its Ω = 12 solve, before it wrote anything, and timed the set-up separately (62i). The committed probe says so in its docstring.
+- The probe's output says "three other single-thread processes shared the 4 cores". They were the fast set's three pytest processes, which ran beside the whole probe; I did not set or check their thread count, so "single-thread" is not checked.
+- One wait passed the shell's two-minute limit and moved to the background; it only slept and read logs.
+
+### 62h. Status of the claims
+
+New claim P-267 (S14 and the table's switch), at `derived`. Not checked by W5c or an expert. P-266 stands as written; its "Not used yet" is now out of date, and this claim records the use. P-265's "in between" for SQ1's S_HR(2³P) row stays on record; the table's row is now SP7's, "more than 3U apart (unconfirmed)".
+
+Tests:
+- `tests/test_w5_s14.py`, 11 tests (7 fast, about 8 s; 4 slow, up to about 3 s each):
+  - a rerun of S14 in a temporary folder reproduces both committed files;
+  - the use rule redone by hand from the committed SP7, SP6, SQ1 and S13 files (replaced, not widened; SP6 and SP7 differ in the noise part of u only, and SP7's u is the larger); S14's `use_rule` is S13's, on made-up numbers;
+  - each 2³P value moves by its exact S_HR coefficient (recomputed in mpmath) times S_HR's change, and each u by the coefficient times u's change; E_rad2, E_rad3, B, Q₅₇ and S_spin are S13's; 2³S is marked unchanged; He⁺ is S7's;
+  - the dry run writes nothing and shows the widening path;
+  - S14 writes nothing when the use rule keeps SQ1 (with guard (1) passing) or when guard (1) fails, four ways.
+- `tests/test_w5_table.py` gains eight tests: S14's 2³P rows with section 2's rule redone by hand and the `--h2` arithmetic on made-up printed values (with a negative h₂); SP7's S_HR row with section 2's rule by hand (8.57 U); four that stop the script (S14 changing E_rad2, a replaced value that is not S13's, S14 changing 2³S, S14 leaving 2³P unchanged); two that stop it through SP7 (a value S14 did not use, a failing check). Its S13 and SQ1 tests now find the 2³P rows under `replaced_by_S14` and `replaced_by_SP7`. The file: 37 passed in about 1.4 s.
+
+### 62i. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **The S_HR(2³P) row is "more than 3U apart (unconfirmed)"** (62e). What can test it, each under a rule pushed first:
+   - an Ω = 12 row of the "both" form with SP6's long-double code (N = 910 against 572), which gives a second Ω step. **Measured cost** (`omega12_timing_probe_output.txt`; beside the fast set's three processes): one part of four, as SP6 splits the row, takes about **25 minutes** (the matrices and 512-bit solve 183 s, the set-up 6 s, 3.58 s per chunk over 363 or 364 chunks) and about 2 GB of memory. The same probe at Ω = 10 estimates 750 s per part, against the 715 to 717 s SP6's parts took, so it is about 5 % high. `combine` is not timed; at Ω = 10 it took 91 s, and its solve grows like the matrices' (2.8 times here), so about 4 to 5 minutes. So the row fits the cloud sandbox in four parallel parts on four cores, each under its 30-minute limit but not by much, with nothing else running. Eight parts in two waves of four would take about 14 minutes each (each part repeats the matrices), about 28 minutes in all. A `needs-spark` task is not needed;
+   - the quadrature's outer radius (small rows at two radii, as SQ1 did for the order);
+   - W5c's independent S_HR (the blind check).
+3. Optional, as before: the D-family and Q_D rows of 2³P (S_spin, now half of 2³P's u; 53g); 2³S's S_HR noise term (59i).
