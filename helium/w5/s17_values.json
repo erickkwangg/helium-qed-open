@@ -1,0 +1,264 @@
+{
+ "rule": "S17",
+ "label": "estimates; rule S16 for 2^3P with the 3Fo (Q_D) spin row from rule PS6; h2 a symbol",
+ "guards": {
+  "(1) PS6's file: rule PS6, all seven of its checks pass, it has a value": true,
+  "(1) PS6's value and u finite, value its value row's, u the sum of its four terms": true,
+  "(1) PS6's state and order terms are PS5's, exactly": true,
+  "(1) PS6's sequence is PS5's plus its value; PS5's value and u as stored; PS5's value second-last": true,
+  "(2) S5 to S16 passed all their guards": true,
+  "(2) QP2's checks pass and its value and u are S16's stored Q57": true,
+  "(2) PT1's file passes rule S11's guard (1)": true,
+  "(2) the S_HR of 2^3P S16 used is SP7's stored value and u, which S14 stored as not widened": true,
+  "(3) S16's stored parts and S_spin are reproduced; one 3Fo (Q_D) part, PS5's x2; only it changes": true,
+  "(6) S_spin enters E_SE and the total with coefficient 1, and no other term": true,
+  "(7) h2 enters only through E_SE": true,
+  "2^3P: E4_rule_guards": true,
+  "2^3P: S_HR_rule": true,
+  "2^3P: E0_vs_Aznabaev": true,
+  "2^3P: E4_vs_PYP16": true,
+  "2^3P: PS1_checks": true,
+  "2^3P: PS2_checks": true,
+  "2^3P: PS2_rows_are_3Po_3Do_3Fo": true,
+  "(7) 2^3P: B is rule S6's stored B": true,
+  "(4) rule S16's stored 2^3P values are reproduced with SP7's S_HR, S16's S_spin and QP2's Q57": true,
+  "(5) only S_spin changes from the inputs of (4)": true,
+  "(6) each change is the derivative times the change of S_spin; E_VP, E_rad2, E_rad3 exactly (4)'s": true,
+  "(8) joint u_num <= sum of the four u_num": true
+ },
+ "all_guards_pass": true,
+ "values": {
+  "2^3P": {
+   "S_spin": {
+    "S17 (rule PS6's 3Fo row)": {
+     "value": -0.07996033045905046,
+     "u": 0.00042547332486632535,
+     "parts": [
+      {
+       "row": "3Po (Q_B)",
+       "rule": "PT1",
+       "factor": 1,
+       "value": -0.015961474492800547,
+       "u": 0.0001293877908424175
+      },
+      {
+       "row": "3Do (Q_B)",
+       "rule": "PS1",
+       "factor": 1,
+       "value": -0.0010331714265705255,
+       "u": 9.79718618855411e-05
+      },
+      {
+       "row": "1Po (Q_C)",
+       "rule": "PT1",
+       "factor": 1,
+       "value": -0.05703032831918674,
+       "u": 1.7475122254112518e-07
+      },
+      {
+       "row": "1Do (Q_C)",
+       "rule": "PS1",
+       "factor": 1,
+       "value": -0.00019898140596669557,
+       "u": 1.4191530632255353e-05
+      },
+      {
+       "row": "3Po (Q_D)",
+       "rule": "PS2",
+       "factor": 2,
+       "value": -0.0023979709477853586,
+       "u": 3.738222608839568e-05
+      },
+      {
+       "row": "3Do (Q_D)",
+       "rule": "PS2",
+       "factor": 2,
+       "value": -1.3247492575359326e-05,
+       "u": 2.5052404979431856e-06
+      },
+      {
+       "row": "3Fo (Q_D)",
+       "rule": "PS6",
+       "factor": 2,
+       "value": -0.0004569689669022583,
+       "u": 5.198622855544628e-05
+      }
+     ]
+    },
+    "S16 (rule PS5's 3Fo row)": {
+     "value": -0.07995361842387028,
+     "u": 0.00044098819228697954,
+     "parts": [
+      {
+       "row": "3Po (Q_B)",
+       "rule": "PT1",
+       "factor": 1,
+       "value": -0.015961474492800547,
+       "u": 0.0001293877908424175
+      },
+      {
+       "row": "3Do (Q_B)",
+       "rule": "PS1",
+       "factor": 1,
+       "value": -0.0010331714265705255,
+       "u": 9.79718618855411e-05
+      },
+      {
+       "row": "1Po (Q_C)",
+       "rule": "PT1",
+       "factor": 1,
+       "value": -0.05703032831918674,
+       "u": 1.7475122254112518e-07
+      },
+      {
+       "row": "1Do (Q_C)",
+       "rule": "PS1",
+       "factor": 1,
+       "value": -0.00019898140596669557,
+       "u": 1.4191530632255353e-05
+      },
+      {
+       "row": "3Po (Q_D)",
+       "rule": "PS2",
+       "factor": 2,
+       "value": -0.0023979709477853586,
+       "u": 3.738222608839568e-05
+      },
+      {
+       "row": "3Do (Q_D)",
+       "rule": "PS2",
+       "factor": 2,
+       "value": -1.3247492575359326e-05,
+       "u": 2.5052404979431856e-06
+      },
+      {
+       "row": "3Fo (Q_D)",
+       "rule": "PS5",
+       "factor": 2,
+       "value": -0.00045361294931216847,
+       "u": 5.974366226577338e-05
+      }
+     ]
+    },
+    "rule PS6 as stored (the 3Fo (Q_D) row, counted twice)": {
+     "value": -0.0004569689669022583,
+     "u": 5.198622855544628e-05
+    },
+    "replaced 3Fo (Q_D) row (rule PS5)": {
+     "value": -0.00045361294931216847,
+     "u": 5.974366226577338e-05
+    },
+    "information (not a guard)": {
+     "PS6_minus_PS5": -3.3560175900898526e-06,
+     "u_PS6_plus_u_PS5": 0.00011172989082121966,
+     "u_PS6_below_u_PS5": true
+    },
+    "change": -6.7120351801841505e-06,
+    "change_u": -1.5514867420654186e-05,
+    "dE_dS_spin": {
+     "E_SE": 1.0,
+     "E_VP": 0.0,
+     "E_rad2": 0.0,
+     "E_rad3": 0.0,
+     "total": 1.0
+    }
+   },
+   "S_HR": {
+    "rule SP7 (as S14)": {
+     "value": 190.79861583136395,
+     "u": 4.340262299253067e-05
+    }
+   },
+   "Q57": {
+    "rule QP2 (as S10 to S14)": {
+     "value": 24.525750937959984,
+     "u": 1.645737312117035e-05
+    }
+   },
+   "terms": {
+    "E_SE": {
+     "value": "-359.259682098633",
+     "u_num": "1.108e-03",
+     "replaces": "-359.259675386597",
+     "replaces_u_num": "1.124e-03",
+     "change": "-6.71204e-6"
+    },
+    "E_VP": {
+     "value": "-34.3838764362079",
+     "u_num": "1.063e-05",
+     "replaces": "-34.3838764362079",
+     "replaces_u_num": "1.063e-05",
+     "change": "0.0"
+    },
+    "E_rad2": {
+     "value": "-69.096349846342",
+     "u_num": "1.210e-07",
+     "replaces": "-69.096349846342",
+     "replaces_u_num": "1.210e-07",
+     "change": "0.0"
+    },
+    "E_rad3": {
+     "value": "0.213009164860757",
+     "u_num": "3.731e-10",
+     "replaces": "0.213009164860757",
+     "replaces_u_num": "3.731e-10",
+     "change": "0.0"
+    }
+   },
+   "E_SE": {
+    "A": "-359.259682098633",
+    "u_num_A": "1.108e-03",
+    "B": "-0.013798147643141",
+    "u_B": "3.16e-09",
+    "A_kHz": "-48914.78605",
+    "u_num_A_kHz": "1.509e-01"
+   },
+   "total": {
+    "A_T": "-462.526899216322",
+    "u_num_A_T_joint": "1.100e-03",
+    "u_num_sum_of_terms": "1.119e-03",
+    "u_B50": "4.17e-04",
+    "B": "-0.013798147643141",
+    "replaces_A_T": "-462.526892504287",
+    "replaces_u_num_joint": "1.116e-03",
+    "A_T_kHz": "-62975.07192",
+    "u_num_A_T_kHz": "1.498e-01",
+    "change_kHz": "-0.000913873"
+   },
+   "largest_u_parts_of_A_T": {
+    "S_spin": 0.00042547332486632535,
+    "E4": 0.00030150143494615095,
+    "Q57": 0.00022153469987878135,
+    "S_HR": 9.00831584685953e-05,
+    "Q28": 2.4866125657305774e-05
+   },
+   "replaces_rule": "S16"
+  },
+  "2^3S": "unchanged: rule S13 (s13_values.json)",
+  "He+(1S)": {
+   "terms": {
+    "E_SE": {
+     "value": "-367.553512208453",
+     "u_num": "0"
+    },
+    "E_VP": {
+     "value": "-34.7160039603045",
+     "u_num": "0"
+    },
+    "E_rad2": {
+     "value": "-69.8855812218643",
+     "u_num": "0"
+    },
+    "E_rad3": {
+     "value": "0.215442195209767",
+     "u_num": "0"
+    }
+   },
+   "total": "-471.939655195412",
+   "u_num": "0",
+   "u_B50": "4.21e-04",
+   "kHz": "-64256.66005",
+   "note": "exact hydrogenic values; E_2 does not enter"
+  }
+ }
+}
