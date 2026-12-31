@@ -7117,3 +7117,103 @@ Tests:
    - The ³Fᵒ (Q_D) row (1.04 × 10⁻⁴ counted twice) is a plain sum too: the same question.
    - As before: the ³Dᵒ row at Ω_D = 13 or the ¹Dᵒ row, each in a run of its own; the ³Fᵒ row at Ω_F = 12 and double-double rows for a fourth 2³S step (both `needs-spark`).
    - All of these are small against the anomaly: S_spin(2³P)'s whole u is 3.18 × 10⁻⁴ α⁷m, about 0.043 kHz.
+
+## 87. Run 78 (2026-12-31, GitHub Actions run 53040266432; Claude Opus 5.5, max effort)
+
+### 87a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 6155744 | Stage D12 (`d12_qd_uc.py`): an explicit u for the Q_D sources of the 2³P spin rows; `d12_qd_uc.json` and `d12_qd_uc_output.txt`, committed as produced; pushed at 21:32 UTC |
+| caeddb4 | `tests/test_w5_d12.py`, 15 tests (14 fast, one slow) |
+| da6607a | `qd_u_fields.py`: D12's u at the quadrature points, with its gradient and its family parts; PT1's check C for its ³Pᵒ part on a small basis (Ω = 3, orders 4 and 6; `qd_u_fields_checkc/`, files as produced); `tests/test_w5_qd_u_fields.py`, 6 tests (5 fast, one slow) |
+| db9f654 | Check C at order 8 (file as produced) |
+| (next) | This record, claim P-294, the task entry, the journal entry |
+
+A derivation and a tool. No source vector, second-order sum, row, value or published number was computed or used. E₂ was not touched; the owner's decision (21g) is still pending.
+
+**Why this step.** 86i items 1 and 2 wait for the owner. Item 3's first entry: for PS2's ³Pᵒ (Q_D) row, first a derivation in code of a u for Q_D that would let PT1's transformed sum apply, after reading `ps_sources.qd_row` and `pt_transformed_p.py`. Both were read first.
+
+### 87b. Stage D12: the derivation (`d12_qd_uc.py`; parts 1 to 3 exact, SymPy)
+
+- **The source.** X^{ijk} = Q_D^{ij} Ψ^k, with Q_D^{ij} = (δ^{ij}/r³ − 3 r^i r^j/r⁵)/2 and r = r₁ − r₂ (PS2's `qd_tensor`).
+  - Near r = 0, at fixed R = (r₁ + r₂)/2, a triplet state is odd in r: Ψ^k = r^l A^{lk}(R) + |r| r^l B^{lk}(R) + O(r³). The |r| term is the electrons' cusp.
+  - So X = S^{ijl}(n) A^{lk}/r² + O(1/r), with S^{ijl} = (1/2)(δ^{ij} n^l − 3 n^i n^j n^l) and n = r/|r|. The 1/r² term is not square integrable. It is why PS2 used plain sums.
+  - In R and r, −(∇₁² + ∇₂²)/2 = −∇_R²/4 − ∇_r². So on a bounded u near r = 0, H − E = −∇_r² + O(1/r).
+- **The ansatz.** u₀^{ijk} = M^{ijl}(n) A^{lk}, with M = a δ^{ij} n^l + b n^i n^j n^l + c (δ^{il} n^j + δ^{jl} n^i). This is the general function of degree 0 in r that is odd in n, symmetric in (i, j) and linear in A, with A's index k kept (−∇_r² does not touch k).
+- **Result.** −∇_r² u₀ = S A/r² in all 27 components gives 7 distinct linear equations of rank 3. Their only solution is **a = 1/8, b = −1/8, c = −1/8**.
+  - M is traceless and symmetric in (i, j).
+  - A second route, in the tests, gives the same three numbers: −∇² has eigenvalue L(L + 1)/r² on a degree-0 harmonic of order L.
+  - The source has an L = 1 part and an L = 3 part (S · Y₃ = −3/5; its L = 1 contraction is −1), so both kinds of term are needed.
+- **Control.** The same ansatz on PT1's 'E' source of Q_B gives k = 1, that is PT1's u = [r × (∇₁ − ∇₂)Ψ]/(2|r|) before its factor w. So the method reproduces the one such u already in use.
+- **Field form** (exact, for any constant A). With d_r = (∇₁ − ∇₂)/2 and Ψ linear in r,
+  M^{ijl} A^{lk} = U^{ijk} = (1/8)[(δ^{ij} − n^i n^j) Ψ^k/|r| − n^j d_r^i Ψ^k − n^i d_r^j Ψ^k].
+  - With the cusp term, U's trace in (i, j) is −(1/4) r^l B^{lk} = O(|r|). So taking U's traceless part, U_tl, changes U only at O(|r|).
+- **u_D = w U_tl**, with PT1's w = 4 r₁² r₂²/(r₁² + r₂²)². It is 1 − O(r²) where the electrons meet and about 4 r_a²/r_b² at nucleus a.
+- **Symmetries** (model F2, one point, 50 digits, relative to max |u_D|): odd under exchange (4.8 × 10⁻⁵²), odd under parity (0), and it rotates as a rank-3 tensor (4.3 × 10⁻⁵¹).
+- The family parts (`el3_p_sym.parts`: T1 for ³Pᵒ, T2 for ³Dᵒ, T3 for ³Fᵒ) are linear with constant coefficients. So H − E commutes with them, and each part of f − g is that part of X − (H − E) u_D.
+
+### 87c. The model check (an estimate; mpmath at 50 digits)
+
+Two model triplet Pᵒ functions Ψ^k = r₁^k φ(r₁, r₂, r₁₂) − r₂^k φ(r₂, r₁, r₁₂), with nuclear and electron cusps (F1 and F2 in `MODELS`). The residual ρ = X − (H − E) u at points approaching each singular point (t = 10⁻² to 10⁻⁵, three directions), largest component. A term like t^−p shows as max |ρ| t^p settling to a nonzero constant. Laplacians by central differences with step 10⁻⁸ t.
+
+| Where | u | F1 | F2 | Reading |
+|---|---|---|---|---|
+| electrons meet | 0 | t² max \|ρ\| → 0.168 | 0.186 | X ~ 1/r² |
+| electrons meet | U_tl | t max \|ρ\| → 0.0630 | 0.0824 | ~ 1/r: square integrable |
+| electrons meet | u_D | t max \|ρ\| → 0.0630 | 0.0824 | ~ 1/r: square integrable |
+| nucleus 1 | 0 | bounded (t max \|ρ\| = 2.4 × 10⁻⁶ at t = 10⁻⁵) | 2.7 × 10⁻⁶ | X bounded |
+| nucleus 1 | U_tl | t² max \|ρ\| → 4.2 × 10⁻³ | 3.0 × 10⁻³ | ~ 1/r₁²: w is needed |
+| nucleus 1 | u_D | bounded (t max \|ρ\| = 1.7 × 10⁻⁵ at t = 10⁻⁵) | 2.0 × 10⁻⁵ | bounded |
+
+- All 16 readings hold (8 per model). The ³Pᵒ part T1 of X is ~ 1/r² where the electrons meet, and T1 of u_D's ρ is at most ~ 1/r.
+- A test shows the check has teeth: 0.9 u_D leaves a tenth of X's 1/r² term.
+
+### 87d. The tool `qd_u_fields.py` and PT1's check C
+
+- `u_d_tensor` evaluates u_D (n, 3, 3, 3) and its gradient (n, 3, 3, 3, 6) from Ψ, its gradient and its Hessian, as `hessian.cartesian_derivatives` gives them. It takes the quadrature frame's xr and the rule's r₁₂: x₁ − x₂ would lose digits where r₁₂ is about 10⁻¹². `parts_with_gradient` splits both with `el3_p_sym.parts`.
+- T1(u_D) (n, 3) and its gradient (n, 3, 6) have the shapes that PT1's `contractions` takes. So PT1's weak form applies to the ³Pᵒ family unchanged.
+- Against D12's 50-digit u on model F2, at the test's four points (one near the coalescence, one near a nucleus; Ψ and its derivatives from 40-digit arithmetic): values agree to 4 × 10⁻¹⁶ and gradients (central differences of D12's u) to 7 × 10⁻¹⁶, relative. With Ψ formed in double precision at r = 10⁻³ (a one-off script, not committed), it was 2 × 10⁻¹³ and 4 × 10⁻¹³: the rounding in forming Ψ there, not the formulas.
+- **PT1's check C** with T1(u_D) on the ³Pᵒ basis of 2³P at Ω = 3 (N = 40): s_g by the Laplacian route against s_g by the kinetic route.
+
+| Order | Points | max difference / max \|s_g\| | without w |
+|---|---|---|---|
+| 4 | 272,624 | 6.5 × 10⁻⁴ | 1.0 × 10⁻³ |
+| 6 | 919,656 | 5.5 × 10⁻⁶ | 1.6 × 10⁻⁵ |
+| 8 | 2,180,464 | 3.2 × 10⁻⁸ | 1.8 × 10⁻⁷ |
+
+  - It falls 120-fold, then 170-fold. So the gradient and both integrations by parts hold, and what is left is quadrature error. For comparison, PT1's own check C at Ω = 6 was 2.2 × 10⁻⁵ at order 8 and 1.2 × 10⁻⁷ at order 10.
+  - The 21 s, 63 s and 153 s ran beside the fast set.
+
+### 87e. What this shows (readings, not results)
+
+- PT1's transformed sum can now be built for the Q_D rows. u_D removes X's 1/r² term where the electrons meet, and adds no 1/r_a² term at the nuclei.
+- How much faster the ³Pᵒ (Q_D) row would then converge is not known until a rule forms it. For Q_B, PT1's transformed ³Pᵒ row (u 1.29 × 10⁻⁴) replaced PS1's plain one (u 1.9 × 10⁻³, PT1's docstring). Nothing says Q_D will gain as much.
+- Even the best case is small. PS2's ³Pᵒ (Q_D) row's u, counted twice, is 7.5 × 10⁻⁵ α⁷m of S_spin(2³P)'s 3.18 × 10⁻⁴ (about 0.01 kHz). It cannot matter for the anomaly (0.477 MHz).
+
+### 87f. Mistakes and corrections in run 78
+
+None changed a number on record.
+- My first draft of `u_d_tensor` formed r as x₁ − x₂, which loses digits where r₁₂ is about 10⁻¹². It now takes the frame's xr and r₁₂, as `ps_sources.qd_tensor` does. Fixed before any run on a basis.
+- My first symmetry test asked for exact symmetry in (i, j). The two cross terms are summed in a different order, so they differ in the last bit. The test now allows 10⁻¹⁵, relative. Fixed before the commit.
+
+### 87g. Status of the claims
+
+New claim P-294 (stage D12 and the tool), at `derived`. Not checked by W5c or an expert.
+
+Tests:
+- `tests/test_w5_d12.py`, 15 tests (14 fast, about 9 s; one slow, about 45 s), all passing: the coefficients by a second route; the identity on four components; the field form against M A; the trace with the cusp term; the symmetries; the residual's scaling on one model; a scaled u is caught; the readings on made-up rows; the T1 part against `el3_p_sym.parts`; the committed record. The slow test reruns the stage and reproduces the committed record.
+- `tests/test_w5_qd_u_fields.py`, 6 tests (5 fast, about 5 s; one slow, about 85 s): values and gradients against D12's u, with and without w; traceless and symmetric; the frame's lengths; the parts of the gradient. The slow test runs check C at orders 4 and 6.
+
+### 87h. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **For the owner (72h item 2):** how S_HR's u is set; unchanged.
+3. **Without those:**
+   - **A rule for PS2's ³Pᵒ (Q_D) row by PT1's transformed sum**, pushed before its rows. Source T1(X), as PS2 forms it; u = T1(u_D) from `qd_u_fields.py`; the ³Pᵒ basis of 2³P with the reference removed (PT1's family B path, sign −1), with one unit in place of PT1's two.
+     - Normalization, still to be tested: PS2's T_P = (20/3) × the per-component reduced form, and PT1's ⟨f|G|f⟩_full = sᵀMs/3, give T = (20/27)(s_a − s_g)ᵀ M (s_a − s_g)/s_ref + (20/(9 s_ref))[−2⟨a|Pu⟩ + ⟨g|Pu⟩], row = T/(3π), entering E_SE twice. That is PT1's formula with 2/9 and 2/3 replaced by 20/27 and 20/9.
+     - Checks like PT1's A to F. Check E must show that the plain part reproduces PS2's committed ³Pᵒ (Q_D) rows at Ω = 6, 8, 10 (order 8); that tests the normalization.
+     - Rows at Ω = 6, 8, 10 like PT1's. PT1's (10, 8) row took about 30 minutes on two threads; this one has one unit, not two. Time it on a small basis first.
+   - Then the ³Fᵒ (Q_D) row (1.04 × 10⁻⁴ counted twice) with T3(u_D). That needs Laplacian and gradient contractions for the rank-3 ³Fᵒ basis (W3's odd_states '111', '112'), which PT1's code does not have.
+   - As before: the ³Dᵒ row at Ω_D = 13 or the ¹Dᵒ row, each in a run of its own; the ³Fᵒ row at Ω_F = 12 and double-double rows for a fourth 2³S step (both `needs-spark`).
+   - All of these are small against the anomaly: S_spin(2³P)'s whole u is 3.18 × 10⁻⁴ α⁷m, about 0.043 kHz.

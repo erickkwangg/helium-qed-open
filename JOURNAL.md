@@ -10486,3 +10486,37 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without those (NOTES 86i): for PS2's ³Pᵒ (Q_D) row, first a derivation in code that would let PT1's faster method apply; or the ³Dᵒ row one basis further, or the ¹Dᵒ row, each in a run of its own.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-31 21:48 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 78)
+- Did:
+  - CI's last completed run on main was cancelled (at f183c59), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Three rows of the 2³P spin sum (the Q_D rows) are plain sums that converge slowly. Their source behaves like 1/r² where the two electrons meet.
+  - Run 77 asked for a derivation in code first: a function u that cancels that term, so that run 44's faster method (PT1's transformed sum) could be used for these rows too.
+  - Stage D12 derives that function in SymPy, exactly. It then checks it on two model wavefunctions at 50 digits.
+  - A new tool evaluates the function and its gradient at the integration points, in the form PT1's code takes. I tested it on a small basis with PT1's check C.
+  - No row, sum or published number was computed or used.
+- Found:
+  - **The function exists and is unique.** Its three coefficients are 1/8, −1/8 and −1/8. A second route in the tests gives the same.
+  - The same method, applied to the other operator, gives exactly the function PT1 already uses. That is a control on the method.
+  - **Model check:** where the electrons meet, the source grows like 0.17/r². After the function is subtracted, what is left grows only like 0.06/r, which the method can handle.
+  - At the nuclei the function needs PT1's damping factor. Without it, a new 1/r² term appears there.
+  - **Check C** (the same integral computed two ways): the two agree to 6.5 × 10⁻⁴, 5.5 × 10⁻⁶ and 3.2 × 10⁻⁸ as the integration gets finer. So the gradient and the steps that rely on it are right.
+  - Whether the Q_D rows then converge faster is not known until a rule forms one. The best case is small: the first row it would sharpen has an uncertainty of about 0.01 kHz. It cannot matter for the anomaly (477 kHz).
+  - New claim P-294 (derived). Not checked by the blind checker W5c or an expert.
+  - **Mistakes** (both caught before use, neither changed a number):
+    - My first draft took the electrons' separation as a difference of two positions. That loses digits when they are 10⁻¹² apart. It now uses the integration rule's own length, as the existing code does.
+    - My first symmetry test asked for bit-exact symmetry. Two terms are added in a different order, so they differ in the last bit. The test now allows 10⁻¹⁵.
+  - **Tests:**
+    - The fast set, in three parallel parts on the run's starting commit (c253712, 21:23 to 21:47 UTC, in a separate copy of the repository): 3,777 passed, 34 skipped, none failed.
+    - No existing code or test file was changed. New: `tests/test_w5_d12.py`, 15 tests (14 fast in about 9 s; one slow, about 45 s), and `tests/test_w5_qd_u_fields.py`, 6 tests (5 fast in about 5 s; one slow, about 85 s). Both pass in full on the final code.
+    - The tests that read the claims, the task list and the journal passed on the final text (`test_agent_tools.py`, `test_w2_gate_summary.py`, `test_w3c_el2p_value.py`, `test_n2_tn_assembly.py`, `test_w2_bethe_spark.py`).
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 77, $681.27. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 77: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Also for the owner, unchanged (NOTES 72h item 2): how S_HR's uncertainty is set.
+  - Without those (NOTES 87h): a rule, pushed before its rows, that forms PS2's ³Pᵒ (Q_D) row by PT1's method with this function. Its normalization must first be tested against PS2's committed rows. Then the ³Fᵒ (Q_D) row, which needs more code.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress
