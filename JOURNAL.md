@@ -10063,3 +10063,37 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without those (NOTES 74m): rule S16, which puts PS5's row into the 2³P total and the table (small). Then the other large pieces of the spin sum's uncertainty, PT1's ³Pᵒ row and PS1's ³Dᵒ row, on larger bases.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-31 13:30 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 66)
+- Did:
+  - CI's last completed run on main was cancelled (at 36bedc6), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - First, the small step run 65 left: rule S16 puts run 65's sharper ³Fᵒ spin row (PS5, Ω_F = 10) into the 2³P total and the per-term table. Pushed at 12:57 UTC, before its values; then the table.
+  - Meanwhile, the same row one basis further: rule PS6 (Ω_F = 11, 2,184 functions). It was pushed at 13:00 UTC, before its row, with its value, uncertainty, seven checks and a forecast fixed. One row of 25 minutes ran in the background.
+  - Each output was committed as produced.
+- Found:
+  - **S16: every guard passes.** The uncertainty of 2³P's spin sum falls from 4.9 to 4.4 × 10⁻⁴ α⁷m. The 2³P total's falls from 1.17 to 1.12 × 10⁻³ (0.159 to 0.152 kHz); its value moves by −0.002 kHz. This was known in advance: S16 is arithmetic on committed numbers.
+  - **The table:** the ³Fᵒ row, now PS5's, still agrees with the paper (0.69 U; before, 0.58 U). The counts do not change.
+  - **PS6: every check passes.** The row's uncertainty falls again: 6.0 × 10⁻⁵ (PS5) to 5.2 × 10⁻⁵.
+  - **The convergence speeds up once more.** The fitted power-law exponent rose again, to 0.66 (0.30, 0.41, 0.49, 0.55, 0.61 before). It only just did: the step ratio (0.847) was 0.004 below the value at which it would have stopped rising.
+  - The forecast was right on every count.
+  - A reading, applied by no rule: with PS6's row, the 2³P total's uncertainty would fall to about 1.10 × 10⁻³, and the table's row would read 0.72 U, still "agree". It cannot matter for the anomaly (0.477 MHz).
+  - The next basis (Ω_F = 12) would need about 14.5 GB and 40 minutes, too much for the cloud runner. Further plain rows of this sum belong on the DGX Spark.
+  - PS6 changes no value, total or table. A later rule may switch the spin sum to PS6's row.
+  - New claims P-280 (S16 and the table) and P-281 (PS6), both derived. Not blind: the earlier rows and values and the printed row were known. Not checked by the blind checker W5c or an expert.
+  - **Mistakes** (none changed a value):
+    - PS6's text gives the threshold ratio as 0.850; it is 0.851. It is information only: the code compares the exponents directly. Its own test found it after the push; the rule was not changed.
+    - PS6's row took 25 minutes, not the 23 I estimated.
+  - **Tests:**
+    - The fast set, in two parallel halves on the run's starting commit (3d0f4b5, 12:55 to 13:09 UTC, in a separate copy of the repository; PS6's row ran beside it from 13:01): 3,466 passed, 34 skipped, none failed.
+    - Changed: `table_w5.py` and `tests/test_w5_table.py` (57 passed, about 1.7 s). New: the two rules, `tests/test_w5_s16.py` (14 passed, about 9 s; one marked slow) and `tests/test_w5_ps6.py` (26 passed, about 0.4 s), all in full on the final code with the committed rows and values.
+    - The tests that read the claims, the task list and the journal passed on the final text (`test_agent_tools.py`, `test_w2_gate_summary.py`, `test_w3c_el2p_value.py`, `test_n2_tn_assembly.py`, `test_w2_bethe_spark.py`).
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 65, $593.66. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 65: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Also for the owner, unchanged (NOTES 72h item 2): how S_HR's uncertainty is set.
+  - Without those (NOTES 75k): rule S17, which puts PS6's row into the 2³P total and the table (small). Then the largest remaining piece of the spin sum's uncertainty, PT1's ³Pᵒ row, at Ω = 12 under a new rule; or PS1's ³Dᵒ row on larger bases.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress
