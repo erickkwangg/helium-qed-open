@@ -9961,3 +9961,35 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without those: a fourth step for 2³S at Ω = 16 with the new sums (too long for one cloud row: parts, or the DGX Spark); then the 2³P spin rows, the largest part of the 2³P total's uncertainty.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-31 11:40 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 63)
+- Did:
+  - CI's last completed run on main was cancelled (at 41f1839), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Took the next item for the second-order sum S_HR of 2³S (NOTES 71j item 3): a fourth step in basis size, from Ω = 14 to Ω = 16 (988 to 1,413 functions), with run 62's compensated sums. The aim was to see whether the steps keep getting smaller (run 62: the third step was 0.65 of the second).
+  - Rule SH7 (pushed 10:59 UTC, before its rows): run 62's code at Ω = 16, plus a second row that adds up the same numbers in a different grouping, to measure rounding. The rule's forecast said rounding would probably win. Two rows of 30 and 32 minutes, side by side.
+  - Each output was committed as produced.
+- Found:
+  - **No reading.** One of the rule's six checks failed. Two sums that depend only on the state differ between the two rows by more than the tolerances the rule copied from run 62 (3 × 10⁻¹¹ against 10⁻¹³). So, as fixed in advance, the rule gives no reading.
+  - **Rounding swamps the step anyway.** The two groupings differ by 1.9 × 10⁻². That is 2.6 times the apparent step and 420 times the last real step (4.5 × 10⁻⁵). Had the check passed, the reading would have been "rounding as big as the step", as forecast.
+  - So long-double arithmetic ends at Ω = 14 for this sum, even with compensated sums. The error of each number stays at long double's size; what grows is how much the basis amplifies it, about 27,000 times from Ω = 14 to 16.
+  - A fourth step would need arithmetic about 50 times finer than long double (double-double). That is new code, and hours per row, so a job for the DGX Spark.
+  - Nothing changes in a value, total or table. The 2³S series of steps stays at three for the owner's decision on S_HR's uncertainty. It cannot matter for the anomaly: S_HR(2³S)'s whole uncertainty is about 0.09 kHz, against 477 kHz.
+  - New claim P-276 (derived). Not blind: the earlier rows, values and the paper's value were known. Not checked by the blind checker W5c or an expert.
+  - **Mistakes** (none changed a value):
+    - I copied that check's tolerances from run 62 without asking how they grow with the basis. I had thought of the risk and judged it small.
+    - The rows took 30 and 32 minutes, not the 25 I expected. The second ran a little past the sandbox's guideline of about 30 minutes.
+  - **Tests:**
+    - The fast set, in two parallel halves on the run's starting commit (2690564, 10:56 to 11:13 UTC, in a separate copy of the repository, beside the rows): 3,325 passed, 34 skipped, none failed.
+    - No existing code or test file was changed; the run only added files (the rule, its tests, the rows, the reading and the record).
+    - The new file `tests/test_w5_sh7.py` in full, on the final code with the committed rows and reading: 49 passed (about 1 s).
+    - The tests that read the claims, the task list and the journal passed on the final text: 30 passed (`test_agent_tools.py`, `test_w2_gate_summary.py`, `test_w3c_el2p_value.py`, `test_n2_tn_assembly.py`, `test_w2_bethe_spark.py`).
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 62, $570.95. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 62: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Also for the owner (NOTES 72h item 2): how S_HR's uncertainty is set. For 2³S the series stays at three steps unless double-double code is written; for 2³P the steps do not fall.
+  - Without those: double-double rows for a fourth 2³S step (new code, then the DGX Spark); the 2³P spin rows (several runs).
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

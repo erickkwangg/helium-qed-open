@@ -5574,3 +5574,83 @@ Tests (all fast):
    - Lower priority: 2³P's Ω = 14 row again with compensated sums (SP6's code with SH6's summation; six parts, about one and a half runs). SP6 also adds sequentially (item 4), but SP11's regrouping moved its Ω = 14 value by only 3.2 × 10⁻⁶ (0.076 |D14|), so the sequential sums do not explain 2³P's non-falling steps; such a row would mainly tighten its rounding term.
    - For the preregistered totals (69e): S_spin's D-family and Q_D rows of 2³P (transformed sums; the D bases' Laplacians first; several runs).
 4. Noted for later: SH2's and SP6's long-double codes add their sums sequentially. SH2 sums along axis 0 within a chunk; SP6 forms each chunk's sums by long-double matrix products, which numpy adds term by term (a check in this run, not committed: the same error as the axis-0 sum, 15 times the pairwise one); both add the chunks one after another (SP6: `tsum +=`, `sp6_shr_p_ld.py` line 361). At Ω ≤ 12 that is harmless for 2³S (SH4); at Ω = 14 it is not (SH5). Compensated summation costs nothing measurable on a small basis (4.8 s against 4.8 s, 71d); SH6's rows took 825 s, SH5's 1,014 s with the fast set beside them for their first 12 minutes.
+
+## 72. Run 63 (2026-12-31, GitHub Actions run 52951205030; Claude Opus 5.5, max effort)
+
+### 72a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| c5e5ef5 | Rule SH7 (`sh7_shr_ld_comp16.py`): SH6's compensated long-double row of S_HR(2³S) at Ω = 16 (N = 1,413), (16, 8, 250) and (16, 8, 150): a fourth basis step and its regrouping; a measurement, no value; checks, a reading, a forecast and a use clause fixed before either row; pushed at 10:59 UTC |
+| 7ba06c2 | `tests/test_w5_sh7.py`, written after the push and before either row finished; the rule unchanged |
+| b77d820, 58f180c | SH7's two rows (`sh7_rows/`), then SH7 applied once: `sh7_reading.json` and `sh7_reading_output.txt`, each committed as produced: **check 3 fails, so no reading** |
+| (next) | This record, claim P-276, the task entry, the journal entry |
+
+Estimates. Internal: SH7 reads only our own committed rows and files; no printed value enters it. E₂ was not touched; the owner's decision (21g) is still pending.
+
+**Why this step.** 71j items 1 and 2 wait for the owner. Item 3's first bullet is a fourth basis step for S_HR(2³S) at Ω = 16 with SH6's compensated sums, to test SH6's ratio r = 0.646 against the line 2/3. 71j guessed 25 to 35 minutes a row; my scaling of SH6's row times, with a timing of the matrix build on small bases (not committed), put it near 25, so the two rows ran side by side in this run instead of in parts. Before writing the rule I expected the rounding to decide it (the forecast below), but no row at Ω = 16 existed, and a measurement replaces a forecast.
+
+Not blind, and it cannot be: SH1's to SH6's and SQ1's rows and values, the printed S_HR of 2³S and the per-term table were known. No row of S_HR(2³S) at Ω = 16 had been formed before SH7 was pushed.
+
+### 72b. Rule SH7 (docstring of `sh7_shr_ld_comp16.py`, pushed in c5e5ef5)
+
+- **Rows**, fixed in the rule: SH6's row (`sh6_shr_ld_comp14.shr_row_comp`: SH2's row function with SH6's pairwise and compensated sums, unchanged) at (16, 8, 250) and (16, 8, 150); one thread each; each row once; a host record and the process's peak memory.
+- **Measured:** D16c = t(16, 8, 250) − t(14, 8, 250), with t the compensated rows (SH7's and SH6's); r = D16c/D14c with D14c = −4.543 × 10⁻⁵ from SH6's reading file; R16c = |t(16, 8, 150) − t(16, 8, 250)|; as information, the step at chunk 150, every stored form's step and regrouping, and SH2's noise model at Ω = 16 with its ratio to Ω = 14's.
+- **Reading** (only if every check passes), SH5's and SH6's four readings one step on: (R) R16c ≥ |D16c|/2: rounding of the step's size, D16c not read, long-double sums end at Ω = 14 for this sum; otherwise (F) 0 < r ≤ 2/3, (N) r > 2/3, (O) r ≤ 0.
+- **Forecast** written into the rule, not part of it: (R), with R16c between 10⁻⁴ and 10⁻¹ and the noise model at Ω = 16 between 10² and 10⁵. The reason: SH2's noise model grew about 7,500 and 8,500 times per basis step (2.6 × 10⁻⁸, 1.9 × 10⁻⁴, 1.6 at Ω = 10, 12, 14), the sum responds quadratically (70c), and the sequential sums' real rounding grew 1.3 × 10⁵ times from Ω = 12 to 14; SH6's R14c of 2.5 × 10⁻⁷ times 10⁴ to 10⁵ is 10⁻³ to 10⁻², far above a step of about 3 × 10⁻⁵.
+- **Checks** (any failure: no reading): (1) the named rows (Ω 16, order 8, log rule, the chunk, long double, noise size 10⁻¹⁶, SH6's summation, N = 1,413, the same energy in both rows, one thread); (2) SH2's per-row checks (⟨H_R′⟩ = 2ZQ₁ with H3's Q₁ at Ω = 16, ⟨H_R⟩ = E⁽⁴⁾, ⟨ψ|g⟩, Cauchy–Schwarz); (3) the integrals over the state alone agree between the two rows (SH5's tolerances); (4) SH6's reading file as committed (every check passing, reading F, its values equal to SH6's rows, its D14c equal to the rows' difference); (5) the plain diagonal sums fall from Ω = 14 to 16; (6) the energy falls.
+- **Use:** no value, u, total or table changes; SQ1 stays in use. A later rule may use SH7's rows only with the owner's decision on how S_HR's u is set (70j item 2, 71j item 2).
+
+### 72c. SH7's rows and result (`sh7_reading_output.txt`; estimates)
+
+- **The rows:** 1,935 s and 1,766 s (wall clock 32:16 and 29:27), peak 5.43 GB each, one thread, side by side (the fast set's two processes ran beside them for their first 13 minutes), on an Intel Xeon 6975P-C, at c5e5ef5. N = 1,413; E = −2.175 229 378 236 791 296 714, 3.5 × 10⁻¹⁷ below Ω = 14's.
+- **Checks 1, 2, 4, 5 and 6 pass; check 3 fails, so rule SH7 gives no reading.** Of the ten integrals over the state compared between the two rows, two exceed SH5's tolerances: ⟨ψ|g⟩ through the basis vector (x·gv/s) by 3.1 × 10⁻¹¹ (tolerance 10⁻¹³; at Ω = 14 the two rows gave the same double) and its direct quadrature by 1.2 × 10⁻¹⁵ (tolerance 10⁻¹⁵). The rest are within: Q_g 5.7 × 10⁻¹¹ (10⁻¹⁰), ⟨H_R′⟩ 3.0 × 10⁻¹², Q_f′ 5.0 × 10⁻¹², the norm 5.6 × 10⁻¹⁶, four exactly equal. Both rows have the same state (the same energy to 22 digits, the same ⟨H_R⟩ and ⟨Q⟩), so the failure is the rows' rounding reaching even these sums, not a wrong row.
+- The other checks: ⟨H_R′⟩/(2ZQ₁) − 1 = −1.37 × 10⁻¹⁰; ⟨H_R⟩ − E⁽⁴⁾ = +4.98 × 10⁻⁸; ⟨ψ|g⟩ = +1.0 × 10⁻⁸; Cauchy–Schwarz ratios 0.912 and 0.910; the plain diagonal sums fall (−16.520 → −16.623 and −2,591.6 → −2,598.9); SH6's file is as committed.
+- **What was measured, as information** (by the rule, not read):
+
+| row | transformed S_HR, long double | step from Ω = 14 (same chunk) |
+|---|---|---|
+| (14, 8, 250), SH6 | 203.051 077 467 708 | D14c = −4.54 × 10⁻⁵ from Ω = 12 |
+| (16, 8, 250), SH7 | 203.058 376 030 821 | **+7.30 × 10⁻³** |
+| (16, 8, 150), SH7 | 203.039 396 739 090 | **−1.168 × 10⁻²** |
+
+- **The two groupings differ by R16c = 1.90 × 10⁻²**: 2.60 |D16c|, 418 |D14c|, and 7.5 × 10⁴ times SH6's R14c (2.5 × 10⁻⁷). Had check 3 passed, R16c ≥ |D16c|/2 would have read (R). Every stored form moves under regrouping, 6 × 10³ to 3 × 10⁵ times more than at Ω = 14: E′_A (transformed) by −3.4 × 10⁻³ (1.3 × 10⁻⁸ at Ω = 14), the plain S_HR by −1.0 × 10⁻², the transformed and plain diagonal sums of H_R′ by −4.0 × 10⁻² and +0.42.
+- SH2's noise model at 10⁻¹⁶: 9.3 × 10³, 1.1 × 10², 4.5 × 10⁴; the largest is 2.7 × 10⁴ times Ω = 14's (1.63). It grew about 7,500, 8,500 and 27,000 times over the last three basis steps.
+- **The forecast was right on both numbers** (R16c between 10⁻⁴ and 10⁻¹; the noise model between 10² and 10⁵). It did not foresee that check 3 would fail.
+
+### 72d. What this shows (readings, not results)
+
+- **Long-double rows of S_HR(2³S) end at Ω = 14, even with compensated sums.** At Ω = 16 the regrouping alone moves the value by 1.9 × 10⁻², 400 times the last step. Rule SH7 gives no reading, and none is needed to see that no long-double rule could read a step of about 3 × 10⁻⁵ (0.65 D14c) here.
+- **The arithmetic did not get worse; the amplification did.** Read through SH2's noise model (a change of about noise × (ε/10⁻¹⁶)² for a random relative error ε per component, 70c), each basis's regrouping corresponds to ε = 10⁻¹⁶ √(R/noise): 3.9 × 10⁻²⁰ at Ω = 14 and 6.5 × 10⁻²⁰ at Ω = 16, both about long double's unit roundoff (2⁻⁶⁴ = 5.4 × 10⁻²⁰). What grew is how strongly the basis's nearly dependent directions amplify such errors: about 3 × 10⁴ per basis step at the last step, against 8,000 before.
+- **What a fourth step needs.** By the same model, a row whose rounding stays below |D14c|/10 needs components accurate to about 1 × 10⁻²¹ relative at Ω = 16, about 50 times finer than long double's unit roundoff: double-double (or quadruple) arithmetic for the basis functions' values, the products and the sums. That is new code, and one row would likely take hours on one thread; the sums over chunks add up, so it could be split across many cores (the DGX Spark).
+- So, for the owner's decision on how S_HR's u is set (70j item 2), the 2³S series stays at three steps (D10 = −7.57, D12 = −7.04, D14c = −4.54 × 10⁻⁵; ratios 0.93, 0.65) unless that code is written.
+- Nothing changes in a value, total or table. SQ1's S_HR(2³S) stays in use; it cannot matter for the anomaly (S_HR(2³S)'s whole u in use is worth about 0.09 kHz in the 2³S total).
+
+### 72e. Limits
+
+- Two groupings are one sample of the rounding. At Ω = 16 that is enough: the difference is 400 times the step it would have to resolve.
+- The ε model assumes independent errors per component; the real errors are not independent (SH5's sequential sums grew 1.3 × 10⁵ times from Ω = 12 to 14 against the model's 8,500). The 10⁻²¹ figure is an order of magnitude, not a specification.
+- The rounding of each point's long-double products and basis-function values is the same in both rows and is not sampled (as in 70g and 71g).
+- Both rows ran on one CPU model; SP12 found cross-machine changes of about 10⁻¹¹ in the components at Ω = 14 for 2³P.
+
+### 72f. Mistakes and corrections in run 63
+
+None changed a value.
+- **Check 3's tolerances were copied from SH5 without asking how they scale.** Two of the "integrals over the state alone" reach the basis: ⟨ψ|g⟩ = x·gv/s sums the long-double vector gv with the state's coefficients, so the components' rounding enters it, multiplied by the size of x. At Ω = 14 that was invisible (the same double in both rows); at Ω = 16 it was 3.1 × 10⁻¹¹. I thought about this while writing the rule and judged the risk small. The rule stands as applied: no reading.
+- **The row time was underestimated:** about 25 minutes forecast, 29.5 and 32.3 minutes measured (the fast set shared the two cores for the first 13 minutes). The chunk-250 row ran slightly past the sandbox's guideline of about 30 minutes for one computation.
+
+### 72g. Status of the claims
+
+New claim P-276 (rule SH7: no reading, check 3 failing; R16c = 1.9 × 10⁻² = 2.6 |D16c|, the noise model 4.5 × 10⁴, as information), at `derived`. Not checked by W5c or an expert. P-188, P-264, P-274 and P-275 stand: SQ1's S_HR(2³S) and its u are the ones in use, and no total or table changes.
+
+Tests (all fast): `tests/test_w5_sh7.py`, 49 tests (about 1 s): the rule's constants and the basis size at Ω = 16; SH6's committed inputs pass check 4; the reading on made-up rows built from SH6's committed rows, with all four readings and the boundaries of (R) and of the line 2/3; 29 ways to fail a check; missing inputs; the row command refuses a rerun and other chunks, and at Ω = 2 on a truncated quadrature it writes SH6's row unchanged, with the host and peak memory; the reading is applied once; the committed rows and reading reproduced.
+
+### 72h. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **For the owner (71j item 2), now with SH7:** how S_HR's u is set. For 2³S the series of basis steps stays at three (the third falls to 0.65 of the second) unless finer arithmetic is written (item 3); for 2³P the steps do not fall (SP10, SP11). No rule uses SH5's, SH6's or SH7's rows until then; SQ1 stays in use for 2³S, SP7 for 2³P.
+3. **Without that decision:**
+   - A fourth step for 2³S needs double-double (or quadruple) arithmetic for the basis functions' values, products and sums (72d): new code, tested first on small bases against long double and exact sums, under a rule pushed first; the Ω = 16 rows would then be a `needs-spark` task (hours per row on one thread, split over chunks).
+   - For the preregistered totals (69e): S_spin's D-family and Q_D rows of 2³P (transformed sums; the D bases' Laplacians first; several runs).
+   - Lower priority, as in 71j: 2³P's Ω = 14 row again with compensated sums (six parts, about one and a half runs).
+4. Noted for later rules: check tolerances that hold at one basis need a reason to hold at the next; a quantity that passes through the basis vectors (such as x·gv/s) feels the components' rounding, multiplied by the size of the state's coefficients.
