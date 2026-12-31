@@ -7217,3 +7217,136 @@ Tests:
    - Then the ³Fᵒ (Q_D) row (1.04 × 10⁻⁴ counted twice) with T3(u_D). That needs Laplacian and gradient contractions for the rank-3 ³Fᵒ basis (W3's odd_states '111', '112'), which PT1's code does not have.
    - As before: the ³Dᵒ row at Ω_D = 13 or the ¹Dᵒ row, each in a run of its own; the ³Fᵒ row at Ω_F = 12 and double-double rows for a fourth 2³S step (both `needs-spark`).
    - All of these are small against the anomaly: S_spin(2³P)'s whole u is 3.18 × 10⁻⁴ α⁷m, about 0.043 kHz.
+
+## 88. Run 79 (2026-12-31, GitHub Actions run 53043861455; Claude Opus 5.5, max effort)
+
+### 88a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| de6df2d | Rule PQ1 (`pq1_qd_row_p.py`) and its tool (`pq_transformed_qd_p.py`); pushed at 21:59 UTC, before any production row |
+| 2ad9d32 | PQ1's four production rows (`pq1_rows/`), committed as produced |
+| e20b1c5 | PQ1 applied once: `pq1_value.json` and `pq1_value_output.txt`, committed as produced: **every check passes, so PQ1 gives a value** |
+| 7e30be3 | `tests/test_w5_pq1.py`, 11 tests (10 fast, one slow) |
+| (next) | This record, claim P-295, the task entry, the journal entry |
+
+Estimates. Internal: PQ1 reads only our own committed rows and PS2's committed rows and value; no printed value enters. PQ1 changes no total or table. E₂ was not touched; the owner's decision (21g) is still pending.
+
+**Why this step.** 87h items 1 and 2 wait for the owner. Item 3's first entry: a rule, pushed before its rows, for PS2's ³Pᵒ (Q_D) row by PT1's transformed sum with run 78's u_D, the normalization tested against PS2's committed rows, timed on a small basis first.
+
+Not blind. Known before PQ1 was written: PS2's rows, value and u; PT1's to PT10's method and results; stage D12 and its tool. Two scratch trials of the tool, never production rows, were run before the push and are recorded in PQ1's docstring: (Ω, order) = (3, 4) and (5, 6). The (3, 4) trial's plain row equals `ps_sources.qd_row`'s ³Pᵒ row at the same basis and order to 9 × 10⁻¹⁹. Not opened in this run: the printed Q_D rows and `compare_ps2_output.txt`.
+
+### 88b. The tool and rule PQ1
+
+- **The tool** (`pq_transformed_qd_p.py`). PT1's identity for one source: ⟨f|G′|f⟩ = ⟨f − g|G′|f − g⟩ − 2⟨f|Pu⟩ + ⟨g|Pu⟩, with f = T1(X), X = Q_D Ψ as PS2 forms it, u = T1(u_D) from `qd_u_fields.py`, g = (H − E)u, and P the projector off 2³P. It reuses PT1's `primitive_fields`, `contractions` and `combination` for the ³Pᵒ family (triplet sign) and R3's rank-one reduced form (`sh1_shr.gram`).
+- **Normalization:** T = (20/27)(s_a − s_g)ᵀM(s_a − s_g)/s_ref + (20/(9 s_ref))[−2⟨a|Pu⟩ + ⟨g|Pu⟩], row = T/(3π), entering E_SE twice. That is PT1's formula with 2/9 and 2/3 replaced by 20/27 and 20/9 (87h). A test checks the factors with u = B y and exact basis values: the transformed sum then equals the plain sum to 10⁻¹¹, and PT1's 2/3 in place of 20/9 breaks it.
+- **Built-in checks:**
+  - A: both splits, X and u_D;
+  - B: the source vector by two projections;
+  - C: s_g by two routes;
+  - D: u = B y with PT1's y;
+  - E: the plain row against PS2's committed rows;
+  - F: the norm.
+- **Rule PQ1** (docstring of `pq1_qd_row_p.py`), PT1's form:
+  - Rows at (Ω, order) = (6, 8), (8, 8), (10, 8) and (6, 10). The value is V(10, 8).
+  - u is PT1's: the basis term (the largest of 2|D10|, the geometric tail and the power tail; no value if no power law fits), plus twice the order step at Ω = 6, plus the noise term. There is one source, so there is no asymmetry term.
+  - Nine checks; any failure means no value:
+    - (1) to (6): PT1's limits, with check E against PS2's rows to 10⁻⁹;
+    - (7): T and T_plain negative, and ρ < 1;
+    - (8): |D10| below the plain |D10|, and the noise at most 1 % of the value;
+    - (9): value − u ≤ V_plain(10, 8). The plain basis sum is an upper bound on the exact sum, so PQ1's interval must reach below it.
+  - Reading RA (not a check): PQ1 against PS2's value, within the sum of their u.
+  - Use clause: a later rule may put PQ1's row in S_spin(2³P) in place of PS2's, still counted twice, and must report RA.
+  - A forecast.
+
+### 88c. The rows and the result (`pq1_value_output.txt`; estimates)
+
+- **The rows:** four processes at once, one thread each, 21:59:25 to 22:10:01 UTC, AMD EPYC 9V45, at de6df2d. The fast test set ran beside them on three processes until about 22:11. Wall times and peak memory:
+  - (6, 8): 4.1 minutes, 0.34 GB;
+  - (8, 8): 6.7 minutes, 0.53 GB;
+  - (6, 10): 7.1 minutes, 0.46 GB;
+  - (10, 8): 10.6 minutes, 0.87 GB.
+- **Every check passes:**
+  - (1) norm 9.2 × 10⁻⁹;
+  - (2) splits 5.8 × 10⁻¹⁶ (X) and 1.1 × 10⁻¹⁶ (u_D);
+  - (3) check B 8.9 × 10⁻¹⁶;
+  - (4) check C 9.7 × 10⁻⁷ (order 8) and 9.8 × 10⁻¹⁰ (order 10);
+  - (5) check D: s_g 9.1 × 10⁻⁶; transformed = plain 1.1 × 10⁻⁴, largest at (8, 8), against the limit 10⁻³;
+  - **(6) check E: the plain rows equal PS2's committed rows to 2.1 × 10⁻¹². So the normalization 20/27, 20/9 is right;**
+  - (7) ρ = 0.439;
+  - (8) |D10| is 3.04 × 10⁻⁶, against the plain row's 7.69 × 10⁻⁶;
+  - (9) value − u = −0.002 430 736, below V_plain(10, 8) = −0.002 397 971.
+
+| (Ω, order) | Transformed | Plain (= PS2's) | Correction (in T) |
+|---|---|---|---|
+| (6, 8) | −0.002 414 674 274 | −0.002 378 000 419 | −4.356 740 × 10⁻³ |
+| (8, 8) | −0.002 421 608 316 | −0.002 390 285 318 | −4.356 515 × 10⁻³ |
+| (10, 8) | **−0.002 424 650 901** | −0.002 397 970 946 | −4.356 457 × 10⁻³ |
+| (6, 10) | −0.002 414 674 292 | −0.002 378 000 427 | −4.356 740 × 10⁻³ |
+
+- **Value: ³Pᵒ (Q_D) = −0.002 424 650 901, u 6.09 × 10⁻⁶**, entering E_SE twice. The u comes from:
+  - the basis term 6.09 × 10⁻⁶ (2|D10|; the power tail is 4.79 × 10⁻⁶, with p = 2.20);
+  - the quadrature term 3.6 × 10⁻¹¹;
+  - the noise term 1.1 × 10⁻¹⁰.
+- The steps are D8 = −6.93 × 10⁻⁶ and D10 = −3.04 × 10⁻⁶ (ρ = 0.44). The plain row's were −1.23 × 10⁻⁵ and −7.69 × 10⁻⁶ (ρ = 0.63, p = 0.84).
+- **RA: consistent.** PQ1 − PS2 = −2.67 × 10⁻⁵, against the sum of their u, 4.35 × 10⁻⁵ (PS2: −0.002 397 970 948, u 3.74 × 10⁻⁵).
+- **The forecast** was right on every count:
+  - checks (1) to (9) pass;
+  - the rows fall with Ω and lie below the plain rows;
+  - ρ is below 0.7757;
+  - u is below PS2's;
+  - RA reads 'consistent';
+  - the (10, 8) row took 10.6 minutes, against "under 30".
+
+### 88d. What this shows (readings, not results)
+
+- **With u_D, the ³Pᵒ (Q_D) row converges faster.** The local power falls from 0.84 (plain) to 2.2 (transformed), and the row's u falls 6.1-fold, from 3.74 × 10⁻⁵ to 6.09 × 10⁻⁶. Run 78's derivation does what it was for.
+- The correction term barely moves with Ω (by 3 × 10⁻⁷ in T, from Ω = 6 to 10). It depends only on the state. The basis part of the sum carries the remaining tail.
+- PQ1's value lies 2.67 × 10⁻⁵ below PS2's last plain row. PS2's power-law extrapolation put the limit 3.74 × 10⁻⁵ below that row. Extrapolating PQ1's rows the same way gives a limit 4.8 × 10⁻⁶ below PQ1's value. The two extrapolated limits differ by about 6 × 10⁻⁶, inside both u.
+- **Arithmetic, applied by no rule.** Suppose a later rule puts PQ1's row into S_spin(2³P) in place of PS2's, counted twice, with coefficient 1 in E_SE and the total, as S11 to S19 do. Then:
+  - S_spin and the 2³P total move by 2 × (−2.67 × 10⁻⁵) = −5.34 × 10⁻⁵ α⁷m, which is −0.0073 kHz;
+  - S_spin's u, added linearly over its rows, falls by 6.26 × 10⁻⁵, from 3.18 to about 2.56 × 10⁻⁴.
+  - It cannot matter for the anomaly (0.477 MHz).
+- After that, S_spin(2³P)'s largest u parts would be:
+  - the ³Fᵒ (Q_D) row, 1.04 × 10⁻⁴ (PS6's, counted twice);
+  - PT10's ³Pᵒ (Q_B) row, 6.3 × 10⁻⁵;
+  - PS7's ³Dᵒ (Q_B) row, 5.7 × 10⁻⁵;
+  - PS1's ¹Dᵒ (Q_C) row, 1.4 × 10⁻⁵;
+  - PQ1's row, 1.2 × 10⁻⁵ (counted twice).
+
+### 88e. Limits
+
+- The tail rests on three state bases (Ω = 6, 8, 10). The u is twice the last step, the largest of the three tail estimates. No Ω = 12 row tests p = 2.2.
+- The quadrature term is measured at Ω = 6 only, as in PT1's rule.
+- Check D uses one test vector (PT1's y). Its margin is a factor 9 at (8, 8). A pass with one y is evidence about the assembly, not a proof.
+- All rows ran on one CPU type (AMD EPYC 9V45).
+- The row is not yet compared with Table 3. That is left to the per-term table, after a later rule puts it in use.
+
+### 88f. Mistakes and corrections in run 79
+
+None found. The test file was written after the rule's push, while the rows ran, and committed after the value (its two tests of the committed files skipped until then).
+
+### 88g. Status of the claims
+
+New claim P-295 (rule PQ1: every check passes; ³Pᵒ (Q_D) = −0.002 424 650 901, u 6.09 × 10⁻⁶), at `derived`. P-294 (D12 and its tool) stands. The normalization it proposed is now tested by check E. PS2's row (its claim from run 6) stays the one in use in S_spin(2³P) until a later rule switches it. Not checked by W5c or an expert.
+
+Tests: `tests/test_w5_pq1.py`, 11 tests (10 fast, about 8 s; one slow, about 30 s on the loaded runner). All pass in full on the committed files:
+- the factors against PT1's;
+- checks A and B and the norm on a tiny basis (Ω = 2, order 3);
+- the assembly identity with u = B y and exact basis values, with a wrong correction factor caught;
+- u = 0 gives the plain sum;
+- the tiny row lies below its plain row;
+- the dry run of the rule's value, u and guards on made-up rows (check E, check (9), no power law, check (8), RA 'inconsistent');
+- refusals of other rows;
+- the committed rows against PS2's;
+- the committed value and output reproduced;
+- the slow test: the plain row equals PS2's own code (`ps_sources.qd_row`) on a tiny basis, exactly.
+
+### 88h. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **For the owner (72h item 2):** how S_HR's u is set; unchanged.
+3. **Without those:**
+   - **Rule S20:** rule S19 re-applied for 2³P with PQ1's ³Pᵒ (Q_D) row in S_spin in place of PS2's, still counted twice, everything else S19's. It is pushed before its values and reports RA. Then the per-term table is switched to it, and PQ1's row is first compared with Table 3 there. It is small, and its effect is known as arithmetic (88d).
+   - Then the ³Fᵒ (Q_D) row, the largest u part left, with T3(u_D). That needs Laplacian and gradient contractions for the rank-3 ³Fᵒ basis (W3's odd_states '111', '112'), which PT1's code does not have.
+   - As before: the ³Dᵒ row at Ω_D = 13, or the ¹Dᵒ row, each in a run of its own. Also the ³Fᵒ row at Ω_F = 12 and double-double rows for a fourth 2³S step (both `needs-spark`).

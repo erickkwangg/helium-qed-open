@@ -10520,3 +10520,36 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without those (NOTES 87h): a rule, pushed before its rows, that forms PS2's ³Pᵒ (Q_D) row by PT1's method with this function. Its normalization must first be tested against PS2's committed rows. Then the ³Fᵒ (Q_D) row, which needs more code.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-31 22:14 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 79)
+- Did:
+  - CI's last completed run on main was cancelled (at f183c59), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - One row of the 2³P spin sum, PS2's ³Pᵒ (Q_D) row, was a plain sum that converges slowly. Run 78 derived a function u_D that should speed it up.
+  - Rule PQ1 forms that row again with run 44's faster method (PT1's transformed sum) and u_D. It was pushed at 21:59 UTC, before any of its rows, with nine checks and a forecast.
+  - Before the push I ran two small trial rows to time the code. Their numbers are recorded in the rule.
+  - The four rows ran at once for 4 to 11 minutes. Each output was committed as produced, then the rule was applied once.
+- Found:
+  - **Every check passed, so PQ1 gives a value.**
+  - Check E: the new code's plain part repeats PS2's committed rows to 2 × 10⁻¹². So the conversion factors worked out in run 78 are right.
+  - **The row: −0.002 424 651, u 6.1 × 10⁻⁶ α⁷m**, against PS2's −0.002 397 971, u 3.7 × 10⁻⁵. Its uncertainty is 6 times smaller.
+  - With the basis size Ω, the row now converges like Ω^−2.2, against Ω^−0.84 for the plain sum. So run 78's derivation does what it was for.
+  - The two values differ by 2.7 × 10⁻⁵. That is inside the sum of their uncertainties, so they agree.
+  - Nothing changes in any total or table yet. A later rule must put this row in.
+  - By arithmetic, the 2³P total would then move by −0.0073 kHz. The uncertainty of the 2³P spin sum would fall from 3.2 to 2.6 × 10⁻⁴ α⁷m. It cannot matter for the anomaly (477 kHz).
+  - The forecast was right on every count, the time included.
+  - New claim P-295 (derived). Not blind: PS2's rows were known. Not checked by the blind checker W5c or an expert.
+  - **Mistakes:** none found.
+  - **Tests:**
+    - The fast set ran in three parallel parts on the run's starting commit (780cf81, about 21:53 to 22:11 UTC, in a separate copy of the repository, beside the rows): 3,796 passed, 34 skipped, none failed.
+    - No existing code or test file was changed. New: `tests/test_w5_pq1.py`, 11 tests (10 fast, about 8 s; one slow, about 30 s). All pass in full on the committed files.
+    - The tests that read the claims, the task list and the journal passed on the final text (`test_agent_tools.py`, `test_w2_gate_summary.py`, `test_w3c_el2p_value.py`, `test_n2_tn_assembly.py`, `test_w2_bethe_spark.py`).
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 78, $687.31. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 78: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Also for the owner, unchanged (NOTES 72h item 2): how S_HR's uncertainty is set.
+  - Without those (NOTES 88h): rule S20, which puts PQ1's row into the 2³P spin sum and the per-term table, pushed before its values. Then the ³Fᵒ (Q_D) row by the same method, which needs more code.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress
