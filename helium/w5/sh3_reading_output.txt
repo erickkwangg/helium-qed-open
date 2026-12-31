@@ -1,0 +1,30 @@
+W5 run 61: rule SH3, the rounding of SH2's value row of S_HR(2^3S) by the same row in double precision (helium/w5/sh3_shr_double12.py); estimates; a measurement, no value; not blind
+check 1, the rows: chunk 250: N 658, E -2.175229378236790649824, host AMD EPYC 9V45 96-Core Processor, threads 1: ok; chunk 150: N 658, E -2.175229378236790649824, host AMD EPYC 9V45 96-Core Processor, threads 1: ok
+check 2, <H_R'>/(2 Z Q1) - 1, <H_R> - E4, <psi|g>, Cauchy-Schwarz plain / transformed: chunk 250: -1.40e-10, +4.75e-08, psi_g +1.1e-08, CS 0.913005077 / 0.910118073; chunk 150: -1.41e-10, +4.75e-08, psi_g +1.1e-08, CS 0.912628368 / 0.909745333
+check 3, |double - long double| of the integrals over the state (largest over both chunks): H_R 6.0e-12, H_R_prime 1.1e-10, H_R_prime_direct 9.9e-13, Q_mean 0.0e+00, Q_f 1.0e-11, Q_fprime 1.9e-10, Q_g 1.0e-12, norm_ratio 1.0e-14, psi_g 4.4e-13, psi_g_direct 7.3e-17
+check 4, SH2's file: value 203.051122898, noise 1.90e-04, rounding 3.00e-10, Omega step -7.037169e-05 (from its rows -7.037169e-05)
+check 5, largest |double - long double| 6.003e-03, at most 1e-06 x |value| = 2.031e-04
+checks: 1_rows pass, 2_row_checks pass, 3_state_integrals pass, 4_sh2_inputs pass, 5_small_perturbation FAIL
+
+transformed S_HR at Omega = 12, order 8 (double: SH3's rows; long double: SH2's committed rows):
+  chunk 250: double 203.055280961775, long double 203.051122898149, difference +4.158e-03
+  chunk 150: double 203.045119663073, long double 203.051122898449, difference -6.003e-03
+  regrouping (chunk 150 - 250): double -1.016e-02, long double +3.000e-10
+R = 2^-11 x 6.003e-03 = 2.931e-06; M = max(R, |SH2's rounding term|) = 2.931e-06
+SH2's noise model (1e-16) 1.899e-04 = 64.8 M
+D12 = -7.0370e-05 (SH2), D10 = -7.5740e-05 (SH1's double rows); M = 4.17e-02 |D12|
+every stored form, double - long double at chunk 250 and 150; regrouping in double and in long double:
+  S_HR_transformed           +4.158e-03 -6.003e-03; -1.016e-02 +3.000e-10
+  S_HR_plain                 +9.380e-03 -5.439e-03; -1.482e-02 -1.142e-07
+  EA_prime_transformed       -5.716e-03 -6.623e-03; -9.077e-04 +7.220e-10
+  EA_prime_plain             -7.041e-03 -7.250e-03; -2.086e-04 +7.539e-09
+  T_primeprime_transformed   -2.249e-02 -6.991e-01; -6.766e-01 -5.740e-08
+  plain_primeprime           -3.572e-02 -6.796e-01; -6.438e-01 +1.342e-06
+  smooth_RR                  -5.716e-03 -6.623e-03; -9.077e-04 +7.230e-10
+  smooth_PR                  +4.158e-03 -6.003e-03; -1.016e-02 +3.000e-10
+  smooth_RP                  +4.158e-03 -6.003e-03; -1.016e-02 +3.000e-10
+  smooth_PP                  -2.249e-02 -6.991e-01; -6.766e-01 -5.740e-08
+SH1's noise draws at 1e-12 on the double rows (its model, recorded): chunk 250: 1.905e+04, 7.225e+03, 2.116e+03; chunk 150: 1.895e+04, 7.163e+03, 2.162e+03
+
+rule SH3 gives no reading: a check failed
+No value, u, total or table changes (rule SH3's use clause).

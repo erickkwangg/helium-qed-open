@@ -1,0 +1,217 @@
+{
+ "rule": "SH3",
+ "checks": {
+  "1_rows": true,
+  "2_row_checks": true,
+  "3_state_integrals": true,
+  "4_sh2_inputs": true,
+  "5_small_perturbation": false
+ },
+ "all_checks_pass": false,
+ "reading": null,
+ "reading_text": null,
+ "delta_double_minus_long": {
+  "250": 0.004158063625993691,
+  "150": -0.006003235375999338
+ },
+ "R_scaled": 2.931267273437177e-06,
+ "M": 2.931267273437177e-06,
+ "sh2_rounding_term": 2.999911430379143e-10,
+ "double_regrouping": -0.010161298702001886,
+ "sh2_noise_model": 0.00018988885631188168,
+ "noise_model_over_M": 64.78046476097,
+ "R_over_sh2_rounding": 9771.179388008497,
+ "D12": -7.037e-05,
+ "D12_from_rows": -7.037168799683968e-05,
+ "D10_sh1_double": -7.574041799784936e-05,
+ "M_over_D12": 0.041655069965001804,
+ "double_noise_draws_1e-12": {
+  "250": [
+   19046.63431407322,
+   7224.631493330042,
+   2116.4495118333457
+  ],
+  "150": [
+   18948.905136727895,
+   7162.535841263825,
+   2162.1784503527406
+  ]
+ },
+ "forms": {
+  "S_HR_transformed": {
+   "double_minus_long_250": 0.004158063625993691,
+   "double_minus_long_150": -0.006003235375999338,
+   "double_150_minus_250": -0.010161298702001886,
+   "long_150_minus_250": 2.999911430379143e-10
+  },
+  "S_HR_plain": {
+   "double_minus_long_250": 0.00937988453100047,
+   "double_minus_long_150": -0.005438652391006826,
+   "double_150_minus_250": -0.01481865116301151,
+   "long_150_minus_250": -1.1424100421209005e-07
+  },
+  "EA_prime_transformed": {
+   "double_minus_long_250": -0.0057155522909972944,
+   "double_minus_long_150": -0.0066232089469977495,
+   "double_150_minus_250": -0.0009076559340002177,
+   "long_150_minus_250": 7.220002373742318e-10
+  },
+  "EA_prime_plain": {
+   "double_minus_long_250": -0.007041448233000125,
+   "double_minus_long_150": -0.007250069962001504,
+   "double_150_minus_250": -0.00020861419000084425,
+   "long_150_minus_250": 7.539000534961815e-09
+  },
+  "T_primeprime_transformed": {
+   "double_minus_long_250": -0.022494325944990123,
+   "double_minus_long_150": -0.6990611917572096,
+   "double_150_minus_250": -0.6765669232167966,
+   "long_150_minus_250": -5.740457709180191e-08
+  },
+  "plain_primeprime": {
+   "double_minus_long_250": -0.03571701054988807,
+   "double_minus_long_150": -0.6795582351178382,
+   "double_150_minus_250": -0.6438398829450307,
+   "long_150_minus_250": 1.3416229194262996e-06
+  },
+  "smooth_RR": {
+   "double_minus_long_250": -0.005715552309999997,
+   "double_minus_long_150": -0.006623208951000006,
+   "double_150_minus_250": -0.0009076559180000027,
+   "long_150_minus_250": 7.230000070856946e-10
+  },
+  "smooth_PR": {
+   "double_minus_long_250": 0.004158063688999958,
+   "double_minus_long_150": -0.006003235166999854,
+   "double_150_minus_250": -0.010161298556000009,
+   "long_150_minus_250": 2.999998027775064e-10
+  },
+  "smooth_RP": {
+   "double_minus_long_250": 0.004158063688999958,
+   "double_minus_long_150": -0.006003235166999854,
+   "double_150_minus_250": -0.010161298556000009,
+   "long_150_minus_250": 2.999998027775064e-10
+  },
+  "smooth_PP": {
+   "double_minus_long_250": -0.02249432571898069,
+   "double_minus_long_150": -0.6990611948569949,
+   "double_150_minus_250": -0.6765669265429892,
+   "long_150_minus_250": -5.740497499573394e-08
+  }
+ },
+ "hosts": {
+  "250": {
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+   "numpy": "2.5.5",
+   "python": "3.12.16",
+   "commit": "ec6a362f89026921b745bd1bb3cd544833a6b227",
+   "cpu_count": 4,
+   "openblas_kernel": "SkylakeX",
+   "numpy_cpu_features": [
+    "AVX",
+    "AVX2",
+    "AVX512BF16",
+    "AVX512BITALG",
+    "AVX512BW",
+    "AVX512CD",
+    "AVX512DQ",
+    "AVX512F",
+    "AVX512IFMA",
+    "AVX512VBMI",
+    "AVX512VBMI2",
+    "AVX512VL",
+    "AVX512VNNI",
+    "AVX512VPOPCNTDQ",
+    "AVX512_CLX",
+    "AVX512_CNL",
+    "AVX512_ICL",
+    "AVX512_SKX",
+    "BMI",
+    "BMI2",
+    "CX16",
+    "F16C",
+    "FMA3",
+    "GFNI",
+    "LAHF",
+    "LZCNT",
+    "MMX",
+    "MOVBE",
+    "POPCNT",
+    "SSE",
+    "SSE2",
+    "SSE3",
+    "SSE41",
+    "SSE42",
+    "SSSE3",
+    "VAES",
+    "VPCLMULQDQ",
+    "X86_V2",
+    "X86_V3",
+    "X86_V4"
+   ],
+   "openblas_coretype_env": null,
+   "omp_num_threads": "1",
+   "openblas_num_threads": "1"
+  },
+  "150": {
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+   "numpy": "2.5.5",
+   "python": "3.12.16",
+   "commit": "ec6a362f89026921b745bd1bb3cd544833a6b227",
+   "cpu_count": 4,
+   "openblas_kernel": "SkylakeX",
+   "numpy_cpu_features": [
+    "AVX",
+    "AVX2",
+    "AVX512BF16",
+    "AVX512BITALG",
+    "AVX512BW",
+    "AVX512CD",
+    "AVX512DQ",
+    "AVX512F",
+    "AVX512IFMA",
+    "AVX512VBMI",
+    "AVX512VBMI2",
+    "AVX512VL",
+    "AVX512VNNI",
+    "AVX512VPOPCNTDQ",
+    "AVX512_CLX",
+    "AVX512_CNL",
+    "AVX512_ICL",
+    "AVX512_SKX",
+    "BMI",
+    "BMI2",
+    "CX16",
+    "F16C",
+    "FMA3",
+    "GFNI",
+    "LAHF",
+    "LZCNT",
+    "MMX",
+    "MOVBE",
+    "POPCNT",
+    "SSE",
+    "SSE2",
+    "SSE3",
+    "SSE41",
+    "SSE42",
+    "SSSE3",
+    "VAES",
+    "VPCLMULQDQ",
+    "X86_V2",
+    "X86_V3",
+    "X86_V4"
+   ],
+   "openblas_coretype_env": null,
+   "omp_num_threads": "1",
+   "openblas_num_threads": "1"
+  }
+ },
+ "seconds": {
+  "250": 452,
+  "150": 455
+ },
+ "label": "estimates; a measurement of the rounding of SH2's value row, no value of S_HR; rule SH3 applied once; not blind"
+}
