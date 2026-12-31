@@ -1,0 +1,25 @@
+Rule PQ2: the 3F^o (Q_D) spin row of 2^3P by PT1's transformed sum with u = T3(u_D) (estimates)
+
+Checks:
+  (1) norm: pass (max |norm_ratio - 1| = 9.2e-09)
+  (2) check A: pass (split of X 5.8e-16, of u_D 1.1e-16 (relative))
+  (3) check B: pass (max relative difference 5.5e-16)
+  (4) check C: pass (max relative difference 8.1e-07 (order 8), 5.1e-10 (order 10))
+  (5) check D: pass (s_g 2.5e-06, transformed = plain 7.6e-05 (relative))
+  (6) check E: pass (committed plain rows found for all rows: True; max |plain - committed| = 2.0e-16)
+  (7) negative, rho < 1: pass (T, T_plain < 0 in every row: True; rho = 0.614)
+  (8) helps, noise small: pass (|D6| 1.14e-06 against plain 9.04e-06; noise 1.2e-13 against 1 % of |value| 4.9e-06)
+  (9) below the plain bound: pass (value - u = -0.000495864459 against PS6's plain (10, 11, 8) row -0.000456968967)
+
+3Fo (Q_D): rows (Omega, Omega_F, order) -> transformed | plain | correction
+    (10,4,8): -0.000488926995 | -0.000411191181 | 4.215454e-03
+    (10,5,8): -0.000490790364 | -0.000422965223 | 4.215454e-03
+    (10,6,8): -0.000491933696 | -0.000432008134 | 4.215454e-03
+    (8,6,8): -0.000491938132 | -0.000432008876 | 4.215414e-03
+    (6,2,10): -0.000476957405 | -0.000372092282 | 4.215243e-03
+    (6,2,8): -0.000476957392 | -0.000372092282 | 4.215243e-03
+  D5 = -1.863e-06, D6 = -1.143e-06 (plain -9.043e-06), rho = 0.614, power tail 3.91e-06 (p = 1.41)
+  candidate -0.000491933696, u 3.93e-06 (basis 3.91e-06, state 1.77e-08, quadrature 2.73e-11, noise 1.16e-13)
+  => 3Fo (Q_D): value -0.000491933696, u 3.93e-06
+  RA: PQ2 - PS6 = -3.496e-05 (PS6 -0.000456968967, u 5.20e-05): consistent
+  Use clause: u below PS6's u: yes, a later rule may put PQ2's row in use
