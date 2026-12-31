@@ -4372,3 +4372,110 @@ By hand, not a test: a rerun under a second hash seed writes both files byte for
    - A reading from committed rows: at 2³S's (10, 8) row, double (SH1) and long double (SH2) differ by 2.0 × 10⁻⁷ (4.4 × 10⁻⁷ with chunk 1000). SH1's noise term there is 0.24 (at 10⁻¹²) and SH2's is 2.6 × 10⁻⁸ (at 10⁻¹⁶). SP4's pass reproduced SP3's rows to 7.8 × 10⁻⁷ or better (P-262), against SP3's noise term of 2.2 × 10⁻⁴ at (10, 8). So the model may be generous.
    - A rule would need a measurement at the value's row in a better arithmetic: long-double basis sums of the "both" form at (10, 8) for 2³P (new code; about 250 CPU-minutes, in parts over two runs), or better than long double at (12, 8) for 2³S.
    - Also, as before, the D-family and Q_D rows (53g).
+
+## 60. Run 51 (2026-12-31, GitHub Actions run 52874862969; Claude Opus 5.5, max effort)
+
+### 60a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 84f2fa9 | Rule S13 (`s13_shr_sq1.py`): rules S12 (2³P) and S9 (2³S) re-applied with SQ1's S_HR in place of SP5's and SH2's, under the use rule fixed in SQ1 (59c); everything else unchanged; pushed before any value of S13 |
+| 6b36c01 | S13 applied once: `s13_values.json`, `s13_values_output.txt`, committed as produced |
+| be44cb2 | `table_w5.py` takes both states' E_VP, E_SE and total from S13 and both S_HR rows from SQ1, with the replaced rows on record; `tests/test_w5_table.py` updated and extended |
+| 3497067 | `tests/test_w5_s13.py` |
+| (next) | This record, claim P-265, the task entry, the journal entry |
+
+Estimates, as rules S5 to S12. Internal: S13 reads only our own committed values; no printed value enters it. E₂ was not touched; the owner's decision (21g) is still pending.
+
+**Why this step.** 59i item 1 waits for the owner. Item 2 was rule S13, fixed in advance by SQ1's use rule: SQ1's sharper S_HR values existed, but no rule used them. It does not wait for the owner, and it fits in one run.
+
+Not blind, and it cannot be: SQ1's values and u, SP5's and SH2's, and 59e's reading of S13's effect were committed before S13 was written. I also knew the printed S_HR of both states, and before writing S13 I worked out, with a one-line calculation outside any rule (not committed), what the table would show (60d): SQ1's S_HR(2³P) is 1.44 U from the printed value, "in between", where SP5's row agrees. The use rule was fixed by SQ1 before its rows existed (run 50), and S13 applies it as fixed. The rule's docstring says all of this.
+
+### 60b. Rule S13 (`s13_values_output.txt`)
+
+- **What changes:** for each helium state, the input S_HR (value and u): for 2³P, SP5's (which S12 used); for 2³S, SH2's stored strings 203.051 122 898 and 4.88 × 10⁻⁴ (which S9 used, through S5's `helium_inputs`). S13 applies SQ1's use rule in code (`use_rule`), state by state: SQ1 replaces the current S_HR if and only if its u is smaller, with u widened by their difference if that exceeds the two u's added. A state not replaced keeps its rule's values; if neither is replaced, S13 writes nothing.
+- **Applied:** 2³S: u 3.32 × 10⁻⁴ < 4.88 × 10⁻⁴, and |SQ1 − SH2| = 8.30 × 10⁻⁵ ≤ 8.20 × 10⁻⁴: replaced, not widened. 2³P: 2.72 × 10⁻⁴ < 4.41 × 10⁻⁴, and 9.00 × 10⁻⁵ ≤ 7.13 × 10⁻⁴: replaced, not widened. So **S_HR(2³S) = 203.051 205 918, u 3.32 × 10⁻⁴** and **S_HR(2³P) = 190.798 614 871, u 2.72 × 10⁻⁴**, SQ1's as stored.
+- 2³S's change of S_HR (+8.302 001 × 10⁻⁵) is SQ1's correction plus 1.5 × 10⁻¹⁰: S9 used SH2's printed digits, SQ1 builds on SH2's full-precision row.
+- **Everything else is S12's (2³P) and S9's (2³S):** S11's S_spin and QP2's Q₅₇ for 2³P; S6's S_spin (SO1) and QS1's Q₅₇ for 2³S; S5 to S7's code imported unchanged, with S8's and S10's helpers. He⁺ copied from S7.
+- **Guards, all pass:**
+  - (1) SQ1's file passes its guards, each state's value and u are finite, u is the sum of its parts and the value is s_v + D8 + d10 + d12; SQ1's "old" S_HR is the one in use (2³P: SP5's, exactly, and the one S12 stored as used; 2³S: SH2's, to its stored digits); SP5's six checks and SH2's checks pass;
+  - (3) S5 to S12 passed their guards, S12 did not widen SP5's u; QP2, QS1 and PT1 as before;
+  - (4) S11's functions give S11's stored S_spin of 2³P, which S12 also stored;
+  - (5) with the S_HR in use, S12's stored 2³P values and S9's stored 2³S values are reproduced to 10⁻¹²;
+  - (6) only S_HR changes from those inputs, in each state;
+  - (7) S_HR enters E_SE and E_VP with the exact coefficients (SymPy), and each change is that derivative times S_HR's change, to 10⁻¹²;
+  - (8) h₂ only in E_SE, B equal to S6's; (9) the joint u not larger than the sum of the terms' u.
+- **The dry run** uses made-up values far from any real one (2³P 190.90, u 2 × 10⁻⁴: replaced and widened; 2³S 203.00, u 6 × 10⁻⁴: SH2 stays). Before the push I also ran the "2³S replaced" path once on other made-up values, and guard (1) alone on SQ1's real file, without writing anything.
+
+### 60c. Values (units α⁷m; estimates; h₂ still a symbol, no value of it used)
+
+| State, term | S13 | u | Before (S9 for 2³S, S12 for 2³P) | u |
+|---|---|---|---|---|
+| 2³S E_SE = A + B h₂, A | −379.062 497 855 | 7.61 × 10⁻⁴ | −379.062 673 689 | 1.09 × 10⁻³ |
+| 2³S E_VP | −36.095 753 088 | 1.45 × 10⁻⁵ | −36.095 749 564 | 2.12 × 10⁻⁵ |
+| **2³S total, A_T** | **−487.406 495 645** | **7.47 × 10⁻⁴** (joint) | −487.406 667 955 | 1.07 × 10⁻³ |
+| 2³P E_SE, A | −359.259 592 578 | 1.84 × 10⁻³ | −359.259 783 183 | 2.20 × 10⁻³ |
+| 2³P E_VP | −34.383 876 395 | 2.03 × 10⁻⁵ | −34.383 872 576 | 2.75 × 10⁻⁵ |
+| **2³P total, A_T** | **−462.526 809 655** | **1.82 × 10⁻³** (joint) | −462.526 996 440 | 2.17 × 10⁻³ |
+
+- E_rad2, E_rad3, B and He⁺: unchanged.
+- In kHz (rule S5's constants): 2³S's total moves by **+0.023 kHz**, its u from 0.146 to **0.102 kHz**; 2³P's by **+0.025 kHz**, its u from 0.296 to **0.248 kHz**. As 59e's reading said.
+- **What is left of each total's u:** 2³S: S_HR 6.9 × 10⁻⁴ (its noise term 3.9 × 10⁻⁴ of it, twice its Ω step 2.9 × 10⁻⁴), Q₅₇ 5.3 × 10⁻⁵. 2³P: S_spin 6.7 × 10⁻⁴, S_HR 5.6 × 10⁻⁴ (its noise term 4.9 × 10⁻⁴ of it), E⁽⁴⁾ 3.0 × 10⁻⁴, Q₅₇ 2.2 × 10⁻⁴.
+- **Effect on the preregistered rows.** Once h₂ is set, the totals are compared with U = u + |h₂| u(B) + 0.002: 2.75 × 10⁻³ for 2³S (S9: 3.07 × 10⁻³) and 3.82 × 10⁻³ for 2³P (S12: 4.17 × 10⁻³). The totals have still not been compared with Table 5.
+
+### 60d. The per-term table takes S13's values and SQ1's rows (`table_w5_output.txt`)
+
+- Both states' E_VP, E_SE and total now carry S13's values. The rows S13 replaces (S9's for 2³S, S12's for 2³P) are printed under them and kept in the JSON (`replaced_by_S13`).
+- Section 2 lists SQ1's S_HR rows in place of SH2's (2³S) and SP5's (2³P); those rows are printed under the section and kept (`replaced_by_SQ1`). No script had compared SQ1's values with Tables 2 and 3, so the table is the first.
+- New guards, all pass:
+  - S13's: its guards pass; it replaced S_HR in both states; the values it replaces are S12's stored 2³P values and S9's stored 2³S values; E_rad2, E_rad3, B and u(B) are S5's and S6's; only the two states' E_VP, E_SE and total change against the table with S8 to S12.
+  - SQ1's: its guards pass and it has both values; the rows the table shows are the values and u S13 used, not widened; only the two S_HR rows change.
+- **S_HR(2³S):** SQ1's row against the printed 203.050 945 (Table 2; u(ref) half a unit, 5 × 10⁻⁷): d = +2.61 × 10⁻⁴, U = 3.32 × 10⁻⁴: **agree** (0.79). SH2's row, on record: d = +1.78 × 10⁻⁴, U = 4.88 × 10⁻⁴: agree (0.36).
+- **S_HR(2³P):** SQ1's row against the printed 190.798 218(3) (Table 3): d = +3.97 × 10⁻⁴, U = 2.75 × 10⁻⁴: **in between** (1.44). SP5's row, on record: d = +3.07 × 10⁻⁴, U = 4.44 × 10⁻⁴: agree (0.69). So the verdict of this row changes, because u shrank by 38 % while the value moved 9 × 10⁻⁵ further from the printed one.
+- **E_VP:** 2³S d = −1.753 × 10⁻³, U = 5.15 × 10⁻⁴ (3.41; the M4 reading: in between); 2³P d = −2.876 × 10⁻³, U = 5.20 × 10⁻⁴ (5.53). Both still more than 3U apart (unconfirmed), and VP3's reading is unchanged (it does not contain S_HR).
+- **Counts:** 12 agree, **3 in between** (E_rad2 of 2³S and He⁺ as before, and now S_HR of 2³P), 8 more than 3U apart (unconfirmed, each with its earlier reading), 4 pending. The table's summary lists the new row as "in between; no reading found earlier".
+- The owner's command (33c) is unchanged: `python helium/w5/table_w5.py --h2=VALUE --outdir DIR`. It now uses S13's values for both states.
+
+### 60e. What the "in between" means
+
+- Section 2 of the preregistration: "In between: refine until it resolves, and claim nothing meanwhile." So nothing is claimed about whether our S_HR(2³P) agrees with the printed one. SP5's "agree" (P-263) stays on record but is no longer the table's verdict.
+- It cannot matter for the anomaly. Through E_SE and E_VP (derivative 2.0755) the difference d moves the 2³P total by 8.2 × 10⁻⁴ α⁷m, 0.11 kHz, about 0.02 % of the anomaly (3.5 α⁷m). It matters for the row's verdict, and as a test of our second-order code.
+- **Readings, not results:**
+  - Both of our S_HR values lie above the printed ones, by 2.6 × 10⁻⁴ (2³S, 1.3 ppm) and 4.0 × 10⁻⁴ (2³P, 2.1 ppm). SQ1's order correction (+8.3 × 10⁻⁵, +9.0 × 10⁻⁵) moved both further up.
+  - 86 % of u(2³P) is the noise term (2.34 × 10⁻⁴), a model of rounding that 59i found may be generous. If a measurement shrinks it, the row moves toward "more than 3U apart" unless the value moves too; if it is right, the row stays in between.
+  - Arithmetic on committed numbers: without the noise term, U would be 4.1 × 10⁻⁵ for 2³P (|d| about 10 U) and 1.4 × 10⁻⁴ for 2³S (|d| about 1.8 U). What is left of each u then rests on one basis step (Ω 8 → 10 for 2³P, 10 → 12 for 2³S). So a measured noise term alone would not settle the row: the basis convergence, and anything common to both states (both lie above the printed values), need checking with it.
+- **What can resolve it** (each a rule pushed before its rows; none started here):
+  1. The noise term at the value's row in a better arithmetic (59i item 3): long-double basis sums of the "both" form at (Ω, order) = (10, 8) for 2³P; new code, about 250 CPU-minutes in parts, over two runs.
+  2. Checks of what no step has tested: the quadrature's fixed outer radius (59f) and the basis beyond Ω = 10 (an Ω = 12 row would need the DGX Spark).
+  3. Whether the printed value and ours are the same quantity to 2 ppm (definition, constants): the blind checker W5c computes S_HR on its own.
+
+### 60f. Limits
+
+- S13 takes SQ1 as it is: its u rests on one Ω step, the measured order steps and a noise model (59f).
+- u is still combined linearly over all inputs, as in S5 to S12.
+- S13 computes nothing new: it is arithmetic on committed values.
+
+### 60g. Mistakes and corrections in run 51
+
+None changed a value or reached a pushed output.
+- My first draft of S13 listed the use rule's outcome as guards that always pass. I removed them before the push: the outcome is printed with each state's values, and the real guard is that at least one state is replaced.
+- My first draft of the table's S13 overlay would have stopped with an error, not a clean "guard failed", if S13 had left a state unchanged. I found it while writing a new test for that case, before the commit; the overlay now skips such a state and the guard stops the script.
+
+### 60h. Status of the claims
+
+New claim P-265 (S13 and the table's switch), at `derived`. Not checked by W5c or an expert. P-264 stands as written; its "Not used yet" is now out of date, and this claim records the use. P-263's "agree" for SP5's S_HR(2³P) row stays on record; the table's row is now SQ1's, "in between".
+
+Tests:
+- `tests/test_w5_s13.py`, 12 tests (7 fast, about 9 s; 5 slow, about 5 s each):
+  - a rerun of S13 in a temporary folder reproduces both committed files;
+  - the use rule redone by hand from the committed SQ1, SP5, SH2 and S12 files, and the `use_rule` function on made-up numbers (replace, widen, no widening, current stays, no value);
+  - each value of both states moves by its exact S_HR coefficient (recomputed in mpmath) times S_HR's change, and each u by the coefficient times u's change; E_rad2, E_rad3, B, Q₅₇ and S_spin are S12's and S9's;
+  - the dry run writes nothing;
+  - S13 writes nothing when the use rule or guard (1) fails, five ways; and it keeps 2³S unchanged when 2³S's u is made larger than SH2's.
+- `tests/test_w5_table.py` gains seven tests: S13's rows of both states with section 2's rule redone by hand and the `--h2` arithmetic on made-up printed values; SQ1's two S_HR rows with section 2's rule by hand (0.79 U agree, 1.44 U in between); five that stop the script (S13 changing E_rad2, a replaced value that is not S12's, a state S13 left unchanged, an SQ1 value S13 did not use, SQ1's guards failing). Its S9, S12 and SP5 tests now find those rules' rows under `replaced_by_S13` and `replaced_by_SQ1`. The file: 29 passed in about 1 s.
+
+### 60i. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **The S_HR(2³P) row is "in between"** (60e): refine it under a rule pushed first. Item 1 of 60e (the noise term in long double at (10, 8)) is the largest part of u and the next step; items 2 and 3 after it.
+3. Optional, as before: the D-family and Q_D rows of 2³P (S_spin's u, 53g).
