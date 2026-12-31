@@ -6828,3 +6828,100 @@ Tests: `tests/test_w5_pt8.py`, 12 tests, all run before the push. One is slow (t
 3. **Without those:**
    - **Rule PT9**, PT8 again with ladders that reach below saturation: M2 from about 10⁻²⁶ to 10⁻¹⁶ and M1 from 10⁻¹⁷ to 10⁻¹⁴, both in factors of 10 or 100. Slope and ε_lim would come from the two largest levels whose median gap is at most 10⁻². Same vectors and checks otherwise; about 12 minutes. If Y1 then fits, or is marginal, under both models, a new (12, 10) row in parts could use Y1 as check D's y. That needs `quadrature_sums` to take y as an input instead of from its fixed seed; it is a rule of its own, pushed before its parts (about 30 minutes plus the merge).
    - As before: PS2's ³Pᵒ (Q_D) row on a larger ³Pᵒ basis (read PS2's code first); the ³Dᵒ (Q_B) row at Ω_D = 13 or the ¹Dᵒ (Q_C) row, each in a run of its own; the ³Fᵒ row at Ω_F = 12 and double-double rows for a fourth 2³S step (both `needs-spark`).
+
+## 84. Run 75 (2026-12-31, GitHub Actions run 53026802275; Claude Opus 5.5, max effort)
+
+### 84a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 1109ba1 | Rule PT9 (`pt9_checkd_ladder_p.py`) and `tests/test_w5_pt9.py` (10 tests, one slow, all run before the push): rule PT8 again with error ladders that reach below saturation; seven checks, readings RW, RL and RF and a forecast fixed; pushed at 19:47:17 UTC, before it ran |
+| e9484c8 | PT9 applied once: `pt9_checkd_ladder.json` and `pt9_checkd_ladder_output.txt`, committed as produced: **every check passes, so the readings form; Y1 is "marginal" for both families, the only candidate** |
+| (next) | This record, claim P-291, the task entry, the journal entry |
+
+Estimates; a measurement, no value; no quadrature. Internal: no printed value enters PT9. PT9 changes no value, u, total or table. E₂ was not touched; the owner's decision (21g) is still pending.
+
+**Why this step.** 83h items 1 and 2 wait for the owner. Item 3's first entry was rule PT9: PT8 again with error ladders that reach below saturation. PT8 (run 74) formed no reading, because under its second rounding model (M2) the gaps of three of its five test vectors were already at their ceiling of 1 at its smallest error size, 10⁻¹⁵, so their slopes could not be measured (83c, 83f). The question is PT8's: before any new (12, 10) row of PT1's ³Pᵒ (Q_B) and ¹Pᵒ (Q_C) rows, the largest piece of S_spin(2³P)'s u, is any other test vector y a candidate for check D, under both rounding models? PT9 needs only the exact matrices, about 15 minutes.
+
+Not blind. Known before PT9 was written: PT1's to PT8's rows, values, u, check numbers and outputs, among them every PT8 draw at ε = 10⁻¹⁵ and 10⁻¹⁴. So PT9's numbers at those two levels, and with them most of M1's fits and M1's RW and RL, were known in advance as arithmetic on committed numbers (PT9's docstring says so). No gap at any other level, and no M2 gap below saturation at Ω = 12, existed before the push. Before the push the rule's code ran end to end only on a small test basis (Ω = 3, order 4).
+
+### 84b. Rule PT9 (docstring of `pt9_checkd_ladder_p.py`, pushed in 1109ba1)
+
+- **Inputs, code and vectors:** PT8's, unchanged: PT4's four committed parts, merged once; the state and exact matrices at Ω = 12 in 512 bits; PT5's `Family` and `gap`; PT8's `build_vectors`, `exact_scalars`, `abs_bound`, `scaled_gap`, `label` and `reading_rf`; Y0u, Y0, Y1, Y2, Y3 and their scaling (83b). Also PT5's committed output (check (3a), the reference levels) and PT8's (check (3b)). No quadrature.
+- **Ladders:** M1 at ε = 10⁻¹⁷ to 10⁻¹⁴ (4 levels); M2 at ε = 10⁻²⁶ to 10⁻¹⁴ (13 levels); factors of 10. PT8's four draws at every level, model and vector.
+- **Fit levels:** per family, vector and model, the two largest levels whose median gap lies in (0, 10⁻²]. There the gap's ceiling of 1 changes it by about 1 %. Through them, the slope p and ε_lim, the error size at which the power law reaches check D's limit 10⁻³.
+- **Reference levels:** M1, PT5's ε* (4.99 × 10⁻¹⁵, the larger family's, as PT8); M2, the larger over the families of the ε at which Y0u's M2 power law reproduces PT5's committed gap of PT1's y (V0a).
+- **Checks** (any failure: no reading): (1) PT4's parts; (2) PT4's state; (3a) Y0u's M1 draws at 10⁻¹⁵ and 10⁻¹⁴ equal PT5's to 10⁻⁹; (3b) every draw at PT8's two levels, both models, all five vectors, equals PT8's committed draw to 10⁻⁹, and every scale factor to 10⁻¹²; (4) all inputs exact give at most 10⁻²⁰; (5) the Rayleigh quotients fall from Y1 to Y3; (6) every family, vector and model has two fit levels, and every slope lies in [0.9, 2.1].
+- **Readings**, fixed in advance (PT8's, at the fit levels): RW (Y1 against Y0) and RL (Y2, Y3 against Y0), the ratio of median gaps at the largest level where both lie in (0, 10⁻²]; RF per vector: "fits" if ε_lim is at least 10 × the reference level under both models, "does not fit" if below it under either, otherwise "marginal".
+- **Use:** PT9 changes no value, u, total, table or rule. A vector whose RF is "fits" or "marginal" for both families is a candidate for check D's y in a later rule; one that does not fit is not.
+
+### 84c. The result (`pt9_checkd_ladder_output.txt`; estimates)
+
+- PT9 ran in 933 s on an Intel Xeon Platinum 8573C, beside the fast test set: 292 s for the state, then per family about 142 s for the vectors and 72 s for the forms (278 columns). Peak memory 2.54 GB.
+- **Every check passes, so the readings form.**
+  - (3a) Y0u's M1 draws equal PT5's committed draws exactly. (3b) Every draw at PT8's two levels, both models, all five vectors, equals PT8's committed draw exactly, and so does every scale factor.
+  - (4) All inputs exact give at most 7.6 × 10⁻²³. (5) The Rayleigh quotients fall, as in PT8.
+  - (6) Every family, vector and model has two fit levels. The slopes run from 1.470 to 2.000.
+- **Reference levels:** M1 4.99 × 10⁻¹⁵ (PT5's ε*); M2 1.87 × 10⁻¹⁸ (set by ¹Pᵒ; ³Pᵒ's is 6.5 × 10⁻¹⁹). M2's level is 2,670 times M1's lower, as M2's errors are 1.7 × 10³ times M1's for PT1's y.
+- **ε_lim over the reference level**, per model (RF needs at least 10 under both for "fits", and at least 1 under both for "marginal"):
+
+| Family | Vector | M1: fit levels, slope | ε_lim / ref (M1) | M2: fit levels, slope | ε_lim / ref (M2) | RF |
+|---|---|---|---|---|---|---|
+| ³Pᵒ | Y0 | 10⁻¹⁵, 10⁻¹⁴; 1.884 | 0.87 | 10⁻¹⁹, 10⁻¹⁸; 1.573 | 0.92 | does not fit |
+| ³Pᵒ | Y1 | 10⁻¹⁵, 10⁻¹⁴; 1.595 | 4.1 | 10⁻¹⁷, 10⁻¹⁶; 1.765 | 31.8 | **marginal** |
+| ³Pᵒ | Y2 | 10⁻¹⁵, 10⁻¹⁴; 1.999 | 2.9 | 10⁻²⁵, 10⁻²⁴; 1.470 | 1.8 × 10⁻⁶ | does not fit |
+| ³Pᵒ | Y3 | 10⁻¹⁵, 10⁻¹⁴; 1.999 | 1.8 | 10⁻²⁵, 10⁻²⁴; 1.483 | 1.8 × 10⁻⁶ | does not fit |
+| ¹Pᵒ | Y0 | 10⁻¹⁵, 10⁻¹⁴; 1.997 | 0.83 | 10⁻¹⁹, 10⁻¹⁸; 1.996 | 0.84 | does not fit |
+| ¹Pᵒ | Y1 | 10⁻¹⁵, 10⁻¹⁴; 1.999 | 3.3 | 10⁻¹⁷, 10⁻¹⁶; 1.997 | 29.9 | **marginal** |
+| ¹Pᵒ | Y2 | 10⁻¹⁵, 10⁻¹⁴; 1.995 | 2.3 | 10⁻²⁵, 10⁻²⁴; 1.995 | 1.0 × 10⁻⁶ | does not fit |
+| ¹Pᵒ | Y3 | 10⁻¹⁵, 10⁻¹⁴; 1.996 | 1.5 | 10⁻²⁵, 10⁻²⁴; 1.995 | 1.2 × 10⁻⁶ | does not fit |
+
+- **RW and RL** (ratio of median gaps to Y0's at the largest common level at most 10⁻²):
+  - M1, at 10⁻¹⁴ (PT8's numbers): Y1 0.065 and 0.064, "changed" for both families; Y2 0.098 ("changed") and 0.128 ("modest"); Y3 0.26 and 0.33 ("modest").
+  - M2: Y1 5.2 × 10⁻³ and 8.2 × 10⁻⁴ at 10⁻¹⁸, "changed" (lower); Y2 and Y3 2.1 × 10⁶ (³Pᵒ) and 2.6 to 3.4 × 10⁸ (¹Pᵒ) at 10⁻²⁴, "changed" (higher).
+- **Candidates for check D's y** (RF "fits" or "marginal" for both families): **Y1 only.**
+- Below the fit levels, down to 10⁻²⁶, the M2 gaps of Y0 and Y1 fall linearly in ε for both families (a factor 10 per decade), those of Y0u quadratically. So once the corrections are scaled to the rows' size, a part linear in sy's error shows; for PT1's unscaled y the check's large scale hides it. Information only.
+- **The forecast** was right on every check, M1's numbers, every fit level it named (Y0u near 10⁻¹⁹ and 10⁻¹⁸, Y1 near 10⁻¹⁷ and 10⁻¹⁶, Y2 and Y3 near 10⁻²⁵ and 10⁻²⁴), M2's reference level (between 10⁻¹⁹ and 10⁻¹⁷), RW and RL under both models, every RF, and the time (933 s, under 20 minutes). It was wrong on the slopes: two lie below its 1.5 (³Pᵒ's Y2 and Y3 under M2, 1.470 and 1.483).
+
+### 84d. What this shows (readings, not results)
+
+- **Y1, PT1's y with equal weight per basis function, is the only one of the four test vectors that could serve as check D's y at (12, 10), and only with a thin margin.** Its error limit is 3.3 to 4.1 times PT5's measured level under M1, below the factor 10 that RF asks for "fits". Under M2 the margin is about 30.
+- **Arithmetic, applied by no rule:** on the fitted power laws, Y1's median gap at each family's own ε* (1.78 × 10⁻¹⁵ for ³Pᵒ, 4.99 × 10⁻¹⁵ for ¹Pᵒ) would be 2.0 × 10⁻⁵ and 9.2 × 10⁻⁵ under M1, and at M2's reference level 2.2 × 10⁻⁶ and 1.1 × 10⁻⁶. Check D's limit is 10⁻³. This holds only if a new row rounds as these models, calibrated on PT1's y, say.
+- **Low-energy vectors (Y2, Y3) are ruled out under M2:** their limits are about a millionth of M2's reference level, as their coefficients cancel about 10⁹-fold when u = B y is formed (83d).
+- **Y0, PT1's y scaled to the rows' size, does not fit under either model:** its limits are 0.83 to 0.92 of the reference levels. This agrees with PT2's, PT4's and PT7's failed checks.
+- Nothing changes in any value, total or table. It cannot matter for the anomaly (0.477 MHz): PT1's ³Pᵒ row's whole u is 1.29 × 10⁻⁴ α⁷m, about 0.018 kHz.
+
+### 84e. Limits
+
+- M1 and M2 are models of the rounding, not the code's own rounding. Both reference levels are calibrated only for PT1's y, at one basis and one CPU type. How the quadrature code rounds with Y1 is not measured.
+- Y1 is built from each family's own S, so it differs between ³Pᵒ and ¹Pᵒ. PT1's code draws one y for both families.
+- The gap depends on the scale factor (here, the check's corrections set to the rows' size). Another scale changes both the gap and what the check tests (PT7's point).
+- Each fit rests on two medians of four draws each; the draws spread over a factor of up to about 20.
+
+### 84f. Mistakes and corrections in run 75
+
+None changed a value.
+- The forecast's slope range (1.5 to 2.0) was wrong for two entries (1.470 and 1.483).
+- The rule's commit message (1109ba1) says all 10 tests ran before the push. Eight did; the two that read the committed output were skipped until it existed.
+
+### 84g. Status of the claims
+
+New claim P-291 (rule PT9: every check passes; RF gives Y1 "marginal" for both families, the only candidate; Y0, Y2 and Y3 "does not fit"), at `derived`. P-290 (PT8) stands: its draws at 10⁻¹⁵ and 10⁻¹⁴ are repeated exactly. P-286 and P-287 stand. PT1's rows (P-258) stay in use, unchanged. Not checked by W5c or an expert.
+
+Tests: `tests/test_w5_pt9.py`, 10 tests (one slow: the whole rule on a small basis against PT5's and PT8's code paths, about 25 s). Before the push 8 ran; the two that read the committed output were skipped until it existed. After the output, all 10 pass in full, with PT8's 12 (22 in 65 s):
+- the constants and the code reused from PT8;
+- the fit, the reference level and the common-level ratio by hand;
+- the perturbed columns against PT8's arithmetic;
+- the readings and check (3b) on a made-up result;
+- check (1)'s refusal before the state is built;
+- the refusal to rerun;
+- the small-basis run end to end;
+- the committed output and text.
+
+### 84h. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **For the owner (72h item 2):** how S_HR's u is set; unchanged.
+3. **Without those:**
+   - **Rule PT10:** PT1's ³Pᵒ and ¹Pᵒ rows at (Ω, order) = (12, 10) formed anew in four parts, with check D's y = Y1 for each family (its own S's diagonal), pushed before its parts. That needs `quadrature_sums` (and `pt_split_p`'s parts) to take one y per family as input, instead of drawing one y from its fixed seed. The scale factor can be applied exactly at assembly, as the forms are bilinear. Check D's limit stays PT1's 10⁻³. The forecast must allow for failure: Y1 is only "marginal". About 30 minutes of parts plus the merge, so it needs a run of its own.
+   - As before: PS2's ³Pᵒ (Q_D) row on a larger ³Pᵒ basis (read PS2's code first); the ³Dᵒ (Q_B) row at Ω_D = 13 or the ¹Dᵒ (Q_C) row, each in a run of its own; the ³Fᵒ row at Ω_F = 12 and double-double rows for a fourth 2³S step (both `needs-spark`).
