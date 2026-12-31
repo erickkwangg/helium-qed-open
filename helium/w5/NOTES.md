@@ -4479,3 +4479,110 @@ Tests:
 1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
 2. **The S_HR(2³P) row is "in between"** (60e): refine it under a rule pushed first. Item 1 of 60e (the noise term in long double at (10, 8)) is the largest part of u and the next step; items 2 and 3 after it.
 3. Optional, as before: the D-family and Q_D rows of 2³P (S_spin's u, 53g).
+
+## 61. Run 52 (2026-12-31, GitHub Actions run 52878966441; Claude Opus 5.5, max effort)
+
+### 61a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 389a53a | Rule SP6 (`sp6_shr_p_ld.py`): rule SP5's value row of S_HR(2³P), (Ω, order, chunk) = (10, 8, 1500), with every basis-function sum in long double; `pfree_trial.trial_row` gains an optional noise size (default unchanged); pushed before the row |
+| 3d7d6cc | `tests/test_w5_sp6.py` |
+| 91159f6, 5f7a470 | SP6 applied once: the row's four parts (`sp6_rows/parts/`), then the row, `sp6_value.json` and `sp6_value_output.txt`, committed as produced |
+| c6b085d | Rule SP7 (in `sp6_shr_p_ld.py`): SP6 with its noise factor formed in long double, on SP6's committed parts (61e); `trial_row` gains `noise_ld` (default unchanged); pushed before SP7's row |
+| 26b6b35, 2250bc8, 10e8f6d | SP7 applied once: its row (`sp7_rows/`), `sp7_value.json`, `sp7_value_output.txt`, committed as produced; SP7's tests, and a fix to one of them (61h) |
+| (next) | This record, claim P-266, the task entry, the journal entry |
+
+Estimates. Internal: SP6 reads only our own committed rows and values; no printed value enters it. E₂ was not touched; the owner's decision (21g) is still pending.
+
+**Why this step.** 60i item 1 waits for the owner. Item 2 is the S_HR(2³P) row that S13's table shows "in between" (1.44 U), which section 2 of the preregistration says to refine. 86 % of its u (2.34 × 10⁻⁴ of 2.72 × 10⁻⁴) is SP5's noise term, a model of rounding (35b): the change of the value when every component of both right-hand sides of the (10, 8, 1500) row is multiplied by 1 + 10⁻¹³ × (standard normal). 60e item 1 was to measure it: the same row with the basis-function sums in long double. That is what SP6 does.
+
+Not blind, and it cannot be: SP5's, SP4's and SQ1's rows and values, the printed value, S13's table and 60e's arithmetic (if the measured rounding is small, u falls to about 4 × 10⁻⁵ and the row is about 9 U apart) were known. SP6 fixes the row, the arithmetic, the checks and the use rule before the row existed; its docstring says so. SP7 was written after SP6's output was seen (61e).
+
+### 61b. The long-double code (`vectors_free_ld`), and how it was checked before the rule
+
+- **What it keeps.** Every line of `pfree_trial.vectors_free` that depends on the point only (ψ and its derivatives, U″, the other fields of the state, the weights, the unit vectors and the Cartesian factors r1_m, r2_m) is copied in its order and stays in double precision. So do all the scalar sums. An error in a function of the point is the same for every basis function, so the nearly dependent directions of the basis do not amplify it (R3's argument for 2³S, run 8; rule SH2).
+- **What it changes.** The 13 basis vectors (b, bp, gv, gp, the six "weak" and the three "free" vectors) are written as point coefficients of each basis function's value, two Laplacians and two gradients. The Cartesian and gradient indices are contracted with those coefficients first, in double. What is left per primitive and orientation is six long-double factors, φ × (1, l1, l2, d1, d2, d12), with `second_order._primitive_derivs`' formulas, and one long-double matrix product per factor (`contract_coefficients`, `primitive_factors`, `apply_coefficients`). Check D2's field u_y is formed from the same long-double primitives, then used in double as a function of the point, as `vectors_free` uses it.
+- **Checked before the rule was written** (none of it a production row):
+  - On chunks of the Ω = 2 row (4 chunks) and the Ω = 8 row (7 chunks: the first two, three in the middle, the last two), every one of the 13 vectors equals `vectors_free`'s to 4 × 10⁻¹⁶ to 4 × 10⁻¹⁵ of its largest entry (double rounding), and every scalar sum is identical.
+  - An end-to-end dry run at Ω = 2, quadrature order 2 (four parts, then `combine`) gives every form of the double trial row at the same settings to 1.4 × 10⁻¹³. Its noise changes at 10⁻¹⁶ are about 10⁻³ of the double row's at 10⁻¹³, as they should be.
+  - The (hi, lo) pairs in which a part stores each long double give it back exactly.
+  - Speed at Ω = 8: 1.07 s per chunk in long double against 0.87 s in double.
+
+### 61c. Rule SP6 (docstring of `sp6_shr_p_ld.py`, pushed in 389a53a; applied once in 91159f6 and 5f7a470)
+
+- **Row**, fixed in the rule: (10, 8, 1500), run 47's "both" form, N = 572, basis-function sums in long double; four parts over the quadrature's chunks (SP4's split), one process and one thread each; each part stores its long-double vectors exactly as (hi, lo) pairs of doubles; `combine` adds them in long double and calls `pfree_trial.trial_row` with the noise size 10⁻¹⁶.
+- **Value:** S = s_LD + SQ1's order correction for 2³P (D8 + d10 + d12 = 8.999 × 10⁻⁵, as SQ1 stored it).
+- **u**, added linearly: twice |s_LD − s₈| (s₈: the "both" value of SP4's committed double row (8, 8, 1500)); SQ1's order term (1.63 × 10⁻⁶); the new row's noise term (three draws at 10⁻¹⁶, SH2's size for long-double sums); 3 × the largest noise change stored in SP4's two Ω = 8 rows (their model at 10⁻¹³, 1.18 × 10⁻⁶), because s₈ enters the Ω step and those two rows enter D8; half the asymmetry.
+- **Checks:** (1) the parts and the row; (2) the norm; (3) the same pass reproduces SP4's committed double row at (10, 8, 1500): ⟨H_R⟩ and ⟨H_R′⟩ to 10⁻⁹, and |s_LD − s_double| at most that row's noise term (2.34 × 10⁻⁴), so the double model must cover what is measured; (4) C3 and C4; (5) D2 (SP5's tolerance) and orthogonality; (6) noise and asymmetry below 1 %; (7) the measured rounding, scaled by 2⁻¹¹ to long double, at most the new noise term; (8) SQ1's file passes its guards, its value row is SP5's and its correction is D8 + d10 + d12.
+- **Use rule** (for a later rule S14): SP6 replaces SQ1's S_HR(2³P) if and only if its u is smaller (2.72 × 10⁻⁴), with u widened by the difference if the two differ by more than their u's added.
+
+### 61d. The row and the values (`sp6_value_output.txt`, `sp7_value_output.txt`; estimates)
+
+- **The row** (10, 8, 1500), N = 572: four parts of 715 to 717 s each (85 to 87 s of it the matrices), one process and one thread each, beside two short test runs (about two minutes); the double code took about 1,020 s per part in run 48. `combine` took 91 s.
+- **Its checks** (all pass, in SP6 and SP7): norm − 1 = −9.2 × 10⁻⁹; C3 4.3 × 10⁻⁶; C4 +5.0 × 10⁻⁸, +5.2 × 10⁻⁹, +7.0 × 10⁻⁹; D2 −3.1 × 10⁻⁶ of its scale (as in the double row: D2's error is in its exact side, which stays double); orthogonality 8.2 × 10⁻¹³; ⟨H_R⟩ and ⟨H_R′⟩ equal the double row's to 3.1 × 10⁻¹³ and 5.6 × 10⁻¹³ relative.
+- **The measured rounding.** Long double minus double, same row:
+
+| Form | Long double (SP6's row) | Double (SP4's row) | Difference |
+|---|---|---|---|
+| "both" (the value's form) | 190.798 525 836 956 | 190.798 524 876 247 | **+9.61 × 10⁻⁷** |
+| "ket" | 190.798 934 905 882 | 190.798 934 054 755 | +8.51 × 10⁻⁷ |
+| "bra" | 190.799 737 272 811 | 190.799 736 318 103 | +9.55 × 10⁻⁷ |
+| "Q only" | 190.807 312 842 173 | 190.807 311 998 567 | +8.44 × 10⁻⁷ |
+| SP3's form | 190.797 771 686 293 | 190.797 770 999 839 | +6.87 × 10⁻⁷ |
+| plain sum | 180.774 011 856 261 | 180.774 012 820 094 | −9.64 × 10⁻⁷ |
+
+  SP5's noise term for that row was 2.34 × 10⁻⁴: the model was about 240 times larger than the rounding it stands for. The noise term at 10⁻¹⁶ in long double (SP7) is 7.9 × 10⁻⁸.
+- **SP6** (as applied, with the mis-formed noise term, 61e): S_HR(2³P) = 190.798 615 831, u 4.337 × 10⁻⁵.
+- **SP7: S_HR(2³P) = 190.798 615 831, u 4.34 × 10⁻⁵** = s_LD 190.798 525 837 + SQ1's correction 8.999 × 10⁻⁵. u parts: twice the Ω step 3.81 × 10⁻⁵ (the step 8 → 10 is +1.91 × 10⁻⁵), the Ω = 8 rounding allowance 3.55 × 10⁻⁶, SQ1's order term 1.63 × 10⁻⁶, the noise term 7.9 × 10⁻⁸, half the asymmetry 0.
+- Against SQ1 (190.798 614 871, u 2.72 × 10⁻⁴): +9.6 × 10⁻⁷. The value barely moves; u falls 6.3 times.
+- **Not used yet.** No total or table uses SP6 or SP7. By the use rule fixed in SP6 (and carried by SP7), a later rule S14 takes SP7's value: its u is smaller and the difference is far within the two u's added, so no widening.
+
+### 61e. SP6's noise term was mis-formed; rule SP7
+
+- SP6's text says each component is multiplied by 1 + 10⁻¹⁶ × (standard normal). `trial_row` formed that factor in double precision. At 10⁻¹⁶ it rounds to exactly 1 for about 58 % of the components and to 1 plus or minus a small whole multiple of 1.1 × 10⁻¹⁶ for the rest (a new test shows it), so SP6's three draws (largest 5.1 × 10⁻⁸) are of a quantized perturbation. Rule SH2 forms the factor in long double. I found it when SP6's draws did not scale with the double row's draws; my mistake.
+- SP6 stands as applied; its output is committed as produced. Rule SP7 (pushed in c6b085d after SP6's output, before SP7's row) changes only that: the factor in long double (`trial_row(..., noise_ld=True)`), on SP6's committed parts. Its new check (9): SP7's row equals SP6's in every form's value and asymmetry, ⟨H_R⟩, ⟨H_R′⟩, the norm and checks C3, C4 and D2, exactly. It passes.
+- Effect: the noise term goes from 5.1 × 10⁻⁸ to 7.9 × 10⁻⁸, and u from 4.337 × 10⁻⁵ to 4.340 × 10⁻⁵. The value is the same.
+- Even formed right, the three draws at 10⁻¹⁶ (−7.9, +2.7, −3.1 × 10⁻⁸) are not 10⁻³ times the double row's draws at 10⁻¹³ (−23.4, +3.4, −12.6 × 10⁻⁸ after that scaling), with the same random numbers. A reading, not tested: at 10⁻¹³ the response of this nearly singular sum is not yet linear in the perturbation. It does not affect SP7's u, which is set by the Ω step.
+
+### 61f. What this shows (readings, not results)
+
+- The double-precision value of SP5 was right to about 10⁻⁶: the rounding moves it by +9.6 × 10⁻⁷ (5 parts in 10⁹). Its u was not: 86 % of SQ1's u was a model about 240 times too large.
+- What is left of S_HR(2³P)'s u is the basis step from Ω = 8 to 10 (88 %). Only a larger basis, or another way of extrapolating in Ω, can reduce or test it.
+- **A reading of what S14 will show** (arithmetic on committed numbers; no rule has compared SP7 with the paper): against the printed 190.798 218(3), d = +3.98 × 10⁻⁴ and U = 4.34 × 10⁻⁵ + 3 × 10⁻⁶ = 4.6 × 10⁻⁵, so |d| is about 8.6 U: "more than 3U apart". As 60e expected, the measured noise term does not resolve the row toward agreement. Under section 2 a disagreement needs the independent checker and the expert to confirm it; until then it is "more than 3U apart (unconfirmed)".
+- What could still explain a difference of 2 ppm, from 60e: the basis convergence (one Ω step; an Ω = 12 row needs the DGX Spark), the quadrature's fixed outer radius (90; no step tests it), or a difference of definition or constants (the blind checker W5c computes S_HR on its own). 2³S's value also lies above the printed one (1.3 ppm, within U), which points to something common to both states, but it is not a test.
+- Size in the anomaly's terms, unchanged: d moves the 2³P total by 8.3 × 10⁻⁴ α⁷m (0.11 kHz), 0.02 % of the anomaly.
+- A reading of S14's effect on the 2³P total: it moves by +2.0 × 10⁻⁶ α⁷m, and its joint u falls from 1.82 × 10⁻³ to about 1.35 × 10⁻³ α⁷m (0.25 to about 0.18 kHz).
+
+### 61g. Limits
+
+- The row is SP5's value row only. The Ω step and SQ1's order correction come from double rows at Ω = 8, whose rounding is covered by their own noise model (1.2 × 10⁻⁶ each, 3 times in u); that model is the one this run found 240 times generous at Ω = 10.
+- The point functions stay in double precision, as for R3 and SH2; the argument that their rounding is not amplified is the same as theirs, not a new test. The measured change (+9.6 × 10⁻⁷) is consistent with it.
+- Long double is x86-64's 80-bit format; on hardware without it (`np.longdouble` = double) the code would run in double. The parts record 64 mantissa bits, and a test checks it.
+- The u is still twice one basis step, as the preregistration says. With one step there is no check that the convergence is regular.
+
+### 61h. Mistakes and corrections in run 52
+
+- SP6's noise factor, rounded to double (61e). Found after SP6's output, before any use; SP7 corrects it.
+- One wait passed the shell's two-minute limit and moved to the background; it only slept and read process status.
+- SP7's docstring (pushed) lists the rounded factors as 1 − 1.1 × 10⁻¹⁶, 1 + 2.2 × 10⁻¹⁶ or 1 − 2.2 × 10⁻¹⁶; for draws beyond about ±2.8 there are also 1 − 3.3 × 10⁻¹⁶ and 1 + 4.4 × 10⁻¹⁶. The list is incomplete, not the rule; I left the pushed text as it is. My first version of the test that shows the quantization asserted that same list. It was committed and pushed (2250bc8) and failed in its first run, on such a draw; fixed and pushed in 10e8f6d.
+- My first edit for SP7 changed one line of SP6's printed output; a check (SP6's committed files reproduced byte for byte) caught it before the push, and SP6's line is back as it was.
+
+### 61i. Status of the claims
+
+New claim P-266 (rules SP6 and SP7), at `derived`. Not checked by W5c or an expert. P-264 and P-265 stand as written; nothing here changes a total or the table.
+
+Tests: `tests/test_w5_sp6.py`, 27 tests (26 fast, about 20 s while sharing the machine; one slow, SP6's row rebuilt from its parts bit for bit, about 1.5 minutes):
+- the long-double contraction equals the direct double sums with `second_order.basis_fields` on random coefficients of all five kinds, and u_y;
+- `vectors_free_ld` equals `vectors_free` on a truncated rule at Ω = 2, all 13 vectors to 10⁻¹³ and every scalar sum exactly;
+- four parts and `combine` reproduce the double trial row; the (hi, lo) storage is exact; `trial_row`'s defaults are unchanged bit for bit;
+- the arithmetic by hand on a made-up row, and every check failing gives no value (13 ways), and missing inputs give none;
+- SP7's factor (in double it is quantized, in long double it is not) and check 9 on made-up rows (four ways);
+- the committed parts, rows and both values reproduced; slow: SP6's row rebuilt from its parts, bit for bit.
+
+### 61j. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **Rule S14:** S13 re-applied with SP7's S_HR(2³P) under SP6's use rule, and the per-term table switched to it, as S13 did for SQ1. Small; it does not wait for the owner. Its S_HR(2³P) row would then be "more than 3U apart (unconfirmed)" (61f).
+3. Then, for that row: an Ω = 12 row of the "both" form (a `needs-spark` task: N about 900; the long-double code here makes it cheaper than the double one), the quadrature's outer radius, and W5c's independent S_HR.
+4. Optional, as before: the D-family and Q_D rows of 2³P (S_spin's u, 53g); 2³S's noise term needs better than long double at (12, 8) (59i).

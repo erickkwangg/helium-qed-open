@@ -9565,3 +9565,37 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without that decision: refine the 2³P S_HR row (NOTES 60e). First its largest uncertainty part, a model of rounding error, measured instead in a more precise arithmetic (new code, about 250 CPU-minutes over two runs). Then the integration's outer edge and a larger basis (the DGX Spark). The blind checker W5c's own S_HR would be the independent check.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-31 02:13 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 52)
+- Did:
+  - CI's last completed run on main was cancelled (at d3d5e21), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Took the next step run 51 left: the second-order sum S_HR of 2³P, whose row in the per-term table is "in between" (1.44 U). The preregistration says to refine such a row.
+  - Background: 86 % of that row's uncertainty u was a "noise term". It is a model of how rounding errors in double precision get amplified by the basis, not a measurement.
+  - I wrote new code that does the sums that depend on the basis in long double (about 2,000 times finer rounding) and keeps everything else as before. Before any production run, it matched the double code to rounding on small and medium bases.
+  - Rule SP6 fixed the run, the arithmetic and the checks; I pushed it before the run. The row took four 12-minute parts on four cores, faster than the double code.
+- Found:
+  - **The rounding is tiny.** Long double minus double at the value's row: **+9.6 × 10⁻⁷**. The model had allowed 2.34 × 10⁻⁴, about 240 times more. So rounding moved the earlier value by only about 10⁻⁶; the allowance for it was far too generous.
+  - **My mistake:** SP6 formed one factor (1 + 10⁻¹⁶ × a random number) in double precision, where it mostly rounds to 1. So its new noise term was not what its text says. I kept SP6's output as produced and wrote rule SP7: SP6 with only that factor fixed, on the same saved parts, pushed before it ran. It changes u in the third digit.
+  - **SP7: S_HR(2³P) = 190.798 615 831, u 4.3 × 10⁻⁵** (before: 190.798 614 871, u 2.7 × 10⁻⁴). The value barely moves; u is 6.3 times smaller. What is left of u is the one basis step (88 %).
+  - **Not used yet.** No total or table uses it; a later rule (S14) is to take it, as SP6 fixed in advance.
+  - A reading, not a rule's output: against the printed 190.798 218(3), ours is 4.0 × 10⁻⁴ (2 parts per million) higher, now about 8.6 times the margin U. After S14 the row would read "more than 3U apart". The preregistration says such a gap counts only once the blind checker (W5c) and the expert confirm it.
+  - It cannot matter for the anomaly: 0.11 kHz in the 2³P total, 0.02 % of the anomaly. It is a test of our second-order code, or of the paper's digits.
+  - New claim P-266 (derived). Not blind: I knew the earlier values, the printed value and the expected arithmetic. Not checked by the blind checker W5c or an expert.
+  - **Mistakes:**
+    - The noise factor above.
+    - One new test checked an incomplete list of the rounded factors. It was pushed (2250bc8) and failed in its first run; fixed in 10e8f6d. SP7's pushed docstring has the same incomplete list; the rule itself is not affected.
+    - One wait passed the shell's time limit; it only slept.
+  - **Tests:**
+    - The fast set, in three parallel parts on the code with rule SP6 and its tests (3d7d6cc), 01:56 to 02:13 UTC, in a separate copy of the repository: 2,906 passed, 36 skipped, none failed. The 21 extra passes over run 51's count are the new file's fast tests; the 2 extra skips are its tests of the committed row, which did not exist yet.
+    - The later code changes touch `pfree_trial.py` (one more optional setting, default unchanged) and the new module. The four test files that import them passed in full on the final code (10e8f6d), slow tests included: 66 passed (`test_w5_sp6.py`, `test_w5_pfree_trial.py`, `test_w5_sp4.py`, `test_w5_sq1.py`; 4.7 minutes while sharing the machine).
+    - Of those, the new file `tests/test_w5_sp6.py`: 27 tests (26 fast, about 20 s; one slow, SP6's row rebuilt from its parts bit for bit).
+    - The tests that read the claims, the task list and the journal passed on the final text.
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 51, $477.72. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 51: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Without that decision: rule S14, which puts SP7's value into the 2³P total and the table (NOTES 61j), a small step like run 51's. Then, for this row: a larger basis (Ω = 12, a DGX Spark task), the integration's outer edge, and W5c's own S_HR.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress
