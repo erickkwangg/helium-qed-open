@@ -1,0 +1,19 @@
+W5 run 60: rule SP12 (helium/w5/sp12_cpu_parts14.py): part 0 of SP11's and of SP10's Omega = 14 rows of S_HR(2^3P), each run again on this run's CPU and compared with the committed part; estimates; a measurement, no value of S_HR; no printed number here
+
+CPU test: SP11's part 0 (chunk 1000)
+  run here:   AMD EPYC 7763 64-Core Processor; OpenBLAS kernel Haswell; numpy 2.5.5; commit d9af092; 1711 s
+  committed:  Intel(R) Xeon(R) 6975P-C; OpenBLAS kernel SkylakeX; numpy 2.5.5; commit 07905ed; 1067 s
+  (a) the part: Af rms 1.40e-11 max 2.17e-10 (1360 of 1360 differ); Bf rms 5.47e-11 max 1.34e-09 (1360 of 1360 differ); the 13 basis vectors: 17357 of 17680 components differ, largest norm-wise change 3.30e-04 (weak.qr); scalar sums: 29 of 29 differ, largest 2.24e-04
+  (b) the row with part 0 replaced: Af rms 2.78e-12 max 3.78e-11; Bf rms 2.49e-11 max 4.34e-10
+control: SP10's part 0 (chunk 1500)
+  run here:   AMD EPYC 7763 64-Core Processor; OpenBLAS kernel Haswell; numpy 2.5.5; commit d9af092; 1772 s
+  committed:  AMD EPYC 7763 64-Core Processor; OpenBLAS kernel not recorded; numpy 2.5.5; commit 651a59d; 1792 s
+  (a) the part: Af rms 0.00e+00 max 0.00e+00 (0 of 1360 differ); Bf rms 0.00e+00 max 0.00e+00 (0 of 1360 differ); the 13 basis vectors: 0 of 17680 components differ, largest norm-wise change 0.00e+00 (vectors.b); scalar sums: 0 of 29 differ, largest 0.00e+00
+  (b) the row with part 0 replaced: Af rms 0.00e+00 max 0.00e+00; Bf rms 0.00e+00 max 0.00e+00
+
+checks: 1_parts pass, 2_cpus pass, 3_sp11 pass, 4_coverage pass
+
+rho_11 (SP11's change, max of Af and Bf rms) = 5.898e-08; lines: (M) at 5.898e-09, (G) and (N) at 5.898e-11
+control rho_c = 0.000e+00 (0.00e+00 rho_11); identical bit for bit: True
+CPU test rho_m = 2.493e-11 (4.23e-04 rho_11)
+reading: (G) the machine moves the components by at most a thousandth of SP11's change from a sixth of the points: the machine is not the cause, so the chunk size is (through the fields)

@@ -1,0 +1,152 @@
+{
+ "checks": {
+  "1_parts": true,
+  "2_cpus": true,
+  "3_sp11": true,
+  "4_coverage": true
+ },
+ "cpus": {
+  "sp11": {
+   "here": "AMD EPYC 7763 64-Core Processor",
+   "committed": "Intel(R) Xeon(R) 6975P-C"
+  },
+  "sp10": {
+   "here": "AMD EPYC 7763 64-Core Processor",
+   "committed": "AMD EPYC 7763 64-Core Processor"
+  }
+ },
+ "comparisons": {
+  "sp11": {
+   "part": {
+    "mantissa_bits": [
+     64
+    ],
+    "arithmetic": [
+     "longdouble"
+    ],
+    "Af": {
+     "n": 1360,
+     "nonzero": true,
+     "rms_rel": 1.3962047427909396e-11,
+     "max_rel": 2.165380376818766e-10,
+     "n_differ": 1360
+    },
+    "Bf": {
+     "n": 1360,
+     "nonzero": true,
+     "rms_rel": 5.465394994807202e-11,
+     "max_rel": 1.3434875326642956e-09,
+     "n_differ": 1360
+    },
+    "basis_vectors": {
+     "n_differ": 17357,
+     "n": 17680
+    }
+   },
+   "row": {
+    "mantissa_bits": [
+     64
+    ],
+    "arithmetic": [
+     "longdouble"
+    ],
+    "Af": {
+     "n": 1360,
+     "nonzero": true,
+     "rms_rel": 2.779632918243028e-12,
+     "max_rel": 3.7846484098674895e-11,
+     "n_differ": 1360
+    },
+    "Bf": {
+     "n": 1360,
+     "nonzero": true,
+     "rms_rel": 2.4926076085566052e-11,
+     "max_rel": 4.343886915187855e-10,
+     "n_differ": 1360
+    },
+    "basis_vectors": {
+     "n_differ": 16379,
+     "n": 17680
+    }
+   },
+   "vector_norm_max": 0.00033025044064351785,
+   "vector_norm_max_of": "weak.qr",
+   "sums": {
+    "n": 29,
+    "n_differ": 29,
+    "max_rel": 0.00022357257776361216
+   }
+  },
+  "sp10": {
+   "part": {
+    "mantissa_bits": [
+     64
+    ],
+    "arithmetic": [
+     "longdouble"
+    ],
+    "Af": {
+     "n": 1360,
+     "nonzero": true,
+     "rms_rel": 0.0,
+     "max_rel": 0.0,
+     "n_differ": 0
+    },
+    "Bf": {
+     "n": 1360,
+     "nonzero": true,
+     "rms_rel": 0.0,
+     "max_rel": 0.0,
+     "n_differ": 0
+    },
+    "basis_vectors": {
+     "n_differ": 0,
+     "n": 17680
+    }
+   },
+   "row": {
+    "mantissa_bits": [
+     64
+    ],
+    "arithmetic": [
+     "longdouble"
+    ],
+    "Af": {
+     "n": 1360,
+     "nonzero": true,
+     "rms_rel": 0.0,
+     "max_rel": 0.0,
+     "n_differ": 0
+    },
+    "Bf": {
+     "n": 1360,
+     "nonzero": true,
+     "rms_rel": 0.0,
+     "max_rel": 0.0,
+     "n_differ": 0
+    },
+    "basis_vectors": {
+     "n_differ": 0,
+     "n": 17680
+    }
+   },
+   "vector_norm_max": 0.0,
+   "vector_norm_max_of": "vectors.b",
+   "sums": {
+    "n": 29,
+    "n_differ": 0,
+    "max_rel": 0.0
+   }
+  }
+ },
+ "rho_11": 5.898284135181569e-08,
+ "rho_c": 0.0,
+ "rho_m": 2.4926076085566052e-11,
+ "rho_c_over_rho_11": 0.0,
+ "rho_m_over_rho_11": 0.0004225987679516688,
+ "line_M": 5.898284135181569e-09,
+ "line_G": 5.898284135181569e-11,
+ "control_identical": true,
+ "reading": "G",
+ "rule": "SP12"
+}
