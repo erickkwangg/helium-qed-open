@@ -96,14 +96,17 @@ def decode(items):
     return acc
 
 
-def run_part(omega, n, parts, index, prec=512, log=print):
-    """Part `index` of `parts`: the state at omega (PT1's sp1.solve_p) and quadrature_sums on its chunks."""
+def run_part(omega, n, parts, index, prec=512, log=print, ys=None, state=None):
+    """Part `index` of `parts`: the state at omega (PT1's sp1.solve_p) and quadrature_sums on its chunks.
+    ys (rule PT10): check D's y per family, passed to quadrature_sums (None: PT1's one y from its seed). state: the
+    state already formed by sp1.solve_p(omega, prec) (PT10 forms it once per part to build ys); None forms it here."""
     t0 = time.time()
     host = ps3.host_record()
-    st, _, _ = pt.sp1.solve_p(omega, prec=prec)
+    st = pt.sp1.solve_p(omega, prec=prec)[0] if state is None else state
     points, mine = part_points(n, parts, index)
     with rule_replaced(points, n):
-        acc = pt.quadrature_sums(st, n=n, chunk=pt1.CHUNK, check_b=True, log=log)
+        acc = (pt.quadrature_sums(st, n=n, chunk=pt1.CHUNK, check_b=True, log=log) if ys is None else
+               pt.quadrature_sums(st, n=n, chunk=pt1.CHUNK, check_b=True, log=log, ys=ys))
     return {"tool": "pt_split_p", "omega": omega, "quadrature_n": n, "chunk": pt1.CHUNK, "parts": parts,
             "index": index, "chunks": mine, "points": int(points[0].size), "N": len(st.basis),
             "E": st.energy.str(22, radius=False), "sums": encode(acc), "seconds": round(time.time() - t0),
@@ -134,10 +137,10 @@ def merge_sums(part_records):
         raise ValueError("the parts' sums have different keys")
     out = {}
     for k in keys:
-        if k == "y":
-            if any(not np.array_equal(a["y"], accs[0]["y"]) for a in accs):
+        if k == "y" or (isinstance(k, tuple) and len(k) == 2 and k[1] == "y"):   # PT1's y, or PT10's per family
+            if any(not np.array_equal(a[k], accs[0][k]) for a in accs):
                 raise ValueError("check D's y differs between parts")
-            out[k] = accs[0]["y"]
+            out[k] = accs[0][k]
         elif k in MAX_KEYS:
             out[k] = max(a[k] for a in accs)
         else:

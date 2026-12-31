@@ -249,16 +249,28 @@ def fields(fam, which, pos, sc, grad, hess, need_grad=True):
     return out
 
 
-def quadrature_sums(st, n=8, chunk=1500, check_b=True, log=print):
-    """All quadrature sums of the two families (full sums over components, divided by 2 pi^2)."""
+def quadrature_sums(st, n=8, chunk=1500, check_b=True, log=print, ys=None):
+    """All quadrature sums of the two families (full sums over components, divided by 2 pi^2).
+
+    Check D's y: by default (ys None) one y for both families, standard normal from Y_SEED, returned as acc["y"]
+    (PT1's code, unchanged). Rule PT10 (run 76) passes ys = {family: y}, one double-precision vector of length N
+    per family; each family's check D then uses its own y, returned as acc[(family, "y")], and acc has no "y"."""
     ev = Evaluator2(st.float_coefficients())
     r1, r2, r, w, *_ = ep.log_rule(n)
     basis = st.basis
     pbasis = [("1", f) for f in basis]
     N = len(basis)
     E = float(st.energy.mid())
-    rng = np.random.default_rng(Y_SEED)
-    y = rng.standard_normal(N)
+    if ys is None:
+        rng = np.random.default_rng(Y_SEED)
+        y = rng.standard_normal(N)
+        y_of = {fam: y for fam in FAMILIES}
+    else:
+        if sorted(ys) != sorted(FAMILIES):
+            raise ValueError(f"ys must give one y per family {sorted(FAMILIES)}")
+        y_of = {fam: np.array(ys[fam], dtype=float) for fam in FAMILIES}
+        if any(v.shape != (N,) or not np.all(np.isfinite(v)) for v in y_of.values()):
+            raise ValueError(f"each y must be {N} finite doubles")
     acc = {"norm": 0.0, "checkA": 0.0, "checkA_scale": 0.0}
     for fam in FAMILIES:
         for u in UNITS:
@@ -320,7 +332,7 @@ def quadrature_sums(st, n=8, chunk=1500, check_b=True, log=print):
                         acc[(fam, "guu", c, d)] += float(0.5 * np.einsum("n,nkm,nkm->", ww, duc, dud)
                                                          + np.einsum("n,nk,nk->", ww * Vm, uc, ud))
             # check D: u = sum_m y_m B_m
-            uy, duy = combination(prims, sigma, y)
+            uy, duy = combination(prims, sigma, y_of[fam])
             con = contractions(prims, sigma, ww, Vm, uy, duy)
             acc[(fam, "s_gy")] += con["hb"]
             acc[(fam, "s_gy_kin")] += con["kin"]
@@ -330,7 +342,11 @@ def quadrature_sums(st, n=8, chunk=1500, check_b=True, log=print):
             for c in UNITS:
                 acc[(fam, "ay", c)] += float(np.einsum("n,nk,nk->", ww, src[c][0], uy))
     acc["seconds"] = time.time() - t0
-    acc["y"] = y
+    if ys is None:
+        acc["y"] = y
+    else:
+        for fam in FAMILIES:
+            acc[(fam, "y")] = y_of[fam]
     return acc
 
 
@@ -375,7 +391,7 @@ def assemble_variant(st, S, H, acc, u_units, prec=512, noise_eps=1e-13, seed=202
         sa = [acc[(fam, "s_a", c)] for c in UNITS]
         sg = [acc[(fam, "s_g", c)] for c in UNITS]
         sy = acc[(fam, "s_gy")]
-        y = acc["y"]
+        y = acc[(fam, "y")] if (fam, "y") in acc else acc["y"]   # per family under rule PT10, else PT1's one y
         # check D, part 1: s_g of u = B y against 3 (H - E S) y from the exact matrices
         exact_gy = 3 * (to_float(Hm) @ y - float(E.mid()) * (to_float(Sm) @ y))
         dev_gy = float(np.max(np.abs(sy - exact_gy)) / np.max(np.abs(exact_gy)))
