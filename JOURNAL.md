@@ -9819,3 +9819,41 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without those, by SP10's reading: a regrouped row at Ω = 14 under a rule pushed first (about one and a half runs).
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-31 08:24 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 59)
+- Did:
+  - CI's last completed run on main was cancelled (at 3b7d3bf), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Took the step that rule SP10 named in advance for the second-order sum S_HR of 2³P: measure the rounding of its Ω = 14 row.
+  - Background: SP10's row gave a third basis step of −4.27 × 10⁻⁵, as large as the one before, so the steps still do not get smaller. But its model of rounding allowed 1.0 × 10⁻³ there, so that row could not tell the step from rounding. Run 55 made the same measurement one basis down (rule SP9).
+  - Wrote rule SP11: the same row again, with only the "chunk size" changed (1,000 points instead of 1,500). That regroups every long-double sum, so the two rows differ by their rounding. The rule fixed the checks and how to read the result, and it said in advance that this run's parts would run on a different CPU, whose math kernels could also change the result. Pushed at 07:19 UTC, before any part ran.
+  - Ran the six parts, up to three at a time (14 to 20 minutes and 4.5 GB each), then combined them and applied the rule once. Each output was committed as produced.
+  - Then a small probe (not a rule, written after the result) of whether the CPU's math kernels change the state's values at the points.
+- Found:
+  - **The step is real.** Every check passes. The two rows differ by 3.2 × 10⁻⁶, 0.076 of the step; the rule's line was 0.1. So, by the reading fixed in advance, the third step is a basis step, not rounding.
+  - So this sum's steps over the four largest bases (+1.9, −4.1, −4.3 × 10⁻⁵) do not get smaller. Neither rounding (runs 55, 59) nor the integration (run 56) explains that.
+  - **A surprise:** the two rows' building blocks differ by about 6 × 10⁻⁸ (relative), 10 billion times more than long-double rounding could make. They all moved together, as if the state's values at the points had changed slightly, and the result hardly feels that (3 × 10⁻⁶).
+  - The likeliest cause: this run's parts ran on an Intel CPU, SP10's on an AMD one, and the state's values at the points go through the CPU's math kernels. A small probe on this machine found that switching those kernels changes the state's values at Ω = 14 about 300 times more than at a small basis (still only 10⁻¹³ relative). It does not show that this explains all of the 6 × 10⁻⁸.
+  - So the difference SP11 measured is mostly not the rounding of the sums. The rule allowed for both causes and its reading stands. But a value from the Ω = 14 row depends on the machine by about 3 × 10⁻⁶.
+  - Nothing changes in a value, total or table. Rule SP7's value (Ω = 10) stays in use; the table's row stays "more than 3U apart (unconfirmed)" (8.6 U). It cannot matter for the anomaly: about 0.1 kHz in the 2³P total.
+  - With steps that do not get smaller, twice the last step (8.5 × 10⁻⁵) is not shown to be a safe uncertainty. That choice is for the owner.
+  - New claim P-272 (derived). Not blind: SP10's row and value and the paper's value were known; nothing at chunk 1,000 was. Not checked by the blind checker W5c or an expert.
+  - **Mistakes** (none changed a value):
+    - One commit message (fc125dc) says part 2 ran at the rule's commit; it ran one commit later, after the test file was pushed. Its own record is right, and only the test file differs.
+    - Two slips caught before their commits: a default argument fixed when the module loads, which hid the host records in the dry run; and one test that used a message the checked function never gives.
+    - The rule's forecast for a small rounding was 100 times too small, because it did not expect the CPU to matter this much.
+    - The probe's first run crashed on its last line, before saving; I removed that line and ran it again.
+  - **Tests:**
+    - The fast set, in two parallel parts on the run's starting commit (9d1ea21, 07:15 to 07:30 UTC, in a separate copy of the repository, beside the first two parts): 3,064 passed, 34 skipped, none failed.
+    - No existing code or test file was changed; the run only added files (the rule, its tests, the probe and its output, the parts, the row, the reading and the record).
+    - The new file `tests/test_w5_sp11.py` in full, on the final code with the committed row and reading: 46 passed (about 3 s); its tests of the committed parts and of the reading ran and passed.
+    - The tests that read the claims, the task list and the journal passed on the final text: 30 passed (`test_agent_tools.py`, `test_w2_gate_summary.py`, `test_w3c_el2p_value.py`, `test_n2_tn_assembly.py`, `test_w2_bethe_spark.py`).
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 58, $533.18. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 58: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Also for the owner (NOTES 68h item 2): how S_HR(2³P)'s uncertainty should be set, now that the steps are known not to fall and long-double sums end at Ω = 14. No new rule uses the Ω = 14 rows until then.
+  - Without those: the other items of NOTES 68h (the CPU dependence measured directly if a later rule needs it; S_spin's D rows of 2³P; the test of the integration's correction at Ω = 12).
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress
