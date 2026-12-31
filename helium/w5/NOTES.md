@@ -4784,3 +4784,98 @@ Tests: `tests/test_w5_sp8.py`, 29 tests, all fast (about 3 s):
    - if the rounding is small, the steps are irregular. Then a third step (Ω = 14, N about 1,360: about 26 minutes per part in eight parts, two waves) or another extrapolation is needed before any u from basis steps;
    - the quadrature's outer radius; W5c's independent S_HR.
 4. Optional, as before: S_spin's D-family and Q_D rows of 2³P (53g); 2³S's S_HR noise term (59i). 2³S's long-double noise term was already too large at (12, 8) (59i), which fits what Ω = 12 shows here for 2³P.
+
+## 64. Run 55 (2026-12-31, GitHub Actions run 52895118981; Claude Opus 5.5, max effort)
+
+### 64a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| b121086 | Rule SP9 (`sp9_shr_p_chunk.py`): SP8's Ω = 12 row of S_HR(2³P) again with the chunk size 1000 instead of 1500, which regroups every long-double sum and so measures their rounding; a measurement and a reading fixed in advance, no value of S_HR; `tests/test_w5_sp9.py`; pushed before any part of the row |
+| a4e2f21 | SP9's four parts (`sp9_rows/parts/`), committed as produced |
+| 0ba3409 | SP9 applied once: the row (`sp9_rows/omega12_n8_chunk1000.json`), `sp9_reading.json` and `sp9_reading_output.txt`, committed as produced |
+| (next) | This record, claim P-269, the task entry, the journal entry |
+
+Estimates. Internal: SP9 reads only our own committed rows and files; no printed value enters it. E₂ was not touched; the owner's decision (21g) is still pending.
+
+**Why this step.** 63h item 1 waits for the owner. Item 3's first step: SP8's row (Ω = 12) gave no value, because its steps do not fall (D10 = +1.907 × 10⁻⁵, D12 = −4.070 × 10⁻⁵), and its noise term, a model of rounding, is 2.48 × 10⁻⁵, the size of D12. So that row could not tell a basis step from rounding (63d). The cheapest measurement is the same row with another chunk size, which fits the sandbox.
+
+Not blind, and it cannot be: SP8's row, value and output, SP7's, SP6's and SP4's rows and the printed value were known. No row at chunk 1000 had been formed before the push. The rule fixed the row, the measurement, the checks and the reading before the row existed.
+
+### 64b. Rule SP9 (docstring of `sp9_shr_p_chunk.py`, pushed in b121086)
+
+- **Row**, fixed in the rule: (12, 8, 1000), N = 910: SP8's row with only the chunk size changed. SP8's code unchanged (`sp6_shr_p_ld.run_part`, four parts of one thread each; `sp6_shr_p_ld.combine` with SP7's noise factor, the same seed as SP8's). No second pass.
+- **What the chunk size changes.** The points are taken in chunks; each chunk's sum for every basis vector is one long-double matrix product per factor, and the chunk sums are added one after another. numpy's long-double matmul adds term after term (checked before the push on 3,000 terms against a loop). So a chunk of 1000 instead of 1500 regroups every sum, and its rounding changes. The points, weights, basis functions and everything formed point by point are the same, so the two rows differ only by the rounding of the sums. The rounding of each point's long-double products and basis-function values is the same in both rows and is not sampled (64e).
+- **Measured:** Δ = s(1000) − s(1500), the two rows' "both" values; and, from both rows' parts, the relative change of every component of the two right-hand sides Af and Bf: its root mean square ρ_A, ρ_B and its largest value.
+- **Reading**, fixed in the rule, with R = |Δ| and SP8's D12 = −4.070 × 10⁻⁵:
+  - (A) R ≤ |D12|/10: rounding does not explain D12; D12 is a basis step, and the convergence is irregular at about 4 × 10⁻⁵. Next: a third basis step (Ω = 14) or another extrapolation.
+  - (B) R ≥ |D12|/2: rounding is of D12's size; long-double rows at Ω = 12 cannot set a basis step at this level. Next: finer sums (double-double).
+  - (C) otherwise: undecided; both.
+  - One sample only: for two independent Gaussian errors of equal size, |Δ| falls below a tenth of its typical size about 8 % of the time. So (A) alone is not proof.
+  - Printed with it, not part of the reading: SP8's noise model rescaled to the measured component changes, 2.48 × 10⁻⁵ × max(ρ_A, ρ_B)/(√2 × 10⁻¹⁶).
+- **Checks** (any failure: no reading): (1) the parts and the row, (12, 8, 1000), N = 910, SP8's energy; (2) norm; (3) SP8's ⟨H_R⟩ and ⟨H_R′⟩ to 10⁻⁹ relative; (4) C3, C4; (5) SP8's value file is SP8's committed result (no value, only check 7 failing); (6) the component comparison covers all 910 components of Af and Bf, in long double.
+- SP9 gives no value of S_HR and changes no rule, total or table.
+
+### 64c. The row and the result (`sp9_reading_output.txt`; estimates)
+
+- **The row** (12, 8, 1000), N = 910, the same energy as SP8's row: four parts of 1,642 to 1,646 s (419 to 426 s of it the matrices), peak memory 1.96 GB each. They shared the four cores with the fast test set for their first 15 minutes, so they took longer than SP8's (1,338 to 1,363 s). `combine`: 297 s, 2.07 GB.
+- **Every check passes.** Norm − 1 = −9.2 × 10⁻⁹; C3 6.6 × 10⁻⁶; C4 as SP8's; ⟨H_R⟩ and ⟨H_R′⟩ differ from SP8's by +6.3 × 10⁻¹⁵ and −4.7 × 10⁻¹⁵ relative (at most 10⁻⁹).
+- **The regrouping changes the sums:** 10,811 of the 11,830 components of the 13 basis vectors differ. The components of Af change by 4.6 × 10⁻¹⁹ relative (root mean square; largest 4.5 × 10⁻¹⁸), those of Bf by 1.15 × 10⁻¹⁸ (largest 2.4 × 10⁻¹⁷). The model perturbs each component by 10⁻¹⁶.
+- **The value barely moves:**
+
+| Form | chunk 1000 | chunk 1500 (SP8) | Δ |
+|---|---|---|---|
+| "both" | 190.798 485 161 | 190.798 485 134 | **+2.75 × 10⁻⁸** |
+| "ket" | 190.798 856 225 | 190.798 856 198 | +2.75 × 10⁻⁸ |
+| "bra" | 190.799 435 400 | 190.799 435 373 | +2.73 × 10⁻⁸ |
+| "Q only" | 190.805 916 429 | 190.805 916 401 | +2.73 × 10⁻⁸ |
+| plain sum | 182.603 562 694 | 182.603 562 655 | +3.92 × 10⁻⁸ |
+
+  SP3's and SP1's forms move by +3.0 × 10⁻⁸ and the weak form by +2.7 × 10⁻⁸.
+- **R = 2.75 × 10⁻⁸ = 6.8 × 10⁻⁴ |D12|**, far below line A (4.07 × 10⁻⁶). **Reading (A):** the rounding of the long-double sums does not explain D12. D12 is a basis step, and the "both" form's convergence is irregular at about 4 × 10⁻⁵.
+- **SP8's noise term was about 900 times R** (2.48 × 10⁻⁵). The model rescaled to the measured component changes gives 2.0 × 10⁻⁷, still 1/200 of D12. At Ω = 10 the double model was about 240 times the measured double rounding (61d), so the model is generous at both bases.
+- The three noise draws give the same changes in both rows to 3 digits (−6.94 × 10⁻⁶, +2.48 × 10⁻⁵, +2.15 × 10⁻⁵): the same draws on rows that differ only by rounding. D2 as trial_row forms it and the orthogonality figure are SP8's too (−11.5 of its scale; 1.16 × 10⁻⁷).
+
+### 64d. What this shows (readings, not results)
+
+- The three "both" values at Ω = 8, 10, 12 are 190.798 506 768, 190.798 525 837 and 190.798 485 134. Their steps, +1.9 × 10⁻⁵ and −4.1 × 10⁻⁵, are basis steps: the rounding measured here is about 10⁻⁷ or less (64c; 64e says what is not sampled).
+- So SP7's u, built on one step (2|D10| = 3.8 × 10⁻⁵), rests on a regularity the next basis does not show. SP7's value is not contradicted: the Ω = 12 value with SQ1's correction (190.798 575 128) is 4.07 × 10⁻⁵ below it, just inside SP7's u (4.34 × 10⁻⁵).
+- Arithmetic on committed numbers: a u formed SP7's way from the Ω = 12 step, with R in place of the noise model, is 8.55 × 10⁻⁵ (2|D12| 8.14 × 10⁻⁵, the rest 4.1 × 10⁻⁶). Against the printed 190.798 218(3), the Ω = 12 value is d = +3.57 × 10⁻⁴ above, with U = 8.85 × 10⁻⁵: about 4.0 U. With the model it was 3.1 U (63d). But with irregular steps, twice the last step is not a safe u either. The table stays as S14 set it: SP7's row, 8.6 U, "more than 3U apart (unconfirmed)".
+- It still cannot matter for the anomaly: about 0.1 kHz in the 2³P total, 0.02 % of the anomaly.
+
+### 64e. Limits
+
+- One regrouping, so one sample of the sums' rounding. Δ is the difference of two roundings; a chance near-cancellation cannot be excluded (64b). The component changes (10⁻¹⁹ to 10⁻¹⁷ over 1,820 components) and the rescaled model (2.0 × 10⁻⁷) point the same way.
+- The rounding of each point's long-double products and basis-function values is the same in both rows, so it is not sampled. It is rounded once per term, while each sum collects rounding at every addition; that is an argument, not a measurement.
+- s₈ is from SP4's double row; its rounding is covered by the double model (1.2 × 10⁻⁶), which cannot explain a step of 4 × 10⁻⁵.
+- SQ1's order correction, measured at Ω = 2 and 8, is assumed to hold at Ω = 12, so D12 may hold a part from the quadrature that grows with the basis. That is untested. The quadrature's outer radius is still fixed and untested.
+
+### 64f. Mistakes and corrections in run 55
+
+None changed a value.
+- **A crash found in the dry run, fixed before the push.** The first dry run (Ω = 2 against SP8's Ω = 12 parts) stopped with an error in the component comparison, because the two sets of vectors differ in size. The pushed code returns "sizes differ", and check 6 then fails; a test covers it.
+- **One wait passed the shell's time limit** (240 s) and moved to the background; it only slept and read logs.
+- The parts and the fast test set shared the four cores for 15 minutes, so the parts took 27 minutes instead of 22. No value depends on it.
+
+### 64g. Status of the claims
+
+New claim P-269 (rule SP9: every check passes, Δ = +2.75 × 10⁻⁸, reading A), at `derived`. Not checked by W5c or an expert. P-266 to P-268 stand: SP7's value is the one in use.
+
+Tests: `tests/test_w5_sp9.py`, 36 tests, all fast (about 6 s):
+- the rule's constants;
+- at Ω = 2 on a truncated quadrature, chunks of 1000 and 700 give the same row to rounding, and the sums differ in some components;
+- `rhs` gives trial_row's Af and Bf;
+- SP8's committed inputs;
+- the reading on six made-up rows (A, B and C) and its lines;
+- 21 ways that make one check fail and give no reading; missing inputs, and vectors of another size, give none;
+- the committed parts and row, and the committed reading reproduced.
+
+### 64h. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **For the S_HR(2³P) row**, as reading (A) says, each under a rule pushed first:
+   - a third basis step (Ω = 14, N about 1,360: about 26 minutes per part in eight parts, two waves, so one whole run), or another extrapolation, before any u from basis steps;
+   - a test of the quadrature order at Ω = 12 (SQ1's correction is assumed there; 64e);
+   - the quadrature's outer radius; W5c's independent S_HR.
+3. Noted for later: the noise models are 240 to 900 times the measured rounding at Ω = 10 and 12. A rule could put measured rounding in place of modelled noise terms elsewhere, for example 2³S's S_HR (59i).
+4. Optional, as before: S_spin's D-family and Q_D rows of 2³P (53g).

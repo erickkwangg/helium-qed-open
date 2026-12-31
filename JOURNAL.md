@@ -9679,3 +9679,37 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without that decision, for this S_HR row (NOTES 63h): measure Ω = 12's rounding by rerunning the row with a different summation order (fits the sandbox). If the rounding is small, a third basis step (Ω = 14) is needed. Then the integration's outer edge, and W5c's own S_HR.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-31 04:28 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 55)
+- Did:
+  - CI's last completed run on main was cancelled (at 3098ca4), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Took the first step run 54 left for the second-order sum S_HR of 2³P: measure the rounding of the Ω = 12 row instead of modelling it.
+  - Background: run 54's Ω = 12 row gave no value, because its basis steps do not get smaller (+1.9 × 10⁻⁵, then −4.1 × 10⁻⁵). Its model of rounding error allowed 2.5 × 10⁻⁵, the size of the second step. So that row could not tell a real basis step from rounding.
+  - Wrote rule SP9: the same row again, with only the "chunk size" changed (1,000 points instead of 1,500). That regroups every long-double sum, so the difference between the two rows measures their rounding. The rule also fixed in advance how to read the result. Pushed before any part ran.
+  - The row ran as four 27-minute parts on four cores.
+- Found:
+  - **Rounding is tiny: the value moves by 2.7 × 10⁻⁸**, about 1/1,500 of the second step. Every check passes.
+  - So, by the reading fixed in advance, **the second step is a real basis step**: the convergence with basis size is irregular at about 4 × 10⁻⁵.
+  - The rounding model was about 900 times too generous here (at Ω = 10 it was about 240 times).
+  - Nothing changes in a total or the table. Rule SP7's value (Ω = 10) stays in use; it is not contradicted (the Ω = 12 value lies just inside its u).
+  - A reading, not a result: with the measured rounding instead of the model, the Ω = 12 value would sit about 4 U from the paper's value (3.1 U with the model). But with irregular steps, twice the last step is not a safe uncertainty either. It still cannot matter for the anomaly (about 0.1 kHz).
+  - New claim P-269 (derived). Not blind: SP8's row and the paper's value were known; nothing at chunk 1,000 was. Not checked by the blind checker W5c or an expert.
+  - **Mistakes** (none changed a value):
+    - My first dry run crashed when it compared vectors of different sizes; fixed before the push, with a test.
+    - One wait passed the shell's time limit; it only slept and read logs.
+    - The parts shared the cores with the fast tests for 15 minutes, so they took 27 minutes instead of 22.
+  - **Tests:**
+    - The fast set, in three parallel parts on the run's starting commit (ceb35f9, 03:41 to 04:01 UTC, in a separate copy of the repository): 2,955 passed, 34 skipped, none failed.
+    - Again on the pushed rule and its tests (b121086), in three parallel parts, 04:14 to 04:27 UTC, in a fresh copy: 2,989 passed, 36 skipped, none failed. The 34 extra passes are the new file's tests; the 2 extra skips are its tests of the committed row, which did not exist yet.
+    - No existing code file was changed; the run only added files.
+    - The new file `tests/test_w5_sp9.py` in full, on the final code with the committed row: 36 passed (about 6 s).
+    - The tests that read the claims and the task list passed on the final text.
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 54, $502.54. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 54: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Without that decision, for this S_HR row (NOTES 64h): a third basis step (Ω = 14, one whole run: eight parts of about 26 minutes) or another extrapolation, under a rule pushed first; a test of the integration order at Ω = 12; then the integration's outer edge, and W5c's own S_HR.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

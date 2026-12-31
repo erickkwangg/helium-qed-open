@@ -1284,7 +1284,7 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - Spend: W3's 30 runs are logged at $571.68 and W3b's first five runs at $105.07; this run is logged by the workflow. Together they count under W3's cap of $2,000.
 
 ### W5 — Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation
-- Status: in progress (run 54, 2026-12-31, GitHub Actions run 52888702943, lead, claude-opus-5-5)
+- Status: in progress (run 55, 2026-12-31, GitHub Actions run 52895118981, lead, claude-opus-5-5)
 - Prerequisites: G2, W3
 - Notes: added by the owner on 2026-12-18. Preregistered, confirmatory for our own derivation's total (PREREGISTRATION.md section 0: H5 re-assembled these terms from the published formulas with our own expectation values; that comparison is exploratory and is not repeated here). Runs on Claude Opus 5.5 at max effort (the default). Blind checker: W5c. May span many runs; sub-tasks W5a, W5b, … if useful.
 - Sources (record the versions): PYP21 = arXiv:2103.01037v2: E_SE (lines 294–384; second order 331–383, spin traces 369–382), E_VP (386–404), E_rad2 (eq:QED2, 406–415), E_rad3 (eq:QED3, 417–429), He⁺ (679–682), Tables 2–5. PYP21r = arXiv:2012.00503v2: the derivation of E_SE and E_VP, and He⁺'s E_VP (lines 2215, 2224; the missing 1/π of C0's M2). Open questions from the setup checks: M3 (Table 5 needs the spin-dependent second-order rows of E_SE counted twice; PYP21r's `total2`, line 1955, lacks that factor 2), A2's row VP3 (a possible double count in E_VP's electron–electron coefficient, 52/63 against 26/63), and M4 (some Table 5 entries look truncated, not rounded).
@@ -2047,6 +2047,26 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
     - the quadrature's outer radius, and W5c's independent S_HR.
   - Tests: `tests/test_w5_sp8.py`, 29 fast tests (about 3 s): the second pass against its row on a truncated quadrature; `gram_columns` against `sh1_shr.gram`; the committed Ω = 10 check; the arithmetic by hand and the geometric tail; 20 ways to fail a check; the committed parts, row and value. The fast set: see the journal entry.
   - Spend before this run: W5's runs 1 to 53, $495.51 (`runs/log.jsonl`); W5's cap is $3,000.
+- Progress (2026-12-31, run 55, cloud): rule SP9, SP8's Ω = 12 row of S_HR(2³P) again with the chunk size 1000 instead of 1500, which measures the rounding of its long-double sums (63h item 3, first step). Record: NOTES section 64; claim P-269 (derived). Estimates; a measurement, no value of S_HR. Not blind: SP8's row, value and output, SP7's, SP6's and SP4's rows and the printed value were known; no row at chunk 1000 had been formed before the push. E₂ was not touched; the owner's decision (NOTES 21g) is still pending.
+  - **Rule SP9** (docstring of `sp9_shr_p_chunk.py`, pushed in b121086 before any part of its row; applied once in a4e2f21 and 0ba3409):
+    - the row (12, 8, 1000), N = 910: SP8's row with only the chunk size changed, SP8's code unchanged, four parts;
+    - the chunk size regroups every long-double sum (numpy's long-double matmul adds term after term; checked before the push), so the two rows differ only by the sums' rounding;
+    - measured: Δ = s(1000) − s(1500), and the relative change of every component of Af and Bf;
+    - reading fixed in advance, with R = |Δ|: (A) R ≤ |D12|/10, a basis step; (B) R ≥ |D12|/2, rounding; (C) undecided;
+    - six checks; no value of S_HR, and no rule, total or table changes.
+  - **The row:** four parts of 1,642 to 1,646 s and 1.96 GB each (they shared the cores with the fast set for 15 minutes); `combine` 297 s.
+  - **Every check passes. Δ = +2.75 × 10⁻⁸**, 6.8 × 10⁻⁴ of |D12| (4.07 × 10⁻⁵): **reading (A).** Rounding does not explain D12; it is a basis step, and the "both" form's convergence is irregular at about 4 × 10⁻⁵ (+1.9 × 10⁻⁵, then −4.1 × 10⁻⁵).
+    - Every form moves by 2.7 to 3.9 × 10⁻⁸.
+    - The components of Af and Bf change by 4.6 × 10⁻¹⁹ and 1.15 × 10⁻¹⁸ relative (root mean square), against the model's 10⁻¹⁶.
+    - SP8's noise term (2.48 × 10⁻⁵) was about 900 times R. Rescaled to the measured components, the model gives 2.0 × 10⁻⁷, still 1/200 of D12.
+  - **Readings, not results** (64d): with R in place of the noise model, a u formed SP7's way from the Ω = 12 step is 8.55 × 10⁻⁵, and the Ω = 12 value would sit about 4.0 U from the printed 190.798 218(3). But with irregular steps, twice the last step is not a safe u either. The table's row stays SP7's (8.6 U, unconfirmed); SP7 stays in use.
+  - **Mistakes** (NOTES 64f): none changed a value. The first dry run crashed in the component comparison on vectors of different sizes; fixed before the push, with a test. One wait passed the shell's time limit; it only slept and read logs.
+  - **Next** (NOTES 64h): the owner's decision on E₂, then the one command of 33c finishes W5's "Done when". Without it, for the S_HR(2³P) row, as reading (A) says, each under a rule pushed first:
+    - a third basis step (Ω = 14, eight parts of about 26 minutes in two waves: one whole run) or another extrapolation;
+    - a test of the quadrature order at Ω = 12 (SQ1's correction is assumed there);
+    - the quadrature's outer radius, and W5c's independent S_HR.
+  - Tests: `tests/test_w5_sp9.py`, 36 fast tests (about 6 s): two chunkings at Ω = 2 agree to rounding; `rhs` against trial_row; the reading on made-up rows; 21 ways to fail a check; the committed parts, row and reading. The fast set: see the journal entry.
+  - Spend before this run: W5's runs 1 to 54, $502.54 (`runs/log.jsonl`); W5's cap is $3,000.
 
 ### W5c — Blind check of W5 `checker`
 - Status: todo
