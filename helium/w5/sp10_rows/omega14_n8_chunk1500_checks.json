@@ -1,0 +1,49 @@
+{
+ "N": 1360,
+ "E": "-2.133164190778984231028",
+ "columns": [
+  "Af",
+  "Bf",
+  "b",
+  "bp",
+  "b - g_y",
+  "bp - kappa g_y"
+ ],
+ "both_smooth": 3.722595026749404,
+ "H_R": -1.967358247109042,
+ "H_R_prime": 63.27723636879877,
+ "means": {
+  "Af": -1.9673582721153275,
+  "Bf": 63.27723657069143,
+  "b": -1.967358247109042,
+  "bp": 63.27723636879877,
+  "b - g_y": -1.9673199193052242,
+  "bp - kappa g_y": 63.27754299122931
+ },
+ "alphas": {
+  "Af": -6.754124852292569e-19,
+  "Bf": 7.978783470422707e-18,
+  "b": -1.6463012209025136e-19,
+  "bp": 4.337589207496011e-18,
+  "b - g_y": -11.140438612161713,
+  "bp - kappa g_y": -89.1235088972937
+ },
+ "ortho_term": 2.9217680636301735e-17,
+ "checkD2_exact_dev": -7.555786372591432e+22,
+ "checkD2_exact_scale": 4.192337736751019e+38,
+ "plain": 183.92421176821713,
+ "omega": 14,
+ "quadrature_n": 8,
+ "chunk": 1500,
+ "parts_check": "parts 0..5 of 6 cover chunks 0..1453 once",
+ "E_parts": "-2.133164190778984231028",
+ "N_parts": 1360,
+ "mantissa_bits": [
+  64
+ ],
+ "arithmetic_parts": [
+  "longdouble"
+ ],
+ "seconds": 813,
+ "label": "rule SP10's second pass (sp10_shr_p_omega14.py): SP8's run_checks unchanged on SP10's six parts: check D2 in exact form, the orthogonality of each column, the 'both' smooth part, <H_R> and <H_R'>"
+}
