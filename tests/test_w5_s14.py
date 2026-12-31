@@ -32,6 +32,9 @@ def s14_tmp(tmp_path, monkeypatch, with_sp7=True):
     for name in INPUTS + (["sp7_value.json"] if with_sp7 else []):
         shutil.copy(W5 / name, tmp_path / name)
     monkeypatch.setattr(S14, "HERE", tmp_path)
+    # the 40 digits the rule sets when it is first imported; a later rule's test file that imported it earlier in
+    # the same process leaves mpmath at the precision conftest.py restores (W5 run 81, as run 80 for S19 and S20)
+    monkeypatch.setattr(S14.mp.mp, "dps", 40)
     return S14
 
 
