@@ -1,0 +1,19 @@
+W5 run 64: rule PS3, the 3F^o Q_D spin row of PYP21 Table 3 for 2^3P on larger 3F^o bases (plain sums; estimates)
+rows (alpha^7 m, as the label states, (1/(3 pi)) T_3Fo; it enters E_SE^sec twice):
+  Omega 10 (N 572), Omega_F 4 (N_f 210), order 8: -0.000411191181  (noise row -0.000411191181; norm -9.2e-09, split 5.4e-16, radius 3.5e-141; 131 s, peak 0.81 GB)
+  Omega 10 (N 572), Omega_F 5 (N_f 336), order 8: -0.000422965223  (noise row -0.000422965223; norm -9.2e-09, split 5.4e-16, radius 1.4e-137; 171 s, peak 0.81 GB)
+  Omega 10 (N 572), Omega_F 6 (N_f 504), order 8: -0.000432008134  (noise row -0.000432008134; norm -9.2e-09, split 5.4e-16, radius 4.3e-134; 258 s, peak 0.81 GB)
+  Omega 10 (N 572), Omega_F 7 (N_f 720), order 8: -0.000439144895  (noise row -0.000439144896; norm -9.2e-09, split 5.4e-16, radius 1.3e-130; 452 s, peak 1.18 GB)
+  Omega 10 (N 572), Omega_F 8 (N_f 990), order 8: -0.000444908521  (noise row -0.000444908517; norm -9.2e-09, split 5.4e-16, radius 4.1e-127; 697 s, peak 2.04 GB)
+  Omega 8 (N 330), Omega_F 6 (N_f 504), order 8: -0.000432008876  (noise row -0.000432008876; norm -9.2e-09, split 5.2e-16, radius 4.3e-134; 200 s, peak 0.62 GB)
+  Omega 10 (N 572), Omega_F 6 (N_f 504), order 10: -0.000432008135  (noise row -0.000432008135; norm -2.6e-11, split 5.5e-16, radius 4.3e-134; 340 s, peak 0.81 GB)
+checks: 1_quadrature_norm pass, 2_split pass, 3_negative pass, 4_noise_small pass, 5_reproduces_ps2 pass, 6_radius pass, 7_power_law pass
+  check 5: |PS3 - PS2| / |PS2| = 0.0e+00 (row), 0.0e+00 (noise row); same N, N_f, E: True
+  check 6: largest arb radius / |form| = 4.1e-127
+3F^o sequence at Omega = 10, order 8 (Omega_F 4 to 8): -0.000411191181, -0.000422965223, -0.000432008134, -0.000439144895, -0.000444908521
+  steps: D5 -1.1774e-05, D6 -9.0429e-06, D7 -7.1368e-06, D8 -5.7636e-06
+  step ratios: D6/D5 0.7680, D7/D6 0.7892, D8/D7 0.8076
+  local power laws: 4-5-6: p 0.305, tail 1.582e-04, 5-6-7: p 0.409, tail 1.097e-04, 6-7-8: p 0.487, tail 8.579e-05
+  basis term 8.579e-05 (2|D8| 1.153e-05, 7|D8| 4.035e-05, power tail 8.579e-05 at p = 0.487); state term 2.966e-09; order term 1.751e-12; noise 4.2e-12
+=> 3F^o (Q_D): value -0.000444908521, u 8.580e-05 (rule PS3)
+For reference: PS2's value -0.000411191, u 1.75e-04 (ps2_value_output.txt). Every number here is an estimate; no printed value is used or compared here.
