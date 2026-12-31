@@ -1,0 +1,49 @@
+{
+ "N": 572,
+ "E": "-2.133164190764309453005",
+ "columns": [
+  "Af",
+  "Bf",
+  "b",
+  "bp",
+  "b - g_y",
+  "bp - kappa g_y"
+ ],
+ "both_smooth": 3.722661519342166,
+ "H_R": -1.967356086078899,
+ "H_R_prime": 63.27725698898513,
+ "means": {
+  "Af": -1.9673560068807197,
+  "Bf": 63.277256391729516,
+  "b": -1.967356086078899,
+  "bp": 63.27725698898513,
+  "b - g_y": -1.967356086078929,
+  "bp - kappa g_y": 63.27725698898489
+ },
+ "alphas": {
+  "Af": -3.073482015317852e-24,
+  "Bf": 3.62788215096642e-23,
+  "b": -7.44851853397708e-25,
+  "bp": 1.969898580212197e-23,
+  "b - g_y": 1.0308418271572353e-13,
+  "bp - kappa g_y": 8.24673461751446e-13
+ },
+ "ortho_term": 1.3292743345911429e-22,
+ "checkD2_exact_dev": -262324.77401185624,
+ "checkD2_exact_scale": 2.1040175810311448e+21,
+ "plain": 180.7740118562615,
+ "omega": 10,
+ "quadrature_n": 8,
+ "chunk": 1500,
+ "parts_check": "parts 0..3 of 4 cover chunks 0..1453 once",
+ "E_parts": "-2.133164190764309453005",
+ "N_parts": 572,
+ "mantissa_bits": [
+  64
+ ],
+ "arithmetic_parts": [
+  "longdouble"
+ ],
+ "seconds": 59,
+ "label": "a check of rule SP8's second pass before the rule was pushed: run_checks on SP6's committed parts of (10, 8, 1500); not a row of any rule"
+}
