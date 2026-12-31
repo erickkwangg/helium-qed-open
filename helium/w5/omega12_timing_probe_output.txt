@@ -1,0 +1,4 @@
+W5 run 53: timing probe for an Omega = 12 row of S_HR(2^3P) in rule SP6's long-double form (omega12_timing_probe.py; not a rule, no value)
+quadrature order 8: 2180464 points, chunk 1500; OMP_NUM_THREADS = 1; three other single-thread processes shared the 4 cores
+Omega = 10: N = 572, E = -2.133164190764309453005; matrices and solve 66 s; set-up 5.9 s; chunks [0, 727, 1452] of 1454: 11.5 s with the set-up, so 1.87 s per chunk; one part of 4 estimated at 750 s (12.5 min); peak memory so far 960 MB
+Omega = 12: N = 910, E = -2.133164190777730619044; matrices and solve 183 s; set-up 6.1 s; chunks [0, 727, 1452] of 1454: 16.8 s with the set-up, so 3.58 s per chunk; one part of 4 estimated at 1490 s (24.8 min); peak memory so far 2000 MB
