@@ -290,7 +290,9 @@ def test_sp7_changes_only_the_noise_factor():
     rng = np.random.default_rng(5)
     r = rng.standard_normal(1000)
     dbl = 1 + 1e-16 * r                                        # how SP6's factor was formed: rounded to double
-    assert set(np.round((dbl - 1) / 2.0**-53).astype(int)) <= {-2, -1, 0, 1, 2}
+    units = (dbl - 1) / 2.0**-53
+    assert np.all(units == np.round(units))                    # whole multiples of 1.1e-16: quantized
+    assert np.mean(dbl == 1) > 0.5                             # most components not perturbed at all
     ld = 1 + LD(1e-16) * r.astype(LD)                          # SP7's (and SH2's) factor
     assert float(np.max(np.abs((ld - 1) / LD(1e-16) - r.astype(LD)))) < 2e-3
 
