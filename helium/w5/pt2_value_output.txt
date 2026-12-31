@@ -1,0 +1,40 @@
+Rule PT2 (W5 run 67): the 3P^o (Q_B) and 1P^o (Q_C) spin rows of 2^3P by PT1's transformed sum at Omega = 12 (estimates)
+
+Production row (12, 8): N 910, 2033 s (matrices 162 s, quadrature 1573 s), threads 2, peak 2.43 GB; PS1 reference at this basis: None
+Checks:
+  (1) norm: pass (max |norm_ratio - 1| = 9.2e-09)
+  (2) check A: pass (max relative difference 1.6e-16)
+  (3) check B: pass (max relative difference 6.3e-15)
+  (4) check C: pass (max relative difference 2.1e-04 (order 8), 0.0e+00 (order 10))
+  (5) check D: FAIL (s_g 1.1e-05, transformed = plain 3.0e-03 (relative))
+  (6a) PT1's file: pass (rule PT1, its six checks pass, both rows have a value)
+  (6b) PT1's committed rows: pass (rows (8, 8) and (10, 8) are those of PT1's value file)
+  (6c) settings: pass (chunk 1500, noise 1e-13, check B True, N 910 (PT1's Omega = 10: 572))
+  (6d) the plain sum continues: pass (3Po: D10_plain -3.553e-04, D12_plain -2.457e-04; 1Po: D10_plain -1.027e-04, D12_plain -7.183e-05)
+
+3Po, variant 'nuclear': rows (Omega, order) -> transformed | plain ((8,8) and (10,8): PT1's; (12,8): this rule's)
+    (8,8): -0.015285382886 | -0.014140143465
+    (10,8): -0.015436702650 | -0.014495443058
+    (12,8): -0.015538915275 | -0.014741113783
+  D10 = -1.513e-04, D12 = -1.022e-04 (plain -2.457e-04), rho = 0.675, power tail 5.49e-04 (p = 0.94); checks (7) pass, (8) pass
+  (PT1, through Omega = 6, 8, 10: rho = 0.614, power tail 6.71e-04 (p = 0.91); candidate -0.015436702650, u 6.72e-04)
+  candidate -0.015538915275, u 5.53e-04 (basis 5.49e-04, quadrature 8.89e-10, noise 3.45e-06, half_asymmetry 0.00e+00; 2|D12| 2.04e-04)
+3Po, variant 'full': rows (Omega, order) -> transformed | plain ((8,8) and (10,8): PT1's; (12,8): this rule's)
+    (8,8): -0.015896783965 | -0.014140143465
+    (10,8): -0.015961474493 | -0.014495443058
+    (12,8): -0.015992647575 | -0.014741113783
+  D10 = -6.469e-05, D12 = -3.117e-05 (plain -2.457e-04), rho = 0.482, power tail 5.19e-05 (p = 2.58); checks (7) pass, (8) pass
+  (PT1, through Omega = 6, 8, 10: rho = 0.388, power tail 7.94e-05 (p = 2.67); candidate -0.015961474493, u 1.29e-04)
+  candidate -0.015992647575, u 6.29e-05 (basis 6.23e-05, quadrature 5.34e-09, noise 5.60e-07, half_asymmetry 0.00e+00; 2|D12| 6.23e-05)
+  => 3Po: variant 'full', check (9) pass: no value; PT1's: -0.015961474493, u 1.29e-04
+
+1Po, variant 'nuclear': rows (Omega, order) -> transformed | plain ((8,8) and (10,8): PT1's; (12,8): this rule's)
+    (8,8): -0.057030415376 | -0.056456779434
+    (10,8): -0.057030328319 | -0.056559453547
+    (12,8): -0.057030348942 | -0.056631282650
+  D10 = 8.706e-08, D12 = -2.062e-08 (plain -7.183e-05), rho = 0.237, power tail none; checks (7) pass, (8) pass
+  (PT1, through Omega = 6, 8, 10: rho = 0.147, power tail 2.82e-08 (p = 6.31); candidate -0.057030328319, u 1.75e-07)
+  candidate -0.057030348942, u 3.30e-07 (basis 4.12e-08, quadrature 1.89e-10, noise 2.88e-07, half_asymmetry 0.00e+00; 2|D12| 4.12e-08)
+  => 1Po: variant 'nuclear', check (9) pass: no value; PT1's: -0.057030328319, u 1.75e-07
+
+Every number here is an estimate; no printed value is used or compared here.
