@@ -166,3 +166,92 @@ def test_split_and_merge_with_chunks_of_1000_at_a_tiny_basis():
             for k in ("checkDx_T_rel", "checkD_T_rel", "checkD_sg_dev"):
                 assert abs(f2[k] - f1[k]) <= 1e-6 * f1[k], (v, lab, k)
     assert pt.assemble_variant is not R.assemble_variant_x
+
+
+def stand_in(gx=2e-6, chunk=None):
+    """A stand-in for PT7's row and parts, made from PT4's committed row (its rows and checks) with made-up
+    cross-form numbers and parts; for testing apply_rule's code only (no new number)."""
+    four = json.loads(R.pt4.row_file().read_text())
+    new = json.loads(json.dumps(four))
+    new["chunk"] = R.CHUNK if chunk is None else chunk
+    new["rule"] = "PT7"
+    for v in new["forms"]:
+        for lab in new["forms"][v]:
+            new["forms"][v][lab].update({"checkDx_T_rel": gx, "checkDx_dev": gx, "checkDx_scale": 1.0,
+                                         "checkD_T_dev": 0.0, "checkD_T_scale": 1.0})
+    parts = []
+    for k in range(R.K_PARTS):
+        mine = [c for c in range(R.N_CHUNKS) if c % R.K_PARTS == k]
+        pts = sum(min(R.CHUNK, R.N_POINTS - c * R.CHUNK) for c in mine)
+        parts.append({"rule": "PT7", "tool": "pt_split_p", "parts": R.K_PARTS, "index": k, "threads": "1",
+                      "omega": 12, "quadrature_n": 10, "chunk": R.CHUNK, "N": new["N"], "E": new["E"],
+                      "chunks": mine, "points": pts, "seconds": 100 + k, "host": {"cpu": "x"}, "peak_rss_kB": 1})
+    new["split"] = {"parts": R.K_PARTS, "part_seconds": [p["seconds"] for p in parts],
+                    "part_hosts": [p["host"] for p in parts], "part_threads": ["1"] * R.K_PARTS,
+                    "part_peak_rss_kB": [1] * R.K_PARTS}
+    return {R.VALUE_ROW: new}, parts, four
+
+
+@pytest.mark.skipif(not R.pt4.row_file().exists(), reason="PT4's committed row is not here")
+def test_apply_rule_runs_on_a_stand_in():
+    rows, parts, four = stand_in()
+    pt1_value, pt1_rows, pt3_reading, pt3_rows, pt2_rows, pt4_row = R.load_inputs()
+    res, text = R.apply_rule(rows, parts, pt1_value, pt1_rows, pt3_reading, pt3_rows, pt2_rows, pt4_row)
+    assert all(v[0] for v in res["checks"].values()), res["checks"]
+    assert list(res["checks"]) == ["(1) norm", "(2) check A", "(3) check B", "(4) check C", "(5'a) check D, s_g",
+                                   "(5'b) check D, cross form", "(6a) PT1's file", "(6b) PT1's committed rows",
+                                   "(6c) PT3's file and row", "(6d') settings and parts",
+                                   "(6e) the plain sum continues"]
+    # the stand-in's rows are PT4's, so the values are PT4's candidates and the rows' changes are zero
+    p4 = json.loads(R.pt4.VALUE_FILE.read_text())
+    for lab in R.LABELS:
+        assert res["rows"][lab]["value"] == p4["rows"][lab]["variants"][res["rows"][lab]["variant"]]["candidate_value"]
+    assert all(v == 0 for d in res["row_changes_from_pt4"].values() for v in d.values())
+    assert {lab: d["reading"] for lab, d in res["reading_RQ"].items()} == {"3Po": "fixed by the points",
+                                                                          "1Po": "fixed by the points"}
+    assert "Rule PT7" in text and "Reading RQ" in text
+    # a failed cross form, or another chunk, gives no value for either row
+    for bad in (stand_in(gx=2e-3), stand_in(chunk=1500)):
+        res, _ = R.apply_rule(bad[0], bad[1], pt1_value, pt1_rows, pt3_reading, pt3_rows, pt2_rows, pt4_row)
+        assert all(res["rows"][lab]["value"] is None for lab in R.LABELS)
+
+
+PARTS_EXIST = all(R.part_file(k).exists() for k in range(R.K_PARTS))
+ROW_EXISTS = R.row_file().exists()
+VALUE_EXISTS = R.VALUE_FILE.exists()
+
+
+@pytest.mark.skipif(not PARTS_EXIST, reason="PT7's parts are not committed yet")
+def test_committed_parts_are_rule_pt7s_and_merge():
+    parts = R.load_parts()
+    assert [p["index"] for p in parts] == list(range(R.K_PARTS))
+    for p in parts:
+        assert (p["rule"], p["tool"], p["threads"], p["chunk"], p["omega"], p["quadrature_n"], p["parts"]) == \
+            ("PT7", "pt_split_p", "1", R.CHUNK, 12, 10, R.K_PARTS)
+        assert p["chunks"] == [c for c in range(R.N_CHUNKS) if c % R.K_PARTS == p["index"]]
+    assert sum(p["points"] for p in parts) == R.N_POINTS
+    assert len({(p["N"], p["E"]) for p in parts}) == 1
+    acc = R.split.merge_sums(parts)
+    assert np.array_equal(acc["y"], np.random.default_rng(pt.Y_SEED).standard_normal(parts[0]["N"]))
+    four = json.loads(R.pt4.row_file().read_text())
+    assert (parts[0]["N"], parts[0]["E"]) == (four["N"], four["E"])  # PT4's state
+
+
+@pytest.mark.skipif(not (PARTS_EXIST and ROW_EXISTS), reason="PT7's row is not committed yet")
+def test_committed_row_is_the_rules_merge():
+    row = R.load_rows()[R.VALUE_ROW]
+    parts = R.load_parts()
+    assert row["rule"] == "PT7" and row["threads"] == "2" and row["chunk"] == R.CHUNK
+    assert R.split_check(row, parts)[0]
+    for v in row["forms"]:
+        for lab in row["forms"][v]:
+            assert set(R.ADDED_KEYS) <= set(row["forms"][v][lab])
+
+
+@pytest.mark.skipif(not (PARTS_EXIST and ROW_EXISTS and VALUE_EXISTS), reason="PT7 is not applied yet")
+def test_committed_value_is_the_rule_applied_once(monkeypatch):
+    res, text = R.apply_rule(R.load_rows(), R.load_parts(), *R.load_inputs())
+    assert json.loads(json.dumps(res)) == json.loads(R.VALUE_FILE.read_text())
+    assert text == R.OUTPUT_FILE.read_text()
+    with pytest.raises(SystemExit):
+        R.main(["value"])
