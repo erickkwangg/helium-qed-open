@@ -6711,3 +6711,120 @@ Tests: `tests/test_w5_s18.py`, 15 tests (14 fast, about 7 s; one slow, about 3 s
    - PS2's ³Pᵒ (Q_D) row (7.5 × 10⁻⁵ counted twice), untouched since run 6. Its ³Pᵒ family grows with the state's Ω (PS2's docstring), so a larger ³Pᵒ basis at a fixed state would need the reference state removed by projection. Read PS2's code before writing a rule.
    - The ³Dᵒ (Q_B) row at Ω_D = 13 (about 25 minutes of matrices; watch the noise term, 81d), or the ¹Dᵒ (Q_C) row the same way. Each fits a run with nothing else in it.
    - As before: the ³Fᵒ row at Ω_F = 12 and double-double rows for a fourth 2³S step (both `needs-spark`).
+
+## 83. Run 74 (2026-12-31, GitHub Actions run 53022470234; Claude Opus 5.5, max effort)
+
+### 83a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 397ae88 | Rule PT8 (`pt8_checkd_weights_p.py`) and `tests/test_w5_pt8.py` (12 tests, one slow, all run before the push): check D's rounding gap at (Ω, order) = (12, 10) for other test vectors y, from the exact matrices only; six checks, readings RW, RL and RF and a forecast fixed; pushed at 19:20:50 UTC, before it ran |
+| e5edb2c | PT8 applied once: `pt8_checkd_weights.json` and `pt8_checkd_weights_output.txt`, committed as produced: **check (6) fails, so PT8 forms no reading** |
+| (next) | This record, claim P-290, the task entry, the journal entry |
+
+Estimates; a measurement, no value; no quadrature. Internal: no printed value enters PT8. PT8 changes no value, u, total or table. E₂ was not touched; the owner's decision (21g) is still pending.
+
+**Why this step.** 82h items 1 and 2 wait for the owner. Item 3's first entry was 81h's measurement in code for PT1's ³Pᵒ (Q_B) row, still the largest piece of S_spin(2³P)'s u (1.29 × 10⁻⁴): before any new (12, 10) row, does check D's gap under PT5's rounding model change when y's weights change? PT2, PT4 and PT7 each gave no value on check D or its variant D'. PT5 showed the gap is rounding of the vector sy, amplified twice by the nearly singular (E S − H)⁻¹, and PT7 showed that with PT1's y the check's scale is 2.3 × 10²⁷ against rows of order 10⁻². A new row in parts costs about 30 minutes; this measurement needs only the exact matrices, about 15.
+
+Not blind. Known before PT8 was written: PT1's to PT7's rows, values, u, check numbers and outputs; PT5's committed draws and readings (V0a 2.98 × 10⁻⁴ and 2.87 × 10⁻³; ε* 1.78 and 4.99 × 10⁻¹⁵; slopes 2.00); PT7's scales. No gap at (12, 10) with any test vector other than PT1's y existed before the push. Before the push the rule's code ran end to end only on a small test basis (Ω = 3, order 4), where every gap is linear in ε.
+
+### 83b. Rule PT8 (docstring of `pt8_checkd_weights_p.py`, pushed in 397ae88)
+
+- **Inputs:** PT4's four committed parts, merged once by `pt_split_p.merge_sums`, for the source vectors s_a and PT1's y; the state and the exact matrices of PT1's code at Ω = 12 in 512-bit arithmetic, as PT5; PT5's committed output. No quadrature.
+- **Code:** PT5's `Family` and `gap`, unchanged. Check D's gap with the scalars exact and sy replaced by a perturbed copy of its exact value sy* = 3 (H − E S) y.
+- **Test vectors**, per family (³Pᵒ and ¹Pᵒ):
+  - Y0u: PT1's y, as in PT1's code;
+  - Y0: PT1's y, scaled;
+  - Y1: PT1's y with each component divided by √S_mm;
+  - Y2: one step of inverse iteration from Y1, (H − E′S)⁻¹ S Y1 with E′ = E − 1, the state removed for ³Pᵒ;
+  - Y3: a second step.
+  Y0 to Y3 are each scaled by one factor so that the check's corrections have the size of the largest plain form, max |T_plain|.
+- **Two rounding models** (ξ standard normal per component):
+  - M1, PT5's: sy = sy* (1 + ε ξ);
+  - M2: sy = sy* + ε ξ a, with a_m = 3 Σ_n (|H_mn| + |E| |S_mn|) |y_n|, the first-order rounding bound of forming sy from y's components, as PT1's code does at every point when it forms u = B y.
+- **Perturbations:** ε = 10⁻¹⁵ and 10⁻¹⁴, four draws (PT5's seed). From these, the median gap, the slope p, and ε_lim, the ε at which the median reaches check D's limit 10⁻³.
+- **Checks** (any failure: no reading):
+  - (1) the parts are PT4's;
+  - (2) the state is PT4's;
+  - (3) Y0u under M1 repeats PT5's committed draws to 10⁻⁹;
+  - (4) all inputs exact give a gap of at most 10⁻²⁰;
+  - (5) the Rayleigh quotients fall from Y1 to Y2 to Y3;
+  - (6) every slope lies in [0.9, 2.1].
+- **Readings**, fixed in advance:
+  - RW: Y1 against Y0;
+  - RL: Y2 and Y3 against Y0;
+  - RF: "fits" if ε_lim is at least 10 × the reference level under both models. The reference levels are PT5's ε* for M1, and for M2 the ε at which Y0u reproduces PT5's committed gap.
+- **Use:** PT8 changes no value, u, total, table or rule.
+
+### 83c. The result (`pt8_checkd_weights_output.txt`; estimates)
+
+- PT8 ran in 694 s on an AMD EPYC 9V74: 284 s for the state, then 86 s for the vectors and 46 s for the forms (70 columns) per family. Peak memory 2.42 GB. It started right after the push, beside the fast test set.
+- **Check (6) fails: the slopes run from 0.000 to 1.999. So PT8 forms no reading.** Under M2 the gaps of Y0, Y2 and Y3 are already 0.996 to 1.000 at ε = 10⁻¹⁵. A gap cannot exceed 1, so it is saturated, and the slope between the two ε is near 0. Y1's M2 gaps are partly saturated (0.18 and 0.23 at 10⁻¹⁵, 0.95 and 0.96 at 10⁻¹⁴; slopes 0.71 and 0.61). The M1 slopes run from 1.595 to 1.999.
+- Checks (1) to (5) pass:
+  - (3) Y0u's M1 draws equal PT5's committed V6 and V7 draws exactly (difference 0);
+  - (4) all inputs exact give at most 7.6 × 10⁻²³;
+  - (5) R(Y1), R(Y2), R(Y3) = −0.905, −1.579, −1.923 (³Pᵒ) and −0.768, −1.736, −2.002 (¹Pᵒ).
+- **Information, not readings** (median gaps at ε = 10⁻¹⁴ under M1, each vector scaled to the rows' size; ratio to Y0; ε_lim; M2's size over M1's, max a / max |sy*|):
+
+| Family | Vector | M1 median | ratio to Y0 | ε_lim (M1) | M2 / M1 size | max \|y\| |
+|---|---|---|---|---|---|---|
+| ³Pᵒ | Y0u (unscaled) | 9.31 × 10⁻³ | 1.93 | 3.27 × 10⁻¹⁵ | 1.7 × 10³ | 3.3 |
+| ³Pᵒ | Y0 | 4.83 × 10⁻³ | 1 | 4.34 × 10⁻¹⁵ | 1.7 × 10³ | 3.3 |
+| ³Pᵒ | Y1 | 3.14 × 10⁻⁴ | 0.065 | 2.07 × 10⁻¹⁴ | 2.8 × 10² | 1.2 × 10² |
+| ³Pᵒ | Y2 | 4.76 × 10⁻⁴ | 0.098 | 1.45 × 10⁻¹⁴ | 4.0 × 10⁹ | 5.0 × 10³ |
+| ³Pᵒ | Y3 | 1.25 × 10⁻³ | 0.26 | 8.94 × 10⁻¹⁵ | 2.8 × 10⁹ | 4.8 × 10³ |
+| ¹Pᵒ | Y0u (unscaled) | 1.15 × 10⁻² | 1.99 | 2.95 × 10⁻¹⁵ | 1.7 × 10³ | 3.3 |
+| ¹Pᵒ | Y0 | 5.76 × 10⁻³ | 1 | 4.16 × 10⁻¹⁵ | 1.7 × 10³ | 3.3 |
+| ¹Pᵒ | Y1 | 3.70 × 10⁻⁴ | 0.064 | 1.64 × 10⁻¹⁴ | 2.9 × 10² | 1.2 × 10² |
+| ¹Pᵒ | Y2 | 7.35 × 10⁻⁴ | 0.128 | 1.17 × 10⁻¹⁴ | 4.9 × 10⁹ | 7.3 × 10³ |
+| ¹Pᵒ | Y3 | 1.88 × 10⁻³ | 0.33 | 7.28 × 10⁻¹⁵ | 3.0 × 10⁹ | 7.6 × 10³ |
+
+- PT5's reference level for M1 is 4.99 × 10⁻¹⁵. M2's could not be formed: Y0u's M2 gaps are saturated at both ε.
+- **The forecast** was wrong on check (6), and so on every reading, which did not form. Its other parts:
+  - RW: it said "unchanged" or "modest" under M1; the numbers show a 15-fold fall;
+  - RL: it said "changed" for Y2 and Y3; the numbers show 0.10 to 0.33;
+  - slopes: it said near 1 for Y3; they are 2.0;
+  - right: checks (1) to (5), the cancellation ratio of Y2 and Y3 above 10, and the time (694 s, not over 20 minutes).
+
+### 83d. What this shows (readings, not results; PT8 formed no reading)
+
+- **Scaling y alone does not cure check D.** With the corrections at the rows' size, PT1's y (Y0) still fails the check under M1 at PT5's measured rounding. The gap only halves (Y0u against Y0), as expected when the rounding error and the corrections both grow as y².
+- **Under M1, weighting each basis function equally (Y1) lowers the gap about 15-fold** for both families. Its ε_lim (2.1 and 1.6 × 10⁻¹⁴) is 4.1 and 3.3 times PT5's ε*. That would be "marginal" by RF's limits (below 10). It does not support 81h's rough hand reading ("diagonal rescaling alone would not change it much"). 81h called that reading untested, so I leave its text as it is.
+- **Low-energy vectors (Y2, Y3) help less under M1 and look hopeless under M2.** Their coefficients are large and alternate in sign: max |y| is 5 to 8 × 10³ for a function of norm about 1. So forming u = B y at a point cancels about 10⁹-fold (M2 / M1 = 3 to 5 × 10⁹). If PT1's code rounds as M2 models, any y of this kind fails check D by far.
+- **M2 at ε = 10⁻¹⁵ overstates the real rounding of PT1's y by a wide margin.** It gives gaps near 1, while PT4's committed gaps are 3 × 10⁻⁴ and 3 × 10⁻³. Arithmetic, applied by no rule: on the quadratic law, M2's level for Y0 would be about ε*/1,700, near 10⁻¹⁸. If that level carried over to Y1, Y1's M2 gap at it would be small. This is not measured: PT8's M2 ladder sat too high.
+- Nothing changes in any value, total or table. It cannot matter for the anomaly (0.477 MHz): PT1's ³Pᵒ row's whole u is 1.29 × 10⁻⁴ α⁷m, about 0.018 kHz.
+
+### 83e. Limits
+
+- M1 and M2 are models of the rounding. Neither is the code's own rounding. PT5 calibrated M1 only for PT1's y, at one basis and one CPU type.
+- One shift E′ = E − 1 and two steps of inverse iteration. Other low-energy constructions were not tried.
+- ε_lim rests on a power law through two medians of four draws each. The draws spread over a factor of about 20.
+- The source vectors s_a are PT4's quadrature sums. The identity holds for any s_a, but the gap's scale depends on them.
+
+### 83f. Mistakes and corrections in run 74
+
+None changed a value.
+- **PT8's M2 ladder sat too high, and the rule had no allowance for saturation.** M2 makes errors 3 × 10² to 5 × 10⁹ times larger than M1's. So at ε = 10⁻¹⁵ the gaps were already at their ceiling of 1. A small-basis run (Ω = 3) could not show this: there every gap was linear and far from 1. Check (6) stopped the readings, as designed. An M2 ladder from about 10⁻²⁶ to 10⁻¹⁶, with slopes taken only where the gap is well below 1, would have avoided this.
+- The forecast was wrong on check (6), RW, RL and Y3's slope (83c).
+
+### 83g. Status of the claims
+
+New claim P-290 (rule PT8: no reading; checks (1) to (5) pass; check (6) fails; the numbers recorded as information), at `derived`. P-286 (PT5 and PT6) and P-287 (PT7) stand. PT1's rows (P-258) stay in use, unchanged. Not checked by W5c or an expert.
+
+Tests: `tests/test_w5_pt8.py`, 12 tests, all run before the push. One is slow (the whole rule on a small basis against PT5's code path, 20 to 33 s). After the output, all 12 pass in full on the committed files, about 19 s:
+- the constants;
+- the reading labels, slope, ε_lim and RF by hand;
+- the bilinear scaling of the gap, against PT5's gap on the scaled vector, on a made-up pencil (both families' forms);
+- the vectors and M2's bound on a made-up pencil;
+- check (1)'s refusal before the state is built;
+- the refusal to rerun;
+- the small-basis run end to end;
+- the committed output and text.
+
+### 83h. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **For the owner (72h item 2):** how S_HR's u is set; unchanged.
+3. **Without those:**
+   - **Rule PT9**, PT8 again with ladders that reach below saturation: M2 from about 10⁻²⁶ to 10⁻¹⁶ and M1 from 10⁻¹⁷ to 10⁻¹⁴, both in factors of 10 or 100. Slope and ε_lim would come from the two largest levels whose median gap is at most 10⁻². Same vectors and checks otherwise; about 12 minutes. If Y1 then fits, or is marginal, under both models, a new (12, 10) row in parts could use Y1 as check D's y. That needs `quadrature_sums` to take y as an input instead of from its fixed seed; it is a rule of its own, pushed before its parts (about 30 minutes plus the merge).
+   - As before: PS2's ³Pᵒ (Q_D) row on a larger ³Pᵒ basis (read PS2's code first); the ³Dᵒ (Q_B) row at Ω_D = 13 or the ¹Dᵒ (Q_C) row, each in a run of its own; the ³Fᵒ row at Ω_F = 12 and double-double rows for a fourth 2³S step (both `needs-spark`).

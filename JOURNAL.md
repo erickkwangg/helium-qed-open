@@ -10345,3 +10345,39 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without those (NOTES 82h): a measurement in code for the self-check that blocks the largest piece (PT1's ³Pᵒ row); or PS2's ³Pᵒ (Q_D) row on a larger basis; or the ³Dᵒ row one basis further, or the ¹Dᵒ row, each in a run of its own.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-31 19:37 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 74)
+- Did:
+  - CI's last completed run on main was cancelled (at 0d6bf0f), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - A self-check (check D) has blocked the largest piece of the 2³P spin sum on the larger basis three times. Run 70 traced the failure to rounding of one input, built from a random test vector y. Runs 72 and 73 asked for a measurement in code first: would another choice of y help?
+  - Rule PT8 makes that measurement from the exact matrices alone, with no new integration. It tries four test vectors: the old random y; the same y with equal weight on each basis function; and two smoother ("low-energy") vectors. It models the rounding in two ways.
+  - PT8 was pushed at 19:20 UTC, before it ran, with six checks, three readings and a forecast fixed. It ran for 12 minutes.
+  - Each output was committed as produced.
+- Found:
+  - **PT8 forms no reading, because its sixth check failed.**
+    - Under the second rounding model, the gaps had already hit their ceiling of 1 at the smallest error size tried. So their trend could not be measured.
+    - My rule chose error sizes far too large for that model, and it did not allow for the ceiling.
+    - The other five checks passed. Among them: the old y repeats run 70's committed numbers exactly.
+  - **Information only, not readings:**
+    - Under the first model, equal weights cut the check's gap about 15-fold, for both rows. If the rounding stays at the size measured in run 70, the check would pass, but with a margin of only 3 to 4.
+    - The smoother vectors help less. Their coefficients cancel about a billion-fold when the function is formed. If the code rounds as the second model says, they would fail by far.
+    - Scaling the old y to the rows' size only halves its gap.
+  - Nothing changes in any value, total or table. It cannot matter for the anomaly (0.477 MHz): this row's whole uncertainty is about 0.018 kHz.
+  - New claim P-290 (derived). Not blind: the earlier rows, checks and run 70's numbers were known. Not checked by the blind checker W5c or an expert.
+  - **Mistakes** (none changed a value):
+    - The rule's error sizes for the second model were too large, with no allowance for the ceiling. A run on a small basis before the push could not show this: all its gaps were far from 1.
+    - The forecast was wrong on that check, and so on every reading. It was also wrong on how much equal weights help.
+  - **Tests:**
+    - The fast set ran in three parallel parts on the run's starting commit (0555e3b, 19:09 to 19:28 UTC, in a separate copy of the repository): 3,720 passed, 34 skipped, none failed.
+    - No existing code or test file was changed. New: the rule and `tests/test_w5_pt8.py`, 12 tests (11 fast, about 1 s; one slow, 20 to 33 s). All ran before the push, and all passed in full on the committed output.
+    - The tests that read the claims, the task list and the journal passed on the final text (`test_agent_tools.py`, `test_w2_gate_summary.py`, `test_w3c_el2p_value.py`, `test_n2_tn_assembly.py`, `test_w2_bethe_spark.py`).
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 73, $657.19. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 73: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Also for the owner, unchanged (NOTES 72h item 2): how S_HR's uncertainty is set.
+  - Without those (NOTES 83h): rule PT9, which is PT8 again with error sizes small enough to stay below the ceiling (about 12 minutes). If equal weights then pass under both models, a new row on the larger basis could use that test vector, run in parts. Or the other entries of 82h.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress
