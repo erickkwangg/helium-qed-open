@@ -119,7 +119,14 @@ def test_vectors_free_ld_equals_vectors_free(monkeypatch, small_rule, state2):
 
 def test_parts_and_combine_reproduce_the_double_row(monkeypatch, small_rule, tmp_path):
     """Truncated rule, Omega = 1: four parts and `combine` give every form of the double trial row to 1e-10; the row
-    records long double and the noise size 1e-16, and its noise changes are about 1e-3 of the double row's."""
+    records long double and the noise size 1e-16, and its noise changes are at most 1e-2 of the double row's.
+
+    Corrected in run 57: this test also asked for at least 1e-4 of the double row's. Here that is about 1e-25, while
+    the change itself (about 1e-24) is below the spacing of doubles at the "both" smooth part (-4.6e-8, spacing
+    6.6e-24), so it comes out as 0 or one spacing depending on the last bits of the state's double fields, which go
+    through OpenBLAS's CPU-dependent kernels: 0 in all three draws on an AMD EPYC 7763 with OpenBLAS's default kernel
+    (the test failed there), one spacing in one draw with OPENBLAS_CORETYPE=Sandybridge or Prescott. Only the upper
+    bound holds on every machine."""
     monkeypatch.setattr(ep, "log_rule", lambda n: small_rule)
     om, n, ch, of = 1, 4, 1000, 4
     for k in range(of):
@@ -137,7 +144,8 @@ def test_parts_and_combine_reproduce_the_double_row(monkeypatch, small_rule, tmp
         assert abs(float(row[f]) - float(whole[f])) <= 1e-10 * max(1.0, abs(float(whole[f])))
     big = max(abs(x) for x in whole["noise_changes_both"])
     small = max(abs(x) for x in row["noise_changes_both"])
-    assert 1e-4 * big <= small <= 1e-2 * big
+    spacing = float(np.spacing(abs(row["forms"]["both"]["smooth"])))
+    assert big > 0 and small <= max(1e-2 * big, spacing)
 
 
 def test_trial_row_default_noise_unchanged(monkeypatch, small_rule):
