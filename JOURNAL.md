@@ -10129,3 +10129,38 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without those (NOTES 76k): the transformed sum with higher-precision sums, first reproducing PT1's Ω = 10 row, then Ω = 12 under a new rule (perhaps on the DGX Spark); or PS1's plain ³Dᵒ row on larger bases, which needs a D-only version of its code.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-31 15:04 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 68)
+- Did:
+  - CI's last completed run on main was cancelled (at 3d0f4b5), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Run 67 read rule PT2's failed self-check (check D) as rounding, and planned new long-double code. Before writing that code, I re-read PT1's committed rows. At the smallest basis, a finer integration grid had cut the same check's gap 80-fold. That pointed to the grid instead.
+  - Rule PT3 tests this at Ω = 10, one basis below PT2's: PT1's code, unchanged, on the finer grid (order 10). It was pushed at 14:26 UTC, before its row, with two readings, the checks and a forecast fixed. One row of 32 minutes.
+  - Also wrote a tool that splits these rows' integration across processes. The next, larger row would take about an hour in one process; split, each part fits the sandbox's 30-minute guideline. It is tested and has formed no production row.
+  - Each output was committed as produced.
+- Found:
+  - **Every check passes.**
+  - **Reading 1 is "not shown", narrowly.** The finer grid cut check D's gap 9.4-fold, and the rule asked for tenfold. The check's other part fell 64-fold.
+  - Still, rounding cannot shrink when points are added. So at the coarser grid most of that gap is integration error, and run 67's reading (rounding) is not supported. I corrected it in NOTES 76g and 76k, in run 67's task notes and in claim P-283, each with a pointer to NOTES 77d.
+  - **Reading 2: PT1's allowance for the grid holds.** The finer grid moves the row in use by 8 × 10⁻¹⁰, inside the 6.7 × 10⁻⁹ that PT1 allowed. PT1's rows and uncertainties stand.
+  - Nothing changes in a value, total or table. It cannot matter for the anomaly (0.477 MHz).
+  - What remains of the gap on the finer grid is not explained.
+  - Whether Ω = 12 passes check D on the finer grid is open. If the 9.4-fold cut held there too, it would pass.
+  - New claim P-284 (derived). Not blind: PT1's and PT2's rows and outputs were known. Not checked by the blind checker W5c or an expert.
+  - **Mistakes** (none changed a value):
+    - PT3's text compared two numbers measured on different scales ("about 600 times"), so that argument does not hold. It is only in the rule's motivation; no check or reading uses it.
+    - The forecast was wrong on reading 1 (it expected at least a 20-fold cut) and on the grid step of the row in use (smaller than forecast).
+    - The row took 31.8 minutes, slightly past the sandbox's guideline of about 30.
+  - **Tests:**
+    - The fast set, in two parallel halves on the rule's commit (7e73b3c, 14:27 to 14:48 UTC, in a separate copy of the repository, beside the row): 3,558 passed, 34 skipped, none failed.
+    - No existing code or test file was changed. New: the rule, the tool, `tests/test_w5_pt3.py` (24 passed, about 1 s) and `tests/test_w5_pt_split.py` (18 passed, about 20 s; one marked slow), in full on the final code with the committed row and reading.
+    - The tests that read the claims, the task list and the journal passed on the final text (`test_agent_tools.py`, `test_w2_gate_summary.py`, `test_w3c_el2p_value.py`, `test_n2_tn_assembly.py`, `test_w2_bethe_spark.py`).
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 67, $611.94. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 67: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Also for the owner, unchanged (NOTES 72h item 2): how S_HR's uncertainty is set.
+  - Without those (NOTES 77i): rule PT4, PT1's row at Ω = 12 on the finer grid, split by the new tool into four parts of about 20 to 30 minutes, pushed before its parts. Or first, find what is left of check D's gap on a small basis.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress
