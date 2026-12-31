@@ -9857,3 +9857,39 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without those: the other items of NOTES 68h (the CPU dependence measured directly if a later rule needs it; S_spin's D rows of 2³P; the test of the integration's correction at Ω = 12).
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-31 09:11 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 60)
+- Did:
+  - CI's last completed run on main was cancelled (at 3b7d3bf), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Took the step run 59 left open for the second-order sum S_HR of 2³P: what moved the building blocks of rule SP11's Ω = 14 row. That row differed from SP10's in two ways: its "chunk size", and the CPU it ran on (Intel; SP10's ran on AMD).
+  - This run's machine is an AMD EPYC 7763, the same CPU model as SP10's. So I could rerun one part of each row here:
+    - SP11's part 0 (Intel before), where only the machine changes;
+    - SP10's part 0 (same CPU model before), as a control.
+  - Wrote rule SP12 with its checks and a reading fixed in advance, and pushed it at 08:33 UTC, before either part ran. The two parts ran side by side (29 minutes, 4.5 GB each). Then I applied the rule once. Each output was committed as produced.
+  - Then a small breakdown (not a rule, written after the result) of which stored numbers changed.
+- Found:
+  - **The control is identical, bit for bit.** The code reproduces itself exactly on one CPU model.
+  - **The machine is not the cause.** Changing only the CPU moves the building blocks by about 10⁻¹¹. That is 4 × 10⁻⁴ of what SP11 saw, below the rule's line of 10⁻³, so reading (G).
+  - **But the chunk size is not the cause either, on these points.** Part 0 of both rows covers exactly the same 363,000 points. On them, changing only the chunk size moves the building blocks by 3 × 10⁻¹⁹, which is just rounding.
+  - So the rule's reading (G) holds only in part. It said "the machine is not the cause, so the chunk size is", which assumed part 0 is typical of the row. It is not. The change SP11 saw (about 4 × 10⁻⁷ across whole rows) must come from the other five parts' points. Its cause is not found.
+  - Nothing changes in a value, total or table. SP11's conclusion stands: whatever moved the rows moved the value by only 3.2 × 10⁻⁶, a thirteenth of the basis step. Rule SP7's value stays in use; the table's row stays "more than 3U apart (unconfirmed)" (8.6 U). It cannot matter for the anomaly: about 0.1 kHz in the 2³P total.
+  - A pointer for later runs: this sum is a small part of the uncertainty of the preregistered 2³P total (9 × 10⁻⁵ of 1.35 × 10⁻³). Larger parts are the spin rows (6.7 × 10⁻⁴), E⁽⁴⁾ and Q₅₇. For 2³S, the largest part is a modelled noise term in its S_HR.
+  - New claim P-273 (derived). Not blind: the earlier rows, parts and readings were known; neither part had been rerun before the push. Not checked by the blind checker W5c or an expert.
+  - **Mistakes** (none changed a value):
+    - The rule's reading (G) assumed part 0 typical. The breakdown shows it is not; the rule stands as applied, and the notes say which half holds.
+    - One wait passed the shell's time limit; it only slept and read logs.
+  - **Tests:**
+    - The fast set, in two parallel parts on the run's starting commit (fb40374, 08:30 to 09:01 UTC, in a separate copy of the repository, beside the two parts): 3,110 passed, 34 skipped, none failed.
+    - No existing code or test file was changed; the run only added files (the rule, its tests, the parts, the reading, the breakdown and the record).
+    - The new file `tests/test_w5_sp12.py` in full, on the final code with the committed parts, reading and breakdown: 41 passed (about 6 s).
+    - The tests that read the claims, the task list and the journal passed on the final text: 30 passed (`test_agent_tools.py`, `test_w2_gate_summary.py`, `test_w3c_el2p_value.py`, `test_n2_tn_assembly.py`, `test_w2_bethe_spark.py`).
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 59, $544.06. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 59: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Also for the owner, unchanged (NOTES 68h item 2): how S_HR(2³P)'s uncertainty should be set.
+  - Without those (NOTES 69h): if a later rule needs Ω = 14 values finer than 3 × 10⁻⁶, rerun SP11's other five parts on an AMD machine to find where the change sits (about one run). For the preregistered totals: sharper spin rows of 2³P (several runs), and a measured noise term for 2³S's S_HR.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

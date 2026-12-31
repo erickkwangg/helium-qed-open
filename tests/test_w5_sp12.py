@@ -242,3 +242,23 @@ def test_committed_reading_is_reproduced(tmp_path):
     assert (tmp_path / "o.txt").read_text() == s12.OUTPUT_FILE.read_text()
     assert stored["reading"] == res["reading"] and stored["checks"] == res["checks"]
     assert stored["rho_m"] == res["rho_m"] and stored["rho_c"] == res["rho_c"]
+
+
+@pytest.mark.skipif(not (HAVE_PARTS and (W5 / "sp12_breakdown.json").exists()),
+                    reason="SP12's parts or the breakdown are not committed yet")
+def test_committed_breakdown_is_reproduced():
+    """The exploratory breakdown (sp12_breakdown.py, after SP12's reading) from the committed parts: part 0 of both
+    rows covers the same points, and the stored norm-wise changes are reproduced."""
+    import sp12_breakdown as bd
+    stored = json.loads(bd.OUT_JSON.read_text())
+    new = json.loads(s12.part_file("sp11").read_text())
+    p11, p10 = s12.load_committed_parts("sp11"), s12.load_committed_parts("sp10")
+    assert new["chunk_range"] == [0, 363] and p10[0]["chunk_range"] == [0, 242] and 363 * 1000 == 242 * 1500
+    for key, (a, b) in {"machine_alone_part0": ([new], [p11[0]]), "chunk_alone_part0": ([new], [p10[0]])}.items():
+        got = bd.breakdown(a, b)
+        for k in ("Af", "Bf", "vectors.b", "weak.qr"):
+            assert got["vectors"][k]["rel_change"] == pytest.approx(stored[key]["vectors"][k]["rel_change"],
+                                                                    rel=1e-9, abs=1e-30)
+    assert stored["chunk_alone_part0"]["vectors"]["Af"]["rel_change"] < 1e-17
+    assert stored["machine_alone_part0"]["vectors"]["Af"]["rel_change"] < 1e-10
+    assert stored["chunk_and_machine_rows"]["vectors"]["Af"]["rel_change"] > 1e-7

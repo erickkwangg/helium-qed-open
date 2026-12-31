@@ -5256,3 +5256,90 @@ Tests: `tests/test_w5_sp11.py`, 46 tests, all fast (about 3 s): the rule's const
 2. **For the owner (67h item 4, now with SP11):** D14 is a basis step, so the "both" form's steps over Ω = 8 to 14 do not fall, and long-double sums end at Ω = 14. How S_HR(2³P)'s u should be set is a judgment: a u that covers the forms' gap or an extrapolation over Ω = 8 to 14 (section 2 allows "the spread between extrapolation methods"); finer arithmetic for Ω = 16 (DGX Spark); or W5c's independent S_HR first. No rule S15 until then; SP7 stays in use.
 3. **The CPU dependence (68e):** if it matters for a later rule, measure it directly: one of SP10's parts rerun on an Intel CPU (chunk 1500, about 18 minutes), compared with the committed part; and the same test one basis down (Ω = 12, SP8's parts), to see how it grows.
 4. As before (67h item 5): the direct test of SQ1's correction at Ω = 12; measured rounding in place of modelled noise terms elsewhere (2³S's S_HR); S_spin's D-family and Q_D rows of 2³P (53g).
+
+## 69. Run 60 (2026-12-31, GitHub Actions run 52931054600; Claude Opus 5.5, max effort)
+
+### 69a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| d9af092 | Rule SP12 (`sp12_cpu_parts14.py`): part 0 of SP11's and of SP10's Ω = 14 rows of S_HR(2³P), each run again on this run's CPU and compared component by component with the committed part; a measurement, no value; checks and a reading fixed before either part; pushed at 08:33 UTC |
+| 735d25b | `tests/test_w5_sp12.py`, written after the push and before either part finished; the rule unchanged (one test of the breakdown added with this record) |
+| 5f91852, b416e88 | SP12's two parts (`sp12_rows/parts/`), each committed as produced |
+| c9c0248 | SP12 applied once: `sp12_reading.json` and `sp12_reading_output.txt`, committed as produced |
+| 6bfb68d | `sp12_breakdown.py` and its output: which vectors and sums change (exploratory, after the reading; 69d) |
+| (next) | This record, claim P-273, the task entry, the journal entry |
+
+Estimates. Internal: SP12 reads only our own committed parts and SP11's reading; no printed value enters it. E₂ was not touched; the owner's decision (21g) is still pending.
+
+**Why this step.** 68h items 1 and 2 wait for the owner. Item 3 is the CPU dependence that SP11's reading left open: SP11's row differs from SP10's in its chunk size and in the CPU its parts ran on, and every component of Af and Bf moved by about 6 × 10⁻⁸, far more than a regrouping of long-double sums can move them. 68e names the CPU as the likeliest cause, and says that if it is, a value from an Ω = 14 row depends on the machine by about 3 × 10⁻⁶. 68h item 3 asked for a direct measurement if a later rule needs it. Any later rule that takes a value from the Ω = 14 rows (the owner's choice of u, 68h item 2) needs to know whether the machine matters, and the outside replication the preregistration requires (section 6) runs on hardware of a different architecture. This run's runner is an AMD EPYC 7763, the CPU model of SP10's parts, so both the CPU test and a same-CPU control could be run here, in one run; the runners' CPUs change from run to run (runs 57 to 59: AMD EPYC 7763, AMD EPYC 9V74, Intel Xeon 6975P-C). Item 4's S_spin rows need new code over more than one run.
+
+Not blind, and it cannot be: SP10's and SP11's rows, parts, values and readings, the kernel probe (68d) and the printed value were known. No part of either row had been run a second time before the push.
+
+### 69b. Rule SP12 (docstring of `sp12_cpu_parts14.py`, pushed in d9af092)
+
+- **Parts**, fixed in the rule: part 0 of 6 of SP11's row (14, 8, 1000) and part 0 of 6 of SP10's row (14, 8, 1500), SP6's code unchanged (`sp6_shr_p_ld.run_part`), one process and one thread each, with SP11's host record. The code is unchanged since SP10's commit: under `helium/` only TASKS.md and NOTES.md were modified since 651a59d; every other change added files. numpy is 2.5.5 here, as in both committed parts. No `combine`, no value.
+- **Two comparisons:** the CPU test (SP11's part 0 run here against SP11's committed part 0, Intel Xeon 6975P-C; only the machine differs) and the control (SP10's part 0 run here against SP10's committed part 0, the same CPU model; nothing should differ).
+- **Measured**, for each pair: (a) the part's own Af and Bf and its 13 basis vectors (SP9's `component_rounding`), the largest norm-wise change over the 13 vectors and the part's scalar sums; (b) the row with its part 0 replaced, against the committed row: ρ = max(rms relative change of Af, of Bf), on the scale of SP11's ρ₁₁ = 5.90 × 10⁻⁸.
+- **Reading**, fixed in the rule: (N) control ρ_c > ρ₁₁/1000: no CPU reading; else by the CPU test's ρ_m: (M) ρ_m ≥ ρ₁₁/10, the machine is a main cause; (G) ρ_m ≤ ρ₁₁/1000, the machine is not the cause, so the chunk size is; (P) otherwise. If the machine caused all of SP11's change and part 0 is a typical sixth, ρ_m would be about ρ₁₁/6 to ρ₁₁/√6.
+- **Checks** (any failure: no reading): (1) each part is part 0 of 6 of its row, long double with a 64-bit mantissa, one thread, a host record, with the committed part's N, energy, chunk range and counts; (2) the control ran on the CPU model of SP10's committed part, the CPU test on another than SP11's; (3) SP11's reading file is its committed result (rule SP11, reading A, six checks passing); (4) the comparisons cover all 1,360 components of Af and Bf and all 17,680 of the 13 basis vectors.
+- **A forecast written into the rule, not a rule:** the control identical bit for bit; the probe points to (M).
+
+### 69c. The parts and the result (`sp12_reading_output.txt`; estimates)
+
+Both parts ran side by side from 08:34 UTC at d9af092 (the rule's commit), one thread each (`OMP_NUM_THREADS=1`, with `OPENBLAS_NUM_THREADS=1` as well, which changes nothing at one thread), on this runner's AMD EPYC 7763 (2 cores with 2 threads each; OpenBLAS selects its 'Haswell' kernels here; numpy finds no AVX-512), beside the fast set's two processes for their first 26 minutes (SP10's part 0 took 1,792 s in run 57, also beside other processes):
+
+| Part | Chunks | Time (of it the matrices) | Peak memory |
+|---|---|---|---|
+| SP11's part 0 (chunk 1000), the CPU test | 0 to 362 | 1,711 s (745 s) | 4.47 GB |
+| SP10's part 0 (chunk 1500), the control | 0 to 241 | 1,772 s (741 s) | 4.47 GB |
+
+- **Every check passes.** Both parts have N = 1,360, SP10's energy to 22 digits and the committed parts' chunk ranges.
+- **The control is identical bit for bit:** all 17,680 components of the 13 basis vectors and all 29 scalar sums equal SP10's committed part 0 (run 57, the same CPU model). So the code reproduces itself exactly on one CPU model, one thread.
+- **The CPU test:** the machine changes the part's components, but little. Part level: Af by 1.4 × 10⁻¹¹ and Bf by 5.5 × 10⁻¹¹ relative (root mean square; all 1,360 differ); 17,357 of the 17,680 basis-vector components differ; all 29 scalar sums differ, the most by 2.2 × 10⁻⁴ relative. On the row's scale (part 0 replaced): Af 2.8 × 10⁻¹², Bf 2.5 × 10⁻¹¹.
+- **ρ_m = 2.49 × 10⁻¹¹ = 4.2 × 10⁻⁴ ρ₁₁, below line G (10⁻³ ρ₁₁): reading (G).** By the rule, the machine moves the components by at most a thousandth of SP11's change from a sixth of the points, so the machine is not the cause of SP11's change.
+- The rule's forecast was right for the control and wrong for the CPU test (it leaned to (M)).
+
+### 69d. Where the numbers come from (`sp12_breakdown.py`, exploratory, after the reading)
+
+Written and run after SP12's reading, so not blind to it; it changes no rule, reading, value, total or table. It sets each stored vector's norm-wise change beside its size, from committed files only. One thing makes it sharper than the rule: **part 0 of both rows covers the same 363,000 points** (242 chunks of 1,500, 363 chunks of 1,000), so SP12's chunk-1000 part and SP10's chunk-1500 part, both on the AMD EPYC 7763, differ only in how the points are grouped into chunks.
+
+| Comparison | Af | b | gv | weak.qr |
+|---|---|---|---|---|
+| the machine alone, part 0 (AMD against Intel, chunk 1000) | 8.6 × 10⁻¹² | 3.6 × 10⁻¹² | 9.8 × 10⁻¹² | 3.3 × 10⁻⁴ |
+| the chunk size alone, part 0 (chunk 1000 against 1500, AMD) | 2.6 × 10⁻¹⁹ | 2.9 × 10⁻¹⁹ | 9.1 × 10⁻¹⁹ | 1.3 × 10⁻¹⁹ |
+| both together, whole rows (SP11 against SP10) | 4.3 × 10⁻⁷ | 1.3 × 10⁻⁷ | 2.1 × 10⁻⁶ | 0.35 |
+
+(norm-wise relative changes ‖Δv‖/‖v‖, long double)
+
+- **The chunk size alone does nothing beyond rounding on part 0's points** (10⁻¹⁹, long-double rounding; the scalar sums by at most 1.4 × 10⁻¹⁴, double rounding), as SP9 found for the whole row at Ω = 12.
+- **The machine alone moves part 0 by about 10⁻¹¹**, most strongly in the vectors built from the state's residual (H − E)ψ at the points: weak.qr (3.3 × 10⁻⁴; its norm is 1.3 × 10⁻⁸ of Af's) and the residual sums (2 × 10⁻⁴ relative; values about 10⁻¹⁴). The residual cancels by construction, so last-bit changes in the fields show most there.
+- **So on part 0's points neither cause comes near the rows' change** (4.3 × 10⁻⁷ in Af, the 5.9 × 10⁻⁸ per component that SP11 found). The rows' change must come from the other five parts' points, whose boundaries differ between the two rows, so the committed parts cannot locate it further. Across the whole rows weak.qr changed by 35 % and the residual sums by up to 7 %.
+- **So the rule's reading (G) stands as fixed, but its second half does not hold.** (G) said "the machine is not the cause, so the chunk size is", which assumed that part 0 is typical of the row. (P)'s text allowed for an atypical part 0; (G)'s did not. The rule is not changed (it gave its reading). What the measurements say: on part 0's points, the machine changes the components by about 10⁻¹¹ and the chunk size by 10⁻¹⁹; the cause of SP11's change lies elsewhere and is not identified.
+- A guess, not tested: the machine's effect is uneven over the points, small where part 0's points lie and large where ψ cancels more strongly (the residual's 35 % change over the whole rows points there). For b to move by 1.3 × 10⁻⁷, some region would need the machine to change the fields 10⁴ to 10⁵ times more than on part 0's points.
+
+### 69e. What this shows (readings, not results)
+
+- **The code reproduces itself exactly on one CPU model** (the control, one part). So differences between committed rows come from the machine, the chunk size or the grouping of the points into parts, not from the run itself.
+- **SP11's component change is not explained** by either cause on part 0's points. SP11's reading (A) is unaffected: whatever moved the rows, it moved the value by 3.2 × 10⁻⁶, a thirteenth of D14. But a value from an Ω = 14 row is reproducible only to about that much until the cause is found; on the same CPU model it is reproducible exactly.
+- For the owner's choice of S_HR(2³P)'s u (68h item 2), nothing changes: 3.2 × 10⁻⁶ is small next to 2|D14| = 8.5 × 10⁻⁵ and the forms' gap of 4.5 × 10⁻⁴. SP7 stays in use; the table's row stays "more than 3U apart (unconfirmed)" (8.6 U). About 0.1 kHz in the 2³P total; it cannot matter for the anomaly.
+- For the preregistered totals, S_HR(2³P) is a small part of the u (S14: 9.0 × 10⁻⁵ of the 2³P total's 1.35 × 10⁻³). The largest parts are S_spin (6.72 × 10⁻⁴; its plain-sum ³Fᵒ Q_D row alone 3.5 × 10⁻⁴, counted twice), E⁽⁴⁾ (3.0 × 10⁻⁴) and Q₅₇ (2.2 × 10⁻⁴). For 2³S, S_HR is most of the total's u (7.5 × 10⁻⁴), and its largest part is SH2's modelled noise term (1.9 × 10⁻⁴ of S_HR's 3.3 × 10⁻⁴).
+
+### 69f. Mistakes and corrections in run 60
+
+None changed a value.
+- **The rule's reading (G) assumed part 0 typical** (69d). The exploratory breakdown, written after the reading, shows it is not; the rule is not changed, and 69d says which half of (G) holds.
+- **One wait passed the shell's 2-minute limit** (a sleep of 120 s plus reading logs); it was moved to the background, only slept and read logs, and finished there.
+
+### 69g. Status of the claims
+
+New claim P-273 (rule SP12: the control identical, reading (G), and the breakdown's finding that part 0 is not typical), at `derived`. Not checked by W5c or an expert. P-266 to P-272 stand; SP7's value is the one in use.
+
+Tests: `tests/test_w5_sp12.py`, 41 tests, all fast (about 6 s): the rule's constants and file names; the part command refuses a second run and needs `--which`; both part commands at Ω = 2 on a truncated quadrature; the committed inputs as stated; the reading on made-up parts (G on identical parts, M and N on perturbed ones); the row comparison as the part comparison on the row's scale; the lines of the four readings; 25 ways to fail a check; missing inputs; the committed parts; the committed reading and the breakdown reproduced.
+
+### 69h. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **For the owner (68h item 2, unchanged):** how S_HR(2³P)'s u should be set; no rule S15 until then; SP7 stays in use.
+3. **If a later rule needs Ω = 14 values below about 3 × 10⁻⁶:** locate SP11's component change. On an AMD EPYC 7763, run SP11's parts 1 to 5 (chunk 1000) again and compare each with its committed Intel part: the machine's effect per region (five parts of about 20 to 30 minutes and 4.5 GB, at most three at once; about one run). If the machine's effect stays small in every part, the cause is in the grouping into parts or chunks (the rows' part boundaries differ after part 0).
+4. **For the preregistered totals (69e):** S_spin's D-family and Q_D rows of 2³P (transformed sums; the D bases' Laplacians do not exist yet, several runs), and a measured replacement for SH2's modelled noise term in 2³S's S_HR. As before: the direct test of SQ1's correction at Ω = 12.
