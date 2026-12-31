@@ -1,0 +1,54 @@
+{
+ "checks": {
+  "1_parts": true,
+  "2_norm": true,
+  "3_same_state_and_points": true,
+  "4_c3_c4": true,
+  "5_sp8": true,
+  "6_components": true
+ },
+ "notes": [
+  "check 3: <H_R> minus SP8's, relative +6.32e-15 (at most 1e-09)",
+  "check 3: <H_R_prime> minus SP8's, relative -4.72e-15 (at most 1e-09)"
+ ],
+ "s_new": 190.7984851614885,
+ "s_sp8": 190.79848513400916,
+ "delta": 2.7479330810820102e-08,
+ "R": 2.7479330810820102e-08,
+ "D12": -4.070294718871992e-05,
+ "R_over_D12": 0.0006751189461394947,
+ "line_A": 4.070294718871992e-06,
+ "line_B": 2.035147359435996e-05,
+ "sp8_noise_term": 2.479602085170285e-05,
+ "rho": 1.1488828518963539e-18,
+ "model_scaled": 2.0143862221192763e-07,
+ "R_over_noise_term": 0.0011082153453235615,
+ "reading": "A",
+ "rule": "SP9",
+ "components": {
+  "mantissa_bits": [
+   64
+  ],
+  "arithmetic": [
+   "longdouble"
+  ],
+  "Af": {
+   "n": 910,
+   "nonzero": true,
+   "rms_rel": 4.608972832044623e-19,
+   "max_rel": 4.479598626166142e-18,
+   "n_differ": 796
+  },
+  "Bf": {
+   "n": 910,
+   "nonzero": true,
+   "rms_rel": 1.1488828518963539e-18,
+   "max_rel": 2.4177293187399504e-17,
+   "n_differ": 742
+  },
+  "basis_vectors": {
+   "n_differ": 10811,
+   "n": 11830
+  }
+ }
+}

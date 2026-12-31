@@ -1,0 +1,28 @@
+W5 run 55: rule SP9 (helium/w5/sp9_shr_p_chunk.py): SP8's Omega = 12 row of S_HR(2^3P) with the chunk size 1000 instead of 1500, which measures the rounding of its long-double sums; estimates; a measurement, no value of S_HR; no printed number here
+
+forms: chunk 1000 (this row), chunk 1500 (SP8's row), difference
+  both           190.798485161488  190.798485134009  +2.748e-08
+  ket            190.798856225399  190.798856197888  +2.751e-08
+  bra            190.799435400303  190.799435372999  +2.730e-08
+  Q_only         190.805916428783  190.805916401450  +2.733e-08
+  S_HR_weak      190.797939022499  190.797938995347  +2.715e-08
+  S_HR_pwave     190.797924458851  190.797924428537  +3.031e-08
+  S_HR_SP1_form  190.805918677096  190.805918646793  +3.030e-08
+  S_HR_plain     182.603562693827  182.603562654654  +3.917e-08
+
+checks of the row: norm - 1 -9.2e-09, C3 6.6e-06, C4 +5.0e-08 +5.2e-09 +7.0e-09
+noise changes (both, at 1e-16, the factor in long double): this row [-6.938e-06, +2.482e-05, +2.155e-05], SP8's [-6.940e-06, +2.480e-05, +2.150e-05]
+recorded: D2 as trial_row forms it -1.15e+01 of its scale (SP8's -1.15e+01); largest |x^T S c_j / s| 1.16e-07 (SP8's 1.16e-07)
+parts [1642, 1643, 1646, 1646] s; combine 297 s
+components, relative change from SP8's parts: Af rms 4.61e-19 max 4.48e-18 (796 of 910 differ); Bf rms 1.15e-18 max 2.42e-17 (742 of 910 differ); the 13 basis vectors: 10811 of 11830 components differ
+
+check 3: <H_R> minus SP8's, relative +6.32e-15 (at most 1e-09)
+check 3: <H_R_prime> minus SP8's, relative -4.72e-15 (at most 1e-09)
+
+checks: 1_parts pass, 2_norm pass, 3_same_state_and_points pass, 4_c3_c4 pass, 5_sp8 pass, 6_components pass
+
+Delta = s(1000) - s(1500) = +2.748e-08; R = |Delta| = 2.748e-08
+  against D12 = -4.070e-05: R/|D12| = 6.751e-04 (lines: A at 4.070e-06, B at 2.035e-05)
+  against SP8's noise term 2.480e-05: R / noise term = 1.108e-03
+  printed, not part of the reading: the model scaled to the measured components, 2.480e-05 x 1.15e-18 / (sqrt 2 x 1e-16) = 2.014e-07
+reading: (A) the rounding of the long-double sums does not explain D12: D12 is a basis step, and the convergence of the 'both' form is irregular at about 4e-5; next, a third basis step (Omega = 14) or another extrapolation, under a rule pushed first
