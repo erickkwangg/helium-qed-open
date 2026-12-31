@@ -9642,3 +9642,40 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without that decision, for the S_HR(2³P) row (NOTES 62i): the Ω = 12 row under a rule pushed first (it fits the sandbox, above), then a check of the integration's outer edge, and W5c's own S_HR.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-31 03:36 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 54)
+- Did:
+  - CI's last completed run on main was cancelled (at 3098ca4), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Took the next step run 53 left for the second-order sum S_HR of 2³P, whose table row reads "more than 3U apart (unconfirmed)" (8.6 U).
+  - Background: 88 % of that row's uncertainty u is twice a single basis step (Ω 8 → 10). One step cannot show that the convergence is regular. A larger basis (Ω = 12) gives a second step, and run 53 found it fits the sandbox.
+  - Wrote rule SP8: the Ω = 12 row with run 52's long-double code unchanged, plus a second 512-bit pass on the same data. Pushed before any part ran.
+  - Why the second pass: two of the old checks test their own arithmetic, not the value. Both grew 2,000 to 300,000 times from Ω = 8 to 10, so they would fail at Ω = 12 for no reason connected to the value. SP8 does them exactly instead. Before the push I ran the new pass on the committed Ω = 10 data: it reproduced that row exactly.
+  - One of SP8's checks asks that the basis steps get smaller.
+  - The row ran as four 22-minute parts on four cores.
+- Found:
+  - **SP8 gives no value: the steps do not get smaller.** Ω 8 → 10: +1.9 × 10⁻⁵. Ω 10 → 12: −4.1 × 10⁻⁵, twice as large and of the other sign.
+  - Every other check passes. The two old checks would have failed, as expected (−11.5 and 1.2 × 10⁻⁷ against limits of 10⁻⁴ and 10⁻¹⁰). Their exact forms pass easily.
+  - **Rounding may be part of it.** The model of rounding error at Ω = 12 allows 2.5 × 10⁻⁵, 300 times more than at Ω = 10 and about the size of the step. So this row cannot tell an irregular basis step from rounding.
+  - Nothing changes in a total or the table. Rule SP7's value (Ω = 10) stays in use.
+  - A reading, not a result: the Ω = 12 value lies 4.1 × 10⁻⁵ below SP7's, just inside SP7's u. If its own step and rounding set the uncertainty, it would sit about 3.1 U from the paper's value, near the 3U line rather than at 8.6 U. So that disagreement is less firm than it looked. It still cannot matter for the anomaly (about 0.1 kHz).
+  - New claim P-268 (derived). Not blind: the earlier values and the paper's value were known; nothing at Ω = 12 was. Not checked by the blind checker W5c or an expert.
+  - **Mistakes** (none changed a value):
+    - The pushed rule's check 9 mentions an energy check that has no code; I left the text as pushed.
+    - A dry run wrote two junk files; I deleted them before any commit.
+    - Two test slips, fixed before the commit.
+    - My script to start the last step never fired (it matched itself), so I started it by hand, 2 minutes late.
+  - **Tests:**
+    - The fast set, in three parallel parts on the run's starting commit (96de301, 02:48 to 02:58 UTC, in a separate copy of the repository): 2,926 passed, 34 skipped, none failed.
+    - Again on the pushed rule and its tests (1caa470), in two parallel parts, 03:23 to 03:35 UTC, in a fresh copy: 2,953 passed, 36 skipped, none failed. The 27 extra passes are the new file's tests; the 2 extra skips are its tests of the committed row, which did not exist yet.
+    - No existing code file was changed; the run only added files.
+    - The new file `tests/test_w5_sp8.py` in full, on the final code with the committed row: 29 passed (3 s).
+    - The tests that read the claims, the task list and the journal passed on the final text.
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 53, $495.51. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 53: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Without that decision, for this S_HR row (NOTES 63h): measure Ω = 12's rounding by rerunning the row with a different summation order (fits the sandbox). If the rounding is small, a third basis step (Ω = 14) is needed. Then the integration's outer edge, and W5c's own S_HR.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

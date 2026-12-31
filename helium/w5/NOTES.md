@@ -4694,3 +4694,93 @@ Tests:
    - the quadrature's outer radius (small rows at two radii, as SQ1 did for the order);
    - W5c's independent S_HR (the blind check).
 3. Optional, as before: the D-family and Q_D rows of 2³P (S_spin, now half of 2³P's u; 53g); 2³S's S_HR noise term (59i).
+
+## 63. Run 54 (2026-12-31, GitHub Actions run 52888702943; Claude Opus 5.5, max effort)
+
+### 63a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 1caa470 | Rule SP8 (`sp8_shr_p_omega12.py`): SP7's long-double row of S_HR(2³P) at Ω = 12, a second basis step, with a second 512-bit pass on the same parts; that pass checked first on SP6's committed Ω = 10 parts (`sp8_pass_omega10.json`); `tests/test_w5_sp8.py`; pushed before any part of the row |
+| 33d2797 | SP8's four parts (`sp8_rows/parts/`), committed as produced |
+| c638b47 | SP8 applied once: the row, the second pass (`sp8_rows/omega12_n8_chunk1500_checks.json`), `sp8_value.json` and `sp8_value_output.txt`, committed as produced |
+| (next) | This record, claim P-268, the task entry, the journal entry |
+
+Estimates. Internal: SP8 reads only our own committed rows and values; no printed value enters it. E₂ was not touched; the owner's decision (21g) is still pending.
+
+**Why this step.** 62i item 1 waits for the owner. Item 2 is the S_HR(2³P) row, "more than 3U apart (unconfirmed)" since S14 (8.6 U). 88 % of SP7's u is twice its one basis step (Ω 8 → 10), and with one step nothing tests that the convergence is regular (62e). A row at Ω = 12 gives a second step; run 53's probe found that it fits the sandbox.
+
+Not blind, and it cannot be: SP7's, SP6's, SP4's and SQ1's rows and values, the printed value, S14's table and the probe's Ω = 12 energy were known. No S_HR at Ω = 12 had been formed before the push. The docstring wrote a reading down in advance: with regular convergence the step 10 → 12 would be smaller than +1.9 × 10⁻⁵ and of the same sign. It was not.
+
+### 63b. Rule SP8 (docstring of `sp8_shr_p_omega12.py`, pushed in 1caa470)
+
+- **Row**, fixed in the rule: (12, 8, 1500), N = 910, run 47's "both" form, SP6's long-double code unchanged, four parts of one thread each; `combine` is SP6's with SP7's noise factor (three draws at 10⁻¹⁶, formed in long double).
+- **Second pass**, fixed in the rule, on the same parts: one more 512-bit solve with the columns Af, Bf, b, bp, b − g_y and bp − κ g_y, where g_y = (H − E S) y is formed at 512 bits and passed to the solve as arbs, with a_j = x^T S c_j / s kept for every column. It gives check D2 in exact form, each column's orthogonality, and the "both" smooth part, ⟨H_R⟩ and ⟨H_R′⟩ a second time.
+- **Why the second pass** (from committed rows, before the row): two of SP6's checks measure their own columns, not the value, and both grew fast from Ω = 8 to 10: D2 as `trial_row` forms it (g_y in double), 9.6 × 10⁻¹² → 3.1 × 10⁻⁶ of its scale (run 48's diagnostic: the double arithmetic of g_y); and the largest |a_j| over all of `trial_row`'s columns, 3.8 × 10⁻¹⁶ → 8.2 × 10⁻¹³ (limit 10⁻¹⁰). One more such step would have failed both for reasons that have nothing to do with the value. SP8 records them and checks the exact D2 and the orthogonality's effect on the value, (|a_Af| |m_Bf| + |a_Bf| |m_Af|)/2 ≤ 10⁻⁶ (an x component a of c_j moves G_ij by a m_i).
+- **Checked before the push**, on SP6's committed Ω = 10 parts (`pass10`; not a row of any rule): the pass gives SP7's row's smooth part, ⟨H_R⟩ and ⟨H_R′⟩ exactly; exact D2 −1.2 × 10⁻¹⁶ of its scale (the row's −3.1 × 10⁻⁶); a_j −3.1 × 10⁻²⁴ (Af) and 3.6 × 10⁻²³ (Bf), and 1.0 × 10⁻¹³ and 8.2 × 10⁻¹³ for D2's two columns. The second of these is the row's orthogonality figure, so D2's columns set it, not the value's. A dry run at Ω = 2 on a truncated quadrature also repeats its row exactly.
+- **Value** (if every check passes): s₁₂ + SQ1's order correction (8.999 × 10⁻⁵). **u**: the larger of 2|D12| and the geometric tail |D12| r/(1 − r), with D10 = s₁₀ − s₈, D12 = s₁₂ − s₁₀ and r = |D12|/|D10|; plus SQ1's order term, the new noise term, SP7's noise term once, 2 × the Ω = 8 double rows' noise term, the orthogonality term and half the asymmetry.
+- **Checks** (any failure: no value): (1) parts and row; (2) norm; (3) the second pass repeats the row to 10⁻¹², and E(12) < E(10); (4) C3, C4; (5) exact D2 ≤ 10⁻⁴ of its scale and the orthogonality term ≤ 10⁻⁶; (6) noise and asymmetry below 1 %; **(7) the steps fall, |D12| < |D10|**; (8) SQ1's file; (9) SP7's file.
+- **Use rule** (for a later S15): SP8 replaces SP7 if and only if its u is smaller, widened if the two differ by more than their u's added.
+
+### 63c. The row and the result (`sp8_value_output.txt`; estimates)
+
+- **The row** (12, 8, 1500), N = 910, E = −2.133 164 190 777 730 619 044 (E(12) − E(10) = −1.34 × 10⁻¹¹): four parts of 1,338 to 1,363 s (181 to 199 s of it the matrices), peak memory 1.96 GB each, alone on the four cores (the probe had estimated 1,490 s, 9 % high). `combine` 212 s and the second pass 208 s, side by side.
+- **Checks 1 to 6, 8 and 9 pass.** Norm − 1 = −9.2 × 10⁻⁹; C3 6.6 × 10⁻⁶; C4 as at Ω = 10; the second pass repeats the row's smooth part, ⟨H_R⟩ and ⟨H_R′⟩ exactly; exact D2 −2.0 × 10⁻²⁶ of its scale; a_j −6.6 × 10⁻²² (Af) and 7.8 × 10⁻²¹ (Bf), orthogonality term 2.9 × 10⁻²⁰.
+- **What SP6's two checks would have done:** D2 as `trial_row` forms it is −11.5 of its scale (limit 10⁻⁴), and the largest |a_j| over its columns is 1.2 × 10⁻⁷ (limit 10⁻¹⁰), set by D2's column bp − κ g_y (1.2 × 10⁻⁷ in the second pass too, with g_y exact). Both would have failed, as 63b expected.
+- **Check 7 fails: the steps do not fall.**
+
+| | "both" value | Step |
+|---|---|---|
+| Ω = 8 (SP4's double row) | 190.798 506 768 | |
+| Ω = 10 (SP7's row) | 190.798 525 837 | D10 = **+1.907 × 10⁻⁵** |
+| Ω = 12 (this row) | 190.798 485 134 | D12 = **−4.070 × 10⁻⁵** |
+
+  r = |D12|/|D10| = 2.13. The second step is twice the first and of the other sign. **So SP8 gives no value**, as fixed; SP7 stays in use (S14), and nothing changes in a total or the table. The stored u parts list the Ω term as infinite, because the geometric tail has no finite value for r ≥ 1.
+- **The noise term grew 313 times:** three draws at 10⁻¹⁶ in long double give −6.9 × 10⁻⁶, +2.48 × 10⁻⁵ and +2.15 × 10⁻⁵ (at Ω = 10: at most 7.9 × 10⁻⁸). So the model allows rounding of the same size as D12 (D12 is 1.6 times the largest draw).
+- **The other forms move further:** "ket" −7.9 × 10⁻⁵, "bra" −3.0 × 10⁻⁴, "Q only" −1.40 × 10⁻³; SP3's and SP1's forms +1.5 × 10⁻⁴ and −1.41 × 10⁻³; the plain sum +1.83.
+
+### 63d. What this shows (readings, not results)
+
+- The one-step u of SP7 rested on a regularity that the next basis does not show. Either the convergence of the "both" form is irregular at this level, or the Ω = 12 row carries rounding of about 10⁻⁵, or both. This row cannot tell which: its noise term (2.5 × 10⁻⁵) is the same size as the step.
+- At Ω = 10 the double noise model at 10⁻¹³ was about 240 times the rounding measured in long double (61d). If the long-double model at 10⁻¹⁶ were as generous here, the rounding would be about 10⁻⁷ and D12 would be a real basis step. That is not tested.
+- SP7 itself is not contradicted: the Ω = 12 value with SQ1's correction, 190.798 575 128, is 4.07 × 10⁻⁵ below SP7's, inside SP7's u (4.34 × 10⁻⁵), but only just.
+- **The verdict is more fragile than 8.6 U suggests.** No rule has compared this row with the paper. Arithmetic on committed numbers: against the printed 190.798 218(3), the Ω = 12 value is d = +3.57 × 10⁻⁴ above. A u formed SP7's way with the Ω = 12 step and noise term is 1.10 × 10⁻⁴ (2|D12| 8.1 × 10⁻⁵, the noise term 2.5 × 10⁻⁵, the rest 4.1 × 10⁻⁶). That gives U = 1.13 × 10⁻⁴, so the value would sit at about 3.1 U, at the boundary between "more than 3U apart" and "in between". The table stays as S14 set it: SP7's row, 8.6 U, "more than 3U apart (unconfirmed)".
+- It still cannot matter for the anomaly: about 0.1 kHz in the 2³P total, 0.02 % of the anomaly.
+
+### 63e. Limits
+
+- One row at Ω = 12, with one summation order. Its rounding is modelled (the noise term), not measured.
+- s₈ is from SP4's double row; its rounding is covered by the double model (1.2 × 10⁻⁶), which cannot explain a sign change of 4 × 10⁻⁵.
+- SQ1's order correction, measured at Ω = 2 and 8, is assumed to hold at Ω = 12, as SP6 assumed it for Ω = 10.
+- The quadrature's outer radius is still fixed and untested.
+
+### 63f. Mistakes and corrections in run 54
+
+None changed a value.
+- **A docstring clause without code.** Check (9) of the pushed docstring ends "and its energy is the one stored in the row"; no code checks that clause. The code checks SP7's rule, value and nine checks, its s_LD against its row, the row's (Ω, order, chunk) and SP7's noise factor. I left the pushed text as it is. SP7's row's energy does enter check 3 (E(12) < E(10)), and SP6's check 1 had required that energy to be SP4's.
+- **Junk files from a dry run.** My first dry run of `value --outdir` on an empty folder wrote two "no row" files into `helium/w5/`, because SP6's command line writes value files to their default place. I deleted them before any commit, and SP8's pushed command line writes into `--outdir`.
+- **Two test slips**, fixed before the first commit: a bound of 2.4 × 10⁻⁶ for a number that is 2.37 × 10⁻⁶, and a chained comparison with `pytest.approx` that Python cannot evaluate.
+- **A stuck waiter.** The script I left to start `combine` and the second pass after the parts searched the process list for "sp8_shr_p_omega12.py part". That matched its own launching shell, so it never started. I stopped it after the parts finished and started both by hand, about 2 minutes late.
+
+### 63g. Status of the claims
+
+New claim P-268 (rule SP8: no value; the two steps and the noise term at Ω = 12), at `derived`. Not checked by W5c or an expert. P-266 and P-267 stand: SP7's value is the one in use.
+
+Tests: `tests/test_w5_sp8.py`, 29 tests, all fast (about 3 s):
+- the rule's constants;
+- the second pass on a truncated quadrature at Ω = 2 repeats its row's smooth part, ⟨H_R⟩, ⟨H_R′⟩ and plain sum, and its exact D2 is at rounding level;
+- `gram_columns` gives `sh1_shr.gram`'s G and means, and its largest |a_j| is gram's figure;
+- the committed Ω = 10 check of the second pass (exact repeat of SP7's row, exact D2 at 10⁻¹⁶, D2's column sets the row's orthogonality figure);
+- the arithmetic by hand on a made-up row, and the geometric tail when the steps fall slowly (r = 0.8);
+- 20 ways that make one check fail and give no value; missing inputs give none;
+- the committed parts, row and second pass, and the committed value reproduced.
+
+### 63h. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **No rule S15.** SP8 gave no value, so SP7 stays in use and the table is unchanged.
+3. **For the S_HR(2³P) row**, each under a rule pushed first:
+   - measure the rounding at Ω = 12 instead of modelling it. The cheapest test is the same row with another chunk size, which changes the order of every long-double sum: four parts of about 23 minutes, which fit the sandbox. Its difference from SP8's row samples the rounding. Sums finer than long double (double-double) would be new code and much slower (DGX Spark);
+   - if the rounding is small, the steps are irregular. Then a third step (Ω = 14, N about 1,360: about 26 minutes per part in eight parts, two waves) or another extrapolation is needed before any u from basis steps;
+   - the quadrature's outer radius; W5c's independent S_HR.
+4. Optional, as before: S_spin's D-family and Q_D rows of 2³P (53g); 2³S's S_HR noise term (59i). 2³S's long-double noise term was already too large at (12, 8) (59i), which fits what Ω = 12 shows here for 2³P.
