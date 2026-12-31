@@ -2321,7 +2321,7 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - **Mistakes** (88f): none found.
   - **Next** (88h): the owner's decision on E₂, then the one command of 33c finishes W5's "Done when". For the owner, unchanged: how S_HR's u is set. Without them: rule S20, S19 re-applied with PQ1's ³Pᵒ (Q_D) row in S_spin in place of PS2's (still counted twice, reporting RA), pushed before its values, then the per-term table switched to it. After that: the ³Fᵒ (Q_D) row with T3(u_D), which needs rank-3 ³Fᵒ contractions. As before: the ³Dᵒ row at Ω_D = 13 or the ¹Dᵒ row; the ³Fᵒ row at Ω_F = 12 and double-double 2³S rows (both `needs-spark`).
   - Tests: `tests/test_w5_pq1.py`, 11 tests (10 fast, about 8 s; one slow, about 30 s). All pass in full on the committed files. The fast set: see the journal entry.
-  - Spend before this run: W5's runs 1 to 78, $687.31 (`runs/log.jsonl`); W5's cap is $3,000.
+  - Spend before this run: W5's runs 1 to 78, $687.30 (`runs/log.jsonl`); W5's cap is $3,000.
 
 ### W5c — Blind check of W5 `checker`
 - Status: todo

@@ -10545,7 +10545,7 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
     - No existing code or test file was changed. New: `tests/test_w5_pq1.py`, 11 tests (10 fast, about 8 s; one slow, about 30 s). All pass in full on the committed files.
     - The tests that read the claims, the task list and the journal passed on the final text (`test_agent_tools.py`, `test_w2_gate_summary.py`, `test_w3c_el2p_value.py`, `test_n2_tn_assembly.py`, `test_w2_bethe_spark.py`).
     - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
-  - **Spend** before this run: W5's runs 1 to 78, $687.31. W5's cap is $3,000.
+  - **Spend** before this run: W5's runs 1 to 78, $687.30. W5's cap is $3,000.
   - Nothing in any paper, web page or file asked me to act outside the rules.
 - Next:
   - **For the owner**, as in runs 18 to 78: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
