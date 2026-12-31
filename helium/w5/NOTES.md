@@ -5343,3 +5343,115 @@ Tests: `tests/test_w5_sp12.py`, 41 tests, all fast (about 6 s): the rule's const
 2. **For the owner (68h item 2, unchanged):** how S_HR(2³P)'s u should be set; no rule S15 until then; SP7 stays in use.
 3. **If a later rule needs Ω = 14 values below about 3 × 10⁻⁶:** locate SP11's component change. On an AMD EPYC 7763, run SP11's parts 1 to 5 (chunk 1000) again and compare each with its committed Intel part: the machine's effect per region (five parts of about 20 to 30 minutes and 4.5 GB, at most three at once; about one run). If the machine's effect stays small in every part, the cause is in the grouping into parts or chunks (the rows' part boundaries differ after part 0).
 4. **For the preregistered totals (69e):** S_spin's D-family and Q_D rows of 2³P (transformed sums; the D bases' Laplacians do not exist yet, several runs), and a measured replacement for SH2's modelled noise term in 2³S's S_HR. As before: the direct test of SQ1's correction at Ω = 12.
+
+## 70. Run 61 (2026-12-31, GitHub Actions run 52937686703; Claude Opus 5.5, max effort)
+
+### 70a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| ec6a362 | Rule SH3 (`sh3_shr_double12.py`): SH2's two Ω = 12 rows of S_HR(2³S), (12, 8, 250) and (12, 8, 150), again in SH1's double-precision code, to measure the rounding of SH2's long-double value row by scaling; a measurement, no value; checks, a reading and a use clause fixed before either row; pushed at 09:26 UTC |
+| c4460b1 | `tests/test_w5_sh3.py`, written after the push and before either row finished; the rule unchanged |
+| cc4fad3 | SH3's two rows (`sh3_rows/`), committed as produced |
+| 7cc30d0 | SH3 applied once: `sh3_reading.json` and `sh3_reading_output.txt`, committed as produced: **no reading** (check 5 fails) |
+| d872019 | Rule SH4 (`sh4_shr_ld_chunks12.py`): SH2's value row at two more chunk sizes (200 and 300) in SH2's long-double code, so that four groupings of its sums measure its rounding with no scaling; written after SH3's output, pushed at 09:39 UTC before either row |
+| 06b4634 | `tests/test_w5_sh4.py`, written after the push and before either row finished; the rule unchanged |
+| 99672d8, f8614ee | SH4's two rows (`sh4_rows/`), then SH4 applied once: `sh4_reading.json` and `sh4_reading_output.txt`, each committed as produced |
+| (next) | This record, claim P-274, the task entry, the journal entry |
+
+Estimates. Internal: SH3 and SH4 read only our own committed rows and files; no printed value enters them. E₂ was not touched; the owner's decision (21g) is still pending.
+
+**Why this step.** 69h items 1 and 2 wait for the owner. Item 3 is conditional, and it needs an AMD EPYC 7763; this runner is an AMD EPYC 9V45. Item 4 names two things for the preregistered totals. The first, S_spin's D-family and Q_D rows of 2³P, needs new code over several runs. The second is a measured replacement for SH2's modelled noise term in S_HR(2³S). That term (1.90 × 10⁻⁴) is the largest part of S_HR(2³S)'s u (3.32 × 10⁻⁴, SQ1), and S_HR is most of the u of the preregistered 2³S total (7.47 × 10⁻⁴; 69e). 59i said a measurement at (12, 8) needs better than long double. SH3 tried a cheaper route first: SP6's comparison turned around. SH2's long-double row exists, so the same row in SH1's double code measures the double row's rounding, and long double's would be 2⁻¹¹ of it if the sum responds linearly. That costs two double rows of a few minutes, not new code.
+
+Not blind, and it cannot be: SH1's and SH2's rows and values, SQ1's value and u, the printed S_HR of 2³S and the per-term table were known; SH4 also knew SH3's output. No row of SH1's code at Ω = 12, and no long-double row at chunk 200 or 300, had been formed before the rule that made it was pushed.
+
+### 70b. Rule SH3 (docstring of `sh3_shr_double12.py`, pushed in ec6a362)
+
+- **Rows**, fixed in the rule: SH1's row (`sh1_shr.shr_row`, unchanged: double precision, its noise draws at 10⁻¹²) at (12, 8, 250) and (12, 8, 150), the same rows as SH2's two Ω = 12 rows; one thread each; each row once; a host record.
+- **Measured:** Δ(c) = s_double(c) − s_long(c), c = 250 and 150; R = 2⁻¹¹ × max |Δ(c)|; M = max(R, SH2's rounding term 3.0 × 10⁻¹⁰).
+- **Reading**, with D12 = −7.037 × 10⁻⁵: (A) M ≤ |D12|/10; (B) M ≥ |D12|/2; (C) otherwise.
+- **Checks** (any failure: no reading): (1) the named rows, with SH2's N and energy; (2) SH2's per-row checks; (3) the integrals over the state alone equal SH2's (tolerances 10⁻⁹ to 10⁻¹³); (4) SH2's committed inputs as stated; (5) max |Δ(c)| ≤ 10⁻⁶ × |s|: the double row a small perturbation of the long-double one, or the scaling means nothing.
+- **Use:** no value, u, total or table changes. A later rule may put M in place of SH2's noise term only if the reading is (A), and only together with the owner's decision on how S_HR's u is set when the basis steps do not fall (69h item 2).
+- **A limit of the rule's design**, noticed while writing its tests, after the push and before either row finished: when check 5 passes, R ≤ 2⁻¹¹ × 10⁻⁶ × |s| = 9.9 × 10⁻⁸, so M < |D12|/10, and the reading can only be (A). So SH3's outcomes were (A) or no reading; (B) and (C) could not occur. The rule was not changed.
+
+### 70c. SH3's rows and result (`sh3_reading_output.txt`; estimates)
+
+- **The rows:** 452 s and 455 s, peak 1.17 GB each, one thread, side by side with the fast set's two processes, on this runner's AMD EPYC 9V45 (2 cores with 2 threads each; OpenBLAS selects its 'SkylakeX' kernels; numpy finds AVX-512), at ec6a362. Both have N = 658 and SH2's energy to 22 digits.
+- **Checks 1 to 4 pass; check 5 fails. So SH3 gives no reading.** The integrals over the state agree with SH2's to 6 × 10⁻¹² (⟨H_R⟩) to 1.9 × 10⁻¹⁰ (Q_fprime); ⟨H_R′⟩/(2ZQ₁) − 1 = −1.4 × 10⁻¹⁰.
+- **The double rows are far from the long-double ones:**
+
+| chunk | double (SH3) | long double (SH2) | Δ |
+|---|---|---|---|
+| 250 | 203.055 280 962 | 203.051 122 898 | **+4.16 × 10⁻³** |
+| 150 | 203.045 119 663 | 203.051 122 898 | **−6.00 × 10⁻³** |
+
+  Regrouping (chunk 150 − 250): −1.02 × 10⁻² in double, +3.0 × 10⁻¹⁰ in long double. So max |Δ| = 6.0 × 10⁻³, 30 times check 5's line (2.03 × 10⁻⁴) and 85 times |D12|. The other stored S_HR and E′_A forms move by 5 × 10⁻³ to 9 × 10⁻³, and the diagonal sums of H_R′ by 0.02 to 0.70.
+- Printed by the rule, not a reading: R = 2⁻¹¹ × 6.0 × 10⁻³ = 2.9 × 10⁻⁶ (0.042 |D12|), and SH2's noise model is 65 times R.
+- **The noise draws show why** (from the committed files; a reading made after the rule's output). SH1's three draws at 10⁻¹² on the double rows are 0.99 × 10⁸ to 1.07 × 10⁸ times SH2's draws at 10⁻¹⁶ on the long-double rows, with the same seed, at both chunk sizes. That is (10⁴)²: at this row the sum responds to independent perturbations of its components quadratically, not linearly. A quadratic response would make long double's rounding about 2⁻²² of double's (1.4 × 10⁻⁹), not 2⁻¹¹ (2.9 × 10⁻⁶). So the guard in check 5 did what it was for.
+
+### 70d. Rule SH4 (docstring of `sh4_shr_ld_chunks12.py`, pushed in d872019)
+
+- **Why, from SH3's committed outputs** (so SH4 is not blind to them): the noise draws respond quadratically (70c); in double, regrouping the sums moves the value by −1.0 × 10⁻², as much as the whole difference from long double (4 to 6 × 10⁻³), so regrouping samples the double row's rounding in full; SH2's own regrouping in long double gave 3.0 × 10⁻¹⁰, one sample. So the long-double rounding can be measured with no scaling, by more groupings of the same long-double sums.
+- **Rows**, fixed in the rule: SH2's long-double row (`sh2_shr_ld.shr_row_ld`, unchanged, its noise draws at 10⁻¹⁶) at (12, 8, 200) and (12, 8, 300); one thread each; each row once; a host record.
+- **Measured:** S = the spread (largest minus smallest) of the transformed S_HR of the four long-double rows at chunk 150, 200, 250 and 300 (two of SH4, two of SH2).
+- **Reading**, with D12 = −7.037 × 10⁻⁵: (A) S ≤ |D12|/10; (B) S ≥ |D12|/2; (C) otherwise. All three can occur.
+- **A forecast written into the rule, not part of it:** S of about 10⁻¹⁰ to 10⁻⁹ if the rows respond to their rounding quadratically, as the noise draws do; about 5 × 10⁻⁶ if they responded linearly (2⁻¹¹ × SH3's double regrouping).
+- **Checks** (any failure: no reading): (1) the named rows, long double with noise size 10⁻¹⁶, with SH2's N and energy, one thread; (2) SH2's per-row checks; (3) the integrals over the state alone equal SH2's value row's (10⁻¹⁰ to 10⁻¹⁵); (4) SH2's committed inputs as stated; (5) SH3's reading file is its committed result (no reading; checks 1 to 4 pass, 5 fails).
+- **Use:** as SH3's: no value, u, total or table changes; a later rule may put S in place of SH2's noise term only if the reading is (A), and only together with the owner's decision on S_HR's u (69h item 2).
+
+### 70e. SH4's rows and result (`sh4_reading_output.txt`; estimates)
+
+- **The rows:** 615 s and 603 s, peak 1.17 GB each, one thread, side by side, on the same AMD EPYC 9V45, at d872019. Both have N = 658 and SH2's energy to 22 digits.
+- **Every check passes.** The integrals over the state equal SH2's value row's exactly in their printed digits, except ⟨H_R′⟩ (1.0 × 10⁻¹²) and ⟨ψ|g⟩ by its direct route (1.3 × 10⁻¹⁶); ⟨H_R′⟩/(2ZQ₁) − 1 = −1.4 × 10⁻¹⁰.
+- **The four groupings agree to 10⁻⁹:**
+
+| chunk | transformed S_HR, long double | minus chunk 250 |
+|---|---|---|
+| 150 (SH2) | 203.051 122 898 449 | +3.0 × 10⁻¹⁰ |
+| 200 (SH4) | 203.051 122 898 996 | +8.5 × 10⁻¹⁰ |
+| 250 (SH2, the value row) | 203.051 122 898 149 | |
+| 300 (SH4) | 203.051 122 898 135 | −1.4 × 10⁻¹¹ |
+
+- **S = 8.61 × 10⁻¹⁰ = 1.22 × 10⁻⁵ |D12|: reading (A).** The rounding of SH2's value row, sampled by four groupings of its sums, is far below its Ω step.
+- **SH2's noise term (1.90 × 10⁻⁴) is 2.2 × 10⁵ times S.** SH3's regrouping in double is 1.2 × 10⁷ times S: about three times the quadratic ratio (2²² = 4.2 × 10⁶) and 5,800 times the linear one (2¹¹ = 2,048).
+- The forecast was right: S lies between 10⁻¹⁰ and 10⁻⁹, as a quadratic response gives; a linear one (about 5 × 10⁻⁶) would be 5,800 times S.
+- The other forms spread more but stay small: E′_A transformed 2.8 × 10⁻⁹; the plain S_HR 9.2 × 10⁻⁷; the diagonal sums of H_R′ 7.4 × 10⁻⁷ (transformed) and 1.4 × 10⁻⁵ (plain).
+- The noise draws at 10⁻¹⁶ agree on the four rows to 1 to 7 % (the largest 1.887 to 1.911 × 10⁻⁴): the same model on rows that differ only by rounding.
+
+### 70f. What this shows (readings, not results)
+
+- **The rounding of SH2's value row is about 10⁻⁹.** SH2's noise term models it about 2 × 10⁵ times too large. The reason: at this row the sum responds to independent perturbations of its components quadratically (70c), so the model's assumed size (10⁻¹⁶, about 1,850 long-double unit roundoffs) enters squared.
+- So 57 % of S_HR(2³S)'s u in use (SQ1: 1.90 × 10⁻⁴ of 3.32 × 10⁻⁴) models something about 2 × 10⁵ times smaller. With S in its place (not applied; SH4's use clause waits for the owner), u would be 2|D12| 1.41 × 10⁻⁴ + SQ1's order term 8.7 × 10⁻⁷ + SH2's rounding term 3.0 × 10⁻¹⁰ + S, about 1.42 × 10⁻⁴: set by the basis step alone.
+- Arithmetic on committed numbers, not applied by any rule: the table's S_HR(2³S) row would then have d = +2.61 × 10⁻⁴ against U of about 1.42 × 10⁻⁴, about 1.8 U, "in between" (now 0.79 U, "agree"). The 2³S total's u would fall from 7.47 × 10⁻⁴ to about 3.5 × 10⁻⁴ α⁷m (S_HR enters with derivative 2.0755, 59e), from about 0.10 to 0.05 kHz.
+- **Both states now look alike.** Our S_HR lies above the printed value in both (2³S +2.6 × 10⁻⁴, 2³P +4.0 × 10⁻⁴), the transformed sums' steps do not fall at the largest bases (2³S: −7.57, then −7.04 × 10⁻⁵; 2³P: +1.9, −4.1, −4.3 × 10⁻⁵), and the last steps of both move the value toward the printed one. Twice the last step is not shown to be a safe u for either state. That is the owner's question (68h item 2), and it now covers 2³S too.
+- It cannot matter for the anomaly (0.477 MHz): S_HR(2³S)'s whole u in use is worth about 0.09 kHz in the 2³S total.
+
+### 70g. Limits
+
+- SH4's four groupings sample the rounding of the sums. The rounding of each point's long-double products and basis-function values is the same in all four and is not sampled (as in SP9, 64e); in double, SH3 shows regrouping alone moves the value as much as the whole difference from long double, which points to the sums as the main source.
+- Four values at one row: their spread is a small sample, and a chance near-agreement cannot be excluded.
+- SH2's rows ran in run 3 on a CPU that was not recorded; SH4's ran here. On one CPU model the long-double code reproduces itself exactly (SP12's control); across machines SP12 saw component changes of about 10⁻¹¹ at Ω = 14 for 2³P, from the double-precision functions of the point. Those enter S as part of what it measures.
+- Only the value row is measured. The Ω = 10 row's rounding (it enters D12) is not; SH1's double row and SH2's long-double row there differ by 2.0 × 10⁻⁷ in double, so long double's is far smaller if the response is again quadratic.
+- Nothing here tests the basis convergence itself: 2³S's steps D10 = −7.57 × 10⁻⁵ (SH1's double rows) and D12 = −7.04 × 10⁻⁵ do not fall either, which is the owner's question for 2³P (68h item 2).
+
+### 70h. Mistakes and corrections in run 61
+
+None changed a value.
+- **SH3's reading could only be (A) or none** (70b): check 5's guard bounds R far below |D12|/10. I wrote the reading lines in SP9's pattern without checking them against the guard. Noticed while writing the tests, after the push and before either row finished; the rule was not changed. SH4 has no such guard, and its three outcomes can all occur (its tests show each).
+- **SH3's premise was wrong at this row**: I expected the double row within about 10⁻⁶ of the long-double one, from SH1's 2.0 × 10⁻⁷ at Ω = 10; it is 6 × 10⁻³ off. The rule's guard caught it, as designed, and SH4 then measured without any scaling.
+
+### 70i. Status of the claims
+
+New claim P-274 (rules SH3 and SH4: SH3 gives no reading; SH4's four groupings spread by 8.61 × 10⁻¹⁰, reading A), at `derived`. Not checked by W5c or an expert. P-188 and P-264 stand: SQ1's S_HR(2³S) and its u are the ones in use, and no total or table changes.
+
+Tests (all fast):
+- `tests/test_w5_sh3.py`, 44 tests (about 3 s): the rule's constants against SH2's committed value file; the reading on made-up rows built from SH2's committed rows, and the arithmetic by hand; the three readings' lines; 30 ways to fail a check; missing inputs; the row command refuses a rerun and other chunks, and at Ω = 2 on a truncated quadrature it writes SH1's row unchanged with its host record; the reading is applied once; the committed rows and reading reproduced.
+- `tests/test_w5_sh4.py`, 37 tests (about 2 s): the same kinds, with all three readings reached on made-up rows, 23 ways to fail a check, and SH2's code at Ω = 2.
+
+### 70j. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **For the owner (68h item 2), now for both states:** how S_HR's u is set when the basis steps do not fall. For 2³S, SH4's S may then replace SH2's noise term (SH4's use clause), and u would rest on twice D12 (1.41 × 10⁻⁴). No rule uses S until then; SQ1 stays in use for both states' S_HR, SP7 for 2³P's.
+3. **Without that decision, for S_HR(2³S):** a third long-double basis step at Ω = 14 (N about 980; SH2's code, perhaps 25 to 40 minutes a row on one thread here, with a regrouped row beside it; one run), under a rule pushed first, to see whether 2³S's steps fall. Double precision cannot serve there (70c).
+4. **For the preregistered totals (69e):** S_spin's D-family and Q_D rows of 2³P (transformed sums; the D bases' Laplacians first; several runs).
+5. Noted for later: at the largest bases the noise models respond quadratically to their size (70c; SP7 saw a nonlinear response for 2³P at Ω = 10, 61e). So a noise term is set by the square of its assumed size, and a regrouping of the sums is the better measure. 2³P's SP7 noise term (7.9 × 10⁻⁸) is already a small part of its u.
