@@ -9450,3 +9450,44 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without that decision: rule S12, the 2³P total with SP5's S_HR (NOTES 57j), a small step like run 45's. Optionally, after it, the remaining plain spin rows. None changes a verdict unless a difference falls close to U.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-31 00:20 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 49)
+- Did:
+  - CI's last completed run on main was cancelled (at 1a94450), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Took the small step run 48 left: rule S12. Run 48 made the second-order sum S_HR of 2³P 3.3 times sharper (rule SP5), but nothing used it yet.
+  - Background: S_HR enters two of the four terms, E_SE and E_VP, so it moves the 2³P total (a preregistered number). Run 48's rules had fixed in advance when a later rule takes the new value: only if its uncertainty is smaller, and with a wider uncertainty if old and new disagree.
+  - I wrote rule S12: the same assembly as rule S11, with only S_HR swapped and that condition applied in code. It has guards that check nothing else changes. Pushed before its output, then applied once.
+  - Then switched the per-term table to it, keeping the replaced rows on record.
+- Found:
+  - **All 28 guards pass.** With the old S_HR put back, the old values are reproduced exactly.
+  - **The condition holds:** the new u (4.4 × 10⁻⁴) is smaller than the old (1.5 × 10⁻³), and the two values agree within their u's, so no widening.
+  - **2³P's total (still with E₂'s coefficient h₂ as a symbol):**
+    - −462.526 996 + B h₂ α⁷m, u 2.17 × 10⁻³;
+    - before: −462.528 560, u 4.31 × 10⁻³.
+    - In frequency: it moves by +0.21 kHz, and its u halves, from 0.59 to 0.30 kHz.
+  - E_SE moves by +1.6 × 10⁻³ α⁷m and E_VP by −3.2 × 10⁻⁵. E_rad2, E_rad3, 2³S and He⁺ do not change.
+  - Once the owner sets h₂, the 2³P total will be compared with a margin of 4.2 × 10⁻³ instead of 6.3 × 10⁻³, about 34 % stricter.
+  - **The table:**
+    - The new S_HR row agrees with the printed one (Table 3), as the old row did.
+    - E_VP of 2³P is still more than 3U from the printed value. The earlier explanation still covers it: a suspected error in the printed formula (VP3).
+    - The counts are unchanged: 13 agree, 2 in between, 8 more than 3U apart (each with an earlier explanation), 4 waiting for E₂.
+  - What is left of 2³P's u: S_HR is still the largest part (9.2 × 10⁻⁴), then the spin rows (6.7 × 10⁻⁴).
+  - New claim P-263 (derived). Not blind: the new value, the old one and a reading of S12's effect were committed before the rule, so the new numbers were known in advance as arithmetic. I also knew the printed S_HR. Not checked by the blind checker W5c or an expert.
+  - **Mistakes:**
+    - My first draft of the dry run used a made-up value close to the real one. I changed it before the first run.
+    - One test's made-up numbers did not meet its own condition. The code was right; I fixed the test before its commit.
+    - The new test file took about 21 s in full while the fast set shared the machine. Two of its slower tests are marked slow, so its fast part takes 12 s.
+  - **Tests:**
+    - The fast set, in three parallel parts on the run's starting commit (84158df, 23:52 to 00:05 UTC, in a separate copy of the repository): 2,847 passed, 34 skipped, none failed. The 18 extra over run 48's count are run 48's new file's fast tests, which came after its fast set.
+    - Again on the run's final code (263c49a: the rule, its output, the table, the tests and the record), 00:05 to 00:18 UTC, in a fresh copy: 2,862 passed, 34 skipped, none failed. The 15 extra are this run's new fast tests.
+    - The new file `tests/test_w5_s12.py` and the changed file `tests/test_w5_table.py` in full: 11 and 22 passed (13 s together).
+    - The tests that read the claims, the task list and the journal passed on the final text.
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 48, $454.03. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 48: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Without that decision, only optional sharpening is left (NOTES 58i): transformed sums for the remaining plain spin rows, and S_HR's noise term and order step on new rows. None changes a verdict unless a difference falls close to U. The owner may prefer to pause W5 until the decision.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress
