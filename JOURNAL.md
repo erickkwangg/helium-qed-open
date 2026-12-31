@@ -10591,3 +10591,34 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without those (NOTES 89i): a tool for the ³Fᵒ (Q_D) row by the faster method, tested on a small basis before any rule; then a rule, pushed before its rows.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-31 23:03 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 81)
+- Did:
+  - CI's last completed run on main was cancelled (at 780cf81), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - **A small test fix first.** Run 80 found that some older tests fail if a later test file runs before them in the same process. I ran the ten rule-test files of S11 to S20 in reverse order: six failed (S11, S13, S15, S16, S17, S18). Each now sets the 40 digits its rule assumes, as S19's and S20's do. All 131 tests then pass in both orders.
+  - **A new tool** for the largest remaining piece of uncertainty in the 2³P spin sum, the ³Fᵒ (Q_D) row. That row is still a plain sum, which converges slowly. The tool applies the faster method already used for two other rows (PT1's transformed sum, with stage D12's function u_D).
+  - New code: the gradients of the rank-3 tensors these basis functions carry, and sums over 27 components in place of 3.
+  - I ran four small trials, not rows of any rule, and committed them as produced. No rule was written, no row was put in use, and nothing was compared with a published number.
+- Found:
+  - **The tool's self-checks pass.** In the two trials where a committed plain row exists, the tool's plain part reproduces it to about 10⁻¹⁵ relative. So its normalization is the one rules PS3 to PS6 used.
+  - The other checks (two routes to the same integral, an exact identity in the basis) fall with finer integration, as they did for rule PQ1's tool. At the integration order the rules use (8), the largest is 3.8 × 10⁻⁵, well inside PQ1's limits (10⁻⁴ and 10⁻³).
+  - **The trial rows:** −0.000 476 96 and −0.000 484 86 α⁷m, against plain sums of −0.000 372 09 and −0.000 395 07 at the same sizes. Both lie inside the uncertainty of the plain row in use (−0.000 456 97, u 0.000 052).
+  - They are not converged. From the first trial size to the second the new row still moved by −7.9 × 10⁻⁶, a third of the plain sum's step. A rule with larger bases is needed.
+  - Each 10⁻⁵ of this row moves the 2³P total by 0.003 kHz. It cannot matter for the anomaly (477 kHz).
+  - New claim P-297 (derived). Not blind: the plain rows were known. Not checked by the blind checker W5c or an expert.
+  - **Mistakes** (none changed a number of the tool): I set two test limits too tight before measuring the rounding, and changed both before the commit. In one, the real matrices' rounding limits an exact identity to 4.5 × 10⁻¹⁰. That test now uses a small, well-behaved stand-in matrix pair.
+  - **Tests:**
+    - The fast set ran in three parallel parts on the test fix's commit (a15b7db, 22:44 to 23:03 UTC, in a separate copy of the repository, beside the tool's work): 3,834 passed, 34 skipped, none failed.
+    - The eight changed test files pass in full, in both orders (above).
+    - New: the tool and `tests/test_w5_fo_transformed.py`, 7 tests (6 fast, about 4 s; one slow, about 40 s). All pass on the committed code.
+    - The tests that read the claims, the task list and the journal passed on the final text (`test_agent_tools.py`, `test_w2_gate_summary.py`, `test_w3c_el2p_value.py`, `test_n2_tn_assembly.py`, `test_w2_bethe_spark.py`).
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 80, $700.05. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 80: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Also for the owner, unchanged (NOTES 72h item 2): how S_HR's uncertainty is set.
+  - Without those (NOTES 90h): a rule for the ³Fᵒ (Q_D) row by this tool, pushed before its rows, with larger bases (for example the state at Ω = 10 and Ω_F = 4, 5, 6) and a time trial first; a row at (10, 6, 8) probably takes 10 to 20 minutes.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

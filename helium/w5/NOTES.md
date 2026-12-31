@@ -7452,3 +7452,86 @@ Tests:
    - As before: the ³Dᵒ row at Ω_D = 13, or the ¹Dᵒ row, each in a run of its own. Also the ³Fᵒ row at Ω_F = 12 and double-double rows for a fourth 2³S step (both `needs-spark`).
    - All of these are small against the anomaly: S_spin(2³P)'s whole u is 2.56 × 10⁻⁴ α⁷m, about 0.035 kHz.
 4. **Tests, small:** the order dependence of 89g in S11's to S18's rule tests: set the rule's 40 digits in each file's setup helper, as S19's and S20's now do, and check each file after the later ones in one process.
+
+## 90. Run 81 (2026-12-31, GitHub Actions run 53049505982; Claude Opus 5.5, max effort)
+
+### 90a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| a15b7db | `tests/test_w5_s11.py` to `test_w5_s18.py`: each setup helper sets the rule's 40 digits, as run 80 did for S19 and S20 (89i item 4; 90b) |
+| df8dc16 | The tool `fo_transformed_qd_p.py` (90c) and `tests/test_w5_fo_transformed.py`, 7 tests (6 fast, about 4 s; one slow, about 40 s) |
+| e7f0557 | Four scratch trials of the tool, files as produced (`fo_trials/`; 90d) |
+| (next) | This record, claim P-297, the task entry, the journal entry |
+
+Estimates. E₂ was not touched; the owner's decision (21g) is still pending. No rule was written or applied, no row was put in use, and no number was compared with a published value.
+
+**Why this step.** 89i items 1 and 2 wait for the owner. Item 3's first entry was a tool for the ³Fᵒ (Q_D) row by PT1's transformed sum, tested on a small basis before any rule (89f). Item 4 was small and removed a hidden hazard in the tests, so it came first.
+
+Not blind: PS2's to PS6's ³Fᵒ rows, values and u were known (they are the plain sums the tool's check E reproduces). Not looked at in this run: the printed ³Fᵒ (Q_D) row of Table 3 and every earlier comparison with it.
+
+### 90b. The order dependence of the rule tests (89i item 4)
+
+- **The hazard, measured.** The ten files `tests/test_w5_s11.py` to `test_w5_s20.py`, run in reverse order in one process (S20's first, S11's last): 6 failed, 125 passed (118 s). The failures were the rerun tests of S11, S13, S15, S16, S17 and S18. Each rule module sets mpmath to 40 digits only when first imported; a later rule's test file had imported it first (S19 and S20 import S11 and S15 to S18; S14 imports S13), and `tests/conftest.py` restores the precision after each file, so the earlier file's rerun then ran at 15 digits. S12's and S14's tests passed: no later rule imports them.
+- **The fix**, as run 80's for S19 and S20: each file's setup helper sets `S<k>.mp.mp.dps = 40` with `monkeypatch` (restored after each test), with a comment. All eight files got it, S12's and S14's too, for the day a later rule imports them.
+- **After the fix:** all 131 tests of the ten files pass in reverse order and in alphabetical order (119 s and 120 s, one process each). No rule, value or committed output changed.
+- Not checked: other test files that load a module setting a global precision on import. The same pattern (a lazy import inside a helper) may exist elsewhere; alphabetical order, as CI uses, hides it.
+
+### 90c. The tool `fo_transformed_qd_p.py` (commit df8dc16)
+
+- **What it forms.** PS3's ³Fᵒ (Q_D) row of 2³P, (1/(3π)) T_3Fo, by PT1's transformed sum with u = T3(u_D) (stage D12, `qd_u_fields.py`), on PS3's basis (`ps_sources.f_basis`: `odd_states` kinds '111' and '112', B = T_K φ − SIGN[K] T_K̄ φ̃). The state 2³P is not in the ³Fᵒ family, so no projector enters (P = 1):
+  T = [(s_a − s_g)ᵀ M (s_a − s_g) − 2⟨a|u⟩ + ⟨g|u⟩] / (3 s_ref), M = (E S − H)⁻¹, row = T/(3π),
+  with full sums over the 27 components divided by 2π², the normalization of PS3's `fo_row` (`el3_p_sym.CONTRACTION['Fo']` = 1, `QD_FACTOR['3Fo']` = 1).
+- **New code** (89f's list): T_K's values are `el3_p_sym.tensor_at`'s (the code PS2 and PS3 project with); its gradient comes from `odd_states.tensor`'s polynomials, differentiated in SymPy and lambdified. Each T_K is harmonic in each electron's coordinates, so ∇ₐ²(T_K φ) = T_K ∇ₐ²φ + 2∇ₐT_K·∇ₐφ and no second derivative of T_K is needed. The contractions run over 27 components; the combination u = Σ y_m B_m for check D likewise.
+- **Checks built in**, PT1's and PQ1's: A (the splits of X and u_D), B (the source vector against `ps_sources.project`), C (s_g by the Laplacian and kinetic routes), D (u = B y: s_g against (H − E S) y from the exact matrices, factor 1 for ³Fᵒ where ³Pᵒ has 3, and transformed = plain), E (the plain row against a committed PS2 to PS6 row at the same Ω, Ω_F and order), F (the norm).
+- **Tests** (`tests/test_w5_fo_transformed.py`): T_K's gradient against central differences of `tensor_at` (all four kinds, to 10⁻⁸); T_K harmonic, symmetric and traceless (`odd_states.tensor_checks`, SymPy, exact); the contractions' three sums and the combination against basis fields formed from the definition with finite differences (no frame, no derivative formula), and the source sum against `ps_sources.project`; the assembly's identity with exact basis values on a small stand-in pencil (a factor 3 in s_g, ³Pᵒ's, is caught); u = 0 gives the plain sum; check E's lookup; slow: a tiny row (Ω 2, Ω_F 1, order 3) with checks A, B, C, check D's s_g and the norm, and its plain row equal to PS3's own `fo_row` at the same sizes.
+- Two test limits were first set wrong by me and changed before the commit (90f).
+
+### 90d. Four scratch trials (`fo_trials/`, files as produced; estimates, not rows of any rule)
+
+`fo_transformed_qd_p.py trial`, each in a process of its own, one thread, on this runner (Intel Xeon Platinum 8573C), beside the fast set's three parts and each other (five or six processes on four cores), so the times are rough. All four ran on the working copy before the tool's commit (df8dc16, 22:53:47 UTC). The first three ran before I added a guard against dividing by zero in check C's ratio when s_g is zero, which changes nothing here; the fourth started 18 s before the commit, with the committed code. Rows in α⁷m, as the label states ((1/(3π)) T, counted twice in S_spin).
+
+| (Ω, Ω_F, order) | N, N_f | transformed row | plain row | check C | check D: s_g; T | norm − 1 | check E | seconds: state, matrices, quadrature |
+|---|---|---|---|---|---|---|---|---|
+| (3, 2, 4) | 40, 60 | −0.000 477 496 295 | −0.000 372 276 069 | 2.4 × 10⁻³ | 1.4 × 10⁻³; 1.2 × 10⁻² | −1.1 × 10⁻⁴ | no committed row | 1, 23, 28 |
+| (3, 2, 6) | 40, 60 | −0.000 477 520 778 | −0.000 372 281 764 | 7.0 × 10⁻⁶ | 6.1 × 10⁻⁵; 7.3 × 10⁻⁴ | −2.2 × 10⁻⁶ | no committed row | 2, 29, 128 |
+| (6, 2, 8) | 168, 60 | −0.000 476 957 392 | −0.000 372 092 282 | 2.2 × 10⁻⁷ | 6.1 × 10⁻⁷; 1.1 × 10⁻⁵ | −9.2 × 10⁻⁹ | +3.8 × 10⁻¹⁹ against PS2's (6, 2, 8) | 10, 29, 286 |
+| (8, 3, 8) | 330, 120 | −0.000 484 859 740 | −0.000 395 074 646 | 4.1 × 10⁻⁷ | 1.2 × 10⁻⁶; 3.8 × 10⁻⁵ | −9.2 × 10⁻⁹ | −8.1 × 10⁻¹⁹ against PS2's (8, 3, 8) | 30, 27, 346 |
+
+- In every trial: check A ≤ 5.8 × 10⁻¹⁶ (X) and ≤ 1.1 × 10⁻¹⁶ (u_D); check B ≤ 1.4 × 10⁻¹⁴ against source vectors of size 11 to 69; the noise term (the row from the perturbed vector minus the row) ≤ 1.0 × 10⁻¹⁵.
+- Check E is relative 1.0 × 10⁻¹⁵ and 2.1 × 10⁻¹⁵ of the committed rows (PS2's `ps2_O6_D4_F2_n8.json` and `ps2_O8_D6_F3_n8.json`).
+- The transformed row at (3, 2) changes by 2.4 × 10⁻⁸ from order 4 to 6; from state Ω 3 to 6 at Ω_F = 2 it changes by 5.6 × 10⁻⁷.
+
+### 90e. What this shows (readings, not results)
+
+- **The tool works as PQ1's did.** Checks A and B hold to rounding in every trial. Checks C and D fall with the quadrature order as PQ1's trials did ((3, 4): C 6.5 × 10⁻⁴, D 1.9 × 10⁻³ and 1.6 × 10⁻²; (5, 6): C 7.7 × 10⁻⁶, D 7.4 × 10⁻⁵ and 2.0 × 10⁻³). At order 8 they are far inside PQ1's limits (C ≤ 10⁻³; D ≤ 10⁻⁴ for s_g and 10⁻³ for transformed = plain).
+- **Check E holds, so the normalization is PS3's:** the plain rows equal PS2's committed ³Fᵒ rows to about 10⁻¹⁵ relative.
+- **The transformed rows lie well below the plain rows**: by 28 % at Ω_F = 2 and 23 % at Ω_F = 3.
+  - From Ω_F 2 to 3 (the state also from Ω 6 to 8), the transformed row moves by −7.9 × 10⁻⁶, the plain row by −2.30 × 10⁻⁵. So the step is about a third of the plain one; PQ1's ³Pᵒ steps were 0.56 and 0.40 of the plain ones. The transformed rows are not converged at these small Ω_F. How fast they converge is not known until a rule forms rows at larger Ω_F, pushed before them.
+  - Both trial rows (−0.000 476 96 and −0.000 484 86) lie below PS6's plain Ω_F = 11 row, the row in use (−0.000 456 969, u 5.20 × 10⁻⁵), and inside its u. The plain basis sum is an upper bound on the exact sum (up to the state's error), so the exact row lies below PS6's row.
+  - PS3's to PS6's plain steps (state Ω = 10) shrink slowly, with ratios rising from 0.77 to 0.85: a power-law tail, which set PS6's u. A geometric tail from the last step alone would end at −0.000 475 5; the Ω_F = 3 trial row is already below that, so the tail is longer than geometric, as PS6's u assumed.
+- Arithmetic only, applied by no rule: each 10⁻⁵ by which this row moves moves S_spin(2³P) and the 2³P total by 2 × 10⁻⁵ α⁷m (counted twice), about 0.003 kHz. It cannot matter for the anomaly (0.477 MHz).
+
+### 90f. Mistakes and corrections in run 81
+
+- **Two test limits were set too tight, before I had measured the rounding.** Both were changed before the tool's commit; no number of the tool changed.
+  - The assembly test first asked check D's s_g to agree with (H − E S) y to 10⁻¹⁵. The tool forms H y − E (S y), the test (H − E S) y; they differ by 3.7 × 10⁻¹⁵. Now 10⁻¹³.
+  - On the real Ω_F = 1 matrices, the same test gave transformed = plain only to 4.5 × 10⁻¹⁰: float rounding of s_g, amplified by the matrices' condition number (the same kind of rounding floor that blocked PT's check D on the larger basis, runs 70 to 76). The algebra is now tested on a small well-conditioned stand-in pencil, to 10⁻¹². That also made the test fast: the real matrices take about 25 s to build even at Ω_F = 1. The slow test still uses the real matrices.
+  - The slow test first bounded check D's transformed = plain by 5 × 10⁻² at quadrature order 3. It measured 0.14 there; at order 4 it was 1.2 × 10⁻², at order 6 7.3 × 10⁻⁴. Order 3 is too crude for that number, so the slow test no longer bounds it; it still bounds check D's s_g (1.1 × 10⁻² measured; a wrong factor gives more than 1) and check C (4.1 × 10⁻³).
+- None else found.
+
+### 90g. Status of the claims
+
+New claim P-297 (the tool, its tests and its four scratch trials), at `derived`. Nothing in use changes: P-296 (S20) stands, and the ³Fᵒ (Q_D) row in use is still PS6's (P-281, in use since S17, P-282). Not checked by W5c or an expert.
+
+### 90h. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **For the owner (72h item 2):** how S_HR's u is set; unchanged.
+3. **Without those:**
+   - **A rule for the ³Fᵒ (Q_D) row by this tool, pushed before its rows.** For example (the next run decides): the state at Ω = 10, as PS3 to PS6 kept it, and Ω_F rising, such as 4, 5, 6 at order 8, each of which has a committed plain row of PS3 for check E; the value at the largest Ω_F; PT1's u (twice the last step, the geometric tail, and the power tail when the steps keep their sign); a quadrature term from a pair with committed plain rows at orders 8 and 10 (PS2's (6, 2, 8) and (6, 2, 10), or PS3's (10, 6, 8) and (10, 6, 10)); PQ1's checks, with check D's factor 1; a use clause; a forecast.
+   - **Time first.** From (6, 2, 8) to (8, 3, 8) the quadrature grew only 21 % while N and N_f doubled, so at these sizes most of the cost per point does not grow with the bases. PS3's matrices took 25, 49, 113 and 440 s at Ω_F = 4, 5, 6 and 8 (solves 1 to 65 s). A row at (10, 6, 8) probably takes 10 to 20 minutes; (10, 8, 8) may come near the 30-minute limit. Time one row of the rule's largest size first, or choose sizes that fit.
+   - The trials' step from Ω_F 2 to 3 is −7.9 × 10⁻⁶, a third of the plain step: the rule needs rows at several Ω_F, and the convergence they show will set its u.
+   - As before: the ³Dᵒ row at Ω_D = 13, or the ¹Dᵒ row, each in a run of its own; the ³Fᵒ plain row at Ω_F = 12 and double-double rows for a fourth 2³S step (both `needs-spark`).
+   - All small against the anomaly: S_spin(2³P)'s whole u is 2.56 × 10⁻⁴ α⁷m, about 0.035 kHz.
+4. **Tests, small:** other test files may load a module that sets a global precision only on import, inside a helper (90b). Alphabetical order, as CI uses, hides it. A check: run each W5 test file after the later ones in one process.
