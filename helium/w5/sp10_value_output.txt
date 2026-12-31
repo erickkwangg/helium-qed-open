@@ -1,0 +1,28 @@
+W5: S_HR of 2^3P by rule SP10 (helium/w5/sp10_shr_p_omega14.py): SP8's long-double row at Omega = 14, a third basis step; estimates; no printed number here
+
+forms: Omega = 14 (this rule), Omega = 12 (SP8's row), change
+  both           190.798442411825  190.798485134009  -4.272e-05
+  ket            190.798779767384  190.798856197888  -7.643e-05
+  bra            190.799217018377  190.799435372999  -2.184e-04
+  Q_only         190.804874583612  190.805916401450  -1.042e-03
+  S_HR_weak      190.797996166021  190.797938995347  +5.717e-05
+  S_HR_pwave     190.797990225589  190.797924428537  +6.580e-05
+  S_HR_SP1_form  190.804874731119  190.805918646793  -1.044e-03
+  S_HR_plain     183.924211768217  182.603562654654  +1.321e+00
+
+checks of the row: norm - 1 -9.2e-09, C3 9.6e-06, C4 +5.0e-08 +5.2e-09 +7.0e-09
+noise changes (both, at 1e-16, the factor in long double): [+1.26e-01, +5.79e-02, +8.83e-02]; parts [1792, 1676, 1512, 1421, 1395, 1164] s; second pass 813 s
+second pass, a_j = x^T S c_j / s: Af -6.8e-19, Bf +8.0e-18, b -1.6e-19, bp +4.3e-18, b - g_y -1.1e+01, bp - kappa g_y -8.9e+01
+
+check 3: second pass minus row, both smooth: +0.00e+00 relative (at most 1e-12)
+check 3: second pass minus row, <H_R>: +0.00e+00 relative (at most 1e-12)
+check 3: second pass minus row, <H_R'>: +0.00e+00 relative (at most 1e-12)
+check 3: E(14) - E(12) = -1.254e-12
+check 5: D2 in exact form -1.80e-16 of its scale (at most 1e-04); orthogonality term 2.92e-17 (at most 1e-06)
+recorded, not checks: D2 as trial_row forms it -1.88e+03 of its scale; largest |x^T S c_j / s| over trial_row's columns 8.91e+01
+check 7: D10 = +1.907e-05, D12 = s_12 - s_10 = -4.070e-05, D14 = s_14 - s_12 = -4.272e-05, r = |D14|/|D12| = 1.050
+
+checks: 1_parts pass, 2_norm pass, 3_second_pass_and_energy pass, 4_c3_c4 pass, 5_d2_exact_ortho pass, 7_steps_fall FAIL, 8_sq1 pass, 9_earlier_rules pass, 6_noise_asymmetry pass
+rounding: bare model 1.257e-01 x rho 1.149e-18 / (sqrt 2 x 1e-16) = 1.021e-03 against |D14| / 2 = 2.136e-05: reading 'rounding-limited'
+
+S_HR(2^3P): no value (a check failed; rule SP10 gives no value and is not changed)
