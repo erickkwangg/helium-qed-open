@@ -7350,3 +7350,101 @@ Tests: `tests/test_w5_pq1.py`, 11 tests (10 fast, about 8 s; one slow, about 30 
    - **Rule S20:** rule S19 re-applied for 2³P with PQ1's ³Pᵒ (Q_D) row in S_spin in place of PS2's, still counted twice, everything else S19's. It is pushed before its values and reports RA. Then the per-term table is switched to it, and PQ1's row is first compared with Table 3 there. It is small, and its effect is known as arithmetic (88d).
    - Then the ³Fᵒ (Q_D) row, the largest u part left, with T3(u_D). That needs Laplacian and gradient contractions for the rank-3 ³Fᵒ basis (W3's odd_states '111', '112'), which PT1's code does not have.
    - As before: the ³Dᵒ row at Ω_D = 13, or the ¹Dᵒ row, each in a run of its own. Also the ³Fᵒ row at Ω_F = 12 and double-double rows for a fourth 2³S step (both `needs-spark`).
+
+## 89. Run 80 (2026-12-31, GitHub Actions run 53047120213; Claude Opus 5.5, max effort)
+
+### 89a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 669abcf | Rule S20 (`s20_spin_pq1.py`): rule S19 re-applied for 2³P with PQ1's ³Pᵒ (Q_D) row in place of PS2's in S_spin, still counted twice; RA reported, deciding nothing; everything else S19's; eight guards; pushed at 22:21:41 UTC, before any value of S20. Before the push only its dry run ran (a made-up PQ1 row; it writes nothing), and a one-line script checked guard (1) on PQ1's committed file |
+| 2bf9328 | S20 applied once: `s20_values.json` and `s20_values_output.txt`, committed as produced: **all 25 guards pass** |
+| 4fbbafc | `table_w5.py`: 2³P's E_SE and total from S20, its ³Pᵒ (Q_D) row from PQ1 (S19's and PS2's on record); `tests/test_w5_table.py`, 103 tests (was 92) |
+| b44b639 | `tests/test_w5_s20.py`, 18 tests (17 fast, one slow), written after S20's push |
+| (next) | This record, claim P-296, the task entry, the journal entry; one line of `table_w5.py`'s docstring corrected (89d) |
+
+Estimates. E₂ was not touched; the owner's decision (21g) is still pending.
+
+**Why this step.** 88h items 1 and 2 wait for the owner. Item 3's first entry was rule S20, a small rule that does not wait for the owner. PQ1's use clause allows a later rule, pushed before its values, to put PQ1's row in place of PS2's in S_spin(2³P), still counted twice, whatever RA reads; the rule must report RA.
+
+Not blind. Known before S20 was written: PQ1's and PS2's rows, values and u, PQ1's RA, S19's values, and 88d's arithmetic of S20's effect. So S20's values were known in advance as arithmetic on committed numbers. S20's docstring says so; it was pushed before the values. Not looked at in this run before the table printed it: the printed ³Pᵒ (Q_D) row of Table 3, and every earlier comparison of PS2's row with it. So the table's verdict for PQ1's row was not worked out by hand first. Earlier runs had seen the printed row (run 6, `compare_ps2.py`).
+
+### 89b. Rule S20 (docstring of `s20_spin_pq1.py`, pushed in 669abcf)
+
+- **What changes:** for 2³P only, one of S_spin's seven parts, value and u, still counted twice. ³Pᵒ (Q_D): PQ1's −0.002 424 650 901, u 6.09 × 10⁻⁶, in place of PS2's −0.002 397 970 948, u 3.74 × 10⁻⁵ (the row rules S6 to S19 used).
+  - No condition on u and no widening: PQ1's clause sets none, and S20 adds none.
+  - RA is reported: read from PQ1's file and formed again from the stored numbers. It decides nothing.
+- **Kept from S19:** the other six parts (PT10's ³Pᵒ (Q_B) and ¹Pᵒ (Q_C), PS7's ³Dᵒ, PS1's ¹Dᵒ, PS2's ³Dᵒ (Q_D), PS6's ³Fᵒ), u added linearly, SP7's S_HR and QP2's Q₅₇. S5 to S7's code is imported unchanged. 2³S and He⁺ are not touched.
+- **Guards** (any failure: no value; a failure of guard (1) stops before any evaluation):
+  - (1) PQ1's file: rule PQ1, row ³Pᵒ (Q_D), exactly its nine checks, all passing; value and u finite, u > 0, equal to its candidate value and u; its record of PS2's row is PS2's stored row, exactly; its RA is formed and equals RA formed again from those numbers. This tests that the file is what PQ1 wrote. It sets no condition on what RA reads.
+  - (2) S5 to S19 passed their guards; QP2 is S19's Q₅₇; PT1, PS7 and PT10 pass S11's, S18's and S19's guards (1), and PT10's rows are its stored ones; S19's S_HR is SP7's, not widened; PS2 passes S6's checks.
+  - (3) S11's functions with S15's to S18's `replace_row` and S19's `replace_rows` give S19's stored parts and S_spin exactly. Exactly one part is "3Po (Q_D)", PS2's with factor 2. S20's parts differ from S19's only there.
+  - (4) to (8), as S19's: S19's 2³P values are reproduced to 10⁻¹²; only S_spin changes; S_spin enters E_SE and the total with coefficient exactly 1 (SymPy); E_VP, E_rad2 and E_rad3 come out exactly S19's; h₂ enters only E_SE; the joint u is not above the sum of the four.
+- **Use:** S20's E_SE and total of 2³P replace S19's; E_VP stays S14's. The table lists PQ1's row in place of PS2's and compares it, as PS2's, with the printed value.
+
+### 89c. The result (`s20_values_output.txt`; estimates, units α⁷m)
+
+- **All 25 guards pass.** S19 had 23: S20's guard (1) has four parts (S19's had three), and guard (2) has one more (PT10's file passes S19's guard (1)).
+- S_spin(2³P) = −0.080 070 763, u 2.56 × 10⁻⁴ (S19: −0.080 017 403, u 3.18 × 10⁻⁴). The change, −5.34 × 10⁻⁵, is 2 × (PQ1 − PS2). Its u falls by 6.26 × 10⁻⁵.
+- **RA (reported): consistent**, as PQ1 stored it: PQ1 − PS2 = −2.67 × 10⁻⁵ against u(PQ1) + u(PS2) = 4.35 × 10⁻⁵; u(PQ1) < u(PS2).
+- E_SE = −359.259 793 + B h₂, u 0.938 × 10⁻³ (S19: −359.259 739, u 1.00 × 10⁻³).
+- **The 2³P total = −462.527 010 + B h₂, joint u 0.931 × 10⁻³** (S19: −462.526 956, u 0.993 × 10⁻³). In kHz it moves by −0.0073, and its u falls from 0.135 to 0.127.
+- E_VP, E_rad2, E_rad3, B, 2³S and He⁺ are unchanged.
+- The largest parts of the 2³P total's u: E4 3.02 × 10⁻⁴, S_spin 2.56 × 10⁻⁴, Q₅₇ 2.22 × 10⁻⁴, S_HR 9.0 × 10⁻⁵, Q₂₈ 2.5 × 10⁻⁵. S_spin is no longer the largest.
+- Every number is the one S20's docstring stated in advance from committed numbers (for the joint u it said "about 0.930 × 10⁻³"; the value is 0.9307 × 10⁻³).
+
+### 89d. The table (`table_w5_output.txt`)
+
+- 2³P's E_SE and total are S20's, still pending until h₂ is set; S19's stay on record (`replaced_by_S20`).
+- Section 2: 2³P's ³Pᵒ (Q_D) row is PQ1's, first compared with PYP21 (arXiv:2103.01037v2) Table 3 here. Against the printed −0.002429 (u(ref) half a unit of its last digit, 5 × 10⁻⁷): d = +4.35 × 10⁻⁶, U = 6.59 × 10⁻⁶, **0.66 U: agree**. PS2's row, on record: d = +3.10 × 10⁻⁵, U = 3.79 × 10⁻⁵, 0.82 U: agree. No M3 comparison, as for every Q_D row.
+- Counts unchanged: 12 agree, 2 in between, 9 more than 3U apart (unconfirmed), 4 pending.
+- Once h₂ is set, the 2³P total is compared with U ≈ 2.93 × 10⁻³ (S19: 2.99 × 10⁻³).
+- New table guards (eight): S20's guards pass; S20 replaces S19's stored values and keeps E_VP; it left 2³S unchanged; it changes only 2³P's E_SE and total; PQ1's nine checks pass and it has a value; the row the table lists is the one S20 used; S20's other six spin parts are S19's; only that second-order row changes. All 92 of the table's guards pass.
+- Text that was no longer true, changed: the table's docstring and output said 2³P's E_SE and total "are" S19's, and PS2's ³Pᵒ (Q_D) row was listed as current; they now say "were", with the rules that used them. One docstring line still said PT10's rows are "the rows rule S19 uses"; S20 uses them too. I corrected it after the table commit, in the record commit (lines rewrapped; the table's outputs do not change).
+- Seven earlier table tests checked that PS2's ³Pᵒ (Q_D) row or S19's values were the current ones. That was true until this run. Each now checks that the current ³Pᵒ (Q_D) row is PQ1's, or reads S19's values from the record (`replaced_by_S20`), with a pointer to the new tests.
+
+### 89e. What this shows (readings, not results)
+
+- **PQ1's row agrees with the printed value, and sits closer to it than PS2's did.** d fell 7.1-fold (3.10 → 0.43 × 10⁻⁵) while U fell 5.8-fold. Ours/printed = 0.998 2 (PS2's: 0.987 2).
+  - Run 6 (15e) used the Q_D rows to test the 2³P normalization: they share it, and the paper does not halve the Q_D rows of 2³S. This row now makes that test with a U 5.8 times smaller, and it still agrees with the printed value itself, not twice it. So M3's reading stands: the Q_B and Q_C rows of Table 3 are printed at half their labelled sums, the Q_D rows at their labelled sums.
+- **The 2³P total's u falls by 6.3 %, S_spin's by 20 %.** E4 (3.02 × 10⁻⁴) is now the largest part of the 2³P total's u, S_spin (2.56 × 10⁻⁴) second. S_spin's own u, part by part:
+  - the ³Fᵒ (Q_D) row 1.04 × 10⁻⁴ (twice PS6's 5.20 × 10⁻⁵), now 41 % of it;
+  - PT10's ³Pᵒ (Q_B) 6.3 × 10⁻⁵;
+  - PS7's ³Dᵒ (Q_B) 5.7 × 10⁻⁵;
+  - PS1's ¹Dᵒ (Q_C) 1.4 × 10⁻⁵;
+  - PQ1's ³Pᵒ (Q_D) 1.2 × 10⁻⁵ (twice 6.09 × 10⁻⁶);
+  - PS2's ³Dᵒ (Q_D) 5.0 × 10⁻⁶ (twice 2.5 × 10⁻⁶); PT10's ¹Pᵒ (Q_C) 3.3 × 10⁻⁷.
+- It cannot matter for the anomaly (0.477 MHz): the change is −0.0073 kHz.
+
+### 89f. The ³Fᵒ (Q_D) row by the transformed sum: what the code has, read before any rule (no number computed)
+
+88h names this row as the next one. What the committed files show:
+- PS3 to PS6 form it as a plain sum (`ps3_fo_rows_p.py`, `ps_sources.f_basis`): the ³Fᵒ basis is W3's `odd_states` kinds '111' and '112', B = T_X φ − SIGN[X] T_X̄ φ̃, with T_X the symmetric traceless part of r₁r₁r₁ or r₁r₁r₂ (27 components). Each T_X is harmonic in each electron's coordinates (checked in SymPy by `odd_states.tensor_checks`). The exact matrices come from `singlet_odd.build_components_sigma(f_basis, −1)`; T_3Fo = sᵀ(E S − H)⁻¹s / (3 s_ref), entering twice.
+- PS6's one row at Ω_F = 11 (N_f = 2,184) took 1,489 s on one thread: matrices 1,056 s, solve 271 s, quadrature 117 s.
+- PT1's transformed sum needs, for each basis function, sums of its values, of (H − E) on it (the Laplacian route) and of its gradient (the kinetic route) against u and ∇u. PT1's `contractions` has these only for vector functions B = r₁P + σ r₂Q (³Pᵒ, ¹Pᵒ).
+- For ³Fᵒ the same sums need T_X and ∇T_X at the points. Since T_X is harmonic, ∇²(T_X φ) = T_X ∇²φ + 2 ∇T_X · ∇φ, so no second derivative of T_X is needed. The primitives' fields (`second_order._primitive_derivs`: φ, ∇₁φ, ∇₂φ, ∇₁²φ, ∇₂²φ) are already there.
+- `qd_u_fields.parts_with_gradient` already returns T3(u_D) and its gradient, of shape (n, 3, 3, 3, 6).
+- So a tool for this row needs new code: the 27 components of T_X and their gradients at the points; contractions over 27 components in place of 3; and the normalization for ³Fᵒ, derived like PQ1's (20/27, 20/9) and tested by a check E against PS6's committed rows (PS3 to PS6 kept the state at Ω = 10).
+- Its own checks would be PT1's: B (the source vector against `ps_sources.project`), C (the two routes), D (u = Σ y_m B_m against the exact matrices), E, F.
+- These are readings of committed code, not measurements.
+
+### 89g. Mistakes and corrections in run 80
+
+- The one docstring line above (89d). Caught by reading the table's text after the table commit; no number or test changed.
+
+### 89h. Status of the claims
+
+New claim P-296 (rule S20 and the table switched to it), at `derived`. P-293 (S19) stands as the record of S19; its values are now on record, no longer in use. P-295's row (PQ1) is now in use; PS2's ³Pᵒ (Q_D) row (P-191) is on record. Not checked by W5c or an expert.
+
+Tests:
+- `tests/test_w5_s20.py`, 18 tests (17 fast, about 6 s; one slow, about 4 s), all passing: S20 rerun reproduces both committed files; the dry run writes nothing; S_spin redone by hand from the committed rows, with RA formed again; E_SE and the total move by S_spin's change only; `replace_row` touches the ³Pᵒ (Q_D) part only, not the ³Pᵒ (Q_B) part; RA at its edge; ten ways guard (1) fails, each a clean stop with nothing written; guard (3) on S19's tampered parts (slow); the committed output.
+- `tests/test_w5_table.py`, 103 tests (was 92), all passing; 11 are new: S20's rows, PQ1's row (with section 2's rule by hand), five ways S20's table guards stop the table, four ways PQ1's do.
+
+### 89i. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **For the owner (72h item 2):** how S_HR's u is set; unchanged.
+3. **Without those:**
+   - **The ³Fᵒ (Q_D) row by PT1's transformed sum with T3(u_D)** (1.04 × 10⁻⁴ counted twice, 41 % of S_spin(2³P)'s u). First the tool of 89f: T_X and ∇T_X at the points, the 27-component contractions, and the normalization tested by check E against PS6's rows. Test the tool on a small basis with checks B to D before any rule. Then a rule, pushed before its rows, with a time trial first (PS6's Ω_F = 11 row took 25 minutes; transformed rows at smaller Ω_F may be enough, as PQ1's were). Probably two runs.
+   - As before: the ³Dᵒ row at Ω_D = 13, or the ¹Dᵒ row, each in a run of its own. Also the ³Fᵒ row at Ω_F = 12 and double-double rows for a fourth 2³S step (both `needs-spark`).
+   - All of these are small against the anomaly: S_spin(2³P)'s whole u is 2.56 × 10⁻⁴ α⁷m, about 0.035 kHz.

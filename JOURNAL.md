@@ -10553,3 +10553,38 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without those (NOTES 88h): rule S20, which puts PQ1's row into the 2³P spin sum and the per-term table, pushed before its values. Then the ³Fᵒ (Q_D) row by the same method, which needs more code.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-31 22:30 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 80)
+- Did:
+  - CI's last completed run on main was cancelled (at 780cf81), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Run 79's rule PQ1 gave a sharper value for one row of the 2³P spin sum (the ³Pᵒ (Q_D) row), but put it into no total.
+  - Rule S20 puts PQ1's row into the 2³P spin sum in place of PS2's plain sum, still counted twice. Everything else is as in run 77's rule S19. It was pushed at 22:21 UTC, before it ran.
+  - The per-term table now takes 2³P's self-energy and total from S20, and lists PQ1's row. The old values stay on record.
+  - I also read, without computing anything, what the next row (³Fᵒ (Q_D)) would need for the same faster method.
+- Found:
+  - **All 25 guards of S20 pass.** Every number is the one the rule stated in advance from committed numbers.
+  - The 2³P spin sum moves by −5.3 × 10⁻⁵ α⁷m. Its uncertainty falls by a fifth, from 3.18 to 2.56 × 10⁻⁴.
+  - **The 2³P total moves by −0.0073 kHz; its uncertainty falls from 0.135 to 0.127 kHz.** It cannot matter for the anomaly (477 kHz).
+  - The spin sum is no longer the largest part of that uncertainty; E4 is.
+  - **PQ1's row, first compared with the paper's Table 3: it agrees with the printed value** (0.66 U; PS2's row was at 0.82 U). It is 6 times sharper and sits closer to the printed number.
+  - So two earlier readings stand: our normalization of the 2³P rows matches the paper's, and Table 3 prints the Q_D rows at the sums their labels state.
+  - I did not look at the printed row before the table printed its verdict.
+  - The verdict counts do not change: 12 agree, 2 in between, 9 more than 3U apart (unconfirmed), 4 waiting for E₂.
+  - The ³Fᵒ (Q_D) row is now 41 % of the spin sum's uncertainty. The faster method for it needs new code for rank-3 basis functions, probably two runs.
+  - New claim P-296 (derived). Not blind: PQ1's and PS2's values were known. Not checked by the blind checker W5c or an expert.
+  - **Mistakes:** one line of the table script's description still said only S19 uses PT10's rows. I corrected it in the record commit. No number or test changed.
+  - **Tests:**
+    - The fast set ran in three parallel parts on the run's starting commit (d0ad983, 22:18 to 22:28 UTC, in a separate copy of the repository, beside the rule): 3,806 passed, 34 skipped, none failed.
+    - One existing code file was changed: the table script. Its test file now has 103 tests (was 92). Seven earlier tests now read PS2's row and S19's values from the records, as those are no longer the ones in use.
+    - New: the rule and `tests/test_w5_s20.py`, 18 tests (17 fast, about 6 s; one slow, about 4 s). Both test files pass in full on the final code.
+    - The tests that read the claims, the task list and the journal passed on the final text (`test_agent_tools.py`, `test_w2_gate_summary.py`, `test_w3c_el2p_value.py`, `test_n2_tn_assembly.py`, `test_w2_bethe_spark.py`).
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 79, $692.84. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 79: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Also for the owner, unchanged (NOTES 72h item 2): how S_HR's uncertainty is set.
+  - Without those (NOTES 89i): a tool for the ³Fᵒ (Q_D) row by the faster method, tested on a small basis before any rule; then a rule, pushed before its rows.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

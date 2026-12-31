@@ -61,11 +61,11 @@ What it reads (nothing is recomputed; every value was pushed by its own rule bef
   compared with Table 3 by this script (with twice the printed value too, M3, as PS1's row), and PS1's 3D^o row
   stays on record ("replaced_by_PS7"); from W5 run 77, 2^3P's 3P^o (Q_B) and 1P^o (Q_C) rows are rule PT10's
   (pt10_value.json, W5 run 76: PT1's transformed sum at (Omega, order) = (12, 10), check D's test vector PT9's Y1;
-  the rows rule S19 uses), first compared with Table 3 by this script (with twice the printed values too, M3, as
-  PT1's rows), and PT1's two rows stay on record ("replaced_by_PT10"); from W5 run 80, 2^3P's 3P^o (Q_D) row is
-  rule PQ1's (pq1_value.json, W5 run 79: PT1's transformed sum with stage D12's u = T1(u_D) at (Omega, order) =
-  (10, 8); the row rule S20 uses, counted twice), first compared with Table 3 by this script (against the printed
-  value, as PS2's row; no M3 comparison, as for every Q_D row), and PS2's 3P^o (Q_D) row stays on record
+  the rows rules S19 and S20 use), first compared with Table 3 by this script (with twice the printed values too,
+  M3, as PT1's rows), and PT1's two rows stay on record ("replaced_by_PT10"); from W5 run 80, 2^3P's 3P^o (Q_D)
+  row is rule PQ1's (pq1_value.json, W5 run 79: PT1's transformed sum with stage D12's u = T1(u_D) at (Omega,
+  order) = (10, 8); the row rule S20 uses, counted twice), first compared with Table 3 by this script (against the
+  printed value, as PS2's row; no M3 comparison, as for every Q_D row), and PS2's 3P^o (Q_D) row stays on record
   ("replaced_by_PQ1");
 - the printed values: PYP21 = arXiv:2103.01037v2, Tables 2, 3 and 5, from helium/targets/reference_values.yaml
   (task S3's transcription, checked blind by S4; claim T-002), with C0's reader, records named by `location`.
