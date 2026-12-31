@@ -9491,3 +9491,39 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without that decision, only optional sharpening is left (NOTES 58i): transformed sums for the remaining plain spin rows, and S_HR's noise term and order step on new rows. None changes a verdict unless a difference falls close to U. The owner may prefer to pause W5 until the decision.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-31 00:58 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 50)
+- Did:
+  - CI's last completed run on main succeeded (at b9d3284), so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Of the optional items run 49 left, I took one part of the second-order sum S_HR: its "order" uncertainty. S_HR is the largest part of both preregistered totals' uncertainty.
+  - Background: each S_HR value comes from a numerical integration at "order 8". Its u includes twice the change from order 8 to 10. While reading the committed rows to choose a step, I found that this change is the same at a small and a large basis: to 0.4 % for 2³P and 0.006 % for 2³S. It comes from integrals of the state alone, not from the basis sums. So it is a fixed integration error, which small, cheap rows at higher order can measure.
+  - I wrote rule SQ1: four new rows at orders 12 and 14 on small bases (5 to 9 minutes each), the value carried to order 14, and u from the measured steps. Its guards include: the earlier rules' stored numbers recomputed from their rows, the steps must fall, and the first step must agree between the bases. Pushed before the rows, then applied once.
+- Found:
+  - **All guards pass.** For 2³P the steps fall from 8.6 × 10⁻⁵ to 4.2 × 10⁻⁶ to 4.5 × 10⁻⁷; 2³S's are similar.
+  - **S_HR(2³P) = 190.798 615, u 2.7 × 10⁻⁴** (before: 190.798 525, u 4.4 × 10⁻⁴).
+  - **S_HR(2³S) = 203.051 206, u 3.3 × 10⁻⁴** (before: 203.051 123, u 4.9 × 10⁻⁴).
+  - The order part of u shrinks 100 to 180 times. Both new values lie inside the old u. What is left is mostly a model of rounding (the "noise term").
+  - **Not used yet.** No total or table uses SQ1. SQ1 fixed in advance that a later rule (S13) takes both values, here without widening their u. A reading:
+    - 2³P's total would move by +0.025 kHz, and its u fall from 0.30 to about 0.25 kHz;
+    - 2³S's total would move by +0.023 kHz, and its u fall from 0.15 to about 0.10 kHz.
+  - No verdict changes; the per-term table is unchanged.
+  - Noted for later: committed rows suggest the noise term is generous. At one 2³S row, two arithmetics differ by 2 × 10⁻⁷, while the model allows 0.24. A rule would need a measurement in a better arithmetic at the value's row.
+  - New claim P-264 (derived). Not blind: the earlier values and the first order steps were known; only the two later steps were new. Not checked by the blind checker W5c or an expert.
+  - **Mistakes:**
+    - Three slips in my draft of the rule, fixed before the push: a guard first read rounded numbers and failed its own dry run; one figure in the docstring was too low; the dry run's made-up steps were close to the expected ones.
+    - Two of the four row launches failed before Python started (their log folder was still being made). I relaunched them; each row was produced once.
+    - One wait passed the shell's time limit; it only read logs.
+  - **Tests:**
+    - The fast set, in two parallel parts on the run's starting commit (4d445c1, 00:32 to 00:47 UTC, in a separate copy of the repository): 2,862 passed, 34 skipped, none failed.
+    - Again on the run's final code (823bc34: the rule, its rows and value, the tests), in three parallel parts, 00:48 to 00:57 UTC, in a fresh copy: 2,871 passed, 34 skipped, none failed. The 9 extra are the new file's tests.
+    - The new file `tests/test_w5_sq1.py` in full: 9 passed (under 1 s).
+    - The tests that read the claims, the task list and the journal passed on the final text.
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 49, $460.53. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 49: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Without that decision: rule S13, which puts SQ1's two values into the totals and the table (NOTES 59i), a small step like run 49's. After it only optional sharpening is left (the noise terms, the remaining plain spin rows). The owner may prefer to pause W5 until the decision.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

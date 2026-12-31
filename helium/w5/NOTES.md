@@ -4267,3 +4267,108 @@ Tests:
 2. Optional, none of which changes a verdict unless a difference falls close to U:
    - the Q_D and D-family rows (S_spin's u 6.7 × 10⁻⁴, of which the Q_D rows are 4.3 × 10⁻⁴), by transformed sums; they need the D and F bases' Laplacians first (53g);
    - SP5's noise term (4.9 × 10⁻⁴ of the total's u) needs extended-precision sums (35b), and its order step (3.5 × 10⁻⁴) an order-12 row at Ω = 8. Each would be a new rule on new rows.
+
+## 59. Run 50 (2026-12-31, GitHub Actions run 52869452852; Claude Opus 5.5, max effort)
+
+### 59a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 2f00c4b | Rule SQ1 (`sq1_order.py`): the quadrature-order part of S_HR's u for 2³S and 2³P from the order steps of the same sums at a small basis; its four new rows fixed in its docstring; pushed before any of them |
+| f6c94bf | SQ1 applied once: the four rows (`sq1_rows/`), `sq1_value.json`, `sq1_value_output.txt`, committed as produced |
+| 823bc34 | `tests/test_w5_sq1.py` |
+| (next) | This record, claim P-264, the task entry, the journal entry |
+
+Estimates. Internal: SQ1 reads only our own committed rows and values; no printed value enters it. E₂ was not touched; the owner's decision (21g) is still pending.
+
+**Why this step.** 58i item 1 waits for the owner. Of item 2's options: SP5's noise term needs extended-precision sums (35b); its order step needs an order-12 row at Ω = 8 (58i; about 80 CPU-minutes in four parts), and a value at order 10 a row at (10, 10) too (about 140 more); the D-family and Q_D rows need new bases' Laplacians first (53g). While reading the committed rows to choose, I found that the order-8 → 10 step of both S_HR values is the same at a small and a large basis (59b). That makes the order part of u measurable at a small basis in minutes, for both states at once. It is the largest part of S_HR's u that needs no new method.
+
+Not blind: SP5's and SH2's values and u, both states' order steps 8 → 10 at both bases, the Ω = 2 steps from order 6, and the printed S_HR of both states were known before SQ1 was written. So SQ1's value was known except for the two later steps, and its u except for the order term. The rule fixes the arithmetic, the guards and the use rule before the new rows existed; its docstring says so.
+
+### 59b. What the committed rows showed (read before SQ1 was written)
+
+| State, form | Rows | Order step 8 → 10 | Its basis-sum part |
+|---|---|---|---|
+| 2³S, transformed sum | SH1, Ω = 6, double | +7.853 917 × 10⁻⁵ | smooth_PR +3.3 × 10⁻⁷ |
+| 2³S, transformed sum | SH2, Ω = 10, long double | +7.853 482 × 10⁻⁵ | smooth_PR +3.3 × 10⁻⁷ |
+| 2³P, "both" | run 47's order check, Ω = 2 | +8.566 517 × 10⁻⁵ | smooth +1.34 × 10⁻⁶ |
+| 2³P, "both" | SP4, Ω = 8 | +8.531 354 × 10⁻⁵ | smooth +1.17 × 10⁻⁶ |
+
+- All seven transformed forms of 2³P step by 8.51 × 10⁻⁵ to 8.60 × 10⁻⁵ at Ω = 8 (SP5's `steps`). The plain sums do not share the step: 2³P +9.5 × 10⁻⁶ at Ω = 2 and +7.6 × 10⁻⁵ at Ω = 8; 2³S +4.7 × 10⁻⁵ at Ω = 6 and +1.25 × 10⁻⁴ at Ω = 10.
+- The step sits in the explicit quadratures of the state alone, mainly the entries SH1 calls Q_fprime (−7.814 × 10⁻⁵ at both bases) and the trial calls qfp (−8.40 × 10⁻⁵).
+- At Ω = 2 the step from order 6 to 8 is +3.36 × 10⁻³, 39 times the next.
+- A reading, not a result: those quadratures depend only on the state, which converges fast with the basis, so their quadrature error is nearly the same at every basis. The basis sums' own order step is about 10⁻⁶ or less.
+
+### 59c. Rule SQ1 (docstring of `sq1_order.py`, pushed in 2f00c4b; applied once in f6c94bf)
+
+- **New rows**, fixed in the rule: 2³P's "both" form (`pfree_trial.py`, unchanged) at Ω = 2, orders 12 and 14; 2³S's transformed sum (`sh1_shr.py`, unchanged) at Ω = 6, orders 12 and 14; chunk 1500.
+- **Value:** S = s_v + D8 + d10 + d12, the value row of SP5 (Ω = 10) or SH2 (Ω = 12) carried to order 14. D8 is the order step 8 → 10 at the large basis (SP4's Ω = 8, SH2's Ω = 10); d8, d10, d12 are the steps 8 → 10 → 12 → 14 at the small basis.
+- **u:** the value rule's other u parts, unchanged, plus u_order = 2|d12| + 2|D8 − d8|(1 + |d10 + d12|/|d8|). That is twice the last order step, plus twice the measured change of the first step between the two bases, applied in proportion to the later steps.
+- **Guards** (all pass): (1) SP5's and SH2's checks pass, and their value, steps and u parts recomputed from their committed rows equal what they stored; (2) each new row is the row named and passes its own built-in checks; (3) the steps fall, |d12| < |d10| < |d8|; (4) |D8 − d8| ≤ 1 % of |d8|.
+- **Use rule** (for a later rule S13): SQ1's S_HR replaces the one in use if and only if its u is smaller, with u widened by the difference if the two differ by more than their u's added.
+
+### 59d. Rows and values (`sq1_value_output.txt`; estimates)
+
+- **New rows** (one process and one thread each, beside the fast set; all checks at rounding level):
+  - 2³P, Ω = 2 (N = 20): order 12 190.817 223 311 (316 s), order 14 190.817 223 756 (442 s); C3 ≤ 7.7 × 10⁻¹², C4 ≤ 4.2 × 10⁻¹², D2 1.7 × 10⁻¹¹ at scale 723, norm to 10⁻¹³.
+  - 2³S, Ω = 6 (N = 118): order 12 203.051 999 281 (389 s), order 14 203.051 999 712 (515 s); ⟨ψ|g⟩ ≤ 8 × 10⁻¹⁴, ⟨H_R′⟩ by two routes to 10⁻¹², norm to 4 × 10⁻¹⁵.
+- **Steps at the small basis:**
+  - 2³P: d8 +8.566 517 × 10⁻⁵, d10 +4.235 821 × 10⁻⁶, d12 +4.450 509 × 10⁻⁷ (each 20 and 9.5 times smaller);
+  - 2³S: d8 +7.853 917 × 10⁻⁵, d10 +4.054 493 × 10⁻⁶, d12 +4.305 480 × 10⁻⁷ (19 and 9.4 times smaller).
+- **Values:**
+
+| | SQ1 | u | Before | u |
+|---|---|---|---|---|
+| S_HR(2³P) | **190.798 614 871** | **2.72 × 10⁻⁴** | 190.798 524 876 (SP5) | 4.41 × 10⁻⁴ |
+| S_HR(2³S) | **203.051 205 918** | **3.32 × 10⁻⁴** | 203.051 122 898 (SH2) | 4.88 × 10⁻⁴ |
+
+- u parts: 2³P noise term 2.34 × 10⁻⁴, twice the Ω step 3.6 × 10⁻⁵, order term 1.6 × 10⁻⁶; 2³S noise term 1.90 × 10⁻⁴, twice the Ω step 1.41 × 10⁻⁴, order term 8.7 × 10⁻⁷, rounding 3 × 10⁻¹⁰.
+- The corrections are +9.00 × 10⁻⁵ (2³P) and +8.30 × 10⁻⁵ (2³S), inside the old order terms (1.71 × 10⁻⁴, 1.57 × 10⁻⁴).
+
+### 59e. What this shows (readings, not results)
+
+- The order part of u falls about 100-fold (2³P) and 180-fold (2³S). What is left of each u is the noise term and the Ω step.
+- The steps fall more slowly at higher order (39, 20, 9.5 times for 2³P), as a power law would, not a geometric series. Under a power law n^(−p) through the three steps (p about 12 to 13), the part beyond order 14 is about a fifth of d12, well inside 2|d12|. A judgment; the rule does not use it.
+- **The use rule's outcome for S13:** both u's are smaller, and the differences (9.0 × 10⁻⁵, 8.3 × 10⁻⁵) are far below the two u's added (7.1 × 10⁻⁴, 8.2 × 10⁻⁴), so S13 is to take SQ1's values without widening.
+- **A reading of S13's effect** (S_HR enters each total with derivative 2.0755, 58b): 2³P's total +1.87 × 10⁻⁴ α⁷m (+0.025 kHz), its u from 2.17 × 10⁻³ to about 1.82 × 10⁻³ (0.30 to 0.25 kHz); 2³S's total +1.72 × 10⁻⁴ α⁷m (+0.023 kHz), its u from 1.07 × 10⁻³ to about 7.5 × 10⁻⁴ (0.15 to 0.10 kHz). Once h₂ is set, the two totals would be compared with U of about 3.8 × 10⁻³ and 2.75 × 10⁻³ (now 4.17 × 10⁻³ and 3.07 × 10⁻³).
+- No verdict changes: no total or table uses SQ1 yet.
+
+### 59f. Limits
+
+- Only the first step was measured at two bases (it changes by 0.4 % for 2³P and 0.006 % for 2³S). The later steps are taken from the small basis; u_order's second term scales the measured change to them.
+- For 2³S the small-basis rows are SH1's double-precision code, and the value is SH2's long double. At Ω = 6, SH1's noise term is 3 × 10⁻⁸, so the arithmetic does not enter the steps at this level.
+- The quadrature also has a fixed outer radius (90 in `ea_prime.log_rule`), the same at every order, so no order step tests it; as for every earlier rule.
+- The noise term is still a model (35b). It is now the largest part of both u's.
+- SQ1 computes no new physics: it is the same sums at more quadrature points.
+
+### 59g. Mistakes and corrections in run 50
+
+None changed a value or reached a pushed output.
+- Guard (1) first read SP5's rows from their 12-decimal strings, so its recomputed Ω step missed SP5's stored one by 2.7 × 10⁻⁸ relative, and the dry run failed. SP5 reads the full-precision "both" value; SQ1 now does too, with a check that the string agrees. Fixed before the push.
+- My first draft of the docstring said the basis sums' share of the step is under 10⁻⁶; for 2³P it is 1.2 × 10⁻⁶ to 1.3 × 10⁻⁶. Corrected before the push.
+- The dry run's first made-up steps fell by a factor 40, close to what the committed rows suggested (54f's and 58g's slip). Changed to 10 before the push.
+- When I launched the four rows, the command that made the log folder ran in the background with the first row. Two of the launches failed at their log redirection before Python started. Nothing ran for them; I started them again about 15 s later. Each row was produced once.
+- One wait passed the shell's two-minute limit and moved to the background; it only read logs.
+
+### 59h. Status of the claims
+
+New claim P-264 (rule SQ1), at `derived`. Not checked by W5c or an expert. P-262 and P-188's S_HR values stand as written; SQ1 is a new rule beside them.
+
+Tests: `tests/test_w5_sq1.py`, 9 fast tests (under 1 s in total):
+- guard (1): SP5's and SH2's stored numbers recomputed from their committed rows;
+- the docstring's reading of the split: the step is nearly the same at both bases, and its basis-sum part is small;
+- the arithmetic on made-up numbers, by hand; guards (3) and (4) stop the rule; an input's failure is carried;
+- guard (2) on altered copies of committed rows (a wrong order, a failed check C4, a failed ⟨ψ|g⟩, a missing file);
+- nothing is written when the rows are missing, when one row fails a check, or in the dry run;
+- a rerun reproduces both committed files; both values and u redone from the row files without the rule's functions.
+
+By hand, not a test: a rerun under a second hash seed writes both files byte for byte the same.
+
+### 59i. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **Rule S13:** S12 (2³P) and S9 (2³S) re-applied with SQ1's S_HR under SQ1's use rule, and the per-term table switched to it, as S12 did for SP5. Small; it does not wait for the owner. The table's two S_HR rows would then show SQ1's values, compared there for the first time.
+3. Optional: the noise terms, now the largest part of each S_HR's u.
+   - A reading from committed rows: at 2³S's (10, 8) row, double (SH1) and long double (SH2) differ by 2.0 × 10⁻⁷ (4.4 × 10⁻⁷ with chunk 1000). SH1's noise term there is 0.24 (at 10⁻¹²) and SH2's is 2.6 × 10⁻⁸ (at 10⁻¹⁶). SP4's pass reproduced SP3's rows to 7.8 × 10⁻⁷ or better (P-262), against SP3's noise term of 2.2 × 10⁻⁴ at (10, 8). So the model may be generous.
+   - A rule would need a measurement at the value's row in a better arithmetic: long-double basis sums of the "both" form at (10, 8) for 2³P (new code; about 250 CPU-minutes, in parts over two runs), or better than long double at (12, 8) for 2³S.
+   - Also, as before, the D-family and Q_D rows (53g).
