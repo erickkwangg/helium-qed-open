@@ -1,0 +1,51 @@
+Rule PT4 (W5 run 69): the 3P^o (Q_B) and 1P^o (Q_C) spin rows of 2^3P by PT1's transformed sum at Omega = 12, quadrature order 10, in four parts (estimates)
+
+Production row (12, 10): N 910, merged from 4 parts of [1437, 1439, 1443, 1444] s (threads ['1', '1', '1', '1'], peak [1.97, 1.97, 1.97, 1.97] GB); merge 709 s (matrices 237 s), threads 2, peak 2.41 GB
+Checks:
+  (1) norm: pass (max |norm_ratio - 1| = 2.4e-11)
+  (2) check A: pass (max relative difference 2.3e-16)
+  (3) check B: pass (max relative difference 2.9e-15)
+  (4) check C: pass (max relative difference 0.0e+00 (order 8), 2.7e-06 (order 10))
+  (5) check D: FAIL (s_g 5.2e-08, transformed = plain 2.9e-03 (relative))
+  (6a) PT1's file: pass (rule PT1, its six checks pass, both rows have a value)
+  (6b) PT1's committed rows: pass (rows (8, 8) and (10, 8) are those of PT1's value file)
+  (6c) PT3's file and row: pass (rule PT3, its checks pass, its row (10, 10) and PT1's (10, 8) give the 3 rows its reading records)
+  (6d) settings and parts: pass (chunk 1500, noise 1e-13, check B True, N 910 (PT3's (10, 10): 572); 4 parts, threads ['1', '1', '1', '1'], 2840 chunks, 4259960 points; the row's record of the parts is theirs: [1437, 1439, 1443, 1444] s)
+  (6e) the plain sum continues: pass (3Po: D10_plain -3.553e-04, D12_plain -2.457e-04; 1Po: D10_plain -1.027e-04, D12_plain -7.183e-05)
+
+3Po, variant 'nuclear': rows (Omega, order) -> transformed | plain ((8,8), (10,8): PT1's; (10,10): PT3's; (12,10): this rule's)
+    (8,8): -0.015285382886 | -0.014140143465
+    (10,8): -0.015436702650 | -0.014495443058
+    (10,10): -0.015436703190 | -0.014495443020
+    (12,10): -0.015539258112 | -0.014741115531
+  D10 = -1.513e-04 (order 8), D12 = -1.026e-04 (order 10; plain -2.457e-04), rho = 0.678, power tail 5.62e-04 (p = 0.92); checks (7) pass, (8) pass
+  (PT1, through Omega = 6, 8, 10: rho = 0.614, power tail 6.71e-04 (p = 0.91); candidate -0.015436702650, u 6.72e-04)
+  candidate -0.015539258112, u 5.66e-04 (basis 5.62e-04, quadrature 1.08e-09, noise 3.49e-06, half_asymmetry 0.00e+00; 2|D12| 2.05e-04; quadrature: PT1's 8.89e-10, 2|q10| 1.08e-09)
+  information: PT2's (12,8) -0.015538915275 (noise 3.45e-06); V(12,10) - V(12,8) = -3.428e-07; q10 = -5.393e-10
+3Po, variant 'full': rows (Omega, order) -> transformed | plain ((8,8), (10,8): PT1's; (10,10): PT3's; (12,10): this rule's)
+    (8,8): -0.015896783965 | -0.014140143465
+    (10,8): -0.015961474493 | -0.014495443058
+    (10,10): -0.015961475295 | -0.014495443020
+    (12,10): -0.015992641179 | -0.014741115531
+  D10 = -6.469e-05 (order 8), D12 = -3.117e-05 (order 10; plain -2.457e-04), rho = 0.482, power tail 5.18e-05 (p = 2.58); checks (7) pass, (8) pass
+  (PT1, through Omega = 6, 8, 10: rho = 0.388, power tail 7.94e-05 (p = 2.67); candidate -0.015961474493, u 1.29e-04)
+  candidate -0.015992641179, u 6.29e-05 (basis 6.23e-05, quadrature 5.34e-09, noise 5.93e-07, half_asymmetry 0.00e+00; 2|D12| 6.23e-05; quadrature: PT1's 5.34e-09, 2|q10| 1.60e-09)
+  information: PT2's (12,8) -0.015992647575 (noise 5.60e-07); V(12,10) - V(12,8) = +6.396e-09; q10 = -8.022e-10
+  => 3Po: variant 'full', check (9) pass: no value; PT1's: -0.015961474493, u 1.29e-04
+
+1Po, variant 'nuclear': rows (Omega, order) -> transformed | plain ((8,8), (10,8): PT1's; (10,10): PT3's; (12,10): this rule's)
+    (8,8): -0.057030415376 | -0.056456779434
+    (10,8): -0.057030328319 | -0.056559453547
+    (10,10): -0.057030328435 | -0.056559453777
+    (12,10): -0.057030349120 | -0.056631282866
+  D10 = 8.706e-08 (order 8), D12 = -2.068e-08 (order 10; plain -7.183e-05), rho = 0.238, power tail none; checks (7) pass, (8) pass
+  (PT1, through Omega = 6, 8, 10: rho = 0.147, power tail 2.82e-08 (p = 6.31); candidate -0.057030328319, u 1.75e-07)
+  candidate -0.057030349120, u 3.32e-07 (basis 4.14e-08, quadrature 2.32e-10, noise 2.90e-07, half_asymmetry 0.00e+00; 2|D12| 4.14e-08; quadrature: PT1's 1.89e-10, 2|q10| 2.32e-10)
+  information: PT2's (12,8) -0.057030348942 (noise 2.88e-07); V(12,10) - V(12,8) = -1.783e-10; q10 = -1.161e-10
+  => 1Po: variant 'nuclear', check (9) pass: no value; PT1's: -0.057030328319, u 1.75e-07
+
+As information: check D (transformed = plain gap; s_g part) and check C, at (12,10), PT3's (10,10) and PT2's (12,8)
+    3Po: (12,10) 2.96e-04; 5.21e-08; C 2.65e-06 | (10,10) 5.02e-06; 1.43e-07; C 1.15e-06 | (12,8) 6.72e-04; 1.13e-05; C 2.13e-04 | ratios (12,10)/(12,8): 0.44; 0.00463
+    1Po: (12,10) 2.87e-03; 5.21e-08; C 2.65e-06 | (10,10) 5.01e-06; 1.43e-07; C 1.15e-06 | (12,8) 2.96e-03; 1.13e-05; C 2.13e-04 | ratios (12,10)/(12,8): 0.97; 0.00463
+
+Every number here is an estimate; no printed value is used or compared here.
