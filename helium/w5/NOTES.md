@@ -5095,3 +5095,77 @@ Tests: `tests/test_w5_sp10.py`, 44 tests, all fast (about 6 s):
 2. **SP10's row** (the next run, before anything else): `combine` and `checks` side by side (each repeats the Ω = 14 matrices, about 4.5 GB; perhaps 10 minutes), then `value`, each output committed as produced; then the record, a claim at `derived`, and SP10's reading.
 3. Then, by SP10's reading: if "rounding-limited", a regrouped row at Ω = 14 (SP9's design) under a rule pushed first; if a basis step, S15 by SP10's use rule. Then the outer radius, and W5c's independent S_HR.
 4. As before (65i items 3 and 4): the direct test of SQ1's correction at Ω = 12; measured rounding in place of modelled noise terms elsewhere (2³S's S_HR); S_spin's D-family and Q_D rows of 2³P (53g).
+
+## 67. Run 58 (2026-12-31, GitHub Actions run 52917458793; Claude Opus 5.5, max effort)
+
+### 67a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| c87ba10 | SP10's row (`sp10_rows/omega14_n8_chunk1500.json`, from the six parts committed in run 57) and its second pass (`sp10_rows/omega14_n8_chunk1500_checks.json`), committed as produced |
+| ff1fd06 | SP10 applied once: `sp10_value.json` and `sp10_value_output.txt`, committed as produced |
+| (next) | This record, claim P-271, the task entry, the journal entry |
+
+Estimates. Internal: SP10 reads only our own committed rows and files; no printed value enters it. E₂ was not touched; the owner's decision (21g) is still pending. No code or test file was changed in this run.
+
+**Why this step.** 66h item 1 waits for the owner. Item 2 is the rest of rule SP10: its six parts were committed in run 57, so this run formed the row, the second pass and the value, once each, with the rule's code as pushed (unchanged since 651a59d).
+
+Not blind: as 66a. Nothing at Ω = 14 beyond the six parts existed before this run.
+
+### 67b. How the steps ran
+
+- `combine` and `checks` side by side from 06:42 UTC, one thread each (`OMP_NUM_THREADS=1`), at 3b7d3bf, beside the fast set's two processes: `combine` 819 s (13:41 wall clock, peak 4.70 GB), the second pass 813 s (13:35, peak 4.66 GB). Then `value` at c87ba10, in seconds.
+- Hosts: the six parts ran on an AMD EPYC 7763 (their host records, 66c); the row and the second pass ran on an AMD EPYC 9V74 80-Core Processor (4 vCPUs: 2 cores with 2 threads each), with the same platform, numpy 2.5.5 and Python 3.12.16. The rule records only the parts' host. Check 3 compares the row with the second pass, both from this host.
+
+### 67c. The result (`sp10_value_output.txt`; estimates)
+
+- **The row** (14, 8, 1500), N = 1,360, E = −2.133 164 190 778 984 231 028, the probe's energy (E(14) − E(12) = −1.25 × 10⁻¹²). Norm − 1 = −9.2 × 10⁻⁹; C3 9.6 × 10⁻⁶ (Ω = 12: 6.6 × 10⁻⁶); C4 +5.0 × 10⁻⁸, +5.2 × 10⁻⁹, +7.0 × 10⁻⁹.
+- **Checks 1 to 6, 8 and 9 pass.** The second pass repeats the row's "both" smooth part, ⟨H_R⟩ and ⟨H_R′⟩ exactly; D2 in exact form is −1.8 × 10⁻¹⁶ of its scale; a_j is −6.8 × 10⁻¹⁹ (Af) and +8.0 × 10⁻¹⁸ (Bf), and the orthogonality term 2.9 × 10⁻¹⁷ (limit 10⁻⁶).
+- **Check 7 fails: the steps do not fall. So SP10 gives no value**, as fixed. SP7 stays in use (S14), and nothing changes in a total or the table.
+
+| | "both" value | Step |
+|---|---|---|
+| Ω = 8 (SP4's double row) | 190.798 506 768 | |
+| Ω = 10 (SP7's row) | 190.798 525 837 | D10 = +1.907 × 10⁻⁵ |
+| Ω = 12 (SP8's row) | 190.798 485 134 | D12 = −4.070 × 10⁻⁵ |
+| Ω = 14 (this row) | 190.798 442 412 | D14 = **−4.272 × 10⁻⁵** |
+
+  r = |D14|/|D12| = 1.050: the third step has the sign of the second and is 5 % larger.
+- **The noise model grew 5,070 times.** Three draws at 10⁻¹⁶, each factor in long double, give +0.126, +0.058 and +0.088 (Ω = 12: at most 2.48 × 10⁻⁵, itself 313 times Ω = 10's). Scaled to SP9's measured rounding (× 8.12 × 10⁻³), the rounding term is **1.02 × 10⁻³, 48 times |D14|/2** (2.14 × 10⁻⁵): **reading "rounding-limited"**. By the rule, this row cannot tell D14 from rounding, and the next step is to measure the rounding at Ω = 14 with a regrouped row.
+- **The forecast written into the rule was about 20 times too small** (66b): it expected the bare model at 5 to 8 × 10⁻³ and the rounding term at 4 to 6 × 10⁻⁵, from the growth of the two earlier steps.
+- The figures recorded but not checked grew as fast: D2 as `trial_row` forms it is −1.9 × 10³ of its scale (Ω = 12: −11.5), and the largest |a_j| over `trial_row`'s columns is 89 (Ω = 12: 1.2 × 10⁻⁷). In the second pass, with g_y exact, D2's column bp − κ g_y gives −89 too (b − g_y: −11).
+- **The other forms** (each at order 8, with no order correction of its own), at Ω = 14 and their change from Ω = 12: "ket" 190.798 780 (−7.6 × 10⁻⁵), "bra" 190.799 217 (−2.2 × 10⁻⁴), "Q only" 190.804 875 (−1.04 × 10⁻³), run 46's weak form 190.797 996 (+5.7 × 10⁻⁵), SP3's (p-wave) form 190.797 990 (+6.6 × 10⁻⁵), SP1's form 190.804 875 (−1.04 × 10⁻³), the plain sum 183.924 (+1.32).
+
+### 67d. What this shows (readings, not results)
+
+- **D14 looks like a basis step, but this row cannot show it.** If the row's rounding were as large as the scaled model (1.0 × 10⁻³), D14 would be a random number of about that size. It came out within 5 % of D12, with the same sign. At Ω = 12 the scaled model was 7 times the measured change (64c). So the scaled model probably overstates the rounding here too. Only a regrouped row can say by how much.
+- **Long-double sums end at Ω = 14.** The response of the value to a relative change of 10⁻¹⁶ in every component of Af and Bf grew 313 times and then 5,070 times per basis step. By the same model, a single rounding of each component to long double (at most 2⁻⁶⁴ = 5.4 × 10⁻²⁰ relative) is worth about 4 to 7 × 10⁻⁵ at Ω = 14, the size of D14. One more growth of 5,070 times would make it about 0.2 to 0.3 at Ω = 16. So a larger basis would need sums finer than long double (double-double: new code and slower; a DGX Spark task). Why the response grows this fast is not known. Near-linear dependence of the basis functions is one candidate; it was not tested.
+- **The forms draw together.** They are ways of writing the same sum, each with its own quadrature error. "Both" minus run 46's weak form is 6.95 × 10⁻⁴, 5.46 × 10⁻⁴ and 4.46 × 10⁻⁴ at Ω = 10, 12 and 14; minus SP3's form, 7.54, 5.61 and 4.52 × 10⁻⁴; and "ket" minus "bra" is −8.0, −5.8 and −4.4 × 10⁻⁴. Each gap shrinks by about a fifth per step, "both" moving down and the weak form and SP3's up; "both" made 43 % of the last closure. If that went on, the "both" form's remaining basis error would be of the order of 10⁻⁴, several times its last step.
+- **The table's row (8.6 U, "more than 3U apart (unconfirmed)").** With SQ1's correction, the Ω = 14 "both" value would be 190.798 532 406: 3.14 × 10⁻⁴ above the printed 190.798 218(3) (Ω = 12: 3.57 × 10⁻⁴; SP7: 3.98 × 10⁻⁴). Each step since Ω = 10 moved it about 4 × 10⁻⁵ towards the printed value. If D14 is a basis step, section 2's u from the two largest bases is 2|D14| = 8.5 × 10⁻⁵, plus 4.2 × 10⁻⁶ from SP10's other parts: about 3.4 U. With the scaled rounding term it would be 0.3 U. And with steps that do not fall, twice the last step is not a safe u either. So the 8.6 U rests on a u (SP7's, from one step) that the later steps do not support. The table stays as S14 set it: no rule has replaced SP7.
+- It cannot matter for the anomaly: about 0.1 kHz in the 2³P total.
+
+### 67e. Limits
+
+- The reading rests on SP10's scaled model, whose scale comes from one measurement one basis down (66e).
+- One row at Ω = 14, with one summation order: its rounding is modelled, not measured.
+- The parts and the row ran on different CPUs (67b); whether that changes the row was not tested. The rule's docstring says the long-double sums use no BLAS; the 512-bit solve is python-flint's.
+- SQ1's order correction is assumed at Ω = 14 (SQ2 supports it at Ω = 10 and 12). The quadrature's outer radius is still fixed and untested.
+
+### 67f. Mistakes and corrections in run 58
+
+None changed a value.
+- **Two forms' names swapped in my draft of this record.** I first called the row's `S_HR_weak` "SP3's weak form" and `S_HR_pwave` "the p-wave form"; `pfree_trial.py` names them run 46's weak form and SP3's form. Corrected in this section, the task entry and claim P-271 before their first commit.
+
+### 67g. Status of the claims
+
+New claim P-271 (rule SP10: no value; the third step D14 and the reading "rounding-limited"), at `derived`. Not checked by W5c or an expert. P-266 to P-270 stand; SP7's value is the one in use.
+
+Tests: no test file changed. `tests/test_w5_sp10.py`'s test of the committed value now runs (it skipped before): it forms the value again from the committed files and compares it with `sp10_value.json` and `sp10_value_output.txt`.
+
+### 67h. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **No rule S15.** SP10 gave no value, so SP7 stays in use and the table is unchanged.
+3. **By SP10's reading ("rounding-limited"):** a regrouped row at Ω = 14, SP9's design (chunk 1000 instead of 1500), under a rule pushed first. Cost: six parts of 20 to 30 minutes and 4.5 GB each, at most three at once, then `combine` (about 14 minutes) and the reading; about one and a half runs. SP9's lines one basis up would be |D14|/10 = 4.3 × 10⁻⁶ and |D14|/2 = 2.1 × 10⁻⁵.
+4. **For the owner (a judgment, not a rule):** long-double sums end at Ω = 14 (67d). Whatever the regrouped row shows, a u for S_HR(2³P) from basis steps alone will not be safe while the steps do not fall and the forms still differ by 4.5 × 10⁻⁴. The choices include: a u that covers the forms' gap or an extrapolation over Ω = 8 to 14 (section 2 allows "the spread between extrapolation methods"); finer arithmetic for Ω = 16 (DGX Spark); or W5c's independent S_HR first.
+5. As before (66h item 4): the direct test of SQ1's correction at Ω = 12; measured rounding in place of modelled noise terms elsewhere (2³S's S_HR); S_spin's D-family and Q_D rows of 2³P (53g).

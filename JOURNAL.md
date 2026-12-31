@@ -9784,3 +9784,38 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without that decision, first thing in the next run (NOTES 66h): SP10's `combine` and second pass side by side (about 10 minutes), then its value, each committed as produced, then the record.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-31 07:05 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 58)
+- Did:
+  - CI's last completed run on main was cancelled (at 11027b4), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Finished rule SP10, which run 57 wrote and pushed before producing its six parts: the second-order sum S_HR of 2³P at a larger basis (Ω = 14), for a third basis step.
+  - Background: this sum's basis steps did not get smaller (+1.9 × 10⁻⁵, then −4.1 × 10⁻⁵), and runs 55 and 56 showed that neither rounding nor the integration explains that. The per-term table calls our value and the paper's "more than 3U apart (unconfirmed)", 8.6 U, with an uncertainty u from one basis step.
+  - Combined the six parts into the row and ran the rule's second pass, side by side (14 minutes each), then the rule's value step. Each output was committed as produced; the rule's code is unchanged.
+- Found:
+  - **No value: the steps still do not get smaller.** The new step is −4.27 × 10⁻⁵, 5 % larger than the last one, with the same sign. Every other check passes.
+  - **The row also cannot tell that step from rounding**, by the reading fixed in the rule. The model of rounding grew 5,070 times from Ω = 12 to 14 (313 times the step before). Scaled to the rounding measured at Ω = 12, it allows 1.0 × 10⁻³, 48 times the rule's line. The rule's own forecast was 20 times smaller.
+  - Nothing changes in a value, total or table. Rule SP7's value (Ω = 10) stays in use.
+  - Readings, not results:
+    - The step is so close to the last one that the model probably overstates the rounding (at Ω = 12 it was 7 times the rounding measured there). A regrouped row would measure it.
+    - Long-double sums end here: by the same model, their last bit is already worth about the size of the step at Ω = 14. A larger basis would need finer arithmetic.
+    - The different ways of writing the same sum (the "forms") still differ by 4.5 × 10⁻⁴, and the gap shrinks by about a fifth per step. So our value's basis error may be of the order of 10⁻⁴.
+    - Against the paper: the Ω = 14 value would sit 3.1 × 10⁻⁴ above the printed value, about 3.4 U if the step is real and 0.3 U with the rounding allowance. Each step since Ω = 10 moved it towards the paper's value. So the table's 8.6 U rests on a u that the later steps do not support.
+    - It cannot matter for the anomaly: about 0.1 kHz in the 2³P total.
+  - New claim P-271 (derived). Not blind: the earlier rows and values and the paper's value were known; nothing at Ω = 14 beyond the parts was. Not checked by the blind checker W5c or an expert.
+  - The row and the second pass ran on a different CPU (AMD EPYC 9V74) from the parts (AMD EPYC 7763). The rule records only the parts' host; I wrote the rest in the notes.
+  - **Mistakes:** none changed a value. In my draft of the record I had swapped the names of two forms; I corrected that before the first commit.
+  - **Tests:**
+    - The fast set, in two parallel parts on the run's starting commit (3b7d3bf, 06:42 to 07:03 UTC, in a separate copy of the repository, beside the row and the second pass): 3,063 passed, 35 skipped, none failed.
+    - The rule's test file `tests/test_w5_sp10.py` in full, on the final code with the committed row and value: 44 passed (4 s). Its test of the committed value ran for the first time and passed.
+    - No code or test file changed; the run only added the rule's outputs and the record.
+    - The tests that read the claims, the task list and the journal passed on the final text: 30 passed (`test_agent_tools.py`, `test_w2_gate_summary.py`, `test_w3c_el2p_value.py`, `test_n2_tn_assembly.py`, `test_w2_bethe_spark.py`).
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 57, $528.44. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 57: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Also for the owner (NOTES 67h item 4): how S_HR(2³P)'s uncertainty should be set, now that the steps do not fall and long-double sums end at Ω = 14.
+  - Without those, by SP10's reading: a regrouped row at Ω = 14 under a rule pushed first (about one and a half runs).
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress
