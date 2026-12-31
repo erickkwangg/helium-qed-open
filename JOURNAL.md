@@ -10272,3 +10272,41 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without those (NOTES 80h): a rule whose check uses a test function at the rows' scale, with its scales recorded, tried first on the basis where the old check passed (Ω = 10), then on a new Ω = 12 row in parts. Or, as before, PS1's ³Dᵒ row on larger bases.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-31 18:46 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 72)
+- Did:
+  - CI's last completed run on main passed (at 651842b), so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Run 71 listed two next steps. The first was a fourth try at the self-check that blocks the ³Pᵒ row on the larger basis. It would need a measurement first, plus about 30 minutes of rows, so I took the second.
+  - The second step is the ³Dᵒ (Q_B) spin row of 2³P, the third-largest piece of the 2³P spin sum's uncertainty. Rule PS1 computed it in run 6 while growing two bases at once.
+  - Rule PS7 holds the state's basis fixed and grows only the ³Dᵒ basis (495 to 1,365 functions), as runs 64 to 66 did for the ³Fᵒ row.
+  - PS7 was pushed at 18:00 UTC, before any row, with its value, uncertainty, seven checks and a forecast fixed. Seven rows ran, four at a time, 6 to 33 minutes each.
+  - Each output was committed as produced.
+- Found:
+  - **Every check passed. ³Dᵒ (Q_B) = −0.001 059 056, u 5.7 × 10⁻⁵ α⁷m.** PS1's was −0.001 033 171, u 9.8 × 10⁻⁵. The uncertainty falls by 42 %.
+  - The smallest row equals PS1's committed row bit for bit, so the new code is PS1's.
+  - The state's basis and the integration grid barely matter here (7 × 10⁻⁸ and 9 × 10⁻¹¹). The ³Dᵒ basis was the limit.
+  - The steps shrink about as 1/Ω_D: −8.5, −6.9, −5.7, −4.8 × 10⁻⁶.
+  - A warning sign: the row's response to tiny rounding grew 36-fold on the largest basis. It is still tiny (0.04 %), but larger bases may reach double precision's limit, as the ³Pᵒ row did.
+  - Arithmetic only, applied by no rule: with this row, the 2³P spin sum's uncertainty would fall from 4.26 to 3.85 × 10⁻⁴, and its value would move by −0.0035 kHz. It cannot matter for the anomaly (0.477 MHz).
+  - PS7 changes no value, total or table yet. A later rule must switch the sum to this row.
+  - The forecast was right on every count except the time: the two largest rows took 23 and 33 minutes, not under 20.
+  - New claim P-288 (derived). Not blind: PS1's rows were known. Not checked by the blind checker W5c or an expert.
+  - **Mistakes** (none changed a value):
+    - The forecast's time was wrong. Most of each row builds the exact matrices, which I had not timed on this CPU.
+    - The rule's commit message counts 15 tests; the file has 16.
+    - The rows' commit message gives their peak memory as 3.7 GB; the recorded peak is 3.96 GB.
+    - The fast test set ran at the lowest priority beside the rows and was starved while they ran, so it took 50 minutes.
+  - **Tests:**
+    - The fast set, in two parallel halves on the run's starting commit (0d6bf0f, 17:55 to 18:45 UTC, in a separate copy of the repository, beside the rows): 3,679 passed, 34 skipped, none failed.
+    - No existing code or test file was changed. New: the rule and `tests/test_w5_ps7.py` (16 passed: 15 fast in about 1 s, one slow in about 15 s), in full on the committed rows and value. Before the push, 14 ran by pytest and the slow test's comparison ran as a script.
+    - The tests that read the claims, the task list and the journal passed on the final text (`test_agent_tools.py`, `test_w2_gate_summary.py`, `test_w3c_el2p_value.py`, `test_n2_tn_assembly.py`, `test_w2_bethe_spark.py`).
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 71, $641.47. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 71: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Also for the owner, unchanged (NOTES 72h item 2): how S_HR's uncertainty is set.
+  - Without those (NOTES 81h): rule S18, which puts PS7's row into the 2³P spin sum and the per-term table, pushed before its values. Then perhaps the ³Dᵒ row one basis further, or the ¹Dᵒ row the same way.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress
