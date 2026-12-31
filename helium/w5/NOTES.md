@@ -5472,7 +5472,7 @@ Tests (all fast):
 
 Estimates. Internal: SH5 and SH6 read only our own committed rows and files; no printed value enters them. E₂ was not touched; the owner's decision (21g) is still pending.
 
-**Why this step.** 70j items 1 and 2 wait for the owner. Item 3 is the one step that needs no decision: a third long-double basis step for S_HR(2³S) at Ω = 14, to see whether 2³S's steps fall (D10 = −7.57 × 10⁻⁵, D12 = −7.04 × 10⁻⁵ do not). SH4 had shown the rounding of SH2's Ω = 12 row to be about 10⁻⁹, so a long-double row one basis up looked safe; SH5 put a regrouped row beside it anyway, because for 2³P the rounding grew with the basis (SP9 to SP11).
+**Why this step.** 70j items 1 and 2 wait for the owner. Items 3 and 4 need no decision; item 3 fits one run (item 4 needs several): a third long-double basis step for S_HR(2³S) at Ω = 14, to see whether 2³S's steps fall (D10 = −7.57 × 10⁻⁵, D12 = −7.04 × 10⁻⁵ do not). SH4 had shown the rounding of SH2's Ω = 12 row to be about 10⁻⁹, so a long-double row one basis up looked safe; SH5 put a regrouped row beside it anyway, because for 2³P the rounding grew with the basis (SP9 to SP11).
 
 Not blind, and it cannot be: SH1's to SH4's and SQ1's rows and values, the printed S_HR of 2³S and the per-term table were known; SH6 also knew SH5's output. No row of S_HR(2³S) at Ω = 14 had been formed before SH5 was pushed, and none with compensated sums before SH6 was pushed.
 
