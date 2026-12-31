@@ -277,3 +277,62 @@ def test_committed_row_rebuilt_from_its_parts():
     for f in s6.FORMS:
         assert again["forms"][f] == row["forms"][f]
     assert again["noise_changes_both"] == row["noise_changes_both"]
+
+
+# ---------------------------------------------------------------------------------------------------- rule SP7
+SP7_ROW = s6.row_file(*s6.VALUE_ROW, d=s6.SP7_ROWS_DIR)
+HAVE_SP7 = SP7_ROW.exists() and s6.VALUE_FILES["SP7"][0].exists()
+
+
+def test_sp7_changes_only_the_noise_factor():
+    assert s6.NOISE_LD == {"SP6": False, "SP7": True}
+    assert s6.VALUE_FILES["SP6"] == (s6.VALUE_FILE, s6.OUTPUT_FILE) and s6.ROWS_DIRS["SP6"] == s6.ROWS_DIR
+    rng = np.random.default_rng(5)
+    r = rng.standard_normal(1000)
+    dbl = 1 + 1e-16 * r                                        # how SP6's factor was formed: rounded to double
+    assert set(np.round((dbl - 1) / 2.0**-53).astype(int)) <= {-2, -1, 0, 1, 2}
+    ld = 1 + LD(1e-16) * r.astype(LD)                          # SP7's (and SH2's) factor
+    assert float(np.max(np.abs((ld - 1) / LD(1e-16) - r.astype(LD)))) < 2e-3
+
+
+def _sp7_made_up(rows):
+    row = _made_up_row()
+    row["noise_ld"] = True
+    sp6_row = copy.deepcopy(row)
+    sp6_row.pop("noise_ld")
+    sp6_row["noise_changes_both"] = [1e-9, 0.0, 0.0]
+    return row, sp6_row
+
+
+def test_sp7_check_9():
+    rows, sq1 = _sp4_rows(), _sq1()
+    row, sp6_row = _sp7_made_up(rows)
+    res = s6.apply_rule(row, rows, sq1, rule="SP7", sp6_row=sp6_row)
+    assert all(res["checks"].values()) and res["checks"]["9_same_as_sp6"] is True
+    assert res["value"] == s6.apply_rule(row, rows, sq1)["value"]
+    for change in ("form", "h_r", "no_flag", "no_sp6"):
+        r2, p2 = copy.deepcopy(row), copy.deepcopy(sp6_row)
+        if change == "form":
+            p2["forms"]["ket"]["value"] += 1e-12
+        elif change == "h_r":
+            p2["H_R"] += 1e-15
+        elif change == "no_flag":
+            r2.pop("noise_ld")
+        else:
+            p2 = None
+        res2 = s6.apply_rule(r2, rows, sq1, rule="SP7", sp6_row=p2)
+        assert res2["value"] is None and res2["checks"]["9_same_as_sp6"] is False, change
+
+
+@pytest.mark.skipif(not HAVE_SP7, reason="SP7's row is not committed yet")
+def test_committed_sp7_row_and_value():
+    row = json.loads(SP7_ROW.read_text())
+    sp6_row = json.loads(ROW.read_text())
+    assert row["noise_ld"] is True and "noise_ld" not in sp6_row and s6.same_as_sp6(row, sp6_row)
+    assert row["noise_changes_both"] != sp6_row["noise_changes_both"]
+    stored = json.loads(s6.VALUE_FILES["SP7"][0].read_text())
+    res, lines = s6.value(write=False, rule="SP7")
+    assert json.loads(json.dumps(res, default=str)) == stored
+    assert s6.VALUE_FILES["SP7"][1].read_text() == "\n".join(lines) + "\n"
+    sp6 = json.loads(s6.VALUE_FILE.read_text())
+    assert stored["value"] == sp6["value"] and stored["rule"] == "SP7"
