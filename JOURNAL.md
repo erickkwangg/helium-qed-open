@@ -10614,6 +10614,7 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Tests:**
     - The fast set ran in three parallel parts on the test fix's commit (a15b7db, 22:44 to 23:03 UTC, in a separate copy of the repository, beside the tool's work): 3,834 passed, 34 skipped, none failed.
     - The eight changed test files pass in full, in both orders (above).
+    - All W5 fast tests, 98 files, also pass in reverse order in one process: 1,433 passed, 28 skipped, none failed.
     - New: the tool, the probe and `tests/test_w5_fo_transformed.py`, 8 tests (7 fast, about 6 s; one slow, about 40 s). All pass on the committed code.
     - The tests that read the claims, the task list and the journal passed on the final text (`test_agent_tools.py`, `test_w2_gate_summary.py`, `test_w3c_el2p_value.py`, `test_n2_tn_assembly.py`, `test_w2_bethe_spark.py`).
     - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.

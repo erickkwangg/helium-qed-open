@@ -7463,7 +7463,8 @@ Tests:
 | df8dc16 | The tool `fo_transformed_qd_p.py` (90c) and `tests/test_w5_fo_transformed.py`, 7 tests (6 fast, about 4 s; one slow, about 40 s) |
 | e7f0557 | Four scratch trials of the tool, files as produced (`fo_trials/`; 90d) |
 | b0e16dc | This record, claim P-297, the task entry, the journal entry |
-| (next) | `fo_timing_probe.py`, its four outputs (`fo_timing_probe/`, as produced) and one more test (90i); 90h's time estimate corrected |
+| 914a323 | `fo_timing_probe.py`, its four outputs (`fo_timing_probe/`, as produced) and one more test (90i); 90h's time estimate corrected |
+| (next) | W5's fast tests in reverse order (90b) |
 
 Estimates. E₂ was not touched; the owner's decision (21g) is still pending. No rule was written or applied, no row was put in use, and no number was compared with a published value.
 
@@ -7476,7 +7477,7 @@ Not blind: PS2's to PS6's ³Fᵒ rows, values and u were known (they are the pla
 - **The hazard, measured.** The ten files `tests/test_w5_s11.py` to `test_w5_s20.py`, run in reverse order in one process (S20's first, S11's last): 6 failed, 125 passed (118 s). The failures were the rerun tests of S11, S13, S15, S16, S17 and S18. Each rule module sets mpmath to 40 digits only when first imported; a later rule's test file had imported it first (S19 and S20 import S11 and S15 to S18; S14 imports S13), and `tests/conftest.py` restores the precision after each file, so the earlier file's rerun then ran at 15 digits. S12's and S14's tests passed: no later rule imports them.
 - **The fix**, as run 80's for S19 and S20: each file's setup helper sets `S<k>.mp.mp.dps = 40` with `monkeypatch` (restored after each test), with a comment. All eight files got it, S12's and S14's too, for the day a later rule imports them.
 - **After the fix:** all 131 tests of the ten files pass in reverse order and in alphabetical order (119 s and 120 s, one process each). No rule, value or committed output changed.
-- Not checked: other test files that load a module setting a global precision on import. The same pattern (a lazy import inside a helper) may exist elsewhere; alphabetical order, as CI uses, hides it.
+- **All W5 test files in reverse order** (after the probe's commit, 914a323, in the separate copy): the fast tests of the 98 files `tests/test_w5*.py`, in reverse alphabetical order in one process: 1,433 passed, 28 skipped, none failed (494 s). So no other W5 fast test has this hazard in that order. Not checked: the slow tests, other orders, and other workstreams' tests.
 
 ### 90c. The tool `fo_transformed_qd_p.py` (commit df8dc16)
 
@@ -7538,7 +7539,7 @@ New claim P-297 (the tool, its tests and its four scratch trials), at `derived`.
    - The trials' step from Ω_F 2 to 3 is −7.9 × 10⁻⁶, a third of the plain step: the rule needs rows at several Ω_F, and the convergence they show will set its u.
    - As before: the ³Dᵒ row at Ω_D = 13, or the ¹Dᵒ row, each in a run of its own; the ³Fᵒ plain row at Ω_F = 12 and double-double rows for a fourth 2³S step (both `needs-spark`).
    - All small against the anomaly: S_spin(2³P)'s whole u is 2.56 × 10⁻⁴ α⁷m, about 0.035 kHz.
-4. **Tests, small:** other test files may load a module that sets a global precision only on import, inside a helper (90b). Alphabetical order, as CI uses, hides it. A check: run each W5 test file after the later ones in one process.
+4. **Tests, small:** W5's fast tests pass in reverse order (90b). Not checked: W5's slow tests in reverse order, and other workstreams' tests, which may load a module that sets a global precision only on import, inside a helper.
 
 ### 90i. Timing probe (`fo_timing_probe.py`, after the record commit; times only, no row)
 
