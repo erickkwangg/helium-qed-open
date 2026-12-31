@@ -1,0 +1,23 @@
+W5 run 50: rule SQ1 (helium/w5/sq1_order.py), the order part of S_HR's u from the order steps at a small
+basis; estimates; not blind (docstring); no printed value used; no comparison here
+
+2^3P: value rule SP5 at (10, 8, 1500): s_v = 190.798524876247
+  order steps at Omega = 2: d8 = +8.566517e-05, d10 = +4.235821e-06, d12 = +4.450509e-07
+  order step 8 -> 10 at Omega = 8: D8 = +8.531354e-05; D8 - d8 = -3.516e-07
+  correction D8 + d10 + d12 = +8.999441e-05
+  S_HR(2^3P) = 190.798614870654, u = 2.720e-04
+  u parts: omega_step_x2 3.62e-05, noise 2.34e-04, half_asymmetry 0.00e+00, order_term 1.63e-06
+  before (SP5): 190.798524876247, u = 4.410e-04 (its order step x2 1.71e-04)
+  guards: pass
+
+2^3S: value rule SH2 at (12, 8, 250): s_v = 203.051122898149
+  order steps at Omega = 6: d8 = +7.853917e-05, d10 = +4.054493e-06, d12 = +4.305480e-07
+  order step 8 -> 10 at Omega = 10: D8 = +7.853482e-05; D8 - d8 = -4.351e-09
+  correction D8 + d10 + d12 = +8.301986e-05
+  S_HR(2^3S) = 203.051205918009, u = 3.315e-04
+  u parts: omega_step_x2 1.41e-04, rounding 3.00e-10, noise 1.90e-04, half_asymmetry 0.00e+00, order_term 8.70e-07
+  before (SH2): 203.051122898149, u = 4.877e-04 (its order step x2 1.57e-04)
+  guards: pass
+
+all guards pass: True
+Use rule (fixed in SQ1, applied by a later rule S13, not here): SQ1's S_HR replaces the one in use iff its u is smaller; u widened by the difference if the two differ by more than their u's added.
