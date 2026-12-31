@@ -6318,3 +6318,99 @@ Tests: `tests/test_w5_pt4.py`, 36 tests (35 fast, about 2 s; one slow, about 38 
    - PT1's ³Pᵒ (Q_B) row (u 1.29 × 10⁻⁴) stays the largest piece of S_spin(2³P)'s u. A larger basis for it needs PT's quadrature sums in long double or compensated form (76g's remedy, supported again by 78d), first reproducing PT1's (10, 8) row and PT3's (10, 10) row within their noise terms, under a rule pushed first; then (12, 10) in parts, perhaps on the DGX Spark (`needs-spark`).
    - Or a new rule with a check D that does not depend on one random combination of a nearly dependent basis (for example y drawn in an orthonormalized basis), pushed before its row. PT4's check is not changed.
    - As before: PS1's plain ³Dᵒ (Q_B) row (u 9.8 × 10⁻⁵) on larger D bases (a D-only version of PS1's code); the ³Fᵒ row at Ω_F = 12 (`needs-spark`); double-double rows for a fourth 2³S step (`needs-spark`).
+
+## 79. Run 70 (2026-12-31, GitHub Actions run 52996849804; Claude Opus 5.5, max effort)
+
+### 79a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 60220bd | Rule PT5 (`pt5_checkd_split_p.py`): rule PT4's failed check D at (Ω, order) = (12, 10) split into its sources from PT4's committed quadrature sums (no new quadrature); checks, readings, a use clause and a forecast fixed before it ran; pushed at 16:22 UTC |
+| ae9d36c | PT5 applied once: `pt5_checkd_split.json` and `pt5_checkd_split_output.txt`, committed as produced: **check (5) fails narrowly, so PT5 forms no reading** |
+| dd1bd92 | Rule PT6 (`pt6_checkd_reread_p.py`): PT5's committed numbers read again with PT5's check (5) replaced by (5'); pushed at 16:39 UTC, before it ran; its outcome known in advance |
+| (next) | PT6 applied once: `pt6_checkd_reread.json` and `pt6_checkd_reread_output.txt`, committed as produced: every check passes, so PT6 forms PT5's readings |
+| (next) | `tests/test_w5_pt5.py`, `tests/test_w5_pt6.py`, this record, claim P-286, the task entry, the journal entry |
+
+Estimates. Internal: PT5 and PT6 read only our own committed sums, rows and outputs; no printed value enters. Neither changes a value, u, total or table. E₂ was not touched; the owner's decision (21g) is still pending.
+
+**Why this step.** 78h item 3 offered two remedies for PT4's failed check D: long-double sums (costly, perhaps the DGX Spark) or a check D that does not rest on one random combination of a nearly dependent basis. Both rested on 78d's reading (rounding), which no rule had tested. PT4's four committed parts hold every quadrature sum of the (12, 10) row, so check D's gap could be taken apart with the exact matrices alone: about 13 minutes, no new quadrature.
+
+Not blind: PT1's to PT4's rows, values, u, check numbers and outputs were known. No gap of check D with any input replaced existed before PT5's push. PT6 knew PT5's whole output.
+
+### 79b. Rules PT5 and PT6
+
+- **Check D** (PT1's code): with u = B y (y random, seed 20261230), the transformed sum T_y must equal the plain sum T_plain. Its quadrature inputs are a vector, sy (the projections of (H − E) B y), and scalars: ay_c, gyy and, for ³Pᵒ, py and pa_c. Each has an exact counterpart from the exact matrices: sy* = 3 (H − E S) y, ay*_c = y · sa_c, gyy* = y · sy*, py* = 3 xᵀ S y, pa*_c = x · sa_c. With all of them exact, the gap is zero.
+- **PT5** evaluates the gap in 512-bit arithmetic with sy and the scalars as committed (V0a) or exact (V1 to V3); with sy* rounded once to double (V4); and with sy* × (1 + ε ξ), the scalars exact, for ε = 10⁻¹⁶ to 10⁻¹³ and four draws ξ (V5 to V8). As a comparison, it gives the response of the rows in use ('full' ³Pᵒ, ¹Pᵒ) to the same kind of perturbation of their own columns. V0 is PT1's code path itself on the merged sums.
+- **PT5's readings**, fixed in advance: R1, where the gap comes from ('sy', 'scalars' or 'mixed', by V2 and V3 against V0a); R2, whether one rounding of the exact vector fails check D (V4 against 10⁻³); R3, the slopes and ε*, the ε at which the median perturbation gap equals V0a's.
+- **PT5's checks:** (1) the parts are PT4's; (2) the state is PT4's; (3) V0 reproduces PT4's check D numbers and 'nuclear' rows to 10⁻¹²; (4) V1's gap at most 10⁻²⁰; (5) max |sy − sy*| / max |sy*| equals PT4's committed check-D s_g number to 10⁻⁶ relative.
+- **PT6** keeps PT5's checks (1) to (4) as committed. In place of (5), its check (5') compares PT5's 512-bit sy* with PT1's own double-precision vector, component by component, to 10⁻¹⁰ of the largest component. Its check (6) asks that PT5's readings follow from PT5's numbers. If every check passes, PT6 forms PT5's readings unchanged.
+
+### 79c. Results (`pt5_checkd_split_output.txt`, `pt6_checkd_reread_output.txt`; estimates)
+
+- **PT5:** 795 s, two threads, peak 2.44 GB, Intel Xeon Platinum 8573C. Checks (1) to (4) pass. (3) is exact: PT1's code path on the merged sums gives PT4's numbers bit for bit. (4): 8 × 10⁻²⁷ (³Pᵒ) and 0 (¹Pᵒ). **(5) fails for ³Pᵒ:** 5.212 806 × 10⁻⁸ against PT4's 5.212 820 × 10⁻⁸, which is 2.7 × 10⁻⁶ relative against the limit 10⁻⁶ (¹Pᵒ: 6 × 10⁻⁷). So PT5 forms no reading.
+- **PT6:** 372 s, peak 1.97 GB, same CPU. Every check passes. (5'): sy* and PT1's double vector agree to 1.42 × 10⁻¹³ (³Pᵒ) and 1.07 × 10⁻¹³ (¹Pᵒ) of the largest component. **So PT6 forms PT5's readings:**
+
+| | ³Pᵒ | ¹Pᵒ |
+|---|---|---|
+| V0, PT1's code (= PT4) | 2.958 × 10⁻⁴ | 2.868 × 10⁻³ |
+| V0a, all as committed, 512 bits | 2.977 × 10⁻⁴ | 2.868 × 10⁻³ |
+| V1, all exact | 8 × 10⁻²⁷ | 0 |
+| V2, sy committed, scalars exact | 2.984 × 10⁻⁴ | 2.869 × 10⁻³ |
+| V3, sy exact, scalars committed | 7.0 × 10⁻⁷ | 7.0 × 10⁻⁷ |
+| V2's part quadratic in sy − sy* | 2.989 × 10⁻⁴ | 2.869 × 10⁻³ |
+| V4, sy* rounded once to double | 1.8 × 10⁻⁷ | 5.9 × 10⁻⁷ |
+| V5 to V8, median (ε = 10⁻¹⁶, 10⁻¹⁵, 10⁻¹⁴, 10⁻¹³) | 9.4 × 10⁻⁷, 9.4 × 10⁻⁵, 9.3 × 10⁻³, 0.48 | 1.2 × 10⁻⁶, 1.2 × 10⁻⁴, 1.1 × 10⁻², 0.54 |
+| slopes | 2.00, 2.00, 1.72 | 2.00, 2.00, 1.67 |
+| ε* | 1.8 × 10⁻¹⁵ | 5.0 × 10⁻¹⁵ |
+| R1 | sy | sy |
+| R2 | one rounding passes (V4 / V0a = 6.0 × 10⁻⁴) | one rounding passes (2.0 × 10⁻⁴) |
+| row in use, relative change at ε = 10⁻¹⁶ and 10⁻¹³ | 5.2 × 10⁻¹⁰, 7.5 × 10⁻⁶ | 1.8 × 10⁻¹⁰, 1.1 × 10⁻⁶ |
+| its committed noise term (ε = 10⁻¹³, another draw) | 3.7 × 10⁻⁵ | 5.1 × 10⁻⁶ |
+
+- The four draws at each ε spread over a factor of about 20 (for example ¹Pᵒ at 10⁻¹⁶: 4.8 × 10⁻⁷ to 9.8 × 10⁻⁶).
+- **PT5's forecast:** right on R1, R2 (V4 / V0a below 0.1), ε* for ¹Pᵒ (between 10⁻¹⁵ and 10⁻¹³) and the time (13 minutes). Wrong on "every check passes" (check 5) and on the rows' response at 10⁻¹³ (a factor 4.6 to 5.0 below their committed noise terms, not within 3). **PT6's forecast** was right on every count.
+
+### 79d. What this shows (readings, not results)
+
+- **Check D's gap at (12, 10) comes entirely from its own vector sy, through the part quadratic in sy's error.** The scalars contribute 7 × 10⁻⁷. The quadratic part F(δ, δ), with δ = sy − sy*, equals the whole gap, and the perturbation gaps grow as ε². So it is sy's error passed twice through the nearly singular resolvent.
+- **A tiny random error suffices.** A random relative error of 2 to 5 × 10⁻¹⁵ per component of sy reproduces the gap. That is 16 to 45 times one double rounding (1.1 × 10⁻¹⁶). One rounding alone gives 1.8 × 10⁻⁷ and 5.9 × 10⁻⁷, which would pass. Adding up 2,840 chunks in double precision gives errors of about √2840 × 10⁻¹⁶ ≈ 5 × 10⁻¹⁵ of the partial sums. That fits, but no rule tested it.
+- **The rows in use respond far more weakly, and about linearly.** At ε = 10⁻¹⁶ they move by 5.2 × 10⁻¹⁰ ('full' ³Pᵒ) and 1.8 × 10⁻¹⁰ (¹Pᵒ) of their size, 1,800 and 6,400 times less than check D's gap (9.4 × 10⁻⁷, 1.2 × 10⁻⁶). Check D's gap grows as ε², the rows' change about as ε, so the ratio grows with ε. Scaled linearly to ε*, the rows would move by about 9 × 10⁻⁹ of their size (1.5 × 10⁻¹⁰ and 5 × 10⁻¹⁰ α⁷m): far below their noise terms (5.9 × 10⁻⁷ and 2.9 × 10⁻⁷ α⁷m) and their u. Those noise terms (ε = 10⁻¹³) already allow for rounding 20 to 55 times larger than ε*.
+- The likely reason: y is random, so sy = 3 (H − E S) y has large components in every direction, and the same relative error is a large absolute error. The rows' columns are the smooth sources minus their u-terms, and are far smaller in the ill-conditioned directions.
+- **So PT2's and PT4's failures at Ω = 12 show that check D, built on one random combination of the basis, is ill-conditioned at this basis. They are not evidence of an error in the rows.** This favours 78h's second remedy (a better-conditioned check D) over long-double sums for these rows. PT4's no-value stands: its rule fixed check D as a condition, and PT5 and PT6 change no rule.
+- PT4 found that the gap did not fall with the quadrature order, while max |δ| fell 217-fold. So the ill-conditioned part of δ does not depend on the order. That fits rounding, but PT5 cannot tell rounding from an order-independent quadrature error in those directions.
+
+### 79e. Limits
+
+- PT5's perturbation is a model (independent relative errors per component). It shows that errors of that size suffice, not that sy's actual error is rounding.
+- Only (12, 10) was split. No sums of the (10, 10) or (12, 8) rows were stored.
+- The rows' response was measured for one draw at two ε; check D's for four draws at four ε.
+- One CPU type (Intel Xeon Platinum 8573C).
+
+### 79f. Mistakes and corrections in run 70
+
+None changed a value.
+- **PT5's check (5) had a limit below the rounding of the quantity it compared.** It set 10⁻⁶ relative on a ratio of two maxima. One was PT1's double-precision version of the exact vector, whose own rounding is about 10⁻¹³ of its largest component (PT6's (5'): 1.4 × 10⁻¹³). So PT5 formed no reading. PT6, pushed before it ran but after PT5's output was known, replaced that check by a direct comparison of the two vectors at 10⁻¹⁰. PT5 was not changed.
+- PT5's forecast misjudged the rows' response at ε = 10⁻¹³ (a factor 4.6 to 5.0 below their noise terms, not within 3).
+- In testing before PT5's push I first drew a new ξ for each ε. The slopes then mixed draws, since one draw's response differs from another's by up to a factor of 40. PT5 as pushed uses the same four draws at every ε.
+- Fast tests: my first version of `tests/test_w5_pt5.py` rebuilt the order-10 rule (about 15 s) in each parts test. The fast tests now use a stand-in of the rule's size; one slow test uses the real rule.
+
+### 79g. Status of the claims
+
+New claim, at `derived`, not checked by W5c or an expert:
+- **P-286** (rules PT5 and PT6): no value. PT5 formed no reading (its check (5) failed on a too-tight limit). PT6 formed PT5's readings: check D's gap at (12, 10) is the quadratic part of its own vector's error (R1 'sy'); one rounding passes (R2); ε* is 1.8 and 5.0 × 10⁻¹⁵; at ε = 10⁻¹⁶ the rows in use respond 1,800 to 6,400 times more weakly, and about linearly.
+
+P-283, P-284 and P-285 stand as their rules' records. P-285's rounding reading is now supported for check D's vector (sy), not for the rows. P-258 (PT1) and its rows in S11 to S17 are unchanged.
+
+Tests: `tests/test_w5_pt5.py`, 16 tests (14 fast in about 2 s; 2 slow: the whole rule on a small basis, 18 s, and the parts with the real order-10 rule, 8 s). `tests/test_w5_pt6.py`, 17 fast tests. Both were written after their rule's push and run in full on the committed outputs.
+
+### 79h. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **For the owner (72h item 2):** how S_HR's u is set; unchanged.
+3. **Without those:**
+   - PT1's ³Pᵒ row (u 1.29 × 10⁻⁴) stays the largest piece of S_spin(2³P)'s u. On 79d's evidence the next step for it is a new rule with a better-conditioned check D, run on a new (12, 10) row in parts and pushed before its parts (about 25 minutes per part on four cores, as PT4). Two forms to choose between:
+     - (a) y drawn in the span of the lowest generalized eigenvectors, so that sy stays small in the ill-conditioned directions;
+     - (b) check D's limit applied to the gap minus the gap that one double rounding of sy* gives, with PT5's V4 as the model.
+     Either needs a new quadrature, because sy depends on y. PT4's rows cannot be re-used for a value: they and their gaps are known.
+   - Long-double sums are not needed for the rows on this evidence, but they would remove check D's failure if a later rule keeps check D as it is.
+   - As before: PS1's plain ³Dᵒ (Q_B) row (u 9.8 × 10⁻⁵) on larger D bases (a D-only version of PS1's code); the ³Fᵒ row at Ω_F = 12 (`needs-spark`); double-double rows for a fourth 2³S step (`needs-spark`).

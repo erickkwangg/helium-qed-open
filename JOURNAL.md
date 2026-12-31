@@ -10198,3 +10198,40 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without those (NOTES 78h): these sums in higher precision (long double or compensated), checked first at Ω = 10, then Ω = 12 in parts (perhaps on the DGX Spark); or a new rule with a self-check that does not rest on one random combination of a nearly dependent basis; or PS1's ³Dᵒ row on larger bases.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-31 16:50 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 70)
+- Did:
+  - CI's last completed run on main was cancelled (at a20c151), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Run 69's rule PT4 gave no value because one self-check (check D) failed on the larger basis. Run 69 offered two remedies: slower, higher-precision sums, or a better-built check. Both rested on a guess about the cause that no rule had tested.
+  - PT4's committed files hold every integration sum of its row. So the failed check could be taken apart with exact matrix arithmetic alone, in about 13 minutes, without new integration.
+  - Rule PT5 did that. It was pushed at 16:22 UTC, before it ran, with its readings, checks and a forecast fixed. It swaps each of the check's integration inputs for its exact value in turn, and tests how the check responds to tiny random errors.
+  - PT5 failed one of its own checks (below), so it formed no reading. Rule PT6 was pushed at 16:39 UTC, before it ran, with that check replaced, and read PT5's committed numbers again.
+  - Each output was committed as produced.
+- Found:
+  - **PT5 formed no reading, by my mistake.** One check compared my exact number with PT1's double-precision version and allowed a difference of 1 part in a million. They differed by 2.7 parts in a million, which is just that version's own rounding. All of PT5's other checks passed: it reproduces PT4's check exactly, and with every input exact the gap vanishes.
+  - **PT6 passed every check, so PT5's readings stand.** The two vectors agree to about 10⁻¹³. PT6's outcome was known in advance, because PT5's numbers were already committed.
+  - **The failed check's whole gap comes from one of its own inputs:** the integration vector of its random test function, amplified twice by a nearly singular matrix.
+  - **Tiny errors suffice.** A random error of 2 to 5 parts in 10¹⁵ per component reproduces the gap: 16 to 45 times one double-precision rounding. That is about what adding up 2,840 blocks of points in double precision gives.
+  - **The rows in use barely respond to such errors.** At the same error size they move by about 1 part in 10⁸, far inside their uncertainties.
+  - So the check failed because it is badly conditioned at this basis size. It is not evidence of an error in the rows. That favours a better-built check over higher-precision sums.
+  - PT4's "no value" stands. PT1's rows stay in use, unchanged. Nothing changes in any value, total or table. It cannot matter for the anomaly (0.477 MHz).
+  - New claim P-286 (derived). Not blind: PT1's to PT4's numbers were known, and PT6 knew PT5's. Not checked by the blind checker W5c or an expert.
+  - **Mistakes** (none changed a value):
+    - PT5's check (5) had a limit below the rounding of the number it compared with.
+    - PT5's forecast was wrong on that check and on the rows' response at the largest error size (5 times below their noise terms, not within 3).
+    - Before PT5's push, my first test of it drew new random errors for each size, which mixed draws. I fixed that before the push.
+    - My first test file rebuilt a slow integration rule in every test. I fixed that before committing it.
+  - **Tests:**
+    - The fast set, in two parallel halves on PT5's commit (60220bd, 16:22 to 16:48 UTC, in a separate copy of the repository, beside PT5 and PT6): 3,634 passed, 34 skipped, none failed.
+    - No existing code or test file was changed. New: the two rules, `tests/test_w5_pt5.py` (16 passed: 14 fast in about 2 s, 2 slow in about 26 s) and `tests/test_w5_pt6.py` (17 passed), in full on the committed outputs.
+    - The tests that read the claims, the task list and the journal passed on the final text (`test_agent_tools.py`, `test_w2_gate_summary.py`, `test_w3c_el2p_value.py`, `test_n2_tn_assembly.py`, `test_w2_bethe_spark.py`).
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 69, $627.35. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 69: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Also for the owner, unchanged (NOTES 72h item 2): how S_HR's uncertainty is set.
+  - Without those (NOTES 79h): a new rule for PT1's rows on the larger basis with a better-conditioned check D, run on a new row in four parts and pushed before its parts. Or, as before, PS1's ³Dᵒ row on larger bases.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress
