@@ -1,0 +1,30 @@
+W5 run 62: rule SH6, SH5's Omega = 14 rows of S_HR(2^3S) with compensated long-double sums (helium/w5/sh6_shr_ld_comp14.py); estimates; a measurement, no value; not blind
+check 1, the rows: chunk 250: N 988, E -2.175229378236791261728, summation 'pairwise within chunks, Neumaier across chunks', host Intel(R) Xeon(R) 6975P-C, threads 1: ok; chunk 150: N 988, E -2.175229378236791261728, summation 'pairwise within chunks, Neumaier across chunks', host Intel(R) Xeon(R) 6975P-C, threads 1: ok
+check 2, <H_R'>/(2 Z Q1) - 1, <H_R> - E4, <psi|g>, Cauchy-Schwarz plain / transformed: chunk 250: -1.39e-10, +5.04e-08, psi_g +1.1e-08, CS 0.912788180 / 0.910389999; chunk 150: -1.39e-10, +5.04e-08, psi_g +1.1e-08, CS 0.912788188 / 0.910389996
+check 3, |SH6 row - SH5's chunk-250 row| of the integrals over the state (largest over both rows): H_R 0.0e+00, H_R_prime 9.9e-13, H_R_prime_direct 0.0e+00, Q_mean 0.0e+00, Q_f 0.0e+00, Q_fprime 9.9e-13, Q_g 0.0e+00, norm_ratio 0.0e+00, psi_g 0.0e+00, psi_g_direct 7.9e-17
+check 4, SH5's file: rule SH5, reading R, checks 1_rows pass, 2_row_checks pass, 3_state_integrals pass, 4_sh2_inputs pass, 5_plain_falls pass, 6_energy_falls pass
+check 5, SH2's file: value 203.051122898, Omega step -7.037169e-05 (from its rows -7.037169e-05)
+check 6, plain <f|G'|f>, <f'|G'|f'> at Omega 12 and 14: -16.385830274, -2583.016271817; -16.520240582, -2591.624280860
+checks: 1_rows pass, 2_row_checks pass, 3_state_integrals pass, 4_sh5_reading pass, 5_sh2_inputs pass, 6_plain_falls pass
+
+transformed S_HR, order 8, long double (Omega = 12: SH2's value row; Omega = 14: SH6's compensated rows and SH5's rows):
+  Omega 12, chunk 250 (SH2): 203.051122898149
+  Omega 14, chunk 250: compensated 203.051077467708, SH5 203.051086910447 (compensated minus SH5 -9.443e-06)
+  Omega 14, chunk 150: compensated 203.051077215479, SH5 203.051046888092 (compensated minus SH5 +3.033e-05)
+D12 = -7.0372e-05; D14c = -4.5430e-05; r = D14c/D12 = 0.6456
+R14c = |chunk 150 - chunk 250| with compensated sums = 2.522e-07 = 5.55e-03 |D14c|; SH5's R14 = 4.002e-05
+noise model of the compensated chunk-250 row (SH2's three draws at 1e-16, information): 3.2294e-01, 1.8795e-01, 1.6322e+00
+every stored form: step 12 -> 14, regrouping at 14 (150 - 250), compensated minus SH5 at 250 and 150:
+  S_HR_transformed           -4.5430e-05 -2.522e-07 -9.443e-06 +3.033e-05
+  S_HR_plain                 +1.0755e+00 +1.793e-06 -7.455e-06 +1.623e-05
+  EA_prime_transformed       -1.1223e-05 +1.324e-08 +8.715e-06 +1.503e-06
+  EA_prime_plain             -1.3441e-01 -2.171e-08 +9.780e-06 +4.175e-06
+  T_primeprime_transformed   -4.9635e-04 -6.528e-06 +1.552e-04 +6.857e-04
+  plain_primeprime           -8.6080e+00 -2.189e-05 +5.343e-05 +7.730e-04
+  smooth_RR                  -1.1245e-05 +1.324e-08 +8.715e-06 +1.503e-06
+  smooth_PR                  -4.5436e-05 -2.522e-07 -9.443e-06 +3.033e-05
+  smooth_RP                  -4.5436e-05 -2.522e-07 -9.443e-06 +3.033e-05
+  smooth_PP                  -4.9481e-04 -6.528e-06 +1.552e-04 +6.857e-04
+
+reading: (F) with compensated sums the steps fall by at least a third: twice the last step would cover a geometric tail; a later rule may use this only with the owner's decision on how S_HR's u is set (NOTES 70j item 2)
+No value, u, total or table changes (rule SH6's use clause).
