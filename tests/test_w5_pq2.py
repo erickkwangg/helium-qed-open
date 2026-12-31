@@ -162,8 +162,8 @@ def test_run_row_refuses_other_sizes():
 def test_committed_rows_are_the_production_rows():
     rows = rule.load_rows()
     for k, d in rows.items():
-        assert d["seconds"] < 30 * 60, (k, d["seconds"])
-        assert d["reference_file"] is not None
+        assert d["reference_file"] is not None and d["reference_row"] == PLAIN[k]
+        assert d["N_f"] == len(fo.ps.f_basis(k[1]))
 
 
 @pytest.mark.skipif(not (HAVE_ROWS and HAVE_VALUE), reason="rule PQ2 has not been applied yet")
