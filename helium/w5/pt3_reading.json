@@ -1,0 +1,164 @@
+{
+ "rule": "PT3",
+ "checks": {
+  "(1) norm": [
+   true,
+   "max |norm_ratio - 1| = 2.6e-11"
+  ],
+  "(2) check A": [
+   true,
+   "max relative difference 3.3e-16"
+  ],
+  "(3) check B": [
+   true,
+   "max relative difference 1.1e-15"
+  ],
+  "(4) check C": [
+   true,
+   "max relative difference 0.0e+00 (order 8), 1.2e-06 (order 10)"
+  ],
+  "(5) check D": [
+   true,
+   "s_g 1.4e-07, transformed = plain 5.0e-06 (relative)"
+  ],
+  "(6a) PT1's file": [
+   true,
+   "rule PT1, its six checks pass, both rows have a value"
+  ],
+  "(6b) PT1's committed row": [
+   true,
+   "row (10, 8) is the one of PT1's value file"
+  ],
+  "(6c) settings and state": [
+   true,
+   "chunk 1500, noise 1e-13, check B True, N 572 (PT1's (10, 8): 572), same energy string: True"
+  ]
+ },
+ "reading_1": {
+  "r_T": 0.10653991031408105,
+  "r_sg": 0.01565193397079891,
+  "checkD_sg_order10": 1.431424932982538e-07,
+  "checkD_sg_order8": 9.145355044642286e-06,
+  "forms": {
+   "3Po": {
+    "checkD_T_rel_order10": 5.0231649962633765e-06,
+    "checkD_T_rel_order8": 4.775273317410709e-05,
+    "ratio": 0.10519115163416617
+   },
+   "1Po": {
+    "checkD_T_rel_order10": 5.0067384338372385e-06,
+    "checkD_T_rel_order8": 4.699401772610196e-05,
+    "ratio": 0.10653991031408105
+   }
+  },
+  "variants_share_check_D": true,
+  "verdict": "N"
+ },
+ "reading_2": {
+  "3Po": {
+   "nuclear": {
+    "row_order10": -0.015436703189682618,
+    "row_order8": -0.015436702650370615,
+    "q10": -5.393120030422471e-10,
+    "twice_q10": 1.0786240060844943e-09,
+    "pt1_quadrature": 8.892500832913264e-10,
+    "pt1_noise": 5.7538978900928406e-08,
+    "cover": 5.842822898421973e-08,
+    "pt1_u": 0.0006715420341640222,
+    "noise_order10": 5.7548137283314205e-08,
+    "half_asymmetry_order10": 0.0,
+    "check7": true,
+    "check8": true,
+    "verdict": "S",
+    "excess": null,
+    "plain_order10": -0.014495443019932273,
+    "plain_order8": -0.014495443057901984,
+    "plain_change": 3.79697107089072e-11,
+    "omega6": {
+     "q6": 4.446250416456632e-10,
+     "plain_change": -2.0608062131777238e-11
+    }
+   },
+   "full": {
+    "row_order10": -0.015961475294965537,
+    "row_order8": -0.015961474492800547,
+    "q10": -8.02164990681975e-10,
+    "twice_q10": 1.60432998136395e-09,
+    "pt1_quadrature": 5.342183355405705e-09,
+    "pt1_noise": 1.393457887272076e-09,
+    "cover": 6.735641242677781e-09,
+    "pt1_u": 0.0001293877908424175,
+    "noise_order10": 1.3909680941781577e-09,
+    "half_asymmetry_order10": 0.0,
+    "check7": true,
+    "check8": true,
+    "verdict": "S",
+    "excess": null,
+    "plain_order10": -0.014495443019932273,
+    "plain_order8": -0.014495443057901984,
+    "plain_change": 3.79697107089072e-11,
+    "omega6": {
+     "q6": -2.6710916777028526e-09,
+     "plain_change": -2.0608062131777238e-11
+    }
+   }
+  },
+  "1Po": {
+   "nuclear": {
+    "row_order10": -0.057030328435310015,
+    "row_order8": -0.05703032831918674,
+    "q10": -1.1612327766030717e-10,
+    "twice_q10": 2.3224655532061433e-10,
+    "pt1_quadrature": 1.8866015694118943e-10,
+    "pt1_noise": 4.4883006339313525e-10,
+    "cover": 6.374902203343247e-10,
+    "pt1_u": 1.7475122254112518e-07,
+    "noise_order10": 4.524027888419546e-10,
+    "half_asymmetry_order10": 0.0,
+    "check7": true,
+    "check8": true,
+    "verdict": "S",
+    "excess": null,
+    "plain_order10": -0.056559453777338294,
+    "plain_order8": -0.05655945354655618,
+    "plain_change": -2.3078211563998252e-10,
+    "omega6": {
+     "q6": -9.433007847059471e-11,
+     "plain_change": -2.385285857720021e-10
+    }
+   }
+  }
+ },
+ "information": {
+  "3Po": {
+   "checkC_rel_order8": 0.00011988941044752104,
+   "checkC_rel_order10": 1.1505830881956065e-06,
+   "omega6_order8_order10": {
+    "checkD_T_rel": [
+     5.930794015725515e-05,
+     7.425125721261861e-07
+    ],
+    "checkC_rel": [
+     2.2347094840762876e-05,
+     1.1703816303718308e-07
+    ]
+   }
+  },
+  "1Po": {
+   "checkC_rel_order8": 0.00011986460101581732,
+   "checkC_rel_order10": 1.150349916909548e-06,
+   "omega6_order8_order10": {
+    "checkD_T_rel": [
+     5.9307753059480666e-05,
+     7.425755984919742e-07
+    ],
+    "checkC_rel": [
+     2.203965215399336e-05,
+     1.1542689851946476e-07
+    ]
+   }
+  }
+ },
+ "row_seconds": 1907,
+ "row_N": 572
+}

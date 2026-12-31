@@ -1,0 +1,38 @@
+Rule PT3 (W5 run 68): PT1's transformed 3P^o (Q_B) and 1P^o (Q_C) rows of 2^3P at Omega = 10, quadrature order 10 against order 8 (estimates; no value)
+
+Production row (10, 10): N 572, 1907 s (matrices 64 s, quadrature 1720 s), threads 2, peak 1.01 GB
+Checks:
+  (1) norm: pass (max |norm_ratio - 1| = 2.6e-11)
+  (2) check A: pass (max relative difference 3.3e-16)
+  (3) check B: pass (max relative difference 1.1e-15)
+  (4) check C: pass (max relative difference 0.0e+00 (order 8), 1.2e-06 (order 10))
+  (5) check D: pass (s_g 1.4e-07, transformed = plain 5.0e-06 (relative))
+  (6a) PT1's file: pass (rule PT1, its six checks pass, both rows have a value)
+  (6b) PT1's committed row: pass (row (10, 8) is the one of PT1's value file)
+  (6c) settings and state: pass (chunk 1500, noise 1e-13, check B True, N 572 (PT1's (10, 8): 572), same energy string: True)
+
+Reading 1 (check D's growth): transformed = plain gap, order 10 / order 8 at Omega = 10
+    3Po: 5.02e-06 / 4.78e-05 = 0.105
+    1Po: 5.01e-06 / 4.70e-05 = 0.107
+    s_g part: 1.43e-07 / 9.15e-06 = 0.0157
+  => r_T = 0.107, r_sg = 0.0157 (limit 0.1): reading (N), not shown
+
+Reading 2 (PT1's quadrature term at Omega = 10): q10 = V(10, 10) - V(10, 8)
+  3Po 'nuclear': V(10,10) -0.015436703190, V(10,8) -0.015436702650, q10 -5.393e-10 (Omega = 6: +4.446e-10)
+    2|q10| 1.08e-09 against PT1's quadrature 8.89e-10 + noise 5.75e-08 = 5.84e-08; checks (7) pass, (8) pass; noise at order 10 5.75e-08
+    => reading (S), covered
+    plain: order 10 - order 8 = +3.797e-11 (Omega = 6: -2.061e-11)
+  3Po 'full' (in use): V(10,10) -0.015961475295, V(10,8) -0.015961474493, q10 -8.022e-10 (Omega = 6: -2.671e-09)
+    2|q10| 1.60e-09 against PT1's quadrature 5.34e-09 + noise 1.39e-09 = 6.74e-09; checks (7) pass, (8) pass; noise at order 10 1.39e-09
+    => reading (S), covered
+    plain: order 10 - order 8 = +3.797e-11 (Omega = 6: -2.061e-11)
+  1Po 'nuclear' (in use): V(10,10) -0.057030328435, V(10,8) -0.057030328319, q10 -1.161e-10 (Omega = 6: -9.433e-11)
+    2|q10| 2.32e-10 against PT1's quadrature 1.89e-10 + noise 4.49e-10 = 6.37e-10; checks (7) pass, (8) pass; noise at order 10 4.52e-10
+    => reading (S), covered
+    plain: order 10 - order 8 = -2.308e-10 (Omega = 6: -2.385e-10)
+
+As information: check C at Omega = 10, order 8 -> 10; at Omega = 6 (PT1), check D's gap and check C, order 8 -> 10
+    3Po: check C 1.20e-04 -> 1.15e-06; Omega = 6: check D 5.93e-05 -> 7.43e-07, check C 2.23e-05 -> 1.17e-07
+    1Po: check C 1.20e-04 -> 1.15e-06; Omega = 6: check D 5.93e-05 -> 7.43e-07, check C 2.20e-05 -> 1.15e-07
+
+Every number here is an estimate; no printed value is used or compared here. PT3 gives no value.
