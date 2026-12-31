@@ -10235,3 +10235,40 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without those (NOTES 79h): a new rule for PT1's rows on the larger basis with a better-conditioned check D, run on a new row in four parts and pushed before its parts. Or, as before, PS1's ³Dᵒ row on larger bases.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-31 17:46 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 71)
+- Did:
+  - CI's last completed run on main was cancelled (at a20c151), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Run 70 showed that the self-check that blocked the larger basis (check D) is badly conditioned there. Its random test vector's tiny errors pass twice through a nearly singular matrix. The rows in use do not have that problem.
+  - Rule PT7 forms the same two rows again on the larger basis (Ω = 12), with a better-built check (check D'). It is the same identity with the test function on one side only, so it is linear in those errors, as the rows are. The old check is kept as information.
+  - PT7 also adds up the integration in chunks of 1,000 points instead of 1,500. The points are the same; only the order of addition changes. That makes the row new, and tests whether the old check's gap comes from the order of addition.
+  - PT7 was pushed at 17:06:56 UTC, before any part, with its value, uncertainty, checks, one reading and a forecast fixed. Four one-thread parts ran at once (19.5 minutes each), then one merge (9.4 minutes).
+  - Each output was committed as produced.
+- Found:
+  - **PT7 gives no value.** The new check failed: the two ways of computing the same sum agree only to 2 parts in 100 (limit 1 in 1,000). So PT1's rows stay in use, unchanged. Every other check passed.
+  - **Why it failed, a reading:** both forms of the check use a test function that is enormous on this basis. Its sums are 10¹⁰ to 10²⁷ times larger than the rows, so their rounding is huge against the rows. I designed the new check by analogy with the rows and did not foresee this. A test function with each basis function scaled to unit size should fix it.
+  - **The old check's gap is rounding, not integration error.** The points were the same and only the rounding changed, yet the gap shrank 4-fold and 21-fold. Integration error could not change like that. This answers run 70's open question.
+  - But the parts ran on another kind of CPU than PT4's, so I cannot say which rounding (order of addition, or the CPU's arithmetic) dominates.
+  - **The rows themselves barely move under rounding:** 40 to 1,100 times less than their noise terms. This is the first direct measurement at this basis. It is information, not a value.
+  - Nothing changes in any value, total or table. It cannot matter for the anomaly (0.477 MHz).
+  - New claim P-287 (derived). Not blind: the earlier rows and readings were known, so the rows were foreseen. Not checked by the blind checker W5c or an expert.
+  - **Mistakes** (none changed a value):
+    - I designed the new check without knowing its scale.
+    - The reading's label assumed only the chunk would change, not the CPU.
+    - The forecast was wrong on the new check, so on the values, and on how far two rows moved.
+    - Before the push, one test used too small a planted error. I fixed the test; the rule was unchanged.
+    - One wait passed the shell's time limit. One push was refused for an uncommitted edit and repeated.
+  - **Tests:**
+    - The fast set, in two parallel halves on the rule's commit (8cc474a, 17:09 to 17:44 UTC, in a separate copy of the repository, beside the parts and the merge): 3,675 passed, 34 skipped, none failed.
+    - No existing code or test file was changed. New: the rule and `tests/test_w5_pt7.py` (15 passed: 14 fast in about 16 s, one slow in about 8 s), 11 of them before the push, all in full on the committed outputs.
+    - The tests that read the claims, the task list and the journal passed on the final text (`test_agent_tools.py`, `test_w2_gate_summary.py`, `test_w3c_el2p_value.py`, `test_n2_tn_assembly.py`, `test_w2_bethe_spark.py`).
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 70, $633.58. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 70: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Also for the owner, unchanged (NOTES 72h item 2): how S_HR's uncertainty is set.
+  - Without those (NOTES 80h): a rule whose check uses a test function at the rows' scale, with its scales recorded, tried first on the basis where the old check passed (Ω = 10), then on a new Ω = 12 row in parts. Or, as before, PS1's ³Dᵒ row on larger bases.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

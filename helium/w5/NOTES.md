@@ -6414,3 +6414,103 @@ Tests: `tests/test_w5_pt5.py`, 16 tests (14 fast in about 2 s; 2 slow: the whole
      Either needs a new quadrature, because sy depends on y. PT4's rows cannot be re-used for a value: they and their gaps are known.
    - Long-double sums are not needed for the rows on this evidence, but they would remove check D's failure if a later rule keeps check D as it is.
    - As before: PS1's plain ³Dᵒ (Q_B) row (u 9.8 × 10⁻⁵) on larger D bases (a D-only version of PS1's code); the ³Fᵒ row at Ω_F = 12 (`needs-spark`); double-double rows for a fourth 2³S step (`needs-spark`).
+
+## 80. Run 71 (2026-12-31, GitHub Actions run 53003132156; Claude Opus 5.5, max effort)
+
+### 80a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 8cc474a | Rule PT7 (`pt7_spin_rows_chunk1000_p.py`) and `tests/test_w5_pt7.py` (11 tests, run before the push): PT1's transformed ³Pᵒ (Q_B) and ¹Pᵒ (Q_C) rows of 2³P at (Ω, order) = (12, 10), formed anew in four one-thread parts with chunks of 1000 points; check D replaced by check D'; value, u, checks, a reading, a use clause and a forecast fixed before any part; pushed at 17:06:56 UTC |
+| 3c478e5 | PT7's four parts (`pt7_rows/parts/`), committed as produced; with `tests/test_w5_pt7.py` extended while they ran (the rule unchanged) |
+| 4d08dc4 | PT7's row, merged once from the four parts (`pt7_rows/pt7_O12_n10_c1000.json`), committed as produced |
+| f823b66 | PT7 applied once: `pt7_value.json` and `pt7_value_output.txt`, committed as produced: **check (5'b) fails, so PT7 gives no value** |
+| (next) | This record, claim P-287, the task entry, the journal entry |
+
+Estimates. Internal: PT7 reads only our own committed rows and values; no printed value enters. PT7 changes no total or table. E₂ was not touched; the owner's decision (21g) is still pending.
+
+**Why this step.** 79h items 1 and 2 wait for the owner. Item 3's first entry asked for a rule with a better-conditioned check D, run on a new (12, 10) row in parts and pushed before its parts. 79h offered two forms. Before writing the rule I looked at both again:
+- (b), check D's limit applied beyond the gap of one double rounding of sy*, cannot pass: PT5's one-rounding gap (V4, 1.8 × 10⁻⁷ and 5.9 × 10⁻⁷) is 500 to 5,000 times below the failed gap, so subtracting it changes nothing.
+- (a), y in the span of the lowest generalized eigenvectors, keeps the exact vector sy* small in the nearly dependent directions, but the harm comes from sy's error δ, and δ's per-component rounding is not small there just because y is smooth. Whether (a) helps could not be told without a measurement, and it needs the eigenvectors of a nearly singular pencil at N = 910.
+- So PT7 uses a third form, check D': the same identity with u on one side only (PT1's identity with u_c = B y and u_d = 0). It is linear in δ, as the rows are in their own errors, so δ does not pass twice through the resolvent. It drops only the ⟨g|P u⟩ term (gyy), which PT1's check D tested at Ω = 6, 8 and 10 and PT3's at (10, 10).
+- A row with PT1's chunk (1500) would be PT4's bit for bit (PT5's check 3), so it would hold nothing new. With chunks of 1000 the points and weights are the same, but every sum is added in another order. That makes the row new (it differs from PT4's by rounding only) and tests 79d's open question directly: does check D's quadratic gap come from the order in which the sums are added (it changes with the chunk), or is it fixed by the values at the points (it does not)?
+
+Not blind: PT1's to PT4's rows, values, u, check numbers and outputs and PT5's and PT6's readings were known, so the rows were foreseen to rounding (they differ from PT4's only in the order of addition), and with them every check except the two new ones. Not known: the cross form's gap in any row (no code had computed it), and any sum at (12, 10) with chunks of 1000.
+
+### 80b. Rule PT7 (docstring of `pt7_spin_rows_chunk1000_p.py`, pushed in 8cc474a)
+
+- **Row**, fixed in the rule: (Ω, order) = (12, 10) with chunks of 1000 points, from exactly the four parts k = 0 to 3 (the chunks c with c mod 4 = k; one process and one thread each), merged once (two threads). PT1's code and settings otherwise unchanged (noise size 10⁻¹³ with seed 20261231, check D's y from seed 20261230, check B on). The parts use `pt_split_p`'s `part_points`, `rule_replaced`, `encode` and `merge_sums` unchanged; `form_part` and `form_merged_row` are its `run_part` and `merged_row` with the chunk as a parameter.
+- **The assembly** is `pt_transformed_p.assemble_variant` copied as `assemble_variant_x`, with the cross form added. Every other number it returns is the original's, bit for bit (tested).
+- **Check D'**, in place of PT1's check D: (5'a) check D's first part, unchanged (s_gy against 3 (H − E S) y, to 10⁻⁴ of its largest component); (5'b) the cross form T_x[c][d] = F(s_a,c − s_gy, s_a,d) − (2/(3 s_ref)) ⟨P u|a_d⟩ equals the plain form to 10⁻³ of its scale (PT1's limit), for both families and variants.
+- **Value, u and checks (1) to (4), (6a) to (6c), (6e), (7) to (9):** PT4's, unchanged (`pt4.variant_value`, `pt4.input_checks`); (6d') is PT4's (6d) for chunks of 1000 (4,260 chunks, 4,259,960 points).
+- **Reading RQ**, fixed in advance: r = g7/g4, check D's quadratic gap ('full') in this row over PT4's, per family: "summation order" if |r − 1| ≥ 0.1, "fixed by the points" if |r − 1| ≤ 0.01, else "not decided". Formed only if PT4's committed row has the same state.
+- **Use:** PT7 changes no total or table; if it gives a value for a row, a later rule, pushed before its values, may put it in S_spin(2³P) in place of PT1's.
+- **Forecast** (not part of the rule): each part 20 to 35 minutes and under 2.5 GB; the merge 8 to 15 minutes and under 3 GB; the rows within 10⁻⁸ of PT4's, relative; every check passes, (5'b) between 10⁻⁹ and 10⁻⁵; so a value for both rows ('full' ³Pᵒ near −0.015 992 641 with u near 6.3 × 10⁻⁵; ¹Pᵒ near −0.057 030 349 with u near 3.3 × 10⁻⁷); RQ "summation order" for both families.
+
+### 80c. PT7's parts, row and result (`pt7_value_output.txt`; estimates)
+
+- **The parts:** four processes at once, one thread each, 17:07 to 17:27 UTC: 1,161 to 1,174 s each, peak 1.97 GB each, Intel Xeon 6975P-C, 1,065 chunks and 1,065,000 points each (part 3: 1,064,960). The fast test set ran beside them at the lowest priority. **The merge:** 561 s (the state and exact matrices 154 s), two threads, peak 2.43 GB, 17:28 to 17:38 UTC. N = 910 and PT4's energy string (the same state).
+- **Check (5'b), the cross form, fails: 2.44 × 10⁻² (³Pᵒ) and 1.92 × 10⁻² (¹Pᵒ) of its scale, against the limit 10⁻³. So PT7 gives no value for either row, and PT1's rows stay the ones in use.** Every other check passes: (1) norm 2.4 × 10⁻¹¹; (2) check A 2.3 × 10⁻¹⁶; (3) check B 2.1 × 10⁻¹⁵; (4) check C 2.6 × 10⁻⁶; (5'a) check D's s_g part 5.21 × 10⁻⁸; (6a) to (6c), (6d') and (6e); and, per variant, (7), (8) and (9).
+- **The two forms of check D, with their scales** (the same for both variants):
+
+| Form | ³Pᵒ: gap / scale | ³Pᵒ: gap; scale | ¹Pᵒ: gap / scale | ¹Pᵒ: gap; scale |
+|---|---|---|---|---|
+| cross form (5'b) | 2.44 × 10⁻² | 1.03 × 10⁹; 4.24 × 10¹⁰ | 1.92 × 10⁻² | 2.07 × 10⁶; 1.08 × 10⁸ |
+| quadratic form (PT1's check D; information) | 7.45 × 10⁻⁵ | 1.74 × 10²³; 2.33 × 10²⁷ | 1.38 × 10⁻⁴ | 3.22 × 10²³; 2.33 × 10²⁷ |
+
+  The rows' own forms are of order 10⁻²; the plain ³Pᵒ row is −0.0147.
+- **Reading RQ: "summation order" for both families.** Check D's quadratic gap is r = 0.252 times PT4's for ³Pᵒ (7.45 × 10⁻⁵ against 2.96 × 10⁻⁴) and r = 0.048 times for ¹Pᵒ (1.38 × 10⁻⁴ against 2.87 × 10⁻³). Its s_g part is PT4's to four digits (5.213 × 10⁻⁸).
+- **The rows, information only** (no value; candidates as the rule would have formed them), against PT4's:
+
+| Row, variant | V(12, 10) | change from PT4's | noise term | change / noise | candidate u |
+|---|---|---|---|---|---|
+| ³Pᵒ 'full' | −0.015 992 637 999 | +3.2 × 10⁻⁹ | 6.1 × 10⁻⁷ | 0.005 | 6.29 × 10⁻⁵ |
+| ³Pᵒ 'nuclear' | −0.015 539 170 689 | +8.7 × 10⁻⁸ | 3.5 × 10⁻⁶ | 0.025 | 5.62 × 10⁻⁴ |
+| ¹Pᵒ 'nuclear' | −0.057 030 348 851 | +2.7 × 10⁻¹⁰ | 3.0 × 10⁻⁷ | 0.0009 | 3.43 × 10⁻⁷ |
+
+  The plain rows moved by −7.1 × 10⁻¹⁰ (³Pᵒ) and −1.5 × 10⁻¹¹ (¹Pᵒ).
+- **The forecast:** right on the memory, the merge's time, checks (1) to (4), (5'a) and (6) to (9), RQ, and the ¹Pᵒ row's change (4.7 × 10⁻⁹ relative). Wrong on (5'b) (2 × 10⁻², not between 10⁻⁹ and 10⁻⁵), so on the values; on the ³Pᵒ rows' change (2.0 × 10⁻⁷ and 5.6 × 10⁻⁶ relative, not within 10⁻⁸); and, narrowly, on the parts' time (19.4 to 19.6 minutes, not 20 to 35).
+
+### 80d. What this shows (readings, not results)
+
+- **PT7 gives no value.** Its rule fixed check D' as the condition, and D' failed. PT1's rows (u 1.29 × 10⁻⁴ for ³Pᵒ) stay in use, unchanged. Nothing changes in any value, total or table. It cannot matter for the anomaly (0.477 MHz).
+- **Check D' failed for a reason I did not foresee: its scale.** Both forms of check D test the identity on u = B y, and with y random (unit normal weights) on this basis that function is enormous. The cross form's scale is 4.2 × 10¹⁰ (³Pᵒ) and the quadratic form's 2.3 × 10²⁷, against rows of order 10⁻². Double-precision rounding of sums that large is huge against the rows. Being linear in s_gy's error did not help: that error enters through the plain sum's solution vector, and the cross form's own scale is a sum with large cancellation. I designed D' by analogy with the rows, whose columns do not contain B y. PT1's code never recorded these scales, so they were first seen here.
+- **A reading, not tested:** the size comes from y's unit weights on unnormalized basis functions, which at Ω = 12 have powers up to 12 and so very large norms. A check D with y_m scaled by 1/√S_mm (each basis function with unit norm), or y in the span of the lowest generalized eigenvectors (79h (a)), would test the identity at the rows' scale.
+- **Check D's quadratic gap is rounding, not quadrature error.** The points and weights were the same as PT4's, and the gap changed 4-fold (³Pᵒ) and 21-fold (¹Pᵒ). A quadrature error would not change. This answers 79d's open question. Its s_g part, set by the largest component's quadrature error, did not change.
+- **But RQ's label says more than this shows.** PT4's parts ran on an AMD EPYC 9V74, PT7's on an Intel Xeon 6975P-C. So the change mixes the chunk size with the CPU's own arithmetic (its BLAS kernels and vector math). Both are rounding. Which one dominates, the order of addition or the CPU, is not shown.
+- With chunks of 1000 on this CPU, PT1's original check D would have passed (7.5 × 10⁻⁵ and 1.4 × 10⁻⁴ against 10⁻³). That is chance in the rounding, not a cure, and no rule uses it.
+- **The rows' own rounding, measured directly for the first time at Ω = 12:** another order of addition and another CPU moved the rows by 3.2 × 10⁻⁹ ('full' ³Pᵒ), 8.7 × 10⁻⁸ ('nuclear' ³Pᵒ) and 2.7 × 10⁻¹⁰ (¹Pᵒ), 40 to 1,100 times below their noise terms. This supports 79d: the rows are robust to rounding at this basis, and check D's failures say little about them. It is not a value; check D, in some form, is still a condition for one.
+
+### 80e. Limits
+
+- Check D' is linear in s_gy's error, like the rows in theirs. So it cannot see an error that shows only in the quadratic form. The quadratic form's extra term, ⟨g|P u⟩ (gyy), was tested by PT1's check D at Ω = 6, 8 and 10 and by PT3's at (10, 10), not at Ω = 12; its code does not depend on Ω.
+- Reading RQ compares two rows that differ in the chunk and in the CPU type. A change of the gap shows rounding, since a quadrature error is fixed by the points and weights. It does not show which rounding: the order of addition, or the CPU's own arithmetic at each point and in its BLAS kernels.
+- Check D and D' use one random y (seed 20261230), as in PT1.
+- One CPU type for the parts and the merge (Intel Xeon 6975P-C; PT4's ran on an AMD EPYC 9V74, see 80d).
+
+### 80f. Mistakes and corrections in run 71
+
+None changed a value.
+- **Check D' was designed without its scale.** I expected its gap to behave like the rows' response (forecast 10⁻⁹ to 10⁻⁵). But D' contains B y, as check D does, and its scale (4.2 × 10¹⁰) is set by that function, not by the rows. The rule stands as pushed and gives no value.
+- RQ's label "summation order" was fixed for a comparison in which only the chunk changed. The parts ran on another CPU type than PT4's, which the rule allowed but its reading did not foresee (80d).
+- The forecast was also wrong on the ³Pᵒ rows' change from PT4's and, narrowly, on the parts' time.
+- Before the push, my first planted-error test used a factor 1.01, whose ³Pᵒ gap (9.9 × 10⁻⁴) is just below the limit. I set it to 1.05 before the push; the rule was not changed.
+- One wait passed the shell's 2-minute limit; it only slept. One push was refused because the task list had an uncommitted edit; I stashed it and pushed again (no content changed).
+
+### 80g. Status of the claims
+
+New claim, at `derived`, not checked by W5c or an expert:
+- **P-287** (rule PT7): no value. Check (5'b), the cross form, fails at (12, 10) (2.4 × 10⁻² and 1.9 × 10⁻² against 10⁻³); every other check passes. Reading RQ "summation order": check D's quadratic gap changed 4-fold and 21-fold with only the rounding changed, so it is rounding, not quadrature error (with a CPU change mixed in). The rows moved from PT4's by 40 to 1,100 times less than their noise terms. PT1's rows stay in use.
+
+P-283 to P-286 stand as their rules' records. P-286's reading (check D's gap is sy's error passed twice through the resolvent; the rows are robust) is supported by PT7's rows; its open question (rounding or an order-independent quadrature error) is answered: rounding. P-258 (PT1) and its rows in S11 to S17 are unchanged.
+
+Tests: `tests/test_w5_pt7.py`, 15 tests (14 fast, about 16 s; one slow, about 8 s): the constants; the parts cover the rule in chunks of 1000; the copied assembly is the original's bit for bit; with check D's inputs replaced by their exact counterparts both forms of check D close (below 10⁻¹⁰); a planted error in each of the cross form's inputs shows above the limit; check D' and RQ on made-up rows; refusals; the rule's code end to end on a stand-in made from PT4's committed row; the committed parts, row and value reproduced; split and merge with chunks of 1000 against the unsplit row at a tiny basis (slow). The first 11 were run before PT7's push.
+
+### 80h. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **For the owner (72h item 2):** how S_HR's u is set; unchanged.
+3. **Without those:**
+   - PT1's ³Pᵒ (Q_B) row (u 1.29 × 10⁻⁴) stays the largest piece of S_spin(2³P)'s u. The next step is a rule whose check D tests the identity at the rows' scale: y_m = ξ_m/√S_mm (each basis function with unit norm), or y in the span of the lowest generalized eigenvectors. It needs a new row in parts (about 20 minutes per part on this runner's CPU, plus a 10-minute merge), pushed before its parts. Its scales should be recorded, and measured first at (10, 10), where check D passed, before (12, 10).
+   - PT7's rows cannot be re-used for a value: they, their checks and their gaps are known.
+   - As before: PS1's plain ³Dᵒ (Q_B) row (u 9.8 × 10⁻⁵) on larger D bases (a D-only version of PS1's code); the ³Fᵒ row at Ω_F = 12 (`needs-spark`); double-double rows for a fourth 2³S step (`needs-spark`).
