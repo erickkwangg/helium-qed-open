@@ -1,0 +1,29 @@
+W5 run 56: rule SQ2 (helium/w5/sq2_order6.py): rows of S_HR(2^3P) at quadrature order 6 at Omega = 8, 10 and 12, a test of whether the quadrature's error moves with the basis by as much as D12; estimates; a measurement, no value of S_HR; no printed number here
+
+'both' value by (Omega, order):
+  Omega =  2: order 6: 190.813775660958  order 8: 190.817133409568  order 10: 190.817219074740
+  Omega =  8: order 6: 190.795182138203  order 8: 190.798506768211  order 10: 190.798592081747
+  Omega = 10: order 6: 190.795203582251  order 8: 190.798525836956
+  Omega = 12: order 6: 190.795159312273  order 8: 190.798485134009
+
+new rows: Omega, N, norm - 1, C3, C4 (three parts), noise changes (recorded, not used), seconds of the parts and of combine
+   8   330  -2.2e-06  1.8e-04  +1.9e-05 +3.9e-06 +2.5e-06  [-1.20e-09, +6.28e-10, -1.23e-10]  [1067] s, 21 s
+  10   572  -2.2e-06  2.9e-04  +1.9e-05 +3.9e-06 +2.5e-06  [-7.89e-08, +2.73e-08, -3.14e-08]  [653, 672] s, 66 s
+  12   910  -2.2e-06  7.3e-04  +1.9e-05 +3.9e-06 +2.5e-06  [-6.95e-06, +2.49e-05, +2.15e-05]  [1146, 1150, 1143, 1160] s, 167 s
+
+order step 6 -> 8, delta6 = s(Omega, 8) - s(Omega, 6), by part of the 'both' form:
+  value   Omega 2: +3.357749e-03  Omega 8: +3.324630e-03  Omega 10: +3.322255e-03  Omega 12: +3.325822e-03
+  smooth  Omega 2: +1.240488e-04  Omega 8: +1.081924e-04  Omega 10: +1.054300e-04  Omega 12: +1.088345e-04
+  scalar  Omega 2: +3.233700e-03  Omega 8: +3.216438e-03  Omega 10: +3.216825e-03  Omega 12: +3.216987e-03
+order step 8 -> 10, delta8 = s(Omega, 10) - s(Omega, 8):
+  value   Omega 2: +8.566517e-05  Omega 8: +8.531354e-05
+  smooth  Omega 2: +1.336266e-06  Omega 8: +1.169283e-06
+  scalar  Omega 2: +8.432891e-05  Omega 8: +8.414425e-05
+
+checks: 1_rows pass, 2_norm pass, 3_c3_c4 pass, 4_committed_rows pass, 5_order_steps_fall pass
+
+q(2) = +0.02551, q(8) = +0.02566; q = 0.02566
+Delta12 = delta6(12) - delta6(10) = +3.567e-06; Delta10 = delta6(10) - delta6(8) = -2.375e-06
+X12 = q |Delta12| = 9.153e-08 against D12 = -4.070e-05: X12/|D12| = 2.249e-03 (lines: A at 4.070e-06, B at 2.035e-05)
+  printed, not part of the reading: |Delta12| / |D12| = 8.764e-02 (without q); X10 = 6.095e-08 against D10 = +1.907e-05: X10/|D10| = 3.196e-03
+reading: (A) the quadrature does not explain D12: D12 is a basis step, and SQ1's correction carries to Omega = 12 at this level; next, a third basis step (Omega = 14) at order 8, under a rule pushed first

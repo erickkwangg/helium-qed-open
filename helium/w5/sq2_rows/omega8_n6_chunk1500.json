@@ -1,0 +1,99 @@
+{
+ "state": "2^3P",
+ "omega": 8,
+ "N": 330,
+ "E": "-2.133164190509233928254",
+ "quadrature_n": 6,
+ "chunk": 1500,
+ "rule": "log",
+ "kappa": 8.0,
+ "mu": -0.5,
+ "S_HR_free_both": "190.795182138203",
+ "S_HR_free_ket": "190.795642201846",
+ "S_HR_free_bra": "190.796816804751",
+ "S_HR_Q_only_weak": "190.805925682807",
+ "S_HR_weak": "190.794360654459",
+ "S_HR_pwave": "190.793868324122",
+ "S_HR_SP1_form": "190.806001969866",
+ "S_HR_plain": "178.105738430167",
+ "forms": {
+  "Q_only": {
+   "value": 190.80592568280738,
+   "smooth": 3.5259263885245358,
+   "scalar": 187.27999929428285,
+   "asymmetry": 0.0
+  },
+  "ket": {
+   "value": 190.79564220184574,
+   "smooth": 4.0168830008556125,
+   "scalar": 186.77875920099012,
+   "asymmetry": 0.0
+  },
+  "bra": {
+   "value": 190.7968168047509,
+   "smooth": 3.3154755008410124,
+   "scalar": 187.4813413039099,
+   "asymmetry": 0.0
+  },
+  "both": {
+   "value": 190.79518213820344,
+   "smooth": 3.7224480355539886,
+   "scalar": 187.07273410264946,
+   "asymmetry": 0.0
+  }
+ },
+ "noise_change_both": -1.2012897343538498e-09,
+ "noise_eps": 1e-16,
+ "psi_gp": -1.1540436494230027e-05,
+ "psi_gP": -1.2057850858070613e-08,
+ "gP_psi_points": -1.4130865502046244e-08,
+ "U_R": -1.205785109524258e-08,
+ "U_norm2": 0.027142011321515152,
+ "U_mean": -0.13972162294199614,
+ "scalars": {
+  "qf": 15.809947098358444,
+  "qfp": -189.27230901407518,
+  "qg_w": 16.058985813332484,
+  "Ufp": 0.2328652349409417,
+  "Uf": 0.008378187594445696,
+  "gQ_U": 0.03354685729397814,
+  "gP_Q": 0.03354593879782588,
+  "gP_U": 0.011579111504037806
+ },
+ "checkC3_rel": 0.0001846638661390675,
+ "checkC3_kin_rel": 0.0041520462834627285,
+ "checkC4_gPq_rel": 1.9066759146937556e-05,
+ "checkC4_gPU_rel": 3.904524781828622e-06,
+ "checkC4_lap_rel": 2.514851569383916e-06,
+ "lap12_minus_lap21": -4.440892098500626e-16,
+ "checkD2_dev": -224790.10573843017,
+ "checkD2_scale": 2.3132243362113428e+16,
+ "norm_ratio": 0.999997778886685,
+ "ortho_check": 3.820886214250601e-16,
+ "committed_weak_row": null,
+ "checkE2_dev": null,
+ "seconds_quadrature": 17,
+ "seconds": 21,
+ "label": "rule SQ2's row (sq2_order6.py): S_HR of 2^3P in run 47's forms at quadrature order 6, basis-function sums in long double (SP6's code), from 1 part(s); the noise factor formed in long double (SP7's)",
+ "noise_ld": true,
+ "noise_changes_both": [
+  -1.2012897343538498e-09,
+  6.279767816863568e-10,
+  -1.234736757282917e-10
+ ],
+ "H_R": -1.9673315826009727,
+ "H_R_prime": 63.277320853788865,
+ "arithmetic": "longdouble",
+ "sp6_parts": {
+  "of": 1,
+  "check": "parts 0..0 of 1 cover chunks 0..613 once",
+  "E_parts": "-2.133164190509233928254",
+  "N_parts": 330,
+  "threads": [
+   "1"
+  ],
+  "seconds_parts": [
+   1067
+  ]
+ }
+}
