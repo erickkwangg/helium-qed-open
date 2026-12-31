@@ -10097,3 +10097,35 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without those (NOTES 75k): rule S17, which puts PS6's row into the 2³P total and the table (small). Then the largest remaining piece of the spin sum's uncertainty, PT1's ³Pᵒ row, at Ω = 12 under a new rule; or PS1's ³Dᵒ row on larger bases.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-31 14:20 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 67)
+- Did:
+  - CI's last completed run on main was cancelled (at 3d0f4b5), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - First, the small step run 66 left: rule S17 puts run 66's sharper ³Fᵒ spin row (PS6, Ω_F = 11) into the 2³P total and the per-term table. Pushed at 13:36 UTC, before its values; then the table.
+  - Then the largest remaining piece of the spin sum's uncertainty, the ³Pᵒ (Q_B) row. Rule PT2 runs rule PT1's transformed sum one state basis further (Ω = 12). It was pushed at 13:41 UTC, before its row, with its value, uncertainty, checks and a forecast fixed. One row of 34 minutes ran in the background.
+  - Each output was committed as produced.
+- Found:
+  - **S17: every guard passes.** The uncertainty of 2³P's spin sum falls from 4.41 to 4.26 × 10⁻⁴ α⁷m. The 2³P total's falls from 1.116 to 1.100 × 10⁻³ (0.152 to 0.150 kHz); its value moves by −0.001 kHz. This was known in advance: S17 is arithmetic on committed numbers.
+  - **The table:** the ³Fᵒ row, now PS6's, still agrees with the paper (0.72 U; before, 0.69 U). The counts do not change.
+  - **PT2 gives no value.** One of its built-in self-checks (PT1's check D) fails at the larger basis. Two ways of computing the same sum must agree to 1 part in 1,000; they agree only to 3 parts in 1,000. At the smaller bases they agreed to about 1 part in 10,000. So PT1's rows stay in use.
+  - The rows' sensitivity to rounding also jumped 60 to 640 times from Ω = 10 to 12. My reading is that the double-precision sums lose accuracy at this basis size. A larger basis would need those sums in higher precision, checked first against PT1's committed row.
+  - The forecast was right on the time, the memory, the main row's size and the variants' agreement. It was wrong on the self-check that failed.
+  - New claims P-282 (S17 and the table) and P-283 (PT2, no value), both derived. Not blind: the earlier rows and values and the printed row were known. Not checked by the blind checker W5c or an expert.
+  - **Mistakes** (none changed a value):
+    - PT2's text says PT1's matrices grow about as N³; they grow about as N^1.9. This is only in its time estimate.
+    - One PT2 test compared two floating-point routes exactly and failed. I fixed the test before its commit; the rule was unchanged.
+    - One wait passed the shell's time limit; it only slept.
+  - **Tests:**
+    - The fast set, in two parallel halves on the run's starting commit (468f74a, 13:35 to 13:49 UTC, in a separate copy of the repository; PT2's row ran beside it from 13:42): 3,516 passed, 34 skipped, none failed.
+    - Changed: `table_w5.py` and `tests/test_w5_table.py` (68 passed, about 2.4 s). New: the two rules, `tests/test_w5_s17.py` (14 passed, about 12 s; one marked slow) and `tests/test_w5_pt2.py` (18 passed, about 1 s), all in full on the final code with the committed rows and values.
+    - The tests that read the claims, the task list and the journal passed on the final text (`test_agent_tools.py`, `test_w2_gate_summary.py`, `test_w3c_el2p_value.py`, `test_n2_tn_assembly.py`, `test_w2_bethe_spark.py`).
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 66, $602.83. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 66: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Also for the owner, unchanged (NOTES 72h item 2): how S_HR's uncertainty is set.
+  - Without those (NOTES 76k): the transformed sum with higher-precision sums, first reproducing PT1's Ω = 10 row, then Ω = 12 under a new rule (perhaps on the DGX Spark); or PS1's plain ³Dᵒ row on larger bases, which needs a D-only version of its code.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress
