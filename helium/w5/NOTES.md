@@ -6514,3 +6514,111 @@ Tests: `tests/test_w5_pt7.py`, 15 tests (14 fast, about 16 s; one slow, about 8 
    - PT1's ³Pᵒ (Q_B) row (u 1.29 × 10⁻⁴) stays the largest piece of S_spin(2³P)'s u. The next step is a rule whose check D tests the identity at the rows' scale: y_m = ξ_m/√S_mm (each basis function with unit norm), or y in the span of the lowest generalized eigenvectors. It needs a new row in parts (about 20 minutes per part on this runner's CPU, plus a 10-minute merge), pushed before its parts. Its scales should be recorded, and measured first at (10, 10), where check D passed, before (12, 10).
    - PT7's rows cannot be re-used for a value: they, their checks and their gaps are known.
    - As before: PS1's plain ³Dᵒ (Q_B) row (u 9.8 × 10⁻⁵) on larger D bases (a D-only version of PS1's code); the ³Fᵒ row at Ω_F = 12 (`needs-spark`); double-double rows for a fourth 2³S step (`needs-spark`).
+
+## 81. Run 72 (2026-12-31, GitHub Actions run 53011000302; Claude Opus 5.5, max effort)
+
+### 81a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 7df0ae1 | Rule PS7 (`ps7_do_rows_p.py`) and `tests/test_w5_ps7.py` (16 tests, one slow; 14 run by pytest before the push, the slow test's comparison run as a script, the test of the committed files skipped): rule PS1's plain ³Dᵒ (Q_B) row of 2³P on larger ³Dᵒ bases, Ω_D = 8 to 12 at PS1's value state (Ω = 10), with a state step and a quadrature order; value, u, seven checks, a forecast and a use clause fixed before any row; pushed at 18:00:04 UTC |
+| 9da6cbe | PS7's seven rows (`ps7_rows/`), committed as produced |
+| 427efe9 | PS7 applied once: `ps7_value.json` and `ps7_value_output.txt`, committed as produced: **every check passes** |
+| (next) | This record, claim P-288, the task entry, the journal entry |
+
+Estimates. Internal: PS7 reads only our own committed rows and PS1's committed row; no printed value enters it. PS7 changes no total or table. E₂ was not touched; the owner's decision (21g) is still pending.
+
+**Why this step.** 80h items 1 and 2 wait for the owner. Item 3 offered two steps. I did not take the first, a PT rule whose check D tests the identity at the rows' scale. PT2, PT4 and PT7 each gave no value on that check. 80h asks for the new check's scales to be measured first at (10, 10), and a (12, 10) row in parts takes about 30 minutes besides. I took the second: PS1's plain ³Dᵒ (Q_B) row, the third-largest piece of S_spin(2³P)'s u (9.8 × 10⁻⁵ of 4.26 × 10⁻⁴, S17), on larger ³Dᵒ bases. This is the measurement PS3 to PS6 made for the ³Fᵒ row, with a D-only version of PS1's code. PS1's last step (D10 = −2.45 × 10⁻⁵) grew the state basis (Ω 8 → 10) and the ³Dᵒ basis (Ω_D 6 → 8) together. PS7 holds the state at Ω = 10 and grows Ω_D alone.
+
+Not blind: PS1's four rows, values and u were known, among them the ³Dᵒ rows (−0.000 964 830, −0.001 008 678, −0.001 033 171). So was the fact that run 6 compared PS1's rows with the printed ones (all about twice the printed value, M3); I did not open `compare_ps1`'s output in this run. Also known: the ³Dᵒ basis sizes at Ω_D = 8 to 13 (counted before the push, without any matrix, source vector or row) and the timings of PS3's to PS6's ³Fᵒ rows. No ³Dᵒ row beyond Ω_D = 8 existed before the push.
+
+### 81b. Rule PS7 (docstring of `ps7_do_rows_p.py`, pushed in 7df0ae1)
+
+- **Rows**, fixed in the rule, (Ω, Ω_D, order): (10, 8, 8), (10, 9, 8), (10, 10, 8), (10, 11, 8), (10, 12, 8) (N_d = 495, 660, 858, 1,092, 1,365); a state step (8, 10, 8); a quadrature order (10, 10, 10). Each once, one thread, with a host record and peak memory.
+- **Code:** PS1's ³Dᵒ code path (`ps_sources.source_vectors` and `unit_forms`, restricted to ³Dᵒ). It uses the same quadrature, chunk, unit operators of family B, symmetric traceless part, projection with the triplet sign, exact matrices (`singlet_odd.build_components_sigma(d_basis, −1)`), 512-bit solve, normalization, noise size and noise seed (20261231), and the same row formula. It also records each diagonal form's arb radius. One test before the push, not a production row: at (3, 2, 4) it equals `ps_sources.row`'s ³Dᵒ row bit for bit.
+- **Value:** V(10, 12, 8). **u**, added linearly:
+  - the basis term, the largest of 2|D12|, 11|D12| (the tail of a 1/Ω_D sequence after Ω_D = 12) and the power tail |c| 12⁻ᵖ through Ω_D = 10, 11, 12;
+  - the state term 4|V(10, 10, 8) − V(8, 10, 8)|;
+  - the order term 2|V(10, 10, 10) − V(10, 10, 8)|;
+  - the noise term and half the asymmetry (PS1's terms).
+- **Checks** (any failure: no value):
+  - (1) the quadrature gives the state's norm;
+  - (2) Cauchy–Schwarz;
+  - (3) both diagonal forms negative;
+  - (4) noise and half asymmetry each at most 1 % of |value|;
+  - (5) the row (10, 8, 8) equals PS1's committed ³Dᵒ row to 10⁻¹⁰ relative, with the same N, N_d, energy, order, chunk and noise size;
+  - (6) every arb radius at most 10⁻²⁰ of its form;
+  - (7) D11 and D12 have the same sign and |D12| < 0.9129 |D11|.
+- **Use:** PS7 changes no total or table. A later rule, pushed before its values, may put PS7's value and u in place of PS1's ³Dᵒ (Q_B) row in S_spin(2³P), as S15 did with PS3's ³Fᵒ row.
+
+### 81c. The rows and the result (`ps7_value_output.txt`; estimates)
+
+- **The rows** ran one thread each, four at a time, on an Intel Xeon Platinum 8573C at 7df0ae1, from 18:00 to 18:34 UTC. They took 387 s (Ω_D = 8) to 2,000 s (Ω_D = 12), with peaks of 0.81 to 3.96 GB. The exact ³Dᵒ matrices took most of each row: 602 s of the 936 s at Ω_D = 10, growing about as N_d². The fast test set's two processes ran beside them at the lowest priority.
+- **Every check passes.** Check 5: the row (10, 8, 8) equals PS1's committed ³Dᵒ row bit for bit, in its row and its noise row. The largest arb radius is 1.1 × 10⁻¹¹³ of its form.
+
+| Ω_D (N_d) | V(10, Ω_D, 8) | step | ratio to the step before |
+|---|---|---|---|
+| 8 (495) | −0.001 033 171 427 | | |
+| 9 (660) | −0.001 041 674 386 | −8.50 × 10⁻⁶ | |
+| 10 (858) | −0.001 048 576 093 | −6.90 × 10⁻⁶ | 0.812 |
+| 11 (1,092) | −0.001 054 276 371 | −5.70 × 10⁻⁶ | 0.826 |
+| 12 (1,365) | −0.001 059 056 158 | −4.78 × 10⁻⁶ | 0.839 |
+
+- Local power laws through three consecutive rows: p = 0.870, 0.906, 0.932, with tails 7.19, 6.32 and 5.66 × 10⁻⁵.
+- **³Dᵒ (Q_B) = −0.001 059 056 158, u 5.71 × 10⁻⁵.** Its parts:
+  - the power tail, 5.66 × 10⁻⁵ at p = 0.932 (11|D12| is 5.26 × 10⁻⁵);
+  - the state term, 6.9 × 10⁻⁸ (V(10, 10, 8) − V(8, 10, 8) = +1.7 × 10⁻⁸);
+  - the order term, 8.7 × 10⁻¹¹;
+  - noise, 4.6 × 10⁻⁷;
+  - half asymmetry, 0.
+- PS1's value was −0.001 033 171 (u 9.8 × 10⁻⁵).
+- **The forecast** was right on the checks, the signs and fall of the steps, the value's range, u's range (2 to 9 × 10⁻⁵), the state and order terms and the memory. It was wrong on the time: the rows at Ω_D = 11 and 12 took 23 and 33 minutes, not under 20. I had estimated from the ³Fᵒ rows on another CPU and did not foresee that the matrix build dominates.
+
+### 81d. What this shows (readings, not results)
+
+- **The ³Dᵒ row's u falls by 42 %** (9.8 to 5.7 × 10⁻⁵), and its value moves by −2.59 × 10⁻⁵ (2.5 %), 0.26 times PS1's u. The state and the quadrature are not limits (7 × 10⁻⁸ and 9 × 10⁻¹¹); the ³Dᵒ basis is. So PS1's last step, which mixed the state and the ³Dᵒ basis, came almost entirely from the ³Dᵒ basis.
+- **The plain sum converges about as 1/Ω_D, a little slower.** The step ratios rise (0.81, 0.83, 0.84), and the local p rises with them (0.87, 0.91, 0.93) towards the 1/Ω_D value 1. So the power tail (5.7 × 10⁻⁵) and the 1/Ω_D tail (5.3 × 10⁻⁵) nearly agree. If p keeps rising, both are on the safe side.
+- **The noise term grew 36-fold** from Ω_D = 11 to 12 (1.25 × 10⁻⁸ to 4.6 × 10⁻⁷), after 2.5-fold from 10 to 11. It is still 0.04 % of the value, but at Ω_D = 13 and beyond the ³Dᵒ basis may become nearly dependent in double precision, as the 2³P basis did at Ω = 12 (NOTES 76 to 80).
+- **Arithmetic, applied by no rule** (PS7's use clause):
+  - With PS7's row in place of PS1's, S_spin(2³P) would move by −2.59 × 10⁻⁵ α⁷m (−0.0035 kHz), and its u would fall from 4.26 × 10⁻⁴ to 3.85 × 10⁻⁴ (S17's parts, added linearly).
+  - The 2³P total's u (1.10 × 10⁻³) would fall by at most 4.1 × 10⁻⁵ (0.006 kHz). It cannot matter for the anomaly (0.477 MHz).
+  - S_spin(2³P)'s u parts would then be: PT1's ³Pᵒ (Q_B) 1.29 × 10⁻⁴; the ³Fᵒ (Q_D) row 1.04 × 10⁻⁴ (twice PS6's 5.20 × 10⁻⁵); PS2's ³Pᵒ (Q_D) 7.5 × 10⁻⁵ (twice 3.74 × 10⁻⁵); PS7's ³Dᵒ (Q_B) 5.7 × 10⁻⁵; PS1's ¹Dᵒ (Q_C) 1.4 × 10⁻⁵; the rest below 10⁻⁵.
+
+### 81e. Limits
+
+- The u rests on a power law through three rows whose local exponent is still changing. It is PS1's convention, not a bound.
+- The state step and the order step were measured at Ω_D = 10 only.
+- One machine type (Intel Xeon Platinum 8573C) and one quadrature rule (the log rule).
+- The sum is plain, as PS1's: the source's 1/r_a² and 1/r² behaviour is not removed. A transformed sum for the D families needs the D bases' Laplacians (NOTES 53g), which do not exist yet.
+- The ¹Dᵒ (Q_C) row (u 1.4 × 10⁻⁵) was not computed; it would need the singlet ³Dᵒ matrices too (σ = +1), doubling the matrix time.
+
+### 81f. Mistakes and corrections in run 72
+
+None changed a value.
+- The forecast's time was wrong (81c).
+- The rule's commit message (7df0ae1) says the test file has 15 tests; it has 16.
+- The rows' commit message (9da6cbe) gives their peak memory as 0.81 to 3.7 GB. The Ω_D = 12 row's recorded peak is 3.96 GB. I wrote the message from a reading taken while that row was running.
+- The fast test set ran beside the rows at the lowest priority and was starved while all four cores were busy, so it finished late in the run (see the journal entry).
+
+### 81g. Status of the claims
+
+New claim P-288 (rule PS7: the ³Dᵒ (Q_B) row of 2³P, −0.001 059 056 158, u 5.71 × 10⁻⁵), at `derived`. Not checked by W5c or an expert. P-191 (PS1 and PS2) stands: PS1's ³Dᵒ row stays in use until a later rule switches it.
+
+Tests: `tests/test_w5_ps7.py`, 16 tests (15 fast, about 1 s; one slow, about 15 s), all passing in full on the committed rows and value:
+- the rule's constants and the ³Dᵒ basis sizes;
+- the row code equals `ps_sources.row`'s ³Dᵒ row bit for bit on a tiny basis (slow);
+- the value and u on made-up rows;
+- ten ways to fail a check;
+- PS1's committed reference row;
+- `load_rows` and `run_row` refusals;
+- the committed rows and value reproduced.
+
+### 81h. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **For the owner (72h item 2):** how S_HR's u is set; unchanged.
+3. **Without those:**
+   - **Rule S18** (small; it does not wait for the owner): rule S17 re-applied with PS7's ³Dᵒ (Q_B) row in place of PS1's in S_spin(2³P), and the per-term table switched to it, as S15 did for PS3. Pushed before its values.
+   - The ³Dᵒ row at Ω_D = 13 (N_d = 1,680; the matrices alone would take about 25 minutes on this CPU, and the noise term's growth, 81d, should be watched). Or the ¹Dᵒ (Q_C) row the same way.
+   - PT1's ³Pᵒ (Q_B) row, still the largest piece (1.29 × 10⁻⁴): before any new (12, 10) row, a measurement in code, with the exact matrices only. Does check D's gap under PT5's rounding model (a relative error per component of its vector) change when y's weights change (unit, scaled by 1/√S_mm, or a low-energy combination)? A rough reading of mine, by hand and not tested, says diagonal rescaling alone would not change it much. It should be checked in code first (CLAUDE.md: no hand algebra).
+   - As before: the ³Fᵒ row at Ω_F = 12 (`needs-spark`); double-double rows for a fourth 2³S step (`needs-spark`).
