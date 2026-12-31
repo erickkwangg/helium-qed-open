@@ -9747,3 +9747,40 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without that decision, for this S_HR row (NOTES 65i): a third basis step (Ω = 14) under a rule pushed first. The rule must say how rounding enters the uncertainty (the model is likely far too large there). To fit the time, push the rule in one run and start the parts at the start of the next. Then the integration's outer edge, and W5c's own S_HR.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-31 06:39 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 57)
+- Did:
+  - CI's last completed run on main was cancelled (at ceb35f9), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Took the step run 56 left for the second-order sum S_HR of 2³P: a third basis step, at Ω = 14.
+  - Background: this sum's basis steps do not get smaller (+1.9 × 10⁻⁵, then −4.1 × 10⁻⁵). Runs 55 and 56 showed that neither rounding nor the integration explains that, so only a larger basis can say more. The Ω = 14 row is six parts of 4.4 GB each, at most three at once, so it needs more than one run.
+  - Wrote rule SP10 and pushed it at 05:34 UTC, before any part ran. It fixes the row, the value, its uncertainty u, nine checks, a reading of the result and when a later rule may use the value.
+  - The main choice was how rounding enters u. The old model of rounding was 240 to 900 times the rounding actually measured at Ω = 10 and 12, and it grows about 300 times per basis step. Used as it is at Ω = 14, it would swamp any step. So SP10 scales it down by the rounding rule SP9 measured at Ω = 12. That is an assumption, and the rule says so.
+  - Then ran the parts, up to three at a time: all six; part 5 I started by hand when a slot freed early.
+  - The fast test set found one failing test from run 52. I found why and corrected it (below).
+- Found:
+  - **No value yet**, and nothing changes in a value, total or table. Rule SP7's value stays in use. The table's row stays "more than 3U apart (unconfirmed)" (8.6 U).
+  - The parts that ran all have the expected size and energy, and each records the machine and the commit it ran at.
+  - **A forecast written into the rule before any part** (not a result): the scaled rounding at Ω = 14 may be 4 to 6 × 10⁻⁵, the size of the last step. Then SP10's u would be larger than SP7's, and SP7 would stay in use. The row would still show whether the next step is about 4 × 10⁻⁵, like the last two, or about 4 × 10⁻⁴, the gap between our value and the paper's. Only the second would point to the basis as the cause of that gap.
+  - It cannot matter for the anomaly: about 0.1 kHz in the 2³P total.
+  - **This runner is slower than the probe assumed:** 2 physical cores with 2 threads each. With up to four processes on them, a part took up to 30 minutes, not 20. All six parts still fit, the last one started by hand at 06:18.
+  - No new claim: there is no value or measurement yet.
+  - **Mistakes** (none changed a value):
+    - A test from run 52 asked for a number below what double precision can resolve there (a bound of about 10⁻²⁵, where neighbouring doubles are 6.6 × 10⁻²⁴ apart). Whether it passed depended on the CPU's math library: it failed on this runner's AMD EPYC 7763. I showed this by switching the library's kernel (it then passes). I kept only the part of the test that holds on every machine and wrote why in the test.
+    - My first launcher for the later parts stopped only part 5 from starting late. I replaced it, before it had started anything, with one that starts no part after 06:12 UTC.
+    - One wait passed the shell's time limit; it only slept and read logs.
+    - One commit message (87bb7b1) says two parts ran at the rule's commit; they ran one commit later, after the test fix. Only a test file differs, so the code they ran is the rule's. The parts' own records are right.
+  - **Tests:**
+    - The fast set, in two parallel parts on the run's starting commit (6f225c2, 05:23 to 05:51 UTC, in a separate copy of the repository, beside the first parts): 3,019 passed, 34 skipped, 1 failed. The failure was the machine-dependent test above.
+    - The corrected file `tests/test_w5_sp6.py` in full, slow test included: 27 passed (131 s).
+    - The new file `tests/test_w5_sp10.py` in full, on the final code with the committed parts: 43 passed, 1 skipped (the committed value, which does not exist yet), about 3 s.
+    - Otherwise the run only adds files (the rule, its tests, its parts); no other code file changed.
+    - The tests that read the claims and the task list passed on the final text: 25 passed (`test_agent_tools.py`, `test_w2_gate_summary.py`, `test_w3c_el2p_value.py`).
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 56, $516.97. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 56: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Without that decision, first thing in the next run (NOTES 66h): SP10's `combine` and second pass side by side (about 10 minutes), then its value, each committed as produced, then the record.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

@@ -4999,3 +4999,99 @@ Tests: `tests/test_w5_sq2.py`, 29 tests, all fast (about 6 s):
    To fit one run, the rule could be pushed by one run and its first wave started at the start of the next.
 3. The direct test of SQ1's correction at Ω = 12, a row (12, 10, 1500) (about 3 CPU-hours: eight parts of about 24 minutes in two waves of four, 2 GB each), is no longer needed for D12 by this reading; it remains the direct test. The outer radius; W5c's independent S_HR.
 4. As before (64h items 3 and 4): measured rounding in place of modelled noise terms elsewhere (2³S's S_HR); S_spin's D-family and Q_D rows of 2³P (53g).
+
+## 66. Run 57 (2026-12-31, GitHub Actions run 52907605814; Claude Opus 5.5, max effort)
+
+### 66a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 651a59d | Rule SP10 (`sp10_shr_p_omega14.py`): SP8's long-double row of S_HR(2³P) at Ω = 14, a third basis step, in six parts; how rounding enters u, the value, the checks, a reading and the use rule for S15, all fixed before any part; `tests/test_w5_sp10.py`; pushed before any part of the row |
+| ba05061 | `tests/test_w5_sp6.py`: a machine-dependent lower bound removed (66f) |
+| 69d226c | SP10's parts 0 and 1 of 6 (`sp10_rows/parts/`), committed as produced |
+| dc4d9f6 | SP10's part 2 of 6, committed as produced |
+| 87bb7b1 | SP10's parts 3, 4 of 6, committed as produced |
+| 94c9dbf | SP10's part 5 of 6, committed as produced |
+| (next) | This record, the task entry, the journal entry |
+
+Estimates. Internal: SP10 reads only our own committed rows and files; no printed value enters it. E₂ was not touched; the owner's decision (21g) is still pending. No value of S_HR was formed in this run: all six parts are committed, but `combine`, the second pass and the value are left for the next run (66c). Also in this run: a machine-dependent assertion in `tests/test_w5_sp6.py`, found by the fast set, corrected (66f).
+
+**Why this step.** 65i item 1 waits for the owner. Item 2 is the third basis step: the "both" values at Ω = 8, 10 and 12 step by D10 = +1.907 × 10⁻⁵ and D12 = −4.070 × 10⁻⁵, and rules SP9 and SQ2 found that neither the rounding of the sums nor the quadrature explains D12. So only a larger basis can say more. Run 56's probe (65f) found that a row at Ω = 14 costs six parts of about 20 minutes and 4.4 GB each, at most three at once on this runner, so more than one run once the rule is written. This run wrote and pushed the rule at 05:34 UTC, 15 minutes into the run, and then produced as many parts as fit.
+
+Other open items were weighed first. The two "in between" rows of the table (E_rad2 of 2³S and He⁺) are explained by M4 (printed values truncated), so nothing of ours can refine them. In 2³P's total, S_HR is a small part of u (9.0 × 10⁻⁵ of 1.35 × 10⁻³; S_spin is 6.7 × 10⁻⁴), but S_HR(2³P) is the one row of the table that is "more than 3U apart" with no explanation yet (8.6 U), and the step at Ω = 14 tests whether the basis could explain that gap.
+
+Not blind, and it cannot be: SP7's, SP8's, SP9's, SQ2's and SQ1's rows and values, the printed value, S14's table and the Ω = 14 probe's energy, time and memory were known. No S_HR at Ω = 14 had been formed before the push, and none was formed in this run.
+
+### 66b. Rule SP10 (docstring of `sp10_shr_p_omega14.py`, pushed in 651a59d)
+
+- **Row**, fixed in the rule: (14, 8, 1500), N = 1,360, run 47's "both" form, SP6's long-double code unchanged (`sp6_shr_p_ld.run_part`), K = 6 parts of one thread each; each part's file also records its host (CPU model, platform, numpy, Python, the repository's commit). `combine` is SP6's with SP7's noise factor (the same seed as SP8's); the second pass is SP8's `run_checks`, unchanged.
+- **How the parts run:** at most three at once (4.4 GB each), so in two waves, which may fall in different runs. The long-double sums use no BLAS; the state's double fields may go through OpenBLAS, whose kernels depend on the CPU, so a part on another CPU could differ in the last bits of those fields (not amplified, SP9's docstring). The `part` command refuses to overwrite a part that exists.
+- **Value:** s₁₄ + SQ1's order correction (8.999 × 10⁻⁵), as SP6 to SP8.
+- **u**, added linearly:
+  - the Ω term, the larger of 2|D14| and the geometric tail |D14| r/(1 − r), with D14 = s₁₄ − s₁₂, D12 = s₁₂ − s₁₀ and r = |D14|/|D12| (SP8's form one basis up; PREREGISTRATION.md section 2);
+  - SQ1's order term (1.63 × 10⁻⁶);
+  - **the rounding term of the new row: its noise model scaled to SP9's measured rounding**, model × ρ/(√2 × 10⁻¹⁶) with ρ = 1.149 × 10⁻¹⁸ (SP9's larger component change, at Ω = 12), a factor 8.12 × 10⁻³. This is the line SP9 printed for Ω = 12 (2.01 × 10⁻⁷ there), used one basis up. It assumes the components' relative rounding at Ω = 14 is about that at Ω = 12 (the same points and sums; only the basis functions differ); not measured at Ω = 14;
+  - the rounding term of s₁₂, SP9's scaled model at Ω = 12 (2.01 × 10⁻⁷); 2 × the Ω = 8 double rows' model (2.37 × 10⁻⁶), as SP8; the orthogonality term; half the asymmetry.
+- **Checks** (any failure: no value): (1) parts 0 to 5 of 6, each chunk once, long double, (14, 8, 1500), N = 1,360, SP7's noise factor, the same N and energy everywhere, a host record in every part; (2) norm; (3) the second pass repeats the row to 10⁻¹², and E(14) < E(12); (4) C3, C4; (5) exact D2 and the orthogonality term; (6) the bare model and the half asymmetry below 1 % of the value; **(7) the steps fall, |D14| < |D12|**; (8) SQ1's file; (9) SP8's, SP9's and SP7's files are their committed results (SP8 with no value and only check 7 failing; SP9 with reading A and its ρ and scaled model redone; SP7 with all nine checks).
+- **Reading**, fixed in the rule: if the new row's rounding term is at least |D14|/2, D14 is "rounding-limited" (next: measure the rounding at Ω = 14 by a regrouped row, six more parts); otherwise D14 is read as a basis step.
+- **Use rule** (for a later S15): SP10 replaces SP7 if and only if its u is smaller than SP7's (4.34 × 10⁻⁵), widened if the two differ by more than their u's added.
+- **A reading written before the row, not a rule:** the bare model grew 198 times from Ω = 8 to 10 (double) and 313 times from 10 to 12 (long double). One more such growth gives 5 to 8 × 10⁻³ at Ω = 14, and a rounding term of about 4 to 6 × 10⁻⁵, the size of D12. If so, SP10's u is larger than SP7's and S15 keeps SP7. What the row still shows is whether D14 is of the size of D10 and D12, or of the 4 × 10⁻⁴ between ours and the printed value.
+
+### 66c. The parts produced in this run
+
+The parts, all with N = 1,360 and the probe's energy, E = −2.133 164 190 778 984 231 028 (1.25 × 10⁻¹² below Ω = 12's), long double with a 64-bit mantissa, one thread each, on an AMD EPYC 7763 64-Core Processor (4 vCPUs: 2 cores with 2 threads each), at the commits 651a59d (parts 0, 1, 2); ba05061 (parts 3, 4); 69d226c (part 5):
+
+| Part | Chunks | Started (UTC) | Time (of it the matrices) | Peak memory | Commit |
+|---|---|---|---|---|---|
+| 0 | 0 to 241 | 05:34:45 | 1,792 s (746 s) | 4.47 GB | 651a59d |
+| 1 | 242 to 483 | 05:34:45 | 1,676 s (746 s) | 4.47 GB | 651a59d |
+| 2 | 484 to 726 | 05:50:59 | 1,512 s (599 s) | 4.47 GB | 651a59d |
+| 3 | 727 to 968 | 06:02:45 | 1,421 s (531 s) | 4.47 GB | ba05061 |
+| 4 | 969 to 1,210 | 06:04:45 | 1,395 s (582 s) | 4.47 GB | ba05061 |
+| 5 | 1,211 to 1,453 | 06:18:30 (by hand) | 1,164 s (531 s) | 4.47 GB | 69d226c |
+
+- The commits after the rule's (651a59d) changed only `tests/test_w5_sp6.py` (ba05061) and added parts, so every part ran the rule's code. The message of commit 87bb7b1 says parts 3 and 4 ran "at 651a59d"; their host records say ba05061, which is right (66f).
+- The fast test set's two processes shared the cores until 05:51, so up to four processes ran on the two physical cores. The matrices took 531 to 746 s against the probe's 337 s, and a part 19 to 30 minutes against its 20.
+- Each part's file records its host; the committed parts pass `tests/test_w5_sp10.py`'s check of their range, N, energy, arithmetic and host.
+- No row, second pass or value yet: `combine` and the second pass each repeat the Ω = 14 matrices (about 4.5 GB and 10 minutes each), so they are left for the next run.
+
+### 66d. Why the rounding term is scaled, not bare (a judgment, made before the row)
+
+- With SP8's bare model (as SP8 used it at Ω = 12), the expected 5 to 8 × 10⁻³ at Ω = 14 would swamp any step of 10⁻⁵ to 10⁻⁴, and the row could say nothing.
+- The model is 240 times (Ω = 10, double) and 900 times (Ω = 12, long double) the rounding measured, so the bare model is known to be generous. Scaling it by the measured component changes uses the one measurement we have; at Ω = 12 the scaled model (2.0 × 10⁻⁷) was still 7 times the measured value change (2.75 × 10⁻⁸).
+- A measurement at Ω = 14 (a regrouped row) would double the cost. The rule asks for it only if the scaled term is too large to read D14 (the reading).
+
+### 66e. Limits
+
+- The rounding term at Ω = 14 rests on ρ measured at Ω = 12, one sample (64e).
+- With steps that did not fall from Ω = 10 to 12, twice the last step is not a safe u on its own; check 7 and the geometric tail are what the rule has against that.
+- SQ1's order correction is assumed at Ω = 14 (SQ2 supports it at 10 and 12). The quadrature's outer radius is still fixed and untested.
+
+### 66f. Mistakes and corrections in run 57
+
+None changed a value.
+- **A test that depended on the machine, corrected** (run 52's test, not this run's code). `tests/test_w5_sp6.py::test_parts_and_combine_reproduce_the_double_row` asked the long-double row's noise changes at Ω = 1, on a truncated quadrature, to be at least 10⁻⁴ of the double row's (about 10⁻²⁵). The change itself is about 10⁻²⁴, below the spacing of doubles at the "both" smooth part there (−4.6 × 10⁻⁸; spacing 6.6 × 10⁻²⁴). So it comes out as 0 or one spacing, depending on the last bits of the state's double fields, which go through OpenBLAS's CPU-dependent kernels. On this run's AMD EPYC 7763 it was 0 in all three draws, and the test failed in the fast set; with `OPENBLAS_CORETYPE=Sandybridge` or `Prescott` one draw gives one spacing, and it passes. I kept only the upper bound (at most 10⁻² of the double row's, or one spacing), which holds on any machine, and wrote why in the test's docstring (ba05061). No rule's value depends on it: at Ω = 10 and 12 the noise changes are many orders of magnitude above the spacing.
+- **The probe's timing was optimistic for this runner.** It has 2 physical cores with 2 threads each (`lscpu`). With four single-thread processes, a part's matrices took 746 s instead of the probe's 337 s, and a part 28 to 30 minutes instead of about 20 (part 0: 1,792 s, at the sandbox's 30-minute guideline). So all six parts fit only because part 2 ended at 06:16, earlier than estimated, and I then started part 5 by hand (66c).
+- **The launcher.** The script I first left to start the later parts had a start cutoff for part 5 only. When the slower timing showed, I stopped it (my own process; it had started nothing yet) and started one with a cutoff for every part (no start after 06:12 UTC).
+- **One wait passed the shell's time limit** (a 180 s sleep against 120 s) and moved to the background; it only slept and read logs.
+- **A commit message that says too much.** The message of 87bb7b1 (parts 3 and 4) says they ran "at 651a59d". They started after the test correction ba05061 was pushed, and their host records say ba05061. The two commits differ only in `tests/test_w5_sp6.py`, so the parts ran the rule's code. A pushed message is not rewritten.
+
+### 66g. Status of the claims
+
+No new claim: SP10 has formed no value or measurement yet. P-266 to P-270 stand; SP7's value is the one in use.
+
+Tests: `tests/test_w5_sp10.py`, 44 tests, all fast (about 6 s):
+- the rule's constants, and the six parts' chunk ranges over the order-8 rule's 1,454 chunks;
+- the host record; the `part` command refuses to rerun a part whose file exists;
+- a dry run of the four commands (six parts, `combine`, `checks`, `value`) at Ω = 2 on a truncated quadrature: hosts recorded, the second pass repeats the row, `value` runs every check and gives no value there;
+- the committed inputs pass checks 8 and 9 as they stand;
+- the arithmetic by hand on made-up rows (the rounding-limited and basis-step readings, the geometric tail at r = 0.8);
+- 32 ways that make one check fail and give no value; missing inputs give none;
+- the committed parts (range, N, energy, long double, one thread, host with commit), once they exist; the committed value reproduced, once it exists.
+
+### 66h. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **SP10's row** (the next run, before anything else): `combine` and `checks` side by side (each repeats the Ω = 14 matrices, about 4.5 GB; perhaps 10 minutes), then `value`, each output committed as produced; then the record, a claim at `derived`, and SP10's reading.
+3. Then, by SP10's reading: if "rounding-limited", a regrouped row at Ω = 14 (SP9's design) under a rule pushed first; if a basis step, S15 by SP10's use rule. Then the outer radius, and W5c's independent S_HR.
+4. As before (65i items 3 and 4): the direct test of SQ1's correction at Ω = 12; measured rounding in place of modelled noise terms elsewhere (2³S's S_HR); S_spin's D-family and Q_D rows of 2³P (53g).
