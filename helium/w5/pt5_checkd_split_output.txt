@@ -1,0 +1,41 @@
+W5 run 70: rule PT5, rule PT4's check D at (Omega, order) = (12, 10) split into its sources, from PT4's committed sums (estimates; a measurement, no value)
+check (1) PT4's parts: pass (PT4's four parts, merged by pt_split_p.merge_sums)
+check (2) state: pass (N 910, E -2.133164190777730619044)
+check (3) V0 reproduces PT4: pass (max relative difference 0.0e+00)
+check (4) V1 exact: pass (3Po 8.4e-27, 1Po 0.0e+00)
+check (5) s_g part: FAIL (3Po 5.212806e-08 (PT4 5.212820e-08), 1Po 5.212807e-08 (PT4 5.212804e-08))
+3Po: check D's gap (relative to its scale), 512-bit arithmetic:
+  V0  PT1's code path 2.957644e-04 (PT4 committed 2.957644e-04); V0a every input as committed 2.976792e-04
+  V1  every input exact: 8.402e-27
+  V2  sy as committed, scalars exact: 2.984e-04
+  V3  sy exact, scalars as committed: 7.035e-07
+  V4  sy* rounded once to double, scalars exact: 1.799e-07
+  V5  sy* x (1 + 1e-16 xi), scalars exact, 4 draws: median 9.400e-07 (from 3.466e-07 to 8.532e-06)
+  V6  sy* x (1 + 1e-15 xi), scalars exact, 4 draws: median 9.399e-05 (from 3.466e-05 to 8.525e-04)
+  V7  sy* x (1 + 1e-14 xi), scalars exact, 4 draws: median 9.312e-03 (from 3.454e-03 to 7.861e-02)
+  V8  sy* x (1 + 1e-13 xi), scalars exact, 4 draws: median 4.844e-01 (from 2.574e-01 to 8.951e-01)
+  V2's part quadratic in sy's error, F(delta, delta) / scale: 2.989e-04; max |sy - sy*| / max |sy*| = 5.212806e-08 (PT4 5.212820e-08)
+  slopes d log gap / d log eps (V5-V6, V6-V7, V7-V8): 2.00, 2.00, 1.72
+  eps* (the eps whose gap equals V0a's): 1.78e-15
+  the row in use ('full', -0.015992641; committed noise term 3.71e-05 relative): eps 1e-16: row 5.17e-10, T 3.81e-10 (relative); eps 1e-13: row 7.48e-06, T 7.39e-06 (relative)
+  R1 (where the gap comes from): sy
+  R2 (one rounding): one rounding passes; gap(V4) / gap(V0a) = 6.043e-04
+1Po: check D's gap (relative to its scale), 512-bit arithmetic:
+  V0  PT1's code path 2.868181e-03 (PT4 committed 2.868181e-03); V0a every input as committed 2.868134e-03
+  V1  every input exact: 0.000e+00
+  V2  sy as committed, scalars exact: 2.869e-03
+  V3  sy exact, scalars as committed: 7.035e-07
+  V4  sy* rounded once to double, scalars exact: 5.874e-07
+  V5  sy* x (1 + 1e-16 xi), scalars exact, 4 draws: median 1.159e-06 (from 4.781e-07 to 9.795e-06)
+  V6  sy* x (1 + 1e-15 xi), scalars exact, 4 draws: median 1.159e-04 (from 4.781e-05 to 9.785e-04)
+  V7  sy* x (1 + 1e-14 xi), scalars exact, 4 draws: median 1.146e-02 (from 4.758e-03 to 8.921e-02)
+  V8  sy* x (1 + 1e-13 xi), scalars exact, 4 draws: median 5.362e-01 (from 3.235e-01 to 9.074e-01)
+  V2's part quadratic in sy's error, F(delta, delta) / scale: 2.869e-03; max |sy - sy*| / max |sy*| = 5.212807e-08 (PT4 5.212804e-08)
+  slopes d log gap / d log eps (V5-V6, V6-V7, V7-V8): 2.00, 2.00, 1.67
+  eps* (the eps whose gap equals V0a's): 4.99e-15
+  the row in use ('nuclear', -0.057030349; committed noise term 5.09e-06 relative): eps 1e-16: row 1.80e-10, T 4.49e-10 (relative); eps 1e-13: row 1.11e-06, T 2.00e-06 (relative)
+  R1 (where the gap comes from): sy
+  R2 (one rounding): one rounding passes; gap(V4) / gap(V0a) = 2.048e-04
+A check failed: PT5 forms no reading; the numbers above are not readings.
+time: state 222 s, V0 270 s, total 795 s; peak 2.44 GB; INTEL(R) XEON(R) PLATINUM 8573C
+Every number here is an estimate. PT5 changes no value, u, total, table or rule.
