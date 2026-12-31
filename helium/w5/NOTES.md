@@ -6328,8 +6328,8 @@ Tests: `tests/test_w5_pt4.py`, 36 tests (35 fast, about 2 s; one slow, about 38 
 | 60220bd | Rule PT5 (`pt5_checkd_split_p.py`): rule PT4's failed check D at (Ω, order) = (12, 10) split into its sources from PT4's committed quadrature sums (no new quadrature); checks, readings, a use clause and a forecast fixed before it ran; pushed at 16:22 UTC |
 | ae9d36c | PT5 applied once: `pt5_checkd_split.json` and `pt5_checkd_split_output.txt`, committed as produced: **check (5) fails narrowly, so PT5 forms no reading** |
 | dd1bd92 | Rule PT6 (`pt6_checkd_reread_p.py`): PT5's committed numbers read again with PT5's check (5) replaced by (5'); pushed at 16:39 UTC, before it ran; its outcome known in advance |
-| (next) | PT6 applied once: `pt6_checkd_reread.json` and `pt6_checkd_reread_output.txt`, committed as produced: every check passes, so PT6 forms PT5's readings |
-| (next) | `tests/test_w5_pt5.py`, `tests/test_w5_pt6.py`, this record, claim P-286, the task entry, the journal entry |
+| 92592fc | PT6 applied once: `pt6_checkd_reread.json` and `pt6_checkd_reread_output.txt`, committed as produced: every check passes, so PT6 forms PT5's readings |
+| 439c4a2 | `tests/test_w5_pt5.py`, `tests/test_w5_pt6.py`, this record, claim P-286, the task entry, the journal entry |
 
 Estimates. Internal: PT5 and PT6 read only our own committed sums, rows and outputs; no printed value enters. Neither changes a value, u, total or table. E₂ was not touched; the owner's decision (21g) is still pending.
 
