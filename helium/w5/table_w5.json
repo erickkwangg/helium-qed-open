@@ -85,7 +85,15 @@
   "PT10 checks and values": true,
   "PT10's two rows in the table are the values and u S19 used": true,
   "S19's other five spin parts are S18's": true,
-  "PT10 changes only 2^3P's 3Po (Q_B) and 1Po (Q_C) rows": true
+  "PT10 changes only 2^3P's 3Po (Q_B) and 1Po (Q_C) rows": true,
+  "S20 guards": true,
+  "S20 changed 2^3P and left 2^3S unchanged": true,
+  "S20 replaces S19's stored 2^3P E_SE and total and keeps its E_VP": true,
+  "S20 changes only 2^3P's E_SE and total": true,
+  "PQ1 checks and value": true,
+  "PQ1's 3Po (Q_D) row in the table is the value and u S20 used": true,
+  "S20's other six spin parts are S19's": true,
+  "PQ1 changes only 2^3P's 3Po (Q_D) row": true
  },
  "terms": [
   {
@@ -309,14 +317,14 @@
   {
    "row": "E_SE",
    "state": "2^3P",
-   "A": "-359.259739170851",
-   "u_num_A": "1.00e-3",
+   "A": "-359.259792530757",
+   "u_num_A": "9.38e-4",
    "B": "-0.013798147643141",
    "u_B": "3.16e-9",
    "printed": "-359.257",
    "u_ref": "5.0e-4",
    "status": "exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration)",
-   "rule": "S19"
+   "rule": "S20"
   },
   {
    "row": "total of the four",
@@ -334,14 +342,14 @@
   {
    "row": "total of the four",
    "state": "2^3P",
-   "A": "-462.52695628854",
-   "u_num_A": "9.93e-4",
+   "A": "-462.527009648446",
+   "u_num_A": "9.31e-4",
    "B": "-0.013798147643141",
    "u_B": "3.16e-9",
    "printed": "-462.521",
    "u_ref": "2.0e-3",
    "status": "preregistered (section 0: W5's total by our own derivation)",
-   "rule": "S19",
+   "rule": "S20",
    "u_B50_not_in_U": "4.17e-04"
   }
  ],
@@ -538,18 +546,18 @@
   {
    "row": "3Po (Q_D)",
    "state": "2^3P",
-   "ours": "-0.0023979709477853586",
-   "u": "3.74e-5",
+   "ours": "-0.0024246509008405415",
+   "u": "6.09e-6",
    "printed": "-0.002429",
    "u_ref": "5.0e-7",
-   "diff": "0.0000310290522146414",
-   "U": "0.00003788222608839568",
-   "ratio": "0.82",
-   "u_exact": "0.00003738222608839568",
+   "diff": "0.0000043490991594585",
+   "U": "0.000006585314532826725",
+   "ratio": "0.66",
+   "u_exact": "0.000006085314532826725",
    "verdict": "agree",
    "status": "not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP)",
-   "first_compared_by": "compare_ps2.py",
-   "rule": "PS2",
+   "first_compared_by": "this script (PQ1's row; PS2's row: compare_ps2.py)",
+   "rule": "PQ1",
    "location": "Table 3 (tab:sec:2P1), row '$\\nicefrac1{5\\pi} \\,\\sum_n^{\\prime}\\frac1{E_0-E_n}{}\\big<n^3\\!P^i \\big|Q^{ik}_D\\big|^3\\!P^k\\big>^2 $ $^3\\!P^o$', column '2^3P'"
   },
   {
@@ -1357,6 +1365,55 @@
     "U": "0.00000117475122254112518",
     "verdict": "agree"
    }
+  }
+ ],
+ "replaced_by_S20": {
+  "rows": [],
+  "pending": [
+   {
+    "row": "E_SE",
+    "state": "2^3P",
+    "A": "-359.259739170851",
+    "u_num_A": "1.00e-3",
+    "B": "-0.013798147643141",
+    "u_B": "3.16e-9",
+    "printed": "-359.257",
+    "u_ref": "5.0e-4",
+    "status": "exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration)",
+    "rule": "S19"
+   },
+   {
+    "row": "total of the four",
+    "state": "2^3P",
+    "A": "-462.52695628854",
+    "u_num_A": "9.93e-4",
+    "B": "-0.013798147643141",
+    "u_B": "3.16e-9",
+    "printed": "-462.521",
+    "u_ref": "2.0e-3",
+    "status": "preregistered (section 0: W5's total by our own derivation)",
+    "rule": "S19",
+    "u_B50_not_in_U": "4.17e-04"
+   }
+  ]
+ },
+ "replaced_by_PQ1": [
+  {
+   "row": "3Po (Q_D)",
+   "state": "2^3P",
+   "ours": "-0.0023979709477853586",
+   "u": "3.74e-5",
+   "printed": "-0.002429",
+   "u_ref": "5.0e-7",
+   "diff": "0.0000310290522146414",
+   "U": "0.00003788222608839568",
+   "ratio": "0.82",
+   "u_exact": "0.00003738222608839568",
+   "verdict": "agree",
+   "status": "not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP)",
+   "first_compared_by": "compare_ps2.py",
+   "rule": "PS2",
+   "location": "Table 3 (tab:sec:2P1), row '$\\nicefrac1{5\\pi} \\,\\sum_n^{\\prime}\\frac1{E_0-E_n}{}\\big<n^3\\!P^i \\big|Q^{ik}_D\\big|^3\\!P^k\\big>^2 $ $^3\\!P^o$', column '2^3P'"
   }
  ]
 }
