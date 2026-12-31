@@ -1,0 +1,62 @@
+W5 run 60: sp12_breakdown.py (exploratory, after rule SP12's reading; not a rule, no value): which stored vectors and sums the machine and the chunk size change; estimates; no printed number here
+
+the machine alone: part 0 of SP11's row, AMD EPYC 7763 (SP12) against Intel Xeon 6975P-C (SP11), chunk 1000
+  vector         |v|/|Af|     |dv|/|v|    |dv|/|Af|
+  weak.gy        2.107e+13  4.786e-20  1.008e-06
+  Bf             9.137e+00  4.222e-12  3.858e-11
+  vectors.bp     8.986e+00  1.130e-12  1.016e-11
+  Af             1.000e+00  8.571e-12  8.571e-12
+  weak.gq_pt     1.638e-01  3.570e-11  5.846e-12
+  weak.qr        1.328e-08  3.303e-04  4.386e-12
+  vectors.b      8.100e-01  3.625e-12  2.937e-12
+  weak.gpw       1.016e+00  2.298e-12  2.335e-12
+  weak.gq_lap    1.989e+00  8.786e-13  1.747e-12
+  vectors.gv     1.638e-01  9.794e-12  1.604e-12
+  vectors.gp     2.674e-03  4.111e-10  1.099e-12
+  weak.gpw_kin   1.065e-01  8.186e-12  8.720e-13
+  free.gP_pt     1.243e-03  1.062e-10  1.320e-13
+  free.gP_lap    9.261e-02  6.083e-13  5.633e-14
+  free.gP_kin    1.095e-02  2.281e-12  2.498e-14
+  scalar sums, largest relative changes: sums.qr_up 2.24e-04 (value 4.305e-14), sums.r_up 1.78e-04 (value 1.683e-14), sums.qqr 1.56e-04 (value 1.007e-13), fsums.UR 1.50e-04 (value -1.940e-15), sums.rr 5.97e-10 (value 1.846e-16), fsums.gPpsi 8.75e-11 (value -3.182e-09)
+  scalar sums, smallest relative changes: fsums.Uf 1.79e-13 (value 3.859e-07), fsums.fpU 1.03e-13 (value -1.159e-05), sums.fp 5.94e-14 (value 6.729e-05), sums.fp_up 5.82e-15 (value 7.453e-05)
+
+the chunk size alone: part 0, the same 363,000 points, chunk 1000 (SP12) against chunk 1500 (SP10), both AMD EPYC 7763
+  vector         |v|/|Af|     |dv|/|v|    |dv|/|Af|
+  weak.gy        2.107e+13  7.517e-20  1.584e-06
+  Bf             9.137e+00  3.502e-19  3.200e-18
+  vectors.bp     8.986e+00  2.968e-19  2.667e-18
+  Af             1.000e+00  2.580e-19  2.580e-19
+  vectors.b      8.100e-01  2.942e-19  2.383e-19
+  vectors.gv     1.638e-01  9.050e-19  1.482e-19
+  weak.gq_lap    1.989e+00  7.313e-20  1.454e-19
+  weak.gq_pt     1.638e-01  8.131e-19  1.332e-19
+  weak.gpw       1.016e+00  9.314e-20  9.463e-20
+  weak.gpw_kin   1.065e-01  3.673e-19  3.912e-20
+  free.gP_lap    9.261e-02  1.457e-19  1.349e-20
+  free.gP_kin    1.095e-02  6.592e-19  7.217e-21
+  vectors.gp     2.674e-03  1.498e-19  4.004e-22
+  free.gP_pt     1.243e-03  6.085e-20  7.564e-23
+  weak.qr        1.328e-08  1.280e-19  1.700e-27
+  scalar sums, largest relative changes: fsums.UR 1.42e-14 (value -1.940e-15), sums.g_up 9.10e-15 (value -1.033e-07), sums.r_up 6.19e-15 (value 1.683e-14), fsums.gQU 6.03e-15 (value 7.240e-08), fsums.UkU 4.16e-15 (value 1.831e-08), fsums.gPpsi 3.12e-15 (value -3.182e-09)
+  scalar sums, smallest relative changes: sums.q 1.57e-16 (value 1.352e-06), sums.qr_up 1.47e-16 (value 4.306e-14), fsums.U 1.42e-16 (value -1.866e-07), fsums.Uf_l12 0.00e+00 (value -5.263e-07)
+
+chunk and machine together: SP11's six parts (Intel, chunk 1000) against SP10's six parts (AMD, chunk 1500)
+  vector         |v|/|Af|     |dv|/|v|    |dv|/|Af|
+  weak.gy        2.088e+20  3.214e-18  6.710e+02
+  Bf             3.060e+01  1.084e-07  3.316e-06
+  vectors.bp     2.999e+01  3.613e-08  1.083e-06
+  weak.gq_pt     1.069e-01  5.143e-06  5.496e-07
+  Af             1.000e+00  4.259e-07  4.259e-07
+  weak.qr        9.200e-07  3.514e-01  3.233e-07
+  vectors.gv     1.069e-01  2.118e-06  2.264e-07
+  vectors.b      9.230e-01  1.342e-07  1.238e-07
+  vectors.gp     2.344e-04  3.904e-04  9.151e-08
+  weak.gq_lap    1.069e-01  1.867e-07  1.996e-08
+  weak.gpw_kin   2.418e-04  7.483e-05  1.810e-08
+  weak.gpw       2.478e-04  2.149e-05  5.325e-09
+  free.gP_pt     4.545e-04  2.982e-06  1.355e-09
+  free.gP_kin    4.547e-04  2.469e-06  1.123e-09
+  free.gP_lap    4.545e-04  1.137e-07  5.168e-11
+  scalar sums, largest relative changes: sums.r_up 6.59e-02 (value -1.216e-15), sums.qr_up 3.37e-02 (value -1.031e-14), sums.qqr 2.15e-02 (value 6.277e-14), fsums.gPpsi 1.69e-02 (value -1.568e-16), fsums.UR 6.68e-03 (value -3.770e-16), sums.g 2.13e-03 (value 9.779e-14)
+  scalar sums, smallest relative changes: fsums.UU 1.63e-12 (value 9.338e-08), fsums.gPU 1.47e-12 (value 3.984e-08), sums.fp_up 1.25e-12 (value 2.478e-04), fsums.L1Upsi 7.13e-13 (value 1.078e-06)
+
