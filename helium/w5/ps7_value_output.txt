@@ -1,0 +1,19 @@
+W5 run 72: rule PS7, the 3D^o (Q_B) spin row of PYP21 Table 3 for 2^3P on larger 3D^o bases (plain sums; estimates)
+rows (alpha^7 m, as the label states, (2/(3 pi)) T_3Do; it enters E_SE^sec once):
+  Omega 10 (N 572), Omega_D 8 (N_d 495), order 8: -0.001033171427  (noise row -0.001033171459; norm -9.2e-09, radius 1.6e-128; 387 s, peak 0.81 GB)
+  Omega 10 (N 572), Omega_D 9 (N_d 660), order 8: -0.001041674386  (noise row -0.001041673901; norm -9.2e-09, radius 4.6e-125; 574 s, peak 1.08 GB)
+  Omega 10 (N 572), Omega_D 10 (N_d 858), order 8: -0.001048576093  (noise row -0.001048581114; norm -9.2e-09, radius 1.2e-121; 936 s, peak 1.64 GB)
+  Omega 10 (N 572), Omega_D 11 (N_d 1092), order 8: -0.001054276371  (noise row -0.001054263851; norm -9.2e-09, radius 5.4e-118; 1368 s, peak 2.56 GB)
+  Omega 10 (N 572), Omega_D 12 (N_d 1365), order 8: -0.001059056158  (noise row -0.001059511427; norm -9.2e-09, radius 1.1e-113; 2000 s, peak 3.96 GB)
+  Omega 8 (N 330), Omega_D 10 (N_d 858), order 8: -0.001048593333  (noise row -0.001048598348; norm -9.2e-09, radius 1.2e-121; 795 s, peak 1.58 GB)
+  Omega 10 (N 572), Omega_D 10 (N_d 858), order 10: -0.001048576050  (noise row -0.001048581068; norm -2.6e-11, radius 1.2e-121; 1061 s, peak 1.64 GB)
+checks: 1_quadrature_norm pass, 2_cauchy_schwarz pass, 3_negative_diagonals pass, 4_noise_and_asymmetry_small pass, 5_reproduces_ps1 pass, 6_radius pass, 7_power_law pass
+  check 5: |PS7 - PS1| / |PS1| = 0.0e+00 (row), 0.0e+00 (noise row); same N, N_d, E: True
+  check 6: largest arb radius / |form| = 1.1e-113
+3D^o sequence at Omega = 10, order 8 (Omega_D 8 to 12): -0.001033171427, -0.001041674386, -0.001048576093, -0.001054276371, -0.001059056158
+  steps: D9 -8.5030e-06, D10 -6.9017e-06, D11 -5.7003e-06, D12 -4.7798e-06
+  step ratios: D10/D9 0.8117, D11/D10 0.8259, D12/D11 0.8385
+  local power laws: 8-9-10: p 0.870, tail 7.187e-05, 9-10-11: p 0.906, tail 6.318e-05, 10-11-12: p 0.932, tail 5.658e-05
+  basis term 5.658e-05 (2|D12| 9.560e-06, 11|D12| 5.258e-05, power tail 5.658e-05 at p = 0.932); state term 6.896e-08; order term 8.743e-11; noise 4.6e-07; half asymmetry 0.0e+00
+=> 3D^o (Q_B): value -0.001059056158, u 5.710e-05 (rule PS7)
+For reference: PS1's 3D^o value -0.001033171, u 9.80e-05 (ps1_value_output.txt). Every number here is an estimate; no printed value is used or compared here.
