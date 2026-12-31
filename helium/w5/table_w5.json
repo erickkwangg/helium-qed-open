@@ -48,7 +48,14 @@
   "S14 changes only 2^3P's E_VP, E_SE and total": true,
   "SP7 checks and value": true,
   "SP7's S_HR row in the table is the value and u S14 used": true,
-  "SP7 changes only 2^3P's S_HR row": true
+  "SP7 changes only 2^3P's S_HR row": true,
+  "S15 guards": true,
+  "S15 changed 2^3P and left 2^3S unchanged": true,
+  "S15 replaces S14's stored 2^3P E_SE and total and keeps its E_VP": true,
+  "S15 changes only 2^3P's E_SE and total": true,
+  "PS3 checks and value": true,
+  "PS3's 3Fo (Q_D) row in the table is the value and u S15 used": true,
+  "PS3 changes only 2^3P's 3Fo (Q_D) row": true
  },
  "terms": [
   {
@@ -272,14 +279,14 @@
   {
    "row": "E_SE",
    "state": "2^3P",
-   "A": "-359.259590543061",
-   "u_num_A": "1.36e-3",
+   "A": "-359.259657977742",
+   "u_num_A": "1.18e-3",
    "B": "-0.013798147643141",
    "u_B": "3.16e-9",
    "printed": "-359.257",
    "u_ref": "5.0e-4",
    "status": "exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration)",
-   "rule": "S14"
+   "rule": "S15"
   },
   {
    "row": "total of the four",
@@ -297,14 +304,14 @@
   {
    "row": "total of the four",
    "state": "2^3P",
-   "A": "-462.52680766075",
-   "u_num_A": "1.35e-3",
+   "A": "-462.526875095431",
+   "u_num_A": "1.17e-3",
    "B": "-0.013798147643141",
    "u_B": "3.16e-9",
    "printed": "-462.521",
    "u_ref": "2.0e-3",
    "status": "preregistered (section 0: W5's total by our own derivation)",
-   "rule": "S14",
+   "rule": "S15",
    "u_B50_not_in_U": "4.17e-04"
   }
  ],
@@ -535,18 +542,18 @@
   {
    "row": "3Fo (Q_D)",
    "state": "2^3P",
-   "ours": "-0.00041119118083360356",
-   "u": "1.75e-4",
+   "ours": "-0.0004449085214835956",
+   "u": "8.58e-5",
    "printed": "-0.000495",
    "u_ref": "5.0e-7",
-   "diff": "0.00008380881916639644",
-   "U": "0.000175881099676049",
-   "ratio": "0.48",
-   "u_exact": "0.000175381099676049",
+   "diff": "0.0000500914785164044",
+   "U": "0.0000862967844952845",
+   "ratio": "0.58",
+   "u_exact": "0.0000857967844952845",
    "verdict": "agree",
    "status": "not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP)",
-   "first_compared_by": "compare_ps2.py",
-   "rule": "PS2",
+   "first_compared_by": "this script (PS3's row; PS2's row: compare_ps2.py)",
+   "rule": "PS3",
    "location": "Table 3 (tab:sec:2P1), row '$\\nicefrac{1}{3\\pi} \\,\\sum_n\\frac1{E_0-E_n}{}\\big<n^3\\!F^{ijk} \\big|Q^{ij}_D\\big|^3\\!P^{k}\\big>^2 $ $^3\\!F^o$', column '2^3P'"
   }
  ],
@@ -1040,6 +1047,55 @@
    "first_compared_by": "this script (SQ1's row; SP5's row: this script; SP3's row: compare_sp2.py)",
    "rule": "SQ1",
    "location": "Table 3 (tab:sec:2P1), row '$\\,\\sum_n^{\\prime}\\frac1{E_0-E_n}{}\\big<^3\\!P^i \\big| H_R' \\big| n^3\\!P^i\\big>\\, \\big<n^3\\!P^k\\big| H_R \\big|^3\\!P^k\\big>$ $^3\\!P^o$', column '2^3P'"
+  }
+ ],
+ "replaced_by_S15": {
+  "rows": [],
+  "pending": [
+   {
+    "row": "E_SE",
+    "state": "2^3P",
+    "A": "-359.259590543061",
+    "u_num_A": "1.36e-3",
+    "B": "-0.013798147643141",
+    "u_B": "3.16e-9",
+    "printed": "-359.257",
+    "u_ref": "5.0e-4",
+    "status": "exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration)",
+    "rule": "S14"
+   },
+   {
+    "row": "total of the four",
+    "state": "2^3P",
+    "A": "-462.52680766075",
+    "u_num_A": "1.35e-3",
+    "B": "-0.013798147643141",
+    "u_B": "3.16e-9",
+    "printed": "-462.521",
+    "u_ref": "2.0e-3",
+    "status": "preregistered (section 0: W5's total by our own derivation)",
+    "rule": "S14",
+    "u_B50_not_in_U": "4.17e-04"
+   }
+  ]
+ },
+ "replaced_by_PS3": [
+  {
+   "row": "3Fo (Q_D)",
+   "state": "2^3P",
+   "ours": "-0.00041119118083360356",
+   "u": "1.75e-4",
+   "printed": "-0.000495",
+   "u_ref": "5.0e-7",
+   "diff": "0.00008380881916639644",
+   "U": "0.000175881099676049",
+   "ratio": "0.48",
+   "u_exact": "0.000175381099676049",
+   "verdict": "agree",
+   "status": "not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP)",
+   "first_compared_by": "compare_ps2.py",
+   "rule": "PS2",
+   "location": "Table 3 (tab:sec:2P1), row '$\\nicefrac{1}{3\\pi} \\,\\sum_n\\frac1{E_0-E_n}{}\\big<n^3\\!F^{ijk} \\big|Q^{ij}_D\\big|^3\\!P^{k}\\big>^2 $ $^3\\!F^o$', column '2^3P'"
   }
  ]
 }

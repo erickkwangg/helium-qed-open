@@ -1,12 +1,12 @@
 W5's per-term table: our values against PYP21 (arXiv:2103.01037v2) Tables 2, 3 and 5, under the section 2 rule
-Units alpha^7 m. Ours: estimates from rules S5 to S14, SQ1 (on SH2's and SP5's rows), SP7, SO1, PS1, PS2, PT1
-(He+ exact); printed
+Units alpha^7 m. Ours: estimates from rules S5 to S15, SQ1 (on SH2's and SP5's rows), SP7, SO1, PS1, PS2, PS3,
+PT1 (He+ exact); printed
 values from helium/targets/reference_values.yaml. U = u(ours) + u(ref); u(ref) = the printed uncertainty where
 one is stated (Table 3's S_HR of 2^3P), otherwise half a unit of the printed last digit; for a total, the sum
 of its four.
 Verdicts: agree |d| <= U; in between; 'more than 3U apart (unconfirmed)' (section 2's 'disagree' needs W5c
 and the expert). h2 = E_2's coefficient (NOTES 21g): not set; the four rows that contain it are pending.
-Guards: S5 guards: pass, S6 guards: pass, S7 guards: pass, SH2 checks: pass, SP3 checks: pass, SO1 checks: pass, PS1 checks and values: pass, PS2 checks and values: pass, 2^3S: S7's terms equal S5's and S6's stored values: pass, 2^3P: S7's terms equal S5's and S6's stored values: pass, rows compared before reproduce compare_s5.json and compare_s6.json: pass, no value of h2 used: pass, S8 guards: pass, S8 replaces S5's, S6's and S7's stored 2^3P values: pass, S8 changes only 2^3P's E_VP, E_SE and total: pass, S9 guards: pass, S9 replaces S5's, S6's and S7's stored 2^3S values: pass, S9 changes only 2^3S's E_VP, E_SE and total: pass, S10 guards: pass, S10 replaces S8's stored 2^3P values: pass, S10 changes only 2^3P's E_VP, E_SE and total: pass, S11 guards: pass, S11 replaces S10's stored 2^3P values and keeps its E_VP: pass, S11 changes only 2^3P's E_SE and total: pass, PT1 checks and values: pass, PT1's two rows in the table are the ones S11 used: pass, PT1 changes only 2^3P's 3Po (Q_B) and 1Po (Q_C) rows: pass, S12 guards: pass, S12 replaces S11's stored 2^3P E_SE and total and S10's E_VP: pass, S12 changes only 2^3P's E_VP, E_SE and total: pass, SP5 checks and value: pass, SP5's S_HR row in the table is the value and u S12 used: pass, SP5 changes only 2^3P's S_HR row: pass, S13 guards: pass, S13 replaced S_HR in both states: pass, S13 replaces S12's stored 2^3P values and S9's stored 2^3S values: pass, S13 changes only the E_VP, E_SE and total of 2^3S and 2^3P: pass, SQ1 guards and values: pass, SQ1's two S_HR rows in the table are the values and u S13 used: pass, SQ1 changes only the S_HR rows of 2^3S and 2^3P: pass, S14 guards: pass, S14 replaced S_HR of 2^3P and left 2^3S unchanged: pass, S14 replaces S13's stored 2^3P values: pass, S14 changes only 2^3P's E_VP, E_SE and total: pass, SP7 checks and value: pass, SP7's S_HR row in the table is the value and u S14 used: pass, SP7 changes only 2^3P's S_HR row: pass
+Guards: S5 guards: pass, S6 guards: pass, S7 guards: pass, SH2 checks: pass, SP3 checks: pass, SO1 checks: pass, PS1 checks and values: pass, PS2 checks and values: pass, 2^3S: S7's terms equal S5's and S6's stored values: pass, 2^3P: S7's terms equal S5's and S6's stored values: pass, rows compared before reproduce compare_s5.json and compare_s6.json: pass, no value of h2 used: pass, S8 guards: pass, S8 replaces S5's, S6's and S7's stored 2^3P values: pass, S8 changes only 2^3P's E_VP, E_SE and total: pass, S9 guards: pass, S9 replaces S5's, S6's and S7's stored 2^3S values: pass, S9 changes only 2^3S's E_VP, E_SE and total: pass, S10 guards: pass, S10 replaces S8's stored 2^3P values: pass, S10 changes only 2^3P's E_VP, E_SE and total: pass, S11 guards: pass, S11 replaces S10's stored 2^3P values and keeps its E_VP: pass, S11 changes only 2^3P's E_SE and total: pass, PT1 checks and values: pass, PT1's two rows in the table are the ones S11 used: pass, PT1 changes only 2^3P's 3Po (Q_B) and 1Po (Q_C) rows: pass, S12 guards: pass, S12 replaces S11's stored 2^3P E_SE and total and S10's E_VP: pass, S12 changes only 2^3P's E_VP, E_SE and total: pass, SP5 checks and value: pass, SP5's S_HR row in the table is the value and u S12 used: pass, SP5 changes only 2^3P's S_HR row: pass, S13 guards: pass, S13 replaced S_HR in both states: pass, S13 replaces S12's stored 2^3P values and S9's stored 2^3S values: pass, S13 changes only the E_VP, E_SE and total of 2^3S and 2^3P: pass, SQ1 guards and values: pass, SQ1's two S_HR rows in the table are the values and u S13 used: pass, SQ1 changes only the S_HR rows of 2^3S and 2^3P: pass, S14 guards: pass, S14 replaced S_HR of 2^3P and left 2^3S unchanged: pass, S14 replaces S13's stored 2^3P values: pass, S14 changes only 2^3P's E_VP, E_SE and total: pass, SP7 checks and value: pass, SP7's S_HR row in the table is the value and u S14 used: pass, SP7 changes only 2^3P's S_HR row: pass, S15 guards: pass, S15 changed 2^3P and left 2^3S unchanged: pass, S15 replaces S14's stored 2^3P E_SE and total and keeps its E_VP: pass, S15 changes only 2^3P's E_SE and total: pass, PS3 checks and value: pass, PS3's 3Fo (Q_D) row in the table is the value and u S15 used: pass, PS3 changes only 2^3P's 3Fo (Q_D) row: pass
 
 1. The four radiative terms and their total (Table 5)
   row                state                    ours         u      printed   u(ref) ours-printed         U  |d|/U  verdict
@@ -28,12 +28,18 @@ Guards: S5 guards: pass, S6 guards: pass, S7 guards: pass, SH2 checks: pass, SP3
 
    Pending (they contain h2; which value to use is the owner's decision, NOTES 21g):
   E_SE               2^3S     ours = -379.062497855233 + (-0.00845646968796548) h2, u_num(A) 7.61e-4, u(B) 7.71e-11; printed -379.061 (u 5.0e-4) [exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration)]
-  E_SE               2^3P     ours = -359.259590543061 + (-0.013798147643141) h2, u_num(A) 1.36e-3, u(B) 3.16e-9; printed -359.257 (u 5.0e-4) [exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration)]
+  E_SE               2^3P     ours = -359.259657977742 + (-0.013798147643141) h2, u_num(A) 1.18e-3, u(B) 3.16e-9; printed -359.257 (u 5.0e-4) [exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration)]
   total of the four  2^3S     ours = -487.406495644859 + (-0.00845646968796548) h2, u_num(A) 7.47e-4, u(B) 7.71e-11; printed -487.403 (u 2.0e-3) [preregistered (section 0: W5's total by our own derivation)]
-  total of the four  2^3P     ours = -462.52680766075 + (-0.013798147643141) h2, u_num(A) 1.35e-3, u(B) 3.16e-9; printed -462.521 (u 2.0e-3) [preregistered (section 0: W5's total by our own derivation)]
+  total of the four  2^3P     ours = -462.526875095431 + (-0.013798147643141) h2, u_num(A) 1.17e-3, u(B) 3.16e-9; printed -462.521 (u 2.0e-3) [preregistered (section 0: W5's total by our own derivation)]
 
-   The E_VP, E_SE and total of 2^3P are rule S14's: rule S13 with S_HR of 2^3P from rule SP7 (W5 run 52: SQ1's
-   value row with the basis-function sums in long double) in place of SQ1's.
+   The E_SE and total of 2^3P are rule S15's: rule S14 with the 3Fo (Q_D) spin row of rule PS3 (W5 run 64: PS2's
+   code path on 3F^o bases up to Omega_F = 8) in place of PS2's in S_spin; its E_VP is rule S14's (S15 does not
+   change it).
+   What S15 replaces, kept on record (rule S14's 2^3P E_SE and total):
+  E_SE               2^3P     rule S14: ours = -359.259590543061 + (-0.013798147643141) h2, u_num(A) 1.36e-3
+  total of the four  2^3P     rule S14: ours = -462.52680766075 + (-0.013798147643141) h2, u_num(A) 1.35e-3
+   2^3P's E_VP is rule S14's, as its E_SE and total were before S15: rule S13 with S_HR of 2^3P from rule SP7 (W5
+   run 52: SQ1's value row with the basis-function sums in long double) in place of SQ1's.
    What S14 replaces, kept on record (rule S13's 2^3P rows):
   E_VP               2^3P     rule S13: ours -34.3838763954341 (u 2.03e-5), d = -2.876e-3, U = 5.20e-4: more than 3U apart (unconfirmed) (first compared by this script (S13's value; S12's, S10's and S8's values: this script; S5's value: compare_s5.py))
   E_SE               2^3P     rule S13: ours = -359.25959257781 + (-0.013798147643141) h2, u_num(A) 1.84e-3
@@ -94,11 +100,15 @@ Guards: S5 guards: pass, S6 guards: pass, S7 guards: pass, SH2 checks: pass, SP3
                               M3, against 2 x printed = -0.000212: d = 1.302e-5, U = 1.52e-5: agree
   3Po (Q_D)          2^3P     -0.0023979709477853586   3.74e-5    -0.002429   5.0e-7    3.103e-5   3.79e-5   0.82  agree
   3Do (Q_D)          2^3P     -0.000013247492575359326   2.51e-6    -0.000015   5.0e-7    1.753e-6   3.01e-6   0.58  agree
-  3Fo (Q_D)          2^3P     -0.00041119118083360356   1.75e-4    -0.000495   5.0e-7    8.381e-5   1.76e-4   0.48  agree
+  3Fo (Q_D)          2^3P     -0.0004449085214835956   8.58e-5    -0.000495   5.0e-7    5.009e-5   8.63e-5   0.58  agree
    2^3P's 3Po (Q_B) and 1Po (Q_C) rows are rule PT1's (a transformed sum, W5 run 44), the rows rule S11 uses.
    What PT1 replaces, kept on record (rule PS1, plain sums):
   3Po (Q_B)          2^3P     rule PS1: ours -0.014495443060658718 (u 1.89e-3), d = -6.470e-3, U = 1.89e-3: more than 3U apart (unconfirmed); M3, against 2 x printed: d = 1.555e-3, U = 1.89e-3: agree (first compared by compare_ps1.py)
   1Po (Q_C)          2^3P     rule PS1: ours -0.05655945354803307 (u 5.95e-4), d = -2.804e-2, U = 5.96e-4: more than 3U apart (unconfirmed); M3, against 2 x printed: d = 4.705e-4, U = 5.96e-4: agree (first compared by compare_ps1.py)
+   2^3P's 3Fo (Q_D) row is rule PS3's (PS2's code path on 3F^o bases up to Omega_F = 8, W5 run 64), the row rule
+   S15 uses (counted twice in S_spin).
+   What PS3 replaces, kept on record (rule PS2, 3F^o bases up to Omega_F = 4):
+  3Fo (Q_D)          2^3P     rule PS2: ours -0.00041119118083360356 (u 1.75e-4), d = 8.381e-5, U = 1.76e-4: agree (first compared by compare_ps2.py)
    2^3P's S_HR row is rule SP7's (SQ1's value row with the basis-function sums in long double, W5 run 52), the
    value rule S14 uses.
    What SP7 replaces, kept on record (rule SQ1's 2^3P row):
@@ -136,11 +146,11 @@ Guards: S5 guards: pass, S6 guards: pass, S7 guards: pass, SH2 checks: pass, SP3
   1Do (Q_C)          2^3P     rule PS1  not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP); first: compare_ps1.py
   3Po (Q_D)          2^3P     rule PS2  not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP); first: compare_ps2.py
   3Do (Q_D)          2^3P     rule PS2  not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP); first: compare_ps2.py
-  3Fo (Q_D)          2^3P     rule PS2  not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP); first: compare_ps2.py
+  3Fo (Q_D)          2^3P     rule PS3  not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP); first: this script (PS3's row; PS2's row: compare_ps2.py)
   E_SE               2^3S     rule S13  exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration); pending
-  E_SE               2^3P     rule S14  exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration); pending
+  E_SE               2^3P     rule S15  exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration); pending
   total of the four  2^3S     rule S13  preregistered (section 0: W5's total by our own derivation); pending
-  total of the four  2^3P     rule S14  preregistered (section 0: W5's total by our own derivation); pending
+  total of the four  2^3P     rule S15  preregistered (section 0: W5's total by our own derivation); pending
 
 4. Summary
   Plain verdicts: agree: 12, in between: 2, more than 3U apart (unconfirmed): 9; pending: 4
