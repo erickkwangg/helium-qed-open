@@ -1,0 +1,43 @@
+{
+ "checks": {
+  "1_parts": true,
+  "2_norm": true,
+  "3_second_pass_and_energy": true,
+  "4_c3_c4": true,
+  "5_d2_exact_ortho": true,
+  "7_steps_fall": false,
+  "8_sq1": true,
+  "9_sp7": true,
+  "6_noise_asymmetry": true
+ },
+ "notes": [
+  "check 3: second pass minus row, both smooth: +0.00e+00 relative (at most 1e-12)",
+  "check 3: second pass minus row, <H_R>: +0.00e+00 relative (at most 1e-12)",
+  "check 3: second pass minus row, <H_R'>: +0.00e+00 relative (at most 1e-12)",
+  "check 3: E(12) - E(10) = -1.342e-11",
+  "check 5: D2 in exact form -1.96e-26 of its scale (at most 1e-04); orthogonality term 2.86e-20 (at most 1e-06)",
+  "recorded, not checks: D2 as trial_row forms it -1.15e+01 of its scale; largest |x^T S c_j / s| over trial_row's columns 1.16e-07",
+  "check 7: D10 = s_10 - s_8 = +1.907e-05, D12 = s_12 - s_10 = -4.070e-05, r = |D12|/|D10| = 2.135"
+ ],
+ "u_parts": {
+  "omega_term": Infinity,
+  "order_term_sq1": 1.6318009379430675e-06,
+  "noise_ld": 2.479602085170285e-05,
+  "sp7_rounding": 7.926974276983856e-08,
+  "omega8_rounding": 2.369374470845287e-06,
+  "ortho_term": 2.8601353539253304e-20,
+  "half_asymmetry": 0.0
+ },
+ "s_12": 190.79848513400916,
+ "s_10": 190.79852583695634,
+ "s_8": 190.79850676821104,
+ "D10": 1.9068745302774914e-05,
+ "D12": -4.070294718871992e-05,
+ "r": 2.13453725153048,
+ "geometric_tail": Infinity,
+ "sq1_correction": 8.999440760248945e-05,
+ "sp7_value": 190.79861583136395,
+ "sp7_u": 4.340262299253067e-05,
+ "value": null,
+ "rule": "SP8"
+}
