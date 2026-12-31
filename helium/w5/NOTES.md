@@ -5682,7 +5682,7 @@ Not blind: PS2's rows, value and u were known, and that run 6 compared them with
 
 ### 73c. The rows and the result (`ps3_value_output.txt`; estimates)
 
-- **The rows:** 131 s to 697 s (Ω_F = 8), peak 0.62 to 2.04 GB, one thread each, three at a time, AMD EPYC 9V45, at 97b9a94. The fast set's two processes ran beside them for their first 13 minutes.
+- **The rows:** 131 s to 697 s (Ω_F = 8), peak 0.62 to 2.04 GB, one thread each, three at a time, AMD EPYC 9V45, at 97b9a94, from 11:46 to 11:59 UTC. The fast set's two processes ran beside them the whole time (11:44 to 12:00 UTC).
 - **Every check passes.** Check 5: the row (10, 4, 8) equals PS2's committed ³Fᵒ row bit for bit, in its row and its noise row. The largest arb radius is 4 × 10⁻¹²⁷ of its form.
 
 | Ω_F (N_f) | V(10, Ω_F, 8) | step | ratio to the step before |
