@@ -69,7 +69,15 @@
   "S17 changes only 2^3P's E_SE and total": true,
   "PS6 checks and value": true,
   "PS6's 3Fo (Q_D) row in the table is the value and u S17 used": true,
-  "PS6 changes only 2^3P's 3Fo (Q_D) row": true
+  "PS6 changes only 2^3P's 3Fo (Q_D) row": true,
+  "S18 guards": true,
+  "S18 changed 2^3P and left 2^3S unchanged": true,
+  "S18 replaces S17's stored 2^3P E_SE and total and keeps its E_VP": true,
+  "S18 changes only 2^3P's E_SE and total": true,
+  "PS7 checks and value": true,
+  "PS7's 3Do (Q_B) row in the table is the value and u S18 used": true,
+  "S18's other six spin parts are S17's": true,
+  "PS7 changes only 2^3P's 3Do (Q_B) row": true
  },
  "terms": [
   {
@@ -293,14 +301,14 @@
   {
    "row": "E_SE",
    "state": "2^3P",
-   "A": "-359.259682098633",
-   "u_num_A": "1.11e-3",
+   "A": "-359.259707983364",
+   "u_num_A": "1.07e-3",
    "B": "-0.013798147643141",
    "u_B": "3.16e-9",
    "printed": "-359.257",
    "u_ref": "5.0e-4",
    "status": "exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration)",
-   "rule": "S17"
+   "rule": "S18"
   },
   {
    "row": "total of the four",
@@ -318,14 +326,14 @@
   {
    "row": "total of the four",
    "state": "2^3P",
-   "A": "-462.526899216322",
-   "u_num_A": "1.10e-3",
+   "A": "-462.526925101053",
+   "u_num_A": "1.06e-3",
    "B": "-0.013798147643141",
    "u_B": "3.16e-9",
    "printed": "-462.521",
    "u_ref": "2.0e-3",
    "status": "preregistered (section 0: W5's total by our own derivation)",
-   "rule": "S17",
+   "rule": "S18",
    "u_B50_not_in_U": "4.17e-04"
   }
  ],
@@ -453,23 +461,23 @@
   {
    "row": "3Do (Q_B)",
    "state": "2^3P",
-   "ours": "-0.0010331714265705255",
-   "u": "9.80e-5",
+   "ours": "-0.0010590561579958309",
+   "u": "5.71e-5",
    "printed": "-0.000555",
    "u_ref": "5.0e-7",
-   "diff": "-0.0004781714265705255",
-   "U": "0.0000984718618855411",
-   "ratio": "4.86",
-   "u_exact": "0.0000979718618855411",
+   "diff": "-0.0005040561579958309",
+   "U": "0.000057604379759004775",
+   "ratio": "8.75",
+   "u_exact": "0.000057104379759004775",
    "verdict": "more than 3U apart (unconfirmed)",
    "status": "not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP)",
-   "first_compared_by": "compare_ps1.py",
-   "rule": "PS1",
+   "first_compared_by": "this script (PS7's row; PS1's row: compare_ps1.py)",
+   "rule": "PS7",
    "location": "Table 3 (tab:sec:2P1), row '$\\nicefrac2{3\\pi} \\,\\sum_n\\frac1{E_0-E_n}{}\\big<^3\\!P^i \\big|Q^{\\prime j}_B\\big|n^3\\!D^{ij}\\big> \\,\\big< n^3\\!D^{lm}\\big|Q_B^l \\big| ^3\\!P^{m}\\big>$ $^3\\!D^o$', column '2^3P'",
    "M3_twice_printed": {
     "printed_x2": "-0.001110",
-    "diff": "0.0000768285734294745",
-    "U": "0.0000989718618855411",
+    "diff": "0.0000509438420041691",
+    "U": "0.000058104379759004775",
     "verdict": "agree"
    }
   },
@@ -1208,6 +1216,61 @@
    "first_compared_by": "this script (PS5's row; PS3's row: this script; PS2's row: compare_ps2.py)",
    "rule": "PS5",
    "location": "Table 3 (tab:sec:2P1), row '$\\nicefrac{1}{3\\pi} \\,\\sum_n\\frac1{E_0-E_n}{}\\big<n^3\\!F^{ijk} \\big|Q^{ij}_D\\big|^3\\!P^{k}\\big>^2 $ $^3\\!F^o$', column '2^3P'"
+  }
+ ],
+ "replaced_by_S18": {
+  "rows": [],
+  "pending": [
+   {
+    "row": "E_SE",
+    "state": "2^3P",
+    "A": "-359.259682098633",
+    "u_num_A": "1.11e-3",
+    "B": "-0.013798147643141",
+    "u_B": "3.16e-9",
+    "printed": "-359.257",
+    "u_ref": "5.0e-4",
+    "status": "exploratory (section 0, H5's row: H5 set this entry beside its re-assembly before registration)",
+    "rule": "S17"
+   },
+   {
+    "row": "total of the four",
+    "state": "2^3P",
+    "A": "-462.526899216322",
+    "u_num_A": "1.10e-3",
+    "B": "-0.013798147643141",
+    "u_B": "3.16e-9",
+    "printed": "-462.521",
+    "u_ref": "2.0e-3",
+    "status": "preregistered (section 0: W5's total by our own derivation)",
+    "rule": "S17",
+    "u_B50_not_in_U": "4.17e-04"
+   }
+  ]
+ },
+ "replaced_by_PS7": [
+  {
+   "row": "3Do (Q_B)",
+   "state": "2^3P",
+   "ours": "-0.0010331714265705255",
+   "u": "9.80e-5",
+   "printed": "-0.000555",
+   "u_ref": "5.0e-7",
+   "diff": "-0.0004781714265705255",
+   "U": "0.0000984718618855411",
+   "ratio": "4.86",
+   "u_exact": "0.0000979718618855411",
+   "verdict": "more than 3U apart (unconfirmed)",
+   "status": "not seen at registration: confirmatory by section 0's rule (an input of E_SE, E_VP)",
+   "first_compared_by": "compare_ps1.py",
+   "rule": "PS1",
+   "location": "Table 3 (tab:sec:2P1), row '$\\nicefrac2{3\\pi} \\,\\sum_n\\frac1{E_0-E_n}{}\\big<^3\\!P^i \\big|Q^{\\prime j}_B\\big|n^3\\!D^{ij}\\big> \\,\\big< n^3\\!D^{lm}\\big|Q_B^l \\big| ^3\\!P^{m}\\big>$ $^3\\!D^o$', column '2^3P'",
+   "M3_twice_printed": {
+    "printed_x2": "-0.001110",
+    "diff": "0.0000768285734294745",
+    "U": "0.0000989718618855411",
+    "verdict": "agree"
+   }
   }
  ]
 }
