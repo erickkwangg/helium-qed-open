@@ -1,0 +1,249 @@
+{
+ "rule": "SH4",
+ "checks": {
+  "1_rows": true,
+  "2_row_checks": true,
+  "3_state_integrals": true,
+  "4_sh2_inputs": true,
+  "5_sh3_reading": true
+ },
+ "all_checks_pass": true,
+ "reading": "A",
+ "reading_text": "(A) the rounding of SH2's value row, sampled by four groupings of its long-double sums, is far below its Omega step: SH2's noise model overstates it, and S_HR(2^3S)'s u is set by its basis step, whose last two values do not fall; a later rule may use S only with the owner's decision on how S_HR's u is set (NOTES 69h item 2)",
+ "S_HR_long_double": {
+  "150": "203.051122898449",
+  "200": "203.051122898996",
+  "250": "203.051122898149",
+  "300": "203.051122898135"
+ },
+ "minus_chunk250": {
+  "150": 2.999911430379143e-10,
+  "200": 8.469953627354698e-10,
+  "300": -1.4011902749189176e-11
+ },
+ "S_spread": 8.61007265484659e-10,
+ "S_over_D12": 1.2235430801259897e-05,
+ "D12": -7.037e-05,
+ "sh2_noise_model": 0.00018988885631188168,
+ "noise_model_over_S": 220542.6875288836,
+ "sh3_double_regrouping": -0.010161298702001886,
+ "noise_draws_1e-16": {
+  "150": [
+   0.0001907379569843215,
+   7.178908816740659e-05,
+   2.0133025032009755e-05
+  ],
+  "200": [
+   0.0001886964355719556,
+   6.985181218510661e-05,
+   2.1019552150391974e-05
+  ],
+  "250": [
+   0.00018988885631188168,
+   7.109339722433106e-05,
+   2.05018909014143e-05
+  ],
+  "300": [
+   0.00019113745440790808,
+   7.216248997110597e-05,
+   2.1462019731188775e-05
+  ]
+ },
+ "forms": {
+  "S_HR_transformed": {
+   "minus_chunk250": {
+    "150": 2.999911430379143e-10,
+    "200": 8.469953627354698e-10,
+    "300": -1.4011902749189176e-11
+   },
+   "spread": 8.61007265484659e-10
+  },
+  "S_HR_plain": {
+   "minus_chunk250": {
+    "150": -1.1424100421209005e-07,
+    "200": -2.9238799470476806e-07,
+    "300": -9.214340082053241e-07
+   },
+   "spread": 9.214340082053241e-07
+  },
+  "EA_prime_transformed": {
+   "minus_chunk250": {
+    "150": 7.220002373742318e-10,
+    "200": -2.1009967099416826e-09,
+    "300": -2.579980673544924e-10
+   },
+   "spread": 2.8229969473159144e-09
+  },
+  "EA_prime_plain": {
+   "minus_chunk250": {
+    "150": 7.539000534961815e-09,
+    "200": 5.019299820219203e-08,
+    "300": 6.541998942566352e-09
+   },
+   "spread": 5.019299820219203e-08
+  },
+  "T_primeprime_transformed": {
+   "minus_chunk250": {
+    "150": -5.740457709180191e-08,
+    "200": -2.5277586246374995e-08,
+    "300": -7.421067493851297e-07
+   },
+   "spread": 7.421067493851297e-07
+  },
+  "plain_primeprime": {
+   "minus_chunk250": {
+    "150": 1.3416229194262996e-06,
+    "200": 1.3125199984642677e-06,
+    "300": 1.3548939932661597e-05
+   },
+   "spread": 1.3548939932661597e-05
+  },
+  "smooth_RR": {
+   "minus_chunk250": {
+    "150": 7.230000070856946e-10,
+    "200": -2.0999999933435376e-09,
+    "300": -2.5699999073314217e-10
+   },
+   "spread": 2.823000000429232e-09
+  },
+  "smooth_PR": {
+   "minus_chunk250": {
+    "150": 2.999998027775064e-10,
+    "200": 8.479998925281507e-10,
+    "300": -1.4000134385128149e-11
+   },
+   "spread": 8.620000269132788e-10
+  },
+  "smooth_RP": {
+   "minus_chunk250": {
+    "150": 2.999998027775064e-10,
+    "200": 8.479998925281507e-10,
+    "300": -1.4000134385128149e-11
+   },
+   "spread": 8.620000269132788e-10
+  },
+  "smooth_PP": {
+   "minus_chunk250": {
+    "150": -5.740497499573394e-08,
+    "200": -2.5276960968767526e-08,
+    "300": -7.421079999403446e-07
+   },
+   "spread": 7.421079999403446e-07
+  }
+ },
+ "hosts": {
+  "200": {
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+   "numpy": "2.5.5",
+   "python": "3.12.16",
+   "commit": "d872019c7ba582b15d54780e45e8500eb7c60862",
+   "cpu_count": 4,
+   "openblas_kernel": "SkylakeX",
+   "numpy_cpu_features": [
+    "AVX",
+    "AVX2",
+    "AVX512BF16",
+    "AVX512BITALG",
+    "AVX512BW",
+    "AVX512CD",
+    "AVX512DQ",
+    "AVX512F",
+    "AVX512IFMA",
+    "AVX512VBMI",
+    "AVX512VBMI2",
+    "AVX512VL",
+    "AVX512VNNI",
+    "AVX512VPOPCNTDQ",
+    "AVX512_CLX",
+    "AVX512_CNL",
+    "AVX512_ICL",
+    "AVX512_SKX",
+    "BMI",
+    "BMI2",
+    "CX16",
+    "F16C",
+    "FMA3",
+    "GFNI",
+    "LAHF",
+    "LZCNT",
+    "MMX",
+    "MOVBE",
+    "POPCNT",
+    "SSE",
+    "SSE2",
+    "SSE3",
+    "SSE41",
+    "SSE42",
+    "SSSE3",
+    "VAES",
+    "VPCLMULQDQ",
+    "X86_V2",
+    "X86_V3",
+    "X86_V4"
+   ],
+   "openblas_coretype_env": null,
+   "omp_num_threads": "1",
+   "openblas_num_threads": "1"
+  },
+  "300": {
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+   "numpy": "2.5.5",
+   "python": "3.12.16",
+   "commit": "d872019c7ba582b15d54780e45e8500eb7c60862",
+   "cpu_count": 4,
+   "openblas_kernel": "SkylakeX",
+   "numpy_cpu_features": [
+    "AVX",
+    "AVX2",
+    "AVX512BF16",
+    "AVX512BITALG",
+    "AVX512BW",
+    "AVX512CD",
+    "AVX512DQ",
+    "AVX512F",
+    "AVX512IFMA",
+    "AVX512VBMI",
+    "AVX512VBMI2",
+    "AVX512VL",
+    "AVX512VNNI",
+    "AVX512VPOPCNTDQ",
+    "AVX512_CLX",
+    "AVX512_CNL",
+    "AVX512_ICL",
+    "AVX512_SKX",
+    "BMI",
+    "BMI2",
+    "CX16",
+    "F16C",
+    "FMA3",
+    "GFNI",
+    "LAHF",
+    "LZCNT",
+    "MMX",
+    "MOVBE",
+    "POPCNT",
+    "SSE",
+    "SSE2",
+    "SSE3",
+    "SSE41",
+    "SSE42",
+    "SSSE3",
+    "VAES",
+    "VPCLMULQDQ",
+    "X86_V2",
+    "X86_V3",
+    "X86_V4"
+   ],
+   "openblas_coretype_env": null,
+   "omp_num_threads": "1",
+   "openblas_num_threads": "1"
+  }
+ },
+ "seconds": {
+  "200": 615,
+  "300": 603
+ },
+ "label": "estimates; a measurement of the rounding of SH2's value row, no value of S_HR; rule SH4 applied once; not blind"
+}

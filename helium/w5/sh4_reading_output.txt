@@ -1,0 +1,31 @@
+W5 run 61: rule SH4, the rounding of SH2's value row of S_HR(2^3S) by two more groupings of its long-double sums (helium/w5/sh4_shr_ld_chunks12.py); estimates; a measurement, no value; not blind
+check 1, the rows: chunk 200: N 658, E -2.175229378236790649824, host AMD EPYC 9V45 96-Core Processor, threads 1: ok; chunk 300: N 658, E -2.175229378236790649824, host AMD EPYC 9V45 96-Core Processor, threads 1: ok
+check 2, <H_R'>/(2 Z Q1) - 1, <H_R> - E4, <psi|g>, Cauchy-Schwarz plain / transformed: chunk 200: -1.40e-10, +4.75e-08, psi_g +1.1e-08, CS 0.913322905 / 0.910391173; chunk 300: -1.40e-10, +4.75e-08, psi_g +1.1e-08, CS 0.913322901 / 0.910391172
+check 3, |new row - SH2's value row| of the integrals over the state (largest over both rows): H_R 0.0e+00, H_R_prime 1.0e-12, H_R_prime_direct 0.0e+00, Q_mean 0.0e+00, Q_f 0.0e+00, Q_fprime 0.0e+00, Q_g 0.0e+00, norm_ratio 0.0e+00, psi_g 0.0e+00, psi_g_direct 1.3e-16
+check 4, SH2's file: value 203.051122898, noise 1.90e-04, rounding 3.00e-10, Omega step -7.037169e-05 (from its rows -7.037169e-05)
+check 5, SH3's file: rule SH3, reading None, checks 1_rows pass, 2_row_checks pass, 3_state_integrals pass, 4_sh2_inputs pass, 5_small_perturbation FAIL
+checks: 1_rows pass, 2_row_checks pass, 3_state_integrals pass, 4_sh2_inputs pass, 5_sh3_reading pass
+
+transformed S_HR at Omega = 12, order 8, long double (chunks 200 and 300: SH4's rows; 150 and 250: SH2's committed rows):
+  chunk 150: 203.051122898449  (minus chunk 250: +3.000e-10)
+  chunk 200: 203.051122898996  (minus chunk 250: +8.470e-10)
+  chunk 250: 203.051122898149
+  chunk 300: 203.051122898135  (minus chunk 250: -1.401e-11)
+S = spread of the four = 8.610e-10 = 1.22e-05 |D12| (D12 = -7.0370e-05)
+SH2's noise model (1e-16) 1.899e-04 = 2.21e+05 S
+SH3's regrouping in double (chunk 150 - 250) -1.016e-02 = 1.18e+07 S
+every stored form, minus chunk 250 at chunk 150, 200, 300; spread:
+  S_HR_transformed           +3.000e-10 +8.470e-10 -1.401e-11; 8.610e-10
+  S_HR_plain                 -1.142e-07 -2.924e-07 -9.214e-07; 9.214e-07
+  EA_prime_transformed       +7.220e-10 -2.101e-09 -2.580e-10; 2.823e-09
+  EA_prime_plain             +7.539e-09 +5.019e-08 +6.542e-09; 5.019e-08
+  T_primeprime_transformed   -5.740e-08 -2.528e-08 -7.421e-07; 7.421e-07
+  plain_primeprime           +1.342e-06 +1.313e-06 +1.355e-05; 1.355e-05
+  smooth_RR                  +7.230e-10 -2.100e-09 -2.570e-10; 2.823e-09
+  smooth_PR                  +3.000e-10 +8.480e-10 -1.400e-11; 8.620e-10
+  smooth_RP                  +3.000e-10 +8.480e-10 -1.400e-11; 8.620e-10
+  smooth_PP                  -5.740e-08 -2.528e-08 -7.421e-07; 7.421e-07
+noise draws at 1e-16 (SH2's model, the same seed): chunk 150: 1.9074e-04, 7.1789e-05, 2.0133e-05; chunk 200: 1.8870e-04, 6.9852e-05, 2.1020e-05; chunk 250: 1.8989e-04, 7.1093e-05, 2.0502e-05; chunk 300: 1.9114e-04, 7.2162e-05, 2.1462e-05
+
+reading: (A) the rounding of SH2's value row, sampled by four groupings of its long-double sums, is far below its Omega step: SH2's noise model overstates it, and S_HR(2^3S)'s u is set by its basis step, whose last two values do not fall; a later rule may use S only with the owner's decision on how S_HR's u is set (NOTES 69h item 2)
+No value, u, total or table changes (rule SH4's use clause).
