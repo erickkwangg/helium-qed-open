@@ -1,0 +1,219 @@
+{
+ "rule": "SH5",
+ "checks": {
+  "1_rows": true,
+  "2_row_checks": true,
+  "3_state_integrals": true,
+  "4_sh2_inputs": true,
+  "5_plain_falls": true,
+  "6_energy_falls": true
+ },
+ "all_checks_pass": true,
+ "reading": "R",
+ "reading_text": "(R) the row's rounding is of the step's size: D14 is not read as a basis step; next, finer sums (double-double, new code)",
+ "S_HR_long_double": {
+  "12 (SH2, chunk 250)": "203.051122898149",
+  "14 (chunk 250)": "203.051086910447",
+  "14 (chunk 150)": "203.051046888092"
+ },
+ "D12": -7.037168799683968e-05,
+ "D14": -3.598770200596846e-05,
+ "r": 0.5113946109632134,
+ "R14": 4.002235499456219e-05,
+ "R14_over_D14": 1.1121119928114498,
+ "noise_model_omega14": 1.6241055162267628,
+ "noise_draws_1e-16": {
+  "250": [
+   0.31158031508897466,
+   0.20911396513372438,
+   1.6241055162267628
+  ],
+  "150": [
+   0.3178848550439568,
+   0.19422528725215216,
+   1.618609300201598
+  ]
+ },
+ "forms": {
+  "S_HR_transformed": {
+   "step_12_to_14": -3.598770200596846e-05,
+   "step_10_to_12": -7.037168799683968e-05,
+   "regrouping_150_minus_250": -4.002235499456219e-05
+  },
+  "S_HR_plain": {
+   "step_12_to_14": 1.0755291608180073,
+   "step_10_to_12": 1.4579835979970142,
+   "regrouping_150_minus_250": -2.1891687026709405e-05
+  },
+  "EA_prime_transformed": {
+   "step_12_to_14": -1.9937125998126248e-05,
+   "step_10_to_12": -1.5983341000946893e-05,
+   "regrouping_150_minus_250": 7.224556000551274e-06
+  },
+  "EA_prime_plain": {
+   "step_12_to_14": -0.13442008897400015,
+   "step_10_to_12": -0.1822660881979985,
+   "regrouping_150_minus_250": 5.583416999854762e-06
+  },
+  "T_primeprime_transformed": {
+   "step_12_to_14": -0.0006515831278193218,
+   "step_10_to_12": -0.0007552053561994398,
+   "regrouping_150_minus_250": -0.000537006411832408
+  },
+  "plain_primeprime": {
+   "step_12_to_14": -8.608062470527784,
+   "step_10_to_12": -11.665612000339024,
+   "regrouping_150_minus_250": -0.0007414612309730728
+  },
+  "smooth_RR": {
+   "step_12_to_14": -1.9959787999998535e-05,
+   "step_10_to_12": -1.6750120000005864e-05,
+   "regrouping_150_minus_250": 7.224556000010041e-06
+  },
+  "smooth_PR": {
+   "step_12_to_14": -3.5993330000039236e-05,
+   "step_10_to_12": -7.098956199991235e-05,
+   "regrouping_150_minus_250": -4.002235400002441e-05
+  },
+  "smooth_RP": {
+   "step_12_to_14": -3.5993330000039236e-05,
+   "step_10_to_12": -7.098956199991235e-05,
+   "regrouping_150_minus_250": -4.002235400002441e-05
+  },
+  "smooth_PP": {
+   "step_12_to_14": -0.0006500426939624049,
+   "step_10_to_12": -0.0006962455470329587,
+   "regrouping_150_minus_250": -0.0005370064330350033
+  }
+ },
+ "E": {
+  "12": "-2.175229378236790649824",
+  "14": "-2.175229378236791261728"
+ },
+ "information_not_a_value": {
+  "s14_plus_SQ1_correction": 203.051169930307,
+  "minus_SQ1_S_HR": -3.598770200596846e-05,
+  "SQ1_correction": 8.301985999992212e-05,
+  "SQ1_S_HR": 203.051205918009,
+  "SQ1_u": 0.00033150282721711464
+ },
+ "hosts": {
+  "250": {
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+   "numpy": "2.5.5",
+   "python": "3.12.16",
+   "commit": "f68b8281376eb05d2c3d680aecf25342de76947d",
+   "cpu_count": 4,
+   "openblas_kernel": "SkylakeX",
+   "numpy_cpu_features": [
+    "AVX",
+    "AVX2",
+    "AVX512BF16",
+    "AVX512BITALG",
+    "AVX512BW",
+    "AVX512CD",
+    "AVX512DQ",
+    "AVX512F",
+    "AVX512FP16",
+    "AVX512IFMA",
+    "AVX512VBMI",
+    "AVX512VBMI2",
+    "AVX512VL",
+    "AVX512VNNI",
+    "AVX512VPOPCNTDQ",
+    "AVX512_CLX",
+    "AVX512_CNL",
+    "AVX512_ICL",
+    "AVX512_SKX",
+    "AVX512_SPR",
+    "BMI",
+    "BMI2",
+    "CX16",
+    "F16C",
+    "FMA3",
+    "GFNI",
+    "LAHF",
+    "LZCNT",
+    "MMX",
+    "MOVBE",
+    "POPCNT",
+    "SSE",
+    "SSE2",
+    "SSE3",
+    "SSE41",
+    "SSE42",
+    "SSSE3",
+    "VAES",
+    "VPCLMULQDQ",
+    "X86_V2",
+    "X86_V3",
+    "X86_V4"
+   ],
+   "openblas_coretype_env": null,
+   "omp_num_threads": "1",
+   "openblas_num_threads": "1"
+  },
+  "150": {
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+   "numpy": "2.5.5",
+   "python": "3.12.16",
+   "commit": "f68b8281376eb05d2c3d680aecf25342de76947d",
+   "cpu_count": 4,
+   "openblas_kernel": "SkylakeX",
+   "numpy_cpu_features": [
+    "AVX",
+    "AVX2",
+    "AVX512BF16",
+    "AVX512BITALG",
+    "AVX512BW",
+    "AVX512CD",
+    "AVX512DQ",
+    "AVX512F",
+    "AVX512FP16",
+    "AVX512IFMA",
+    "AVX512VBMI",
+    "AVX512VBMI2",
+    "AVX512VL",
+    "AVX512VNNI",
+    "AVX512VPOPCNTDQ",
+    "AVX512_CLX",
+    "AVX512_CNL",
+    "AVX512_ICL",
+    "AVX512_SKX",
+    "AVX512_SPR",
+    "BMI",
+    "BMI2",
+    "CX16",
+    "F16C",
+    "FMA3",
+    "GFNI",
+    "LAHF",
+    "LZCNT",
+    "MMX",
+    "MOVBE",
+    "POPCNT",
+    "SSE",
+    "SSE2",
+    "SSE3",
+    "SSE41",
+    "SSE42",
+    "SSSE3",
+    "VAES",
+    "VPCLMULQDQ",
+    "X86_V2",
+    "X86_V3",
+    "X86_V4"
+   ],
+   "openblas_coretype_env": null,
+   "omp_num_threads": "1",
+   "openblas_num_threads": "1"
+  }
+ },
+ "seconds": {
+  "250": 1014,
+  "150": 1015
+ },
+ "label": "estimates; a third basis step of S_HR(2^3S) and its rounding, no value of S_HR; rule SH5 applied once; not blind"
+}

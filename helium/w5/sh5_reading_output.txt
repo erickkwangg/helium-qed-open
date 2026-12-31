@@ -1,0 +1,32 @@
+W5 run 62: rule SH5, a third long-double basis step of S_HR(2^3S) at Omega = 14 and its regrouping (helium/w5/sh5_shr_ld_omega14.py); estimates; a measurement, no value; not blind
+check 1, the rows: chunk 250: N 988, E -2.175229378236791261728, host Intel(R) Xeon(R) 6975P-C, threads 1: ok; chunk 150: N 988, E -2.175229378236791261728, host Intel(R) Xeon(R) 6975P-C, threads 1: ok
+check 2, <H_R'>/(2 Z Q1) - 1, <H_R> - E4, <psi|g>, Cauchy-Schwarz plain / transformed: chunk 250: -1.39e-10, +5.04e-08, psi_g +1.1e-08, CS 0.912787690 / 0.910389569; chunk 150: -1.39e-10, +5.04e-08, psi_g +1.1e-08, CS 0.912787535 / 0.910389407
+check 3, |chunk 150 - chunk 250| of the integrals over the state: H_R 0.0e+00, H_R_prime 9.9e-13, H_R_prime_direct 0.0e+00, Q_mean 0.0e+00, Q_f 0.0e+00, Q_fprime 9.9e-13, Q_g 0.0e+00, norm_ratio 0.0e+00, psi_g 0.0e+00, psi_g_direct 7.9e-17
+check 4, SH2's file: value 203.051122898, noise 1.90e-04, rounding 3.00e-10, Omega step -7.037169e-05 (from its rows -7.037169e-05)
+check 5, plain <f|G'|f>, <f'|G'|f'> at Omega 12 and 14: -16.385830274, -2583.016271817; -16.520250363, -2591.624334287
+check 6, E at Omega 12 and 14: -2.175229378236790649824, -2.175229378236791261728
+checks: 1_rows pass, 2_row_checks pass, 3_state_integrals pass, 4_sh2_inputs pass, 5_plain_falls pass, 6_energy_falls pass
+
+transformed S_HR, order 8, long double (Omega = 10 and 12: SH2's committed rows, chunk 250; Omega = 14: SH5's rows):
+  Omega 10: 203.051193269837
+  Omega 12: 203.051122898149
+  Omega 14, chunk 250: 203.051086910447
+  Omega 14, chunk 150: 203.051046888092
+D12 = -7.0372e-05; D14 = -3.5988e-05; r = D14/D12 = 0.5114
+R14 = |chunk 150 - chunk 250| at Omega 14 = 4.002e-05 = 1.11e+00 |D14|
+noise model of the chunk-250 row (SH2's three draws at 1e-16, information): 3.1158e-01, 2.0911e-01, 1.6241e+00
+every stored form: step 10 -> 12, step 12 -> 14, regrouping at 14 (150 - 250):
+  S_HR_transformed           -7.0372e-05 -3.5988e-05 -4.002e-05
+  S_HR_plain                 +1.4580e+00 +1.0755e+00 -2.189e-05
+  EA_prime_transformed       -1.5983e-05 -1.9937e-05 +7.225e-06
+  EA_prime_plain             -1.8227e-01 -1.3442e-01 +5.583e-06
+  T_primeprime_transformed   -7.5521e-04 -6.5158e-04 -5.370e-04
+  plain_primeprime           -1.1666e+01 -8.6081e+00 -7.415e-04
+  smooth_RR                  -1.6750e-05 -1.9960e-05 +7.225e-06
+  smooth_PR                  -7.0990e-05 -3.5993e-05 -4.002e-05
+  smooth_RP                  -7.0990e-05 -3.5993e-05 -4.002e-05
+  smooth_PP                  -6.9625e-04 -6.5004e-04 -5.370e-04
+information, not a value: s(14, 8, 250) + SQ1's order correction (+8.301986e-05) = 203.051169930; minus SQ1's S_HR(2^3S) 203.051205918 (u 3.315e-04): -3.599e-05
+
+reading: (R) the row's rounding is of the step's size: D14 is not read as a basis step; next, finer sums (double-double, new code)
+No value, u, total or table changes (rule SH5's use clause).
