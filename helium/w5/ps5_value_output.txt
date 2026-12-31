@@ -1,0 +1,11 @@
+W5 run 65: rule PS5, the 3F^o Q_D spin row of PYP21 Table 3 for 2^3P at Omega_F = 10 (plain sums; estimates)
+row (alpha^7 m, as the label states, (1/(3 pi)) T_3Fo; it enters E_SE^sec twice):
+  Omega 10 (N 572), Omega_F 10 (N_f 1716), order 8: -0.000453612949  (noise row -0.000453612705; norm -9.2e-09, split 5.4e-16, radius 5.2e-120; 825 s, peak 5.82 GB)
+checks: 1_quadrature_norm pass, 2_split pass, 3_negative pass, 4_noise_small pass, 5_inputs pass, 6_radius pass, 7_power_law pass
+  check 6: largest arb radius / |form| = 5.2e-120
+3F^o sequence at Omega = 10, order 8 (Omega_F 4 to 8: PS3's rows; 9: PS4's; 10: this rule's): -0.000411191181, -0.000422965223, -0.000432008134, -0.000439144895, -0.000444908521, -0.000449650323, -0.000453612949
+  steps: D9 -4.7418e-06 (PS4's), D10 -3.9626e-06; D10/D9 0.8357
+  local power laws: 4-5-6: p 0.305, tail 1.582e-04, 5-6-7: p 0.409, tail 1.097e-04, 6-7-8: p 0.487, tail 8.579e-05, 7-8-9: p 0.554, tail 7.033e-05, 8-9-10: p 0.610, tail 5.974e-05
+  basis term 5.974e-05 (2|D10| 7.925e-06, 9|D10| 3.566e-05, power tail 5.974e-05 at p = 0.610); state term 4.170e-09 (PS4's); order term 1.751e-12 (PS3's); noise 2.4e-10
+=> 3F^o (Q_D): value -0.000453612949, u 5.974e-05 (rule PS5); PS4's: -0.000449650323, u 7.034e-05
+Every number here is an estimate; no printed value is used or compared here.
