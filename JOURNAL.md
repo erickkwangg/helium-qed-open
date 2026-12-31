@@ -9993,3 +9993,37 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without those: double-double rows for a fourth 2³S step (new code, then the DGX Spark); the 2³P spin rows (several runs).
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-31 12:05 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 64)
+- Did:
+  - CI's last completed run on main passed (at c45f061), so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Took one of the "2³P spin rows" that run 63 listed for the preregistered totals.
+  - Background: the largest part of the 2³P total's uncertainty is a group of second-order "spin rows". Their largest single piece was one row, ³Fᵒ of Q_D (rule PS2, run 6). Its uncertainty came from a fit through three very small bases.
+  - Wrote rule PS3: the same code on larger bases (up to 990 functions, from 210), plus one row for the state and one for the integration grid. The rule fixed the value, the uncertainty, seven checks and a forecast in advance. Pushed at 11:46 UTC, before any row.
+  - Ran the seven rows, three at a time (2 to 12 minutes each), then applied the rule once. Each output was committed as produced.
+- Found:
+  - **Every check passes.** The smallest row reproduces run 6's committed row exactly, digit for digit, so the code is the same.
+  - **The row's uncertainty halves:** −0.000 444 9, uncertainty 8.6 × 10⁻⁵ (was −0.000 411 2, uncertainty 1.75 × 10⁻⁴).
+  - The basis is the only real limit. The state and the integration grid move the row by only 3 × 10⁻⁹ and 2 × 10⁻¹².
+  - The steps shrink slowly (each about 0.8 of the one before), but the fitted rate of shrinking rises from basis to basis. So the uncertainty, set by that fit, is probably on the safe side.
+  - The forecast written into the rule was right on every count.
+  - A reading, applied by no rule: using this row would cut the 2³P total's uncertainty by about 0.18 × 10⁻³ of 1.35 × 10⁻³ (0.024 kHz). The table's line for this row would stay "agree" (0.58 U, now 0.48 U). It cannot matter for the anomaly (0.477 MHz).
+  - Nothing changes in a value, total or table yet. By the rule, a later rule must make the switch.
+  - New claim P-277 (derived). Not blind: run 6's rows and value were known. After the push I also read the table's line with the printed value. Not checked by the blind checker W5c or an expert.
+  - **Mistakes** (none changed a value):
+    - One test of mine sat exactly on a limit and failed by rounding. I fixed the test before its commit; the rule was unchanged.
+  - **Tests:**
+    - The fast set, in two parallel halves on the run's starting commit (36bedc6, 11:44 to 12:01 UTC, in a separate copy of the repository, beside the rows): 3,374 passed, 34 skipped, none failed.
+    - No existing code or test file was changed; the run only added files (the rule, its tests, the rows, the value and the record).
+    - The new file `tests/test_w5_ps3.py` in full, on the final code with the committed rows and value: 26 passed (about 14 s). One test is marked slow; the rest take about 1.5 s.
+    - The tests that read the claims, the task list and the journal passed on the final text: 30 passed (`test_agent_tools.py`, `test_w2_gate_summary.py`, `test_w3c_el2p_value.py`, `test_n2_tn_assembly.py`, `test_w2_bethe_spark.py`).
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 63, $577.01. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 63: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Also for the owner, unchanged (NOTES 72h item 2): how S_HR's uncertainty is set.
+  - Without those (NOTES 73h): rule S15, which puts this row into the 2³P total and the table (small, one run). Then this row on still larger bases, or the next plain spin row (³Dᵒ of Q_B) on larger bases.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

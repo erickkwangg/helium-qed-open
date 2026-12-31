@@ -5654,3 +5654,83 @@ Tests (all fast): `tests/test_w5_sh7.py`, 49 tests (about 1 s): the rule's const
    - For the preregistered totals (69e): S_spin's D-family and Q_D rows of 2³P (transformed sums; the D bases' Laplacians first; several runs).
    - Lower priority, as in 71j: 2³P's Ω = 14 row again with compensated sums (six parts, about one and a half runs).
 4. Noted for later rules: check tolerances that hold at one basis need a reason to hold at the next; a quantity that passes through the basis vectors (such as x·gv/s) feels the components' rounding, multiplied by the size of the state's coefficients.
+
+## 73. Run 64 (2026-12-31, GitHub Actions run 52957615763; Claude Opus 5.5, max effort)
+
+### 73a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 97b9a94 | Rule PS3 (`ps3_fo_rows_p.py`): rule PS2's plain ³Fᵒ row of Q_D × Q_D for 2³P on larger ³Fᵒ bases, Ω_F = 4 to 8 at the value row's state (Ω = 10), with a state step and a quadrature order; value, u, seven checks, a forecast and a use clause fixed before any row; pushed at 11:46 UTC |
+| ad5404a | `tests/test_w5_ps3.py`, written after the push and before any row finished; the rule unchanged |
+| f403aca, 92f03e2 | PS3's seven rows (`ps3_rows/`), then PS3 applied once: `ps3_value.json` and `ps3_value_output.txt`, each committed as produced: **every check passes** |
+| (next) | This record, claim P-277, the task entry, the journal entry |
+
+Estimates. Internal: PS3 reads only our own committed rows and PS2's committed row; no printed value enters it. E₂ was not touched; the owner's decision (21g) is still pending.
+
+**Why this step.** 72h items 1 and 2 wait for the owner. Of item 3, the double-double code for a fourth 2³S step is new code for a sum whose whole u is worth about 0.09 kHz, and its rows need the DGX Spark. The 2³P spin rows are listed "for the preregistered totals" (69e). S_spin's u (6.72 × 10⁻⁴) is the largest part of the 2³P total's (1.35 × 10⁻³), and its largest single piece was PS2's ³Fᵒ row of Q_D: u 1.75 × 10⁻⁴, counted twice. That u is a power tail with p = 0.39 through three rows whose ³Fᵒ bases are tiny (Ω_F = 2, 3, 4; N_f = 60, 120, 210). 53g's route, a transformed sum, needs the F basis's Laplacians: new code over several runs. A first measurement needs only rows of the existing code on larger ³Fᵒ bases. Before writing the rule I timed the exact matrix build at Ω_F = 4 and 5 (14.5 s and 19.9 s, no source vector or row), which put Ω_F = 8 (N_f = 990) within a cloud row.
+
+Not blind: PS2's rows, value and u were known, and that run 6 compared them with the printed rows (`compare_ps2.py`; I did not open its output). After the push, while preparing this record, I read the per-term table's line for this row (printed −0.000495). No ³Fᵒ row beyond Ω_F = 4 existed before the push.
+
+### 73b. Rule PS3 (docstring of `ps3_fo_rows_p.py`, pushed in 97b9a94)
+
+- **Rows**, fixed in the rule, (Ω, Ω_F, order): (10, 4, 8), (10, 5, 8), (10, 6, 8), (10, 7, 8), (10, 8, 8); a state step (8, 6, 8); a quadrature order (10, 6, 10). Each once, one thread, with a host record and peak memory.
+- **Code:** PS2's ³Fᵒ code path (`ps_sources.qd_source_vectors` and `qd_forms` restricted to ³Fᵒ): the same quadrature, chunk, split of Q_D Ψ, projection, exact matrices, 512-bit solve, noise size and noise seed. It also records each form's arb radius. One test before the push, not a production row: at (3, 1, 4) it equals `ps_sources.qd_row`'s ³Fᵒ row bit for bit.
+- **Value:** V(10, 8, 8). **u**, added linearly: the basis term, the largest of 2|D8|, 7|D8| (the tail of a 1/Ω_F sequence after Ω_F = 8) and the power tail |c| 8⁻ᵖ through Ω_F = 6, 7, 8; the state term 4|V(10, 6, 8) − V(8, 6, 8)|; the order term 2|V(10, 6, 10) − V(10, 6, 8)|; the noise term.
+- **Checks** (any failure: no value): (1) the quadrature gives the state's norm; (2) the split holds; (3) T < 0; (4) noise at most 1 % of |value|; (5) the row (10, 4, 8) equals PS2's committed ³Fᵒ row at (10, 8, 4, 8) to 10⁻¹⁰ relative, with the same N, N_f and energy; (6) every form's arb radius at most 10⁻²⁰ of its value; (7) D7 and D8 have the same sign and |D8| < 0.8662 |D7|.
+- **Use:** PS3 changes no total or table. A later rule, pushed before its values, may put PS3's value and u in place of PS2's ³Fᵒ row in the 2³P assembly (counted twice), as S11 did with PT1's rows.
+
+### 73c. The rows and the result (`ps3_value_output.txt`; estimates)
+
+- **The rows:** 131 s to 697 s (Ω_F = 8), peak 0.62 to 2.04 GB, one thread each, three at a time, AMD EPYC 9V45, at 97b9a94. The fast set's two processes ran beside them for their first 13 minutes.
+- **Every check passes.** Check 5: the row (10, 4, 8) equals PS2's committed ³Fᵒ row bit for bit, in its row and its noise row. The largest arb radius is 4 × 10⁻¹²⁷ of its form.
+
+| Ω_F (N_f) | V(10, Ω_F, 8) | step | ratio to the step before |
+|---|---|---|---|
+| 4 (210) | −0.000 411 191 181 | | |
+| 5 (336) | −0.000 422 965 223 | −1.177 × 10⁻⁵ | |
+| 6 (504) | −0.000 432 008 134 | −9.04 × 10⁻⁶ | 0.768 |
+| 7 (720) | −0.000 439 144 895 | −7.14 × 10⁻⁶ | 0.789 |
+| 8 (990) | −0.000 444 908 521 | −5.76 × 10⁻⁶ | 0.808 |
+
+- Local power laws through three consecutive rows: p = 0.30, 0.41, 0.49, with tails 1.58, 1.10 and 0.86 × 10⁻⁴.
+- **³Fᵒ (Q_D) = −0.000 444 908 521, u 8.58 × 10⁻⁵.** Its parts: the power tail 8.58 × 10⁻⁵ (p = 0.487; 7|D8| is 4.03 × 10⁻⁵); the state term 3.0 × 10⁻⁹; the order term 1.8 × 10⁻¹²; noise 4.2 × 10⁻¹². PS2's value was −0.000 411 191 (u 1.75 × 10⁻⁴).
+- **The forecast was right on every count:** the steps fall and are all negative; the value lies between −4.7 and −4.2 × 10⁻⁴; u lies between 2 × 10⁻⁵ and 1.5 × 10⁻⁴ (2.0 times below PS2's); the state term is below 10⁻⁶ and the order term below 10⁻⁹; every row took under 20 minutes.
+
+### 73d. What this shows (readings, not results)
+
+- **The ³Fᵒ row's u halves** (1.75 to 0.86 × 10⁻⁴), and its value moves by −3.37 × 10⁻⁵ (8 %). The state and the quadrature are not limits (3 × 10⁻⁹ and 2 × 10⁻¹²); the ³Fᵒ basis is.
+- **The plain sum converges slowly, but its local exponent rises.** The step ratios rise (0.77, 0.79, 0.81), as power-law convergence gives, and the local p rises with them (0.30, 0.41, 0.49), so each tail estimate is smaller than the one before. If p keeps rising, the power tail at Ω_F = 8 overstates the rest of the sum; if it stayed at 0.49, the rule's u would just cover it. The 1/Ω_F tail (4.0 × 10⁻⁵) is the low end. The two extrapolations put the limit between −4.85 and −5.31 × 10⁻⁴.
+- **Arithmetic, applied by no rule** (PS3's use clause): with PS3's row in place of PS2's (counted twice), S_spin(2³P) would move by −6.74 × 10⁻⁵ α⁷m (−0.009 kHz) and its u would fall from 6.72 × 10⁻⁴ to 4.93 × 10⁻⁴. The 2³P total's u (1.35 × 10⁻³) would fall by about 1.8 × 10⁻⁴ (0.024 kHz). The per-term table's ³Fᵒ row would go from 0.48 U to 0.58 U from the printed −0.000495, still "agree". It cannot matter for the anomaly.
+- S_spin(2³P)'s u parts would then be: twice the Q_D rows, 2.5 × 10⁻⁴ (³Fᵒ 8.6, ³Pᵒ 3.7, ³Dᵒ 0.25 × 10⁻⁵, each counted twice); PT1's ³Pᵒ (Q_B) 1.29 × 10⁻⁴; PS1's plain ³Dᵒ (Q_B) 9.8 × 10⁻⁵ and ¹Dᵒ (Q_C) 1.4 × 10⁻⁵. The ³Fᵒ row stays the largest piece (1.7 × 10⁻⁴ counted twice).
+
+### 73e. Limits
+
+- The u rests on a power law through three rows whose local exponent is still changing. It is PS1's and PS2's convention, not a bound.
+- The state step and the order step were measured at Ω_F = 6 only.
+- One machine (AMD EPYC 9V45) and one quadrature rule (the log rule).
+- The sum is plain, as PS2's: the source's 1/r² behaviour where the electrons meet is not removed. A transformed sum (53g) remains the route to a much smaller u.
+
+### 73f. Mistakes and corrections in run 64
+
+None changed a value.
+- My first test of the power tail's limit put a sequence exactly at the limit; rounding put it just below, so the function fitted a tiny p and the test failed. Fixed in the test (a point just above the limit) before its commit; the rule unchanged.
+- The test file took 37 s with the rows running beside it. Its one costly test (the row code against PS2's code on a tiny basis) is marked slow; the rest take about 1.5 s.
+- I read the per-term table's line for this row after the push (73a); the rule was already fixed.
+
+### 73g. Status of the claims
+
+New claim P-277 (rule PS3: the ³Fᵒ (Q_D) row of 2³P, −0.000 444 908 521, u 8.58 × 10⁻⁵), at `derived`. Not checked by W5c or an expert. P-191 (PS1 and PS2) stands: PS2's ³Fᵒ row stays in use until a later rule switches it.
+
+Tests: `tests/test_w5_ps3.py`, 26 tests (25 fast, about 1.5 s; one slow): the rule's constants and the ³Fᵒ basis sizes; PS2's committed reference row; the power tail against PS1's function and on exact power laws; the value and u on made-up rows (a power law through PS2's committed row), with a slow tail setting the basis term; six ways to fail a check and the power-law boundary; the reproduction check's fields; `load_rows` and `run_row` refusals; applied once; the row code equals PS2's code bit for bit on a tiny basis (slow); the committed rows and value reproduced.
+
+### 73h. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **For the owner (72h item 2):** how S_HR's u is set; unchanged.
+3. **Without those:**
+   - **Rule S15** (small; it does not wait for the owner): rule S14 re-applied with PS3's ³Fᵒ row in place of PS2's in S_spin(2³P), and the per-term table switched to it, as S11 did for PT1. Pushed before its values.
+   - The ³Fᵒ row further: Ω_F = 9 and 10 (N_f = 1,320 and 1,716) would test whether p keeps rising. The Ω_F = 8 row took 12 minutes and 2 GB, and the 512-bit solve grows as N_f³, so Ω_F = 10 may need parts or the DGX Spark. Or the transformed sum (53g; the F basis's Laplacians first).
+   - PS1's plain ³Dᵒ (Q_B) row (u 9.8 × 10⁻⁵, now the next plain piece): the same measurement on larger D bases (PS1 stopped at Ω_D = 8, N_d = 495), with a D-only version of PS1's code.
+   - As before: double-double rows for a fourth 2³S step (`needs-spark`); 2³P's Ω = 14 row of S_HR with compensated sums.
+4. Noted for later rules: a power tail fitted on tiny bases can mislead. PS2's (Ω_F = 2 to 4) put 1.75 × 10⁻⁴ beyond Ω_F = 4; PS3's rows and its two extrapolations leave 0.74 to 1.20 × 10⁻⁴ there. Local exponents over several bases say more than one fit.
