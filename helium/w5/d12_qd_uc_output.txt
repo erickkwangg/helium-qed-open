@@ -1,0 +1,37 @@
+Stage D12: an explicit u for the Q_D sources of 2^3P (helium/w5/d12_qd_uc.py)
+  part 2: 7 distinct linear equations in (a, b, c), rank 3; solution [{a: 1/8, b: -1/8, c: -1/8}]
+  part 2: the solution satisfies all 27 components exactly: True; M traceless in (i, j): True; symmetric: True
+  part 2: the source's L = 3 part (S . Y3) = -3/5, its L = 1 contractions = -1 (both nonzero: both kinds of term are needed)
+  part 2 control (Q_B's 'E' term): k = [{k: 1}]; PT1's u = [r x (grad1 - grad2) Psi]/(2|r|) is k = 1
+  part 3: U = M A for Psi linear in r, all 27 components, A general: True
+  part 3: with the cusp term, U's trace in (i, j) is -(1/4) r^l B^{lk} = O(|r|): True
+  symmetries of u_D (model F2): exchange 4.8e-52, parity 0.0e+00, rotation 4.3e-51 (relative to max |u_D| = 4.370e-02)
+  part 4 F1 coalescence u=none: max|rho| t = 1.684e+01, 1.681e+02, 1.680e+03, 1.680e+04; max|rho| t^2 = 1.684e-01, 1.681e-01, 1.680e-01, 1.680e-01
+  part 4 F1 coalescence u=U   : max|rho| t = 6.194e-02, 6.290e-02, 6.300e-02, 6.301e-02; max|rho| t^2 = 6.194e-04, 6.290e-05, 6.300e-06, 6.301e-07
+  part 4 F1 coalescence u=uD  : max|rho| t = 6.303e-02, 6.301e-02, 6.301e-02, 6.301e-02; max|rho| t^2 = 6.303e-04, 6.301e-05, 6.301e-06, 6.301e-07
+  part 4 F1 nucleus     u=none: max|rho| t = 2.467e-03, 2.432e-04, 2.428e-05, 2.428e-06; max|rho| t^2 = 2.467e-05, 2.432e-07, 2.428e-09, 2.428e-11
+  part 4 F1 nucleus     u=U   : max|rho| t = 4.094e-01, 4.073e+00, 4.200e+01, 4.213e+02; max|rho| t^2 = 4.094e-03, 4.073e-03, 4.200e-03, 4.213e-03
+  part 4 F1 nucleus     u=uD  : max|rho| t = 1.625e-02, 1.718e-03, 1.729e-04, 1.730e-05; max|rho| t^2 = 1.625e-04, 1.718e-06, 1.729e-08, 1.730e-10
+  part 4 F2 coalescence u=none: max|rho| t = 1.872e+01, 1.865e+02, 1.865e+03, 1.864e+04; max|rho| t^2 = 1.872e-01, 1.865e-01, 1.865e-01, 1.864e-01
+  part 4 F2 coalescence u=U   : max|rho| t = 8.128e-02, 8.225e-02, 8.235e-02, 8.236e-02; max|rho| t^2 = 8.128e-04, 8.225e-05, 8.235e-06, 8.236e-07
+  part 4 F2 coalescence u=uD  : max|rho| t = 8.250e-02, 8.238e-02, 8.236e-02, 8.236e-02; max|rho| t^2 = 8.250e-04, 8.238e-05, 8.236e-06, 8.236e-07
+  part 4 F2 nucleus     u=none: max|rho| t = 2.761e-03, 2.713e-04, 2.707e-05, 2.707e-06; max|rho| t^2 = 2.761e-05, 2.713e-07, 2.707e-09, 2.707e-11
+  part 4 F2 nucleus     u=U   : max|rho| t = 3.211e-01, 2.838e+00, 2.982e+01, 2.996e+02; max|rho| t^2 = 3.211e-03, 2.838e-03, 2.982e-03, 2.996e-03
+  part 4 F2 nucleus     u=uD  : max|rho| t = 1.893e-02, 1.963e-03, 1.976e-04, 1.977e-05; max|rho| t^2 = 1.893e-04, 1.963e-06, 1.976e-08, 1.977e-10
+  reading F1: coalescence: X ~ t^-2: True
+  reading F1: coalescence: T1 part of X ~ t^-2: True
+  reading F1: coalescence: U_tl leaves at most t^-1: True
+  reading F1: coalescence: u_D leaves at most t^-1: True
+  reading F1: coalescence: T1 part of u_D's rho at most t^-1: True
+  reading F1: nucleus: X bounded: True
+  reading F1: nucleus: U_tl leaves t^-2 (w needed): True
+  reading F1: nucleus: u_D leaves at most t^-1: True
+  reading F2: coalescence: X ~ t^-2: True
+  reading F2: coalescence: T1 part of X ~ t^-2: True
+  reading F2: coalescence: U_tl leaves at most t^-1: True
+  reading F2: coalescence: u_D leaves at most t^-1: True
+  reading F2: coalescence: T1 part of u_D's rho at most t^-1: True
+  reading F2: nucleus: X bounded: True
+  reading F2: nucleus: U_tl leaves t^-2 (w needed): True
+  reading F2: nucleus: u_D leaves at most t^-1: True
+  all parts pass: True (43 s); written d12_qd_uc.json
