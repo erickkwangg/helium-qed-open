@@ -1284,7 +1284,7 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - Spend: W3's 30 runs are logged at $571.68 and W3b's first five runs at $105.07; this run is logged by the workflow. Together they count under W3's cap of $2,000.
 
 ### W5 — Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation
-- Status: in progress (run 55, 2026-12-31, GitHub Actions run 52895118981, lead, claude-opus-5-5)
+- Status: in progress (run 56, 2026-12-31, GitHub Actions run 52901547754, lead, claude-opus-5-5)
 - Prerequisites: G2, W3
 - Notes: added by the owner on 2026-12-18. Preregistered, confirmatory for our own derivation's total (PREREGISTRATION.md section 0: H5 re-assembled these terms from the published formulas with our own expectation values; that comparison is exploratory and is not repeated here). Runs on Claude Opus 5.5 at max effort (the default). Blind checker: W5c. May span many runs; sub-tasks W5a, W5b, … if useful.
 - Sources (record the versions): PYP21 = arXiv:2103.01037v2: E_SE (lines 294–384; second order 331–383, spin traces 369–382), E_VP (386–404), E_rad2 (eq:QED2, 406–415), E_rad3 (eq:QED3, 417–429), He⁺ (679–682), Tables 2–5. PYP21r = arXiv:2012.00503v2: the derivation of E_SE and E_VP, and He⁺'s E_VP (lines 2215, 2224; the missing 1/π of C0's M2). Open questions from the setup checks: M3 (Table 5 needs the spin-dependent second-order rows of E_SE counted twice; PYP21r's `total2`, line 1955, lacks that factor 2), A2's row VP3 (a possible double count in E_VP's electron–electron coefficient, 52/63 against 26/63), and M4 (some Table 5 entries look truncated, not rounded).
@@ -2067,6 +2067,26 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
     - the quadrature's outer radius, and W5c's independent S_HR.
   - Tests: `tests/test_w5_sp9.py`, 36 fast tests (about 6 s): two chunkings at Ω = 2 agree to rounding; `rhs` against trial_row; the reading on made-up rows; 21 ways to fail a check; the committed parts, row and reading. The fast set: see the journal entry.
   - Spend before this run: W5's runs 1 to 54, $502.54 (`runs/log.jsonl`); W5's cap is $3,000.
+- Progress (2026-12-31, run 56, cloud): rule SQ2, rows of S_HR(2³P) at quadrature order 6 at Ω = 8, 10 and 12, a test of whether the quadrature's error moves with the basis by as much as SP8's basis step D12 (64h item 2, the quadrature-order test; the Ω = 14 step needs a whole run). Record: NOTES section 65; claim P-270 (derived). Estimates; a measurement, no value of S_HR. Not blind: the committed order-8 and order-10 rows, D10, D12, the Ω = 2 steps and the printed value were known; no row at order 6 beyond Ω = 2 had been formed before the push. E₂ was not touched; the owner's decision (NOTES 21g) is still pending.
+  - **Rule SQ2** (docstring of `sq2_order6.py`, pushed in 96cd35b before any of its rows; applied once in d4c3033):
+    - rows (8, 6, 1500), (10, 6, 1500) and (12, 6, 1500) of the "both" form, SP6's long-double code unchanged, in 1, 2 and 4 parts; order 6 has 614 chunks against order 8's 1,454;
+    - measured: the order step δ6(Ω) = s(Ω, 8) − s(Ω, 6) at Ω = 2, 8, 10, 12 with the committed rows; q = the larger of δ8/δ6 at Ω = 2 and 8; X12 = q |δ6(12) − δ6(10)|, the change of order 8's error between Ω = 10 and 12 that the order-6 rows imply if the ratio q holds at every basis;
+    - reading fixed in advance: (A) X12 ≤ |D12|/10, the quadrature does not explain D12, next Ω = 14; (B) X12 ≥ |D12|/2, next the direct test (12, 10, 1500); (C) otherwise, the direct test too;
+    - five checks; no value of S_HR, and no rule, total or table changes.
+  - **The rows:** seven parts of 653 to 1,160 s (up to eight processes shared the four cores), 0.5 to 1.96 GB each; `combine` 21 to 167 s.
+  - **Every check passes. X12 = 9.2 × 10⁻⁸ = 2.2 × 10⁻³ |D12|: reading (A).** The quadrature does not explain D12; it is a basis step, and SQ1's order correction carries to Ω = 12 at this level.
+    - δ6 = +3.3577, +3.3246, +3.3223 and +3.3258 × 10⁻³ at Ω = 2, 8, 10, 12; δ6(12) − δ6(10) = +3.57 × 10⁻⁶, below line A (4.07 × 10⁻⁶) even without q;
+    - q(2) = 0.025 51 and q(8) = 0.025 66, 0.6 % apart;
+    - order 6 shows the same irregular basis steps as order 8: +2.14 × 10⁻⁵, then −4.43 × 10⁻⁵ (order 8: +1.91 × 10⁻⁵, −4.07 × 10⁻⁵).
+  - **Readings, not results** (65d): with SP9, neither rounding nor the quadrature explains D12; the "both" form converges irregularly with the basis at about 4 × 10⁻⁵. SP7 stays in use; the table's row stays 8.6 U, "more than 3U apart (unconfirmed)". About 0.1 kHz in the 2³P total; it cannot matter for the anomaly.
+  - **The Ω = 14 probe** (`omega14_timing_probe.py`, not a rule; 65f): N = 1,360; one part of four about 27 minutes; **4.4 GB per part**, so at most three parts at once on this runner (15.6 GB). Six parts of about 20 minutes in two waves of three, plus `combine` and the second pass.
+  - **Mistakes** (65g): none changed a value. A test's name and a comment in the new test file said more than the tests check; corrected after the push, no assertion changed. One wait passed the shell's time limit; it only slept and read logs.
+  - **Next** (NOTES 65i): the owner's decision on E₂, then the one command of 33c finishes W5's "Done when". Without it, for the S_HR(2³P) row, as reading (A) says:
+    - a third basis step, Ω = 14 at order 8, under a rule pushed first that fixes how rounding enters u (SP8's model may be about 10⁻² there; rescale it by SP9's measurement, or measure it), the value and u (PREREGISTRATION.md section 2), and a use rule for S15;
+    - to fit one run, push the rule in one run and start its first wave at the start of the next;
+    - then the outer radius, and W5c's independent S_HR.
+  - Tests: `tests/test_w5_sq2.py`, 29 fast tests (about 6 s): order 6's size; `part` and `combine` at Ω = 2 on a truncated quadrature; the reading on made-up rows and by hand; 19 ways to fail a check; the committed inputs, parts, rows and reading. The fast set: see the journal entry.
+  - Spend before this run: W5's runs 1 to 55, $508.73 (`runs/log.jsonl`); W5's cap is $3,000.
 
 ### W5c — Blind check of W5 `checker`
 - Status: todo

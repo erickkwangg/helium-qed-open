@@ -9713,3 +9713,37 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without that decision, for this S_HR row (NOTES 64h): a third basis step (Ω = 14, one whole run: eight parts of about 26 minutes) or another extrapolation, under a rule pushed first; a test of the integration order at Ω = 12; then the integration's outer edge, and W5c's own S_HR.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-31 05:18 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 56)
+- Did:
+  - CI's last completed run on main was cancelled (at ceb35f9), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Took a step run 55 left for the second-order sum S_HR of 2³P: a test of the quadrature (the numerical integration) at the largest basis, Ω = 12.
+  - Background: the basis steps of this sum do not get smaller (+1.9 × 10⁻⁵, then −4.1 × 10⁻⁵), and run 55 showed that rounding does not explain that. If the integration's error changed with the basis by that much, the second step would partly come from the integration, and a larger basis would inherit the problem. The direct test costs about 3 CPU-hours, more than one run.
+  - Wrote rule SQ2: rows on a coarser integration (order 6, 2.4 times fewer points) at Ω = 8, 10 and 12. How much order 6's error moves between bases shows how much order 8's can. The rule fixed the rows, the checks and how to read the result before any row existed; pushed first.
+  - The three rows ran as seven parts of 11 to 19 minutes on the four cores.
+  - Before choosing the step, I timed one part of a larger basis (Ω = 14) with a small probe that computes no value.
+- Found:
+  - **The integration does not explain the step.** Every check passes. The change of order 8's error between Ω = 10 and 12 that the rows imply is 9 × 10⁻⁸, about 1/440 of the step. Even order 6's own change (3.6 × 10⁻⁶) stays below the line fixed in advance (a tenth of the step).
+  - Order 6 shows the same irregular steps as order 8 (+2.1 × 10⁻⁵, then −4.4 × 10⁻⁵). With run 55: neither rounding nor the integration explains them. The sum converges irregularly with the basis at about 4 × 10⁻⁵; only a larger basis can say more.
+  - The integration's correction that every value since rule SQ1 adds is supported at the larger bases.
+  - Nothing changes in a value, total or table. Rule SP7's value stays in use; the table's row stays "more than 3U apart (unconfirmed)" (8.6 U). It cannot matter for the anomaly (about 0.1 kHz).
+  - **The larger basis needs care:** one of four parts of an Ω = 14 row takes about 27 minutes and 4.4 GB, so at most three parts fit in this runner's memory at once. Six parts in two waves of three take about 40 minutes, plus the final steps.
+  - New claim P-270 (derived). Not blind: the order-8 rows, the steps and the paper's value were known; nothing at order 6 beyond the smallest basis was. Not checked by the blind checker W5c or an expert.
+  - **Mistakes** (none changed a value):
+    - In my new test file, one test's name and one comment said more than the tests check. Corrected after the push; no assertion changed.
+    - One wait passed the shell's time limit; it only slept and read logs.
+  - **Tests:**
+    - The fast set, in two parallel parts on the run's starting commit (11027b4, 04:36 to 04:55 UTC, in a separate copy of the repository, beside the probe and then the rows): 2,991 passed, 34 skipped, none failed.
+    - Again on the pushed rule and its tests (96cd35b), in two parallel parts, 05:07 to 05:18 UTC, in a fresh copy: 3,018 passed, 36 skipped, none failed. The 27 extra passes are the new file's tests; the 2 extra skips are its tests of the committed rows, which did not exist yet.
+    - The new file `tests/test_w5_sq2.py` in full, on the final code with the committed rows: 29 passed (about 6 s).
+    - No existing code file was changed; the run only added files.
+    - The tests that read the claims, the task list and the journal passed on the final text.
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 55, $508.73. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 55: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Without that decision, for this S_HR row (NOTES 65i): a third basis step (Ω = 14) under a rule pushed first. The rule must say how rounding enters the uncertainty (the model is likely far too large there). To fit the time, push the rule in one run and start the parts at the start of the next. Then the integration's outer edge, and W5c's own S_HR.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

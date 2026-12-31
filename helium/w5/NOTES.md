@@ -4879,3 +4879,123 @@ Tests: `tests/test_w5_sp9.py`, 36 tests, all fast (about 6 s):
    - the quadrature's outer radius; W5c's independent S_HR.
 3. Noted for later: the noise models are 240 to 900 times the measured rounding at Ω = 10 and 12. A rule could put measured rounding in place of modelled noise terms elsewhere, for example 2³S's S_HR (59i).
 4. Optional, as before: S_spin's D-family and Q_D rows of 2³P (53g).
+
+## 65. Run 56 (2026-12-31, GitHub Actions run 52901547754; Claude Opus 5.5, max effort)
+
+### 65a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 96cd35b | Rule SQ2 (`sq2_order6.py`): rows of S_HR(2³P) at quadrature order 6 at Ω = 8, 10 and 12, a test of whether the quadrature's error moves with the basis by as much as the basis step D12; a measurement and a reading fixed in advance, no value of S_HR; `tests/test_w5_sq2.py`; also the Ω = 14 timing probe and its output (`omega14_timing_probe.py`, not a rule); pushed before any row |
+| d4c3033 | SQ2 applied once: its seven parts (`sq2_rows/parts/`), its three rows (`sq2_rows/`), `sq2_reading.json` and `sq2_reading_output.txt`, committed as produced |
+| (next) | This record, claim P-270, the task entry, the journal entry; a test's name and a comment in `tests/test_w5_sq2.py` corrected (65g) |
+
+Estimates. Internal: SQ2 reads only our own committed rows and files; no printed value enters it. E₂ was not touched; the owner's decision (21g) is still pending.
+
+**Why this step.** 64h item 1 waits for the owner. Of item 2: a row at Ω = 14 needs one whole run (64h), more than this run had once the step was chosen (04:35 UTC, with wrapping up due at 05:49). The test of the quadrature order at Ω = 12 is the other open item, and it comes logically first: if the order-8 quadrature's error changed between Ω = 10 and 12 by about D12, an Ω = 14 row at order 8 would carry the same problem. The direct test, a row (12, 10, 1500), is 2,840 chunks (about 3 CPU-hours), too much for one run. Order 6 is 614 chunks, and its step to order 8 is 39 times the step 8 → 10 at Ω = 2 (59b), so it is a sensitive, cheap probe of how the quadrature's error moves with the basis.
+
+Not blind, and it cannot be: the committed order-8 and order-10 rows, D10, D12, the steps at Ω = 2 (δ6(2) and q(2)) and the printed value were known. No row at order 6 beyond Ω = 2 had been formed before the push.
+
+### 65b. Rule SQ2 (docstring of `sq2_order6.py`, pushed in 96cd35b)
+
+- **New rows**, fixed in the rule: (8, 6, 1500), (10, 6, 1500) and (12, 6, 1500), run 47's "both" form, `ea_prime.log_rule` at order 6 (919,656 points), SP6's long-double code unchanged (`sp6_shr_p_ld.run_part`, `combine` with SP7's noise factor) in K = 1, 2 and 4 parts of one thread each.
+- **Committed rows used, unchanged:** (2, 6), (2, 8), (2, 10) (run 47's order check, double, N = 20); SP4's (8, 8) and (8, 10) (double, N = 330); SP7's (10, 8) (long double, N = 572); SP8's (12, 8) (long double, N = 910); SP8's value file for D10 and D12.
+- **Measured:** δ6(Ω) = s(Ω, 8) − s(Ω, 6), the order step 6 → 8, at Ω = 2, 8, 10, 12; δ8(Ω) = s(Ω, 10) − s(Ω, 8) at Ω = 2 and 8; q(Ω) = δ8/δ6 at Ω = 2 and 8, and q = the larger |q|; Δ12 = δ6(12) − δ6(10) and Δ10 = δ6(10) − δ6(8); X12 = q |Δ12| and X10 = q |Δ10|, the change of order 8's error between the bases that the order-6 rows imply if the order steps keep the ratio q at every basis (an assumption; q(2) against q(8) tests it).
+- **Reading**, fixed in the rule, with SP8's D12 = −4.070 × 10⁻⁵:
+  - (A) X12 ≤ |D12|/10: the quadrature does not explain D12; D12 is a basis step, and SQ1's correction carries to Ω = 12 at this level. Next: Ω = 14 at order 8.
+  - (B) X12 ≥ |D12|/2: the quadrature's error moves with the basis by about D12. Next: the direct test (12, 10, 1500) before any Ω = 14 row.
+  - (C) otherwise: undecided; the direct test too.
+  - Printed with it, not part of the reading: |Δ12| against |D12| without q (order 6's own error, an upper bound for order 8's if the error falls with the order at each basis); X10 against D10.
+- **Checks** (any failure: no reading): (1) each new row is exactly its parts, in long double with a 64-bit mantissa, SP7's noise factor, (Ω, 6, 1500) with the N and 22-digit energy of the committed order-8 row at that Ω; (2) norm within 10⁻⁴; (3) C3 ≤ 10⁻³ and each part of C4 ≤ 10⁻³ (order 6 is coarser: the committed (2, 6) row has C4 1.9 × 10⁻⁵, above SP6's 10⁻⁵); (4) the committed rows are the rows named, and SP8's value file's s₈, s₁₀, s₁₂, D10 and D12 equal the rows' values; (5) the order steps fall at Ω = 2 and 8.
+- SQ2 gives no value and changes no rule, total or table.
+
+### 65c. The rows and the result (`sq2_reading_output.txt`; estimates)
+
+- **The rows**, all with the order-8 row's N and energy at the same Ω:
+
+| Row | N | Parts (s) | combine (s) | Peak memory per part |
+|---|---|---|---|---|
+| (8, 6, 1500) | 330 | 1,067 | 21 | 0.50 GB |
+| (10, 6, 1500) | 572 | 653, 672 | 66 | 0.91 GB |
+| (12, 6, 1500) | 910 | 1,143 to 1,160 | 167 | 1.96 GB |
+
+  The five parts at Ω = 12 and 8 started at 04:44 UTC beside the fast test set, which ended at 04:55; the two Ω = 10 parts started then. Up to eight processes shared the four cores, so the times are not clean timings.
+- **Every check passes.** Norm − 1 = −2.2 × 10⁻⁶ in all three; C4 as at Ω = 2 (1.9 × 10⁻⁵, 3.9 × 10⁻⁶, 2.5 × 10⁻⁶); C3 1.8 × 10⁻⁴, 2.9 × 10⁻⁴ and 7.3 × 10⁻⁴ (limit 10⁻³; at order 8 it is 6.6 × 10⁻⁶ at Ω = 12).
+- **The "both" values:**
+
+| Ω | order 6 | order 8 | order 10 |
+|---|---|---|---|
+| 2 | 190.813 775 661 | 190.817 133 410 | 190.817 219 075 |
+| 8 | 190.795 182 138 | 190.798 506 768 | 190.798 592 082 |
+| 10 | 190.795 203 582 | 190.798 525 837 | |
+| 12 | 190.795 159 312 | 190.798 485 134 | |
+
+- **The order step 6 → 8, δ6** ("both" value; its smooth part, the basis sums, and its scalar part, the quadratures of the state alone):
+
+| Ω | δ6 | smooth | scalar |
+|---|---|---|---|
+| 2 | +3.357 749 × 10⁻³ | +1.240 × 10⁻⁴ | +3.233 7 × 10⁻³ |
+| 8 | +3.324 630 × 10⁻³ | +1.082 × 10⁻⁴ | +3.216 4 × 10⁻³ |
+| 10 | +3.322 255 × 10⁻³ | +1.054 × 10⁻⁴ | +3.216 8 × 10⁻³ |
+| 12 | +3.325 822 × 10⁻³ | +1.088 × 10⁻⁴ | +3.217 0 × 10⁻³ |
+
+- **The ratio:** q(2) = 0.025 51, q(8) = 0.025 66 (0.6 % apart), so q = 0.025 66.
+- **Δ12 = δ6(12) − δ6(10) = +3.57 × 10⁻⁶** (Δ10 = −2.38 × 10⁻⁶). Almost all of it is the smooth part (+3.40 × 10⁻⁶).
+- **X12 = q |Δ12| = 9.2 × 10⁻⁸ = 2.2 × 10⁻³ |D12|**, far below line A (4.07 × 10⁻⁶). **Reading (A):** the quadrature does not explain D12. D12 is a basis step, and SQ1's correction carries to Ω = 12 at this level.
+- Printed, not part of the reading: without q, |Δ12| is 0.088 |D12|, also below line A; X10 = 6.1 × 10⁻⁸ = 3.2 × 10⁻³ |D10|.
+- The noise draws (recorded, not used) are those of the order-8 rows to 3 digits (at Ω = 12: −6.95 × 10⁻⁶, +2.49 × 10⁻⁵, +2.15 × 10⁻⁵): the model is set by the basis, not by the points.
+
+### 65d. What this shows (readings, not results)
+
+- **The irregular steps are there at order 6 too.** Order 6's basis steps are D10 = +2.14 × 10⁻⁵ and D12 = −4.43 × 10⁻⁵, against order 8's +1.91 × 10⁻⁵ and −4.07 × 10⁻⁵: the same pattern, within 9 to 12 %. Changing the quadrature by a factor of 2.4 in points changes the steps by a few 10⁻⁶. So the steps belong to the basis, as SP9's reading (A) found for the rounding.
+- Together with SP9 (64c): neither the long-double rounding (one sample, 2.7 × 10⁻⁸) nor the quadrature (about 10⁻⁷ at order 8) explains D12. The "both" form converges irregularly with the basis at about 4 × 10⁻⁵, and only a third basis step can say more.
+- SQ1's order correction (+9.00 × 10⁻⁵, from Ω = 2 and 8) is supported at Ω = 10 and 12: the steps from order 6 move by 2 to 4 × 10⁻⁶ between the bases, and with q that is about 10⁻⁷ at order 8, inside SQ1's order term (1.6 × 10⁻⁶).
+- Nothing changes in a value, total or table. SP7's value (Ω = 10) stays in use; the table's S_HR(2³P) row stays "more than 3U apart (unconfirmed)", 8.6 U.
+- It still cannot matter for the anomaly: about 0.1 kHz in the 2³P total, 0.02 % of the anomaly.
+- The pre-row reading in the docstring guessed that δ6 would change by about 10⁻⁵ from Ω = 2 to 8; it changed by −3.3 × 10⁻⁵ (1 %). The guess was three times too small; the reading's outcome was the one expected.
+
+### 65e. Limits
+
+- X12 rests on an assumption: that the order steps keep the ratio q at every basis. It holds to 0.6 % between Ω = 2 and 8, the only two bases with three orders. The assumption-free figure, order 6's own |Δ12|, is also below line A, but only by a factor 1.14.
+- The test is indirect. The direct test of order 8's error at Ω = 12 is a row (12, 10, 1500), about 3 CPU-hours; not done.
+- At Ω = 8 the order-8 and order-10 rows are SP4's double rows and the order-6 row is long double. The double rounding there (SP4's model 1.2 × 10⁻⁶; measured at Ω = 10 as 9.6 × 10⁻⁷, 61d) enters δ6(8) and so Δ10, not Δ12.
+- C3 at order 6 grows with the basis (7.3 × 10⁻⁴ at Ω = 12, limit 10⁻³), so this probe would likely fail its own check 3 at Ω = 14.
+- The quadrature's outer radius (90) is the same in every row, so no order step tests it.
+
+### 65f. The Ω = 14 probe (`omega14_timing_probe.py`; not a rule, no value)
+
+- Run 53's probe function, unchanged, at Ω = 14 only, before this run chose its step; one thread, with the two processes of the fast test set sharing the four cores.
+- N = 1,360; E = −2.133 164 190 778 984 231 028, 1.25 × 10⁻¹² below Ω = 12's.
+- Matrices and the 512-bit solve 337 s; set-up 4.9 s; 3.57 s per chunk of 1500; one part of 4 estimated at 1,640 s (27.3 min).
+- **Peak memory 4.37 GB per part** (Ω = 12: 2.0 GB). It grows about like N², which points to the 512-bit matrices rather than the chunks. Four parts at once would need about 17.5 GB; this runner has 15.6 GB. So at most three parts run at once, and more parts would likely not lower the memory.
+- What an Ω = 14 row costs here: 6 parts of about 20 minutes (337 s + 243 chunks × 3.57 s) in two waves of three, about 41 minutes, plus `combine` and SP8's second pass (each a 512-bit solve at N = 1,360, perhaps 10 minutes; not timed). That fits one run only if it starts within the run's first 15 minutes, with the rule pushed earlier (for example by the run before).
+
+### 65g. Mistakes and corrections in run 56
+
+None changed a value.
+- **Two slips in the new test file, corrected after the push** (in the record's commit): a test was named "reading writes nothing without rows" although it checks that the rule writes its two files with no reading (as SP9's does); and a comment said a test checks that the row is the sum of its parts, while it checks only the parts' vector size. Both now say what the tests do. No test's assertion changed.
+- **One wait passed the shell's time limit** (a 150 s sleep against 120 s) and moved to the background; it only slept and read logs. Its exit code 1 came from reading a log file that did not exist yet.
+- The probe's output does not say that the two processes of the fast test set shared the cores (65f says it).
+
+### 65h. Status of the claims
+
+New claim P-270 (rule SQ2: every check passes, X12 = 9.2 × 10⁻⁸ = 2.2 × 10⁻³ |D12|, reading A), at `derived`. Not checked by W5c or an expert. P-266 to P-269 stand: SP7's value is the one in use.
+
+Tests: `tests/test_w5_sq2.py`, 29 tests, all fast (about 6 s):
+- the rule's constants and order 6's size (614 chunks);
+- the rule's `part` (two parts) and `combine` commands at Ω = 2 on a truncated quadrature;
+- the reading on made-up rows (A, B and C, and a negative Δ12), and δ6, δ8 and q redone by hand;
+- 19 ways that make one check fail and give no reading; missing inputs give none;
+- the committed inputs pass check 4 as they stand;
+- the committed parts and rows, and the committed reading reproduced byte for byte.
+
+### 65i. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **For the S_HR(2³P) row**, as reading (A) says: a third basis step, Ω = 14 at order 8, under a rule pushed first. From the probe (65f): at most three parts at once (4.4 GB each); six parts of about 20 minutes in two waves, then `combine` and SP8's second pass. The rule must fix, before the row:
+   - how rounding enters u. SP8's model grew 313 times from Ω = 10 to 12 and may be about 10⁻² at Ω = 14. Options: rescale it by SP9's measured component changes (64c), or measure it by a regrouped row (twice the cost);
+   - the value and u: twice the change between the two largest bases, or the spread of an extrapolation if larger (PREREGISTRATION.md section 2), as SP8;
+   - a use rule for a later S15.
+   To fit one run, the rule could be pushed by one run and its first wave started at the start of the next.
+3. The direct test of SQ1's correction at Ω = 12, a row (12, 10, 1500) (about 3 CPU-hours: eight parts of about 24 minutes in two waves of four, 2 GB each), is no longer needed for D12 by this reading; it remains the direct test. The outer radius; W5c's independent S_HR.
+4. As before (64h items 3 and 4): measured rounding in place of modelled noise terms elsewhere (2³S's S_HR); S_spin's D-family and Q_D rows of 2³P (53g).

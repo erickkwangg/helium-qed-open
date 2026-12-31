@@ -214,7 +214,8 @@ def test_missing_inputs():
         assert res["reading"] is None and res["checks"] == {"inputs_present": False}, drop
 
 
-def test_reading_writes_nothing_without_rows(tmp_path):
+def test_reading_without_rows_gives_none(tmp_path):
+    """Without the rows the rule gives no reading; it still writes its two files, saying what is missing."""
     res, lines = q2.reading(rows_dir=tmp_path, reading_file=tmp_path / "r.json", output_file=tmp_path / "o.txt")
     assert res["reading"] is None and (tmp_path / "r.json").exists()
     assert "missing" in lines[-1]
@@ -241,7 +242,7 @@ def test_committed_parts_and_rows():
         assert {p["longdouble_mantissa_bits"] for p in parts} == {64}
         row = json.loads(q2.row_file(o).read_text())
         assert row["N"] == q2.N_BY_OMEGA[o] and row["sp6_parts"]["of"] == K
-        # the row is the parts' sum: combine's vectors equal the parts added in order
+        # the parts' vectors have the row's size (rebuilding the row from them is a 512-bit solve, not done here)
         b = s6.add_parts(parts)[0]
         assert b.shape == (row["N"],)
 
