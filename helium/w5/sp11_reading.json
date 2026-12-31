@@ -1,0 +1,59 @@
+{
+ "checks": {
+  "1_parts": true,
+  "2_norm": true,
+  "3_same_state_and_points": true,
+  "4_c3_c4": true,
+  "5_sp10": true,
+  "6_components": true
+ },
+ "notes": [
+  "check 3: <H_R> minus SP10's, relative +2.11e-11 (at most 1e-09)",
+  "check 3: <H_R_prime> minus SP10's, relative -1.77e-13 (at most 1e-09)"
+ ],
+ "s_new": 190.79843917004453,
+ "s_sp10": 190.7984424118247,
+ "delta": -3.241780177631881e-06,
+ "R": 3.241780177631881e-06,
+ "D14": -4.272218444612008e-05,
+ "R_over_D14": 0.07588048737817504,
+ "line_A": 4.272218444612008e-06,
+ "line_B": 2.136109222306004e-05,
+ "sp10_bare_model": 0.1256940994505813,
+ "sp10_rounding_term": 0.0010211173141417688,
+ "sp10_term_over_R": 314.98659939604374,
+ "rho": 5.898284135181569e-08,
+ "model_scaled": 52423448.084548116,
+ "reading": "A",
+ "rule": "SP11",
+ "components": {
+  "mantissa_bits": [
+   64
+  ],
+  "arithmetic": [
+   "longdouble"
+  ],
+  "Af": {
+   "n": 1360,
+   "nonzero": true,
+   "rms_rel": 5.898284135181569e-08,
+   "max_rel": 4.323565105874577e-07,
+   "n_differ": 1360
+  },
+  "Bf": {
+   "n": 1360,
+   "nonzero": true,
+   "rms_rel": 1.842495077301962e-08,
+   "max_rel": 1.1475849221962914e-07,
+   "n_differ": 1360
+  },
+  "basis_vectors": {
+   "n_differ": 17626,
+   "n": 17680
+  }
+ },
+ "cpus": {
+  "SP11": "Intel(R) Xeon(R) 6975P-C",
+  "SP10": "AMD EPYC 7763 64-Core Processor"
+ }
+}

@@ -1,0 +1,28 @@
+W5 run 59: rule SP11 (helium/w5/sp11_shr_p_chunk14.py): SP10's Omega = 14 row of S_HR(2^3P) with the chunk size 1000 instead of 1500, which measures the rounding of that row; estimates; a measurement, no value of S_HR; no printed number here
+
+forms: chunk 1000 (this row), chunk 1500 (SP10's row), difference
+  both           190.798439170045  190.798442411825  -3.242e-06
+  ket            190.798776892168  190.798779767384  -2.875e-06
+  bra            190.799213888061  190.799217018377  -3.130e-06
+  Q_only         190.804871813456  190.804874583612  -2.770e-06
+  S_HR_weak      190.797993385189  190.797996166021  -2.781e-06
+  S_HR_pwave     190.797987296998  190.797990225589  -2.929e-06
+  S_HR_SP1_form  190.804871796209  190.804874731119  -2.935e-06
+  S_HR_plain     183.924207436563  183.924211768217  -4.332e-06
+
+checks of the row: norm - 1 -9.2e-09, C3 9.5e-06, C4 +5.0e-08 +5.2e-09 +7.0e-09
+noise changes (both, at 1e-16, the factor in long double): this row [+1.251e-01, +5.731e-02, +8.868e-02], SP10's [+1.257e-01, +5.792e-02, +8.830e-02]
+recorded: D2 as trial_row forms it -1.88e+03 of its scale (SP10's -1.88e+03); largest |x^T S c_j / s| 8.91e+01 (SP10's 8.91e+01)
+parts [1067, 1177, 1032, 926, 937, 842] s; combine 391 s
+CPUs of the parts: this row Intel(R) Xeon(R) 6975P-C; SP10's AMD EPYC 7763 64-Core Processor
+components, relative change from SP10's parts: Af rms 5.90e-08 max 4.32e-07 (1360 of 1360 differ); Bf rms 1.84e-08 max 1.15e-07 (1360 of 1360 differ); the 13 basis vectors: 17626 of 17680 components differ
+
+check 3: <H_R> minus SP10's, relative +2.11e-11 (at most 1e-09)
+check 3: <H_R_prime> minus SP10's, relative -1.77e-13 (at most 1e-09)
+
+checks: 1_parts pass, 2_norm pass, 3_same_state_and_points pass, 4_c3_c4 pass, 5_sp10 pass, 6_components pass
+
+Delta = s(1000) - s(1500) = -3.242e-06; R = |Delta| = 3.242e-06
+  against D14 = -4.272e-05: R/|D14| = 7.588e-02 (lines: A at 4.272e-06, B at 2.136e-05)
+  printed, not part of the reading: SP10's rounding term 1.021e-03 = 3.150e+02 x R; the model scaled to this row's components, 1.257e-01 x 5.90e-08 / (sqrt 2 x 1e-16) = 5.242e+07
+reading: (A) the row's rounding does not explain D14: D14 is a basis step, and the 'both' form's steps over Omega = 8 to 14 do not fall; next, a u for S_HR(2^3P) that does not rest on falling steps (the owner's judgment, NOTES 67h item 4) before any rule takes a value from the Omega = 14 row

@@ -1,0 +1,109 @@
+{
+ "state": "2^3P",
+ "omega": 14,
+ "N": 1360,
+ "E": "-2.133164190778984231028",
+ "quadrature_n": 8,
+ "chunk": 1000,
+ "rule": "log",
+ "kappa": 8.0,
+ "mu": -0.5,
+ "S_HR_free_both": "190.798439170045",
+ "S_HR_free_ket": "190.798776892168",
+ "S_HR_free_bra": "190.799213888061",
+ "S_HR_Q_only_weak": "190.804871813456",
+ "S_HR_weak": "190.797993385189",
+ "S_HR_pwave": "190.797987296998",
+ "S_HR_SP1_form": "190.804871796209",
+ "S_HR_plain": "183.924207436563",
+ "forms": {
+  "Q_only": {
+   "value": 190.80487181345572,
+   "smooth": 3.521751139768054,
+   "scalar": 187.28312067368768,
+   "asymmetry": 0.0
+  },
+  "ket": {
+   "value": 190.79877689216764,
+   "smooth": 4.016905568221531,
+   "scalar": 186.78187132394612,
+   "asymmetry": 0.0
+  },
+  "bra": {
+   "value": 190.799213888061,
+   "smooth": 3.3147502342806145,
+   "scalar": 187.48446365378038,
+   "asymmetry": 0.0
+  },
+  "both": {
+   "value": 190.79843917004453,
+   "smooth": 3.7225917901334573,
+   "scalar": 187.07584737991107,
+   "asymmetry": 0.0
+  }
+ },
+ "noise_change_both": 0.12506687141694206,
+ "noise_eps": 1e-16,
+ "psi_gp": -8.690291767506652e-08,
+ "psi_gP": -1.153838475296399e-10,
+ "gP_psi_points": -4.6337801981874375e-11,
+ "U_R": -1.1030369482539626e-10,
+ "U_norm2": 0.027142010664090492,
+ "U_mean": -0.13972165500083641,
+ "scalars": {
+  "qf": 15.810495091507637,
+  "qfp": -189.2747412330063,
+  "qg_w": 16.059447661422467,
+  "Ufp": 0.23288225243757665,
+  "Uf": 0.008378013018775943,
+  "gQ_U": 0.033545887162995315,
+  "gP_Q": 0.033545885530364195,
+  "gP_U": 0.01157913448402956
+ },
+ "checkC3_rel": 9.542179999251003e-06,
+ "checkC3_kin_rel": 0.0003246565762741246,
+ "checkC4_gPq_rel": 5.0095788180620365e-08,
+ "checkC4_gPU_rel": 5.175968787125781e-09,
+ "checkC4_lap_rel": 6.973970172515427e-09,
+ "lap12_minus_lap21": 4.235164736271502e-22,
+ "checkD2_dev": -7.893900798663856e+41,
+ "checkD2_scale": 4.1923377333102646e+38,
+ "norm_ratio": 0.9999999907541138,
+ "ortho_check": 89.12348351852604,
+ "committed_weak_row": null,
+ "checkE2_dev": null,
+ "seconds_quadrature": 290,
+ "seconds": 391,
+ "label": "rule SP11's row (sp11_shr_p_chunk14.py): SP10's row of S_HR of 2^3P at Omega = 14 with the chunk size 1000, basis-function sums in long double (SP6's code), from 6 parts; the noise factor formed in long double (SP7's)",
+ "noise_ld": true,
+ "noise_changes_both": [
+  0.12506687141694206,
+  0.05731020963568412,
+  0.08868405215427044
+ ],
+ "H_R": -1.9673582470675297,
+ "H_R_prime": 63.27723636878756,
+ "arithmetic": "longdouble",
+ "sp6_parts": {
+  "of": 6,
+  "check": "parts 0..5 of 6 cover chunks 0..2180 once",
+  "E_parts": "-2.133164190778984231028",
+  "N_parts": 1360,
+  "threads": [
+   "1",
+   "1",
+   "1",
+   "1",
+   "1",
+   "1"
+  ],
+  "seconds_parts": [
+   1067,
+   1177,
+   1032,
+   926,
+   937,
+   842
+  ]
+ }
+}
