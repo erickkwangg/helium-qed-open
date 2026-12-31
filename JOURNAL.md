@@ -10573,11 +10573,14 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - The verdict counts do not change: 12 agree, 2 in between, 9 more than 3U apart (unconfirmed), 4 waiting for E₂.
   - The ³Fᵒ (Q_D) row is now 41 % of the spin sum's uncertainty. The faster method for it needs new code for rank-3 basis functions, probably two runs.
   - New claim P-296 (derived). Not blind: PQ1's and PS2's values were known. Not checked by the blind checker W5c or an expert.
-  - **Mistakes:** one line of the table script's description still said only S19 uses PT10's rows. I corrected it in the record commit. No number or test changed.
+  - **Mistakes** (none changed a value):
+    - One line of the table script's description still said only S19 uses PT10's rows. I corrected it in the record commit.
+    - After the record commit I found that S19's tests fail if S20's run first in the same process. S20's tests load S19's code, which sets its 40 digits only when first loaded, and the test setup then resets the precision. I fixed both test files. In alphabetical order, as CI runs them, they had passed; my record commit had said they pass, without that limit.
+    - Older tests have the same hidden order dependence (S18's after S19's). Not fixed; it is in the notes (NOTES 89i).
   - **Tests:**
     - The fast set ran in three parallel parts on the run's starting commit (d0ad983, 22:18 to 22:28 UTC, in a separate copy of the repository, beside the rule): 3,806 passed, 34 skipped, none failed.
     - One existing code file was changed: the table script. Its test file now has 103 tests (was 92). Seven earlier tests now read PS2's row and S19's values from the records, as those are no longer the ones in use.
-    - New: the rule and `tests/test_w5_s20.py`, 18 tests (17 fast, about 6 s; one slow, about 4 s). Both test files pass in full on the final code.
+    - New: the rule and `tests/test_w5_s20.py`, 18 tests (17 fast, about 6 s; one slow, about 4 s). `tests/test_w5_s19.py`'s setup now sets the rule's precision (above). The S19, S20 and table test files pass in full on the final code, in either order.
     - The tests that read the claims, the task list and the journal passed on the final text (`test_agent_tools.py`, `test_w2_gate_summary.py`, `test_w3c_el2p_value.py`, `test_n2_tn_assembly.py`, `test_w2_bethe_spark.py`).
     - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
   - **Spend** before this run: W5's runs 1 to 79, $692.84. W5's cap is $3,000.

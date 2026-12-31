@@ -7431,6 +7431,8 @@ Not blind. Known before S20 was written: PQ1's and PS2's rows, values and u, PQ1
 ### 89g. Mistakes and corrections in run 80
 
 - The one docstring line above (89d). Caught by reading the table's text after the table commit; no number or test changed.
+- **An order dependence in the tests, found after the record commit.** Run as `tests/test_w5_s20.py` before `tests/test_w5_s19.py` in one process, S19's rerun test failed: S20's tests import S19's module, which sets mpmath to 40 digits only when first imported, and `tests/conftest.py` restores the precision after each test file, so S19 then reran at 15 digits. In alphabetical order (CI's and the fast set's) it passed, and each file passed alone. Fixed: both files' setup helpers now set the 40 digits their rule assumes (with `monkeypatch`); both orders pass. No rule, value or committed output changed. My record commit (2de9504) had said both files pass in full; that was true alone and in alphabetical order, not in every order.
+- The same hazard is older: S18's tests fail when run after S19's (checked once in this run), and S11's to S17's are likely alike, as each later rule imports the earlier ones. Alphabetical order hides it. Not fixed here; the same one-line fix in each file's helper would do (89i).
 
 ### 89h. Status of the claims
 
@@ -7439,6 +7441,7 @@ New claim P-296 (rule S20 and the table switched to it), at `derived`. P-293 (S1
 Tests:
 - `tests/test_w5_s20.py`, 18 tests (17 fast, about 6 s; one slow, about 4 s), all passing: S20 rerun reproduces both committed files; the dry run writes nothing; S_spin redone by hand from the committed rows, with RA formed again; E_SE and the total move by S_spin's change only; `replace_row` touches the ³Pᵒ (Q_D) part only, not the ³Pᵒ (Q_B) part; RA at its edge; ten ways guard (1) fails, each a clean stop with nothing written; guard (3) on S19's tampered parts (slow); the committed output.
 - `tests/test_w5_table.py`, 103 tests (was 92), all passing; 11 are new: S20's rows, PQ1's row (with section 2's rule by hand), five ways S20's table guards stop the table, four ways PQ1's do.
+- `tests/test_w5_s19.py`: its setup helper now sets mpmath's 40 digits (89g). Its 16 tests pass, before and after S20's in one process.
 
 ### 89i. Not done; next steps
 
@@ -7448,3 +7451,4 @@ Tests:
    - **The ³Fᵒ (Q_D) row by PT1's transformed sum with T3(u_D)** (1.04 × 10⁻⁴ counted twice, 41 % of S_spin(2³P)'s u). First the tool of 89f: T_X and ∇T_X at the points, the 27-component contractions, and the normalization tested by check E against PS6's rows. Test the tool on a small basis with checks B to D before any rule. Then a rule, pushed before its rows, with a time trial first (PS6's Ω_F = 11 row took 25 minutes; transformed rows at smaller Ω_F may be enough, as PQ1's were). Probably two runs.
    - As before: the ³Dᵒ row at Ω_D = 13, or the ¹Dᵒ row, each in a run of its own. Also the ³Fᵒ row at Ω_F = 12 and double-double rows for a fourth 2³S step (both `needs-spark`).
    - All of these are small against the anomaly: S_spin(2³P)'s whole u is 2.56 × 10⁻⁴ α⁷m, about 0.035 kHz.
+4. **Tests, small:** the order dependence of 89g in S11's to S18's rule tests: set the rule's 40 digits in each file's setup helper, as S19's and S20's now do, and check each file after the later ones in one process.
