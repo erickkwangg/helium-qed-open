@@ -293,15 +293,21 @@ def scalars_free(a, k, c, sc):
 VARIANTS = {"Q_only": (0, 0), "ket": (1, 0), "bra": (0, 1), "both": (1, 1)}   # (a, k / KAPPA)
 
 
-def trial_row(omega, n=8, chunk=1500, prec=512, vectors=None, noise_draws=1, noise_eps=None):
+def trial_row(omega, n=8, chunk=1500, prec=512, vectors=None, noise_draws=1, noise_eps=None, noise_ld=False):
     """One row. vectors and noise_draws were added in run 48 for rule SP4 (sp4_shr_p.py); their defaults give every
     trial row unchanged. vectors: vectors_free's eight outputs, already summed over the parts of a split row (then
     no quadrature runs here). noise_draws > 1: that many draws of the noise term of the "both" form, the first being
     the trial's own draw and the others the next numbers of the same generator, in extra columns after the trial's,
     recorded as noise_changes_both (with <H_R> and <H_R'>).
     noise_eps (added in run 52 for rule SP6, sp6_shr_p_ld.py): the relative size of every noise column; None (the
-    default) is NOISE_EPS, so every earlier row is unchanged."""
+    default) is NOISE_EPS, so every earlier row is unchanged.
+    noise_ld (added in run 52 for rule SP7): form each noise factor 1 + eps x (standard normal) in long double, as
+    rule SH2 does; in double (False, the default) a factor at eps = 1e-16 rounds to 1 or 1 +- 1.1e-16 or 1 + 2.2e-16."""
     eps = NOISE_EPS if noise_eps is None else noise_eps
+    if noise_ld:
+        factor = lambda r: 1 + np.longdouble(eps) * r.astype(np.longdouble)      # noqa: E731
+    else:
+        factor = lambda r: 1 + eps * r                                             # noqa: E731
     t0 = time.time()
     st, S, H = sp1.solve_p(omega, prec=prec)
     N = len(st.basis)
@@ -326,7 +332,7 @@ def trial_row(omega, n=8, chunk=1500, prec=512, vectors=None, noise_draws=1, noi
     exact_gy = Hf @ y - E0 * (Sf @ y)
     Ay_exact = b - exact_gy
     rng = np.random.default_rng(NOISE_SEED)
-    noise = [c_ * (1 + eps * rng.standard_normal(N)) for c_ in (Ap, Bq, Aw, Bqw)]
+    noise = [c_ * factor(rng.standard_normal(N)) for c_ in (Ap, Bq, Aw, Bqw)]
     cols = [A, Bq, b, bp, Ap, Aw, Bqw, Ay] + noise + [Ay_exact]
     # ---- this file's columns (indices 13 to 18)
     gP = free["gP_lap"]
@@ -335,10 +341,10 @@ def trial_row(omega, n=8, chunk=1500, prec=512, vectors=None, noise_draws=1, noi
     Bf = bp - c * gvw - KAPPA * gP  # bra side with U''
     By_exact = bp - KAPPA * exact_gy
     rng2 = np.random.default_rng(NOISE_SEED_FREE)
-    noise2 = [c_ * (1 + eps * rng2.standard_normal(N)) for c_ in (Af, Bf)]
+    noise2 = [c_ * factor(rng2.standard_normal(N)) for c_ in (Af, Bf)]
     cols += [Aq, Af, Bf, By_exact] + noise2
     for _ in range(noise_draws - 1):                # rule SP4's extra draws (columns 19, 20, ...); none by default
-        cols += [c_ * (1 + eps * rng2.standard_normal(N)) for c_ in (Af, Bf)]
+        cols += [c_ * factor(rng2.standard_normal(N)) for c_ in (Af, Bf)]
     G, means, ortho = sh.gram(S, H, st.x, st.energy, cols, prec=prec)
     hr, hrp = means[2], means[3]
     qbar = sums["q"] / s
@@ -411,6 +417,8 @@ def trial_row(omega, n=8, chunk=1500, prec=512, vectors=None, noise_draws=1, noi
                                                                          ("S_HR_SP1_form", t_sp1))} if ref else None),
            "seconds_quadrature": round(t_q - t0), "seconds": round(time.time() - t0),
            "label": "TRIAL (exploratory, not a rule): S_HR of 2^3P with a derivative-free p-wave piece U'' on both sides"}
+    if noise_ld:
+        out["noise_ld"] = True
     if noise_draws > 1:
         out["noise_changes_both"] = [0.5 * (G[18 + 2 * d][17 + 2 * d] + G[17 + 2 * d][18 + 2 * d]) - forms["both"]["smooth"]
                                      for d in range(noise_draws)]

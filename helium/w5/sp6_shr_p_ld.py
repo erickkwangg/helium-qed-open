@@ -71,6 +71,20 @@ RULE SP6 (written and pushed before its row existed; PREREGISTRATION.md section 
 A rule that gives no value is not changed afterwards; a new rule would say what it knew. SQ1, SP5 and S13 stand as
 applied; SP6 changes none of them, and nothing here changes a total or the per-term table.
 
+RULE SP7 (written and pushed in run 52 after SP6 had been applied once, and before SP7's row was combined; SP6 is not
+changed and stands as applied). Why: SP6's noise term is not the one its text describes. pfree_trial.trial_row forms
+each factor 1 + eps x (standard normal) in double precision; at eps = 1e-16 that rounds to 1 for most components and
+to 1 - 1.1e-16, 1 + 2.2e-16 or 1 - 2.2e-16 for the others, so SP6's three draws (largest 5.12e-8) are of a quantized
+perturbation, not of 1e-16 x (standard normal). Rule SH2 forms the factor in long double. My mistake, found when the
+three draws did not scale with SP4's double draws. What SP7 knew: SP6's row and output in full (s_LD =
+190.798525836956, the value 190.798615831 with u 4.34e-5, every check passing, the measured rounding +9.6e-7);
+nothing of the noise term formed in long double.
+  - SP7 is SP6 with one change: the noise factor is formed in long double (trial_row's new noise_ld=True), on SP6's
+    committed parts (sp6_rows/parts/), combined again into SP7's row (sp7_rows/). Row, value, u, checks and printed
+    lines are SP6's, word for word, with SP7 in place of SP6, and so is what a later rule S14 does with the value.
+  - One more check: (9) SP7's row equals SP6's committed row in every form's value and asymmetry, <H_R>, <H_R'>, the
+    norm and checks C3, C4 and D2, exactly (only the noise columns differ).
+
 Not blind, and it cannot be. SP5's, SP4's and SQ1's rows and values, the printed value, S13's table (the row is
 "in between") and NOTES 60e were known. 60e's arithmetic on committed numbers also says what to expect: if the
 measured rounding is small, u falls to about 4e-5, and the row's |d| = 4.0e-4 would be about 9 U, "more than 3U
@@ -359,6 +373,13 @@ ROWS_DIR = HERE / "sp6_rows"
 PARTS_DIR = ROWS_DIR / "parts"
 VALUE_FILE = HERE / "sp6_value.json"
 OUTPUT_FILE = HERE / "sp6_value_output.txt"
+SP7_ROWS_DIR = HERE / "sp7_rows"                  # rule SP7's row, combined from SP6's parts
+VALUE_FILES = {"SP6": (VALUE_FILE, OUTPUT_FILE), "SP7": (HERE / "sp7_value.json", HERE / "sp7_value_output.txt")}
+ROWS_DIRS = {"SP6": ROWS_DIR, "SP7": SP7_ROWS_DIR}
+NOISE_LD = {"SP6": False, "SP7": True}            # rule SP7's one change (docstring)
+SAME_AS_SP6 = ("norm_ratio", "checkC3_rel", "checkC3_kin_rel", "checkC4_gPq_rel", "checkC4_gPU_rel", "checkC4_lap_rel",
+               "checkD2_dev", "checkD2_scale", "H_R", "H_R_prime", "E", "N", "S_HR_free_both", "S_HR_weak",
+               "S_HR_pwave", "S_HR_SP1_form", "S_HR_plain")
 SP4_ROWS = sp4.ROWS_DIR
 SQ1_FILE = HERE / "sq1_value.json"
 VALUE_ROW = (10, 8, 1500)
@@ -438,7 +459,7 @@ def add_parts(parts):
     return vec["b"], vec["bp"], vec["gv"], vec["gp"], sums, weak, free, fsums
 
 
-def combine(omega=10, n=8, chunk=1500, of=K_PARTS, parts_dir=PARTS_DIR, prec=512):
+def combine(omega=10, n=8, chunk=1500, of=K_PARTS, parts_dir=PARTS_DIR, prec=512, noise_ld=False):
     parts = [json.loads(part_file(omega, n, chunk, k, of, parts_dir).read_text()) for k in range(of)]
     ok, msg = sp4.parts_check(parts, of)
     if not ok:
@@ -446,7 +467,7 @@ def combine(omega=10, n=8, chunk=1500, of=K_PARTS, parts_dir=PARTS_DIR, prec=512
     if any(p.get("arithmetic") != "longdouble" for p in parts):
         raise SystemExit("combine: a part is not in long double")
     row = pf.trial_row(omega, n=n, chunk=chunk, prec=prec, vectors=add_parts(parts), noise_draws=NOISE_DRAWS,
-                       noise_eps=NOISE_EPS_LD)
+                       noise_eps=NOISE_EPS_LD, **({"noise_ld": True} if noise_ld else {}))
     row["label"] = ("rule SP6's row (sp6_shr_p_ld.py): S_HR of 2^3P in run 47's forms, basis-function sums in long "
                     "double, from " + str(of) + " parts over the quadrature points")
     row["arithmetic"] = "longdouble"
@@ -460,9 +481,18 @@ def load_json(f):
     return json.loads(f.read_text()) if f.exists() else None
 
 
-def apply_rule(row, sp4_rows, sq1):
-    """Rule SP6 on its row, SP4's committed double rows ({(Omega, n, chunk): row}) and SQ1's file. Returns a dict with
-    the checks, and the value and u if every check passes."""
+def same_as_sp6(row, sp6_row):
+    """Check (9) of rule SP7: its row equals SP6's committed row except in the noise columns."""
+    if sp6_row is None:
+        return False
+    if any(row.get(k) != sp6_row.get(k) for k in SAME_AS_SP6):
+        return False
+    return all(row["forms"][f][k] == sp6_row["forms"][f][k] for f in FORMS for k in ("value", "asymmetry"))
+
+
+def apply_rule(row, sp4_rows, sq1, rule="SP6", sp6_row=None):
+    """Rule SP6 (or SP7) on its row, SP4's committed double rows ({(Omega, n, chunk): row}) and SQ1's file (and for
+    SP7, SP6's committed row). Returns a dict with the checks, and the value and u if every check passes."""
     checks, notes = {}, []
     if row is None:
         return {"value": None, "checks": {"row_present": False}, "notes": ["missing row %s" % (VALUE_ROW,)]}
@@ -510,6 +540,8 @@ def apply_rule(row, sp4_rows, sq1):
           and abs(corr - (stp["D8"] + stp["d10"] + stp["d12"])) <= TOL_SQ1_CORRECTION
           and "order_term" in q.get("u_parts", {}))
     checks["8_sq1"] = bool(c8)
+    if rule == "SP7":
+        checks["9_same_as_sp6"] = bool(row.get("noise_ld") is True and same_as_sp6(row, sp6_row))
     if not c8:
         return {"value": None, "checks": checks, "notes": notes + ["SQ1's file does not pass guard 8"]}
     value = s_ld + corr
@@ -537,15 +569,21 @@ FORMS = ("both", "ket", "bra", "Q_only")
 OTHER_FORMS = ("S_HR_weak", "S_HR_pwave", "S_HR_SP1_form", "S_HR_plain")
 
 
-def value(rows_dir=ROWS_DIR, sp4_dir=SP4_ROWS, sq1_file=SQ1_FILE, write=True, value_file=VALUE_FILE,
-          output_file=OUTPUT_FILE):
+def value(rows_dir=None, sp4_dir=SP4_ROWS, sq1_file=SQ1_FILE, write=True, value_file=None, output_file=None,
+          rule="SP6", sp6_rows_dir=ROWS_DIR):
+    rows_dir = ROWS_DIRS[rule] if rows_dir is None else rows_dir
+    value_file = VALUE_FILES[rule][0] if value_file is None else value_file
+    output_file = VALUE_FILES[rule][1] if output_file is None else output_file
     row = load_json(row_file(*VALUE_ROW, d=rows_dir))
     sp4_rows = {k: load_json(sp4.row_file(*k, d=sp4_dir)) for k in (VALUE_ROW,) + OMEGA8_ROWS}
     sq1 = load_json(sq1_file)
-    res = apply_rule(row, sp4_rows, sq1)
-    res["rule"] = "SP6"
-    lines = ["W5 run 52: S_HR of 2^3P by rule SP6 (helium/w5/sp6_shr_p_ld.py): rule SP5's value row with the "
+    sp6_row = load_json(row_file(*VALUE_ROW, d=sp6_rows_dir)) if rule == "SP7" else None
+    res = apply_rule(row, sp4_rows, sq1, rule=rule, sp6_row=sp6_row)
+    res["rule"] = rule
+    lines = [f"W5 run 52: S_HR of 2^3P by rule {rule} (helium/w5/sp6_shr_p_ld.py): rule SP5's value row with the "
              "basis-function sums in long double; estimates; no printed number here", ""]
+    if rule == "SP7":
+        lines[0] += "; the noise factor formed in long double"
     if row is None or res["checks"].get("inputs_present") is False:
         lines += res["notes"]
     else:
@@ -560,20 +598,21 @@ def value(rows_dir=ROWS_DIR, sp4_dir=SP4_ROWS, sq1_file=SQ1_FILE, write=True, va
         lines += ["", f"checks of the row: norm - 1 {row['norm_ratio'] - 1:+.1e}, C3 {row['checkC3_rel']:.1e}, C4 "
                   f"{row['checkC4_gPq_rel']:+.1e} {row['checkC4_gPU_rel']:+.1e} {row['checkC4_lap_rel']:+.1e}, D2 "
                   f"{row['checkD2_dev'] / row['checkD2_scale']:+.1e} of its scale, ortho {row['ortho_check']:.1e}",
-                  "noise changes (both, at 1e-16): [" + ", ".join(f"{x:+.2e}" for x in row["noise_changes_both"])
+                  ("noise changes (both, at 1e-16, the factor in long double): [" if rule == "SP7" else
+                   "noise changes (both, at 1e-16): [") + ", ".join(f"{x:+.2e}" for x in row["noise_changes_both"])
                   + f"]; parts {row['sp6_parts']['seconds_parts']} s", ""]
         lines += res["notes"] + [""]
         lines.append("checks: " + ", ".join(f"{k} {'pass' if ok else 'FAIL'}" for k, ok in res["checks"].items()))
         lines.append("")
         if res["value"] is None:
-            lines.append("S_HR(2^3P): no value (a check failed; rule SP6 gives no value and is not changed)")
+            lines.append(f"S_HR(2^3P): no value (a check failed; rule {rule} gives no value and is not changed)")
         else:
-            lines.append(f"S_HR(2^3P) = {res['value']:.9f}, u = {res['u']:.2e} (rule SP6; estimate)")
+            lines.append(f"S_HR(2^3P) = {res['value']:.9f}, u = {res['u']:.2e} (rule {rule}; estimate)")
             lines.append(f"  = s_LD {res['s_LD']:.12f} + SQ1's correction {res['sq1_correction']:+.6e}")
             lines.append("  u parts: " + ", ".join(f"{k} {v_:.2e}" for k, v_ in res["u_parts"].items()))
             d = res["value"] - res["sq1_value"]
             res["minus_sq1"] = d
-            lines.append(f"  SP6 - SQ1 = {d:+.2e} (u: SP6 {res['u']:.2e}, SQ1 {res['sq1_u']:.2e}; sum "
+            lines.append(f"  {rule} - SQ1 = {d:+.2e} (u: {rule} {res['u']:.2e}, SQ1 {res['sq1_u']:.2e}; sum "
                          f"{res['u'] + res['sq1_u']:.2e})")
     if write:
         pathlib.Path(value_file).write_text(json.dumps(res, indent=1, default=str) + "\n")
@@ -587,12 +626,22 @@ def main():
     ap.add_argument("--part", type=int)
     ap.add_argument("--of", type=int, default=K_PARTS)
     ap.add_argument("--outdir", help="rows folder (default sp6_rows/); parts go to its parts/ subfolder")
+    ap.add_argument("--rule", choices=("SP6", "SP7"), default="SP6",
+                    help="combine and value: SP7 combines SP6's parts with the noise factor in long double")
     a = ap.parse_args()
     omega, n, chunk = VALUE_ROW
     rows_dir = ROWS_DIR if a.outdir is None else pathlib.Path(a.outdir)
     parts_dir = rows_dir / "parts"
     if a.what == "value":
-        print("\n".join(value(rows_dir=rows_dir)[1]))
+        print("\n".join(value(rows_dir=None if a.outdir is None else rows_dir, rule=a.rule)[1]))
+        return
+    if a.rule == "SP7" and a.what == "combine":
+        out = row_file(omega, n, chunk, SP7_ROWS_DIR if a.outdir is None else rows_dir)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        row = combine(omega, n, chunk, a.of, parts_dir=PARTS_DIR, noise_ld=True)
+        row["label"] += "; rule SP7: the same parts, the noise factor formed in long double"
+        out.write_text(json.dumps(row, indent=1) + "\n")
+        print(json.dumps({k: row[k] for k in ("omega", "quadrature_n", "N", "norm_ratio", "noise_changes_both")}))
         return
     if a.what == "part":
         if a.part is None:
