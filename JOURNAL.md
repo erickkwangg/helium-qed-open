@@ -10310,3 +10310,38 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without those (NOTES 81h): rule S18, which puts PS7's row into the 2³P spin sum and the per-term table, pushed before its values. Then perhaps the ³Dᵒ row one basis further, or the ¹Dᵒ row the same way.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-31 19:04 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 73)
+- Did:
+  - CI's last completed run on main was cancelled (at 0d6bf0f), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Run 72's rule PS7 sharpened the ³Dᵒ (Q_B) spin row of 2³P. By its own terms, only a later rule could put that row into use. That rule, S18, was run 72's first next step.
+  - Rule S18 puts PS7's row into the 2³P spin sum in place of PS1's and changes nothing else. It was pushed at 18:53 UTC, before it ran, with its eight guards fixed. Before the push only a test run with a made-up row ran.
+  - Then the per-term table was switched to S18's values and PS7's row. S17's values and PS1's row stay on record.
+  - Each output was committed as produced.
+- Found:
+  - **Every guard passed.** The 2³P spin sum moves by −2.6 × 10⁻⁵ α⁷m. Its uncertainty falls from 4.26 to 3.85 × 10⁻⁴.
+  - The 2³P total of the four radiative terms moves by −0.0035 kHz. Its uncertainty falls from 0.150 to 0.144 kHz (by 3.6 %).
+  - Nothing else changes: E_VP, E_rad2, E_rad3, 2³S and He⁺ are as before.
+  - **First comparison of PS7's row with the paper's Table 3** (in the table): it agrees with twice the printed value, at 0.88 of the allowed difference (PS1's row: 0.78).
+  - Against the printed value itself it is far apart, as PS1's row was. That is the known halving of these rows in the printed table (M3).
+  - What is left of the difference is about the size of the row's unfinished convergence. That fits M3. It is a reading, not a result.
+  - The table's counts are unchanged: 12 agree, 2 in between, 9 more than 3U apart (unconfirmed), 4 waiting for E₂.
+  - All of this was foreseeable from committed numbers, and S18's text said so before it ran.
+  - It cannot matter for the anomaly (0.477 MHz).
+  - New claim P-289 (derived). Not blind: PS7's and PS1's numbers and the printed row were known. Not checked by the blind checker W5c or an expert.
+  - **Mistakes:** none found. S18's text rounds two ratios to one decimal (8.8 and 4.9; the table gives 8.75 and 4.86).
+  - **Tests:**
+    - The fast set, in three parallel parts on the run's starting commit (9277f2f, 18:50 to 19:03 UTC, in a separate copy of the repository): 3,694 passed, 34 skipped, none failed.
+    - New: `tests/test_w5_s18.py` (15 passed: 14 fast in about 7 s, one slow in about 3 s).
+    - Changed: `tests/test_w5_table.py` (80 passed; was 68). Four earlier tests checked that PS1's row and S17's values were the current ones. They now read those numbers from the records.
+    - Both files ran in full on the final code. The tests that read the claims, the task list and the journal passed on the final text (`test_agent_tools.py`, `test_w2_gate_summary.py`, `test_w3c_el2p_value.py`, `test_n2_tn_assembly.py`, `test_w2_bethe_spark.py`).
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 72, $649.99. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 72: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Also for the owner, unchanged (NOTES 72h item 2): how S_HR's uncertainty is set.
+  - Without those (NOTES 82h): a measurement in code for the self-check that blocks the largest piece (PT1's ³Pᵒ row); or PS2's ³Pᵒ (Q_D) row on a larger basis; or the ³Dᵒ row one basis further, or the ¹Dᵒ row, each in a run of its own.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

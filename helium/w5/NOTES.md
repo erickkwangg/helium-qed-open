@@ -6622,3 +6622,92 @@ Tests: `tests/test_w5_ps7.py`, 16 tests (15 fast, about 1 s; one slow, about 15 
    - The ³Dᵒ row at Ω_D = 13 (N_d = 1,680; the matrices alone would take about 25 minutes on this CPU, and the noise term's growth, 81d, should be watched). Or the ¹Dᵒ (Q_C) row the same way.
    - PT1's ³Pᵒ (Q_B) row, still the largest piece (1.29 × 10⁻⁴): before any new (12, 10) row, a measurement in code, with the exact matrices only. Does check D's gap under PT5's rounding model (a relative error per component of its vector) change when y's weights change (unit, scaled by 1/√S_mm, or a low-energy combination)? A rough reading of mine, by hand and not tested, says diagonal rescaling alone would not change it much. It should be checked in code first (CLAUDE.md: no hand algebra).
    - As before: the ³Fᵒ row at Ω_F = 12 (`needs-spark`); double-double rows for a fourth 2³S step (`needs-spark`).
+
+## 82. Run 73 (2026-12-31, GitHub Actions run 53019640345; Claude Opus 5.5, max effort)
+
+### 82a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| ffbf01c | Rule S18 (`s18_spin_ps7.py`): rule S17 re-applied for 2³P with PS7's ³Dᵒ (Q_B) row in place of PS1's in S_spin, still counted once; everything else S17's; eight guards; pushed at 18:53:06 UTC, before any value of S18. Before the push only its dry run ran (a made-up row; it writes nothing), and a one-line script checked guard (1)'s bookkeeping on PS7's committed file |
+| 77f3045 | S18 applied once: `s18_values.json` and `s18_values_output.txt`, committed as produced: **all 22 guards pass** |
+| b447c51 | `table_w5.py`: 2³P's E_SE and total from S18, its ³Dᵒ (Q_B) row from PS7 (S17's and PS1's on record); `tests/test_w5_table.py`, 80 tests (was 68) |
+| 7e2db20 | `tests/test_w5_s18.py`, 15 tests (14 fast, one slow), written after S18's push |
+| (next) | This record, claim P-289, the task entry, the journal entry |
+
+Estimates. E₂ was not touched; the owner's decision (21g) is still pending.
+
+**Why this step.** 81h items 1 and 2 wait for the owner. Item 3's first entry was rule S18, a small rule that does not wait for the owner. PS7's use clause allows a later rule, pushed before its values, to put PS7's row in place of PS1's ³Dᵒ (Q_B) row in S_spin(2³P). 81h's other entries are larger:
+- the ³Dᵒ row at Ω_D = 13 needs about 25 minutes for its matrices alone, beyond PS7's 33-minute row at Ω_D = 12;
+- the ¹Dᵒ (Q_C) row needs the singlet matrices too, and its whole u is 1.4 × 10⁻⁵;
+- PT1's ³Pᵒ row needs a measurement in code first.
+
+Not blind. Known before S18 was written: PS7's and PS1's values and u, S17's values, 81d's arithmetic of S18's effect, and the printed ³Dᵒ (Q_B) row (−0.000555, listed in the committed table beside PS1's row). So S18's values and the table's verdicts for PS7's row were known in advance as arithmetic on committed numbers. S18's docstring says so; it was pushed before the values.
+
+### 82b. Rule S18 (docstring of `s18_spin_ps7.py`, pushed in ffbf01c)
+
+- **What changes:** for 2³P only, S_spin's ³Dᵒ (Q_B) part, value and u. It is PS7's (−0.001 059 056 158, u 5.71 × 10⁻⁵) in place of PS1's (−0.001 033 171 427, u 9.80 × 10⁻⁵), still counted once. No condition on u and no widening: PS7's clause sets none, and S18 adds none.
+- **Kept from S17:** the other six parts (PT1's ³Pᵒ and ¹Pᵒ, PS1's ¹Dᵒ, PS2's ³Pᵒ and ³Dᵒ (Q_D), PS6's ³Fᵒ), u added linearly, SP7's S_HR and QP2's Q₅₇. S5 to S7's code is imported unchanged. 2³S and He⁺ are not touched.
+- **Guards** (any failure: no value; a failure of guard (1) stops before any evaluation):
+  - (1) PS7's file: all seven checks pass and it has a value. The value is finite, its value row's and the last of its five-row sequence. Its u is exactly the sum of its five terms in PS7's order, and its basis term is the largest of its three tails. The sequence's first row, PS7's check-5 row, is PS1's stored ³Dᵒ value exactly, and PS7's reproduction record names that number too.
+  - (2) S5 to S17 passed their guards; QP2 is S17's Q₅₇; PT1 passes S11's guard (1); S17's S_HR is SP7's, not widened.
+  - (3) S11's functions with S15's, S16's and S17's `replace_row` give S17's stored parts and S_spin exactly. Exactly one part is "3Do (Q_B)", PS1's, factor 1, and S18's parts differ from S17's only there.
+  - (4) to (8), as S17's: S17's 2³P values are reproduced to 10⁻¹²; only S_spin changes; S_spin enters E_SE and the total with coefficient exactly 1 (SymPy); E_VP, E_rad2 and E_rad3 come out exactly S17's; h₂ enters only E_SE; the joint u is not above the sum of the four.
+- **Use:** S18's E_SE and total of 2³P replace S17's; E_VP stays S14's. The table lists PS7's row in place of PS1's and compares it, as PS1's, with the printed value and with twice it (M3).
+
+### 82c. The result (`s18_values_output.txt`; estimates, units α⁷m)
+
+- **All 22 guards pass.** S17 had 23: S18's guard (1) has three parts, S17's had four.
+- S_spin(2³P) = −0.079 986 215, u 3.85 × 10⁻⁴ (S17: −0.079 960 330, u 4.26 × 10⁻⁴). The change, −2.59 × 10⁻⁵, is PS7 − PS1, once.
+- E_SE = −359.259 708 + B h₂, u 1.07 × 10⁻³ (S17: −359.259 682, u 1.11 × 10⁻³).
+- **The 2³P total = −462.526 925 + B h₂, joint u 1.060 × 10⁻³** (S17: −462.526 899, u 1.100 × 10⁻³). In kHz it moves by −0.0035, and its u falls from 0.150 to 0.144.
+- E_VP, E_rad2, E_rad3, B, 2³S and He⁺ are unchanged.
+- The largest parts of the 2³P total's u: S_spin 3.85 × 10⁻⁴, E4 3.02 × 10⁻⁴, Q₅₇ 2.22 × 10⁻⁴, S_HR 9.0 × 10⁻⁵, Q₂₈ 2.5 × 10⁻⁵.
+- Every number is the one S18's docstring stated in advance from committed numbers.
+
+### 82d. The table (`table_w5_output.txt`)
+
+- 2³P's E_SE and total are S18's, still pending until h₂ is set; S17's stay on record (`replaced_by_S18`).
+- Section 2: 2³P's ³Dᵒ (Q_B) row is PS7's, first compared with PYP21 (arXiv:2103.01037v2) Table 3 here:
+  - against the printed −0.000555 (u 5 × 10⁻⁷, half a unit): d = −5.04 × 10⁻⁴, U = 5.76 × 10⁻⁵, 8.75 U, more than 3U apart (unconfirmed); PS1's was 4.86 U;
+  - **against twice the printed value (M3), −0.001110: d = +5.09 × 10⁻⁵, U = 5.81 × 10⁻⁵, 0.88 U: agree.** PS1's was 0.78 U, agree.
+- Counts unchanged: 12 agree, 2 in between, 9 more than 3U apart (unconfirmed), 4 pending. M3's reading of this row is unchanged.
+- Once h₂ is set, the 2³P total is compared with U ≈ 3.06 × 10⁻³ (S17: 3.10 × 10⁻³).
+- New table guards: S18's guards pass; S18 replaces S17's stored values and keeps E_VP; it changes only 2³P's E_SE and total; PS7's checks pass; the row the table lists is the one S18 used; S18's other six spin parts are S17's; only the ³Dᵒ (Q_B) second-order row changes.
+- Four earlier table tests checked that PS1's ³Dᵒ row or S17's values were the current ones. That was true until this run. Each now checks the same numbers in the records (`replaced_by_S18`) or that the current ³Dᵒ (Q_B) row is PS7's, one assertion each, with a pointer to the new tests.
+
+### 82e. What this shows (readings, not results)
+
+- **The ³Dᵒ (Q_B) row agrees with twice the printed value, but nearer the edge** (0.88 U, was 0.78 U). Its U fell by 41 %, d by only 34 % (7.68 → 5.09 × 10⁻⁵).
+- **What is left of d is about the size of the plain sum's remaining tail.** Arithmetic, applied by no rule: PS7's power tail (5.66 × 10⁻⁵) puts the limit near −0.001 115 6, 5.6 × 10⁻⁶ beyond twice the printed value; its 1/Ω_D tail (5.26 × 10⁻⁵) puts it near −0.001 111 6, 1.6 × 10⁻⁶ beyond. Both readings fit M3: Table 3 prints this row at half its labelled sum.
+- **The 2³P total's u falls by 3.6 %.** S_spin is still its largest part. S_spin's own u, part by part: PT1's ³Pᵒ (Q_B) 1.29 × 10⁻⁴; the ³Fᵒ (Q_D) row 1.04 × 10⁻⁴ (twice PS6's 5.20 × 10⁻⁵); PS2's ³Pᵒ (Q_D) 7.5 × 10⁻⁵ (twice 3.74 × 10⁻⁵); PS7's ³Dᵒ (Q_B) 5.7 × 10⁻⁵; PS1's ¹Dᵒ (Q_C) 1.4 × 10⁻⁵; the rest below 10⁻⁵.
+- It cannot matter for the anomaly (0.477 MHz): the change is −0.0035 kHz.
+
+### 82f. Mistakes and corrections in run 73
+
+None found. S18's docstring rounds two ratios to one decimal (8.8 U and 4.9 U); the table gives 8.75 and 4.86.
+
+### 82g. Status of the claims
+
+New claim P-289 (rule S18 and the table switched to it), at `derived`. P-282 (S17) stands as the record of S17; its values are now on record, no longer in use. P-288's row (PS7) is now in use. Not checked by W5c or an expert.
+
+Tests: `tests/test_w5_s18.py`, 15 tests (14 fast, about 7 s; one slow, about 3 s), all passing:
+- S18 rerun reproduces both committed files; the dry run writes nothing;
+- S_spin redone by hand from the committed rows;
+- E_SE and the total move by S_spin's change only;
+- `replace_row` touches the ³Dᵒ (Q_B) part only, not the ³Dᵒ (Q_D) part;
+- eight ways guard (1) fails, each a clean stop with nothing written;
+- guard (3) on S17's tampered parts (slow);
+- the committed output.
+
+`tests/test_w5_table.py`, 80 tests (was 68), all passing; 12 are new: S18's rows, PS7's row (with section 2's rule and M3 by hand), five ways S18's table guards stop the table, five ways PS7's do.
+
+### 82h. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **For the owner (72h item 2):** how S_HR's u is set; unchanged.
+3. **Without those:**
+   - PT1's ³Pᵒ (Q_B) row, still the largest piece (1.29 × 10⁻⁴): first 81h's measurement in code, with exact matrices only. Does check D's gap under PT5's rounding model change with y's weights?
+   - PS2's ³Pᵒ (Q_D) row (7.5 × 10⁻⁵ counted twice), untouched since run 6. Its ³Pᵒ family grows with the state's Ω (PS2's docstring), so a larger ³Pᵒ basis at a fixed state would need the reference state removed by projection. Read PS2's code before writing a rule.
+   - The ³Dᵒ (Q_B) row at Ω_D = 13 (about 25 minutes of matrices; watch the noise term, 81d), or the ¹Dᵒ (Q_C) row the same way. Each fits a run with nothing else in it.
+   - As before: the ³Fᵒ row at Ω_F = 12 and double-double rows for a fourth 2³S step (both `needs-spark`).
