@@ -1,0 +1,11 @@
+W5 run 59: omega14_kernel_probe.py (a probe, not a rule; exploratory; no value of S_HR): the state's double-precision fields (psi, its gradient and Hessian, as sp6_shr_p_ld.vectors_free_ld forms them) on the first 1000 points of the order-8 rule at Omega = 14, in two processes on an Intel Xeon 6975P-C
+run 1: default kernels (OpenBLAS 'SkylakeX'); run 2: OPENBLAS_CORETYPE=Haswell, NPY_DISABLE_CPU_FEATURES='X86_V4 AVX512_ICL AVX512_SPR' (numpy still lists AVX512F as found, so whether numpy's own loops changed is not known)
+/tmp/w5probe/default.npz SkylakeX N 1360 E -2.133164190778984231028
+/tmp/w5probe/avx2.npz Haswell N 1360 E -2.133164190778984231028
+kernels: SkylakeX | Haswell ; AVX512F in numpy: True | True
+largest |coefficient| of the state: None | None
+psi  identical False; 401 of 3000 entries differ; largest |difference| 1.840e-21 = 6.458e-14 of the largest |entry| (2.849e-08)
+grad identical False; 1750 of 18000 entries differ; largest |difference| 5.573e-17 = 3.884e-14 of the largest |entry| (1.435e-03)
+hess identical False; 10304 of 108000 entries differ; largest |difference| 2.148e-03 = 1.519e-14 of the largest |entry| (1.414e+11)
+psi, pointwise relative difference: median 0.00e+00, 90th percentile 3.86e-14, largest 4.38e-12
+the same two settings at Omega = 2 (order 4, 200 points; a check of the probe's code): psi's largest difference 2.0e-16 of its largest entry, grad 2.3e-16, hess 2.4e-16
