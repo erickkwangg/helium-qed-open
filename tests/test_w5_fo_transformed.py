@@ -208,3 +208,16 @@ def test_tiny_row_checks_and_plain_equals_ps3_code():
     import ps3_fo_rows_p as ps3
     ref = ps3.fo_row(2, 1, n=3, prec=256, log=lambda *a: None)
     assert out["row"]["row_plain"] == pytest.approx(ref["row"], rel=1e-12)
+
+
+def test_timing_probe_keeps_no_sums_and_restores_the_rule():
+    """fo_timing_probe.py (W5 run 81) times the quadrature loop on a few chunks and keeps only times and sizes."""
+    import fo_timing_probe as probe
+    original = probe.fo.ep.log_rule
+    out = probe.probe(2, 1, n=2, chunks=2, chunk=500)
+    assert probe.fo.ep.log_rule is original
+    assert set(out) == {"omega", "N", "omega_f", "N_f", "quadrature_n", "points", "chunk", "chunks_timed",
+                        "chunks_total", "seconds_state", "seconds_timed", "seconds_per_chunk",
+                        "estimated_quadrature_seconds", "peak_rss_kB"}
+    assert out["chunks_timed"] == 2 and out["chunks_total"] == math.ceil(out["points"] / 500)
+    assert out["N_f"] == len(fo.ps.f_basis(1)) and out["seconds_per_chunk"] > 0

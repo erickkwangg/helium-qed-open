@@ -7462,7 +7462,8 @@ Tests:
 | a15b7db | `tests/test_w5_s11.py` to `test_w5_s18.py`: each setup helper sets the rule's 40 digits, as run 80 did for S19 and S20 (89i item 4; 90b) |
 | df8dc16 | The tool `fo_transformed_qd_p.py` (90c) and `tests/test_w5_fo_transformed.py`, 7 tests (6 fast, about 4 s; one slow, about 40 s) |
 | e7f0557 | Four scratch trials of the tool, files as produced (`fo_trials/`; 90d) |
-| (next) | This record, claim P-297, the task entry, the journal entry |
+| b0e16dc | This record, claim P-297, the task entry, the journal entry |
+| (next) | `fo_timing_probe.py`, its four outputs (`fo_timing_probe/`, as produced) and one more test (90i); 90h's time estimate corrected |
 
 Estimates. E₂ was not touched; the owner's decision (21g) is still pending. No rule was written or applied, no row was put in use, and no number was compared with a published value.
 
@@ -7486,6 +7487,7 @@ Not blind: PS2's to PS6's ³Fᵒ rows, values and u were known (they are the pla
 - **Checks built in**, PT1's and PQ1's: A (the splits of X and u_D), B (the source vector against `ps_sources.project`), C (s_g by the Laplacian and kinetic routes), D (u = B y: s_g against (H − E S) y from the exact matrices, factor 1 for ³Fᵒ where ³Pᵒ has 3, and transformed = plain), E (the plain row against a committed PS2 to PS6 row at the same Ω, Ω_F and order), F (the norm).
 - **Tests** (`tests/test_w5_fo_transformed.py`): T_K's gradient against central differences of `tensor_at` (all four kinds, to 10⁻⁸); T_K harmonic, symmetric and traceless (`odd_states.tensor_checks`, SymPy, exact); the contractions' three sums and the combination against basis fields formed from the definition with finite differences (no frame, no derivative formula), and the source sum against `ps_sources.project`; the assembly's identity with exact basis values on a small stand-in pencil (a factor 3 in s_g, ³Pᵒ's, is caught); u = 0 gives the plain sum; check E's lookup; slow: a tiny row (Ω 2, Ω_F 1, order 3) with checks A, B, C, check D's s_g and the norm, and its plain row equal to PS3's own `fo_row` at the same sizes.
 - Two test limits were first set wrong by me and changed before the commit (90f).
+- A later test (after the record commit) runs `fo_timing_probe.py` on a tiny basis: it keeps only times and sizes and restores the quadrature rule it swaps (90i). The file now has 8 tests (7 fast, about 6 s; one slow).
 
 ### 90d. Four scratch trials (`fo_trials/`, files as produced; estimates, not rows of any rule)
 
@@ -7518,6 +7520,7 @@ Not blind: PS2's to PS6's ³Fᵒ rows, values and u were known (they are the pla
   - The assembly test first asked check D's s_g to agree with (H − E S) y to 10⁻¹⁵. The tool forms H y − E (S y), the test (H − E S) y; they differ by 3.7 × 10⁻¹⁵. Now 10⁻¹³.
   - On the real Ω_F = 1 matrices, the same test gave transformed = plain only to 4.5 × 10⁻¹⁰: float rounding of s_g, amplified by the matrices' condition number (the same kind of rounding floor that blocked PT's check D on the larger basis, runs 70 to 76). The algebra is now tested on a small well-conditioned stand-in pencil, to 10⁻¹². That also made the test fast: the real matrices take about 25 s to build even at Ω_F = 1. The slow test still uses the real matrices.
   - The slow test first bounded check D's transformed = plain by 5 × 10⁻² at quadrature order 3. It measured 0.14 there; at order 4 it was 1.2 × 10⁻², at order 6 7.3 × 10⁻⁴. Order 3 is too crude for that number, so the slow test no longer bounds it; it still bounds check D's s_g (1.1 × 10⁻² measured; a wrong factor gives more than 1) and check C (4.1 × 10⁻³).
+- **My first time estimate for the rule's rows was too low.** The record commit (b0e16dc) said, from the small trials alone, that a row at (10, 6, 8) probably takes 10 to 20 minutes. The probe (90i) puts it at about 23, and (10, 8, 8) at about 43, over the 30-minute limit. Corrected in 90h, the task entry and the journal entry; no number of the tool changed.
 - None else found.
 
 ### 90g. Status of the claims
@@ -7530,8 +7533,24 @@ New claim P-297 (the tool, its tests and its four scratch trials), at `derived`.
 2. **For the owner (72h item 2):** how S_HR's u is set; unchanged.
 3. **Without those:**
    - **A rule for the ³Fᵒ (Q_D) row by this tool, pushed before its rows.** For example (the next run decides): the state at Ω = 10, as PS3 to PS6 kept it, and Ω_F rising, such as 4, 5, 6 at order 8, each of which has a committed plain row of PS3 for check E; the value at the largest Ω_F; PT1's u (twice the last step, the geometric tail, and the power tail when the steps keep their sign); a quadrature term from a pair with committed plain rows at orders 8 and 10 (PS2's (6, 2, 8) and (6, 2, 10), or PS3's (10, 6, 8) and (10, 6, 10)); PQ1's checks, with check D's factor 1; a use clause; a forecast.
-   - **Time first.** From (6, 2, 8) to (8, 3, 8) the quadrature grew only 21 % while N and N_f doubled, so at these sizes most of the cost per point does not grow with the bases. PS3's matrices took 25, 49, 113 and 440 s at Ω_F = 4, 5, 6 and 8 (solves 1 to 65 s). A row at (10, 6, 8) probably takes 10 to 20 minutes; (10, 8, 8) may come near the 30-minute limit. Time one row of the rule's largest size first, or choose sizes that fit.
+   - **Time** (measured by the probe of 90i, after the record commit): a whole row at (10, 4, 8) takes about 12 minutes on one thread, (10, 6, 8) about 23, (10, 6, 10) about 33 and (10, 8, 8) about 43, four at once. The last two are over the sandbox's 30-minute limit: choose sizes that fit, split the quadrature into parts as PT10 did, or mark the larger rows `needs-spark`. A quadrature pair that fits: PS2's committed (6, 2, 8) and (6, 2, 10) rows (the first took 335 s as a trial).
+   - Corrected: this bullet first said, from the small trials alone, that a row at (10, 6, 8) "probably takes 10 to 20 minutes" and (10, 8, 8) "may come near the 30-minute limit". The probe shows both were too low: the cost per point grows with N_f at these sizes (0.43, 0.81 and 1.37 s per chunk at N_f = 210, 504 and 990), though it barely grew between the two small trials.
    - The trials' step from Ω_F 2 to 3 is −7.9 × 10⁻⁶, a third of the plain step: the rule needs rows at several Ω_F, and the convergence they show will set its u.
    - As before: the ³Dᵒ row at Ω_D = 13, or the ¹Dᵒ row, each in a run of its own; the ³Fᵒ plain row at Ω_F = 12 and double-double rows for a fourth 2³S step (both `needs-spark`).
    - All small against the anomaly: S_spin(2³P)'s whole u is 2.56 × 10⁻⁴ α⁷m, about 0.035 kHz.
 4. **Tests, small:** other test files may load a module that sets a global precision only on import, inside a helper (90b). Alphabetical order, as CI uses, hides it. A check: run each W5 test file after the later ones in one process.
+
+### 90i. Timing probe (`fo_timing_probe.py`, after the record commit; times only, no row)
+
+- **What it does.** It solves the state, builds the ³Fᵒ basis and runs the tool's quadrature loop on the first 30 chunks (of 1,500 points) of the log rule only, then discards the sums: nothing but times, sizes and peak memory is printed or kept, so no row or partial row is known from it. The exact matrices are not built; PS3's to PS6's committed rows record their times.
+- **Run** four at once, one thread each, on this runner (Intel Xeon Platinum 8573C), outputs committed as produced. Whole-row estimate = state + (seconds per chunk × chunks) + PS3's recorded matrices and solve:
+
+| (Ω, Ω_F, order) | N_f | s per chunk | chunks | quadrature (estimate) | state | matrices + solve (PS3's) | whole row |
+|---|---|---|---|---|---|---|---|
+| (10, 4, 8) | 210 | 0.43 | 1,454 | 624 s | 97 s | 25 + 1 s | about 12 min |
+| (10, 6, 8) | 504 | 0.81 | 1,454 | 1,176 s | 97 s | 113 + 11 s | about 23 min |
+| (10, 6, 10) | 504 | 0.63 | 2,840 | 1,780 s | 96 s | 113 + 11 s | about 33 min |
+| (10, 8, 8) | 990 | 1.37 | 1,454 | 1,985 s | 96 s | 440 + 65 s | about 43 min |
+
+- The two (10, 6) probes should cost the same per chunk but differ by 25 % (0.81 and 0.63 s): the four probes shared the cores and timed only 30 chunks, so these estimates are rough, perhaps ±30 %.
+- Peak memory without the matrices: 0.8 to 1.2 GB per process; PS3's rows with them reached 2.0 GB at Ω_F = 8.

@@ -1,0 +1,16 @@
+{
+ "omega": 10,
+ "N": 572,
+ "omega_f": 8,
+ "N_f": 990,
+ "quadrature_n": 8,
+ "points": 2180464,
+ "chunk": 1500,
+ "chunks_timed": 30,
+ "chunks_total": 1454,
+ "seconds_state": 95.7,
+ "seconds_timed": 41.0,
+ "seconds_per_chunk": 1.3650416692097982,
+ "estimated_quadrature_seconds": 1985,
+ "peak_rss_kB": 1191212
+}
