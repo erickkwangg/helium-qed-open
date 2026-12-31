@@ -1,0 +1,182 @@
+{
+ "rule": "PT6",
+ "omega": 12,
+ "quadrature_n": 10,
+ "N": 910,
+ "E": "-2.133164190777730619044",
+ "checks": {
+  "(1) PT5's file": {
+   "passed": true,
+   "detail": "PT5's file, its checks (1) to (4) passed"
+  },
+  "(2) parts and state": {
+   "passed": true,
+   "detail": "PT4's four parts, merged by pt_split_p.merge_sums; N 910, E -2.133164190777730619044"
+  },
+  "(5') sy* against PT1's double vector": {
+   "passed": true,
+   "detail": "3Po 1.42e-13, 1Po 1.07e-13"
+  },
+  "(6) PT5's readings from its numbers": {
+   "passed": true,
+   "detail": "R1, R2 and eps* follow from PT5's numbers"
+  }
+ },
+ "vectors": {
+  "3Po": {
+   "max_dev": 1.4169999830184333e-13,
+   "sg_dev_512": 5.212806007941891e-08,
+   "sg_dev_double": 5.2128201779417235e-08,
+   "sg_dev_pt4": 5.2128201779417235e-08,
+   "sg_dev_pt5": 5.212806009045186e-08
+  },
+  "1Po": {
+   "max_dev": 1.0726951951311444e-13,
+   "sg_dev_512": 5.212806717453886e-08,
+   "sg_dev_double": 5.212804289486061e-08,
+   "sg_dev_pt4": 5.212804289486061e-08,
+   "sg_dev_pt5": 5.2128067187945064e-08
+  }
+ },
+ "readings_formed": true,
+ "readings": {
+  "3Po": {
+   "R1": "sy",
+   "R2": "one rounding passes",
+   "R2_ratio": 0.0006043487268691937,
+   "eps_star": 1.7816908711523303e-15,
+   "slopes": [
+    1.999959542856937,
+    1.9959719248918724,
+    1.7161123740940945
+   ],
+   "gaps": {
+    "V0a": 0.00029767921832307996,
+    "V1": 8.401917089475747e-27,
+    "V2": 0.00029838247730492776,
+    "V3": 7.034678949014775e-07,
+    "V4": 1.7990205660897014e-07
+   },
+   "eps_medians": {
+    "V5": 9.400146794762633e-07,
+    "V6": 9.399271155337483e-05,
+    "V7": 0.00931249609061795,
+    "V8": 0.48437138381033695
+   },
+   "V2_quadratic_part": 0.0002988892621666125,
+   "production": {
+    "variant": "full",
+    "row": -0.015992641178648348,
+    "noise_term_rel": 3.707622916757321e-05,
+    "changes": {
+     "1e-16": {
+      "row_rel": 5.169069853688039e-10,
+      "T_rel": 3.8126905882496375e-10
+     },
+     "1e-13": {
+      "row_rel": 7.479039288862301e-06,
+      "T_rel": 7.388596605399224e-06
+     }
+    }
+   }
+  },
+  "1Po": {
+   "R1": "sy",
+   "R2": "one rounding passes",
+   "R2_ratio": 0.00020479459797295322,
+   "eps_star": 4.994569957598204e-15,
+   "slopes": [
+    1.999949937798846,
+    1.9950229929914995,
+    1.6702547737710158
+   ],
+   "gaps": {
+    "V0a": 0.0028681335153651123,
+    "V1": 0.0,
+    "V2": 0.0028688349660511386,
+    "V3": 7.034678322449808e-07,
+    "V4": 5.873782502119512e-07
+   },
+   "eps_medians": {
+    "V5": 1.1591233524032991e-06,
+    "V6": 0.00011589897450828153,
+    "V7": 0.011457835591565053,
+    "V8": 0.5362377202507862
+   },
+   "V2_quadratic_part": 0.002869340448839766,
+   "production": {
+    "variant": "nuclear",
+    "row": -0.05703034912000181,
+    "noise_term_rel": 5.090834746216762e-06,
+    "changes": {
+     "1e-16": {
+      "row_rel": 1.7959322306370565e-10,
+      "T_rel": 4.494482717304158e-10
+     },
+     "1e-13": {
+      "row_rel": 1.105818700868713e-06,
+      "T_rel": 1.9962504168009344e-06
+     }
+    }
+   }
+  }
+ },
+ "seconds": 372,
+ "host": {
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+  "numpy": "2.5.5",
+  "python": "3.12.16",
+  "commit": "dd1bd92e9e08534615cb66d5e9a3a755761deb60",
+  "cpu_count": 4,
+  "openblas_kernel": "SkylakeX",
+  "numpy_cpu_features": [
+   "AVX",
+   "AVX2",
+   "AVX512BF16",
+   "AVX512BITALG",
+   "AVX512BW",
+   "AVX512CD",
+   "AVX512DQ",
+   "AVX512F",
+   "AVX512FP16",
+   "AVX512IFMA",
+   "AVX512VBMI",
+   "AVX512VBMI2",
+   "AVX512VL",
+   "AVX512VNNI",
+   "AVX512VPOPCNTDQ",
+   "AVX512_CLX",
+   "AVX512_CNL",
+   "AVX512_ICL",
+   "AVX512_SKX",
+   "AVX512_SPR",
+   "BMI",
+   "BMI2",
+   "CX16",
+   "F16C",
+   "FMA3",
+   "GFNI",
+   "LAHF",
+   "LZCNT",
+   "MMX",
+   "MOVBE",
+   "POPCNT",
+   "SSE",
+   "SSE2",
+   "SSE3",
+   "SSE41",
+   "SSE42",
+   "SSSE3",
+   "VAES",
+   "VPCLMULQDQ",
+   "X86_V2",
+   "X86_V3",
+   "X86_V4"
+  ],
+  "openblas_coretype_env": null,
+  "omp_num_threads": "2",
+  "openblas_num_threads": null
+ },
+ "peak_rss_kB": 1969456
+}

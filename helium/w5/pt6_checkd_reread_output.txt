@@ -1,0 +1,15 @@
+W5 run 70: rule PT6, rule PT5's committed numbers read again with PT5's check (5) replaced by (5') (estimates; a measurement, no value)
+check (1) PT5's file: pass (PT5's file, its checks (1) to (4) passed)
+check (2) parts and state: pass (PT4's four parts, merged by pt_split_p.merge_sums; N 910, E -2.133164190777730619044)
+check (5') sy* against PT1's double vector: pass (3Po 1.42e-13, 1Po 1.07e-13)
+check (6) PT5's readings from its numbers: pass (R1, R2 and eps* follow from PT5's numbers)
+3Po: check D's s_g part, max |sy - sy*| / max |sy*| with the 512-bit sy*: 5.212806e-08; with PT1's double vector: 5.212820e-08 (PT4 committed 5.212820e-08)
+1Po: check D's s_g part, max |sy - sy*| / max |sy*| with the 512-bit sy*: 5.212807e-08; with PT1's double vector: 5.212804e-08 (PT4 committed 5.212804e-08)
+3Po: R1 sy; R2 one rounding passes (gap(V4) / gap(V0a) = 6.04e-04); R3 eps* 1.78e-15, slopes 2.00, 2.00, 1.72
+  gaps: V0a 2.977e-04, V2 2.984e-04, V3 7.035e-07, V4 1.799e-07; medians V5 9.400e-07, V6 9.399e-05, V7 9.312e-03, V8 4.844e-01; V2's quadratic part 2.989e-04
+  the row in use ('full'): relative change eps 1e-16: 5.17e-10; eps 1e-13: 7.48e-06 (committed noise term 3.71e-05)
+1Po: R1 sy; R2 one rounding passes (gap(V4) / gap(V0a) = 2.05e-04); R3 eps* 4.99e-15, slopes 2.00, 2.00, 1.67
+  gaps: V0a 2.868e-03, V2 2.869e-03, V3 7.035e-07, V4 5.874e-07; medians V5 1.159e-06, V6 1.159e-04, V7 1.146e-02, V8 5.362e-01; V2's quadratic part 2.869e-03
+  the row in use ('nuclear'): relative change eps 1e-16: 1.80e-10; eps 1e-13: 1.11e-06 (committed noise term 5.09e-06)
+time 372 s; peak 1.97 GB; INTEL(R) XEON(R) PLATINUM 8573C
+Every number here is an estimate. PT6 changes no value, u, total, table or rule.
