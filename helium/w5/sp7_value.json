@@ -1,0 +1,38 @@
+{
+ "checks": {
+  "1_parts": true,
+  "2_norm": true,
+  "3_double_row_reproduced": true,
+  "4_c3_c4": true,
+  "5_d2_ortho": true,
+  "8_sq1": true,
+  "9_same_as_sp6": true,
+  "6_noise_asymmetry": true,
+  "7_scaled_rounding": true
+ },
+ "notes": [
+  "check 3: s_LD - s_double at (10, 8, 1500) = +9.607e-07 (at most 2.34e-04, the double row's noise term)",
+  "check 3: <H_R> relative +3.12e-13 (at most 1e-09)",
+  "check 3: <H_R_prime> relative -5.63e-13 (at most 1e-09)",
+  "check 7: |s_LD - s_double| x 2^-11 = 4.69e-10 (at most the noise term 7.93e-08)"
+ ],
+ "u_parts": {
+  "omega_step_x2": 3.813749060554983e-05,
+  "order_term_sq1": 1.6318009379430675e-06,
+  "noise_ld": 7.926974276983856e-08,
+  "omega8_rounding": 3.5540617062679303e-06,
+  "half_asymmetry": 0.0
+ },
+ "s_LD": 190.79852583695634,
+ "s_double": 190.79852487624655,
+ "s_8": 190.79850676821104,
+ "rounding_measured": 9.607097979369428e-07,
+ "double_noise_term": 0.00023418728887181217,
+ "sq1_correction": 8.999440760248945e-05,
+ "sq1_value": 190.79861487065415,
+ "sq1_u": 0.0002720351608194312,
+ "value": 190.79861583136395,
+ "u": 4.340262299253067e-05,
+ "rule": "SP7",
+ "minus_sq1": 9.607097979369428e-07
+}

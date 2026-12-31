@@ -1,0 +1,26 @@
+W5 run 52: S_HR of 2^3P by rule SP7 (helium/w5/sp6_shr_p_ld.py): rule SP5's value row with the basis-function sums in long double; estimates; no printed number here; the noise factor formed in long double
+
+forms at (10, 8, 1500): long double (this rule), double (SP4's row), difference
+  both           190.798525836956  190.798524876247  +9.607e-07
+  ket            190.798934905882  190.798934054755  +8.511e-07
+  bra            190.799737272811  190.799736318103  +9.547e-07
+  Q_only         190.807312842173  190.807311998567  +8.436e-07
+  S_HR_weak      190.797830491009  190.797829646611  +8.444e-07
+  S_HR_pwave     190.797771686293  190.797770999839  +6.865e-07
+  S_HR_SP1_form  190.807326774213  190.807326089294  +6.849e-07
+  S_HR_plain     180.774011856261  180.774012820094  -9.638e-07
+
+checks of the row: norm - 1 -9.2e-09, C3 4.3e-06, C4 +5.0e-08 +5.2e-09 +7.0e-09, D2 -3.1e-06 of its scale, ortho 8.2e-13
+noise changes (both, at 1e-16, the factor in long double): [-7.93e-08, +2.68e-08, -3.09e-08]; parts [715, 717, 716, 717] s
+
+check 3: s_LD - s_double at (10, 8, 1500) = +9.607e-07 (at most 2.34e-04, the double row's noise term)
+check 3: <H_R> relative +3.12e-13 (at most 1e-09)
+check 3: <H_R_prime> relative -5.63e-13 (at most 1e-09)
+check 7: |s_LD - s_double| x 2^-11 = 4.69e-10 (at most the noise term 7.93e-08)
+
+checks: 1_parts pass, 2_norm pass, 3_double_row_reproduced pass, 4_c3_c4 pass, 5_d2_ortho pass, 8_sq1 pass, 9_same_as_sp6 pass, 6_noise_asymmetry pass, 7_scaled_rounding pass
+
+S_HR(2^3P) = 190.798615831, u = 4.34e-05 (rule SP7; estimate)
+  = s_LD 190.798525836956 + SQ1's correction +8.999441e-05
+  u parts: omega_step_x2 3.81e-05, order_term_sq1 1.63e-06, noise_ld 7.93e-08, omega8_rounding 3.55e-06, half_asymmetry 0.00e+00
+  SP7 - SQ1 = +9.61e-07 (u: SP7 4.34e-05, SQ1 2.72e-04; sum 3.15e-04)
