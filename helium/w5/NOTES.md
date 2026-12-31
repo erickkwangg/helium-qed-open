@@ -6096,7 +6096,7 @@ Every guard passes (23 of 23).
 
 ### 76g. What this shows (readings, not results)
 
-- **PT1's code loses accuracy at Ω = 12.** Check D's transformed-equals-plain part was 6 × 10⁻⁵, 1.1 × 10⁻⁴ and 5 × 10⁻⁵ at Ω = 6, 8 and 10; at Ω = 12 it is 6.7 × 10⁻⁴ (³Pᵒ) and 3.0 × 10⁻³ (¹Pᵒ). The noise terms, which measure how much a 10⁻¹³ change of the vectors moves a row, grew as follows ('full' ³Pᵒ): 6.0 × 10⁻¹³, 5.5 × 10⁻¹¹, 1.4 × 10⁻⁹ and 5.6 × 10⁻⁷ at Ω = 6, 8, 10, 12. For ¹Pᵒ: 4.4 × 10⁻¹⁴, 1.6 × 10⁻¹², 4.5 × 10⁻¹⁰, 2.9 × 10⁻⁷. The last step is 400 to 640 times. Both point to the rounding of the double-precision quadrature sums in the larger basis, as found for S_HR's rows on large bases (rules SP7 and SH3 to SH7). This is a reading; no rule tested the cause. [Corrected in run 68 (77d): at Ω = 10, quadrature order 10 removes about 90 % of check D's gap, so that gap is mostly quadrature error, not rounding; this reading and the remedy below are not supported.]
+- **PT1's code loses accuracy at Ω = 12.** Check D's transformed-equals-plain part was 6 × 10⁻⁵, 1.1 × 10⁻⁴ and 5 × 10⁻⁵ at Ω = 6, 8 and 10; at Ω = 12 it is 6.7 × 10⁻⁴ (³Pᵒ) and 3.0 × 10⁻³ (¹Pᵒ). The noise terms, which measure how much a 10⁻¹³ change of the vectors moves a row, grew as follows ('full' ³Pᵒ): 6.0 × 10⁻¹³, 5.5 × 10⁻¹¹, 1.4 × 10⁻⁹ and 5.6 × 10⁻⁷ at Ω = 6, 8, 10, 12. For ¹Pᵒ: 4.4 × 10⁻¹⁴, 1.6 × 10⁻¹², 4.5 × 10⁻¹⁰, 2.9 × 10⁻⁷. The last step is 400 to 640 times. Both point to the rounding of the double-precision quadrature sums in the larger basis, as found for S_HR's rows on large bases (rules SP7 and SH3 to SH7). This is a reading; no rule tested the cause. [Corrected in run 68 (77d): at Ω = 10, quadrature order 10 removes about 90 % of check D's gap, so that gap is mostly quadrature error, not rounding; this reading and the remedy below are not supported.] [Run 69 (78d): that correction holds at Ω = 10 only. At Ω = 12, order 10 removed only 3 % of the ¹Pᵒ gap (2.96 to 2.87 × 10⁻³), so PT2's failure there is not mostly quadrature error, and this reading is open again.]
 - **The 'full' ³Pᵒ steps still shrink** (D8, D10, D12 = −1.67 × 10⁻⁴, −6.47 × 10⁻⁵, −3.12 × 10⁻⁵), and its noise at Ω = 12 is 2 % of its step. But the rule fixed check D as a condition for any value, and it failed. So these rows are not a value, and no later rule should use them as one.
 - **What would help:** PT's quadrature sums in long double or with compensated sums, as SP7 did for S_HR. Such a code would first be checked at Ω = 10 against PT1's committed row, then run at Ω = 12 under a new rule pushed first. A larger state basis on the cloud runner alone will not help.
 - PT1's ³Pᵒ (Q_B) row (u 1.29 × 10⁻⁴) stays the largest piece of S_spin(2³P)'s u.
@@ -6132,7 +6132,7 @@ Tests:
 1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
 2. **For the owner (72h item 2):** how S_HR's u is set; unchanged.
 3. **Without those:**
-   - PT1's ³Pᵒ (Q_B) row (1.29 × 10⁻⁴) stays the largest piece of S_spin's u. A larger basis needs PT's quadrature sums in long double or compensated form (76g). [Not supported (run 68, 77d); the next step is a higher quadrature order (77i).] Such code should first reproduce PT1's (10, 8) row to within its noise term, under a rule pushed first. Then it can run at Ω = 12 (about 35 minutes in double; longer in long double, so perhaps a `needs-spark` task).
+   - PT1's ³Pᵒ (Q_B) row (1.29 × 10⁻⁴) stays the largest piece of S_spin's u. A larger basis needs PT's quadrature sums in long double or compensated form (76g). [Not supported (run 68, 77d); the next step is a higher quadrature order (77i).] [Run 69 (78d): order 10 did not cure check D at Ω = 12, so this remedy stands again (78h).] Such code should first reproduce PT1's (10, 8) row to within its noise term, under a rule pushed first. Then it can run at Ω = 12 (about 35 minutes in double; longer in long double, so perhaps a `needs-spark` task).
    - PS1's plain ³Dᵒ (Q_B) row (9.8 × 10⁻⁵; PS1 stopped at Ω_D = 8) on larger D bases; this needs a D-only version of PS1's code.
    - The ³Fᵒ row at Ω_F = 12 does not fit the cloud runner (75g): a `needs-spark` task, or the transformed sum (53g).
    - As before: double-double rows for a fourth 2³S step (`needs-spark`); 2³P's Ω = 14 row of S_HR with compensated sums.
@@ -6183,7 +6183,7 @@ Not blind: PT1's rows, values, u and output (both orders at Ω = 6), PT2's row a
 ### 77d. What this shows (readings, not results)
 
 - **PT1's quadrature term holds at Ω = 10.** The order step at Ω = 10 is smaller than at Ω = 6 for the row in use ('full' ³Pᵒ, 8.0 × 10⁻¹⁰ against 2.7 × 10⁻⁹). It is about 10⁻⁵ of PT1's u (1.29 × 10⁻⁴). PT1's rows and u stand as they are.
-- **Check D's gap at order 8 is mostly quadrature error.** At Ω = 10, order 10 removes about 90 % of it. Rounding cannot do that: more points mean more rounding, not less. So 76g's reading, that PT2's check D failed through the rounding of the double-precision sums, is not supported, and neither is its remedy, long-double sums (corrected in 76g and 76k). This is a reading: by the rule's fixed limit, reading 1 is (N), because 9.4 is less than 10.
+- **Check D's gap at order 8 is mostly quadrature error.** At Ω = 10, order 10 removes about 90 % of it. Rounding cannot do that: more points mean more rounding, not less. So 76g's reading, that PT2's check D failed through the rounding of the double-precision sums, is not supported, and neither is its remedy, long-double sums (corrected in 76g and 76k). [Run 69 (78d): this goes beyond Ω = 10. At Ω = 12, order 10 removed only 3 % of the ¹Pᵒ gap, so PT2's failure was not mostly quadrature error.] This is a reading: by the rule's fixed limit, reading 1 is (N), because 9.4 is less than 10.
 - **What is left at order 10 is not explained.** Check D's s_g part fell 64-fold, but the gap fell only 9.4-fold, to 5.0 × 10⁻⁶. At Ω = 6 the order-10 gap was 7.4 × 10⁻⁷. So a part of the gap that falls more slowly with the order, or not at all, grows with the basis. Its source is not known: another quadrature term (check D's gap also contains the quadrature of the basis combination's own kinetic form and its overlaps with the sources), or rounding. No rule tested it.
 - **For Ω = 12:** at order 8 the gap was 3.0 × 10⁻³ (¹Pᵒ). If order 10 cut it 9.4-fold there too, it would be about 3 × 10⁻⁴, below the limit 10⁻³. This is an extrapolation, not a result. Only a row at (12, 10) can show it.
 - One process at (12, 10) would take about 55 to 70 minutes on two threads: PT2's quadrature time at (12, 8) (1,573 s) times 1.95 for the points, or times 2.5, PT3's ratio to PT1's (10, 8) row (PT1's CPU and threads were not recorded). `pt_split_p.py` (77e) splits that into parts that each fit the sandbox's guideline.
@@ -6227,3 +6227,94 @@ Tests:
    - PT1's ³Pᵒ (Q_B) row (u 1.29 × 10⁻⁴) stays the largest piece of S_spin(2³P)'s u. Next: rule PT4, PT1's row code at (12, 10) through `pt_split_p.py`, pushed before its parts. Four parts of one thread each should take about 20 to 30 minutes each, under 10 GB together; the merge takes about 8 minutes. Its check D tests 77d's extrapolation. Its basis term should take each step at one order (D12 = V(12, 10) − V(10, 10) with PT3's row; D10 from PT1's order-8 rows, with PT3's reading 2 as the reason the orders can be mixed). If it gives a value, a rule S18 would put it into S_spin.
    - Or first, the source of check D's order-10 residual (77d), for example by splitting check D's gap into its terms on a small basis (no production row).
    - As before: PS1's plain ³Dᵒ (Q_B) row on larger D bases (a D-only version of PS1's code); the ³Fᵒ row at Ω_F = 12 (`needs-spark`, or the transformed sum, 53g; `pt_split_p.py`'s idea would not reduce its memory); double-double rows for a fourth 2³S step (`needs-spark`).
+
+## 78. Run 69 (2026-12-31, GitHub Actions run 52987269186; Claude Opus 5.5, max effort)
+
+### 78a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 9aa4fb9 | Rule PT4 (`pt4_spin_rows_omega12_n10_p.py`): rule PT1's transformed ³Pᵒ (Q_B) and ¹Pᵒ (Q_C) rows of 2³P at (Ω, order) = (12, 10), PT1's code and settings unchanged, formed in four one-thread parts by `pt_split_p.py` and merged; value, u, checks, a forecast and a use clause fixed before any part; pushed at 15:25 UTC |
+| f9fc6db | `tests/test_w5_pt4.py`, written after PT4's push and while its parts ran; the rule unchanged |
+| 53ee9a3 | PT4's four parts (`pt4_rows/parts/`), committed as produced |
+| a54870e | PT4's row, merged once from the four parts (`pt4_rows/pt4_O12_n10.json`), committed as produced |
+| f7f40fc | PT4 applied once: `pt4_value.json` and `pt4_value_output.txt`, committed as produced: **check (5) fails, so PT4 gives no value** |
+| (next) | This record, claim P-285, the task entry, the journal entry |
+
+Estimates. Internal: PT4 reads only our own committed rows and values; no printed value enters. PT4 changes no total or table. E₂ was not touched; the owner's decision (21g) is still pending.
+
+**Why this step.** 77i items 1 and 2 wait for the owner. Item 3's first entry was rule PT4: PT1's row code at (12, 10) through `pt_split_p.py`. Its check D tests 77d's extrapolation (if order 10 cut the gap at Ω = 12 as at Ω = 10, check D would pass there), and if every check passes it gives PT1's two rows one basis further, which PT2 could not. Before writing the rule I timed the work on this runner (4 processes at once, one thread each, a few chunks each; the sums were discarded unread): about 1.2 to 1.6 s per chunk and 4 minutes for the state, so four parts of about 25 to 35 minutes, all at once, fitted the run.
+
+Not blind: PT1's rows, values, u and output; PT2's row (12, 8) and output, including its rows, recorded as information only (76g), from which PT4's rows were largely foreseen; PT3's row, readings and output; the printed rows and the per-term table's lines for PT1's rows. No part or row of PT1's code at (12, 10) existed before the push.
+
+### 78b. Rule PT4 (docstring of `pt4_spin_rows_omega12_n10_p.py`, pushed in 9aa4fb9)
+
+- **Row**, fixed in the rule: (Ω, order) = (12, 10), from exactly the four parts k = 0 to 3 of `pt_split_p.run_part(12, 10, 4, k)` (PT1's `quadrature_sums` on the whole chunks c with c mod 4 = k; one process and one thread each), merged once by `pt_split_p.merged_row` (PT1's `row` on the summed sums; two threads). PT1's code and settings unchanged. PT1's rows (8, 8) and (10, 8) and PT3's row (10, 10) are read, not rerun. PT2's row (12, 8) enters no value, u or check; it is printed as information.
+- **Value:** the transformed row at (12, 10) of the variant with the smaller u (¹Pᵒ: 'nuclear', as in PT1).
+- **u**, added linearly: the basis term, the largest of 2|D12|, the geometric tail and the power tail through Ω = 8, 10, 12 (PT2's `basis_term`, unchanged), with each step at one order: D12 = V(12, 10) − V(10, 10) (PT3's row) and D10 = V(10, 8) − V(8, 8) (PT1's rows; no (8, 10) row exists, and the measured order steps are at most 1.4 × 10⁻³ of |D10|); the quadrature term, the larger of PT1's (measured at Ω = 6) and 2|q10| (PT3, Ω = 10); the noise term and half the asymmetry at (12, 10).
+- **Checks:** (1) to (5) PT1's (check C to 10⁻⁴ at order 10; check D: s_g to 10⁻⁴, transformed = plain to 10⁻³); (6a) to (6e) in place of check E: PT1's file and rows, PT3's file and row, the settings and the four parts (each one thread, the row's N and energy, the rule's 2,840 chunks once each, and the row's record of the parts is theirs), the plain sum's continuation; (7) to (9) as PT2's.
+- **Use:** PT4 changes no total or table; if it gives a value for a row, a later rule may put it in S_spin(2³P) in place of PT1's.
+- **Forecast** (not part of the rule): each part 25 to 40 minutes and under 2.5 GB; the merge 6 to 12 minutes and under 3 GB; check D passes with its gap between 2 × 10⁻⁵ and 5 × 10⁻⁴ and its s_g part below 10⁻⁶; every check passes; the rows close to PT2's (12, 8) rows: 'full' ³Pᵒ within 10⁻⁸ of −0.015 992 648 (D12 near −3.12 × 10⁻⁵, ρ near 0.48, p near 2.6, u near 6.3 × 10⁻⁵), 'nuclear' ³Pᵒ near −0.015 539 (u near 5.5 × 10⁻⁴, so check (9) passes), ¹Pᵒ within 10⁻⁹ of −0.057 030 349 (u near 3.3 × 10⁻⁷, most of it noise).
+
+### 78c. PT4's parts, row and result (`pt4_value_output.txt`; estimates)
+
+- **The parts:** four processes at once, one thread each, 15:25 to 15:49 UTC: 1,437 to 1,444 s each, peak 1.97 GB each, AMD EPYC 9V74, 710 chunks and 1,065,000 points each (part 3: 1,064,960). The fast test set ran beside them, at low priority after its first 6 minutes. **The merge:** 709 s (the state and exact matrices 237 s), two threads, peak 2.41 GB, 15:50 to 16:02 UTC. N = 910, the same energy string as PT2's row (the same state).
+- **Check (5), PT1's check D, fails: the ¹Pᵒ transformed sum equals the plain sum to 2.87 × 10⁻³ of the forms' scale, against the limit 10⁻³.** At order 8 (PT2) it was 2.96 × 10⁻³. So PT4 gives no value for either row, and PT1's rows stay the ones in use. Every other check passes: (1) norm 2.4 × 10⁻¹¹; (2) check A 2.3 × 10⁻¹⁶; (3) check B 2.9 × 10⁻¹⁵; (4) check C 2.7 × 10⁻⁶; check D's s_g part 5.2 × 10⁻⁸; (6a) to (6e); and, per variant, (7), (8) and (9).
+- **Check D with the order** (information; the same numbers for both variants):
+
+| Form | (10, 10), PT3 | (12, 8), PT2 | (12, 10), PT4 | (12, 10) / (12, 8) |
+|---|---|---|---|---|
+| ³Pᵒ, transformed = plain | 5.02 × 10⁻⁶ | 6.72 × 10⁻⁴ | 2.96 × 10⁻⁴ | 0.44 |
+| ¹Pᵒ, transformed = plain | 5.01 × 10⁻⁶ | 2.96 × 10⁻³ | 2.87 × 10⁻³ | 0.97 |
+| s_g part (both) | 1.43 × 10⁻⁷ | 1.13 × 10⁻⁵ | 5.21 × 10⁻⁸ | 0.0046 |
+| check C (both) | 1.15 × 10⁻⁶ | 2.13 × 10⁻⁴ | 2.65 × 10⁻⁶ | 0.012 |
+
+- **The rows, information only** (no value; candidates as the rule would have formed them):
+
+| Row, variant | V(12, 10) | D12 (order 10) | ρ | p | candidate u | V(12, 10) − V(12, 8) | noise |
+|---|---|---|---|---|---|---|---|
+| ³Pᵒ 'full' | −0.015 992 641 179 | −3.117 × 10⁻⁵ | 0.482 | 2.58 | 6.29 × 10⁻⁵ | +6.4 × 10⁻⁹ | 5.9 × 10⁻⁷ |
+| ³Pᵒ 'nuclear' | −0.015 539 258 112 | −1.026 × 10⁻⁴ | 0.678 | 0.92 | 5.66 × 10⁻⁴ | −3.4 × 10⁻⁷ | 3.5 × 10⁻⁶ |
+| ¹Pᵒ 'nuclear' | −0.057 030 349 120 | −2.07 × 10⁻⁸ | 0.238 | none | 3.32 × 10⁻⁷ | −1.8 × 10⁻¹⁰ | 2.9 × 10⁻⁷ |
+
+- **The forecast:** right on the memory, the merge's time, check D's s_g part, every other check, the rows (each within 3.4 × 10⁻⁷ of PT2's, the 'full' ³Pᵒ and ¹Pᵒ rows within 10⁻⁸), D12, ρ, p, the candidate u and check (9). Wrong on check D's gap (¹Pᵒ 2.9 × 10⁻³, not between 2 × 10⁻⁵ and 5 × 10⁻⁴) and, narrowly, on the parts' time (24 minutes, below the forecast 25 to 40).
+
+### 78d. What this shows (readings, not results)
+
+- **At Ω = 12, check D's ¹Pᵒ gap is not quadrature error.** Order 10 removed 3 % of it, while it cut check D's s_g part 217-fold and check C 80-fold. The ³Pᵒ gap fell by 56 %, to 3.0 × 10⁻⁴. So 77d's extrapolation (a 9.4-fold cut at Ω = 12, as at Ω = 10) fails, and PT2's failure at Ω = 12 was not mostly the quadrature order.
+- **The part that does not fall with the order grows like the rounding model.** For ¹Pᵒ it went from 5.0 × 10⁻⁶ at (10, 10) to 2.9 × 10⁻³ at (12, 10), about 570-fold. The ¹Pᵒ noise term, the rows' change for a 10⁻¹³ change of the vectors, grew 640-fold over the same step (4.5 × 10⁻¹⁰ to 2.9 × 10⁻⁷). That fits 76g's reading: rounding of the double-precision sums, amplified by the larger basis. It is a reading; no rule tested the cause.
+- **So run 68's corrections went too far.** They are right for Ω = 10 (there the gap at order 8 is mostly quadrature error) but not for Ω = 12. I amended them in 76g, 76k and 77d, in the run 67 task notes and in claim P-283, each with a pointer here (see 78f).
+- **The rows themselves barely move with the order** (at most 3.4 × 10⁻⁷, inside their noise terms), so PT2's and PT4's rows agree. But check D is a condition for any value, and it failed twice at Ω = 12. Neither row is a value, and no rule should use them as one.
+- PT1's rows (u 1.29 × 10⁻⁴ for ³Pᵒ) stay in use, unchanged, and stay the largest piece of S_spin(2³P)'s u. In kHz that is about 0.018 kHz, against the 477 kHz anomaly.
+- A larger basis for these rows needs better arithmetic, as 76g proposed: PT's quadrature sums in long double or compensated form, checked first against PT1's (10, 8) row. With `pt_split_p.py`'s idea the parts could run in parallel. Long double is slower, so perhaps the DGX Spark.
+
+### 78e. Limits
+
+- PT4 tested check D at one more order, not its cause. The rounding reading rests on the growth of the noise terms, which model rounding but are not rounding.
+- Check D uses one random basis combination (seed 20261230). Whether its gap at Ω = 12 says much about the production rows, whose noise terms are far smaller relative to them (3.7 × 10⁻⁵ for 'full' ³Pᵒ), is open. The rule fixed check D as a condition, and it stands.
+- The parts ran on one CPU type (AMD EPYC 9V74), all at once; the merge on the same runner.
+
+### 78f. Mistakes and corrections in run 69
+
+None changed a value.
+- PT4's docstring ("Time") says the probe gave "about 9 s for the chunks whose points all lie near the nuclei". The probe's 8.9 s was the mean of two chunks, one near the nuclei and one not. So such a chunk takes about 16 s. It is in the rule's time estimate only; the rule was not changed.
+- Run 68's corrections of 76g's reading (rounding) went beyond what PT3 showed: PT3 measured Ω = 10, and the corrections said PT2's failure at Ω = 12 was quadrature error. PT4 shows it was not, for ¹Pᵒ (78d). I amended 76g, 76k and 77d, the run 67 task notes and claim P-283 with pointers here. Run 68 wrote those corrections; I relied on the same extrapolation in PT4's forecast.
+- I lowered the fast test set's priority while the parts ran, so the parts finished first. The tests then ran 40 minutes in two halves, not the usual 15 to 20.
+
+### 78g. Status of the claims
+
+New claim, at `derived`, not checked by W5c or an expert:
+- **P-285** (rule PT4): no value. Check (5), PT1's check D, fails at (12, 10): ¹Pᵒ 2.9 × 10⁻³ against 10⁻³, as at (12, 8), while its s_g part fell 217-fold. Every other check passes. PT1's rows stay in use.
+
+P-283 (PT2) and P-284 (PT3) stand as their rules' records. P-283's bracketed correction and P-284's reading about PT2's failure now carry a pointer to P-285. P-258 (PT1) and its rows in S11 to S17 are unchanged.
+
+Tests: `tests/test_w5_pt4.py`, 36 tests (35 fast, about 2 s; one slow, about 38 s), written after PT4's push and while its parts ran: constants and the code used unchanged; the committed inputs pass check (6); value and u on made-up rows by hand; the quadrature term; check (9) both ways; no power law, no value; 23 ways a global check fails, among them the parts' threads, chunks, N, energy and record; checks (7) and (8); refusals; applied once; the rule's point count (slow); the committed parts, row and value reproduced (these ran once all were committed).
+
+### 78h. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **For the owner (72h item 2):** how S_HR's u is set; unchanged.
+3. **Without those:**
+   - PT1's ³Pᵒ (Q_B) row (u 1.29 × 10⁻⁴) stays the largest piece of S_spin(2³P)'s u. A larger basis for it needs PT's quadrature sums in long double or compensated form (76g's remedy, supported again by 78d), first reproducing PT1's (10, 8) row and PT3's (10, 10) row within their noise terms, under a rule pushed first; then (12, 10) in parts, perhaps on the DGX Spark (`needs-spark`).
+   - Or a new rule with a check D that does not depend on one random combination of a nearly dependent basis (for example y drawn in an orthonormalized basis), pushed before its row. PT4's check is not changed.
+   - As before: PS1's plain ³Dᵒ (Q_B) row (u 9.8 × 10⁻⁵) on larger D bases (a D-only version of PS1's code); the ³Fᵒ row at Ω_F = 12 (`needs-spark`); double-double rows for a fourth 2³S step (`needs-spark`).
