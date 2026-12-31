@@ -1,0 +1,10 @@
+{
+ "omega": 3,
+ "N": 40,
+ "quadrature_n": 6,
+ "points": 919656,
+ "checkC_rel": 5.479435087764624e-06,
+ "checkC_rel_without_w": 1.6331973857140407e-05,
+ "max_abs_s_g": 1.165394369802967,
+ "seconds": 63
+}
