@@ -1,0 +1,109 @@
+{
+ "state": "2^3P",
+ "omega": 10,
+ "N": 572,
+ "omega_d": 12,
+ "N_d": 1365,
+ "E": "-2.133164190764309453005",
+ "quadrature_n": 8,
+ "points": 2180464,
+ "chunk": 1500,
+ "rule": "PS7",
+ "prec": 512,
+ "noise_eps": 1e-13,
+ "noise_seed": 20261231,
+ "norm_ratio": 0.9999999908020993,
+ "trace_max": 0.0,
+ "F_max": 2.6878265106751896e+36,
+ "T": [
+  [
+   -0.0020647891715172245,
+   -0.002245239433469008
+  ],
+  [
+   -0.002245239433469008,
+   -0.009019785699500998
+  ]
+ ],
+ "T_noise": [
+  [
+   -0.002066276119069313,
+   -0.00224474400334037
+  ],
+  [
+   -0.00224474400334037,
+   -0.009020829221117719
+  ]
+ ],
+ "radius_rel": [
+  7.383922973809952e-116,
+  1.0936818430294234e-114,
+  1.07079115332032e-113,
+  2.1839757519189808e-114
+ ],
+ "row": -0.0010590561579958309,
+ "row_noise": -0.0010595114265779264,
+ "asymmetry": 0.0,
+ "QQ": -0.0039058971737468617,
+ "QpQp": -0.006594096004080206,
+ "QpQ": -0.0049906845685481005,
+ "seconds_state": 98,
+ "seconds_quadrature": 253,
+ "seconds_matrices": 1477,
+ "seconds_solve": 172,
+ "seconds": 2000,
+ "host": {
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+  "numpy": "2.5.5",
+  "python": "3.12.16",
+  "commit": "7df0ae1aadf3d7893cf3255a405afdfd35cf71cd",
+  "cpu_count": 4,
+  "openblas_kernel": "SkylakeX",
+  "numpy_cpu_features": [
+   "AVX",
+   "AVX2",
+   "AVX512BITALG",
+   "AVX512BW",
+   "AVX512CD",
+   "AVX512DQ",
+   "AVX512F",
+   "AVX512IFMA",
+   "AVX512VBMI",
+   "AVX512VBMI2",
+   "AVX512VL",
+   "AVX512VNNI",
+   "AVX512VPOPCNTDQ",
+   "AVX512_CLX",
+   "AVX512_CNL",
+   "AVX512_ICL",
+   "AVX512_SKX",
+   "BMI",
+   "BMI2",
+   "CX16",
+   "F16C",
+   "FMA3",
+   "GFNI",
+   "LAHF",
+   "LZCNT",
+   "MMX",
+   "MOVBE",
+   "POPCNT",
+   "SSE",
+   "SSE2",
+   "SSE3",
+   "SSE41",
+   "SSE42",
+   "SSSE3",
+   "VAES",
+   "VPCLMULQDQ",
+   "X86_V2",
+   "X86_V3",
+   "X86_V4"
+  ],
+  "openblas_coretype_env": null,
+  "omp_num_threads": "1",
+  "openblas_num_threads": "1"
+ },
+ "peak_rss_kB": 3958816
+}
