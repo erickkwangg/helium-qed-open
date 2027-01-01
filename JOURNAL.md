@@ -10957,3 +10957,35 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without those (NOTES 100h): optionally a rule that puts PQ3's row in use (worth 0.0004 kHz in the total's uncertainty). What makes the slowest sums slow is still open, with no stage planned.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2027-01-01 06:23 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 92)
+- Did:
+  - **CI first.** The latest completed CI run named in my instructions was cancelled, with no failing tests listed, so there was nothing to fix first. The first CI run with run 90's D12 fix was still going at the end of this run.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Run 91 made a sharper value for one part of the 2³P spin sum, the ³Fᵒ (Q_D) row (rule PQ3), but did not put it in use.
+  - Rule S24 puts it in use, in place of the older row, as PQ3's own use clause allows. I pushed it at 06:02 UTC, before any of its values, then applied it once.
+  - The per-term table now uses S24 and PQ3's row. It compared that row with the published Table 3 for the first time.
+  - I also fixed a wrong line in the table's summary (below).
+- Found:
+  - **All 33 of S24's guards pass.** The change is tiny, as run 91 worked out in advance: the 2³P total moves by −0.000 35 kHz, and its uncertainty falls from 0.0680 to 0.0676 kHz. It cannot matter for the anomaly (477 kHz).
+  - **Against the published Table 3,** the new row agrees: it is 0.62 of the combined uncertainty away (the old row: 0.69).
+  - The table's overall counts did not change: 12 agree, 2 in between, 9 far apart (unconfirmed), 4 waiting for E₂.
+  - **The wrong line.** For the 2³P S_HR row, 8.6 uncertainties from the published value, the table said "no reading found earlier". That has been wrong since run 58, which found that this sum's basis steps do not shrink, so its small uncertainty is not shown to be safe. The line now says so and points to the owner's open question about how that uncertainty is set. No number changed.
+  - Three older lines of the table's text named the wrong range of rules. They are fixed too.
+  - Every row of W5's table now comes from the best rule committed for it. Without the owner's decisions, what is left is refinement worth under 0.01 kHz per step.
+  - New claim P-309 (derived). Not blind: the rows and S24's effect were known before it was written. Not checked by the blind checker W5c or an expert.
+  - **Mistakes** (none changed a committed number): one commit message says five earlier tests changed; seven did. Run 91's advance figure for the new uncertainty was one unit off in its last digit, from rounding. `tail -5` failed again; I used `tail -n 5`.
+  - **Tests:**
+    - The fast set ran in four parallel parts on the run's starting commit (22adb4c, 05:59 to 06:23 UTC, in a separate copy of the repository, at low priority): 4,086 passed, 34 skipped, none failed.
+    - New: `tests/test_w5_s24.py` (26 tests). Changed: `tests/test_w5_table.py` (162 tests, was 145). Both pass in full, slow tests included, as do `tests/test_w5_s23.py` and `tests/test_w5_pq3.py`.
+    - The tests that read the claims, the task list and the journal passed on the final text (`test_agent_tools.py`, `test_w2_gate_summary.py`, `test_w3c_el2p_value.py`, `test_n2_tn_assembly.py`, `test_w2_bethe_spark.py`).
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 91, $794.67. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **Check CI** on the D12 fix (0941997 or later).
+  - **For the owner**, as in runs 18 to 91: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Also for the owner, unchanged: how S_HR's uncertainty is set (NOTES 72h item 2), and whether to run W5a on the DGX Spark (optional, low in value).
+  - Without those (NOTES 101h): what makes the slowest sums slow is still open, with no stage planned.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

@@ -61,7 +61,7 @@ What it reads (nothing is recomputed; every value was pushed by its own rule bef
   rows of both states are rule SQ1's (sq1_value.json, W5 run 50: SP5's and SH2's values carried to quadrature order
   14; the values rule S13 uses), first compared with Tables 2 and 3 by this script, and SP5's and SH2's rows stay on
   record ("replaced_by_SQ1"); from W5 run 53, 2^3P's S_HR row is rule SP7's (sp7_value.json, W5 run 52: SQ1's
-  value row with the basis-function sums in long double; the value rule S14 uses), first compared with Table 3 by
+  value row with the basis-function sums in long double; the value rules S14 to S24 use), first compared with Table 3 by
   this script, and SQ1's 2^3P row stays on record ("replaced_by_SP7"); from W5 run 65, 2^3P's 3F^o (Q_D) row was
   rule PS3's (ps3_value.json, W5 run 64: PS2's code path on 3F^o bases up to Omega_F = 8; the row rule S15 used),
   first compared with Table 3 by this script, and PS2's 3F^o row stays on record ("replaced_by_PS3"); from W5 run

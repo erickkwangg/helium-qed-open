@@ -8399,3 +8399,73 @@ New claim P-308 (rule PQ3: the test of PQ2's tail and the value at Ω_F = 8), at
    - Optional: rule S24, pushed before its values, which puts PQ3's row in S_spin(2³P) in place of PQ2's, as PQ3's use clause allows, reporting RA and the test's verdict; then the per-term table. 100d has its arithmetic: 0.000 35 kHz in the total, 0.0004 kHz in its u.
    - What sets T(E, E)'s rate in the Q_B rows is still open (98h); no stage is planned.
    - Check that CI passes `tests/test_w5_d12.py` at 0941997 or later (100a).
+
+## 101. Run 92 (2027-01-01, GitHub Actions run 53097303519; Claude Opus 5.5, max effort)
+
+### 101a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 770b39b | Rule S24 (`s24_spin_pq3.py`): rule S23 re-applied for 2³P with PQ3's ³Fᵒ (Q_D) row in S_spin; pushed at 06:02 UTC, before any of its values (101b). Before the push only its dry run (a made-up row; nothing written) and a check of guard (1) alone on PQ3's file |
+| 09c88b0 | Rule S24 applied once: `s24_values.json`, `s24_values_output.txt` |
+| e849e87 | `tests/test_w5_s24.py` |
+| 04ec5e2 | The per-term table switched to S24 and PQ3 (101d); `tests/test_w5_table.py` |
+| 437f05d | The table's summary line for S_HR(2³P) corrected (101d) |
+| (next) | This record, claim P-309, the task entry, the journal entry; one more stale rule range in the table's docstring (101d) |
+
+Estimates. E₂ was not touched; the owner's decision (21g) is still pending. This is 100h item 4's first entry; items 1 to 3 wait for the owner or the DGX Spark.
+
+**CI first (CLAUDE.md).** The latest completed CI run named in this run's instructions was cancelled (at 138ed51), with no failing test listed, so there was nothing to fix first. The first CI run with run 90's D12 fix (at 0941997) was still running at the end of this run.
+
+Not blind. Known when S24 was written: PQ3's value, u, RA, verdict and use-clause records; PQ2's row; S23's values; and 100d's arithmetic of S24's effect, so S24's change of each value was known in advance as arithmetic on committed numbers (its docstring says so). Before S24's push I read the lines of the table's output that a search for verdict words other than "agree" found; the ³Fᵒ (Q_D) row's lines were not among them, but the list of rows that do not agree told me that PQ2's ³Fᵒ (Q_D) row agrees with the printed one. I did not read the printed ³Fᵒ (Q_D) row before the push. The table printed the first comparison of PQ3's row with Table 3 after S24 was applied (101d).
+
+### 101b. Rule S24 (docstring of `s24_spin_pq3.py`, pushed in 770b39b)
+
+- **What changes:** for 2³P only, one of S_spin's seven parts: the ³Fᵒ (Q_D) part (PQ2's) becomes PQ3's value and u, still counted twice, as PQ3's use clause allows.
+- **Guard (1)** reads PQ3's file: its ten checks all pass; its value and u are finite and its candidate ones; its record of PQ2's row is PQ2's stored row exactly, and PQ2's file passes S21's guard (1); its RA equals RA formed again; its test's verdict equals the verdict formed again from its stored steps D6, D7, D8 and its stored limit of the law through Ω_F = 6, 7, 8 (with T1 and T2 as stored); and its use clause holds (u below PQ2's, or the test 'fails'), formed again and as PQ3 recorded it. No condition on what RA reads.
+- **Guards (2) to (8)** as S21's to S23's: every earlier rule file passes its guards; S23's stored parts and S_spin are rebuilt exactly from the committed rule files (S22's `spin_parts_s21`, then S23's `replace_rows` with PD1's stored rows); only the ³Fᵒ (Q_D) part changes; S23's stored 2³P values are reproduced with EP1's E4, SP7's S_HR, S23's S_spin and QP2's Q₅₇; only S_spin changes; S_spin enters E_SE and the total with coefficient 1 (SymPy); E_VP, E_rad2 and E_rad3 come out exactly S23's.
+- **Reported:** RA and the test's verdict (as PQ3's clause asks; they decide nothing beyond PQ3's own condition).
+
+### 101c. The result (`s24_values_output.txt`; estimates, α⁷m)
+
+- **All 33 guards pass.** RA: consistent (PQ3 − PQ2 = −1.281 × 10⁻⁶ against 6.291 × 10⁻⁶). The test: holds (formed again: holds; the limit through Ω_F = 6, 7, 8 minus PQ2's value is −3.624 × 10⁻⁶, against u(PQ2) = 3.931 × 10⁻⁶).
+- **S_spin(2³P) = −0.080 191 347 700, u 1.030 × 10⁻⁴** (S23's: −0.080 188 785 077, u 1.062 × 10⁻⁴; change −2.563 × 10⁻⁶, twice PQ3 − PQ2).
+- **E_SE = −359.259 954 612 + B h₂** (u 4.98 × 10⁻⁴; S23's −359.259 952 049, u 5.01 × 10⁻⁴). E_VP, E_rad2, E_rad3 and B unchanged.
+- **The 2³P total = −462.527 170 898 + B h₂, joint u 4.962 × 10⁻⁴** (S23's −462.527 168 335, u 4.993 × 10⁻⁴): **−0.000 35 kHz; u 0.0680 → 0.0676 kHz.** It cannot matter for the anomaly (0.477 MHz).
+- Largest parts of the total's u: Q₅₇ 2.22 × 10⁻⁴, S_spin 1.03 × 10⁻⁴, S_HR 9.0 × 10⁻⁵, Q28 2.5 × 10⁻⁵, E4 2.0 × 10⁻⁵. S_spin's largest part is still PT10's ³Pᵒ (Q_B) row (6.3 × 10⁻⁵).
+- Each change is the one 100d stated in advance, except S_spin's new u: 100d and S24's docstring said "about 1.031 × 10⁻⁴"; it is 1.030 × 10⁻⁴ (101f).
+
+### 101d. The per-term table (`table_w5.py`, 04ec5e2 and 437f05d)
+
+- 2³P's E_SE and total now come from S24 (S23's on record, `replaced_by_S24`); its E_VP stays S22's. Its ³Fᵒ (Q_D) row comes from PQ3 (PQ2's on record, `replaced_by_PQ3`). Ten new guards: S24 changes nothing else; its E4, S_HR, Q₅₇ and the S_spin it replaces are S23's; PQ3's checks and use clause hold; its row is the one S24 used; S24's other six spin parts are S23's; only that second-order row changes. All 129 guards pass.
+- **PQ3's row, first compared with Table 3 here** (PYP21 = arXiv:2103.01037v2, Table 3; section 2's rule; no M3 reading, as for every Q_D row): printed −0.000495, d = +1.785 × 10⁻⁶, U = 2.86 × 10⁻⁶: **agree (0.62 U)**. PQ2's row, on record: d = +3.07 × 10⁻⁶, U = 4.43 × 10⁻⁶, agree (0.69 U).
+- Counts unchanged: 12 agree, 2 in between, 9 more than 3U apart (unconfirmed), 4 pending.
+- **Text corrected, no number changed:**
+  - The docstring said PT10's rows are used by "S19 and S20" and PQ1's row by "S20"; both were wrong from S21 on. The output and the docstring said SP7's S_HR is "the value rule S14 uses"; wrong from S15 on. All now run to S24 (the docstring's SP7 line in the commit of this record).
+  - The summary listed S_HR(2³P) (8.6 U, more than 3U apart, unconfirmed) with "no reading found earlier". That was wrong from run 58: NOTES 67d and 68e found that its basis steps do not fall over Ω = 10 to 14, so SP7's u, from one basis step, is not shown to be safe. The line now says so and points to the owner's open decision (72h item 2). So every row that does not agree now names a reading. `table_w5.json` is unchanged by this correction.
+- `tests/test_w5_table.py`: 162 tests (was 145). Seven earlier tests that checked PQ2's row or S23's E_SE and total as current now read them from the record or name PQ3 and S24; one earlier test now checks the corrected summary line.
+
+### 101e. What this shows (readings, not results)
+
+- The ³Fᵒ (Q_D) row is now in use at PQ3's sharper value, and it still agrees with the printed row. A reading: the limit of PQ3's power law through Ω_F = 6, 7, 8 (−0.000 495 557) lies 5.6 × 10⁻⁷ below the printed −0.000495, about half a unit of its last digit. PQ3's value, the Ω_F = 8 row itself, lies 1.8 × 10⁻⁶ above the printed value, inside U, because most of PQ3's u is that tail.
+- Every row of W5's table now comes from the best rule committed for it. What is left without the owner's decisions is refinement worth under 0.01 kHz per step: the Q_B rows' slow T(E, E) (S_spin's largest part), and Q₅₇ one basis step further (W5a, on the DGX Spark).
+
+### 101f. Mistakes and corrections in run 92
+
+None changed a committed number.
+- The message of the table commit (04ec5e2) says five earlier tests changed; seven did. Said in 437f05d's message and here.
+- My first message for the S24 test commit gave the slow test as about 4 s; it took 6.7 s. I fixed the message before the push.
+- 100d's arithmetic, repeated in S24's docstring as "about 1.031 × 10⁻⁴" for S_spin's new u, subtracted rounded numbers: the value is 1.030 × 10⁻⁴ (1.0615 × 10⁻⁴ − 3.141 × 10⁻⁶). S24 computes it from the stored parts, so nothing used the rounded figure.
+- The three text errors in the table (101d) were older; this run found and fixed them.
+- `tail -5` is rejected on this machine again (run 19's slip); I used `tail -n 5`.
+
+### 101g. Status of the claims
+
+New claim P-309 (rule S24 and the table switched to it), at `derived`. P-305 stands as the record of S23, whose E_SE and total are now on record; P-308's row is now in use. Not checked by W5c or an expert.
+
+### 101h. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **For the owner:** how S_HR's u is set (72h item 2; the table's summary now names the reading behind that question); whether to run W5a (95h item 3). Unchanged.
+3. **Once W5a's rows are committed:** apply QP3 (95h item 4).
+4. **Without those** (all far below the anomaly): what sets T(E, E)'s rate in the Q_B rows is still open (98h), with no stage planned; check that CI passes `tests/test_w5_d12.py` at 0941997 or later (100a).
