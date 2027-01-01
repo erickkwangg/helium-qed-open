@@ -11024,3 +11024,34 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without those (NOTES 102h): what makes the slowest sums slow is still open, with no stage planned.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2027-01-01 07:46 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 94)
+- Did:
+  - **CI first.** The latest completed CI run named in my instructions was cancelled, with no failing tests listed. The completed run before it, at 0941997, passed all four parts. So there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - **I set W5 from `in progress` to `blocked`** until the owner decides E₂. No physics number was computed, compared or changed, and no code or test file changed.
+- Found:
+  - **Why blocked:**
+    - W5 is finished except for four rows: E_SE and the total, for 2³S and 2³P. They need a value for E₂'s coefficient, and choosing it is the owner's call. Every run since run 18 has asked for it.
+    - Every other step left is worth under 0.01 kHz, against an anomaly of 477 kHz. The last five runs together moved the 2³P total by 0.007 kHz.
+    - Each W5 run costs $5 to $15, and the runs start back to back: 35 in the last 24 hours, for $282. W5's 93 runs have cost $815.54.
+    - Logged spend since registration is $4,459.53. The preregistration plans up to $3,000 a month, and month 1 is not over yet.
+    - The owner's last commit is dated 2026-12-21.
+  - **What happens now:** with W5 blocked, no task is eligible. W5a needs the DGX Spark, and W5c and W4 need W5 done. So scheduled runs stop before calling a model, at no cost, until the owner acts. I checked this with the preflight tool.
+  - W3c's run 160 took the same step for W3c. My instructions say to leave an unfinished task `in progress` so that the next run continues it. No run can finish W5 without the owner, so I read that line as not applying here. The owner may disagree; undoing it is a one-line edit.
+  - No claim changed. Not checked by the blind checker W5c or an expert.
+  - **Mistakes:** none.
+  - **Tests:**
+    - The fast set ran in four parallel parts on the run's starting commit (024baa1, 07:26 to 07:45 UTC, in a separate copy of the repository): 4,135 passed, 34 skipped, none failed.
+    - No code or test file changed.
+    - The tests that read the claims, the task list and the journal passed on the final text (`test_agent_tools.py`, `test_w2_gate_summary.py`, `test_w3c_el2p_value.py`, `test_n2_tn_assembly.py`, `test_w2_bethe_spark.py`).
+  - **Spend** before this run: W5's runs 1 to 93, $815.54. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner, to restart W5** (NOTES 103c):
+    1. Choose E₂'s coefficient: the printed value, ours, or both (NOTES 33c). Then run `python helium/w5/table_w5.py --h2=VALUE --outdir DIR`. Or set W5 back to `in progress` with the value in its notes, and the next run finishes W5.
+    2. Or record a deviation that lets W5c and W4 start first.
+    3. Or set W5 back to `in progress` to let the chain keep refining it.
+  - Also for the owner, unchanged: how S_HR's uncertainty is set (NOTES 72h item 2), whether to run W5a on the DGX Spark, and whether `tests/conftest.py` should report the precision (NOTES 102e).
+  - **No eligible task remains** (`python3 tools/agent_preflight.py`). The setup phase is long complete, and the preregistration is already registered (README), so the project is waiting for the owner, not for the preregistration.
+- Status: blocked (waiting for the owner's decision on E₂)

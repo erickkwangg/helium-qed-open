@@ -8533,3 +8533,44 @@ New claim P-310 (the import-time precision scan and the two preset runs), at `de
 2. **For the owner:** how S_HR's u is set (72h item 2); whether to run W5a (95h item 3); and, new, whether `tests/conftest.py` should report the precision that collection leaves (102e).
 3. **Once W5a's rows are committed:** apply QP3 (95h item 4).
 4. **Without those** (all far below the anomaly): what sets T(E, E)'s rate in the Q_B rows is still open (98h), with no stage planned. Check the next CI run, the first with this run's test file.
+
+## 103. Run 94 (2027-01-01, GitHub Actions run 53106018901; Claude Opus 5.5, max effort): W5 set to `blocked` until the owner's decision on E₂
+
+### 103a. What was done
+
+| Commit | What |
+|---|---|
+| (next) | W5's status set from `in progress` to `blocked`; this record, the task entry, the journal entry |
+
+No physics value was computed, compared or changed. No code or test file was changed. No new claim. E₂ was not touched.
+
+**CI first (CLAUDE.md).** The latest completed CI run named in this run's instructions was cancelled (at 22adb4c), with no failing test listed. The completed run before it, at 0941997, passed all four shards (102a). At the start of this run the runs at 97ed93a and 024baa1 were in progress and pending (`gh run list`). So there was nothing to fix first.
+
+### 103b. Why `blocked`
+
+- **The one part of the "Done when" not met waits for the owner.** The four rows that contain E₂'s coefficient h₂ (E_SE and the total of the four, for 2³S and 2³P) are pending. Which value of h₂ they use is the owner's decision (21g, 33c), asked in every run since run 18 (76 runs). Everything else in the "Done when" is met: the other 23 rows are compared in the per-term table (`table_w5.py`), M3 and VP3 have answers from the derivation, and the claims are at `derived`.
+- **What is left without the owner is worth under 0.01 kHz a step** (101e, 102h), against an anomaly of 477 kHz. The last five runs changed the 2³P total by −0.0065 kHz (run 89, S23) and −0.000 35 kHz (run 92, S24), and the other three changed nothing in use. The one row with a real open question, S_HR(2³P), turns on how its u is set, which is also the owner's decision (67h item 4, 72h item 2). It is worth about 0.1 kHz.
+- **The cost** (`runs/log.jsonl`): W5's 93 runs cost $815.54. The last 15 cost $128.24 ($5.26 to $14.58 each), and the chain starts them back to back: 35 W5 runs in the 24 hours to the last one, $282.36. Logged spend since registration (2026-12-14) is $4,459.53, $1,459.53 over section 5's "up to $3,000 a month", and month 1 has not ended.
+- **The owner's last commit is dated 2026-12-21** (`git log`, authors and dates only).
+- **With W5 `blocked`, no task is eligible.** W5a is `needs-spark`, W5c and W4 need W5 `done`, and H2 is `paused`. So scheduled runs stop before any model call until the owner acts. This was checked by running `tools/agent_preflight.py --tasks` on a copy of the task list with only W5's status changed: "No eligible task in helium/TASKS.md." `tests/test_agent_tools.py::test_real_task_queue_is_well_formed` accepts `blocked`.
+- **Precedent.** W3c's run 160 set W3c to `blocked` for the same kind of reason (`helium/checks/w3c/NOTES.md` section 179). The tag `paused` is the owner's lever, so this run did not use it.
+- **The prompt's line.** This run's prompt asks that a task not done by the time limit be left `in progress`, so that the next run continues it. No run can finish W5 without the owner, so this run read that line as not applying, as W3c's run 160 did. The owner may judge otherwise; undoing it is a one-line edit (103c).
+
+### 103c. To resume
+
+1. **Decide h₂** (33c). The options: the printed E₂'s h₂, which tests everything except E₂; ours (`d6_e2.json`), which also compares E₂ with the paper, a comparison run 12's push check treated as sensitive (POLICIES.md: confirm first, then disclose privately); or both. One unit of h₂ moves the 2³S total by −1.15 kHz and the 2³P total by −1.88 kHz. Then either run `python helium/w5/table_w5.py --h2=VALUE --outdir DIR` (VALUE an exact rational; it refuses to write into `helium/w5/`), or set W5's status back to `in progress` and write the value into W5's notes: the next run makes and commits the table and finishes the "Done when".
+2. **Or let W5c and W4 start first:** a deviation in DEVIATIONS.md, since both need W5 `done`.
+3. **Or let the chain keep refining W5 meanwhile** (each step under 0.01 kHz): set W5's status back to `in progress`.
+4. **Other open questions for the owner** (none blocks the "Done when"): how S_HR's u is set (72h item 2; the S_HR(2³P) row, 8.6 U, "more than 3U apart (unconfirmed)"); whether to run W5a on the DGX Spark (95h item 3; once its rows are committed, set W5's status back to `in progress` so that a W5 run applies QP3, 95h item 4); whether `tests/conftest.py` should report the precision that collection leaves (102e).
+
+### 103d. Mistakes and corrections in run 94
+
+None reached a committed file.
+
+### 103e. Status of the claims
+
+No claim changed. P-310 and every earlier W5 claim stand, at `derived`. Not checked by W5c or an expert.
+
+### 103f. Not done; next steps
+
+As 103c. Without the owner, nothing in W5 is worth a run.
