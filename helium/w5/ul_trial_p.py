@@ -93,6 +93,18 @@ def row(omega, omega_d, n=6, coef=COEF, **kw):
     return out
 
 
+def row_po(omega, n=8, coef=COEF, **kw):
+    """Run 90: PT1's own row (pt.row, unchanged: the 3P^o (Q_B) and 1P^o (Q_C) rows, intermediate states in the
+    state's own basis) with U_L in family B's u_E (coef 0: PT1's u). pt.row's quadrature looks up pt.scalars and
+    pt.terms (through pt.fields) at call time, as run 87's tool does, and forms s_g by the weak form from u's values
+    and gradients only, so installed() applies unchanged. Only variant 'full' of family B uses u_E; variant
+    'nuclear' and family C (1P^o) must come out as without U_L."""
+    with installed(coef):
+        out = pt.row(omega, n=n, **kw)
+    out["variant"] = {"U_L": coef != 0, "coef": coef, "tool": "ul_trial_p.py on pt_transformed_p.row"}
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -102,8 +114,16 @@ def main(argv=None):
     t.add_argument("--n", type=int, default=6)
     t.add_argument("--coef", type=float, default=COEF)
     t.add_argument("--out")
+    tp = sub.add_parser("trial-po", help="run 90: PT1's 3P^o and 1P^o rows (pt.row) with U_L")
+    tp.add_argument("--omega", type=int, default=4)
+    tp.add_argument("--n", type=int, default=8)
+    tp.add_argument("--coef", type=float, default=COEF)
+    tp.add_argument("--out")
     args = ap.parse_args(argv)
-    out = row(args.omega, args.omega_d, n=args.n, coef=args.coef)
+    if args.cmd == "trial-po":
+        out = row_po(args.omega, n=args.n, coef=args.coef)
+    else:
+        out = row(args.omega, args.omega_d, n=args.n, coef=args.coef)
     text = json.dumps(out, indent=1, default=float) + "\n"
     if args.out:
         pathlib.Path(args.out).write_text(text)
