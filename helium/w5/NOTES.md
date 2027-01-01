@@ -7832,3 +7832,82 @@ Tests: `tests/test_w5_ep1.py`, 20 tests (19 fast, about 1 s; one slow, about 17 
    - Then, as 92h item 3 listed: Q₅₇ of 2³P (its u 1.65 × 10⁻⁵ is set by the last basis step at Ω = 16; a row at Ω = 18 needs more memory and time than this runner has, so `needs-spark`); PS7's ³Dᵒ (Q_B) row and PT10's ³Pᵒ (Q_B) row, S_spin's largest parts; a test of PQ2's tail.
    - For W3, not this task: W3's D_1 of 2³P uses the same E4 (its coefficient 9.07), so EP1's value could sharpen it too; that is W3's decision.
    - All small against the anomaly: the 2³P total's whole u would be about 0.075 kHz.
+
+## 94. Run 85 (2027-01-01, GitHub Actions run 53066408004; Claude Opus 5.5, max effort)
+
+### 94a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 6e24bdc | Rule S22 (`s22_e4_ep1.py`): rule S21 re-applied for 2³P with rule EP1's E4 in place of W3's rule D1P input; pushed at 01:10:17 UTC, before any value of S22 (94b). Before the push only its dry run (a made-up EP1 value; it writes nothing) ran, and a short script checked guard (1) on EP1's committed file |
+| 58ad944 | S22 applied once: `s22_values.json` and `s22_values_output.txt`, as produced |
+| 696bb4e | The per-term table (`table_w5.py`) takes 2³P's E_VP, E_SE and total from S22 (94d); `tests/test_w5_table.py` |
+| ad33116 | `tests/test_w5_s22.py` |
+| (next) | This record, claim P-301, the task entry, the journal entry |
+
+Estimates. E₂ was not touched; the owner's decision (21g) is still pending. This is 93h item 3's first entry.
+
+Not blind. Known when S22 was written: EP1's value and u, its RA and RB and its record that its u is below W3's; W3's D1P E4; rule S21's values; and 93d's arithmetic of S22's effect (the exact derivatives of rule S7's expressions). So S22's values were known in advance as arithmetic on committed numbers; the rule fixes which input changes and nothing else.
+
+### 94b. Rule S22 (docstring of `s22_e4_ep1.py`, pushed in 6e24bdc)
+
+- **What changes:** for 2³P only, the input E4 (value and u): EP1's (−1.967 358 294 568, u 1.04 × 10⁻⁶; 93c) in place of W3's D1P input (−1.967 356 133 484, u 1.60 × 10⁻⁵), which rules S5 to S21 took through S5's `helium_inputs`. This is the use EP1's clause allows (93b): only if EP1's u is below W3's, whatever RA and RB read, reporting RA. Guard (1) tests the clause's condition again from the stored numbers; no other condition, no widening; RB is not used.
+- **Nothing else changes:** S_spin is S21's (rebuilt from the committed rule files with the functions of S11 and S15 to S21), S_HR SP7's, Q₅₇ QP2's, as S21 stored them; S5 to S7's code is imported unchanged; 2³S and He⁺ are not touched; W3's files are read, not changed.
+- **Where E4 enters (SymPy, a guard):** only E_SE and E_VP, each linearly, not B. dE_SE/dE4 = 2(6 ln(α⁻²/2) + 5)(Q7 − 2E0)/(9π) and dE_VP/dE4 = 4(2E0 − Q7)/(15π); E_rad2 and E_rad3 do not contain E4.
+- **Eight guards** (31 entries, with S5's and S6's input checks): (1) EP1's file is EP1's (state 2³P, its eight checks pass), its value and u are finite with u > 0, its record of W3's E4 is W3's file's exactly, its RA equals RA formed again, and its use clause holds; (2) S5 to S21 passed their guards, and the rule files S21 used pass their rules' guards (1); (3) S21's stored S_spin is rebuilt exactly; (4) S5's E4 of 2³P is W3's as EP1 recorded it, and S21's stored values are reproduced to 10⁻¹²; (5) only E4 changes; (6) each value changes by its derivative times (EP1 − W3), E_rad2 and E_rad3 not at all; (7) h₂ only through E_SE, B is S6's; (8) joint u ≤ the sum of the four.
+
+### 94c. The result (`s22_values_output.txt`; estimates, α⁷m)
+
+- **All guards pass.** RA (reported, deciding nothing): **consistent**, EP1 − W3 = −2.16 × 10⁻⁶ against 1.71 × 10⁻⁵.
+- dE/dE4: E_SE 19.201 339, E_VP −0.384 770, total 18.816 569 (93d's numbers).
+
+| 2³P | S22 | u | S21 (S14 for E_VP) | u | Change |
+|---|---|---|---|---|---|
+| E_SE (A) | −359.259 903 956 | 5.55 × 10⁻⁴ | −359.259 862 460 | 8.42 × 10⁻⁴ | −4.15 × 10⁻⁵ |
+| E_VP | −34.383 875 605 | 4.86 × 10⁻⁶ | −34.383 876 436 | 1.06 × 10⁻⁵ | +8.3 × 10⁻⁷ |
+| E_rad2, E_rad3 | unchanged | | | | 0 |
+| Total (A_T) | −462.527 120 242 | 5.53 × 10⁻⁴ (joint) | −462.527 079 578 | 8.35 × 10⁻⁴ | −4.07 × 10⁻⁵ |
+
+- E_SE and the total are A + B h₂ with B = −0.013 798 147 643 (unchanged); h₂ stays a symbol.
+- **In kHz: the 2³P total moves by −0.0055 kHz; its u falls by a third, from 0.114 to 0.075 kHz.**
+- E4's part of the total's joint u falls from 3.02 × 10⁻⁴ to 1.96 × 10⁻⁵. The largest parts are now Q₅₇ 2.22 × 10⁻⁴, S_spin 1.60 × 10⁻⁴, S_HR 9.0 × 10⁻⁵, Q28 2.5 × 10⁻⁵, E4 2.0 × 10⁻⁵.
+- Every number is the one 93d stated from committed numbers before S22 was written.
+
+### 94d. The per-term table (`table_w5.py`, 696bb4e)
+
+- 2³P's E_VP, E_SE and total are S22's. S21's E_SE and total and S14's E_VP stay on record (`replaced_by_S22`).
+- New guards: S22's guards pass; it left 2³S unchanged; it replaces S21's stored E_VP, E_SE and total and leaves E_rad2, E_rad3 and B as they were; its S_spin, S_HR and Q₅₇ are S21's entries; it changes nothing else; EP1's eight checks pass and its use clause holds; the E4 S22 used is EP1's, and the one it replaced is EP1's record of W3's. All 109 of the table's guards pass.
+- E4 is an input, not a row of PYP21's Tables 2, 3 or 5, so the table has no new row; its second-order section is S21's.
+- **E_VP(2³P), the only changed row with a verdict:** d = −2.876 × 10⁻³, U = 5.05 × 10⁻⁴ (S14's U: 5.11 × 10⁻⁴), 5.70 U: more than 3U apart (unconfirmed), as before. VP3 explains it (ours minus the printed formula at our inputs is −0.002 546, VP3's (13/126 − 13/63)Q₆T/π; compare_s5.py). U is mostly the printed value's half unit.
+- E_SE and the total of 2³P stay pending (they contain h₂). Once h₂ is set, the 2³P total is compared with U ≈ 2.55 × 10⁻³ (S21: 2.83 × 10⁻³).
+- Counts unchanged: 12 agree, 2 in between, 9 more than 3U apart (unconfirmed), 4 pending.
+
+### 94e. What this shows (readings, not results)
+
+- W3's E4 of 2³P was right but loose (93d). With EP1's value in, E4 is now the fifth part of the 2³P total's u, not the first.
+- The 2³P total's whole u, 0.075 kHz, is 6 × 10⁻⁴ of the 9σ anomaly (0.477 MHz). None of W5's open refinements can matter for it. What still decides W5's "Done when" is the owner's E₂ decision.
+- The three largest parts cannot be cut further in this sandbox as things stand: Q₅₇ (its u, twice its last basis step at Ω = 16, needs a row at Ω = 18, beyond this runner's memory and time, 93h), S_spin's Q_B rows (over 30 minutes at the next basis size, 92h) and S_HR (how its u is set is the owner's question, 72h item 2).
+
+### 94f. Mistakes and corrections in run 85
+
+- My first draft of S22's docstring said the table's E_VP(2³P) gap was "about −2.5 × 10⁻³ against a U near 10⁻⁵". Both were wrong: the gap is −2.876 × 10⁻³ and U is 5.11 × 10⁻⁴, mostly the printed value's half unit. I checked the table's output and fixed the text before the push. No number of the rule changed.
+- The same draft said the E0 and Q7 parts of u move "by a few parts in 10⁶". I had not computed that, so I replaced it with "very slightly" before the push.
+- A first draft of the new table test compared the second-order section with itself, which tests nothing. Before the commit I replaced it with a real check: no second-order row is S22's or EP1's, and the ³Fᵒ (Q_D) row is still PQ2's.
+
+### 94g. Status of the claims
+
+New claim P-301 (rule S22 and the table's switch), at `derived`. Not checked by W5c or an expert. P-300 stands as the record of EP1, now in use; P-299 stands as the record of S21, whose E_SE and total are now on record, no longer in use.
+
+Tests:
+- `tests/test_w5_s22.py`, 20 tests (19 fast, about 10 s; one slow, about 4 s), all passing. They cover: a rerun reproduces both committed files; the dry run writes nothing; E4, RA and the use clause by hand; the derivatives in E4 written out from E0 and Q7; the changes by derivative times (EP1 − W3), with the rest S21's and u by hand; RA's edge; twelve ways guard (1) fails, each a clean stop; (slow) guard (3) on a tampered S21 S_spin; the committed output.
+- `tests/test_w5_table.py`, 130 tests (was 116), all passing. New: S22's rows (with the `--h2` path on made-up printed values), seven ways S22's table guards stop the script and six ways EP1's do. Eight earlier tests now read S14's E_VP or S21's E_SE and total from the record (`replaced_by_S22`), as those are no longer in use.
+- The S19, S20, S21, S22, EP1 and table test files pass together in one process in either order (219 fast tests).
+
+### 94h. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **For the owner (72h item 2):** how S_HR's u is set; unchanged.
+3. **Without those** (all far below the anomaly; 94e):
+   - Q₅₇ of 2³P, now the largest part of the 2³P total's u (2.22 × 10⁻⁴ α⁷m, 0.030 kHz): a row at Ω = 18 under a rule pushed first, as a `needs-spark` sub-task (QP2's code at Ω = 18; to be read first for memory and time).
+   - S_spin's Q_B rows, PT10's ³Pᵒ (6.3 × 10⁻⁵) and PS7's ³Dᵒ (5.7 × 10⁻⁵), on larger bases (split into parts, or `needs-spark`); a test of PQ2's tail, as 92h listed.
+   - For W3, not this task: W3's D_1 of 2³P uses the same E4 (93h); that is W3's decision.
