@@ -1,0 +1,119 @@
+{
+ "rule": "EP1",
+ "label": "rule EP1: E4 = <H'^(4)> of 2^3P by R3's e4_triplet_s from H3's and H5's operators and R3's orbit-orbit quadrature; estimates",
+ "state": "2^3P",
+ "checks": {
+  "(1) energies are H3's and H5's, N is H5's": {
+   "pass": true,
+   "detail": "Omega 10: |E - H3| 0.0e+00, N 572; Omega 12: |E - H3| 0.0e+00, N 910; Omega 14: |E - H3| 0.0e+00, N 1360"
+  },
+  "(2) each n = 10 row reproduces H5's Q24 and quadrature norm": {
+   "pass": true,
+   "detail": "Omega 10: Q24 1.7e-16, norm 4.0e-15; Omega 12: Q24 7.1e-16, norm 3.2e-14; Omega 14: Q24 7.6e-13, norm 2.2e-12"
+  },
+  "(3) each quadrature norm is H5's exact norm 2 pi^2 s": {
+   "pass": true,
+   "detail": "(10, 10) 2.6e-11; (10, 12) 7.5e-15; (12, 10) 2.4e-11; (14, 10) 7.2e-11"
+  },
+  "(4) orbit-orbit order change at Omega = 10": {
+   "pass": true,
+   "detail": "2.47e-12"
+  },
+  "(5) orbit-orbit step from 12 to 14": {
+   "pass": true,
+   "detail": "4.78e-10"
+  },
+  "(6) the basis steps of E4 fall": {
+   "pass": true,
+   "detail": "-1.835e-06, -3.255e-07"
+  },
+  "(7) |<T> + E| at Omega = 10, 12, 14": {
+   "pass": true,
+   "detail": "1.2e-10, 1.4e-12, 1.9e-12"
+  },
+  "(8) every number finite, u > 0": {
+   "pass": true,
+   "detail": "u = 1.043e-06"
+  }
+ },
+ "all_checks_pass": true,
+ "rows": [
+  {
+   "omega": 10,
+   "N": 572,
+   "E": "-2.133164190764309453005122",
+   "orbit_orbit": {
+    "10": "-0.070161767774488420",
+    "12": "-0.070161767776958800"
+   },
+   "E4": "-1.9673561342041121",
+   "seconds": {
+    "solve": 62.5,
+    "10": 67.9,
+    "12": 91.8
+   }
+  },
+  {
+   "omega": 12,
+   "N": 910,
+   "E": "-2.133164190777730619043896",
+   "orbit_orbit": {
+    "10": "-0.070161773196843610"
+   },
+   "E4": "-1.9673579690949827",
+   "seconds": {
+    "solve": 189.8,
+    "10": 70.3
+   }
+  },
+  {
+   "omega": 14,
+   "N": 1360,
+   "E": "-2.133164190778984231027800",
+   "orbit_orbit": {
+    "10": "-0.070161773675317660"
+   },
+   "E4": "-1.9673582945675922",
+   "seconds": {
+    "solve": 437.3,
+    "10": 85.7
+   }
+  }
+ ],
+ "steps": [
+  -1.8348908705844937e-06,
+  -3.254726095246244e-07
+ ],
+ "tail_rows": {
+  "16": "-1.9673583646611690",
+  "18": "-1.9673586864733137"
+ },
+ "u_terms": {
+  "basis": 6.509452190492488e-07,
+  "order": 1.235190010169529e-12,
+  "tail": 3.919057214616645e-07,
+  "virial": 4.00448872261794e-12
+ },
+ "slope_dE4_dOoo": "-1/2",
+ "w3_D1P_E4": {
+  "value": -1.9673561334836605,
+  "u": 1.6023188587066528e-05
+ },
+ "value": -1.9673582945675923,
+ "u": 1.042856180189646e-06,
+ "RA": {
+  "minus_w3": -2.1610839318064734e-06,
+  "sum_u": 1.7066044767256175e-05,
+  "reading": "consistent"
+ },
+ "u_below_w3": true,
+ "RB": {
+  "printed": "-1.967358377",
+  "source": "PYP16 (arXiv:1610.04060v1) Table II, row E^(4), column 2^3P; C0's transcription",
+  "u_ref": 5e-10,
+  "d": 8.243240776446093e-08,
+  "U": 1.0433561801896461e-06,
+  "d_over_U": 0.07900696744756673,
+  "reading": "agree"
+ }
+}
