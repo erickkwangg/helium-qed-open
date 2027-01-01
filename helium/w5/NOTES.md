@@ -8160,3 +8160,96 @@ New: P-303 (rule PD1) and P-304 (stage D13), at `derived`. Nothing in use change
    - **Rule S23:** rule S22 re-applied for 2³P with PD1's two rows in S_spin in place of PS7's ³Dᵒ and PS1's ¹Dᵒ (each entering once), as PD1's use clauses allow, with S21's kind of guards, and the per-term table switched to it. Push it before its values. Its effect is known in advance (97d).
    - **U_L in a trial:** a variant of run 87's tool (and of PT1's) whose Q_B electron–electron u has the scalar w/(2r) + (w/12) ln(r/(1 + r)) in place of w/(2r), with its gradient and checks C and D as before; trials at PD1's and run 87's sizes, comparing T(E, E)'s steps. Only then a rule. If it works, it could cut PT10's ³Pᵒ (Q_B) row, S_spin's largest part after S23.
    - As before: a test of PQ2's tail (92h).
+
+## 98. Run 89 (2027-01-01, GitHub Actions run 53082672184; Claude Opus 5.5, max effort)
+
+### 98a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| aa687c2 | Rule S23 (`s23_spin_pd1.py`): rule S22 re-applied for 2³P with PD1's ³Dᵒ (Q_B) and ¹Dᵒ (Q_C) rows in S_spin; pushed at 03:37:47 UTC, before any of its values (98b). Before the push only its dry run (made-up rows; nothing written) and a check of guard (1) alone on PD1's file |
+| ac191ec | Rule S23 applied once: `s23_values.json`, `s23_values_output.txt` |
+| 9596349 | `tests/test_w5_s23.py` |
+| dffd471 | The per-term table switched to S23 and PD1 (98d); `tests/test_w5_table.py` |
+| 70c48d3 | `ul_trial_p.py`, a tool for scratch trials of D13's log term U_L (98e) |
+| 42e19f5 | Twelve scratch trials (`ul_trials/`), their summary (`ul_trial_summary.py`) and `tests/test_w5_ul_trial.py` (98e) |
+| (next) | This record, claims P-305 and P-306, the task entry, the journal entry |
+
+S23's numbers and the trials' are estimates. E₂ was not touched; the owner's decision (21g) is still pending. This is 97h item 4's first two entries; items 1 to 3 wait for the owner or the DGX Spark.
+
+Not blind. Known when S23 was written: PD1's values, u, RA and use-clause records; PS7's and PS1's rows; S22's values; and 97d's arithmetic of S23's effect, so S23's change of each value was known in advance as arithmetic on committed numbers (its docstring says so). Not looked at in this run before S23's push: the printed ³Dᵒ (Q_B) and ¹Dᵒ (Q_C) rows of Table 3 and every earlier comparison with them (the table's output, `compare_ps1_output.txt`). The table printed the first comparison of PD1's rows with Table 3 after S23 was applied (98d). For the trials: run 87's trials, PD1's rows and D13's output were known.
+
+### 98b. Rule S23 (docstring of `s23_spin_pd1.py`, pushed in aa687c2)
+
+- **What changes:** for 2³P only, two of S_spin's seven parts: the ³Dᵒ (Q_B) part (PS7's) and the ¹Dᵒ (Q_C) part (PS1's) become PD1's value and u, each still counted once, as PD1's use clauses allow. Both rows or neither: if guard (1) fails for either row, no value, and S22's stay in use.
+- **Guard (1)** reads PD1's file: its eleven checks all pass; each row's value and u are finite and its candidate ones; its record of the row in use is PS7's or PS1's stored row exactly; its RA equals RA formed again; and its use clause holds (u below the u of the row in use), formed again and as PD1 recorded it. No condition on what RA reads.
+- **Guards (2) to (8)** as S21's and S22's: every earlier rule file passes its guards; S22's stored parts and S_spin are rebuilt exactly from the committed rule files (S22's `spin_parts_s21`); only the two parts change; S22's stored 2³P values are reproduced with EP1's E4, SP7's S_HR, S22's S_spin and QP2's Q₅₇; only S_spin changes; S_spin enters E_SE and the total with coefficient 1 (SymPy), so each value moves by exactly the change of S_spin; E_VP, E_rad2 and E_rad3 come out exactly S22's.
+- **Reported:** RA for each row (as PD1's clauses ask; it decides nothing).
+
+### 98c. The result (`s23_values_output.txt`; estimates, α⁷m)
+
+- **All 35 guards pass.** RA: consistent for both rows (³Dᵒ: PD1 − PS7 = −3.62 × 10⁻⁵ against 7.47 × 10⁻⁵; ¹Dᵒ: PD1 − PS1 = −1.19 × 10⁻⁵ against 1.44 × 10⁻⁵).
+- **S_spin(2³P) = −0.080 188 785 077, u 1.062 × 10⁻⁴** (S22's: −0.080 140 692 041, u 1.596 × 10⁻⁴; change −4.809 × 10⁻⁵).
+- **E_SE = −359.259 952 049 + B h₂** (u 5.01 × 10⁻⁴; S22's −359.259 903 956, u 5.55 × 10⁻⁴). E_VP, E_rad2, E_rad3 and B unchanged (S22's).
+- **The 2³P total = −462.527 168 335 + B h₂, joint u 4.99 × 10⁻⁴** (S22's −462.527 120 242, u 5.53 × 10⁻⁴): **−0.0065 kHz; u 0.075 → 0.068 kHz.** It cannot matter for the anomaly (0.477 MHz).
+- Largest parts of the total's u now: Q₅₇ 2.22 × 10⁻⁴, S_spin 1.06 × 10⁻⁴, S_HR 9.0 × 10⁻⁵, Q28 2.5 × 10⁻⁵, E4 2.0 × 10⁻⁵. S_spin's largest part is PT10's ³Pᵒ (Q_B) row (6.3 × 10⁻⁵), then PD1's ³Dᵒ row (1.8 × 10⁻⁵).
+- Each change and each u is the one 97d stated in advance from committed numbers.
+
+### 98d. The per-term table (`table_w5.py`, dffd471)
+
+- 2³P's E_SE and total now come from S23 (S22's on record, `replaced_by_S23`); its E_VP stays S22's. Its ³Dᵒ (Q_B) and ¹Dᵒ (Q_C) rows come from PD1 (PS7's and PS1's on record, `replaced_by_PD1`). Ten new guards: S23 changes nothing else; its E4, S_HR, Q₅₇ and the S_spin it replaces are S22's; PD1's checks and both use clauses hold; its two rows are the ones S23 used; S23's other five spin parts are S22's; only those two second-order rows change. All 119 guards pass.
+- **PD1's rows, first compared with Table 3 here** (PYP21 = arXiv:2103.01037v2, Table 3; section 2's rule; readings beside the plain verdict as for every Q_B and Q_C row):
+  - ³Dᵒ (Q_B), printed −0.000555: d = −5.40 × 10⁻⁴, U = 1.81 × 10⁻⁵, more than 3U apart (unconfirmed). **Against twice the printed value (M3), −0.001110: d = +1.48 × 10⁻⁵, U = 1.86 × 10⁻⁵, 0.79 U, agree** (PS7's row: 0.88 U, with U 5.81 × 10⁻⁵).
+  - ¹Dᵒ (Q_C), printed −0.000106: d = −1.05 × 10⁻⁴, U = 7.4 × 10⁻⁷, more than 3U apart (unconfirmed). **Against twice the printed value, −0.000212: d = +1.11 × 10⁻⁶, U = 1.24 × 10⁻⁶, 0.90 U, agree** (PS1's row: 0.86 U, with U 1.52 × 10⁻⁵). U is now mostly the doubled half unit of the printed last digit (10⁻⁶).
+- Counts unchanged: 12 agree, 2 in between, 9 more than 3U apart (unconfirmed), 4 pending. Once h₂ is set, the 2³P total is compared with U ≈ 2.50 × 10⁻³ (was 2.55 × 10⁻³).
+- A reading, not a result: M3's reading (Table 3 prints the Q_B and Q_C rows at half the sums their labels state; Table 5 counts them twice, as the derived formula needs) now holds for both Dᵒ rows with U 3 and 12 times smaller than before.
+- Three lines of the table's text named the rules that use PT10's, PQ1's and PQ2's rows as "S19 to S21", "S20 and S21" and "S21". They were wrong from run 85 on (S22 uses those rows too). They now run to S23. No number changed.
+- `tests/test_w5_table.py`: 145 tests (was 130). Eight earlier tests that checked PS7's or PS1's Dᵒ row or S22's E_SE and total as current now read them from the record.
+
+### 98e. The U_L trial (`ul_trial_p.py`, 70c48d3; `ul_trials/`, `ul_trial_summary.py`, 42e19f5; estimates)
+
+- **The question** (97e, 97h): D13 found that PT1's u_E, the u of Q_B's electron–electron unit, leaves a 1/r term where the electrons meet, and that U_L = (w/12) ln(r/(1 + r)) [r × (∇₁ − ∇₂)Ψ] added to u_E removes it. Does U_L speed up T(E, E), the slow part of both Q_B rows?
+- **The tool.** `ul_trial_p.py` runs run 87's Dᵒ tool (`do_transformed_p.row`, unchanged) with two of PT1's functions replaced while the row runs. `scalars` gains one scalar, w/(2r) + c w ln(r/(1 + r)), with its gradient, and `terms` puts family B's u_E on it. c = 1/12 is D13's U_L; c = 0 gives PT1's u. Both functions are restored afterwards, also after an error. Checks A to D run as before, so checks C and D now test the new u (its gradient, and (H − E) u by two routes). Tests: the gradient agrees with finite differences (to about 10⁻¹⁰ relative); with c = 0 the row at (2, 2, 4) is the unchanged tool's, bit for bit.
+- **Three sets of trials**, each at three Ω_D, one thread each (this runner, an AMD EPYC 9V45):
+  - A: state Ω = 4, order 6, Ω_D = 3, 4, 5, with and without U_L. Six trials, made here all at once, 2.6 to 4.3 minutes each.
+  - B: run 87's sizes, state Ω = 6, order 8, Ω_D = 4, 5, 6. With U_L made here (5.3, 6.5 and 10.4 minutes, three at once); without U_L, run 87's committed trials.
+  - C: PD1's sizes, state Ω = 10, order 8, Ω_D = 4, 5, 6. With U_L made here (7.5, 9.3 and 12.6 minutes, three at once, 0.81 GB each); without U_L, PD1's committed rows.
+  - The summary pins run 87's and PD1's files by SHA-256.
+- **Every check passes**, within PD1's limits for order 8, except that set A's norm (order 6) is 2.2 × 10⁻⁶ low, the same with and without U_L and in run 87's trial at that size. The test gives set A a norm limit of 10⁻⁵ and says why. In sets B and C, over both families, check C ≤ 1.0 × 10⁻⁶ and check D ≤ 1.4 × 10⁻⁶ (s_g) and 9.0 × 10⁻⁶ (transformed = plain), close to the values without U_L.
+- **The steps** (`ul_trial_summary_output.txt`; each step raises Ω_D by one; ρ = second step / first):
+
+| Set | T(E, E), with U_L | T(E, E), without | with / without | ³Dᵒ row, with U_L | ³Dᵒ row, without |
+|---|---|---|---|---|---|
+| A (4, 6) | −1.863, −1.008 × 10⁻⁴; ρ 0.541 | −2.397, −1.292 × 10⁻⁴; ρ 0.539 | 0.777, 0.780 | −2.918, −1.604 × 10⁻⁵; ρ 0.550 | −3.762, −2.056 × 10⁻⁵; ρ 0.547 |
+| B (6, 8) | −1.010, −0.449 × 10⁻⁴; ρ 0.445 | −1.294, −0.563 × 10⁻⁴; ρ 0.435 | 0.780, 0.798 | −1.592, −0.695 × 10⁻⁵; ρ 0.437 | −2.043, −0.874 × 10⁻⁵; ρ 0.428 |
+| C (10, 8) | −1.010, −0.449 × 10⁻⁴; ρ 0.445 | −1.294, −0.563 × 10⁻⁴; ρ 0.435 | 0.780, 0.798 | −1.593, −0.695 × 10⁻⁵; ρ 0.436 | −2.044, −0.874 × 10⁻⁵; ρ 0.428 |
+
+- The ³Dᵒ row at PD1's largest size (10, 6, 8): −0.001 097 928 031 with U_L, against PD1's −0.001 095 239 520. The difference, −2.7 × 10⁻⁶, is well inside PD1's u (1.76 × 10⁻⁵). Twice the last step, PD1's basis term, is 1.39 × 10⁻⁵ with U_L against PD1's 1.75 × 10⁻⁵.
+- **Unchanged by U_L, bit for bit, in all three sets:** T(N, N), the ¹Dᵒ rows and the plain ³Dᵒ rows, as they must be (U_L changes only family B's u_E). This holds also against run 87's and PD1's files, which were made on other processors. Set A's trial without U_L at Ω_D = 3 repeats run 87's committed trial at that size bit for bit.
+- **Readings, not results:**
+  - U_L removes about a fifth of each step, in T(E, E) and in the row, at all three sizes. It does not make the steps fall faster: ρ is the same or slightly larger with U_L (0.445 against 0.435 in sets B and C), and the ratio with/without rises from 0.78 to 0.80 between the first step and the second. So the 1/r term that D13 found is part of the slow piece but does not set its rate. This fits D13's reading: the nucleus leaves a term of the same kind, yet there the sums converge fast.
+  - The state size hardly matters: sets B and C agree to three digits in every step, as PD1's small state term (1.4 × 10⁻⁷) already said.
+  - The geometric limits (last value + last step × ρ/(1 − ρ); a three-point reading) of the rows with and without U_L differ by 1.5 × 10⁻⁶ in sets B and C, and by 7 × 10⁻⁷, the other way, in set A.
+  - What it would buy: PD1's ³Dᵒ row made again with U_L would have a basis term of about 1.4 × 10⁻⁵ in place of 1.75 × 10⁻⁵, if twice the last step stays its largest tail (not computed). S_spin's u would fall by about 3.6 × 10⁻⁶, about 0.0005 kHz in the 2³P total. That is not worth a rule on its own. For PT10's ³Pᵒ (Q_B) row (u 6.29 × 10⁻⁵, S_spin's largest part), a fifth of its whole u would be about 1.3 × 10⁻⁵ (0.002 kHz), at most, if U_L acts the same way there. Only a trial in PT1's Pᵒ tool can tell. `ul_trial_p.installed()` replaces the module's own functions, and PT1's row looks up `scalars` and `terms` at call time, so the same tool should serve; not yet tried.
+- **Limits:** scratch trials, three Ω_D per set; nothing here is a rule, and nothing in use changes. Not blind: run 87's trials, PD1's rows and D13's output were known.
+
+### 98f. Mistakes and corrections in run 89
+
+None changed a committed number.
+- Three lines of the per-term table's text named the rules that use PT10's, PQ1's and PQ2's rows as "S19 to S21", "S20 and S21" and "S21". They were wrong from run 85 on: S22 used those rows too, and now S23 does. Corrected in dffd471 (98d).
+- My first draft of claim P-305 cited M3 as "P-187's reading", which I had not checked. Before anything was committed I replaced it with the sections where M3 is read (11d, 15d).
+- I first ran the fast set as one process beside the trials. It was too slow to finish in time (a quarter done after ten minutes), so I stopped it and ran it again in four parts once the trials were done.
+
+### 98g. Status of the claims
+
+New: P-305 (rule S23 and the table) and P-306 (the U_L tool and its trials), at `derived`. P-301 (S22) stands as the record of S22. Its E_SE and 2³P total are now on record, replaced by S23's, and its E_VP stays in use. P-303's two rows are now in use through S23. PS7's ³Dᵒ (Q_B) row (P-288) and PS1's ¹Dᵒ (Q_C) row (P-191) are on record, no longer in S_spin. Not checked by W5c or an expert.
+
+### 98h. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **For the owner:** how S_HR's u is set (72h item 2); whether to run W5a (95h item 3). Unchanged.
+3. **Once W5a's rows are committed:** apply QP3 (95h item 4).
+4. **Without those** (all far below the anomaly):
+   - **U_L in PT1's Pᵒ tool:** the same trial for the ³Pᵒ (Q_B) row, at PT1's sizes (Ω = 6, 8, 10, order 8; PT1's committed rows took 7 to 15 minutes each), with and without U_L. If it cuts that row's steps by a fifth too, a rule could redo PT10's ³Pᵒ (Q_B) row with U_L, pushed before its rows. It would be worth at most about 0.002 kHz in the 2³P total.
+   - **T(E, E)'s rate is still open.** The 1/r term is not the cause (98e). D13's judgment (the basis has only integer powers of r₁₂) is one guess, not tested. No stage for it is planned.
+   - As before: a test of PQ2's tail (92h).

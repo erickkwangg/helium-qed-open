@@ -10863,3 +10863,37 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without those (NOTES 97h): rule S23, which puts PD1's two rows into the 2³P spin sum, pushed before its values; then a trial of the log term in a variant of the tool, before any rule.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2027-01-01 04:21 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 89)
+- Did:
+  - CI's last completed run on main was cancelled (at 9c4c941), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Run 88 made two sharper rows of the 2³P spin sum (rule PD1) but did not put them in use.
+  - Rule S23 puts them in use, in place of the two older rows, as PD1's use clauses allow. I pushed it at 03:37 UTC, before any of its values, then applied it once.
+  - The per-term table now uses S23 and PD1's rows. It compared PD1's rows with the published Table 3 for the first time.
+  - Then I tested run 88's idea, a log term that removes a 1/r term where the two electrons meet, in scratch trials at three sizes: twelve new trials, set beside run 87's trials and PD1's committed rows.
+- Found:
+  - **All 35 of S23's guards pass.** The 2³P spin sum's uncertainty falls by a third.
+  - The 2³P total moves by −0.0065 kHz, and its uncertainty falls from 0.075 to 0.068 kHz, exactly as run 88 worked out in advance. It cannot matter for the anomaly (477 kHz).
+  - **Against the published Table 3,** both new rows disagree with the printed values but agree with twice them. That is reading M3, that the table prints these rows at half their stated sums. The margins are now 3 and 12 times tighter than before.
+  - The table's overall counts did not change: 12 agree, 2 in between, 9 far apart (unconfirmed), 4 waiting for E₂.
+  - **The log term helps only a little.** It makes each step of the slow sum about a fifth smaller, at all three sizes, but the steps do not shrink any faster. So the 1/r term is not what makes this sum slow.
+  - Redoing PD1's row with it would gain about 0.0005 kHz: not worth a rule on its own. It might help more in the largest part of the spin sum (the ³Pᵒ row); only a trial can tell.
+  - New claims P-305 and P-306 (derived). Not blind: PD1's and the old rows, and S23's effect, were known before S23 was written. Not checked by the blind checker W5c or an expert.
+  - **Mistakes** (none changed a committed number):
+    - Three lines of the table's text had named the wrong range of rules since run 85. They are fixed.
+    - A draft claim cited a source I had not checked. I fixed it before any commit.
+    - My first fast-set run, as one process beside the trials, was too slow, so I stopped it and ran it again in four parts.
+  - **Tests:**
+    - The fast set ran in four parallel parts on the U_L tool's commit (70c48d3, 04:10 to 04:21 UTC, in a separate copy of the repository, at low priority beside the trials): 4,032 passed, 34 skipped, none failed. It had also passed at the start of the run, on 5694e60 (3,995 passed, 34 skipped, 03:34 to 03:44 UTC, in three parts).
+    - Changed or new: `tests/test_w5_table.py` (145 tests, was 130), `tests/test_w5_s23.py` (23 tests) and `tests/test_w5_ul_trial.py` (11 tests). All pass in full, slow tests included.
+    - The tests that read the claims, the task list and the journal passed on the final text (`test_agent_tools.py`, `test_w2_gate_summary.py`, `test_w3c_el2p_value.py`, `test_n2_tn_assembly.py`, `test_w2_bethe_spark.py`).
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 88, $764.67. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 88: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Also for the owner, unchanged: how S_HR's uncertainty is set (NOTES 72h item 2), and whether to run W5a on the DGX Spark (optional, low in value).
+  - Without those (NOTES 98h): the same log-term trial for the ³Pᵒ (Q_B) row, then a rule only if it helps there.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress
