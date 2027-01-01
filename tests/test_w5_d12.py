@@ -2,7 +2,8 @@
 Fast: the coefficients by a second route (the eigenvalues of -lap on degree-0 harmonics, by hand), the identity on a
 few components, the field form against M A for a linear Psi, the trace with the cusp term, the symmetries, the residual's
 scaling on one model at two distances, that a wrong u is caught (a scaled u leaves a 1/r^2 term), the readings on
-made-up rows, the T1 part against el3_p_sym.parts, and the committed output. One slow test reruns the whole stage."""
+made-up rows, the T1 part against el3_p_sym.parts, and the committed output. One slow test reruns the whole stage.
+Run 90: two fast tests that E_MODEL is the record's 53-bit value, whatever precision is current at import."""
 
 import json
 import math
@@ -31,6 +32,28 @@ def test_constants():
     assert D.DPS == 50 and D.Z == 2
     assert D.TS == ("1e-2", "1e-3", "1e-4", "1e-5")
     assert set(D.MODELS) == {"F1", "F2"}
+
+
+def test_e_model_is_the_records_53_bit_value():
+    """Run 90: E_MODEL is -2.133 rounded to 53 bits (the nearest double), the value the committed record was made
+    with: its E_model field, printed at 50 digits, is that value."""
+    assert D.E_MODEL._mpf_[3] <= 53
+    assert D.E_MODEL == mp.mpf(-2.133)
+    with mp.workdps(D.DPS):
+        assert str(D.E_MODEL) == json.loads(OUT_JSON.read_text())["E_model"]
+
+
+def test_e_model_does_not_depend_on_the_precision_at_import():
+    """Run 90: CI imports many modules first, and one left mpmath at more digits; E_MODEL was then parsed at that
+    precision, which moved one model-check number of the rerun by a unit in its last digit (the value lies 0.0006
+    of a unit from the rounding midpoint). Imported after mp.dps = 50, E_MODEL must still be the 53-bit value."""
+    import subprocess
+    code = ("import sys, mpmath as mp; mp.mp.dps = 50; sys.path.insert(0, sys.argv[1]); "
+            "import d12_qd_uc as D; print(repr(D.E_MODEL._mpf_))")
+    out = subprocess.run([sys.executable, "-c", code, str(W5)], capture_output=True, text=True, check=True)
+    with mp.workprec(53):
+        expected = mp.mpf("-2.133")._mpf_
+    assert out.stdout.strip() == repr(expected) == repr(D.E_MODEL._mpf_)
 
 
 def test_coefficients_by_a_second_route():
@@ -217,5 +240,6 @@ def test_whole_stage_reproduces_the_committed_record(tmp_path, monkeypatch):
     assert D.main() == 0
     new = json.loads((tmp_path / "d12.json").read_text())
     old = json.loads(OUT_JSON.read_text())
-    for key in ("ansatz", "field_form", "symmetries", "model_check", "readings", "all_pass", "u_D", "models"):
+    for key in ("ansatz", "field_form", "symmetries", "model_check", "readings", "all_pass", "u_D", "models",
+                "E_model", "dps"):
         assert new[key] == old[key], key

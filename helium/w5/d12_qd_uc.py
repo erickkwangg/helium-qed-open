@@ -74,7 +74,10 @@ OUT_JSON = HERE / "d12_qd_uc.json"
 COEFFS = {"a": sp.Rational(1, 8), "b": sp.Rational(-1, 8), "c": sp.Rational(-1, 8)}   # the derived values
 DPS = 50
 Z = 2
-E_MODEL = mp.mpf("-2.133")           # any constant: it multiplies the bounded u only
+with mp.workprec(53):                # any constant: it multiplies the bounded u only. Parsed at 53 bits whatever
+    E_MODEL = mp.mpf("-2.133")       # precision is current at import (run 90): the committed record was made in a
+                                     # fresh process, at mpmath's default 53 bits (its E_model, printed at 50 digits,
+                                     # is that value); an earlier module left at more digits gave another E_MODEL
 TS = ("1e-2", "1e-3", "1e-4", "1e-5")
 R_FIXED = ("0.31", "-0.22", "0.47")  # R for the coalescence points
 R2_FIXED = ("0.5", "0.3", "-0.4")    # r2 for the points at nucleus 1
