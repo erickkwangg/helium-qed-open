@@ -10698,3 +10698,34 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without those (NOTES 92h): the ³Dᵒ (Q_B) row, on a larger basis (split into parts, or on the DGX Spark) or by the faster method if the code allows it (to be read first); a test of PQ2's tail at Ω_F = 7 or 8, which needs more than 30 minutes per row unless split.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2027-01-01 01:01 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 84)
+- Did:
+  - CI's last completed run on main was cancelled (at 1ccdab1), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - The largest piece of the 2³P total's uncertainty was not the spin sum that runs 79 to 83 worked on, but an input: E4, the state's Breit-Pauli energy. It came from W3, on a small basis (u 1.6 × 10⁻⁵, 260 times the u of the same number for 2³S).
+  - Rule EP1 forms E4 of 2³P the way R3 formed it for 2³S: from H5's stored expectation values, with one new integral (the orbit-orbit term) on bases up to Ω = 14. It was pushed at 00:46 UTC, before any of its rows, with eight checks, a use clause and a forecast.
+  - Three rows ran at once, 4 to 9 minutes each. Each was committed as produced, then the rule was applied once.
+- Found:
+  - **All eight checks pass, so EP1 gives a value.** Each row repeats H5's own integrals on the same state to 10⁻¹² or better.
+  - **E4(2³P) = −1.967 358 295, u 1.0 × 10⁻⁶**, against W3's −1.967 356 133, u 1.6 × 10⁻⁵. Its uncertainty is 15 times smaller. The two agree.
+  - On the same basis (Ω = 10), EP1 and W3 give the same number to 7 × 10⁻¹⁰. So W3's value was right; it had just stopped at a small basis.
+  - Against the published value (PYP16 Table II, −1.967 358 377): they differ by 8 × 10⁻⁸, well inside the uncertainty, so they agree.
+  - Nothing changes in any total or table yet. A later rule must put EP1's value in.
+  - By arithmetic, the 2³P total would then move by −0.0055 kHz, and its uncertainty would fall by a third, from 0.114 to about 0.075 kHz. It cannot matter for the anomaly (477 kHz).
+  - The forecast was right on every count but one: one small step of the new integral was 5 × 10⁻⁹, not below 10⁻⁹.
+  - New claim P-300 (derived). Not blind: W3's value, the published value and H5's stored numbers were known. Not checked by the blind checker W5c or an expert.
+  - **Mistakes** (none changed a number): the forecast bound above; and my first commit message for the rows gave one row's time as 10.2 minutes before I had read it (it was 8.7). I fixed the message before pushing.
+  - **Tests:**
+    - The fast set ran in three parallel parts on the run's starting commit (8659716, 00:40 to 00:57 UTC, in a separate copy of the repository, beside the rows): 3,883 passed, 34 skipped, none failed.
+    - No existing code or test file was changed. New: the rule and `tests/test_w5_ep1.py`, 20 tests (19 fast, about 1 s; one slow, about 17 s). All pass on the committed files.
+    - The tests that read the claims, the task list and the journal passed on the final text (`test_agent_tools.py`, `test_w2_gate_summary.py`, `test_w3c_el2p_value.py`, `test_n2_tn_assembly.py`, `test_w2_bethe_spark.py`).
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 83, $723.61. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 83: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Also for the owner, unchanged (NOTES 72h item 2): how S_HR's uncertainty is set.
+  - Without those (NOTES 93h): rule S22, which puts EP1's E4 into the 2³P totals and the per-term table, pushed before its values. Then Q₅₇ of 2³P on a larger basis (needs the DGX Spark) and the spin sum's largest rows.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

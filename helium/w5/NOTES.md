@@ -7750,3 +7750,85 @@ Tests:
    - A test of PQ2's tail: a transformed ³Fᵒ row at Ω_F = 7 or 8. By run 81's probe a row at (10, 8, 8) takes about 43 minutes on one thread, so it needs its quadrature split into parts (as PT10's was) or a `needs-spark` task (91e).
    - As before: the ³Fᵒ plain row at Ω_F = 12 and double-double rows for a fourth 2³S step (both `needs-spark`).
    - All small against the anomaly: S_spin(2³P)'s whole u is 1.60 × 10⁻⁴ α⁷m, about 0.022 kHz.
+
+## 93. Run 84 (2027-01-01, GitHub Actions run 53062873955; Claude Opus 5.5, max effort)
+
+### 93a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| eb70231 | Rule EP1 (`ep1_e4_p.py`): E4 of 2³P, the spin-independent Breit-Pauli energy, by R3's regularized formula from H3's and H5's stored operators and R3's orbit-orbit quadrature on 2³P states at Ω = 10, 12, 14; pushed at 00:46:23 UTC, before any production row (93b). Before the push only its dry run (made-up inputs), a timing probe at Ω = 8 that kept only times, and a smoke run of the row code at Ω = 4 (written to a scratch folder, its number not printed) ran |
+| 201cb6a | EP1's three production rows, files as produced (`ep1_rows/`; 93c) |
+| 34a3b0b | EP1 applied once: `ep1_value.json` and `ep1_value_output.txt`, as produced |
+| (next) | `tests/test_w5_ep1.py`; this record, claim P-300, the task entry, the journal entry |
+
+Estimates. E₂ was not touched; the owner's decision (21g) is still pending. Nothing in use changes: no total or table takes EP1's E4 yet.
+
+**Why this step, and not 92h item 3's first entry.** 92h items 1 and 2 wait for the owner. Item 3 listed refinements of S_spin(2³P), whose whole u is 1.60 × 10⁻⁴ α⁷m, with its two largest parts Q_B rows that need a split, a `needs-spark` task or new code. The largest part of the 2³P total's u is not S_spin but E4 (3.02 × 10⁻⁴ of 0.835 × 10⁻³, S21's budget). That E4 is W3's rule D1P input (⟨H_A⟩ on rule S2P's value row at Ω = 10, u 1.60 × 10⁻⁵, twice its step from Ω = 8), 260 times the u of R3's E4 of 2³S (6.2 × 10⁻⁸), which R3 formed from H5's expectation values on bases to Ω = 18 (`helium/w2/eq_23S.py`). H5 stored the same operators for 2³P to Ω = 18; only the orbit-orbit term was missing, and R3's code for it (`orbit_orbit.py`) already handles P states (three components, `hessian.cartesian_derivatives`). So a rule of R3's form fits the runner and could remove most of the largest part of the 2³P total's u.
+
+Not blind. Known when EP1 was written: W3's E4 of 2³P and its u; PYP16's printed E⁽⁴⁾ of 2³P (C0's EXTERNAL); R3's E4 of 2³S with its rows and u; H5's stored 2³P operators, of which I read Q8, Q24 and Q27 at every Ω, and H5's exact Q1 (the rule's docstring lists what I saw, among them that (Z/4)Q1 alone moves E4 by −3.8 × 10⁻⁷ from Ω = 12 to 14). No orbit-orbit value of 2³P and no combination of H5's operators into E4 had been formed before the push.
+
+### 93b. Rule EP1 (docstring of `ep1_e4_p.py`, pushed in eb70231)
+
+- **What:** E4 = −(p₁⁴ + p₂⁴)/8 + (Zπ/2)[δ(r₁) + δ(r₂)] − ½ p₁ⁱ(δⁱʲ/r + rⁱrʲ/r³)p₂ʲ by `w2_formulas.e4_triplet_s` (R3, imported unchanged): ⟨p₁⁴ + p₂⁴⟩ = 4⟨(E − V)²⟩ − 2Q27 from the eigenvalue equation, ⟨(E − V)²⟩ = ⟨V²⟩ − 3E² from ⟨V⟩ = 2E, ⟨V²⟩ from Q8, Q11, Q12, Q13, and the nuclear δ as (Z/4)Q1.
+- **Why the same formula holds for 2³P:** the δ(r) terms vanish on a triplet (odd spatial function); the spin-dependent terms are not part of the spin-independent E4 that rules S5 and S6 use (their trace over the 2³P_J levels with weights 2J + 1 is zero); the two identities hold for any eigenstate, and on the basis state the virial one holds to |⟨T⟩ + E|, which goes into u.
+- **Inputs at each Ω:** H3's exact E and Q1; H5's Q8, Q11, Q12, Q13, Q27 (quadrature order 10); O_oo by R3's `orbit_orbit.orbit_orbit` (unchanged; rmax 90, chunk 4000, double precision) on the 2³P state of H3's solver at 512 bits, per Cartesian component (Table 3's normalization for a scalar operator).
+- **Rows**, fixed before the push: (Ω, n) = (10, 10), (10, 12), (12, 10), (14, 10), one solve per Ω. **Value:** E4(14).
+- **u**, added linearly: basis term 2|E4(14) − E4(12)| (section 2); order term ½|O_oo(10, 12) − O_oo(10, 10)| (R3's); tail term max over Ω′ = 16, 18 of |E4*(Ω′) − E4(14)|, with H5's operators at Ω′ and the orbit-orbit value of Ω = 14 (not in R3's rule; added because H5's rows at 16 and 18 exist and show how far the operator part still moves); virial term |E||⟨T⟩ + E| at Ω = 14.
+- **Eight checks:** (1) energies are H3's and H5's, N is H5's; (2) each order-10 row reproduces H5's Q24 (the same kernel times 1/r₁) to 10⁻¹⁰ and its quadrature norm to 10⁻¹⁰ relative; (3) each norm is H5's exact 2π²s to 10⁻⁸; (4) the orbit-orbit order change ≤ 10⁻⁸; (5) its step from 12 to 14 ≤ 10⁻⁷; (6) E4's basis steps fall; (7) |⟨T⟩ + E| ≤ 10⁻⁹; (8) all finite, u > 0.
+- **Readings RA** (against W3's D1P E4) and **RB** (against PYP16, arXiv:1610.04060v1, Table II, printed −1.967358377, u(ref) 5 × 10⁻¹⁰), deciding nothing. **Use clause:** a later rule, pushed before its values, may put EP1's E4 in place of W3's in the 2³P assembly (rules S5 to S21) only if EP1's u is below W3's, whatever RA and RB read; it must report RA. E4 of 2³S and W3's own rules are not touched.
+- **Choices made in this run, and why:** the value at Ω = 14, not 16: the Ω = 16 solve alone takes about 17 minutes and 9.2 GB (39b), and the gain would be small (E4's part of the total's u is below 2 × 10⁻⁵ either way); the order check at Ω = 10, as R3's; the tail term, because H5's Q27 jumps at Ω = 18 (−6.6 × 10⁻⁷, 80 times its step at 16), which the basis term alone would not show.
+
+### 93c. The rows and the result (`ep1_value_output.txt`; estimates)
+
+- **Rows:** each Ω in a process of its own, one thread, AMD EPYC 9V45, at eb70231, 00:46 to 00:56 UTC, with the fast set on three processes beside them.
+
+| Ω | N | Solve | O_oo (order 10) | E4 | Wall time, peak memory |
+|---|---|---|---|---|---|
+| 10 | 572 | 62 s | −0.070 161 767 774 (order 12: −0.070 161 767 777) | −1.967 356 134 204 | 3.7 min, 1.0 GB |
+| 12 | 910 | 190 s | −0.070 161 773 197 | −1.967 357 969 095 | 4.3 min, 2.0 GB |
+| 14 | 1360 | 437 s | −0.070 161 773 675 | −1.967 358 294 568 | 8.7 min, 4.5 GB |
+
+- **All eight checks pass.** (1) the energies equal H3's to all 25 digits; (2) Q24 against H5's: 1.7 × 10⁻¹⁶, 7.1 × 10⁻¹⁶, 7.6 × 10⁻¹³; norms 4.0 × 10⁻¹⁵ to 2.2 × 10⁻¹² relative; (3) 7.5 × 10⁻¹⁵ to 7.2 × 10⁻¹¹; (4) order change 2.5 × 10⁻¹²; (5) O_oo step 4.8 × 10⁻¹⁰; (6) E4 steps −1.83 × 10⁻⁶ and −3.25 × 10⁻⁷ (ratio 0.18); (7) |⟨T⟩ + E| 1.2 × 10⁻¹⁰, 1.4 × 10⁻¹², 1.9 × 10⁻¹².
+- **E4(2³P) = −1.967 358 294 568, u 1.04 × 10⁻⁶**: basis term 6.51 × 10⁻⁷, tail term 3.92 × 10⁻⁷ (the rows E4* at 16 and 18: −1.967 358 365 and −1.967 358 686), order and virial terms about 10⁻¹² each.
+- **Against W3's E4 in use** (−1.967 356 133, u 1.60 × 10⁻⁵): u 15.4 times smaller, so **the use clause is met**. **RA: consistent** (EP1 − W3 = −2.16 × 10⁻⁶ against 1.71 × 10⁻⁵).
+- **RB, against PYP16's printed E⁽⁴⁾:** d = +8.2 × 10⁻⁸, U = 1.04 × 10⁻⁶, **0.08 U: agree.**
+- **Forecast:** right on every count but one. I forecast O_oo's Ω and order steps below 10⁻⁹; the step from Ω = 10 to 12 is −5.4 × 10⁻⁹ (from 12 to 14: −4.8 × 10⁻¹⁰; order: 2.5 × 10⁻¹²). The rest held: the E4 step from 12 to 14 (−3.3 × 10⁻⁷) between 10⁻⁷ and 10⁻⁶, the basis term the largest, u between 3 × 10⁻⁷ and 3 × 10⁻⁶, RA consistent, RB agree with |d| below 2 × 10⁻⁶, each row under 15 minutes.
+
+### 93d. What this shows (readings, not results)
+
+- **W3's E4 and EP1's differ only by the basis.** EP1's row at Ω = 10 (−1.967 356 134 204) is W3's E4 (−1.967 356 133 484, ⟨H_A⟩ on S2P's row at Ω = 10, N = 572, the same basis) to 7.2 × 10⁻¹⁰. So W3's regularized ⟨H_A⟩ and R3's formula on H5's operators give the same number on one basis, and W3's u only reflects that its row stopped at Ω = 10.
+- **The step is mostly Q1.** (Z/4)Q1 moves E4 by −3.8 × 10⁻⁷ from Ω = 12 to 14 (known before the push); the whole E4 step is −3.3 × 10⁻⁷. Q1 is a direct δ function, the slowest input. A regularized nuclear δ would shrink the step further; not needed here (next item).
+- **Arithmetic, applied by no rule** (the exact derivatives of rule S7's 2³P expressions, at S21's inputs: dE_SE/dE4 = 19.201, dE_VP/dE4 = −0.385, so 18.817 for the total; all linear in E4): with EP1's E4 in place of W3's,
+  - E_SE would move by −4.15 × 10⁻⁵ α⁷m, E_VP by +8.3 × 10⁻⁷, and **the 2³P total by −4.07 × 10⁻⁵ α⁷m (−0.0055 kHz)**;
+  - E4's part of the total's u would fall from 3.02 × 10⁻⁴ to 1.96 × 10⁻⁵, and **the total's joint u from 0.835 × 10⁻³ to about 0.553 × 10⁻³ (from 0.114 to about 0.075 kHz)**, a third less;
+  - the largest parts would then be Q₅₇ (2.22 × 10⁻⁴), S_spin (1.60 × 10⁻⁴) and S_HR (9.0 × 10⁻⁵).
+  - Nothing changes in any total or table yet; W3's E4 stays in use. It cannot matter for the anomaly (0.477 MHz).
+- **RB** says our E4 of 2³P agrees with PYP16's printed E⁽⁴⁾ with a U of 1.0 × 10⁻⁶ (W3's was 2.2 × 10⁻⁶ off, inside its u). It tests the route (H5's operators, R3's formula and orbit-orbit code) on a P state; it is a comparison of an mα⁴ input, not of a QED term.
+
+### 93e. Limits
+
+- H5's operators are double-precision quadratures at order 10 only; EP1 tests the order of the new orbit-orbit term (2.5 × 10⁻¹² at Ω = 10) but not that of Q8 to Q27, as R3 did not for 2³S. Check (2) shows the quadrature is H5's on the same state.
+- The tail term uses Ω = 14's orbit-orbit value at Ω = 16 and 18. O_oo moved by 4.8 × 10⁻¹⁰ from 12 to 14 and enters E4 with factor −½, so if it keeps falling as it did, this changes the tail rows by about 10⁻¹⁰, far below the tail term (3.9 × 10⁻⁷).
+- Whether H5's Q27 jump at Ω = 18 is rounding (as R3's E4 of 2³S at 18 looks) is not shown; the tail term covers it either way.
+
+### 93f. Mistakes and corrections in run 84
+
+- The forecast's bound on O_oo's Ω steps (93c).
+- My first commit message for the rows gave the Ω = 14 row's wall time as 10.2 minutes, written before I read the log (8.7 minutes). I fixed the message before the push; no file and no number of the rule changed.
+
+### 93g. Status of the claims
+
+New claim P-300 (rule EP1), at `derived`. Not checked by W5c or an expert. Nothing in use changes, so no earlier claim changes.
+
+Tests: `tests/test_w5_ep1.py`, 20 tests (19 fast, about 1 s; one slow, about 17 s), all passing: the production set; R3's formula against the formula written out, and its slope −1/2; the dry run passes and writes nothing; the u terms on made-up inputs; nine ways a check stops the rule; the row code refuses what is not a production row, and the loader refuses a missing or mislabelled row; W3's reference is the one the rule names; the stored operators are H3's and H5's; the committed rows are production rows; a rerun reproduces both committed files; the committed value record; and (slow) R3's orbit-orbit code and H5's bulk operators give the same Q24 and norm on a small 2³P state (check (2)'s premise).
+
+### 93h. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **For the owner (72h item 2):** how S_HR's u is set; unchanged.
+3. **Without those:**
+   - Rule S22: S21 re-applied for 2³P with EP1's E4 in place of W3's (E4 enters E_SE and E_VP; both move), as EP1's use clause allows, reporting RA, pushed before its values; then the per-term table switched to it (2³P's E_SE, E_VP and total).
+   - Then, as 92h item 3 listed: Q₅₇ of 2³P (its u 1.65 × 10⁻⁵ is set by the last basis step at Ω = 16; a row at Ω = 18 needs more memory and time than this runner has, so `needs-spark`); PS7's ³Dᵒ (Q_B) row and PT10's ³Pᵒ (Q_B) row, S_spin's largest parts; a test of PQ2's tail.
+   - For W3, not this task: W3's D_1 of 2³P uses the same E4 (its coefficient 9.07), so EP1's value could sharpen it too; that is W3's decision.
+   - All small against the anomaly: the 2³P total's whole u would be about 0.075 kHz.
