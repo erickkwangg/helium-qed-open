@@ -10897,3 +10897,32 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without those (NOTES 98h): the same log-term trial for the ³Pᵒ (Q_B) row, then a rule only if it helps there.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2027-01-01 05:06 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 90)
+- Did:
+  - **CI first.** CI's latest completed run on main (at 1583d70) failed one test: `tests/test_w5_d12.py::test_whole_stage_reproduces_the_committed_record`. It is W5's own test, so I fixed it before the task.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Then run 89's next step: the same log-term trial (U_L) on the largest part of the 2³P spin sum's uncertainty, the ³Pᵒ (Q_B) row. Three new trials, set beside the committed rows without U_L.
+- Found:
+  - **The CI failure.** The test reruns stage D12 and compares it with its committed record. It had failed in every completed CI run since it was added in run 78, always on one number, one unit in its 16th digit. Runs 79 to 89 were each told the latest CI run was a cancelled one, so none of them saw it.
+  - **The cause**, found by experiment: D12 reads its constant −2.133 when it is imported, at whatever precision the math library has then. The record was made in a fresh process, at the default 53 bits. In CI, an earlier test leaves the library at more digits, so the constant changed by 7 × 10⁻¹⁸. That moved one number that happened to sit almost exactly halfway between two values a double can hold.
+  - **The fix:** the constant is now always read at 53 bits. The rerun now matches every field of the record exactly, whatever the precision at import. No committed number changed. Two new tests fail on the old code and pass on the new one.
+  - **The trial.** The log term makes each step of the slow ³Pᵒ sum smaller: by 23 %, then 18 %. But the steps shrink more slowly with it. That is what run 89 found for the ³Dᵒ row.
+  - Redoing the row in use with the log term would gain about 0.0015 kHz at most. That is not worth a rule, so I closed this line of work for both rows. What makes that sum slow is still open.
+  - Every check passed. The 24 numbers the log term must not touch came out the same as in the committed rows, to the last bit.
+  - New claim P-307 (derived). Not blind: the rows and run 89's trials were known. Not checked by the blind checker W5c or an expert. Nothing in use changed, and nothing was compared with a published value.
+  - **Mistakes** (none changed a committed number): my first draft of one new D12 test could not catch the old code in CI's conditions. I fixed it before the commit.
+  - **Tests:**
+    - The fast set ran in four parallel parts on the tool's commit (023cce3, which has the D12 fix), 04:42 to 05:01 UTC, in a separate copy of the repository, at low priority beside the trials: 4,044 passed, 34 skipped, none failed.
+    - Changed: `tests/test_w5_d12.py` (17 tests, was 15) and `tests/test_w5_ul_trial.py` (18 tests, was 11). All pass in full, slow tests included. The D12 file also passes with the library set to 50 digits before the tests load, as in CI.
+    - The tests that read the claims, the task list and the journal passed on the final text (`test_agent_tools.py`, `test_w2_gate_summary.py`, `test_w3c_el2p_value.py`, `test_n2_tn_assembly.py`, `test_w2_bethe_spark.py`).
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 89, $779.25. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **Check CI** on the D12 fix (f0d7262 or later). The CI runs going during this run were at earlier commits.
+  - **For the owner**, as in runs 18 to 89: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Also for the owner, unchanged: how S_HR's uncertainty is set (NOTES 72h item 2), and whether to run W5a on the DGX Spark (optional, low in value).
+  - Without those (NOTES 99g): a test of PQ2's tail. What makes the slow sum slow is open, but no stage for it is planned.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

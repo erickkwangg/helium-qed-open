@@ -8253,3 +8253,71 @@ New: P-305 (rule S23 and the table) and P-306 (the U_L tool and its trials), at 
    - **U_L in PT1's Pᵒ tool:** the same trial for the ³Pᵒ (Q_B) row, at PT1's sizes (Ω = 6, 8, 10, order 8; PT1's committed rows took 7 to 15 minutes each), with and without U_L. If it cuts that row's steps by a fifth too, a rule could redo PT10's ³Pᵒ (Q_B) row with U_L, pushed before its rows. It would be worth at most about 0.002 kHz in the 2³P total.
    - **T(E, E)'s rate is still open.** The 1/r term is not the cause (98e). D13's judgment (the basis has only integer powers of r₁₂) is one guess, not tested. No stage for it is planned.
    - As before: a test of PQ2's tail (92h).
+
+## 99. Run 90 (2027-01-01, GitHub Actions run 53087997249; Claude Opus 5.5, max effort)
+
+### 99a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| f0d7262 | The fix of CI's failing test (99b): stage D12's `E_MODEL` parsed at 53 bits always; `tests/test_w5_d12.py` (17 tests, was 15) |
+| 023cce3 | `ul_trial_p.py` gains `row_po` and the `trial-po` command: PT1's own row with U_L (99c) |
+| 769ad96 | Three scratch trials (`ul_trials_po/`), their summary (`ul_trial_po_summary.py`) and the new tests in `tests/test_w5_ul_trial.py` (99c, 99d) |
+| (next) | This record, claim P-307, the task entry, the journal entry |
+
+E₂ was not touched; the owner's decision (21g) is still pending. This is 98h item 4's first entry, after the CI fix that CLAUDE.md puts first.
+
+### 99b. CI's failing test: `test_w5_d12.py::test_whole_stage_reproduces_the_committed_record`
+
+- **What CI showed.** Every completed CI run since the test was added in run 78 failed on it, always in shard 2 (runs 53047115087, 53054857517, 53069095741 and 53078973113). Runs 79 to 89 were each told that the latest completed CI run was a cancelled one, so none of them saw it. The rerun of stage D12 differed from the committed record in one number only: model F1, coalescence, u = U_tl, t = 10⁻², `max_abs_t1` came out 1.3018684199779884 against the record's 1.3018684199779886, one unit in the last place of a double.
+- **Cause (found by experiment).** `E_MODEL = mp.mpf("-2.133")` was a module constant, parsed when the module is imported, at whatever mpmath precision is current then. The committed record was made in a fresh process, at mpmath's default 53 bits; its own `E_model` field, printed at 50 digits, is that 53-bit value (−2.133 000 000 000 000 007 1…). In CI, pytest imports every test file of a shard before running any, and some earlier module leaves mpmath at more digits, so D12's `E_MODEL` became −2.133 to 169 bits, 7.1 × 10⁻¹⁸ away. That moves the number above by −1.7 × 10⁻¹⁹ (0.0008 of a unit in the last place of a double). Its 50-digit value, 1.301 868 419 977 988 522 57…, lies 0.0006 of a unit above the midpoint between two doubles, so it flipped; every other number of the record stayed the same double. The checks:
+  - run alone, the stage reproduces the record bit for bit, under three hash seeds;
+  - at 50 digits the number is accurate to about 10⁻³⁴ (its change from 50 to 55 digits), and mpmath's cached constants do not move it;
+  - with the precision set to 30 or 50 digits before the import, the rerun gives CI's number, in that one field, and nothing else changes.
+- **Fix** (f0d7262): `E_MODEL` is parsed inside `mp.workprec(53)`, so it is the 53-bit value whatever precision is current at import. In a fresh process this is the same value as before, so no committed number changes. With the precision at import set to 15, 30 or 50 digits, the rerun now reproduces every field of the record (all but `seconds`) bit for bit.
+- **Tests** (`tests/test_w5_d12.py`, 17 tests, was 15): `E_MODEL` is the record's 53-bit value; imported in a fresh process after mp.dps = 50, it is still that value; the slow rerun also compares `E_model` and `dps`. On the old code, both new tests fail (one in a fresh process, one when mpmath is at 50 digits before collection), and in the second case the slow test fails with CI's own error.
+- **A lesson, not checked across the repository:** a module constant made with `mp.mpf(...)` at import depends on the precision at import. A quick search of `helium/w5/` finds two more, `REL = mp.mpf("1e-12")` in `s7_total.py` and `s8_q57p.py`. Both are tolerances, and CI passes their tests. W5's run 80 met a related one (S19's code sets its precision only when first loaded; NOTES 89g), and W3c its run 28, with value caches (`he_pl1_ver.clear_value_caches`).
+
+### 99c. The U_L trial on the ³Pᵒ (Q_B) row (`ul_trial_p.py` `trial-po`, 023cce3; `ul_trials_po/`, `ul_trial_po_summary.py`; estimates)
+
+- **The question** (98e, 98h item 4): run 89 found that U_L makes each step of T(E, E) and of the ³Dᵒ (Q_B) row about a fifth smaller, without making the steps fall faster. Does it act the same way on the ³Pᵒ (Q_B) row, S_spin's largest u part (PT10's row, u 6.29 × 10⁻⁵)?
+- **The tool.** `row_po` runs PT1's own row (`pt_transformed_p.row`, unchanged) inside run 89's `installed()`, which swaps `pt.scalars` and `pt.terms` while the row runs. PT1's quadrature looks both up at call time (`pt.fields` calls `terms`) and forms s_g from u's values and gradients only (the weak form), so the swap applies unchanged. Only variant 'full' of family B uses u_E. A smoke run at (Ω, order) = (2, 3) before the commit: with coef 0 the output is `pt.row`'s bit for bit; with U_L only the 'full' ³Pᵒ row and its T(E, E) change.
+- **Trials:** state Ω = 6, 8, 10 at order 8 (PT1's sizes; the intermediate ³Pᵒ states in the state's own basis), with U_L, one thread each, all three at once, with the fast set's four parts beside them (started as cores came free), on this runner. Without U_L: rule PT1's committed production rows (`pt1_rows/`, the same code and settings: chunk 1500, noise 10⁻¹³, check B on), pinned by SHA-256 in the summary.
+- The runner was an Intel Xeon 6975P-C (run 87's and run 89's trials ran on AMD EPYC processors). Times: 6.0, 11.8 and 22.1 minutes (0.34, 0.52 and 1.0 GB). The Ω = 10 trial took 22 minutes against PT1's 15, probably because the fast set's four parts ran beside it.
+- **Every check is within PT1's limits for order 8** (`pt1_spin_rows_p.py` checks (1) to (5)): norm − 1 = −9.2 × 10⁻⁹; A ≤ 4.4 × 10⁻¹⁶; B ≤ 4.6 × 10⁻¹⁵; C ≤ 1.2 × 10⁻⁴; D: s_g ≤ 9.1 × 10⁻⁶, transformed = plain ≤ 1.1 × 10⁻⁴. Each is the same as in PT1's row at that size. Check D does not depend on u. Check C is the largest deviation over both units, and the nuclear unit sets it, so U_L's unit deviates by no more than that; the file does not report the E unit alone.
+- **Unchanged by U_L, bit for bit, at all three sizes:** the 24 numbers that U_L must not change: variant 'nuclear' of ³Pᵒ, both variants of ¹Pᵒ (Q_C), the plain rows and T(N, N). This holds against PT1's committed rows, made in run 44.
+
+### 99d. What the trials show (readings, not results; `ul_trial_po_summary_output.txt`)
+
+| State Ω 6 → 8 → 10, order 8 | With U_L | Without (PT1's rows) | With / without |
+|---|---|---|---|
+| T(E, E) steps | −8.124 × 10⁻⁴, −3.327 × 10⁻⁴; ρ 0.409 | −1.054 × 10⁻³, −4.075 × 10⁻⁴; ρ 0.387 | 0.771, 0.817 |
+| ³Pᵒ row steps | −1.284 × 10⁻⁴, −5.284 × 10⁻⁵; ρ 0.412 | −1.665 × 10⁻⁴, −6.469 × 10⁻⁵; ρ 0.388 | 0.771, 0.817 |
+| ³Pᵒ row at Ω = 10 | −0.015 973 208 | −0.015 961 474 | difference −1.17 × 10⁻⁵ |
+
+- **As for the ³Dᵒ row (98e), U_L makes each step smaller but does not make the steps fall faster.** Here it cuts the first step by 23 % and the second by only 18 %, and ρ is larger with U_L (0.412 against 0.388). So its help fades as the basis grows.
+- The geometric limits (a three-point reading) are −0.016 010 with U_L and −0.016 003 without, 7.6 × 10⁻⁶ apart. PT10's row in use, at (12, 10), is −0.015 992 641 (u 6.29 × 10⁻⁵). Both limits lie inside that u.
+- **What a rule would buy.** PT10's u is almost all its basis term, 2|D12| = 6.23 × 10⁻⁵. If U_L scaled that step by 0.817, as it scales the step 8 → 10, the basis term would be 5.09 × 10⁻⁵. S_spin's u, a plain sum of its parts, would fall by about 1.1 × 10⁻⁵ α⁷m, and the 2³P total's by about 0.0015 kHz at most. Since the ratio rises with Ω, the real gain would be smaller. A rule would have to make PT10's four rows again with U_L, among them the (12, 10) row, which PT10 ran in four parts of 17 minutes each. **Not worth a rule.** Run 89 found the same for the ³Dᵒ row (about 0.0005 kHz).
+- So I close U_L for both Q_B rows: it does not pay for a rule. D13's 1/r term is not what sets T(E, E)'s rate, in either row. What does set it is still open, and no stage for it is planned (98h).
+- **Limits:** scratch trials at three sizes of one order. Nothing here is a rule, and nothing in use changes. Not blind: PT1's and PT10's rows, run 89's trials and D13's output were known. No published value is used or compared.
+
+### 99e. Mistakes and corrections in run 90
+
+None changed a committed number.
+- My first draft of the new subprocess test in `tests/test_w5_d12.py` compared the subprocess's `E_MODEL` with the test process's own. When an earlier module has left mpmath at more digits, that value is wrong too, so the test could not catch the old code in CI's state. Before the commit I made it compare both with the fixed 53-bit value. It then failed on the old code in a fresh process, as it should.
+- One progress check waited 120 s in a single command and hit the tool's time limit. It only listed files and changed nothing.
+
+### 99f. Status of the claims
+
+New: P-307 (the U_L trial on the ³Pᵒ (Q_B) row), at `derived`. P-294 (stage D12) is unchanged: its record and numbers are the same, and only the way the stage parses its model constant changed (99b). Not checked by W5c or an expert.
+
+### 99g. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **For the owner:** how S_HR's u is set (72h item 2); whether to run W5a (95h item 3). Unchanged.
+3. **Once W5a's rows are committed:** apply QP3 (95h item 4).
+4. **Without those** (all far below the anomaly):
+   - U_L is closed (99d): no rule for either Q_B row.
+   - What sets T(E, E)'s rate is still open (98h). D13's guess, that the basis has only integer powers of r₁₂, is not tested.
+   - As before: a test of PQ2's tail (92h).
+   - Check that CI passes `tests/test_w5_d12.py` on f0d7262 or later. The CI runs going during this run were at earlier commits.
