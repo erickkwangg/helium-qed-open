@@ -1,0 +1,80 @@
+U_L trial (ul_trial_p.py): the 3D^o (Q_B) row of 2^3P and its unit forms in Omega_D, with U_L (coef 1/12,
+D13's) and without (PT1's u). Estimates; scratch trials, no rule.
+
+Set A: state Omega = 4, order 6, Omega_D = 3, 4, 5; without U_L: made in this run (coef 0)
+  with U_L:
+    T(N,N) transformed     -2.245707929e-03, -2.249034509e-03, -2.250622028e-03; steps -3.327e-06, -1.588e-06, rho 0.477; geometric limit -2.252071e-03
+    T(N,E) transformed     -2.246562708e-03, -2.249657668e-03, -2.250298875e-03; steps -3.095e-06, -6.412e-07, rho 0.207; geometric limit -2.250466e-03
+    T(E,E) transformed     -8.838383953e-03, -9.024662809e-03, -9.125439228e-03; steps -1.863e-04, -1.008e-04, rho 0.541; geometric limit -9.244218e-03
+    T(E,E) plain           -8.426048667e-03, -8.601125918e-03, -8.718281669e-03; steps -1.751e-04, -1.172e-04, rho 0.669; geometric limit -8.955248e-03
+    3Do row transformed    -1.049030240e-03, -1.078209439e-03, -1.094246859e-03; steps -2.918e-05, -1.604e-05, rho 0.550; geometric limit -1.113818e-03
+    3Do row plain          -9.282402696e-04, -9.656349180e-04, -9.914896401e-04; steps -3.739e-05, -2.585e-05, rho 0.691; geometric limit -1.049416e-03
+    checks at Omega_D = 3: norm - 1 -2.2e-06, A 1.6e-16, B 1.1e-16, C 1.7e-05, D s_g 3.1e-05, D T 1.4e-04; 158 s
+    checks at Omega_D = 4: norm - 1 -2.2e-06, A 1.6e-16, B 2.9e-16, C 2.7e-05, D s_g 6.8e-05, D T 2.3e-04; 213 s
+    checks at Omega_D = 5: norm - 1 -2.2e-06, A 1.6e-16, B 4.8e-16, C 3.5e-05, D s_g 9.0e-05, D T 2.4e-04; 252 s
+  without U_L:
+    T(N,N) transformed     -2.245707929e-03, -2.249034509e-03, -2.250622028e-03; steps -3.327e-06, -1.588e-06, rho 0.477; geometric limit -2.252071e-03
+    T(N,E) transformed     -2.246173102e-03, -2.249539501e-03, -2.250166524e-03; steps -3.366e-06, -6.270e-07, rho 0.186; geometric limit -2.250310e-03
+    T(E,E) transformed     -8.728131657e-03, -8.967879036e-03, -9.097055864e-03; steps -2.397e-04, -1.292e-04, rho 0.539; geometric limit -9.247970e-03
+    T(E,E) plain           -8.426048667e-03, -8.601125918e-03, -8.718281669e-03; steps -1.751e-04, -1.172e-04, rho 0.669; geometric limit -8.955248e-03
+    3Do row transformed    -1.031586389e-03, -1.069203365e-03, -1.089764614e-03; steps -3.762e-05, -2.056e-05, rho 0.547; geometric limit -1.114552e-03
+    3Do row plain          -9.282402696e-04, -9.656349180e-04, -9.914896401e-04; steps -3.739e-05, -2.585e-05, rho 0.691; geometric limit -1.049416e-03
+    checks at Omega_D = 3: norm - 1 -2.2e-06, A 1.6e-16, B 1.1e-16, C 1.7e-05, D s_g 3.1e-05, D T 1.4e-04; 159 s
+    checks at Omega_D = 4: norm - 1 -2.2e-06, A 1.6e-16, B 2.9e-16, C 2.7e-05, D s_g 6.8e-05, D T 2.3e-04; 214 s
+    checks at Omega_D = 5: norm - 1 -2.2e-06, A 1.6e-16, B 4.8e-16, C 3.5e-05, D s_g 9.0e-05, D T 2.4e-04; 255 s
+  1D^o (Q_C) rows the same in both variants: True; 3D^o plain rows the same: True; largest relative difference of those rows 0.0e+00
+  T(E,E) transformed: each step with U_L over the same step without: 0.777, 0.780
+  3Do row transformed: each step with U_L over the same step without: 0.776, 0.780
+
+Set B: state Omega = 6, order 8, Omega_D = 4, 5, 6; without U_L: run 87's committed trials (do_trials/)
+  with U_L:
+    T(N,N) transformed     -2.217781700e-03, -2.219345289e-03, -2.220162286e-03; steps -1.564e-06, -8.170e-07, rho 0.523; geometric limit -2.221056e-03
+    T(N,E) transformed     -2.241960985e-03, -2.243152490e-03, -2.244231689e-03; steps -1.192e-06, -1.079e-06, rho 0.906; geometric limit -2.254602e-03
+    T(E,E) transformed     -9.014476014e-03, -9.115452704e-03, -9.160394530e-03; steps -1.010e-04, -4.494e-05, rho 0.445; geometric limit -9.196439e-03
+    T(E,E) plain           -8.596283441e-03, -8.712692239e-03, -8.795878623e-03; steps -1.164e-04, -8.319e-05, rho 0.715; geometric limit -9.004171e-03
+    3Do row transformed    -1.075313742e-03, -1.091234527e-03, -1.098187660e-03; steps -1.592e-05, -6.953e-06, rho 0.437; geometric limit -1.103579e-03
+    3Do row plain          -9.648302428e-04, -9.903904193e-04, -1.008732080e-03; steps -2.556e-05, -1.834e-05, rho 0.718; geometric limit -1.055337e-03
+    checks at Omega_D = 4: norm - 1 -9.2e-09, A 1.5e-16, B 1.4e-16, C 3.6e-08, D s_g 8.9e-08, D T 1.5e-06; 320 s
+    checks at Omega_D = 5: norm - 1 -9.2e-09, A 1.5e-16, B 1.6e-16, C 1.5e-07, D s_g 3.4e-07, D T 3.4e-06; 389 s
+    checks at Omega_D = 6: norm - 1 -9.2e-09, A 1.5e-16, B 3.1e-16, C 4.4e-07, D s_g 1.3e-06, D T 8.2e-06; 624 s
+  without U_L:
+    T(N,N) transformed     -2.217781700e-03, -2.219345289e-03, -2.220162286e-03; steps -1.564e-06, -8.170e-07, rho 0.523; geometric limit -2.221056e-03
+    T(N,E) transformed     -2.241702960e-03, -2.242960172e-03, -2.244132858e-03; steps -1.257e-06, -1.173e-06, rho 0.933; geometric limit -2.260402e-03
+    T(E,E) transformed     -8.957571402e-03, -9.086986036e-03, -9.143323746e-03; steps -1.294e-04, -5.634e-05, rho 0.435; geometric limit -9.186757e-03
+    T(E,E) plain           -8.596283441e-03, -8.712692239e-03, -8.795878623e-03; steps -1.164e-04, -8.319e-05, rho 0.715; geometric limit -9.004171e-03
+    3Do row transformed    -1.066325535e-03, -1.086754930e-03, -1.095496976e-03; steps -2.043e-05, -8.742e-06, rho 0.428; geometric limit -1.102036e-03
+    3Do row plain          -9.648302428e-04, -9.903904193e-04, -1.008732080e-03; steps -2.556e-05, -1.834e-05, rho 0.718; geometric limit -1.055337e-03
+    checks at Omega_D = 4: norm - 1 -9.2e-09, A 1.5e-16, B 1.4e-16, C 3.0e-08, D s_g 8.9e-08, D T 1.5e-06; 742 s
+    checks at Omega_D = 5: norm - 1 -9.2e-09, A 1.5e-16, B 1.6e-16, C 1.5e-07, D s_g 3.4e-07, D T 3.4e-06; 889 s
+    checks at Omega_D = 6: norm - 1 -9.2e-09, A 1.5e-16, B 3.1e-16, C 4.4e-07, D s_g 1.3e-06, D T 8.2e-06; 1241 s
+  1D^o (Q_C) rows the same in both variants: True; 3D^o plain rows the same: True; largest relative difference of those rows 0.0e+00
+  T(E,E) transformed: each step with U_L over the same step without: 0.780, 0.798
+  3Do row transformed: each step with U_L over the same step without: 0.779, 0.795
+
+Set C: state Omega = 10, order 8, Omega_D = 4, 5, 6; without U_L: rule PD1's committed rows (pd1_rows/)
+  with U_L:
+    T(N,N) transformed     -2.215997211e-03, -2.217554608e-03, -2.218363377e-03; steps -1.557e-06, -8.088e-07, rho 0.519; geometric limit -2.219237e-03
+    T(N,E) transformed     -2.241486328e-03, -2.242666641e-03, -2.243751416e-03; steps -1.180e-06, -1.085e-06, rho 0.919; geometric limit -2.256068e-03
+    T(E,E) transformed     -9.013239943e-03, -9.114231713e-03, -9.159162049e-03; steps -1.010e-04, -4.493e-05, rho 0.445; geometric limit -9.195171e-03
+    T(E,E) plain           -8.595897568e-03, -8.712229341e-03, -8.795343459e-03; steps -1.163e-04, -8.311e-05, rho 0.714; geometric limit -9.003304e-03
+    3Do row transformed    -1.075053582e-03, -1.090979078e-03, -1.097928031e-03; steps -1.593e-05, -6.949e-06, rho 0.436; geometric limit -1.103307e-03
+    3Do row plain          -9.648090587e-04, -9.903495703e-04, -1.008670580e-03; steps -2.554e-05, -1.832e-05, rho 0.717; geometric limit -1.055164e-03
+    checks at Omega_D = 4: norm - 1 -9.2e-09, A 1.1e-16, B 2.0e-16, C 2.3e-08, D s_g 8.9e-08, D T 1.5e-06; 451 s
+    checks at Omega_D = 5: norm - 1 -9.2e-09, A 1.1e-16, B 2.2e-16, C 1.6e-07, D s_g 3.4e-07, D T 3.4e-06; 559 s
+    checks at Omega_D = 6: norm - 1 -9.2e-09, A 1.1e-16, B 4.4e-16, C 4.5e-07, D s_g 1.3e-06, D T 8.2e-06; 757 s
+  without U_L:
+    T(N,N) transformed     -2.215997211e-03, -2.217554608e-03, -2.218363377e-03; steps -1.557e-06, -8.088e-07, rho 0.519; geometric limit -2.219237e-03
+    T(N,E) transformed     -2.241220254e-03, -2.242465748e-03, -2.243644732e-03; steps -1.245e-06, -1.179e-06, rho 0.947; geometric limit -2.264544e-03
+    T(E,E) transformed     -8.956335068e-03, -9.085770565e-03, -9.142091827e-03; steps -1.294e-04, -5.632e-05, rho 0.435; geometric limit -9.185477e-03
+    T(E,E) plain           -8.595897568e-03, -8.712229341e-03, -8.795343459e-03; steps -1.163e-04, -8.311e-05, rho 0.714; geometric limit -9.003304e-03
+    3Do row transformed    -1.066067468e-03, -1.086502635e-03, -1.095239520e-03; steps -2.044e-05, -8.737e-06, rho 0.428; geometric limit -1.101765e-03
+    3Do row plain          -9.648090587e-04, -9.903495703e-04, -1.008670580e-03; steps -2.554e-05, -1.832e-05, rho 0.717; geometric limit -1.055164e-03
+    checks at Omega_D = 4: norm - 1 -9.2e-09, A 1.1e-16, B 2.0e-16, C 2.3e-08, D s_g 8.9e-08, D T 1.5e-06; 672 s
+    checks at Omega_D = 5: norm - 1 -9.2e-09, A 1.1e-16, B 2.2e-16, C 1.6e-07, D s_g 3.4e-07, D T 3.4e-06; 737 s
+    checks at Omega_D = 6: norm - 1 -9.2e-09, A 1.1e-16, B 4.4e-16, C 4.5e-07, D s_g 1.3e-06, D T 8.2e-06; 1064 s
+  1D^o (Q_C) rows the same in both variants: True; 3D^o plain rows the same: True; largest relative difference of those rows 0.0e+00
+  T(E,E) transformed: each step with U_L over the same step without: 0.780, 0.798
+  3Do row transformed: each step with U_L over the same step without: 0.779, 0.795
+
+Set A without U_L at Omega_D = 3 repeats run 87's do_trials/do_O4_D3_n6.json (rows and forms, bit for bit): True
+Every number here is an estimate from scratch trials. No printed value is used or compared here.
