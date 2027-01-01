@@ -1,8 +1,11 @@
-"""Tests of the U_L trial tool (helium/w5/ul_trial_p.py) and its summary (ul_trial_summary.py), W5 run 89. The tool
+"""Tests of the U_L trial tool (helium/w5/ul_trial_p.py) and its summaries (ul_trial_summary.py, W5 run 89;
+ul_trial_po_summary.py, run 90). The tool
 swaps two of PT1's functions while run 87's D^o tool runs a row; these tests check the new scalar's gradient, that
 only family B's u_E changes, that PT1's functions come back, and (slow) that coef = 0 gives the unchanged tool's
 row bit for bit. The committed scratch trials (three sets; without U_L, set B is run 87's committed trials and set C
-rule PD1's committed rows) and their summary are read, not made again (over an hour of single-thread time)."""
+rule PD1's committed rows) and their summary are read, not made again (over an hour of single-thread time).
+Run 90: the same for PT1's own row (row_po): coef 0 gives pt.row's output bit for bit and U_L changes only the
+'full' 3P^o row (slow); the three trial files against PT1's committed rows; the 3P^o summary and its readings."""
 
 import json
 import shutil
@@ -175,3 +178,95 @@ def test_summary_readings():
             assert all(0 < x < 1 for x in r)
         assert rec["with"]["series"]["T(N,N) transformed"]["values"] == pytest.approx(
             rec["without"]["series"]["T(N,N) transformed"]["values"], rel=1e-12, abs=0)
+
+
+# Run 90: the same trial on PT1's own row (the 3P^o (Q_B) and 1P^o (Q_C) rows), ul_trial_p.row_po, and its summary
+# (ul_trial_po_summary.py). Without U_L: rule PT1's committed production rows at Omega = 6, 8, 10, order 8. Limits are
+# PT1's (pt1_spin_rows_p.py checks (1) to (5), for order 8).
+PO_OMEGAS = (6, 8, 10)
+
+
+@pytest.mark.slow  # three rows at (2, 3), about 10 s
+def test_row_po_coef_zero_is_pt1s_row_and_u_l_changes_only_the_full_3po_row():
+    quiet = lambda *a, **k: None  # noqa: E731
+    a, b, c = ul.row_po(2, n=3, coef=0.0, log=quiet), pt.row(2, n=3, log=quiet), ul.row_po(2, n=3, log=quiet)
+    assert a["variant"] == {"U_L": False, "coef": 0.0, "tool": "ul_trial_p.py on pt_transformed_p.row"}
+    assert c["variant"] == {"U_L": True, "coef": 1.0 / 12.0, "tool": "ul_trial_p.py on pt_transformed_p.row"}
+
+    def strip(d):
+        return {k: v for k, v in d.items() if not k.startswith("seconds") and k != "variant"}
+
+    assert json.dumps(strip(a), default=float) == json.dumps(strip(b), default=float)
+    assert (pt.scalars, pt.terms) == (ul._SCALARS, ul._TERMS)
+    for var in ("full", "nuclear"):
+        for fam in ("3Po", "1Po"):
+            same = c["rows"][var][fam] == b["rows"][var][fam]
+            assert same is not (var == "full" and fam == "3Po"), (var, fam)
+    assert c["forms"]["full"]["3Po"]["T"][0][0] == b["forms"]["full"]["3Po"]["T"][0][0]
+    assert c["forms"]["full"]["3Po"]["T"][1][1] != b["forms"]["full"]["3Po"]["T"][1][1]
+
+
+@pytest.mark.parametrize("omega", PO_OMEGAS)
+def test_committed_po_trials(omega):
+    """Each trial file: its variant, size and settings (PT1's); the checks within PT1's limits for order 8; the
+    numbers U_L must not change equal to PT1's committed row's; the 'full' 3P^o row changed."""
+    u, p = load(f"ul_trials_po/ul_po_O{omega}_n8.json"), load(f"pt1_rows/pt1_O{omega}_n8.json")
+    assert u["variant"] == {"U_L": True, "coef": 1.0 / 12.0, "tool": "ul_trial_p.py on pt_transformed_p.row"}
+    assert "variant" not in p and p["rule"] == "PT1" and u["rule"] == "log"
+    for r in (u, p):
+        assert (r["omega"], r["quadrature_n"], r["chunk"], r["noise_eps"], r["check_b"]) == (omega, 8, 1500, 1e-13, True)
+        assert r["state"] == "2^3P" and abs(r["norm_ratio"] - 1) <= 1e-6
+        assert r["checkA_dev"] <= 1e-12 * r["checkA_scale"]
+        for var in ("full", "nuclear"):
+            for fam in ("3Po", "1Po"):
+                f = r["forms"][var][fam]
+                assert f["checkB_dev"] <= 1e-10 * f["checkB_scale"]
+                assert f["checkC_rel"] <= 1e-3 and f["checkD_sg_dev"] <= 1e-4 and f["checkD_T_rel"] <= 1e-3
+    assert (u["N"], u["E"]) == (p["N"], p["E"])
+    for var, fam in (("full", "1Po"), ("nuclear", "1Po"), ("nuclear", "3Po")):
+        for k in ("row", "row_plain"):
+            assert u["rows"][var][fam][k] == pytest.approx(p["rows"][var][fam][k], rel=1e-12, abs=0)
+    assert u["rows"]["full"]["3Po"]["row_plain"] == pytest.approx(p["rows"]["full"]["3Po"]["row_plain"], rel=1e-12)
+    assert u["forms"]["full"]["3Po"]["T"][0][0] == pytest.approx(p["forms"]["full"]["3Po"]["T"][0][0], rel=1e-12)
+    assert abs(u["rows"]["full"]["3Po"]["row"] - p["rows"]["full"]["3Po"]["row"]) > 1e-6 * abs(
+        p["rows"]["full"]["3Po"]["row"])
+
+
+def _po_copy(tmp_path):
+    import ul_trial_po_summary as S
+    shutil.copytree(W5 / "ul_trials_po", tmp_path / "ul_trials_po")
+    for rel in S.KNOWN:
+        (tmp_path / rel).parent.mkdir(exist_ok=True)
+        shutil.copy(W5 / rel, tmp_path / rel)
+    return S
+
+
+def test_po_summary_reproduces_committed_files(tmp_path, monkeypatch):
+    S = _po_copy(tmp_path)
+    monkeypatch.setattr(S, "HERE", tmp_path)
+    S.main()
+    for name in ("ul_trial_po_summary.json", "ul_trial_po_summary_output.txt"):
+        assert (tmp_path / name).read_text() == (W5 / name).read_text(), name
+
+
+def test_po_summary_refuses_a_changed_pt1_row(tmp_path, monkeypatch):
+    S = _po_copy(tmp_path)
+    bad = tmp_path / "pt1_rows" / "pt1_O8_n8.json"
+    bad.write_text(bad.read_text().replace('"omega": 8', '"omega": 8 ', 1))
+    monkeypatch.setattr(S, "HERE", tmp_path)
+    with pytest.raises(SystemExit, match="pt1_O8_n8.json"):
+        S.main()
+    assert not (tmp_path / "ul_trial_po_summary.json").exists()
+
+
+def test_po_summary_readings():
+    """The committed 3P^o summary: the 24 numbers U_L must not change are PT1's bit for bit; U_L cuts each step of
+    T(E, E) and of the row (ratio below 1), the second step less than the first; T(N, N) is the same."""
+    s = load("ul_trial_po_summary.json")
+    assert s["omega"] == list(PO_OMEGAS) and s["order"] == 8
+    assert s["unchanged_bit_for_bit"] is True and s["unchanged_count"] == 24
+    for r in s["step_with_over_without"].values():
+        assert 0 < r[0] < r[1] < 1
+    assert s["with"]["series"]["T(N,N) transformed"] == s["without"]["series"]["T(N,N) transformed"]
+    w, wo = s["with"]["series"]["3Po row transformed"], s["without"]["series"]["3Po row transformed"]
+    assert w["rho"] > wo["rho"]

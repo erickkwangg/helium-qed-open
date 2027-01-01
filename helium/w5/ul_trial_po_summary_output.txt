@@ -1,0 +1,31 @@
+U_L trial (ul_trial_p.py trial-po): the 3P^o (Q_B) row of 2^3P (PT1's row, variant 'full') and its unit
+forms in the state basis Omega, with U_L (coef 1/12, D13's) and without (PT1's u). Estimates; scratch
+trials, no rule.
+
+State Omega = 6, 8, 10, order 8; with U_L: made in this run (ul_trials_po/); without U_L: rule PT1's committed rows (pt1_rows/, pinned by SHA-256)
+  with U_L:
+    T(N,N) transformed     -3.316900038e-01, -3.316842728e-01, -3.316829883e-01; steps +5.731e-06, +1.284e-06, rho 0.224; geometric limit -3.316826e-01
+    T(N,E) transformed     -2.247168822e-01, -2.247180719e-01, -2.247179805e-01; steps -1.190e-06, +9.143e-08, rho 0.077; geometric limit -2.247180e-01
+    T(E,E) transformed     -2.526254830e-01, -2.534379158e-01, -2.537706021e-01; steps -8.124e-04, -3.327e-04, rho 0.409; geometric limit -2.540013e-01
+    T(E,E) plain           -2.479028688e-01, -2.494470252e-01, -2.503973768e-01; steps -1.544e-03, -9.504e-04, rho 0.615; geometric limit -2.519184e-01
+    3Po row transformed    -1.579199248e-02, -1.592037152e-02, -1.597320816e-02; steps -1.284e-04, -5.284e-05, rho 0.412; geometric limit -1.601016e-02
+    3Po row plain          -1.358192893e-02, -1.414014346e-02, -1.449544306e-02; steps -5.582e-04, -3.553e-04, rho 0.636; geometric limit -1.511756e-02
+    checks at Omega = 6: norm - 1 -9.2e-09, A 3.1e-16, B 1.3e-15, C 2.2e-05, D s_g 1.5e-06 (kinetic 5.0e-05), D T 5.9e-05; 359 s
+    checks at Omega = 8: norm - 1 -9.2e-09, A 3.5e-16, B 3.3e-15, C 5.8e-05, D s_g 3.0e-06 (kinetic 9.0e-05), D T 1.1e-04; 705 s
+    checks at Omega = 10: norm - 1 -9.2e-09, A 4.4e-16, B 4.6e-15, C 1.2e-04, D s_g 9.1e-06 (kinetic 7.0e-05), D T 4.8e-05; 1323 s
+  without U_L:
+    T(N,N) transformed     -3.316900038e-01, -3.316842728e-01, -3.316829883e-01; steps +5.731e-06, +1.284e-06, rho 0.224; geometric limit -3.316826e-01
+    T(N,E) transformed     -2.247157784e-01, -2.247179449e-01, -2.247180259e-01; steps -2.167e-06, -8.098e-08, rho 0.037; geometric limit -2.247180e-01
+    T(E,E) transformed     -2.522356197e-01, -2.532894992e-01, -2.536969530e-01; steps -1.054e-03, -4.075e-04, rho 0.387; geometric limit -2.539538e-01
+    T(E,E) plain           -2.479028688e-01, -2.494470252e-01, -2.503973768e-01; steps -1.544e-03, -9.504e-04, rho 0.615; geometric limit -2.519184e-01
+    3Po row transformed    -1.573023662e-02, -1.589678397e-02, -1.596147449e-02; steps -1.665e-04, -6.469e-05, rho 0.388; geometric limit -1.600256e-02
+    3Po row plain          -1.358192893e-02, -1.414014346e-02, -1.449544306e-02; steps -5.582e-04, -3.553e-04, rho 0.636; geometric limit -1.511756e-02
+    checks at Omega = 6: norm - 1 -9.2e-09, A 3.1e-16, B 1.3e-15, C 2.2e-05, D s_g 1.5e-06 (kinetic 5.0e-05), D T 5.9e-05; 398 s
+    checks at Omega = 8: norm - 1 -9.2e-09, A 3.5e-16, B 3.3e-15, C 5.8e-05, D s_g 3.0e-06 (kinetic 9.0e-05), D T 1.1e-04; 701 s
+    checks at Omega = 10: norm - 1 -9.2e-09, A 4.4e-16, B 4.6e-15, C 1.2e-04, D s_g 9.1e-06 (kinetic 7.0e-05), D T 4.8e-05; 874 s
+  The 24 numbers U_L must not change (3P^o 'nuclear', 1P^o both variants, the plain rows, T(N,N)) are the same in both variants, bit for bit: True; largest relative difference 0.0e+00
+  T(E,E) transformed: each step with U_L over the same step without: 0.771, 0.817
+  3Po row transformed: each step with U_L over the same step without: 0.771, 0.817
+  3P^o row at Omega = 10, with U_L minus without: -1.173e-05
+  A reading only: PT10's row in use (-0.015992641179, u 6.29e-05) has basis term 2|D12| = 6.234e-05; if U_L scaled that step as it scales the step 8 -> 10 (0.817), it would be 5.092e-05 (not computed)
+Every number here is an estimate from scratch trials. No printed value is used or compared here.
