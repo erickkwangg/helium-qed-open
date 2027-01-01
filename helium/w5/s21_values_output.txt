@@ -1,0 +1,25 @@
+W5 task step 5, part 17 (rule S21, s21_spin_pq2.py): rule S20 for 2^3P with the 3F^o (Q_D) spin row from
+rule PQ2 (counted twice, as PS6's)
+Units alpha^7 m. Estimates; E_SE = A + B h2 and E_rad = A_T + B h2 with h2 a symbol (no value used, NOTES 21g).
+Guards: (1) PQ2's file: rule PQ2, row 3Fo (Q_D), its nine checks (1) to (9) all pass: pass; (1) PQ2's value and u: finite, u > 0, its candidate value and u: pass; (1) PQ2's record of PS6's 3Fo (Q_D) row is ps6_value.json's, exactly: pass; (1) PQ2's RA is formed and equals RA formed again from the stored values; minus_ps6 is PQ2 - PS6: pass; (1) PQ2's use clause is met: u(PQ2) < u(PS6), formed again, and PQ2's u_below_ps6 is True: pass; (2) S5 to S20 passed all their guards: pass; (2) QP2's checks pass and its value and u are S20's stored Q57: pass; (2) PT1's file passes rule S11's guard (1): pass; (2) PS7's file passes rule S18's guard (1): pass; (2) PT10's file passes rule S19's guard (1), and its rows are the stored ones: pass; (2) PQ1's file passes rule S20's guard (1), and its row is the stored one: pass; (2) PS6's file passes rule S17's guard (1), and its row is the stored one: pass; (2) the S_HR of 2^3P S20 used is SP7's stored value and u, which S14 stored as not widened: pass; (3) S20's stored parts and S_spin are reproduced; one 3Fo (Q_D) part, PS6's x2; only it changes: pass; (6) S_spin enters E_SE and the total with coefficient 1, and no other term: pass; (7) h2 enters only through E_SE: pass; 2^3P: E4_rule_guards: pass; 2^3P: S_HR_rule: pass; 2^3P: E0_vs_Aznabaev: pass; 2^3P: E4_vs_PYP16: pass; 2^3P: PS1_checks: pass; 2^3P: PS2_checks: pass; 2^3P: PS2_rows_are_3Po_3Do_3Fo: pass; (7) 2^3P: B is rule S6's stored B: pass; (4) rule S20's stored 2^3P values are reproduced with SP7's S_HR, S20's S_spin and QP2's Q57: pass; (5) only S_spin changes from the inputs of (4): pass; (6) each change is the derivative times the change of S_spin; E_VP, E_rad2, E_rad3 exactly (4)'s: pass; (8) joint u_num <= sum of the four u_num: pass
+All guards pass: True
+2^3P S_spin, the parts (row, rule, factor, value, u): rule S21 | rule S20
+  3Po (Q_B)   PT10 x1: -0.015992641179 (u 6.29e-05) | PT10 x1: -0.015992641179 (u 6.29e-05)
+  3Do (Q_B)   PS7 x1: -0.001059056158 (u 5.71e-05) | PS7 x1: -0.001059056158 (u 5.71e-05)
+  1Po (Q_C)   PT10 x1: -0.057030349120 (u 3.32e-07) | PT10 x1: -0.057030349120 (u 3.32e-07)
+  1Do (Q_C)   PS1 x1: -0.000198981406 (u 1.42e-05) | PS1 x1: -0.000198981406 (u 1.42e-05)
+  3Po (Q_D)   PQ1 x2: -0.002424650901 (u 6.09e-06) | PQ1 x2: -0.002424650901 (u 6.09e-06)
+  3Do (Q_D)   PS2 x2: -0.000013247493 (u 2.51e-06) | PS2 x2: -0.000013247493 (u 2.51e-06)
+  3Fo (Q_D)   PQ2 x2: -0.000491933696 (u 3.93e-06) | PS6 x2: -0.000456968967 (u 5.20e-05)
+2^3P S_spin: -0.080140692041 (u 1.596e-04), replacing -0.080070762583 (u 2.557e-04); change -6.992946e-05 (u -9.611e-05)
+  RA (PQ2's reading, reported as its use clause asks; not a guard): consistent (as stored: consistent); PQ2 - PS6 = -3.496e-05 against u(PQ2) + u(PS6) = 5.592e-05; u(PQ2) < u(PS6) (PQ2's use clause, guard 1): True
+  dE/dS_spin: E_SE 1.000000000000, E_VP 0.000000000000, E_rad2 0.000000000000, E_rad3 0.000000000000, total 1.000000000000
+2^3P E_SE: -359.259862460215 (u 8.422e-04); was -359.259792530757 (u 9.384e-04; rule S20); change -6.99295e-5
+2^3P E_VP: -34.3838764362079 (u 1.063e-05); was -34.3838764362079 (u 1.063e-05; rule S20); change 0.0
+2^3P E_rad2: -69.096349846342 (u 1.210e-07); was -69.096349846342 (u 1.210e-07; rule S20); change 0.0
+2^3P E_rad3: 0.213009164860757 (u 3.731e-10); was 0.213009164860757 (u 3.731e-10; rule S20); change 0.0
+2^3P E_SE = A + B h2: A = -359.259862460215 (u 8.422e-04), B = -0.013798147643141 (u 3.16e-09); A = -48914.81061 kHz (u 1.147e-01)
+2^3P E_rad = A_T + B h2: A_T = -462.527079577904 (joint u 8.346e-04; was -462.527009648446, u 9.307e-04); A_T = -62975.09648 kHz (u 1.136e-01; change -0.0095212 kHz)
+2^3P largest u parts of A_T: E4 3.02e-04, Q57 2.22e-04, S_spin 1.60e-04, S_HR 9.01e-05, Q28 2.49e-05
+2^3S: unchanged, rule S13 (s13_values.json).
+He+(1S): rules S5 to S7 (no input changes).
