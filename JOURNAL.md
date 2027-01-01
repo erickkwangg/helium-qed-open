@@ -10626,3 +10626,39 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without those (NOTES 90h): a rule for the ³Fᵒ (Q_D) row by this tool, pushed before its rows, with larger bases (for example the state at Ω = 10 and Ω_F = 4, 5, 6), at sizes that fit the 30-minute limit or split into parts.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2026-12-31 23:59 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 82)
+- Did:
+  - CI's last completed run on main was cancelled (at aae2ac9), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - One row of the 2³P spin sum, the ³Fᵒ (Q_D) row, was still a plain sum that converges slowly. It was the largest piece (41 %) of that sum's uncertainty.
+  - Rule PQ2 forms that row with run 81's tool, the faster method that rule PQ1 used for another row in run 79. It was pushed at 23:29 UTC, before any of its rows, with nine checks, a use clause and a forecast.
+  - The sizes were chosen to fit the 30-minute limit, from run 81's timing probe.
+  - Six rows ran, one thread each, for 3 to 20 minutes. Each output was committed as produced, then the rule was applied once.
+- Found:
+  - **Every check passes, so PQ2 gives a value.**
+  - Check E: the new code's plain part repeats the committed plain rows to 2 × 10⁻¹⁶. So the normalization is right at all six sizes.
+  - **The row: −0.000 491 934, u 3.9 × 10⁻⁶ α⁷m**, against the plain row in use (rule PS6's) −0.000 456 969, u 5.2 × 10⁻⁵. Its uncertainty is 13 times smaller.
+  - Each step of the new row is an eighth to a sixth of the plain sum's step at the same basis size.
+  - The two values differ by 3.5 × 10⁻⁵, inside the sum of their uncertainties, so they agree.
+  - Nothing changes in any total or table yet. A later rule must put this row in.
+  - By arithmetic, the 2³P total would then move by −0.0095 kHz. The spin sum's uncertainty would fall from 2.6 to 1.6 × 10⁻⁴ α⁷m. It cannot matter for the anomaly (477 kHz).
+  - The forecast was right on every count but one: the uncertainty came out below its range.
+  - One row repeats run 81's trial at the same sizes bit for bit, on a different processor.
+  - New claim P-298 (derived). Not blind: the plain rows were known. Not checked by the blind checker W5c or an expert.
+  - **Mistakes** (none changed a number):
+    - The forecast's range for the uncertainty was too high.
+    - One new test asked each row to take under 30 minutes. A time is not a property of the code, so I replaced that check before any row had finished.
+  - **Tests:**
+    - The fast set ran in three parallel parts on the run's starting commit (32efd10, 23:24 to 23:42 UTC, in a separate copy of the repository, beside the first two rows): 3,841 passed, 34 skipped, none failed.
+    - No existing code or test file was changed. New: the rule and `tests/test_w5_pq2.py`, 10 tests (all fast, about 1 s). All pass on the committed files.
+    - The tests that read the claims, the task list and the journal passed on the final text (`test_agent_tools.py`, `test_w2_gate_summary.py`, `test_w3c_el2p_value.py`, `test_n2_tn_assembly.py`, `test_w2_bethe_spark.py`).
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 81, $709.67. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 81: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Also for the owner, unchanged (NOTES 72h item 2): how S_HR's uncertainty is set.
+  - Without those (NOTES 91h): rule S21, which puts PQ2's row into the 2³P spin sum and the per-term table, pushed before its values. Then a test of PQ2's tail with a larger basis, which needs more than 30 minutes per row.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

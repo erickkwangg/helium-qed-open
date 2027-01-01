@@ -7555,3 +7555,109 @@ New claim P-297 (the tool, its tests and its four scratch trials), at `derived`.
 
 - The two (10, 6) probes should cost the same per chunk but differ by 25 % (0.81 and 0.63 s): the four probes shared the cores and timed only 30 chunks, so these estimates are rough, perhaps ±30 %.
 - Peak memory without the matrices: 0.8 to 1.2 GB per process; PS3's rows with them reached 2.0 GB at Ω_F = 8.
+
+## 91. Run 82 (2026-12-31, GitHub Actions run 53054862778; Claude Opus 5.5, max effort)
+
+### 91a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| a760cb7 | Rule PQ2 (`pq2_fo_row_p.py`) and `tests/test_w5_pq2.py`, pushed at 23:29:04 UTC, before any production row (91b). Before the push only its dry run ran (made-up rows, in the tests) |
+| a51a919 | PQ2's six production rows, files as produced (`pq2_rows/`; 91c) |
+| f9e67d0 | PQ2 applied once: `pq2_value.json` and `pq2_value_output.txt`, as produced |
+| 2af8b02 | `tests/test_w5_pq2.py`: one test changed while the rows ran, before any had finished (91f) |
+| (next) | This record, claim P-298, the task entry, the journal entry |
+
+Estimates. E₂ was not touched; the owner's decision (21g) is still pending. Nothing in use changes: no total or table takes PQ2's row yet.
+
+**Why this step.** 90h items 1 and 2 wait for the owner. Item 3's first entry was a rule for the ³Fᵒ (Q_D) row by run 81's tool, pushed before its rows, at sizes that fit the 30-minute limit.
+
+Not blind. Known when PQ2 was written: PS2's to PS6's plain ³Fᵒ rows, values and u (among them the plain rows at all six production sizes, which check E reproduces), rule PQ1 and its results, and run 81's tool, four scratch trials and timing probe. The trial at (6, 2, 8) has the same sizes as one production row, so that row was known in advance (the rule's docstring says so); the production row repeats it bit for bit (91c). Not opened in this run: the printed ³Fᵒ (Q_D) row of Table 3 and every earlier comparison with it.
+
+### 91b. Rule PQ2 (docstring of `pq2_fo_row_p.py`, pushed in a760cb7)
+
+- **Rows**, fixed before the push: run 81's `fo_transformed_qd_p.row` (log rule, double precision, prec 512, chunk 1500, noise 10⁻¹³ with PS3's seed, check D's y PT1's, check B on) at (Ω, Ω_F, order) =
+  - (10, 4, 8), (10, 5, 8), (10, 6, 8): the ³Fᵒ sequence at the state PS3 to PS6 used;
+  - (8, 6, 8): a state step against (10, 6, 8) (PS3's pair);
+  - (6, 2, 8) and (6, 2, 10): a quadrature pair (PS2's sizes).
+  Each has a committed plain row of PS2 or PS3, so check E applies to all six.
+- **Value:** the transformed row V(10, 6, 8).
+- **u**, added linearly: the basis term (the largest of 2|D6|, the geometric tail and the power tail through Ω_F = 4, 5, 6; no value if no p > 0 fits, that is if ρ ≥ ln(6/5)/ln(5/4) = 0.817); the state term 4|V(10, 6, 8) − V(8, 6, 8)| (PS3's); the quadrature term 2|V(6, 2, 10) − V(6, 2, 8)|; the noise term.
+- **Nine checks**, PQ1's with check D's factor 1, check E to 10⁻¹² and check (9) against PS6's committed plain row at (10, 11, 8), the lowest plain row at this state (the plain basis sum is an upper bound on the exact sum).
+- **Reading RA** against PS6's value. **Use clause:** a later rule, pushed before its values, may put PQ2's row in place of PS6's in S_spin(2³P), still counted twice, only if PQ2's u is below PS6's; it must report RA. (PQ1's clause had no condition on u.)
+- **Choices made in this run, and why:**
+  - Ω_F = 6 is the largest size whose row fits the 30-minute limit on one thread (run 81's probe: about 23 minutes).
+  - The quadrature pair is at (6, 2): the pair PS3 used, (10, 6, 10) against (10, 6, 8), would take about 33 minutes.
+  - The state step is PS3's pair, (8, 6, 8), rather than a cheaper one at Ω_F = 4, so that check E covers every row.
+
+### 91c. The rows and the result (`pq2_value_output.txt`; estimates)
+
+- **The rows:** each in a process of its own, one thread, AMD EPYC 9V74, at a760cb7. The fast set ran on three processes beside the first two rows until 23:42. When cores came free I started (6, 2, 8) by hand at 23:50:33 and stopped the waiting script that would have started it after (10, 5, 8). Each row still ran once.
+
+| (Ω, Ω_F, order) | N, N_f | Transformed | Plain (= committed) | check C | check D: s_g; T | check E | Wall time, peak memory |
+|---|---|---|---|---|---|---|---|
+| (10, 4, 8) | 572, 210 | −0.000 488 926 995 | −0.000 411 191 181 | 5.2 × 10⁻⁷ | 2.5 × 10⁻⁶; 4.4 × 10⁻⁵ | 4.9 × 10⁻¹⁸ | 9.0 min, 0.77 GB |
+| (10, 5, 8) | 572, 336 | −0.000 490 790 364 | −0.000 422 965 223 | 6.3 × 10⁻⁷ | 2.1 × 10⁻⁶; 7.6 × 10⁻⁵ | 3.8 × 10⁻¹⁹ | 12.2 min, 0.78 GB |
+| (10, 6, 8) | 572, 504 | **−0.000 491 933 696** | −0.000 432 008 134 | 7.9 × 10⁻⁷ | 2.3 × 10⁻⁶; 6.2 × 10⁻⁵ | 2.2 × 10⁻¹⁷ | 20.4 min, 0.90 GB |
+| (8, 6, 8) | 330, 504 | −0.000 491 938 132 | −0.000 432 008 876 | 8.1 × 10⁻⁷ | 2.3 × 10⁻⁶; 6.2 × 10⁻⁵ | 2.0 × 10⁻¹⁶ | 18.5 min, 0.77 GB |
+| (6, 2, 8) | 168, 60 | −0.000 476 957 392 | −0.000 372 092 282 | 2.2 × 10⁻⁷ | 6.1 × 10⁻⁷; 1.1 × 10⁻⁵ | 3.8 × 10⁻¹⁹ | 3.1 min, 0.29 GB |
+| (6, 2, 10) | 168, 60 | −0.000 476 957 405 | −0.000 372 092 282 | 5.1 × 10⁻¹⁰ | 3.2 × 10⁻⁹; 6.9 × 10⁻⁸ | 4.3 × 10⁻¹⁹ | 4.8 min, 0.45 GB |
+
+- Check E is in absolute units (the rows are about 4 × 10⁻⁴); the largest, at (8, 6, 8), is 4.5 × 10⁻¹³ relative.
+- **Every check passes:** (1) norm 9.2 × 10⁻⁹; (2) splits 5.8 × 10⁻¹⁶ and 1.1 × 10⁻¹⁶; (3) check B 5.5 × 10⁻¹⁶; (4) check C 8.1 × 10⁻⁷ (order 8) and 5.1 × 10⁻¹⁰ (order 10); (5) check D 2.5 × 10⁻⁶ (s_g) and 7.6 × 10⁻⁵ (transformed = plain), against 10⁻⁴ and 10⁻³; (6) check E 2.0 × 10⁻¹⁶ against 10⁻¹²; (7) ρ = 0.614; (8) |D6| = 1.14 × 10⁻⁶ against the plain rows' 9.04 × 10⁻⁶; (9) value − u = −0.000 495 864, below PS6's −0.000 456 969.
+- **Value: ³Fᵒ (Q_D) = −0.000 491 933 696, u 3.93 × 10⁻⁶**, entering E_SE twice. The u comes from:
+  - the basis term 3.91 × 10⁻⁶, the power tail (p = 1.41; 2|D6| is 2.29 × 10⁻⁶, the geometric tail 1.82 × 10⁻⁶);
+  - the state term 1.8 × 10⁻⁸;
+  - the quadrature term 2.7 × 10⁻¹¹;
+  - the noise term 1.2 × 10⁻¹³.
+- The steps are D5 = −1.86 × 10⁻⁶ and D6 = −1.14 × 10⁻⁶. The plain rows' are −1.18 × 10⁻⁵ and −9.04 × 10⁻⁶ (ρ = 0.768).
+- **RA: consistent.** PQ2 − PS6 = −3.50 × 10⁻⁵, against the sum of their u, 5.59 × 10⁻⁵ (PS6: −0.000 456 969, u 5.20 × 10⁻⁵).
+- **Use clause: met.** PQ2's u is 13 times smaller than PS6's.
+- The production row at (6, 2, 8) equals run 81's trial at the same sizes bit for bit (−0.000 476 957 391 642 821), on another processor (AMD here, Intel there).
+- **The forecast** was right on every count but one:
+  - checks (1) to (9) pass; check D's transformed = plain at (10, 6, 8) is 6.2 × 10⁻⁵, inside the forecast 10⁻⁵ to 10⁻³;
+  - the rows fall with Ω_F and lie below the plain rows; V(10, 6, 8) is inside the forecast −0.000 510 to −0.000 485;
+  - ρ = 0.614, below 0.80; the basis term is the largest part of u; the state and quadrature terms are below 10⁻⁶;
+  - **missed:** u = 3.93 × 10⁻⁶ is below the forecast range (5 × 10⁻⁶ to 6 × 10⁻⁵). The forecast's "below PS6's u" holds;
+  - RA reads 'consistent'; the (10, 6, 8) row took 20.4 minutes, against "under 30" (the probe said about 23).
+
+### 91d. What this shows (readings, not results)
+
+- **With u_D, the ³Fᵒ (Q_D) row converges much faster.** Its steps are 16 % and 13 % of the plain steps at the same sizes. Through Ω_F = 4, 5, 6 the local power is 1.41; the plain rows' is 0.30 at the same sizes (PS6's `local_power` 4-5-6). The row's u falls 13-fold, from PS6's 5.20 × 10⁻⁵ to 3.93 × 10⁻⁶.
+- The correction term (−2⟨a|u⟩ + ⟨g|u⟩, in T) is the same to seven digits at all three Ω_F at Ω = 10 (4.215 454 × 10⁻³). It depends only on the state. The basis part carries the remaining tail.
+- PQ2's value lies 6.0 × 10⁻⁵ below the plain row at the same sizes and 3.50 × 10⁻⁵ below PS6's plain row at Ω_F = 11. PS6's power law put the limit at −0.000 508 9; PQ2's puts it at −0.000 495 8. The two differ by 1.3 × 10⁻⁵, inside PS6's u, not inside PQ2's. The plain rows' local power rose with Ω_F (0.30 at 4-5-6, 0.66 at 9-10-11), so PS6's p = 0.66 tail is probably too long. That reading favours PQ2's limit; it is not a test.
+- Run 81's trial rows, not rows of any rule, give earlier steps: −7.9 × 10⁻⁶ from Ω_F 2 to 3 and −4.1 × 10⁻⁶ from 3 to 4 (with the state also changing). The step ratios 0.52, 0.46 and 0.61 are near a p = 1.4 law's 0.43, 0.54 and 0.62, but not close. So PQ2's tail is a fit through three rows only (91e).
+- **Arithmetic, applied by no rule.** Suppose a later rule puts PQ2's row into S_spin(2³P) in place of PS6's, counted twice, with coefficient 1 in E_SE and the total, as S11 to S20 do. Then:
+  - S_spin and the 2³P total move by 2 × (−3.50 × 10⁻⁵) = −6.99 × 10⁻⁵ α⁷m, which is −0.0095 kHz;
+  - S_spin's u, added linearly over its rows, falls by 9.61 × 10⁻⁵, from 2.56 to 1.60 × 10⁻⁴;
+  - the 2³P total's joint u falls from 0.931 × 10⁻³ to about 0.835 × 10⁻³ (0.127 to about 0.114 kHz), if it moves with S_spin's u as it did under S20;
+  - the ³Fᵒ (Q_D) row's share of S_spin's u falls from 41 % to 5 %. S_spin's largest parts are then PT10's ³Pᵒ (Q_B) row (6.3 × 10⁻⁵) and PS7's ³Dᵒ (Q_B) row (5.7 × 10⁻⁵). S_spin drops to third in the 2³P total's u, after E4 (3.02 × 10⁻⁴) and Q₅₇ (2.22 × 10⁻⁴).
+  - It cannot matter for the anomaly (0.477 MHz).
+
+### 91e. Limits
+
+- **The basis term rests on three rows at small Ω_F** (4, 5, 6), so the power tail is a fit of three points. A row at Ω_F = 7 or 8 would test it: by run 81's probe, (10, 8, 8) takes about 43 minutes, so it needs its quadrature split into parts (as PT10 did) or a `needs-spark` task.
+- **The quadrature term is measured at (6, 2)**, not at the value's sizes. At (10, 6) PS3's plain rows at orders 8 and 10 differ by 8.8 × 10⁻¹³, and at (6, 2) the whole transformed row changes by 1.4 × 10⁻¹¹ from order 8 to 10. That makes a large order error at (10, 6, 8) unlikely, but this run did not measure it.
+- Double-precision quadrature, as PQ1 used; check D at 6.2 × 10⁻⁵ bounds the assembly's rounding and quadrature at the value's sizes far below the u.
+- Not blind (91a). Not checked by W5c or an expert.
+
+### 91f. Mistakes and corrections in run 82
+
+- **The forecast's range for u was wrong.** It said 5 × 10⁻⁶ to 6 × 10⁻⁵; u is 3.93 × 10⁻⁶. I had guessed the transformed steps from run 81's trials, which had a third of the plain step; at Ω_F 4 to 6 they are a sixth to an eighth. No number changes.
+- **A test bound that tested a time, not code.** The committed-rows test, pushed with the rule, asked each row to take under 30 minutes. A time is not a property of the code, and contention could break it. I replaced it, while the rows ran and before any had finished, with checks of each row's committed plain reference and basis size (2af8b02).
+- Caught before the push: my dry-run test first expected a quadrature term of 2 × 10⁻¹⁴ from made-up rows that differ by 10⁻¹¹. The code was right; the test's arithmetic was wrong.
+- None else found.
+
+### 91g. Status of the claims
+
+New claim P-298 (rule PQ2 and its value), at `derived`. Nothing in use changes: P-296 (S20) stands. The ³Fᵒ (Q_D) row in use is still PS6's (P-281, in use since S17, P-282). Not checked by W5c or an expert.
+
+### 91h. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **For the owner (72h item 2):** how S_HR's u is set; unchanged.
+3. **Without those:**
+   - **Rule S21**, pushed before its values: rule S20 re-applied for 2³P with PQ2's ³Fᵒ (Q_D) row in S_spin in place of PS6's, still counted twice, as PQ2's use clause allows; it reports RA; everything else S20's. Then the per-term table switched to it: 2³P's E_SE and total from S21, its ³Fᵒ (Q_D) row from PQ2, with S20's values and PS6's row kept on record. 91d has the arithmetic of its effect.
+   - A test of PQ2's tail: a transformed row at Ω_F = 7 or 8, with the quadrature split into parts or as a `needs-spark` task (91e).
+   - As before: the ³Dᵒ row at Ω_D = 13 or the ¹Dᵒ row, each in a run of its own; the ³Fᵒ plain row at Ω_F = 12 and double-double rows for a fourth 2³S step (both `needs-spark`). After S21, PT10's ³Pᵒ (Q_B) and PS7's ³Dᵒ (Q_B) rows would be S_spin's largest u parts.
+   - All small against the anomaly: S_spin(2³P)'s whole u is 2.56 × 10⁻⁴ α⁷m, about 0.035 kHz.
