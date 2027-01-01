@@ -10764,3 +10764,36 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without those (NOTES 94h): Q₅₇ of 2³P on a larger basis, as a `needs-spark` sub-task; the spin sum's largest rows on larger bases; a test of PQ2's tail.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2027-01-01 01:52 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 86)
+- Did:
+  - CI's last completed run on main was cancelled (at babaf92), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - The largest part of the 2³P total's uncertainty is now one input, Q₅₇ (0.030 of 0.075 kHz). Its value comes from a basis of size Ω = 16. Only a row one size larger (Ω = 18) can sharpen it.
+  - That row needs about 40 minutes and 17 GB of memory, more than this runner allows (30 minutes, 15 GB).
+  - So I wrote rule QP3 for it and pushed it at 01:40 UTC, before any of its rows. It is rule QP2's method one size further, with one new term for rounding.
+  - I added sub-task W5a, tagged `needs-spark`, which makes QP3's rows on the DGX Spark. A later W5 run applies the rule.
+- Found:
+  - **Rounding grows fast with the basis** (a reading of QP2's committed rows). The computed norm of the state misses its exact norm by 2.5 × 10⁻¹², 4 × 10⁻¹¹ and 10⁻⁹ at sizes 12, 14 and 16. From size 14 on it is the same at two quadrature orders, so it is rounding in ordinary double precision, not the quadrature.
+  - At size 16 that rounding is about 1.3 × 10⁻⁷ in Q₅₇, which matches a small oddity in QP2's committed rows.
+  - Extrapolated to size 18, it is about as large as the gain the larger basis should bring. So QP3 adds the rounding to its uncertainty, and gives no value if the rounding exceeds the last basis step. I give about even odds that it gives no value.
+  - If QP3 gives a value, the 2³P total's uncertainty falls from 0.075 to about 0.061 kHz. It cannot matter for the anomaly (477 kHz).
+  - No new claim: a rule and a sub-task, no row and no value.
+  - **Mistakes** (none changed a number; all fixed before the push):
+    - My first draft compared energies at only 15 digits, so a check meant for 20 digits could never fail. A new test caught it.
+    - A first comparison with QP2 could only ever say "consistent", so I removed it.
+  - **Tests:**
+    - The fast set ran in three parallel parts on the run's starting commit (4c9cace, 01:28 to 01:48 UTC, in a separate copy of the repository, beside the rule's work): 3,935 passed, 34 skipped, none failed.
+    - No existing code or test file was changed. New: the rule and `tests/test_w5_qp3.py`, 21 tests (20 fast, about 1 s; one slow, 87 s). All pass.
+    - All W5 fast tests (103 files) on the final code (0d0fc77, with this record's text; 01:52 to 01:58 UTC), in three parallel parts: 1,547 passed, 28 skipped, none failed.
+    - The tests that read the claims, the task list and the journal passed on the final text (`test_agent_tools.py`, `test_w2_gate_summary.py`, `test_w3c_el2p_value.py`, `test_n2_tn_assembly.py`, `test_w2_bethe_spark.py`).
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 85, $738.40. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 85: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Also for the owner, unchanged (NOTES 72h item 2): how S_HR's uncertainty is set.
+  - Also for the owner: whether to run W5a on the DGX Spark (about an hour; optional, and low in value).
+  - Without those (NOTES 95h): the spin sum's largest rows on larger bases; a test of PQ2's tail.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

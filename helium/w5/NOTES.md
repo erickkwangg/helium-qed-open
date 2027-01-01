@@ -7911,3 +7911,78 @@ Tests:
    - Q₅₇ of 2³P, now the largest part of the 2³P total's u (2.22 × 10⁻⁴ α⁷m, 0.030 kHz): a row at Ω = 18 under a rule pushed first, as a `needs-spark` sub-task (QP2's code at Ω = 18; to be read first for memory and time).
    - S_spin's Q_B rows, PT10's ³Pᵒ (6.3 × 10⁻⁵) and PS7's ³Dᵒ (5.7 × 10⁻⁵), on larger bases (split into parts, or `needs-spark`); a test of PQ2's tail, as 92h listed.
    - For W3, not this task: W3's D_1 of 2³P uses the same E4 (93h); that is W3's decision.
+
+## 95. Run 86 (2027-01-01, GitHub Actions run 53069101007; Claude Opus 5.5, max effort)
+
+### 95a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 4e7a589 | Rule QP3 (`qp3_q57_p.py`): Q₅₇ of 2³P at Ω = 18; pushed at 01:40:52 UTC, before any of its rows (95c). Before the push only its dry run (made-up rows; it writes nothing) and a smoke run of its rows command at (Ω, order) = (4, 4) into a scratch folder ran |
+| 0d0fc77 | `tests/test_w5_qp3.py` |
+| (next) | This record, the sub-task W5a, the task entry, the journal entry |
+
+Estimates. E₂ was not touched; the owner's decision (21g) is still pending. This is 94h item 3's first entry. No row, value or comparison was made, and nothing in use changes.
+
+Not blind. Known when QP3 was written: QP1's and QP2's rows and values of 2³P, QS1's of 2³S, H5's and H3's stored Ω = 18 energy, N and Q1 of 2³P, and that QP2 agreed with PYP21 Table 4 (39c). No Q₅₇ row of 2³P at Ω = 18 by H5's route (integration by parts) exists; none was computed.
+
+### 95b. Why the DGX Spark
+
+- QP2's u (1.646 × 10⁻⁵) is its basis part, 1.420 × 10⁻⁵ (the last step, Ω = 14 to 16; with step ratio 0.249 the geometric tail is a third of the step, so the tail function's floor, the step itself, sets it), plus its order part, 2.26 × 10⁻⁶. Only a row at Ω = 18 can cut the basis part.
+- Cost, estimated from committed records, not measured: QP2's Ω = 16 solve took 1,033 s and peaked at 9.2 GB (39b, 39f). H5's runs at Ω = 16 and 18 (solve and operators; `results_h5_23P.json`) took 674 s and 1,603 s, a ratio of 2.38. Memory goes as N²: (2660/1938)² = 1.88.
+- So the Ω = 18 solve needs about 41 minutes and 17 GB on one core of the cloud runner's kind, against CLAUDE.md's 30-minute limit and this runner's 15 GB. Its three quadratures add about 4 minutes each.
+- Hence sub-task W5a, tagged `needs-spark`, which runs the rule's rows command there.
+
+### 95c. Rule QP3 (docstring of `qp3_q57_p.py`, pushed in 4e7a589)
+
+- **Route:** QP2's and H5's, unchanged: `q57_log.run_one` on `states.solve_state` (512 bits). One solve per Ω serves every order. Each row records the machine, the versions, the times and the process's peak memory.
+- **Rows:** (18, 12), (18, 10), (18, 8), from one Ω = 18 solve; QP2's committed (14, 12) and (16, 12). A reproduction row (12, 12), made on the machine of the Ω = 18 rows, is used only in check (2).
+- **Value:** Q₅₇ of the row (18, 12).
+- **u, added linearly:** the basis part (`assemble_h3.basis_uncertainty` on Ω = 14, 16, 18 at order 12, as QP2); the order part (the same function on orders 8, 10, 12 at Ω = 18); and **a new noise part, |L2| ε of the value row**, with ε = |norm_quadrature/norm_exact − 1| (95d).
+- **Eight checks** (any failure: no value, and S22 keeps QP2's): (1) every row QP3 computed is the state H3 and H5 solved (rule, state, Ω, n, N, and the energy to 10⁻²⁰ against `results_h5_23P.json`); (2) the row (12, 12) repeats QP2's committed one, Q₅₇ and L2 to 10⁻⁷; (3) ε ≤ 10⁻⁷ in each row QP3 computed; (4) f(0) is H3's exact Q1 to 10⁻¹²; (5) the basis steps fall; (6) the order steps fall at Ω = 18; (7) the noise part is below the last basis step; (8) QP2's two rows are those of QP2's value, and QP2's checks pass.
+- No reading against QP2 is formed: QP3 − QP2 is the last basis step, which u's basis part covers by construction.
+- **Use clause:** a later rule, pushed before its values, may put QP3's value and u in place of QP2's only if QP3's u is below QP2's (1.646 × 10⁻⁵).
+- **The rows command** refuses, in the rule's own folder, any row that is not the rule's and any row file that exists already; a scratch folder takes anything. `value` writes nothing unless every row is there. `repro` runs checks (1) to (4) on the reproduction row alone, so the Spark can stop early.
+
+### 95d. The noise part: what the committed rows show (readings, not results)
+
+| Ω | ε at order 12 | ε at order 10 | \|L2\| ε at order 12 | order step 10 → 12 |
+|---|---|---|---|---|
+| 12 | 2.48 × 10⁻¹² | 2.39 × 10⁻¹¹ | 3.1 × 10⁻¹⁰ | 2.1409 × 10⁻⁶ |
+| 14 | 3.97 × 10⁻¹¹ | 7.36 × 10⁻¹¹ | 4.9 × 10⁻⁹ | 2.1402 × 10⁻⁶ |
+| 16 | 1.03 × 10⁻⁹ | 1.24 × 10⁻⁹ | 1.28 × 10⁻⁷ | 2.2624 × 10⁻⁶ |
+
+- At order 10, ε is about 2.6 × 10⁻¹¹ at every Ω from 6 to 12 (H5's rows): the quadrature's own floor at that order. At order 12 it falls to 2.5 × 10⁻¹² at Ω = 12.
+- From Ω = 14 on, ε is about the same at orders 10 and 12, and grows 16-fold, then 26-fold, per basis step. So it is rounding in the double-precision evaluation of the state (`hessian.Evaluator2`, float coefficients), not the quadrature order.
+- The order step at Ω = 16 differs from those at Ω = 12 and 14 by 1.2 × 10⁻⁷, about |L2| ε there. At Ω = 14, |L2| ε (4.9 × 10⁻⁹) bounds the 7 × 10⁻¹⁰ difference. So |L2| ε is a fair size for the rounding part of Q₅₇, formed from the row itself, with no reference value.
+- QP2's u had no such term. At its value row it would be 1.28 × 10⁻⁷, under 1 % of its u, so QP2's value stands as it is.
+- **Forecast** (stated in the rule, before any row): ε(18, 12) about 2.5 × 10⁻⁸ (10⁻⁸ to 10⁻⁷), so a noise part about 3 × 10⁻⁶, about the size of the expected step 16 → 18 (−3.5 × 10⁻⁶ if the step ratio 0.249 holds). So check (7) has about even odds; (5) and (6) could fail too. If all pass, u is near 9 × 10⁻⁶, about half QP2's.
+- **Effect, if a later rule used it** (arithmetic; dA_T/dQ₅₇ = 13.46 from S22's record): the 2³P total would move by about −5 × 10⁻⁵ α⁷m (−0.006 kHz), Q₅₇'s part of its u would fall from 2.2 × 10⁻⁴ to about 1.2 × 10⁻⁴, and the joint u (a linear sum of parts, as in S22) from 0.553 × 10⁻³ to about 0.45 × 10⁻³ α⁷m (0.075 to about 0.061 kHz). This cannot matter for the anomaly (477 kHz).
+
+### 95e. Limits
+
+- The Spark's time and memory are estimates from other runs' records, not measured at Ω = 18.
+- The noise part is a size, not a bound. Its link to Q₅₇'s rounding rests on the Ω = 14 and 16 rows only.
+- If check (7) fails, H5's double-precision route has reached its end for Q₅₇ of 2³P. A further step would need the state evaluated in higher precision (long double or double-double), which is new code. On the Spark (aarch64), numpy's long double is software quad precision, so it is much slower there.
+
+### 95f. Mistakes and corrections in run 86
+
+All were found and fixed before the push or the commit they concern. No number changed, and no row exists.
+- My first draft of the rule compared the energies in check (1) at mpmath's default 15 digits, so its 10⁻²⁰ test could not fail. QP2 sets 40 digits first; I had dropped that line. A new test (an energy 1.2 × 10⁻¹⁸ off) caught it; the pushed rule works at 40 digits, and a test now checks the edge (1.6 × 10⁻²⁰ fails, 5 × 10⁻²⁴ passes).
+- My first draft had a reading RA of QP3 against QP2. It could only ever read "consistent", since QP3 − QP2 is the last basis step and u is at least that step. I removed it before the push.
+- One draft test of the use clause's edge used an order step too small to push u above QP2's; I made the step larger.
+- The slow test's docstring first said "about 3 minutes", a guess; it took 87 s. Fixed before the test file's commit.
+
+### 95g. Status of the claims
+
+No new claim: this run made a rule and a sub-task, with no row and no value. P-244 (QP2) and P-301 (S22) stand as written.
+
+Tests: `tests/test_w5_qp3.py`, 21 tests (20 fast, about 1 s; one slow, 87 s on this runner beside the fast set), all passing. On made-up rows (the dry run's) in a temporary folder, they cover: the value and the three parts of u by hand; the use clause and its edge; each of the eight checks failing on its own, each a clean stop with no value; the rows command's guard; that `value` and `repro` write nothing without rows; that the dry run writes nothing; and (slow) that the rows command end to end repeats H5's committed (6, 10) row (Q₅₇ and L2 to 10⁻⁹). One test asks that any rows committed later are the rule's own.
+
+### 95h. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **For the owner (72h item 2):** how S_HR's u is set; unchanged.
+3. **For the owner:** whether to run W5a on the DGX Spark. It is optional and low in value (about even odds that check (7) fails; if the forecast holds, it takes 0.014 kHz off the 2³P total's u of 0.075 kHz).
+4. **Once W5a's rows are committed:** apply QP3 (`python helium/w5/qp3_q57_p.py value`) and commit its files as produced. If its use clause is met, rule S23 (S22 re-applied with QP3's Q₅₇), pushed before its values, then the table; an exploratory comparison with PYP21 Table 4 after QP3's value is pushed.
+5. **Without those** (all far below the anomaly): S_spin's Q_B rows, PT10's ³Pᵒ and PS7's ³Dᵒ, on larger bases (split into parts, or `needs-spark`); a test of PQ2's tail, as 92h listed.
