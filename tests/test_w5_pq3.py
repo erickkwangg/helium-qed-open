@@ -217,3 +217,13 @@ def test_the_committed_value_is_the_rule_applied_to_the_committed_rows():
                               json.loads(R.pq2.VALUE_FILE.read_text())["result"], R.known_files_ok())
     assert json.loads(R.VALUE_FILE.read_text()) == json.loads(json.dumps(data))
     assert R.OUTPUT_FILE.read_text() == text
+
+
+def test_the_law_through_456_is_pq2s_on_its_committed_rows():
+    """PQ3's power_law through Omega_F = 4, 5, 6 on PQ2's committed rows gives PQ2's committed p, power tail and
+    rho, bit for bit (PQ2's formula moved up by two is the same formula)."""
+    rows = R.pq2.load_rows()
+    d = json.loads(R.pq2.VALUE_FILE.read_text())["result"]
+    law = R.power_law(*(rows[(10, f, 8)]["row"]["row"] for f in (4, 5, 6)), 6)
+    assert law["p"] == d["p"] and law["tail"] == d["power_tail"] and law["rho"] == d["rho"]
+    assert law["D_prev"] == d["D5"] and law["D"] == d["D6"]

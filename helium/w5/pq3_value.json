@@ -1,0 +1,120 @@
+{
+ "rule": "PQ3",
+ "checks": {
+  "(0) known files, parts": [
+   true,
+   "SHA-256 as pinned: pq2_rows/pq2_O10_F4_n8.json yes, pq2_rows/pq2_O10_F5_n8.json yes, pq2_rows/pq2_O10_F6_n8.json yes, pq2_rows/pq2_O6_F2_n10.json yes, pq2_rows/pq2_O6_F2_n8.json yes, pq2_rows/pq2_O8_F6_n8.json yes, pq2_value.json yes; PQ2's value is its row V(10, 6, 8): True"
+  ],
+  "(1) norm": [
+   true,
+   "max |norm_ratio - 1| = 9.2e-09"
+  ],
+  "(2) check A": [
+   true,
+   "split of X 5.4e-16, of u_D 3.8e-17 (relative)"
+  ],
+  "(3) check B": [
+   true,
+   "max relative difference 5.3e-16"
+  ],
+  "(4) check C": [
+   true,
+   "max relative difference 9.0e-07 (order 8)"
+  ],
+  "(5) check D": [
+   true,
+   "s_g 4.8e-06, transformed = plain 9.3e-05 (relative)"
+  ],
+  "(6) check E": [
+   true,
+   "committed plain rows found for all rows: True; max |plain - committed| = 6.1e-15; references: ps3_rows/ps3_O10_F7_n8.json, ps3_rows/ps3_O10_F8_n8.json"
+  ],
+  "(7) negative, rho < 1": [
+   true,
+   "T, T_plain < 0 in both new rows: True; rho_8 = 0.696"
+  ],
+  "(8) helps, noise small": [
+   true,
+   "|D8| 5.26e-07 against plain 5.76e-06; noise 3.0e-12 against 1 % of |value| 4.9e-06"
+  ],
+  "(9) below the plain bound": [
+   true,
+   "value - u = -0.000495575247 against PS6's plain (10, 11, 8) row -0.000456968967"
+  ]
+ },
+ "row": "3Fo (Q_D)",
+ "result": {
+  "test": "holds",
+  "T1": true,
+  "T2": true,
+  "value": -0.0004932150074522421,
+  "u": 2.3602393382265754e-06,
+  "candidate_value": -0.0004932150074522421,
+  "candidate_u": 2.3602393382265754e-06,
+  "u_parts": {
+   "basis": 2.3424624685762092e-06,
+   "state": 1.774657456578288e-08,
+   "quadrature": 2.7286006462103052e-11,
+   "noise": 3.00907812122303e-12
+  },
+  "rows": {
+   "4": -0.0004889269953103769,
+   "5": -0.0004907903640928488,
+   "6": -0.0004919336958246243,
+   "7": -0.0004926891592231964,
+   "8": -0.0004932150074522421
+  },
+  "rows_plain_new": {
+   "7": -0.0004391448951975013,
+   "8": -0.000444908521480192
+  },
+  "steps": {
+   "5": -1.8633687824719594e-06,
+   "6": -1.1433317317755117e-06,
+   "7": -7.554633985720803e-07,
+   "8": -5.258482290457309e-07
+  },
+  "D8_plain": -5.763626282690739e-06,
+  "law_678": {
+   "D_prev": -7.554633985720803e-07,
+   "D": -5.258482290457309e-07,
+   "rho": 0.6960604974902151,
+   "p": 1.5166511210880684,
+   "c": 5.487127889218882e-05,
+   "tail": 2.3424624685762092e-06,
+   "limit": -0.0004955574699208184
+  },
+  "law_567": {
+   "D_prev": -1.1433317317755117e-06,
+   "D": -7.554633985720803e-07,
+   "rho": 0.6607560846744804,
+   "p": 1.460374337256829,
+   "c": 5.130538285766548e-05,
+   "tail": 2.9922883567377626e-06,
+   "limit": -0.0004956814475799341
+  },
+  "law_456": {
+   "D_prev": -1.8633687824719594e-06,
+   "D": -1.1433317317755117e-06,
+   "rho": 0.613583173943034,
+   "p": 1.4059639592195783,
+   "c": 4.859160898245442e-05,
+   "tail": 3.91298935964628e-06,
+   "limit": -0.0004958466851842706
+  },
+  "pq2_law_forecast": {
+   "D7": -7.62457370987474e-07,
+   "D8": -5.392768587919855e-07
+  },
+  "corrections": {
+   "7": 0.0042154543664973225,
+   "8": 0.004215454366497328
+  },
+  "pq2_value": -0.0004919336958246243,
+  "pq2_u": 3.930763336085802e-06,
+  "minus_pq2": -1.2813116276178113e-06,
+  "RA": "consistent",
+  "use_allowed": true,
+  "u_below_pq2": true
+ }
+}

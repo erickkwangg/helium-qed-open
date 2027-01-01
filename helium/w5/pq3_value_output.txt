@@ -1,0 +1,32 @@
+Rule PQ3: a test of PQ2's tail (the 3F^o (Q_D) spin row of 2^3P) by rows at Omega_F = 7 and 8, and a value at Omega_F = 8 (estimates)
+
+Checks:
+  (0) known files, parts: pass (SHA-256 as pinned: pq2_rows/pq2_O10_F4_n8.json yes, pq2_rows/pq2_O10_F5_n8.json yes, pq2_rows/pq2_O10_F6_n8.json yes, pq2_rows/pq2_O6_F2_n10.json yes, pq2_rows/pq2_O6_F2_n8.json yes, pq2_rows/pq2_O8_F6_n8.json yes, pq2_value.json yes; PQ2's value is its row V(10, 6, 8): True)
+  (1) norm: pass (max |norm_ratio - 1| = 9.2e-09)
+  (2) check A: pass (split of X 5.4e-16, of u_D 3.8e-17 (relative))
+  (3) check B: pass (max relative difference 5.3e-16)
+  (4) check C: pass (max relative difference 9.0e-07 (order 8))
+  (5) check D: pass (s_g 4.8e-06, transformed = plain 9.3e-05 (relative))
+  (6) check E: pass (committed plain rows found for all rows: True; max |plain - committed| = 6.1e-15; references: ps3_rows/ps3_O10_F7_n8.json, ps3_rows/ps3_O10_F8_n8.json)
+  (7) negative, rho < 1: pass (T, T_plain < 0 in both new rows: True; rho_8 = 0.696)
+  (8) helps, noise small: pass (|D8| 5.26e-07 against plain 5.76e-06; noise 3.0e-12 against 1 % of |value| 4.9e-06)
+  (9) below the plain bound: pass (value - u = -0.000495575247 against PS6's plain (10, 11, 8) row -0.000456968967)
+
+Rows (10, Omega_F, 8), transformed (F = 4, 5, 6 PQ2's; 7, 8 this rule's):
+    F = 4: -0.000488926995
+    F = 5: -0.000490790364 | step -1.863e-06
+    F = 6: -0.000491933696 | step -1.143e-06
+    F = 7: -0.000492689159 | step -7.555e-07 | plain -0.000439144895
+    F = 8: -0.000493215007 | step -5.258e-07 | plain -0.000444908521
+  law through 4, 5, 6 (PQ2's): rho 0.614, p 1.406, tail 3.913e-06, limit -0.000495846685
+  law through 5, 6, 7: rho 0.661, p 1.460, tail 2.992e-06, limit -0.000495681448
+  law through 6, 7, 8: rho 0.696, p 1.517, tail 2.342e-06, limit -0.000495557470
+  PQ2's law continued: D7 -7.625e-07 (row -7.555e-07), D8 -5.393e-07 (row -5.258e-07)
+
+Test of PQ2's tail: T1 (steps keep falling) True; T2 (limit through 6, 7, 8 inside PQ2's -0.000491933696 +- 3.93e-06) True
+  => test: holds
+
+Value: candidate -0.000493215007, u 2.36e-06 (basis 2.34e-06, state 1.77e-08, quadrature 2.73e-11, noise 3.01e-12)
+  => 3Fo (Q_D): value -0.000493215007, u 2.36e-06
+  RA: PQ3 - PQ2 = -1.281e-06 (PQ2 -0.000491933696, u 3.93e-06): consistent
+  Use clause: met, a later rule may put PQ3's row in place of PQ2's
