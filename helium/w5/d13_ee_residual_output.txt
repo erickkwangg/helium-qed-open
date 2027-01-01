@@ -1,0 +1,78 @@
+Stage D13: the 1/r^2 and 1/r terms of f - g = F - (H - E) U, where the electrons meet (unit E of Q_B)
+and at nucleus 1 (unit N), for PT1's u and for PT1's u plus the log term U_L (exact, SymPy)
+
+Kato cusp factors from the radial equations: electrons meet, l = 1: a = 1/4; nucleus, l = 0: a = -Z, l = 1: a = -Z/2
+
+PT1's u_E, electrons meet:
+  A_0    ray 0: t^-2 ['0', '0', '0'], t^-1 ['0', '-3/7', '3/14'] = derived
+  A_0    ray 1: t^-2 ['0', '0', '0'], t^-1 ['0', '-1/3', '-1/3'] = derived
+  A_0    ray 2: t^-2 ['0', '0', '0'], t^-1 ['0', '-9/22', '3/11'] = derived
+  A_1    ray 0: t^-2 ['0', '0', '0'], t^-1 ['3/7', '0', '-1/7'] = derived
+  A_1    ray 1: t^-2 ['0', '0', '0'], t^-1 ['1/3', '0', '-1/6'] = derived
+  A_1    ray 2: t^-2 ['0', '0', '0'], t^-1 ['9/22', '0', '1/11'] = derived
+  A_2    ray 0: t^-2 ['0', '0', '0'], t^-1 ['-3/14', '1/7', '0'] = derived
+  A_2    ray 1: t^-2 ['0', '0', '0'], t^-1 ['1/3', '1/6', '0'] = derived
+  A_2    ray 2: t^-2 ['0', '0', '0'], t^-1 ['-3/11', '-1/11', '0'] = derived
+  C_xxy  ray 0: t^-2 ['0', '0', '0'], t^-1 ['0', '0', '0'] = derived
+  C_xxy  ray 1: t^-2 ['0', '0', '0'], t^-1 ['0', '0', '0'] = derived
+  C_xxy  ray 2: t^-2 ['0', '0', '0'], t^-1 ['0', '0', '0'] = derived
+  C_xyz  ray 0: t^-2 ['0', '0', '0'], t^-1 ['0', '0', '0'] = derived
+  C_xyz  ray 1: t^-2 ['0', '0', '0'], t^-1 ['0', '0', '0'] = derived
+  C_xyz  ray 2: t^-2 ['0', '0', '0'], t^-1 ['0', '0', '0'] = derived
+  C_zzz  ray 0: t^-2 ['0', '0', '0'], t^-1 ['0', '0', '0'] = derived
+  C_zzz  ray 1: t^-2 ['0', '0', '0'], t^-1 ['0', '0', '0'] = derived
+  C_zzz  ray 2: t^-2 ['0', '0', '0'], t^-1 ['0', '0', '0'] = derived
+  D_y    ray 0: t^-2 ['0', '0', '0'], t^-1 ['0', '0', '0'] = derived
+  D_y    ray 1: t^-2 ['0', '0', '0'], t^-1 ['0', '0', '0'] = derived
+  D_y    ray 2: t^-2 ['0', '0', '0'], t^-1 ['0', '0', '0'] = derived
+
+PT1's u_E plus the log term U_L, electrons meet:
+  A_0    ray 0: t^-2 ['0', '0', '0'], t^-1 ['0', '0', '0'] = derived
+  A_0    ray 1: t^-2 ['0', '0', '0'], t^-1 ['0', '0', '0'] = derived
+  A_0    ray 2: t^-2 ['0', '0', '0'], t^-1 ['0', '0', '0'] = derived
+  A_1    ray 0: t^-2 ['0', '0', '0'], t^-1 ['0', '0', '0'] = derived
+  A_1    ray 1: t^-2 ['0', '0', '0'], t^-1 ['0', '0', '0'] = derived
+  A_1    ray 2: t^-2 ['0', '0', '0'], t^-1 ['0', '0', '0'] = derived
+  A_2    ray 0: t^-2 ['0', '0', '0'], t^-1 ['0', '0', '0'] = derived
+  A_2    ray 1: t^-2 ['0', '0', '0'], t^-1 ['0', '0', '0'] = derived
+  A_2    ray 2: t^-2 ['0', '0', '0'], t^-1 ['0', '0', '0'] = derived
+  C_xxy  ray 0: t^-2 ['0', '0', '0'], t^-1 ['0', '0', '0'] = derived
+  C_xxy  ray 1: t^-2 ['0', '0', '0'], t^-1 ['0', '0', '0'] = derived
+  C_xxy  ray 2: t^-2 ['0', '0', '0'], t^-1 ['0', '0', '0'] = derived
+  C_xyz  ray 0: t^-2 ['0', '0', '0'], t^-1 ['0', '0', '0'] = derived
+  C_xyz  ray 1: t^-2 ['0', '0', '0'], t^-1 ['0', '0', '0'] = derived
+  C_xyz  ray 2: t^-2 ['0', '0', '0'], t^-1 ['0', '0', '0'] = derived
+  C_zzz  ray 0: t^-2 ['0', '0', '0'], t^-1 ['0', '0', '0'] = derived
+  C_zzz  ray 1: t^-2 ['0', '0', '0'], t^-1 ['0', '0', '0'] = derived
+  C_zzz  ray 2: t^-2 ['0', '0', '0'], t^-1 ['0', '0', '0'] = derived
+  D_y    ray 0: t^-2 ['0', '0', '0'], t^-1 ['0', '0', '0'] = derived
+  D_y    ray 1: t^-2 ['0', '0', '0'], t^-1 ['0', '0', '0'] = derived
+  D_y    ray 2: t^-2 ['0', '0', '0'], t^-1 ['0', '0', '0'] = derived
+
+PT1's u_N, nucleus 1:
+  S      ray 0: t^-2 ['0', '0', '0'], t^-1 ['0', '0', '0'] = derived
+  S      ray 1: t^-2 ['0', '0', '0'], t^-1 ['0', '0', '0'] = derived
+  S      ray 2: t^-2 ['0', '0', '0'], t^-1 ['0', '0', '0'] = derived
+  A_0    ray 0: t^-2 ['0', '0', '0'], t^-1 ['0', '3*Z/7', '-3*Z/14'] = derived
+  A_0    ray 1: t^-2 ['0', '0', '0'], t^-1 ['0', 'Z/3', 'Z/3'] = derived
+  A_0    ray 2: t^-2 ['0', '0', '0'], t^-1 ['0', '9*Z/22', '-3*Z/11'] = derived
+  A_1    ray 0: t^-2 ['0', '0', '0'], t^-1 ['-3*Z/7', '0', 'Z/7'] = derived
+  A_1    ray 1: t^-2 ['0', '0', '0'], t^-1 ['-Z/3', '0', 'Z/6'] = derived
+  A_1    ray 2: t^-2 ['0', '0', '0'], t^-1 ['-9*Z/22', '0', '-Z/11'] = derived
+  A_2    ray 0: t^-2 ['0', '0', '0'], t^-1 ['3*Z/14', '-Z/7', '0'] = derived
+  A_2    ray 1: t^-2 ['0', '0', '0'], t^-1 ['-Z/3', '-Z/6', '0'] = derived
+  A_2    ray 2: t^-2 ['0', '0', '0'], t^-1 ['3*Z/11', 'Z/11', '0'] = derived
+  B_xy   ray 0: t^-2 ['0', '0', '0'], t^-1 ['12/49', '-18/49', '5/49'] = derived
+  B_xy   ray 1: t^-2 ['0', '0', '0'], t^-1 ['2/9', '4/9', '1/3'] = derived
+  B_xy   ray 2: t^-2 ['0', '0', '0'], t^-1 ['-18/121', '-54/121', '32/121'] = derived
+  B_zz   ray 0: t^-2 ['0', '0', '0'], t^-1 ['-36/49', '24/49', '0'] = derived
+  B_zz   ray 1: t^-2 ['0', '0', '0'], t^-1 ['8/9', '4/9', '0'] = derived
+  B_zz   ray 2: t^-2 ['0', '0', '0'], t^-1 ['-108/121', '-36/121', '0'] = derived
+
+Result (exact, for every component (j, i) and hence for the P^o and D^o parts alike):
+  electrons meet, PT1's u_E: no 1/r^2 term; a 1/r term -(1/2)[n x A^(i.)]^j / r from the p-wave part
+    (source +(1/2), Coulomb term of (H - E) u_E -1); the cubic terms give none. It is an l = 1 term.
+  with U_L = (w/12) ln(r/(1 + r)) [r x (grad1 - grad2) Psi^i]^j added: no 1/r^2 and no 1/r term.
+  nucleus, PT1's u_N: no 1/r1^2 term; a 1/r1 term +(Z/2)[n x A^(i.)]^j / r1 (l = 1) from the p-wave part
+    and -2 [n x B^(i) n]^j / r1 (l = 2) from the d-wave part; the s-wave part gives none.
+All coefficients as derived: True
