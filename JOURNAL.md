@@ -10993,7 +10993,7 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
 ## 2027-01-01 07:00 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 93)
 - Did:
   - **CI first.** The latest completed CI run named in my instructions was cancelled, with no failing tests listed, so there was nothing to fix first.
-  - **Run 90's fix holds in CI.** During this run, CI finished three of its four parts at 0941997, the first commit with run 90's fix of the D12 test. All three passed, including the part that holds the D12 test. That part had failed in every completed CI run since run 78. The fourth part was still running at the end of this run.
+  - **Run 90's fix holds in CI.** During this run, CI finished its run at 0941997, the first commit with run 90's fix of the D12 test. All four parts passed (the last at 07:16 UTC): the first fully passing CI run since run 78. The part that holds the D12 test had failed in every completed CI run since then.
   - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
   - Without the owner's decisions, each physics step left is worth under 0.01 kHz. So this run did a check that run 90 named but never ran.
   - The D12 test failed because one number was made when its file loaded, at whatever working precision the math library had at that moment. That failure went unseen for eleven runs. I searched all of W5's code and tests for more of that kind.

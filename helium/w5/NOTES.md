@@ -8484,7 +8484,7 @@ Not a rule. No physics value was computed, compared or changed, and no existing 
 
 **Why this step.** 101h items 1 to 3 wait for the owner or the DGX Spark, and item 4's T(E, E) rate has no stage planned (every such step is worth under 0.01 kHz). Run 90 fixed CI's D12 failure, a number that mpmath parsed at import at whatever precision was current then, and wrote down the lesson as "not checked across the repository" (99b). That failure went unseen for eleven runs (79 to 89), because each was told the latest CI run was a cancelled one. This run checks the lesson for every W5 module and test file, and finds what sets the precision in CI. Run 81 had found and fixed the other half for the rule tests, computations that run at the precision current at call time (90b); this run cites it and does not repeat it.
 
-**CI first (CLAUDE.md).** The latest completed CI run named in this run's instructions was cancelled (at 22adb4c), with no failing test listed, so there was nothing to fix first. During this run, the CI run at 0941997, the first with run 90's D12 fix, finished shards 0, 1 and 2: all three passed. Shard 2 holds `tests/test_w5_d12.py` (by `tools/test_shards.py` at that commit) and had failed on it in every completed CI run since run 78 (99b). So the fix holds in CI. Shard 3 was still running at 07:01 UTC.
+**CI first (CLAUDE.md).** The latest completed CI run named in this run's instructions was cancelled (at 22adb4c), with no failing test listed, so there was nothing to fix first. During this run, the CI run at 0941997, the first with run 90's D12 fix, finished: all four shards passed (the last at 07:16 UTC), the first fully passing CI run since run 78. Shard 2 holds `tests/test_w5_d12.py` (by `tools/test_shards.py` at that commit) and had failed on it in every completed CI run since run 78 (99b). So the fix holds in CI.
 
 ### 102b. The scan (`import_precision_scan.py`, f824c9c; not a rule)
 
@@ -8532,4 +8532,4 @@ New claim P-310 (the import-time precision scan and the two preset runs), at `de
 1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
 2. **For the owner:** how S_HR's u is set (72h item 2); whether to run W5a (95h item 3); and, new, whether `tests/conftest.py` should report the precision that collection leaves (102e).
 3. **Once W5a's rows are committed:** apply QP3 (95h item 4).
-4. **Without those** (all far below the anomaly): what sets T(E, E)'s rate in the Q_B rows is still open (98h), with no stage planned. Check CI's shard 3 at 0941997 (still running at the end of this run, 102a) and the next CI run, the first with this run's test file.
+4. **Without those** (all far below the anomaly): what sets T(E, E)'s rate in the Q_B rows is still open (98h), with no stage planned. Check the next CI run, the first with this run's test file.
