@@ -36,9 +36,12 @@ What it reads (nothing is recomputed; every value was pushed by its own rule bef
   run 77, 2^3P's E_SE and total were rule S19's (s19_values.json: rule S18 for 2^3P with rule PT10's 3P^o (Q_B) and
   1P^o (Q_C) spin rows in place of PT1's in S_spin, PS7's 3D^o and PS6's 3F^o rows kept), its E_VP still rule
   S14's, and S18's 2^3P E_SE and total stay on record ("replaced_by_S19"). From W5 run 80, 2^3P's E_SE and total
-  are rule S20's (s20_values.json: rule S19 for 2^3P with rule PQ1's 3P^o (Q_D) spin row in place of PS2's in
+  were rule S20's (s20_values.json: rule S19 for 2^3P with rule PQ1's 3P^o (Q_D) spin row in place of PS2's in
   S_spin, still counted twice; PT10's, PS7's and PS6's rows kept), its E_VP still rule S14's, and S19's 2^3P E_SE
-  and total stay on record ("replaced_by_S20");
+  and total stay on record ("replaced_by_S20"). From W5 run 83, 2^3P's E_SE and total are rule S21's
+  (s21_values.json: rule S20 for 2^3P with rule PQ2's 3F^o (Q_D) spin row in place of PS6's in S_spin, still
+  counted twice; PT10's, PS7's and PQ1's rows kept), its E_VP still rule S14's, and S20's 2^3P E_SE and total stay
+  on record ("replaced_by_S21");
 - the second-order sums: rule SH2 (sh2_value.json, S_HR of 2^3S), rule SP3 (sp3_value.json, S_HR of 2^3P),
   rule SO1 (so1_value.json, the three spin rows of 2^3S), rules PS1 and PS2 (ps1_value.json, ps2_value.json, the
   seven spin rows of 2^3P); from W5 run 45, 2^3P's 3P^o (Q_B) and 1P^o (Q_C) rows were rule PT1's (pt1_value.json,
@@ -54,10 +57,10 @@ What it reads (nothing is recomputed; every value was pushed by its own rule bef
   rule PS3's (ps3_value.json, W5 run 64: PS2's code path on 3F^o bases up to Omega_F = 8; the row rule S15 used),
   first compared with Table 3 by this script, and PS2's 3F^o row stays on record ("replaced_by_PS3"); from W5 run
   66, it was rule PS5's (ps5_value.json, W5 run 65: the same code at Omega_F = 10; the row rule S16 used), first
-  compared with Table 3 by this script, and PS3's row stays on record ("replaced_by_PS5"); from W5 run 67, it is
-  rule PS6's (ps6_value.json, W5 run 66: the same code at Omega_F = 11; the row rule S17 uses), first compared with
-  Table 3 by this script, and PS5's row stays on record ("replaced_by_PS6"); from W5 run 73, 2^3P's 3D^o (Q_B) row
-  is rule PS7's (ps7_value.json, W5 run 72: PS1's 3D^o code path at Omega_D = 12; the row rule S18 uses), first
+  compared with Table 3 by this script, and PS3's row stays on record ("replaced_by_PS5"); from W5 run 67, it was
+  rule PS6's (ps6_value.json, W5 run 66: the same code at Omega_F = 11; the row rules S17 to S20 used), first
+  compared with Table 3 by this script, and PS5's row stays on record ("replaced_by_PS6"); from W5 run 73, 2^3P's
+  3D^o (Q_B) row is rule PS7's (ps7_value.json, W5 run 72: PS1's 3D^o code path at Omega_D = 12; the row rule S18 uses), first
   compared with Table 3 by this script (with twice the printed value too, M3, as PS1's row), and PS1's 3D^o row
   stays on record ("replaced_by_PS7"); from W5 run 77, 2^3P's 3P^o (Q_B) and 1P^o (Q_C) rows are rule PT10's
   (pt10_value.json, W5 run 76: PT1's transformed sum at (Omega, order) = (12, 10), check D's test vector PT9's Y1;
@@ -66,7 +69,10 @@ What it reads (nothing is recomputed; every value was pushed by its own rule bef
   row is rule PQ1's (pq1_value.json, W5 run 79: PT1's transformed sum with stage D12's u = T1(u_D) at (Omega,
   order) = (10, 8); the row rule S20 uses, counted twice), first compared with Table 3 by this script (against the
   printed value, as PS2's row; no M3 comparison, as for every Q_D row), and PS2's 3P^o (Q_D) row stays on record
-  ("replaced_by_PQ1");
+  ("replaced_by_PQ1"); from W5 run 83, 2^3P's 3F^o (Q_D) row is rule PQ2's (pq2_value.json, W5 run 82: PT1's
+  transformed sum with stage D12's u = T3(u_D) at (Omega, Omega_F, order) = (10, 6, 8); the row rule S21 uses,
+  counted twice), first compared with Table 3 by this script (against the printed value, as PS6's row; no M3
+  comparison, as for every Q_D row), and PS6's 3F^o (Q_D) row stays on record ("replaced_by_PQ2");
 - the printed values: PYP21 = arXiv:2103.01037v2, Tables 2, 3 and 5, from helium/targets/reference_values.yaml
   (task S3's transcription, checked blind by S4; claim T-002), with C0's reader, records named by `location`.
 
@@ -138,7 +144,11 @@ other five spin parts S18's, and PT10's change of 2^3P's 3P^o (Q_B) and 1P^o (Q_
 with PS7's 3D^o row and PT1's rows); for S20, the same with S19's stored 2^3P E_SE and total as the replaced values
 (checked against the table with S8 to S19), and PQ1's nine checks and value, PQ1's row in S20's S_spin (counted
 twice), S20's other six spin parts S19's, and PQ1's change of 2^3P's 3P^o (Q_D) row alone (against the section
-with PT10's rows and PS2's 3P^o (Q_D) row).
+with PT10's rows and PS2's 3P^o (Q_D) row); for S21, the same with S20's stored 2^3P E_SE and total as the replaced
+values (checked against the table with S8 to S20), and PQ2's nine checks, value and use clause (its u below PS6's,
+with its record of PS6's row PS6's stored one), PQ2's row in S21's S_spin (counted twice), S21's other six spin
+parts S20's, and PQ2's change of 2^3P's 3F^o (Q_D) row alone (against the section with PQ1's 3P^o (Q_D) row and
+PS6's 3F^o (Q_D) row).
 """
 
 import argparse
@@ -238,6 +248,13 @@ S20_NEW = "S20 (rule PQ1's 3Po (Q_D) row)"  # the key of the S_spin that rule S2
 # the second-order row that rule PQ1 (W5 run 79) supplies from run 80 on; no script compared it with Table 3 before
 PQ1_SECOND = {("2^3P", "3Po (Q_D)"): ("PQ1", None, "this script (PQ1's row; PS2's row: compare_ps2.py)")}
 PQ1_CHECKS = 9  # rule PQ1's checks (1) to (9)
+S21_STATE = "2^3P"  # rule S21 (W5 run 83): 2^3P's E_SE and total, with rule PQ2's 3F^o (Q_D) row in S_spin
+S21_ROWS = ("E_SE", "total of the four")  # S21 does not change E_VP (it does not contain S_spin)
+S21_NEW = "S21 (rule PQ2's 3Fo (Q_D) row)"  # the key of the S_spin that rule S21 used
+# the second-order row that rule PQ2 (W5 run 82) supplies from run 83 on; no script compared it with Table 3 before
+PQ2_SECOND = {("2^3P", "3Fo (Q_D)"): ("PQ2", None, "this script (PQ2's row; PS6's, PS5's and PS3's rows: this "
+                                                   "script; PS2's row: compare_ps2.py)")}
+PQ2_CHECKS = 9  # rule PQ2's checks (1) to (9)
 
 
 def overlay_rule(s5, s6, s7, sx, state):
@@ -339,6 +356,14 @@ def overlay_s20(s5, s6, s7, s20):
     2^3P unchanged (a string, not values), nothing is overlaid; s20_guards then stops the script."""
     if isinstance(s20["values"][S20_STATE], dict):
         return overlay_rule(s5, s6, s7, s20, S20_STATE)
+    return s5, s6, s7
+
+
+def overlay_s21(s5, s6, s7, s21):
+    """As overlay_rule, with rule S21's 2^3P values; its E_VP is S14's unchanged (s21_guards checks that). If S21 left
+    2^3P unchanged (a string, not values), nothing is overlaid; s21_guards then stops the script."""
+    if isinstance(s21["values"][S21_STATE], dict):
+        return overlay_rule(s5, s6, s7, s21, S21_STATE)
     return s5, s6, s7
 
 
@@ -459,6 +484,14 @@ def mark_s20(rows):
     for r in rows:
         if r["state"] == S20_STATE and r["row"] in S20_ROWS:
             r["rule"] = "S20"
+    return rows
+
+
+def mark_s21(rows):
+    """Label 2^3P's E_SE and total rows that take rule S21's values (after mark_s20, whose labels they replace)."""
+    for r in rows:
+        if r["state"] == S21_STATE and r["row"] in S21_ROWS:
+            r["rule"] = "S21"
     return rows
 
 
@@ -1027,6 +1060,68 @@ def pq1_guards(pq1, s20, s19, srows, srows_prev):
             "PQ1 changes only 2^3P's 3Po (Q_D) row": same_rows and changed == set(PQ1_SECOND)}
 
 
+def s21_guards(s21, s20, s5, s6, trows, trows20, pending, pending20):
+    """Rule S21's guards pass; it left 2^3S unchanged; the values it says it replaces are rule S20's stored 2^3P E_SE
+    and total, and its E_VP is S20's (S14's) unchanged; E_rad2, E_rad3, B and u(B) are S5's and S6's; it changes
+    nothing but 2^3P's E_SE and total (trows20, pending20: the table with rules S8 to S20)."""
+    st = S21_STATE
+    tol = Decimal("1e-12")
+
+    def close(a, b):
+        return (Decimal(a) - Decimal(b)).copy_abs() <= tol * max(Decimal(a).copy_abs(), Decimal(1))
+
+    v, v20, other = s21["values"][st], s20["values"][st], s21["values"]["2^3S"]
+    done = isinstance(v, dict) and isinstance(other, str) and other.startswith("unchanged")
+    rep = done and isinstance(v20, dict)
+    if rep:
+        rep = v.get("replaces_rule") == "S20"
+        rep = rep and close(v["terms"]["E_SE"]["replaces"], v20["E_SE"]["A"])
+        rep = rep and close(v["total"]["replaces_A_T"], v20["total"]["A_T"])
+        rep = rep and v["total"]["replaces_u_num_joint"] == v20["total"]["u_num_A_T_joint"]
+        rep = rep and v["terms"]["E_VP"]["value"] == v20["terms"]["E_VP"]["value"]
+        rep = rep and v["terms"]["E_VP"]["u_num"] == v20["terms"]["E_VP"]["u_num"]
+        rep = rep and all(close(v["terms"][t]["value"], s5["values"][st][t]["value"]) for t in ("E_rad2", "E_rad3"))
+        rep = rep and close(v["E_SE"]["B"], s6["values"][st]["B"]) and v["E_SE"]["u_B"] == s6["values"][st]["u_B"]
+    changed = sorted(f"{a['row']} {a['state']}" for a, b in zip(trows, trows20) if a["ours"] != b["ours"] or a["u"] != b["u"])
+    changed += sorted(f"{a['row']} {a['state']} (pending)" for a, b in zip(pending, pending20) if a["A"] != b["A"])
+    allowed = {f"{r} {st}" for r in S21_ROWS} | {f"{r} {st} (pending)" for r in S21_ROWS}
+    same_rows = [(a["row"], a["state"]) for a in trows] == [(b["row"], b["state"]) for b in trows20]
+    return {"S21 guards": s21["all_guards_pass"] is True and s21["rule"] == "S21",
+            "S21 changed 2^3P and left 2^3S unchanged": bool(done),
+            "S21 replaces S20's stored 2^3P E_SE and total and keeps its E_VP": bool(rep),
+            f"S21 changes only {st}'s E_SE and total": same_rows and set(changed) <= allowed and len(changed) >= 1}
+
+
+def pq2_guards(pq2, ps6, s21, s20, srows, srows_prev):
+    """PQ2's nine checks pass, it has a value, and its use clause is met: its u is below PS6's, and its record of
+    PS6's row is PS6's stored value and u; the 3F^o (Q_D) row the table takes from PQ2 is the value and u rule S21 put
+    in S_spin (counted twice), and S21's other six parts are S20's stored ones (so the table's other 2^3P spin rows,
+    PQ1's among them, are the ones S21 used); only that second-order row changes (srows_prev: the section with PQ1's
+    3P^o (Q_D) row and PS6's 3F^o (Q_D) row)."""
+    checks = pq2.get("checks", {})
+    res = pq2.get("result", {})
+    ok = (pq2.get("rule") == "PQ2" and pq2.get("row") == "3Fo (Q_D)" and len(checks) == PQ2_CHECKS
+          and all(isinstance(c, list) and c[0] is True for c in checks.values())
+          and res.get("value") is not None and res.get("u") is not None)
+    u, u6 = res.get("u"), res.get("ps6_u")
+    use = (isinstance(u, float) and isinstance(u6, float) and u < u6 and res.get("u_below_ps6") is True
+           and res.get("ps6_value") == ps6.get("value") and u6 == ps6.get("u"))
+    v, v20 = s21["values"][S21_STATE], s20["values"][S20_STATE]
+    parts = v["S_spin"][S21_NEW]["parts"] if isinstance(v, dict) else []
+    parts20 = v20["S_spin"][S20_NEW]["parts"] if isinstance(v20, dict) else []
+    hit = [p for p in parts if p["row"] == "3Fo (Q_D)"]
+    same = hit == [{"row": "3Fo (Q_D)", "rule": "PQ2", "factor": 2, "value": res.get("value"), "u": res.get("u")}]
+    rest = (len(parts) == len(parts20) == 7 and [p["row"] for p in parts] == [p["row"] for p in parts20]
+            and [p for p in parts if p["row"] != "3Fo (Q_D)"] == [p for p in parts20 if p["row"] != "3Fo (Q_D)"])
+    changed = {(a["state"], a["row"]) for a, b in zip(srows, srows_prev) if a != b}
+    same_rows = [(a["row"], a["state"]) for a in srows] == [(b["row"], b["state"]) for b in srows_prev]
+    return {"PQ2 checks and value": bool(ok),
+            "PQ2's use clause: its u below PS6's and its record of PS6's row PS6's stored one": bool(use),
+            "PQ2's 3Fo (Q_D) row in the table is the value and u S21 used": bool(same),
+            "S21's other six spin parts are S20's": bool(rest),
+            "PQ2 changes only 2^3P's 3Fo (Q_D) row": same_rows and changed == set(PQ2_SECOND)}
+
+
 def verdict(diff, U):
     """PREREGISTRATION.md section 2 (a 'disagree' needs W5c and the expert, so it is written unconfirmed)."""
     if abs(diff) <= U:
@@ -1152,7 +1247,7 @@ def second_rows(records, values, override=None):
             ours, u = v["states"][key]["value"], v["states"][key]["u"]
         elif rule == "SO1":
             ours, u = v["results"][key]["value"], v["results"][key]["u"]
-        elif rule == "PQ1":
+        elif rule in ("PQ1", "PQ2"):
             ours, u = v["result"]["value"], v["result"]["u"]
         else:
             ours, u = v["rows"][key]["value"], v["rows"][key]["u"]
@@ -1236,6 +1331,7 @@ def main(argv=None):
     s12, s13, s14 = load("s12_values.json"), load("s13_values.json"), load("s14_values.json")
     s15, s16, s17 = load("s15_values.json"), load("s16_values.json"), load("s17_values.json")
     s18, s19, s20 = load("s18_values.json"), load("s19_values.json"), load("s20_values.json")
+    s21 = load("s21_values.json")
     values["PT1"] = load("pt1_value.json")
     values["SP5"] = load("sp5_value.json")
     values["SQ1"] = load("sq1_value.json")
@@ -1246,6 +1342,7 @@ def main(argv=None):
     values["PS7"] = load("ps7_value.json")
     values["PT10"] = load("pt10_value.json")
     values["PQ1"] = load("pq1_value.json")
+    values["PQ2"] = load("pq2_value.json")
     trows0, pending0 = term_rows(t5, s5, s6, s7, h2)  # rules S5 to S7 as stored: the guards and the record
     o8 = overlay_s8(s5, s6, s7, s8)
     trows8, pending8 = term_rows(t5, *o8, h2)  # with rule S8 (2^3P) alone: S8's guards, and S9's reference
@@ -1361,7 +1458,23 @@ def main(argv=None):
         mark_s17(rr)
         mark_s18(rr)
         mark_s19(rr)
-    trows, pending = term_rows(t5, *overlay_s20(*o19, s20), h2)  # with rules S20 and S14 (2^3P) and S13 (2^3S)
+    o20 = overlay_s20(*o19, s20)
+    trows20, pending20 = term_rows(t5, *o20, h2)  # with rules S20 and S14 (2^3P) and S13 (2^3S): S21's reference
+    for rr in (trows20, pending20):
+        mark_s8(rr)
+        mark_s9(rr)
+        mark_s10(rr)
+        mark_s11(rr)
+        mark_s12(rr)
+        mark_s13(rr)
+        mark_s14(rr)
+        mark_s15(rr)
+        mark_s16(rr)
+        mark_s17(rr)
+        mark_s18(rr)
+        mark_s19(rr)
+        mark_s20(rr)
+    trows, pending = term_rows(t5, *overlay_s21(*o20, s21), h2)  # with rules S21 and S14 (2^3P) and S13 (2^3S)
     for rr in (trows, pending):
         mark_s8(rr)
         mark_s9(rr)
@@ -1376,6 +1489,7 @@ def main(argv=None):
         mark_s18(rr)
         mark_s19(rr)
         mark_s20(rr)
+        mark_s21(rr)
     srows0 = second_rows(records, values)  # PS1's rows for 2^3P's 3Po (Q_B) and 1Po (Q_C): kept on record
     srows_pt1 = second_rows(records, values, PT1_SECOND)  # with SP3's S_HR of 2^3P: kept on record
     srows_sp5 = second_rows(records, values, {**PT1_SECOND, **SP5_SECOND})  # with SP5's and SH2's S_HR: on record
@@ -1388,8 +1502,10 @@ def main(argv=None):
                                               **PS7_SECOND})  # with PT1's 3Po (Q_B) and 1Po (Q_C) rows: on record
     srows_pt10 = second_rows(records, values, {**PT1_SECOND, **SP5_SECOND, **SQ1_SECOND, **SP7_SECOND, **PS6_SECOND,
                                                **PS7_SECOND, **PT10_SECOND})  # with PS2's 3Po (Q_D) row: on record
+    srows_pq1 = second_rows(records, values, {**PT1_SECOND, **SP5_SECOND, **SQ1_SECOND, **SP7_SECOND, **PS6_SECOND,
+                                              **PS7_SECOND, **PT10_SECOND, **PQ1_SECOND})  # with PS6's 3Fo: on record
     srows = second_rows(records, values, {**PT1_SECOND, **SP5_SECOND, **SQ1_SECOND, **SP7_SECOND, **PS6_SECOND,
-                                          **PS7_SECOND, **PT10_SECOND, **PQ1_SECOND})
+                                          **PS7_SECOND, **PT10_SECOND, **PQ1_SECOND, **PQ2_SECOND})
     g = guards(values, s5, s6, s7, trows0, h2)
     g.update(s8_guards(s8, s5, s6, s7, trows8, trows0, pending8, pending0))
     g.update(s9_guards(s9, s5, s6, s7, trows89, trows8, pending89, pending8))
@@ -1412,8 +1528,10 @@ def main(argv=None):
     g.update(ps7_guards(values["PS7"], s18, s17, srows_ps7, srows_ps6))
     g.update(s19_guards(s19, s18, s5, s6, trows19, trows18, pending19, pending18))
     g.update(pt10_guards(values["PT10"], s19, s18, srows_pt10, srows_ps7))
-    g.update(s20_guards(s20, s19, s5, s6, trows, trows19, pending, pending19))
-    g.update(pq1_guards(values["PQ1"], s20, s19, srows, srows_pt10))
+    g.update(s20_guards(s20, s19, s5, s6, trows20, trows19, pending20, pending19))
+    g.update(pq1_guards(values["PQ1"], s20, s19, srows_pq1, srows_pt10))
+    g.update(s21_guards(s21, s20, s5, s6, trows, trows20, pending, pending20))
+    g.update(pq2_guards(values["PQ2"], values["PS6"], s21, s20, srows, srows_pq1))
     if h2 is None:
         g["no value of h2 used"] = g["no value of h2 used"] and all("h2" not in r for r in trows)
     replaced = {"rows": [r for r in trows0 if r["state"] == S8_STATE and r["row"] in S8_ROWS],
@@ -1452,12 +1570,15 @@ def main(argv=None):
     replaced_ps7 = [r for r in srows_ps6 if (r["state"], r["row"]) in PS7_SECOND]
     replaced_pt10 = [r for r in srows_ps7 if (r["state"], r["row"]) in PT10_SECOND]
     replaced_pq1 = [r for r in srows_pt10 if (r["state"], r["row"]) in PQ1_SECOND]
+    replaced21 = {"rows": [r for r in trows20 if r["state"] == S21_STATE and r["row"] in S21_ROWS],
+                  "pending": [p for p in pending20 if p["state"] == S21_STATE and p["row"] in S21_ROWS]}
+    replaced_pq2 = [r for r in srows_pq1 if (r["state"], r["row"]) in PQ2_SECOND]
     ok = all(g.values())
     lines = []
     w = lines.append
     w("W5's per-term table: our values against PYP21 (arXiv:2103.01037v2) Tables 2, 3 and 5, under the section 2 rule")
-    w("Units alpha^7 m. Ours: estimates from rules S5 to S20, SQ1 (on SH2's and SP5's rows), SP7, SO1, PS1, PS2, PS3,")
-    w("PS5, PS6, PS7, PT1, PT10, PQ1 (He+ exact); printed")
+    w("Units alpha^7 m. Ours: estimates from rules S5 to S21, SQ1 (on SH2's and SP5's rows), SP7, SO1, PS1, PS2, PS3,")
+    w("PS5, PS6, PS7, PT1, PT10, PQ1, PQ2 (He+ exact); printed")
     w("values from helium/targets/reference_values.yaml. U = u(ours) + u(ref); u(ref) = the printed uncertainty where")
     w("one is stated (Table 3's S_HR of 2^3P), otherwise half a unit of the printed last digit; for a total, the sum")
     w("of its four.")
@@ -1487,9 +1608,18 @@ def main(argv=None):
             w(f"  {p['row']:<18} {p['state']:<8} ours = {p['A']} + ({p['B']}) h2, u_num(A) {p['u_num_A']}, "
               f"u(B) {p['u_B']}; printed {p['printed']} (u {p['u_ref']}) [{p['status']}]")
     w("")
-    w("   The E_SE and total of 2^3P are rule S20's: rule S19 with the 3Po (Q_D) spin row of rule PQ1 (W5 run 79: PT1's")
-    w("   transformed sum with stage D12's u = T1(u_D) at (Omega, order) = (10, 8)) in place of PS2's in S_spin, still")
-    w("   counted twice; its E_VP is rule S14's (S15 to S20 do not change it).")
+    w("   The E_SE and total of 2^3P are rule S21's: rule S20 with the 3Fo (Q_D) spin row of rule PQ2 (W5 run 82: PT1's")
+    w("   transformed sum with stage D12's u = T3(u_D) at (Omega, Omega_F, order) = (10, 6, 8)) in place of PS6's in")
+    w("   S_spin, still counted twice; its E_VP is rule S14's (S15 to S21 do not change it).")
+    w("   What S21 replaces, kept on record (rule S20's 2^3P E_SE and total):")
+    for p in replaced21["pending"]:
+        w(f"  {p['row']:<18} {p['state']:<8} rule {p['rule']}: ours = {p['A']} + ({p['B']}) h2, u_num(A) {p['u_num_A']}")
+    for r in replaced21["rows"]:
+        w(f"  {r['row']:<18} {r['state']:<8} rule {r['rule']}: ours {r['ours']} (u {r['u']}), d = {e(r['diff'])}, "
+          f"U = {e(r['U'], 2)}: {r['verdict']} (first compared by {r['first_compared_by']})")
+    w("   Before S21, the E_SE and total of 2^3P were rule S20's: rule S19 with the 3Po (Q_D) spin row of rule PQ1 (W5")
+    w("   run 79: PT1's transformed sum with stage D12's u = T1(u_D) at (Omega, order) = (10, 8)) in place of PS2's in")
+    w("   S_spin, still counted twice.")
     w("   What S20 replaces, kept on record (rule S19's 2^3P E_SE and total):")
     for p in replaced20["pending"]:
         w(f"  {p['row']:<18} {p['state']:<8} rule {p['rule']}: ours = {p['A']} + ({p['B']}) h2, u_num(A) {p['u_num_A']}")
@@ -1607,7 +1737,7 @@ def main(argv=None):
             w(f"  {'':<27} M3, against 2 x printed = {m['printed_x2']}: d = {e(m['diff'])}, U = {e(m['U'], 2)}: "
               f"{m['verdict']}")
     w("   2^3P's 3Po (Q_B) and 1Po (Q_C) rows are rule PT10's (PT1's transformed sum at (Omega, order) = (12, 10), W5")
-    w("   run 76), the rows rules S19 and S20 use (each counted once in S_spin).")
+    w("   run 76), the rows rules S19 to S21 use (each counted once in S_spin).")
     w("   What PT10 replaces, kept on record (rule PT1, a transformed sum at (10, 8), W5 run 44; the rows rules S11 to")
     w("   S18 used):")
     for r in replaced_pt10:
@@ -1621,7 +1751,7 @@ def main(argv=None):
           f"U = {e(r['U'], 2)}: {r['verdict']}; M3, against 2 x printed: d = {e(r['M3_twice_printed']['diff'])}, "
           f"U = {e(r['M3_twice_printed']['U'], 2)}: {r['M3_twice_printed']['verdict']} (first compared by "
           f"{r['first_compared_by']})")
-    w("   2^3P's 3Do (Q_B) row is rule PS7's (PS1's 3D^o code at Omega_D = 12, W5 run 72), the row rules S18 to S20 use")
+    w("   2^3P's 3Do (Q_B) row is rule PS7's (PS1's 3D^o code at Omega_D = 12, W5 run 72), the row rules S18 to S21 use")
     w("   (counted once in S_spin).")
     w("   What PS7 replaces, kept on record (rule PS1, plain sums, Omega_D = 8, W5 run 6; the row rules S6 to S17 used):")
     for r in replaced_ps7:
@@ -1630,14 +1760,19 @@ def main(argv=None):
           f"U = {e(r['M3_twice_printed']['U'], 2)}: {r['M3_twice_printed']['verdict']} (first compared by "
           f"{r['first_compared_by']})")
     w("   2^3P's 3Po (Q_D) row is rule PQ1's (PT1's transformed sum with stage D12's u = T1(u_D) at (Omega, order) =")
-    w("   (10, 8), W5 run 79), the row rule S20 uses (counted twice in S_spin).")
+    w("   (10, 8), W5 run 79), the row rules S20 and S21 use (counted twice in S_spin).")
     w("   What PQ1 replaces, kept on record (rule PS2, a plain sum at (10, 8), W5 run 6; the row rules S6 to S19 used):")
     for r in replaced_pq1:
         w(f"  {r['row']:<18} {r['state']:<8} rule {r['rule']}: ours {r['ours']} (u {r['u']}), d = {e(r['diff'])}, "
           f"U = {e(r['U'], 2)}: {r['verdict']} (first compared by {r['first_compared_by']})")
-    w("   2^3P's 3Fo (Q_D) row is rule PS6's (PS3's code at Omega_F = 11, W5 run 66), the row rules S17 to S20 use")
-    w("   (counted twice in S_spin).")
-    w("   What PS6 replaces, kept on record (rule PS5, Omega_F = 10, W5 run 65; the row rule S16 used):")
+    w("   2^3P's 3Fo (Q_D) row is rule PQ2's (PT1's transformed sum with stage D12's u = T3(u_D) at (Omega, Omega_F,")
+    w("   order) = (10, 6, 8), W5 run 82), the row rule S21 uses (counted twice in S_spin).")
+    w("   What PQ2 replaces, kept on record (rule PS6, PS3's plain sum at Omega_F = 11, W5 run 66; the row rules S17 to")
+    w("   S20 used):")
+    for r in replaced_pq2:
+        w(f"  {r['row']:<18} {r['state']:<8} rule {r['rule']}: ours {r['ours']} (u {r['u']}), d = {e(r['diff'])}, "
+          f"U = {e(r['U'], 2)}: {r['verdict']} (first compared by {r['first_compared_by']})")
+    w("   What PS6 replaced, kept on record (rule PS5, Omega_F = 10, W5 run 65; the row rule S16 used):")
     for r in replaced_ps6:
         w(f"  {r['row']:<18} {r['state']:<8} rule {r['rule']}: ours {r['ours']} (u {r['u']}), d = {e(r['diff'])}, "
           f"U = {e(r['U'], 2)}: {r['verdict']} (first compared by {r['first_compared_by']})")
@@ -1709,7 +1844,8 @@ def main(argv=None):
            "replaced_by_S16": replaced16, "replaced_by_PS5": replaced_ps5, "replaced_by_S17": replaced17,
            "replaced_by_PS6": replaced_ps6, "replaced_by_S18": replaced18, "replaced_by_PS7": replaced_ps7,
            "replaced_by_S19": replaced19, "replaced_by_PT10": replaced_pt10,
-           "replaced_by_S20": replaced20, "replaced_by_PQ1": replaced_pq1}
+           "replaced_by_S20": replaced20, "replaced_by_PQ1": replaced_pq1,
+           "replaced_by_S21": replaced21, "replaced_by_PQ2": replaced_pq2}
     outdir.mkdir(parents=True, exist_ok=True)
     (outdir / "table_w5.json").write_text(json.dumps(res, indent=1) + "\n")
     (outdir / "table_w5_output.txt").write_text("\n".join(lines) + "\n")
