@@ -7661,3 +7661,92 @@ New claim P-298 (rule PQ2 and its value), at `derived`. Nothing in use changes: 
    - A test of PQ2's tail: a transformed row at Ω_F = 7 or 8, with the quadrature split into parts or as a `needs-spark` task (91e).
    - As before: the ³Dᵒ row at Ω_D = 13 or the ¹Dᵒ row, each in a run of its own; the ³Fᵒ plain row at Ω_F = 12 and double-double rows for a fourth 2³S step (both `needs-spark`). After S21, PT10's ³Pᵒ (Q_B) and PS7's ³Dᵒ (Q_B) rows would be S_spin's largest u parts.
    - All small against the anomaly: S_spin(2³P)'s whole u is 2.56 × 10⁻⁴ α⁷m, about 0.035 kHz.
+
+## 92. Run 83 (2027-01-01, GitHub Actions run 53059728238; Claude Opus 5.5, max effort)
+
+### 92a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| e91b34f | Rule S21 (`s21_spin_pq2.py`): rule S20 re-applied for 2³P with PQ2's ³Fᵒ (Q_D) row in place of PS6's in S_spin, still counted twice; PQ2's use clause (its u below PS6's) tested again in guard (1); RA reported, deciding nothing; everything else S20's; eight guards; pushed at 00:12:01 UTC, before any value of S21. Before the push only its dry run ran (a made-up PQ2 row; it writes nothing), and a one-line script checked guard (1) on PQ2's committed file |
+| 21a4257 | S21 applied once: `s21_values.json` and `s21_values_output.txt`, committed as produced: **all 28 guards pass** |
+| a660b09 | `table_w5.py`: 2³P's E_SE and total from S21, its ³Fᵒ (Q_D) row from PQ2 (S20's and PS6's on record); `tests/test_w5_table.py`, 116 tests (was 103) |
+| bfefc03 | `tests/test_w5_s21.py`, 20 tests (19 fast, one slow), written after S21's push |
+| (next) | This record, claim P-299, the task entry, the journal entry |
+
+Estimates. E₂ was not touched; the owner's decision (21g) is still pending.
+
+**Why this step.** 91h items 1 and 2 wait for the owner. Item 3's first entry was rule S21, a small rule that does not wait for the owner. PQ2's use clause allows a later rule, pushed before its values, to put PQ2's row in place of PS6's in S_spin(2³P), still counted twice, whatever RA reads, but only if PQ2's u is below PS6's; the rule must report RA.
+
+Not blind. Known before S21 was written: PQ2's and PS6's rows, values and u, PQ2's RA and its record that its u is below PS6's, S20's values, and 91d's arithmetic of S21's effect. So S21's values were known in advance as arithmetic on committed numbers. S21's docstring says so; it was pushed before the values. Not looked at in this run before the table printed it: the printed ³Fᵒ (Q_D) row of Table 3, and every earlier comparison of PS6's, PS5's, PS3's or PS2's row with it. So the table's verdict for PQ2's row was not worked out by hand first. Earlier runs had seen the printed row (run 6, `compare_ps2.py`; runs 65 to 67, the table).
+
+### 92b. Rule S21 (docstring of `s21_spin_pq2.py`, pushed in e91b34f)
+
+- **What changes:** for 2³P only, one of S_spin's seven parts, value and u, still counted twice. ³Fᵒ (Q_D): PQ2's −0.000 491 933 696, u 3.93 × 10⁻⁶, in place of PS6's −0.000 456 968 967, u 5.20 × 10⁻⁵ (the row rules S17 to S20 used).
+  - The use clause's condition is a guard: u(PQ2) < u(PS6), formed again from the stored numbers, and PQ2's own record of it (`u_below_ps6`) is true. No widening.
+  - RA is reported: read from PQ2's file and formed again from the stored numbers. It decides nothing.
+- **Kept from S20:** the other six parts (PT10's ³Pᵒ (Q_B) and ¹Pᵒ (Q_C), PS7's ³Dᵒ, PS1's ¹Dᵒ, PQ1's ³Pᵒ (Q_D), PS2's ³Dᵒ (Q_D)), u added linearly, SP7's S_HR and QP2's Q₅₇. S5 to S7's code is imported unchanged. 2³S and He⁺ are not touched.
+- **Guards** (any failure: no value; a failure of guard (1) stops before any evaluation):
+  - (1) PQ2's file: rule PQ2, row ³Fᵒ (Q_D), exactly its nine checks, all passing; value and u finite, u > 0, equal to its candidate value and u; its record of PS6's row is PS6's stored value and u, exactly; its RA is formed and equals RA formed again; its `minus_ps6` is PQ2 − PS6; and the use clause (above).
+  - (2) S5 to S20 passed their guards; QP2 is S20's Q₅₇; PT1, PS7, PT10 and PQ1 pass S11's, S18's, S19's and S20's guards (1), and PT10's and PQ1's rows are their stored ones; PS6's file passes S17's guard (1); S20's S_HR is SP7's, not widened; PS2 passes S6's checks.
+  - (3) S11's functions with S15's to S18's `replace_row`, S19's `replace_rows` and S20's `replace_row` give S20's stored parts and S_spin exactly. Exactly one part is "3Fo (Q_D)", PS6's with factor 2. S21's parts differ from S20's only there.
+  - (4) to (8), as S20's: S20's 2³P values are reproduced to 10⁻¹²; only S_spin changes; S_spin enters E_SE and the total with coefficient exactly 1 (SymPy); E_VP, E_rad2 and E_rad3 come out exactly S20's; h₂ enters only E_SE; the joint u is not above the sum of the four.
+- **Use:** S21's E_SE and total of 2³P replace S20's; E_VP stays S14's. The table lists PQ2's row in place of PS6's and compares it, as PS6's, with the printed value.
+
+### 92c. The result (`s21_values_output.txt`; estimates, units α⁷m)
+
+- **All 28 guards pass.** S20 had 25: S21's guard (1) has five parts (S20's had four; the fifth is PQ2's use clause), and guard (2) has two more (PQ1's file passes S20's guard (1); PS6's file passes S17's guard (1)).
+- S_spin(2³P) = −0.080 140 692, u 1.60 × 10⁻⁴ (S20: −0.080 070 763, u 2.56 × 10⁻⁴). The change, −6.99 × 10⁻⁵, is 2 × (PQ2 − PS6). Its u falls by 9.61 × 10⁻⁵.
+- **RA (reported): consistent**, as PQ2 stored it: PQ2 − PS6 = −3.50 × 10⁻⁵ against u(PQ2) + u(PS6) = 5.59 × 10⁻⁵. **Use clause: met** (u(PQ2) < u(PS6)).
+- E_SE = −359.259 862 + B h₂, u 0.842 × 10⁻³ (S20: −359.259 793, u 0.938 × 10⁻³).
+- **The 2³P total = −462.527 080 + B h₂, joint u 0.835 × 10⁻³** (S20: −462.527 010, u 0.931 × 10⁻³). In kHz it moves by −0.0095, and its u falls from 0.127 to 0.114.
+- E_VP, E_rad2, E_rad3, B, 2³S and He⁺ are unchanged.
+- The largest parts of the 2³P total's u: E4 3.02 × 10⁻⁴, Q₅₇ 2.22 × 10⁻⁴, S_spin 1.60 × 10⁻⁴, S_HR 9.0 × 10⁻⁵, Q₂₈ 2.5 × 10⁻⁵. S_spin is now third.
+- Every number is the one S21's docstring stated in advance from committed numbers (for S_spin's u it said "about 1.60 × 10⁻⁴", for the joint u "about 0.835 × 10⁻³"; the values are 1.596 × 10⁻⁴ and 0.8346 × 10⁻³).
+
+### 92d. The table (`table_w5_output.txt`)
+
+- 2³P's E_SE and total are S21's, still pending until h₂ is set; S20's stay on record (`replaced_by_S21`).
+- Section 2: 2³P's ³Fᵒ (Q_D) row is PQ2's, first compared with PYP21 (arXiv:2103.01037v2) Table 3 here. Against the printed −0.000495 (u(ref) half a unit of its last digit, 5 × 10⁻⁷): d = +3.07 × 10⁻⁶, U = 4.43 × 10⁻⁶, **0.69 U: agree**. PS6's row, on record: d = +3.80 × 10⁻⁵, U = 5.25 × 10⁻⁵, 0.72 U: agree. No M3 comparison, as for every Q_D row.
+- Counts unchanged: 12 agree, 2 in between, 9 more than 3U apart (unconfirmed), 4 pending.
+- Once h₂ is set, the 2³P total is compared with U ≈ 2.83 × 10⁻³ (S20: 2.93 × 10⁻³).
+- New table guards (nine): S21's guards pass; S21 replaces S20's stored values and keeps E_VP; it left 2³S unchanged; it changes only 2³P's E_SE and total; PQ2's nine checks pass and it has a value; PQ2's use clause holds (its u below PS6's, and its record of PS6's row is PS6's stored one); the row the table lists is the one S21 used; S21's other six spin parts are S20's; only that second-order row changes. All 101 of the table's guards pass.
+- Text that was no longer true, changed: the table's docstring and output said 2³P's E_SE and total "are" S20's and PS6's ³Fᵒ (Q_D) row is the one in use; they now say "were", with the rules that used them. The output's lists of the rules that use PT10's, PS7's and PQ1's rows now include S21.
+- Five earlier table tests checked that PS6's ³Fᵒ (Q_D) row or S20's values were the current ones. That was true until this run. Each now checks that the current ³Fᵒ (Q_D) row is PQ2's, or reads PS6's row or S20's values from the record (`replaced_by_PQ2`, `replaced_by_S21`), with a pointer to the new tests.
+
+### 92e. What this shows (readings, not results)
+
+- **PQ2's row agrees with the printed value, with a U 12 times smaller than PS6's.** d fell 12.4-fold (3.80 → 0.31 × 10⁻⁵) while U fell 11.9-fold. Ours/printed = 0.993 8 (PS6's: 0.923 2). Twice the printed value (−0.000 990) is far outside.
+  - So run 80's reading (89e) holds for this row too, now with a U of 4.4 × 10⁻⁶: Table 3 prints the Q_D rows at their labelled sums, and M3's factor 2 concerns the Q_B and Q_C rows only.
+  - The printed value lies inside PQ2's own u, and 8 × 10⁻⁷ from PQ2's power-law limit (−0.000 495 8, 91d). That fits a printed row that is a converged sum; it does not test it.
+- **The 2³P total's u falls by 10 %, S_spin's by 38 %.** S_spin (1.60 × 10⁻⁴) is now third in the 2³P total's u, after E4 (3.02 × 10⁻⁴) and Q₅₇ (2.22 × 10⁻⁴). S_spin's own u, part by part:
+  - PT10's ³Pᵒ (Q_B) 6.29 × 10⁻⁵ (39 %);
+  - PS7's ³Dᵒ (Q_B) 5.71 × 10⁻⁵ (36 %);
+  - PS1's ¹Dᵒ (Q_C) 1.42 × 10⁻⁵ (9 %);
+  - PQ1's ³Pᵒ (Q_D) 1.22 × 10⁻⁵ (twice 6.09 × 10⁻⁶; 8 %);
+  - PQ2's ³Fᵒ (Q_D) 7.9 × 10⁻⁶ (twice 3.93 × 10⁻⁶; 5 %);
+  - PS2's ³Dᵒ (Q_D) 5.0 × 10⁻⁶ (twice 2.51 × 10⁻⁶; 3 %); PT10's ¹Pᵒ (Q_C) 3.3 × 10⁻⁷.
+- It cannot matter for the anomaly (0.477 MHz): the change is −0.0095 kHz.
+
+### 92f. Mistakes and corrections in run 83
+
+- None found in the committed files. Two slips were caught before the table commit and changed no number: my first edit of the table's docstring left one line broken in two, and one new table guard had a comma in its name, which made the table's comma-separated list of guards ambiguous to read. I fixed both before the commit.
+
+### 92g. Status of the claims
+
+New claim P-299 (rule S21 and the table switched to it), at `derived`. P-296 (S20) stands as the record of S20; its values are now on record, no longer in use. P-298's row (PQ2) is now in use; PS6's ³Fᵒ (Q_D) row (P-281) is on record. Not checked by W5c or an expert.
+
+Tests:
+- `tests/test_w5_s21.py`, 20 tests (19 fast, about 9 s; one slow, about 5 s), all passing: S21 rerun reproduces both committed files; the dry run writes nothing; S_spin redone by hand from the committed rows, with RA and the use clause formed again; E_SE and the total move by S_spin's change only; `replace_row` touches the ³Fᵒ (Q_D) part only; RA and the use clause's test at their edges; twelve ways guard (1) fails, each a clean stop with nothing written (in two of them only the use clause fails: PQ2's own record says no, or its u is not below PS6's when formed again); guard (3) on S20's tampered parts (slow); the committed output. The S19, S20 and S21 test files pass in one process in either order (54 tests).
+- `tests/test_w5_table.py`, 116 tests (was 103), all passing; 13 are new: S21's rows, PQ2's row (with section 2's rule by hand), five ways S21's table guards stop the table, six ways PQ2's do (in one, only the use clause fails).
+
+### 92h. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **For the owner (72h item 2):** how S_HR's u is set; unchanged.
+3. **Without those:**
+   - S_spin(2³P)'s largest u parts are now two Q_B rows, PT10's ³Pᵒ (6.3 × 10⁻⁵) and PS7's ³Dᵒ (5.7 × 10⁻⁵). PS7's row is a plain sum. A larger plain basis (Ω_D = 13) is over the 30-minute limit: PS7's Ω_D = 12 row took 33 minutes, and at Ω_D = 13 the matrices alone take about 25 (82a). So it needs a split or a `needs-spark` task. Another route, not yet read from the code: PT1's transformed sum for the ³Dᵒ (Q_B) row, if PT1's u for the Q_B source has a rank-2 (³Dᵒ) part that can be carried over as run 81 did for ³Fᵒ. Read the code first; no number is computed for this here.
+   - As before: the ¹Dᵒ (Q_C) row (its whole u is 1.4 × 10⁻⁵; it needs the singlet matrices too).
+   - A test of PQ2's tail: a transformed ³Fᵒ row at Ω_F = 7 or 8. By run 81's probe a row at (10, 8, 8) takes about 43 minutes on one thread, so it needs its quadrature split into parts (as PT10's was) or a `needs-spark` task (91e).
+   - As before: the ³Fᵒ plain row at Ω_F = 12 and double-double rows for a fourth 2³S step (both `needs-spark`).
+   - All small against the anomaly: S_spin(2³P)'s whole u is 1.60 × 10⁻⁴ α⁷m, about 0.022 kHz.
