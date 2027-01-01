@@ -10707,7 +10707,7 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Rule EP1 forms E4 of 2³P the way R3 formed it for 2³S: from H5's stored expectation values, with one new integral (the orbit-orbit term) on bases up to Ω = 14. It was pushed at 00:46 UTC, before any of its rows, with eight checks, a use clause and a forecast.
   - Three rows ran at once, 4 to 9 minutes each. Each was committed as produced, then the rule was applied once.
 - Found:
-  - **All eight checks pass, so EP1 gives a value.** Each row repeats H5's own integrals on the same state to 10⁻¹² or better.
+  - **All eight checks pass, so EP1 gives a value.** Each row repeats H5's own integrals on the same state to 2 × 10⁻¹² or better.
   - **E4(2³P) = −1.967 358 295, u 1.0 × 10⁻⁶**, against W3's −1.967 356 133, u 1.6 × 10⁻⁵. Its uncertainty is 15 times smaller. The two agree.
   - On the same basis (Ω = 10), EP1 and W3 give the same number to 7 × 10⁻¹⁰. So W3's value was right; it had just stopped at a small basis.
   - Against the published value (PYP16 Table II, −1.967 358 377): they differ by 8 × 10⁻⁸, well inside the uncertainty, so they agree.
