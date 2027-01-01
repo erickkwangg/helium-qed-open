@@ -8521,6 +8521,7 @@ None changed a committed number.
 - My first draft of the scan listed the files to import from the working tree while importing them from the worktree at HEAD. Files not yet committed would then have failed. I changed both parts to read the worktree before the first full scan.
 - **A test that CI could not run.** The first version of the committed-record test (pushed in f824c9c) used git history: `merge-base` and `ls-tree` at the record's commit. CI checks out only the last commit (depth 1), so it would have failed there. I found this while the fast set ran, split the test, and pushed the fix in 8b766dd. The part without git checks the record's text and the findings in 102c. The git part skips when the commit is not in the clone, as `tests/test_w3b_el3_m1_form.py` does. In a depth-1 clone, 6 tests pass and 1 skips. No CI run tests f824c9c: every recent run of `tests.yml` is a `workflow_dispatch` started with an agent run, at that run's starting commit (this run's is at 97ed93a, still queued), so the next one will test this run's last commit.
 - One progress check waited 120 s in a single command and hit the tool's 2-minute limit, as in run 90 (99e). It only read the test logs.
+- The scan removed its worktree but left the empty temporary directory around it in `/tmp` (three of them, from two dry runs and the full scan). I removed them and added the cleanup to the scan after the record commit; no output changes (a dry run afterwards leaves nothing behind, and the 7 tests pass).
 
 ### 102g. Status of the claims
 

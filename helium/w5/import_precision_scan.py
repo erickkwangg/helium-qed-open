@@ -47,6 +47,7 @@ import concurrent.futures
 import json
 import os
 import pathlib
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -343,6 +344,7 @@ def main(argv=None):
     finally:
         subprocess.run(["git", "worktree", "remove", "--force", str(wt)], cwd=ROOT, capture_output=True)
         subprocess.run(["git", "worktree", "prune"], cwd=ROOT, capture_output=True)
+        shutil.rmtree(tmp, ignore_errors=True)       # run 93: the empty temporary directory was left behind
 
     record = {
         "what": "W5 run 93: import-time precision scan (NOTES 102); not a rule, no physics value",
