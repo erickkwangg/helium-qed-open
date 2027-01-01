@@ -1,0 +1,58 @@
+Rule PD1: the 3D^o (Q_B) and 1D^o (Q_C) spin rows of 2^3P by PT1's transformed sum (estimates)
+
+Checks (both rows):
+  (0) rows: pass (known rows' SHA-256 as recorded: yes)
+  (1) norm: pass (max |norm_ratio - 1| = 9.2e-09)
+  (2) check A: pass (max relative difference 1.5e-16)
+  (3) check B: pass (max relative difference 5.0e-16)
+  (4) check C: pass (max relative difference 4.7e-07 (order 8), 2.6e-09 (order 10))
+  (5) check D: pass (s_g 1.4e-06, transformed = plain 9.0e-06 (relative))
+  (6) check E: pass (committed PS1 rows found for the known rows: True; max |plain - committed| = 7.1e-16)
+
+3Do: checks
+  (7) diagonal forms, rho < 1: pass (Q x Q, Q' x Q' (transformed, plain) < 0 in every row: True; not rising in Omega_D at Omega = 10: True; rho = 0.428)
+  (8) helps, noise small: pass (|D6| 8.74e-06 against plain 1.83e-05; noise 7.7e-14 against 1 % of |value| 1.1e-05)
+  rows (Omega, Omega_D, order) -> transformed | plain
+    (10,4,8): -0.001066067468 | -0.000964809059
+    (10,5,8): -0.001086502635 | -0.000990349570
+    (10,6,8): -0.001095239520 | -0.001008670580
+    (8,6,8): -0.001095274932 | -0.001008678470  (known row, do_trials/)
+    (6,4,8): -0.001066325535 | -0.000964830243  (known row, do_trials/)
+    (6,4,10): -0.001066325495 | -0.000964830245  (known row, do_trials/)
+  D5 = -2.044e-05, D6 = -8.737e-06 (plain -1.832e-05), rho = 0.428, power tail 1.12e-05 (p = 3.16)
+  candidate -0.001095239520, u 1.76e-05 (basis 1.75e-05, state 1.42e-07, quadrature 8.06e-11, noise 7.72e-14, half_asymmetry 0.00e+00)
+  => 3Do: value -0.001095239520, u 1.76e-05
+  RA: PD1 - PS7 = -3.618e-05 (PS7 -0.001059056158, u 5.71e-05): consistent
+  Use clause: u below PS7's u: yes, a later rule may put PD1's 3Do row in use
+  RB (unit forms' steps at Omega = 10, Omega_D 4 -> 5 -> 6; a reading):
+    T(N,N) transformed: -1.557e-06, -8.088e-07
+    T(N,N) plain: -6.694e-05, -4.919e-05
+    T(N,E) transformed: -1.245e-06, -1.179e-06
+    T(N,E) plain: -2.880e-07, -4.777e-07
+    T(E,E) transformed: -1.294e-04, -5.632e-05
+    T(E,E) plain: -1.163e-04, -8.311e-05
+
+1Do: checks
+  (7) diagonal forms, rho < 1: pass (Q x Q, Q' x Q' (transformed, plain) < 0 in every row: True; not rising in Omega_D at Omega = 10: True; rho = 0.565)
+  (8) helps, noise small: pass (|D6| 7.67e-08 against plain 2.63e-06; noise 1.2e-14 against 1 % of |value| 2.1e-06)
+  rows (Omega, Omega_D, order) -> transformed | plain
+    (10,4,8): -0.000210678434 | -0.000189203655
+    (10,5,8): -0.000210814342 | -0.000192803830
+    (10,6,8): -0.000210891080 | -0.000195429988
+    (8,6,8): -0.000210900964 | -0.000195433523  (known row, do_trials/)
+    (6,4,8): -0.000210783243 | -0.000189243698  (known row, do_trials/)
+    (6,4,10): -0.000210783243 | -0.000189243698  (known row, do_trials/)
+  D5 = -1.359e-07, D6 = -7.674e-08 (plain -2.626e-06), rho = 0.565, power tail 1.96e-07 (p = 1.81)
+  candidate -0.000210891080, u 2.36e-07 (basis 1.96e-07, state 3.95e-08, quadrature 2.90e-13, noise 1.22e-14, half_asymmetry 0.00e+00)
+  => 1Do: value -0.000210891080, u 2.36e-07
+  RA: PD1 - PS1 = -1.191e-05 (PS1 -0.000198981406, u 1.42e-05): consistent
+  Use clause: u below PS1's u: yes, a later rule may put PD1's 1Do row in use
+  RB (unit forms' steps at Omega = 10, Omega_D 4 -> 5 -> 6; a reading):
+    T(N,N) transformed: -1.152e-05, -6.414e-06
+    T(N,N) plain: -6.708e-05, -4.912e-05
+    T(N,E) transformed: +1.792e-05, +9.935e-06
+    T(N,E) plain: -1.567e-06, -7.586e-07
+    T(E,E) transformed: -3.011e-05, -1.659e-05
+    T(E,E) plain: -3.011e-05, -1.659e-05
+
+Every number here is an estimate. No printed value is used or compared here.
