@@ -1,0 +1,153 @@
+W5 run 93: import-time precision scan at 97ed93a (Python 3.12.16); not a rule, no physics value (NOTES 102)
+
+Part 1, sources (static): 1399 files under helium/ and tests/ parsed; 0 could not be parsed.
+  import-time assignments to mpmath's or flint's precision: 91
+    helium/approaches/a2_piece_sizes.py:41: mp.mp.dps = 30
+    helium/approaches/a3_design.py:42: mp.mp.dps = 50
+    helium/approaches/a4_route_numbers.py:23: mp.mp.dps = 50
+    helium/checks/c0/c0_reassemble.py:47: ctx.prec = 200
+    helium/checks/c0c/c0c_reassemble.py:38: ctx.prec = 256
+    helium/checks/c8/c8_hydrogenic.py:62: ctx.prec = 200
+    helium/checks/r3c/compare_mhz.py:25: mp.mp.dps = 40
+    helium/checks/r3c/e7_row.py:31: mp.mp.dps = 30
+    helium/checks/r3c/lk_rule1.py:21: mp.mp.dps = 30
+    helium/checks/r3c/lk_rule2.py:21: mp.mp.dps = 30
+    helium/checks/r3c/lkm_rule1.py:22: mp.mp.dps = 30
+    helium/checks/r3c/lkm_rule2.py:21: mp.mp.dps = 30
+    helium/checks/r3c/m5_row.py:22: mp.mp.dps = 30
+    helium/checks/r3c/m5r_row.py:24: mp.mp.dps = 30
+    helium/checks/w3c/he_2p_sub_gap.py:38: mp.mp.dps = 30
+    helium/checks/w3c/hyd_cusp.py:25: mp.mp.dps = 60
+    helium/checks/w3c/hyd_cusp_d.py:25: mp.mp.dps = 60
+    helium/derivation/c1-coefficient/bethe_log_1z.py:44: mp.mp.dps = 50
+    helium/derivation/c1-coefficient/bethe_log_dk_check.py:24: mp.mp.dps = 40
+    helium/derivation/c1-coefficient/bethe_log_ps.py:40: mp.mp.dps = 50
+    helium/derivation/c1-coefficient/cold_review_run5/s4.py:48: mp.mp.dps = 30
+    helium/derivation/c1-coefficient/cold_review_run5/s4_nested.py:27: mp.mp.dps = 12
+    helium/derivation/c1-coefficient/cold_review_run5/s4_tsub.py:12: mp.mp.dps = 40
+    helium/derivation/c1-coefficient/cold_review_run5/s4_tsub_hp.py:12: mp.mp.dps = int(sys.argv[1])
+    helium/derivation/c1-coefficient/cold_review_run5/spectral_check.py:3: mp.mp.dps = 30
+    helium/derivation/c1-coefficient/cold_review_run6/compare_with_lead.py:29: mpmath.mp.dps = 50
+    helium/derivation/c1-coefficient/cold_review_run6/highprec.py:15: mp.mp.dps = DPS
+    helium/derivation/c1-coefficient/cold_review_run6/integrals.py:29: mp.mp.dps = 40
+    helium/derivation/c1-coefficient/s_hr_first_order.py:45: mp.mp.dps = 40
+    helium/derivation/n1/n1_3d.py:47: mp.mp.dps = 25
+    helium/derivation/n1/n1_averages.py:39: mp.mp.dps = 25
+    helium/derivation/n1/n1_kernel_derivation.py:208: mp.mp.dps = 30
+    helium/derivation/n1/n1_kernel_derivation.py:320: mp.mp.dps = 40
+    helium/derivation/n1/n1_kernel_derivation.py:331: mp.mp.dps = 30
+    helium/derivation/n1/n1_kernel_derivation.py:434: mp.mp.dps = 30
+    helium/derivation/n1/n1_kernel_numerics.py:43: mp.mp.dps = 40
+    helium/derivation/n1/n1_n10.py:38: mp.mp.dps = 25
+    helium/derivation/n1c/n1c_compare.py:27: mp.mp.dps = 30
+    helium/derivation/n1c/n1c_numerics.py:59: mp.mp.dps = 50
+    helium/derivation/n1c/n1c_split.py:30: mp.mp.dps = 50
+    helium/derivation/n2/n2_bethe_cross.py:38: mp.mp.dps = 50
+    helium/derivation/n2/n2_l1b_cross.py:78: mp.mp.dps = 50
+    helium/derivation/n2/n2_l1ee_cross.py:63: mp.mp.dps = 40
+    helium/derivation/n2/n2_l2a_cross.py:75: mp.mp.dps = 50
+    helium/derivation/n2/n2_l2b_cross.py:41: mp.mp.dps = 40
+    helium/derivation/n2/n2_l3first_cross.py:68: mp.mp.dps = 50
+    helium/derivation/n3/n3_tex.py:31: mp.mp.dps = 34
+    helium/derivation/n6/n6_quadrupole_farzone.py:102: mp.mp.dps = 40
+    helium/derivation/n6/n6_weights.py:23: mp.mp.dps = 30
+    helium/derivation/n6c/n6c_compare_le.py:46: mp.mp.dps = 30
+    helium/derivation/n6c/n6c_ct.py:91: mp.mp.dps = 50
+    helium/derivation/n6c/n6c_fold.py:57: mp.mp.dps = 60
+    helium/derivation/n6c/n6c_kernel.py:157: mp.mp.dps = 60
+    helium/derivation/n6c/n6c_lowenergy_D3.py:129: mp.mp.dps = 30
+    helium/derivation/n6c/n6c_lowenergy_test.py:66: mp.mp.dps = 40
+    helium/derivation/n6c/n6c_quadrupole.py:168: mp.mp.dps = 30
+    helium/derivation/n6c/n6c_quadrupole.py:214: mp.mp.dps = 60
+    helium/w2/bethe_scaling_test.py:32: mpmath.mp.dps = 30
+    helium/w2/recoil_e6_ii_iii.py:166: mp.mp.dps = 30
+    helium/w2/recoil_e6_iv.py:131: mp.mp.dps = 30
+    helium/w2/recoil_e6_v.py:104: mp.mp.dps = 40
+    helium/w2/recoil_e6_vi.py:128: mp.mp.dps = 40
+    helium/w2/recoil_e6_vii.py:48: mpmath.mp.dps = 40
+    helium/w2/recoil_y.py:65: mpmath.mp.dps = 40
+    helium/w2/recoil_y2.py:81: mpmath.mp.dps = 40
+    helium/w5/compare_s5.py:37: mp.mp.dps = 40
+    helium/w5/compare_s6.py:40: mp.mp.dps = 40
+    helium/w5/d1_chi_mu_regions.py:90: mp.mp.dps = 50
+    helium/w5/s10_q57p2.py:62: mp.mp.dps = 40
+    helium/w5/s11_spin_p.py:77: mp.mp.dps = 40
+    helium/w5/s12_shr_p.py:83: mp.mp.dps = 40
+    helium/w5/s13_shr_sq1.py:95: mp.mp.dps = 40
+    helium/w5/s14_shr_sp7.py:92: mp.mp.dps = 40
+    helium/w5/s15_spin_ps3.py:92: mp.mp.dps = 40
+    helium/w5/s16_spin_ps5.py:99: mp.mp.dps = 40
+    helium/w5/s17_spin_ps6.py:100: mp.mp.dps = 40
+    helium/w5/s18_spin_ps7.py:106: mp.mp.dps = 40
+    helium/w5/s19_spin_pt10.py:113: mp.mp.dps = 40
+    helium/w5/s20_spin_pq1.py:112: mp.mp.dps = 40
+    helium/w5/s21_spin_pq2.py:120: mp.mp.dps = 40
+    helium/w5/s22_e4_ep1.py:119: mp.mp.dps = 40
+    helium/w5/s23_spin_pd1.py:121: mp.mp.dps = 40
+    helium/w5/s24_spin_pq3.py:129: mp.mp.dps = 40
+    helium/w5/s5_vp_rad.py:73: mp.mp.dps = 40
+    helium/w5/s6_se.py:64: mp.mp.dps = 40
+    helium/w5/s7_total.py:61: mp.mp.dps = 40
+    helium/w5/s8_q57p.py:57: mp.mp.dps = 40
+    helium/w5/s9_q57s.py:62: mp.mp.dps = 40
+    helium/w5/sp4_d2_diagnostic.py:32: flint.ctx.prec = 512
+    helium/w5/sp4_d2_diagnostic.py:40: flint.ctx.prec = old
+    tests/test_n1c_derivation.py:20: mp.mp.dps = _dps_at_import
+
+Part 2, sinks (dynamic): 327 files imported twice each (53 bits; 50 digits), in a temporary worktree; 327 imported, 0 did not.
+  mpmath or flint numbers found at import: 6, in 5 files
+  files with a sink (a number whose value depends on the precision at import): 2
+    helium/w5/d10_r2_hydrogen.py: 1
+      check_w_rules.__defaults__[0]: 9.9999999999999997989e-13 (53 bits) / 1.0e-12 (50 digits)
+    helium/w5/d7_hydrogen_ops.py: 1
+      numeric_check.__defaults__[1]: 1.0000000000000000385e-25 (53 bits) / 1.0e-25 (50 digits)
+  files whose import changes mpmath's or flint's precision (dynamic sources): 47
+    helium/w5/compare_d7e.py: [53, 53] -> [53, 200]; [169, 169] -> [169, 200]
+    helium/w5/compare_d8d.py: [53, 53] -> [53, 200]; [169, 169] -> [169, 200]
+    helium/w5/compare_d9.py: [53, 53] -> [53, 200]; [169, 169] -> [169, 200]
+    helium/w5/compare_ps1.py: [53, 53] -> [53, 200]; [169, 169] -> [169, 200]
+    helium/w5/compare_ps2.py: [53, 53] -> [53, 200]; [169, 169] -> [169, 200]
+    helium/w5/compare_pt1.py: [53, 53] -> [53, 200]; [169, 169] -> [169, 200]
+    helium/w5/compare_qp1.py: [53, 53] -> [53, 200]; [169, 169] -> [169, 200]
+    helium/w5/compare_qp2.py: [53, 53] -> [53, 200]; [169, 169] -> [169, 200]
+    helium/w5/compare_qs1.py: [53, 53] -> [53, 200]; [169, 169] -> [169, 200]
+    helium/w5/compare_s5.py: [53, 53] -> [136, 200]; [169, 169] -> [136, 200]
+    helium/w5/compare_s6.py: [53, 53] -> [136, 200]; [169, 169] -> [136, 200]
+    helium/w5/compare_sh1.py: [53, 53] -> [53, 200]; [169, 169] -> [169, 200]
+    helium/w5/compare_so1.py: [53, 53] -> [53, 200]; [169, 169] -> [169, 200]
+    helium/w5/compare_sp1.py: [53, 53] -> [53, 200]; [169, 169] -> [169, 200]
+    helium/w5/compare_sp2.py: [53, 53] -> [53, 200]; [169, 169] -> [169, 200]
+    helium/w5/d1_chi_mu_hl.py: [53, 53] -> [169, 53]; [169, 169] -> [169, 169]
+    helium/w5/d1_chi_mu_regions.py: [53, 53] -> [169, 53]; [169, 169] -> [169, 169]
+    helium/w5/d1_chi_mu_words4.py: [53, 53] -> [169, 53]; [169, 169] -> [169, 169]
+    helium/w5/d7_matching.py: [53, 53] -> [53, 200]; [169, 169] -> [169, 200]
+    helium/w5/d9_vp_qbasis.py: [53, 53] -> [53, 200]; [169, 169] -> [169, 200]
+    helium/w5/s10_q57p2.py: [53, 53] -> [136, 200]; [169, 169] -> [136, 200]
+    helium/w5/s11_spin_p.py: [53, 53] -> [136, 200]; [169, 169] -> [136, 200]
+    helium/w5/s12_shr_p.py: [53, 53] -> [136, 200]; [169, 169] -> [136, 200]
+    helium/w5/s13_shr_sq1.py: [53, 53] -> [136, 200]; [169, 169] -> [136, 200]
+    helium/w5/s14_shr_sp7.py: [53, 53] -> [136, 200]; [169, 169] -> [136, 200]
+    helium/w5/s15_spin_ps3.py: [53, 53] -> [136, 200]; [169, 169] -> [136, 200]
+    helium/w5/s16_spin_ps5.py: [53, 53] -> [136, 200]; [169, 169] -> [136, 200]
+    helium/w5/s17_spin_ps6.py: [53, 53] -> [136, 200]; [169, 169] -> [136, 200]
+    helium/w5/s18_spin_ps7.py: [53, 53] -> [136, 200]; [169, 169] -> [136, 200]
+    helium/w5/s19_spin_pt10.py: [53, 53] -> [136, 200]; [169, 169] -> [136, 200]
+    helium/w5/s20_spin_pq1.py: [53, 53] -> [136, 200]; [169, 169] -> [136, 200]
+    helium/w5/s21_spin_pq2.py: [53, 53] -> [136, 200]; [169, 169] -> [136, 200]
+    helium/w5/s22_e4_ep1.py: [53, 53] -> [136, 200]; [169, 169] -> [136, 200]
+    helium/w5/s23_spin_pd1.py: [53, 53] -> [136, 200]; [169, 169] -> [136, 200]
+    helium/w5/s24_spin_pq3.py: [53, 53] -> [136, 200]; [169, 169] -> [136, 200]
+    helium/w5/s5_vp_rad.py: [53, 53] -> [136, 200]; [169, 169] -> [136, 200]
+    helium/w5/s6_se.py: [53, 53] -> [136, 200]; [169, 169] -> [136, 200]
+    helium/w5/s7_total.py: [53, 53] -> [136, 200]; [169, 169] -> [136, 200]
+    helium/w5/s8_q57p.py: [53, 53] -> [136, 200]; [169, 169] -> [136, 200]
+    helium/w5/s9_q57s.py: [53, 53] -> [136, 200]; [169, 169] -> [136, 200]
+    helium/w5/table_w5.py: [53, 53] -> [53, 200]; [169, 169] -> [169, 200]
+    tests/test_w5_qp3.py: [53, 53] -> [53, 200]; [169, 169] -> [169, 200]
+    tests/test_w5_s5.py: [53, 53] -> [136, 200]; [169, 169] -> [136, 200]
+    tests/test_w5_s6.py: [53, 53] -> [136, 200]; [169, 169] -> [136, 200]
+    tests/test_w5_s7.py: [53, 53] -> [136, 200]; [169, 169] -> [136, 200]
+    tests/test_w5_table.py: [53, 53] -> [53, 200]; [169, 169] -> [169, 200]
+    tests/test_w5_x3.py: [53, 53] -> [53, 200]; [169, 169] -> [169, 200]
+
+The temporary worktree after the scan: clean

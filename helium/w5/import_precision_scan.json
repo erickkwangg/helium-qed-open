@@ -1,0 +1,5820 @@
+{
+ "commit": "97ed93aecb1eeba7ed2f27fe82ac82367a5b8ba2",
+ "dynamic": [
+  {
+   "error": null,
+   "file": "helium/w5/compare_d1.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d10_r2.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d11.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d1_chi.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d1_chi_mu.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d2.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d2b.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d2c.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d2d.py",
+   "n_values": 0,
+   "seconds": [
+    0.8,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d2e.py",
+   "n_values": 0,
+   "seconds": [
+    0.8,
+    0.8
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d3.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d3b.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d3c.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d4.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d4b.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d4c.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d5.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d5b.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d6.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d6b.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d6c.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d6d.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d6e.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.4
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d6f.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.4
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d7.py",
+   "n_values": 0,
+   "seconds": [
+    0.4,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d7b.py",
+   "n_values": 0,
+   "seconds": [
+    0.4,
+    0.4
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d7c.py",
+   "n_values": 0,
+   "seconds": [
+    0.4,
+    0.4
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d7d.py",
+   "n_values": 0,
+   "seconds": [
+    0.4,
+    0.4
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d7e.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      53,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      169,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d7f.py",
+   "n_values": 0,
+   "seconds": [
+    0.4,
+    0.4
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d7g.py",
+   "n_values": 0,
+   "seconds": [
+    0.4,
+    0.4
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d7h.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d7i.py",
+   "n_values": 0,
+   "seconds": [
+    0.4,
+    0.4
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d8.py",
+   "n_values": 0,
+   "seconds": [
+    0.4,
+    0.4
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d8b.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d8c.py",
+   "n_values": 0,
+   "seconds": [
+    0.4,
+    0.4
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d8d.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      53,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      169,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d9.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      53,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      169,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d9b.py",
+   "n_values": 0,
+   "seconds": [
+    0.4,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d9c.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d9d.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_d9e.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_ps1.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      53,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      169,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_ps2.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.5
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      53,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      169,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_pt1.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      53,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      169,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_qp1.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      53,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      169,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_qp2.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      53,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      169,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_qs1.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      53,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      169,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_s5.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_s6.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_sh1.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      53,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      169,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_so1.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      53,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      169,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_sp1.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      53,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      169,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/compare_sp2.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      53,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      169,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d10_e9_boundstate.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d10_e9_gauge.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d10_e9_gauge_d5.py",
+   "n_values": 0,
+   "seconds": [
+    0.8,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d10_pole_map.py",
+   "n_values": 0,
+   "seconds": [
+    0.4,
+    0.4
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d10_r2_chi_blocks.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d10_r2_ee_preview.py",
+   "n_values": 0,
+   "seconds": [
+    0.4,
+    0.4
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d10_r2_em_cutoff.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d10_r2_em_dropped.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d10_r2_em_identity.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d10_r2_em_ls.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d10_r2_em_overlap.py",
+   "n_values": 0,
+   "seconds": [
+    0.4,
+    0.4
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d10_r2_em_soft_transverse.py",
+   "n_values": 0,
+   "seconds": [
+    0.4,
+    0.4
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d10_r2_hydrogen.py",
+   "n_values": 1,
+   "seconds": [
+    0.5,
+    0.4
+   ],
+   "sinks": [
+    {
+     "at_50_digits": "1.0e-12",
+     "at_53_bits": "9.9999999999999997989e-13",
+     "name": "check_w_rules.__defaults__[0]"
+    }
+   ],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d10_r2_l12_soft.py",
+   "n_values": 0,
+   "seconds": [
+    0.4,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d10_r2_l3_soft.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d10_r2_ss_block.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.4
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d10_r2_step3_targets.py",
+   "n_values": 0,
+   "seconds": [
+    0.4,
+    0.4
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d10_r2_step4_dev.py",
+   "n_values": 0,
+   "seconds": [
+    0.4,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d10_vp_boundstate.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d10_vp_gauge.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d11_rad23.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d12_qd_uc.py",
+   "n_values": 1,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d13_ee_residual.py",
+   "n_values": 0,
+   "seconds": [
+    0.4,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d1_chi_engine.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d1_chi_gauge.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d1_chi_gauge_vertex.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d1_chi_hard.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d1_chi_mu_engine.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d1_chi_mu_gate.py",
+   "n_values": 0,
+   "seconds": [
+    0.4,
+    0.4
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d1_chi_mu_hard.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d1_chi_mu_hl.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.7
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      169,
+      53
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      169,
+      169
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d1_chi_mu_regions.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      169,
+      53
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      169,
+      169
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d1_chi_mu_words4.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      169,
+      53
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      169,
+      169
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d1_chi_sym.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d1_form_factors.py",
+   "n_values": 0,
+   "seconds": [
+    0.4,
+    0.4
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d2_h5_se.py",
+   "n_values": 0,
+   "seconds": [
+    0.4,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d2_onshell_coulomb2.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d2_onshell_photon.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d2_onshell_seagull.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d2_static_p4.py",
+   "n_values": 0,
+   "seconds": [
+    0.4,
+    0.4
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d3_ddim_r4.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d3_product_test.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d3_second_order.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d3_x3.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d4_l2c.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d4_l3.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d4_low_energy.py",
+   "n_values": 0,
+   "seconds": [
+    0.4,
+    0.4
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d5_m1_exact.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d5_middle_energy.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d6_e14.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d6_e1_e16.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d6_e2.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d6_e5_e6.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d6_e9_e11.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d7_coord.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.4
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d7_hydrogen_diff.py",
+   "n_values": 0,
+   "seconds": [
+    0.4,
+    0.4
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d7_hydrogen_ops.py",
+   "n_values": 1,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [
+    {
+     "at_50_digits": "1.0e-25",
+     "at_53_bits": "1.0000000000000000385e-25",
+     "name": "numeric_check.__defaults__[1]"
+    }
+   ],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d7_hydrogen_shr.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d7_lambda.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d7_matching.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      53,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      169,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d7_sum.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d8_vp_en_assembly.py",
+   "n_values": 0,
+   "seconds": [
+    0.4,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d8_vp_highenergy.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d8_vp_hydrogen.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d8_vp_lowenergy.py",
+   "n_values": 0,
+   "seconds": [
+    0.4,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d9_ident.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d9_kappa_breit.py",
+   "n_values": 0,
+   "seconds": [
+    0.4,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d9_row_split.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d9_se_qbasis.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d9_spin_traces.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/d9_vp_qbasis.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      53,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      169,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/do_timing_probe.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/do_transformed_p.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/ep1_e4_p.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/fo_split_p.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/fo_timing_probe.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/fo_transformed_qd_p.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/omega12_timing_probe.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/omega14_kernel_probe.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/omega14_timing_probe.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/pd1_do_rows_p.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/pfree_trial.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/pq1_qd_row_p.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/pq2_fo_row_p.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/pq3_fo_tail_p.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/pq_transformed_qd_p.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/ps1_spin_rows_p.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/ps2_qd_rows_p.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/ps3_fo_rows_p.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/ps4_fo_omega9_p.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/ps5_fo_omega10_p.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/ps6_fo_omega11_p.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/ps7_do_rows_p.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/ps_sources.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/pt10_spin_rows_y1_p.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/pt1_spin_rows_p.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/pt2_spin_rows_omega12_p.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/pt3_quadrature_omega10_p.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/pt4_spin_rows_omega12_n10_p.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/pt5_checkd_split_p.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/pt6_checkd_reread_p.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/pt7_spin_rows_chunk1000_p.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/pt8_checkd_weights_p.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/pt9_checkd_ladder_p.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/pt_split_p.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/pt_transformed_p.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/pwave_trial.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/pweak_trial.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/qd_u_fields.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/qp1_q57_p.py",
+   "n_values": 0,
+   "seconds": [
+    0.1,
+    0.1
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/qp2_q57_p.py",
+   "n_values": 0,
+   "seconds": [
+    0.1,
+    0.1
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/qp3_q57_p.py",
+   "n_values": 0,
+   "seconds": [
+    0.1,
+    0.1
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/qs1_q57_s.py",
+   "n_values": 0,
+   "seconds": [
+    0.1,
+    0.1
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/s10_q57p2.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/s11_spin_p.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/s12_shr_p.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/s13_shr_sq1.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/s14_shr_sp7.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/s15_spin_ps3.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/s16_spin_ps5.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/s17_spin_ps6.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/s18_spin_ps7.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/s19_spin_pt10.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.5
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/s20_spin_pq1.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.6
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/s21_spin_pq2.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/s22_e4_ep1.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/s23_spin_pd1.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/s24_spin_pq3.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/s5_vp_rad.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/s6_se.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/s7_total.py",
+   "n_values": 1,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/s8_q57p.py",
+   "n_values": 2,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/s9_q57s.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/sh1_shr.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/sh2_shr_ld.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/sh3_shr_double12.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/sh4_shr_ld_chunks12.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/sh5_shr_ld_omega14.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/sh6_shr_ld_comp14.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/sh7_shr_ld_comp16.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/singlet_odd.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/singlet_p.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/so1_polarization_check.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/so1_spin_rows.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/sp10_shr_p_omega14.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/sp11_shr_p_chunk14.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/sp12_breakdown.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/sp12_cpu_parts14.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/sp1_shr_p.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/sp2_shr_p.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/sp4_d2_diagnostic.py",
+   "n_values": 0,
+   "seconds": [
+    91.7,
+    69.2
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/sp4_shr_p.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/sp6_shr_p_ld.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/sp8_shr_p_omega12.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/sp9_shr_p_chunk.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/sq1_order.py",
+   "n_values": 0,
+   "seconds": [
+    0.1,
+    0.1
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/sq2_order6.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/table_w5.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      53,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      169,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/ul_trial_p.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/ul_trial_po_summary.py",
+   "n_values": 0,
+   "seconds": [
+    0.1,
+    0.1
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/ul_trial_summary.py",
+   "n_values": 0,
+   "seconds": [
+    0.1,
+    0.1
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "helium/w5/w5a_noise_table.py",
+   "n_values": 0,
+   "seconds": [
+    0.1,
+    0.1
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_d1.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_d10.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_d10_chi.py",
+   "n_values": 0,
+   "seconds": [
+    0.4,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_d10_d5.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_d10_em.py",
+   "n_values": 0,
+   "seconds": [
+    0.4,
+    0.4
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_d10_em_identity.py",
+   "n_values": 0,
+   "seconds": [
+    0.4,
+    0.4
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_d10_em_ls.py",
+   "n_values": 0,
+   "seconds": [
+    0.4,
+    0.4
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_d10_polemap.py",
+   "n_values": 0,
+   "seconds": [
+    0.4,
+    0.4
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_d10_r2.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_d10b.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_d10c.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_d12.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_d13.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_d1_chi_engine.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_d1_chi_gauge.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_d1_chi_hard.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_d1_chi_mu_engine.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_d1_chi_mu_gate.py",
+   "n_values": 0,
+   "seconds": [
+    0.4,
+    0.4
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_d1_chi_mu_hard.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_d1_chi_mu_hl.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_d1_chi_mu_regions.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_d1_chi_mu_words4.py",
+   "n_values": 0,
+   "seconds": [
+    0.4,
+    0.4
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_d2c.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_d2d.py",
+   "n_values": 0,
+   "seconds": [
+    0.8,
+    0.8
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_d2e.py",
+   "n_values": 0,
+   "seconds": [
+    0.8,
+    0.9
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_d3.py",
+   "n_values": 0,
+   "seconds": [
+    0.8,
+    0.8
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_d4.py",
+   "n_values": 0,
+   "seconds": [
+    0.8,
+    0.8
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_d5.py",
+   "n_values": 0,
+   "seconds": [
+    0.8,
+    0.8
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_d6.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_d6b.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_d6c.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_d6e.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_d7c.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_d7d.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_d8_vp.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_d8b.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.8
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_d9d.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_do_transformed.py",
+   "n_values": 0,
+   "seconds": [
+    7.4,
+    7.2
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_ep1.py",
+   "n_values": 0,
+   "seconds": [
+    0.6,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_fo_split.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.8
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_fo_transformed.py",
+   "n_values": 0,
+   "seconds": [
+    0.8,
+    0.8
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_noise_table.py",
+   "n_values": 0,
+   "seconds": [
+    0.1,
+    0.1
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_pd1.py",
+   "n_values": 0,
+   "seconds": [
+    0.8,
+    0.8
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_pfree_trial.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_pq1.py",
+   "n_values": 0,
+   "seconds": [
+    0.8,
+    0.8
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_pq2.py",
+   "n_values": 0,
+   "seconds": [
+    0.9,
+    0.8
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_pq3.py",
+   "n_values": 0,
+   "seconds": [
+    0.8,
+    0.8
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_ps1.py",
+   "n_values": 0,
+   "seconds": [
+    0.8,
+    0.8
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_ps3.py",
+   "n_values": 0,
+   "seconds": [
+    0.8,
+    0.8
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_ps4.py",
+   "n_values": 0,
+   "seconds": [
+    0.8,
+    0.8
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_ps5.py",
+   "n_values": 0,
+   "seconds": [
+    0.8,
+    0.8
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_ps6.py",
+   "n_values": 0,
+   "seconds": [
+    0.8,
+    0.8
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_ps7.py",
+   "n_values": 0,
+   "seconds": [
+    0.8,
+    0.8
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_pt1.py",
+   "n_values": 0,
+   "seconds": [
+    0.8,
+    0.8
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_pt10.py",
+   "n_values": 0,
+   "seconds": [
+    0.8,
+    0.8
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_pt2.py",
+   "n_values": 0,
+   "seconds": [
+    0.8,
+    0.8
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_pt3.py",
+   "n_values": 0,
+   "seconds": [
+    0.8,
+    0.8
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_pt4.py",
+   "n_values": 0,
+   "seconds": [
+    0.8,
+    0.8
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_pt5.py",
+   "n_values": 0,
+   "seconds": [
+    0.8,
+    0.8
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_pt6.py",
+   "n_values": 0,
+   "seconds": [
+    0.8,
+    0.8
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_pt7.py",
+   "n_values": 0,
+   "seconds": [
+    0.8,
+    0.8
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_pt8.py",
+   "n_values": 0,
+   "seconds": [
+    0.8,
+    0.8
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_pt9.py",
+   "n_values": 0,
+   "seconds": [
+    0.8,
+    0.8
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_pt_split.py",
+   "n_values": 0,
+   "seconds": [
+    0.8,
+    0.8
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_pwave_trial.py",
+   "n_values": 0,
+   "seconds": [
+    0.3,
+    0.3
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_pweak_trial.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_qd_u_fields.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_qp1.py",
+   "n_values": 0,
+   "seconds": [
+    0.1,
+    0.1
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_qp2.py",
+   "n_values": 0,
+   "seconds": [
+    0.1,
+    0.1
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_qp3.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      53,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      169,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_qs1.py",
+   "n_values": 0,
+   "seconds": [
+    0.1,
+    0.1
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_s11.py",
+   "n_values": 0,
+   "seconds": [
+    0.3,
+    0.3
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_s12.py",
+   "n_values": 0,
+   "seconds": [
+    0.3,
+    0.3
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_s13.py",
+   "n_values": 0,
+   "seconds": [
+    0.3,
+    0.3
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_s14.py",
+   "n_values": 0,
+   "seconds": [
+    0.3,
+    0.3
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_s15.py",
+   "n_values": 0,
+   "seconds": [
+    0.3,
+    0.3
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_s16.py",
+   "n_values": 0,
+   "seconds": [
+    0.3,
+    0.3
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_s17.py",
+   "n_values": 0,
+   "seconds": [
+    0.3,
+    0.3
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_s18.py",
+   "n_values": 0,
+   "seconds": [
+    0.3,
+    0.3
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_s19.py",
+   "n_values": 0,
+   "seconds": [
+    0.3,
+    0.3
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_s20.py",
+   "n_values": 0,
+   "seconds": [
+    0.3,
+    0.3
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_s21.py",
+   "n_values": 0,
+   "seconds": [
+    0.3,
+    0.3
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_s22.py",
+   "n_values": 0,
+   "seconds": [
+    0.3,
+    0.3
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_s23.py",
+   "n_values": 0,
+   "seconds": [
+    0.3,
+    0.3
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_s24.py",
+   "n_values": 0,
+   "seconds": [
+    0.3,
+    0.3
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_s5.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_s6.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_s7.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.5
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      136,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_sh1.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_sh3.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_sh4.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_sh5.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_sh6.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_sh7.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_singlet_odd.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.6
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_singlet_p.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.4
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_so1.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_sp1.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_sp10.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_sp11.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_sp12.py",
+   "n_values": 0,
+   "seconds": [
+    0.8,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_sp2.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_sp4.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_sp6.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_sp8.py",
+   "n_values": 0,
+   "seconds": [
+    0.8,
+    0.8
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_sp9.py",
+   "n_values": 0,
+   "seconds": [
+    0.7,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_sq1.py",
+   "n_values": 0,
+   "seconds": [
+    0.3,
+    0.3
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_sq2.py",
+   "n_values": 0,
+   "seconds": [
+    0.8,
+    0.7
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_table.py",
+   "n_values": 0,
+   "seconds": [
+    0.8,
+    0.8
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      53,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      169,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_ul_trial.py",
+   "n_values": 0,
+   "seconds": [
+    0.8,
+    0.8
+   ],
+   "sinks": [],
+   "source": null,
+   "status_53": "ok",
+   "status_high": "ok"
+  },
+  {
+   "error": null,
+   "file": "tests/test_w5_x3.py",
+   "n_values": 0,
+   "seconds": [
+    0.5,
+    0.4
+   ],
+   "sinks": [],
+   "source": [
+    {
+     "after": [
+      53,
+      200
+     ],
+     "before": [
+      53,
+      53
+     ]
+    },
+    {
+     "after": [
+      169,
+      200
+     ],
+     "before": [
+      169,
+      169
+     ]
+    }
+   ],
+   "status_53": "ok",
+   "status_high": "ok"
+  }
+ ],
+ "dynamic_files": 327,
+ "high_dps": 50,
+ "path_dirs": [
+  "helium/w5",
+  "helium/w3",
+  "helium/w2",
+  "helium/wavefunctions",
+  "helium/checks/h5",
+  "helium/checks/h3",
+  "helium/checks/c0"
+ ],
+ "python": "3.12.16",
+ "seconds": 223.1,
+ "static_files_parsed": 1399,
+ "static_sources": [
+  {
+   "code": "mp.mp.dps = 30",
+   "file": "helium/approaches/a2_piece_sizes.py",
+   "kind": "sets the context",
+   "line": 41
+  },
+  {
+   "code": "mp.mp.dps = 50",
+   "file": "helium/approaches/a3_design.py",
+   "kind": "sets the context",
+   "line": 42
+  },
+  {
+   "code": "mp.mp.dps = 50",
+   "file": "helium/approaches/a4_route_numbers.py",
+   "kind": "sets the context",
+   "line": 23
+  },
+  {
+   "code": "ctx.prec = 200",
+   "file": "helium/checks/c0/c0_reassemble.py",
+   "kind": "sets the context",
+   "line": 47
+  },
+  {
+   "code": "ctx.prec = 256",
+   "file": "helium/checks/c0c/c0c_reassemble.py",
+   "kind": "sets the context",
+   "line": 38
+  },
+  {
+   "code": "ctx.prec = 200",
+   "file": "helium/checks/c8/c8_hydrogenic.py",
+   "kind": "sets the context",
+   "line": 62
+  },
+  {
+   "code": "mp.mp.dps = 40",
+   "file": "helium/checks/r3c/compare_mhz.py",
+   "kind": "sets the context",
+   "line": 25
+  },
+  {
+   "code": "mp.mp.dps = 30",
+   "file": "helium/checks/r3c/e7_row.py",
+   "kind": "sets the context",
+   "line": 31
+  },
+  {
+   "code": "mp.mp.dps = 30",
+   "file": "helium/checks/r3c/lk_rule1.py",
+   "kind": "sets the context",
+   "line": 21
+  },
+  {
+   "code": "mp.mp.dps = 30",
+   "file": "helium/checks/r3c/lk_rule2.py",
+   "kind": "sets the context",
+   "line": 21
+  },
+  {
+   "code": "mp.mp.dps = 30",
+   "file": "helium/checks/r3c/lkm_rule1.py",
+   "kind": "sets the context",
+   "line": 22
+  },
+  {
+   "code": "mp.mp.dps = 30",
+   "file": "helium/checks/r3c/lkm_rule2.py",
+   "kind": "sets the context",
+   "line": 21
+  },
+  {
+   "code": "mp.mp.dps = 30",
+   "file": "helium/checks/r3c/m5_row.py",
+   "kind": "sets the context",
+   "line": 22
+  },
+  {
+   "code": "mp.mp.dps = 30",
+   "file": "helium/checks/r3c/m5r_row.py",
+   "kind": "sets the context",
+   "line": 24
+  },
+  {
+   "code": "mp.mp.dps = 30",
+   "file": "helium/checks/w3c/he_2p_sub_gap.py",
+   "kind": "sets the context",
+   "line": 38
+  },
+  {
+   "code": "mp.mp.dps = 60",
+   "file": "helium/checks/w3c/hyd_cusp.py",
+   "kind": "sets the context",
+   "line": 25
+  },
+  {
+   "code": "mp.mp.dps = 60",
+   "file": "helium/checks/w3c/hyd_cusp_d.py",
+   "kind": "sets the context",
+   "line": 25
+  },
+  {
+   "code": "mp.mp.dps = 50",
+   "file": "helium/derivation/c1-coefficient/bethe_log_1z.py",
+   "kind": "sets the context",
+   "line": 44
+  },
+  {
+   "code": "mp.mp.dps = 40",
+   "file": "helium/derivation/c1-coefficient/bethe_log_dk_check.py",
+   "kind": "sets the context",
+   "line": 24
+  },
+  {
+   "code": "mp.mp.dps = 50",
+   "file": "helium/derivation/c1-coefficient/bethe_log_ps.py",
+   "kind": "sets the context",
+   "line": 40
+  },
+  {
+   "code": "mp.mp.dps = 30",
+   "file": "helium/derivation/c1-coefficient/cold_review_run5/s4.py",
+   "kind": "sets the context",
+   "line": 48
+  },
+  {
+   "code": "mp.mp.dps = 12",
+   "file": "helium/derivation/c1-coefficient/cold_review_run5/s4_nested.py",
+   "kind": "sets the context",
+   "line": 27
+  },
+  {
+   "code": "mp.mp.dps = 40",
+   "file": "helium/derivation/c1-coefficient/cold_review_run5/s4_tsub.py",
+   "kind": "sets the context",
+   "line": 12
+  },
+  {
+   "code": "mp.mp.dps = int(sys.argv[1])",
+   "file": "helium/derivation/c1-coefficient/cold_review_run5/s4_tsub_hp.py",
+   "kind": "sets the context",
+   "line": 12
+  },
+  {
+   "code": "mp.mp.dps = 30",
+   "file": "helium/derivation/c1-coefficient/cold_review_run5/spectral_check.py",
+   "kind": "sets the context",
+   "line": 3
+  },
+  {
+   "code": "mpmath.mp.dps = 50",
+   "file": "helium/derivation/c1-coefficient/cold_review_run6/compare_with_lead.py",
+   "kind": "sets the context",
+   "line": 29
+  },
+  {
+   "code": "mp.mp.dps = DPS",
+   "file": "helium/derivation/c1-coefficient/cold_review_run6/highprec.py",
+   "kind": "sets the context",
+   "line": 15
+  },
+  {
+   "code": "mp.mp.dps = 40",
+   "file": "helium/derivation/c1-coefficient/cold_review_run6/integrals.py",
+   "kind": "sets the context",
+   "line": 29
+  },
+  {
+   "code": "mp.mp.dps = 40",
+   "file": "helium/derivation/c1-coefficient/s_hr_first_order.py",
+   "kind": "sets the context",
+   "line": 45
+  },
+  {
+   "code": "mp.mp.dps = 25",
+   "file": "helium/derivation/n1/n1_3d.py",
+   "kind": "sets the context",
+   "line": 47
+  },
+  {
+   "code": "mp.mp.dps = 25",
+   "file": "helium/derivation/n1/n1_averages.py",
+   "kind": "sets the context",
+   "line": 39
+  },
+  {
+   "code": "mp.mp.dps = 30",
+   "file": "helium/derivation/n1/n1_kernel_derivation.py",
+   "kind": "sets the context",
+   "line": 208
+  },
+  {
+   "code": "mp.mp.dps = 40",
+   "file": "helium/derivation/n1/n1_kernel_derivation.py",
+   "kind": "sets the context",
+   "line": 320
+  },
+  {
+   "code": "mp.mp.dps = 30",
+   "file": "helium/derivation/n1/n1_kernel_derivation.py",
+   "kind": "sets the context",
+   "line": 331
+  },
+  {
+   "code": "mp.mp.dps = 30",
+   "file": "helium/derivation/n1/n1_kernel_derivation.py",
+   "kind": "sets the context",
+   "line": 434
+  },
+  {
+   "code": "mp.mp.dps = 40",
+   "file": "helium/derivation/n1/n1_kernel_numerics.py",
+   "kind": "sets the context",
+   "line": 43
+  },
+  {
+   "code": "mp.mp.dps = 25",
+   "file": "helium/derivation/n1/n1_n10.py",
+   "kind": "sets the context",
+   "line": 38
+  },
+  {
+   "code": "mp.mp.dps = 30",
+   "file": "helium/derivation/n1c/n1c_compare.py",
+   "kind": "sets the context",
+   "line": 27
+  },
+  {
+   "code": "mp.mp.dps = 50",
+   "file": "helium/derivation/n1c/n1c_numerics.py",
+   "kind": "sets the context",
+   "line": 59
+  },
+  {
+   "code": "mp.mp.dps = 50",
+   "file": "helium/derivation/n1c/n1c_split.py",
+   "kind": "sets the context",
+   "line": 30
+  },
+  {
+   "code": "mp.mp.dps = 50",
+   "file": "helium/derivation/n2/n2_bethe_cross.py",
+   "kind": "sets the context",
+   "line": 38
+  },
+  {
+   "code": "mp.mp.dps = 50",
+   "file": "helium/derivation/n2/n2_l1b_cross.py",
+   "kind": "sets the context",
+   "line": 78
+  },
+  {
+   "code": "mp.mp.dps = 40",
+   "file": "helium/derivation/n2/n2_l1ee_cross.py",
+   "kind": "sets the context",
+   "line": 63
+  },
+  {
+   "code": "mp.mp.dps = 50",
+   "file": "helium/derivation/n2/n2_l2a_cross.py",
+   "kind": "sets the context",
+   "line": 75
+  },
+  {
+   "code": "mp.mp.dps = 40",
+   "file": "helium/derivation/n2/n2_l2b_cross.py",
+   "kind": "sets the context",
+   "line": 41
+  },
+  {
+   "code": "mp.mp.dps = 50",
+   "file": "helium/derivation/n2/n2_l3first_cross.py",
+   "kind": "sets the context",
+   "line": 68
+  },
+  {
+   "code": "mp.mp.dps = 34",
+   "file": "helium/derivation/n3/n3_tex.py",
+   "kind": "sets the context",
+   "line": 31
+  },
+  {
+   "code": "mp.mp.dps = 40",
+   "file": "helium/derivation/n6/n6_quadrupole_farzone.py",
+   "kind": "sets the context",
+   "line": 102
+  },
+  {
+   "code": "mp.mp.dps = 30",
+   "file": "helium/derivation/n6/n6_weights.py",
+   "kind": "sets the context",
+   "line": 23
+  },
+  {
+   "code": "mp.mp.dps = 30",
+   "file": "helium/derivation/n6c/n6c_compare_le.py",
+   "kind": "sets the context",
+   "line": 46
+  },
+  {
+   "code": "mp.mp.dps = 50",
+   "file": "helium/derivation/n6c/n6c_ct.py",
+   "kind": "sets the context",
+   "line": 91
+  },
+  {
+   "code": "mp.mp.dps = 60",
+   "file": "helium/derivation/n6c/n6c_fold.py",
+   "kind": "sets the context",
+   "line": 57
+  },
+  {
+   "code": "mp.mp.dps = 60",
+   "file": "helium/derivation/n6c/n6c_kernel.py",
+   "kind": "sets the context",
+   "line": 157
+  },
+  {
+   "code": "mp.mp.dps = 30",
+   "file": "helium/derivation/n6c/n6c_lowenergy_D3.py",
+   "kind": "sets the context",
+   "line": 129
+  },
+  {
+   "code": "mp.mp.dps = 40",
+   "file": "helium/derivation/n6c/n6c_lowenergy_test.py",
+   "kind": "sets the context",
+   "line": 66
+  },
+  {
+   "code": "mp.mp.dps = 30",
+   "file": "helium/derivation/n6c/n6c_quadrupole.py",
+   "kind": "sets the context",
+   "line": 168
+  },
+  {
+   "code": "mp.mp.dps = 60",
+   "file": "helium/derivation/n6c/n6c_quadrupole.py",
+   "kind": "sets the context",
+   "line": 214
+  },
+  {
+   "code": "mpmath.mp.dps = 30",
+   "file": "helium/w2/bethe_scaling_test.py",
+   "kind": "sets the context",
+   "line": 32
+  },
+  {
+   "code": "mp.mp.dps = 30",
+   "file": "helium/w2/recoil_e6_ii_iii.py",
+   "kind": "sets the context",
+   "line": 166
+  },
+  {
+   "code": "mp.mp.dps = 30",
+   "file": "helium/w2/recoil_e6_iv.py",
+   "kind": "sets the context",
+   "line": 131
+  },
+  {
+   "code": "mp.mp.dps = 40",
+   "file": "helium/w2/recoil_e6_v.py",
+   "kind": "sets the context",
+   "line": 104
+  },
+  {
+   "code": "mp.mp.dps = 40",
+   "file": "helium/w2/recoil_e6_vi.py",
+   "kind": "sets the context",
+   "line": 128
+  },
+  {
+   "code": "mpmath.mp.dps = 40",
+   "file": "helium/w2/recoil_e6_vii.py",
+   "kind": "sets the context",
+   "line": 48
+  },
+  {
+   "code": "mpmath.mp.dps = 40",
+   "file": "helium/w2/recoil_y.py",
+   "kind": "sets the context",
+   "line": 65
+  },
+  {
+   "code": "mpmath.mp.dps = 40",
+   "file": "helium/w2/recoil_y2.py",
+   "kind": "sets the context",
+   "line": 81
+  },
+  {
+   "code": "mp.mp.dps = 40",
+   "file": "helium/w5/compare_s5.py",
+   "kind": "sets the context",
+   "line": 37
+  },
+  {
+   "code": "mp.mp.dps = 40",
+   "file": "helium/w5/compare_s6.py",
+   "kind": "sets the context",
+   "line": 40
+  },
+  {
+   "code": "mp.mp.dps = 50",
+   "file": "helium/w5/d1_chi_mu_regions.py",
+   "kind": "sets the context",
+   "line": 90
+  },
+  {
+   "code": "mp.mp.dps = 40",
+   "file": "helium/w5/s10_q57p2.py",
+   "kind": "sets the context",
+   "line": 62
+  },
+  {
+   "code": "mp.mp.dps = 40",
+   "file": "helium/w5/s11_spin_p.py",
+   "kind": "sets the context",
+   "line": 77
+  },
+  {
+   "code": "mp.mp.dps = 40",
+   "file": "helium/w5/s12_shr_p.py",
+   "kind": "sets the context",
+   "line": 83
+  },
+  {
+   "code": "mp.mp.dps = 40",
+   "file": "helium/w5/s13_shr_sq1.py",
+   "kind": "sets the context",
+   "line": 95
+  },
+  {
+   "code": "mp.mp.dps = 40",
+   "file": "helium/w5/s14_shr_sp7.py",
+   "kind": "sets the context",
+   "line": 92
+  },
+  {
+   "code": "mp.mp.dps = 40",
+   "file": "helium/w5/s15_spin_ps3.py",
+   "kind": "sets the context",
+   "line": 92
+  },
+  {
+   "code": "mp.mp.dps = 40",
+   "file": "helium/w5/s16_spin_ps5.py",
+   "kind": "sets the context",
+   "line": 99
+  },
+  {
+   "code": "mp.mp.dps = 40",
+   "file": "helium/w5/s17_spin_ps6.py",
+   "kind": "sets the context",
+   "line": 100
+  },
+  {
+   "code": "mp.mp.dps = 40",
+   "file": "helium/w5/s18_spin_ps7.py",
+   "kind": "sets the context",
+   "line": 106
+  },
+  {
+   "code": "mp.mp.dps = 40",
+   "file": "helium/w5/s19_spin_pt10.py",
+   "kind": "sets the context",
+   "line": 113
+  },
+  {
+   "code": "mp.mp.dps = 40",
+   "file": "helium/w5/s20_spin_pq1.py",
+   "kind": "sets the context",
+   "line": 112
+  },
+  {
+   "code": "mp.mp.dps = 40",
+   "file": "helium/w5/s21_spin_pq2.py",
+   "kind": "sets the context",
+   "line": 120
+  },
+  {
+   "code": "mp.mp.dps = 40",
+   "file": "helium/w5/s22_e4_ep1.py",
+   "kind": "sets the context",
+   "line": 119
+  },
+  {
+   "code": "mp.mp.dps = 40",
+   "file": "helium/w5/s23_spin_pd1.py",
+   "kind": "sets the context",
+   "line": 121
+  },
+  {
+   "code": "mp.mp.dps = 40",
+   "file": "helium/w5/s24_spin_pq3.py",
+   "kind": "sets the context",
+   "line": 129
+  },
+  {
+   "code": "mp.mp.dps = 40",
+   "file": "helium/w5/s5_vp_rad.py",
+   "kind": "sets the context",
+   "line": 73
+  },
+  {
+   "code": "mp.mp.dps = 40",
+   "file": "helium/w5/s6_se.py",
+   "kind": "sets the context",
+   "line": 64
+  },
+  {
+   "code": "mp.mp.dps = 40",
+   "file": "helium/w5/s7_total.py",
+   "kind": "sets the context",
+   "line": 61
+  },
+  {
+   "code": "mp.mp.dps = 40",
+   "file": "helium/w5/s8_q57p.py",
+   "kind": "sets the context",
+   "line": 57
+  },
+  {
+   "code": "mp.mp.dps = 40",
+   "file": "helium/w5/s9_q57s.py",
+   "kind": "sets the context",
+   "line": 62
+  },
+  {
+   "code": "flint.ctx.prec = 512",
+   "file": "helium/w5/sp4_d2_diagnostic.py",
+   "kind": "sets the context",
+   "line": 32
+  },
+  {
+   "code": "flint.ctx.prec = old",
+   "file": "helium/w5/sp4_d2_diagnostic.py",
+   "kind": "sets the context",
+   "line": 40
+  },
+  {
+   "code": "mp.mp.dps = _dps_at_import",
+   "file": "tests/test_n1c_derivation.py",
+   "kind": "sets the context",
+   "line": 20
+  }
+ ],
+ "static_unparsed": [],
+ "what": "W5 run 93: import-time precision scan (NOTES 102); not a rule, no physics value",
+ "worktree_status_after_scan": []
+}
