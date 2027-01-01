@@ -1,0 +1,27 @@
+W5 task step 5, part 20 (rule S24, s24_spin_pq3.py): rule S23 for 2^3P with the 3F^o (Q_D) spin row from
+rule PQ3 (counted twice, as PQ2's)
+Units alpha^7 m. Estimates; E_SE = A + B h2 and E_rad = A_T + B h2 with h2 a symbol (no value used, NOTES 21g).
+Guards: (1) PQ3's file: rule PQ3, row 3Fo (Q_D), its ten checks (0) to (9) all pass: pass; (1) PQ3's value and u: finite, u > 0, its candidate value and u: pass; (1) PQ3's record of PQ2's 3Fo (Q_D) row is pq2_value.json's, exactly, and PQ2's file passes rule S21's guard (1): pass; (1) PQ3's RA is formed and equals RA formed again from the stored values; minus_pq2 is PQ3 - PQ2: pass; (1) PQ3's test is formed ('holds' or 'fails') and equals the verdict formed again from its stored steps and limit, with T1 and T2 as stored: pass; (1) PQ3's use clause is met: u(PQ3) < u(PQ2) or the test 'fails', formed again; its use_allowed is True and its u_below_pq2 is u(PQ3) < u(PQ2): pass; (2) S5 to S23 passed all their guards: pass; (2) S23's file is rule S23's and holds 2^3P values: pass; (2) QP2's checks pass and its value and u are S23's stored Q57: pass; (2) EP1's file passes rule S22's guard (1), and its value and u are S23's stored E4: pass; (2) PT1's file passes rule S11's guard (1): pass; (2) PS7's file passes rule S18's guard (1), and its row is the stored one: pass; (2) PT10's file passes rule S19's guard (1), and its rows are the stored ones: pass; (2) PQ1's file passes rule S20's guard (1), and its row is the stored one: pass; (2) PS6's file passes rule S17's guard (1), and its row is the stored one: pass; (2) PQ2's file passes rule S21's guard (1), and its row is the stored one: pass; (2) PD1's file passes rule S23's guard (1), and its rows are the stored ones: pass; (2) the S_HR of 2^3P S23 used is SP7's stored value and u, which S14 stored as not widened: pass; (3) S23's stored parts and S_spin are reproduced; one 3Fo (Q_D) part, PQ2's x2; only it changes: pass; (6) S_spin enters E_SE and the total with coefficient 1, and no other term: pass; (7) h2 enters only through E_SE: pass; 2^3P: E4_rule_guards: pass; 2^3P: S_HR_rule: pass; 2^3P: E0_vs_Aznabaev: pass; 2^3P: E4_vs_PYP16: pass; 2^3P: PS1_checks: pass; 2^3P: PS2_checks: pass; 2^3P: PS2_rows_are_3Po_3Do_3Fo: pass; (7) 2^3P: B is rule S6's stored B: pass; (4) rule S23's stored 2^3P values are reproduced with EP1's E4, SP7's S_HR, S23's S_spin and QP2's Q57: pass; (5) only S_spin changes from the inputs of (4): pass; (6) each change is the derivative times the change of S_spin; E_VP, E_rad2, E_rad3 exactly (4)'s: pass; (8) joint u_num <= sum of the four u_num: pass
+All guards pass: True
+2^3P S_spin, the parts (row, rule, factor, value, u): rule S24 | rule S23
+  3Po (Q_B)   PT10 x1: -0.015992641179 (u 6.29e-05) | PT10 x1: -0.015992641179 (u 6.29e-05)
+  3Do (Q_B)   PD1 x1: -0.001095239520 (u 1.76e-05) | PD1 x1: -0.001095239520 (u 1.76e-05)
+  1Po (Q_C)   PT10 x1: -0.057030349120 (u 3.32e-07) | PT10 x1: -0.057030349120 (u 3.32e-07)
+  1Do (Q_C)   PD1 x1: -0.000210891080 (u 2.36e-07) | PD1 x1: -0.000210891080 (u 2.36e-07)
+  3Po (Q_D)   PQ1 x2: -0.002424650901 (u 6.09e-06) | PQ1 x2: -0.002424650901 (u 6.09e-06)
+  3Do (Q_D)   PS2 x2: -0.000013247493 (u 2.51e-06) | PS2 x2: -0.000013247493 (u 2.51e-06)
+  3Fo (Q_D)   PQ3 x2: -0.000493215007 (u 2.36e-06) | PQ2 x2: -0.000491933696 (u 3.93e-06)
+2^3P S_spin: -0.080191347700 (u 1.030e-04), replacing -0.080188785077 (u 1.062e-04); change -2.562623e-06 (u -3.141e-06)
+  RA (PQ3's reading, reported as its use clause asks; not a guard): consistent (as stored: consistent); PQ3 - PQ2 = -1.281e-06 against u(PQ3) + u(PQ2) = 6.291e-06; u(PQ3) < u(PQ2): True
+  The test of PQ2's tail (PQ3's verdict, reported as its use clause asks): holds (formed again: holds; T1 True, T2 True: the limit through Omega_F = 6, 7, 8 minus PQ2 = -3.624e-06 against u(PQ2) = 3.931e-06); PQ3's use clause (guard 1), formed again: True
+  dE/dS_spin: E_SE 1.000000000000, E_VP 0.000000000000, E_rad2 0.000000000000, E_rad3 0.000000000000, total 1.000000000000
+2^3P E4 (rule EP1's, as S22 and S23): -1.967358294568 (u 1.043e-06); S_HR (rule SP7's): 190.798615831 (u 4.340e-05); Q57 (rule QP2's): 24.525750937959984 (u 1.646e-05)
+2^3P E_SE: -359.25995461158 (u 4.980e-04); was -359.259952048957 (u 5.012e-04; rule S23); change -2.56262e-6
+2^3P E_VP: -34.3838756046868 (u 4.865e-06); was -34.3838756046868 (u 4.865e-06; rule S23); change 0.0
+2^3P E_rad2: -69.096349846342 (u 1.210e-07); was -69.096349846342 (u 1.210e-07; rule S23); change 0.0
+2^3P E_rad3: 0.213009164860757 (u 3.731e-10); was 0.213009164860757 (u 3.731e-10; rule S23); change 0.0
+2^3P E_SE = A + B h2: A = -359.25995461158 (u 4.980e-04), B = -0.013798147643141 (u 3.16e-09); A = -48914.82315 kHz (u 6.781e-02)
+2^3P E_rad = A_T + B h2: A_T = -462.527170897748 (joint u 4.962e-04; was -462.527168335125, u 4.993e-04); A_T = -62975.10891 kHz (u 6.755e-02; change -0.000348912 kHz)
+2^3P largest u parts of A_T: Q57 2.22e-04, S_spin 1.03e-04, S_HR 9.01e-05, Q28 2.49e-05, E4 1.96e-05
+2^3S: unchanged, rule S13 (s13_values.json).
+He+(1S): rules S5 to S7 (no input changes).
