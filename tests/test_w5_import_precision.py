@@ -2,13 +2,16 @@
 Fast: the static part on a made-up file (what runs at import and what does not; the context against the module
 object); the dynamic part on made-up modules (sinks in globals, containers, defaults, class attributes and flint;
 numbers that are exact or made at a fixed precision are not sinks; a module that sets the precision is a source);
-the committed record against its own text, its commit and the files at that commit."""
+the committed record against its own text and the findings NOTES 102c states; with git history, against its
+commit and the files at that commit (skipped in a shallow clone, as in CI)."""
 
 import json
 import subprocess
 import sys
 import textwrap
 from pathlib import Path
+
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 W5 = ROOT / "helium" / "w5"
@@ -123,10 +126,33 @@ def test_dynamic_part_reports_a_failed_import(tmp_path):
     assert "RuntimeError: no" in rec["error"] and rec["sinks"] == []
 
 
-def test_committed_record_is_its_text_and_covers_the_files_at_its_commit():
+def test_committed_record_is_its_text_and_as_recorded():
     rec = json.loads(OUT_JSON.read_text())
     assert OUT_TXT.read_text().rstrip("\n") == S.report(rec)
+    assert rec["high_dps"] == 50 and rec["path_dirs"] == list(S.PATH_DIRS)
+    assert rec["static_unparsed"] == [] and rec["worktree_status_after_scan"] == []
+    assert len(rec["static_sources"]) == 91
+    assert sum(s["file"].startswith("helium/w5/") for s in rec["static_sources"]) == 25
+    assert all(s["kind"] == "sets the context" for s in rec["static_sources"])
+    dyn = rec["dynamic"]
+    assert len(dyn) == rec["dynamic_files"] == 327
+    assert all(r["status_53"] == r["status_high"] == "ok" for r in dyn)
+    sinks = {(r["file"], s["name"]) for r in dyn for s in r["sinks"]}
+    assert sinks == {("helium/w5/d7_hydrogen_ops.py", "numeric_check.__defaults__[1]"),
+                     ("helium/w5/d10_r2_hydrogen.py", "check_w_rules.__defaults__[0]")}
+    assert sum(1 for r in dyn if r["source"]) == 47
+    # the two sinks are the check cutoffs the record names: 1e-25 and 1e-12, each printed to 2 or 3 digits
+    d7 = (W5 / "d7_hydrogen_ops.py").read_text()
+    d10 = (W5 / "d10_r2_hydrogen.py").read_text()
+    assert 'def numeric_check(n, Zval=2, a=mp.mpf("1e-25")):' in d7 and '{"1/r^3": f"{e3:.1e}"' in d7
+    assert 'def check_w_rules(mu_num=mp.mpf("1e-12")):' in d10 and "{worst:.2e}" in d10
+
+
+def test_committed_record_covers_the_files_at_its_commit():
+    rec = json.loads(OUT_JSON.read_text())
     commit = rec["commit"]
+    if subprocess.run(["git", "cat-file", "-e", commit + "^{commit}"], cwd=ROOT, capture_output=True).returncode:
+        pytest.skip("the record's commit is not in this clone (a shallow checkout, as in CI)")
     assert subprocess.run(["git", "merge-base", "--is-ancestor", commit, "HEAD"], cwd=ROOT).returncode == 0
     names = subprocess.run(["git", "ls-tree", "-r", "--name-only", commit], cwd=ROOT, capture_output=True,
                            text=True, check=True).stdout.splitlines()
@@ -137,4 +163,3 @@ def test_committed_record_is_its_text_and_covers_the_files_at_its_commit():
     assert [r["file"] for r in rec["dynamic"]] == want
     parsed = [n for n in names if (n.startswith("helium/") or n.startswith("tests/")) and n.endswith(".py")]
     assert rec["static_files_parsed"] == len(parsed)
-    assert rec["worktree_status_after_scan"] == []
