@@ -10797,3 +10797,36 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without those (NOTES 95h): the spin sum's largest rows on larger bases; a test of PQ2's tail.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2027-01-01 02:55 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 87)
+- Did:
+  - CI's last completed run on main was cancelled (at babaf92), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - The two largest pieces of the 2³P spin sum's uncertainty are two Q_B rows. One of them, the ³Dᵒ (Q_B) row, is still a plain sum that converges slowly.
+  - Run 83 asked whether the faster method used for the ³Pᵒ rows (rule PT1's transformed sum) carries over to the Dᵒ rows, and said to read the code first. I read it: it does. PT1 builds its correction from a full 3 × 3 tensor; the Dᵒ rows use another part of the same tensor.
+  - New tool for both Dᵒ rows, ³Dᵒ (Q_B) and ¹Dᵒ (Q_C), with six built-in checks and 13 tests.
+  - Six trials on small bases and three timing probes, committed as produced. No rule was written, no row was put in use, and nothing was compared with a published number.
+- Found:
+  - **The tool's checks all pass.** Where a committed plain row exists (three sizes), the tool's plain part repeats it to better than 10⁻¹² (relative). So its normalization is the one the plain rules used.
+  - **¹Dᵒ (Q_C): the method works very well.** Each step is 3 to 4 % of the plain sum's step.
+  - **³Dᵒ (Q_B): it helps, but less.** Its second step is 0.43 of its first (plain sum: 0.72).
+  - Both new rows lie below the rows in use and inside their uncertainties.
+  - **Where the slow part is:** in the ³Dᵒ row, only the electron–electron part still converges slowly. PT1's committed ³Pᵒ rows show the same. So that one part limits both of the spin sum's largest pieces.
+  - A lead for a later run, not yet derived in code: the correction may leave a 1/r term where the electrons meet, which a further term could remove.
+  - **Timing:** a row at the size a rule would use takes about 25 minutes on one thread. The next size up is over the 30-minute limit.
+  - Each 10⁻⁵ of either row moves the 2³P total by about 0.0014 kHz. It cannot matter for the anomaly (477 kHz).
+  - New claim P-302 (derived). Not blind: the plain rows were known, and the per-term table (which prints the published rows) was read at the start. Not checked by the blind checker W5c or an expert.
+  - **Mistakes** (none changed a committed number): my first check D divided by the wrong size; its one draft trial is not committed. One test expectation was wrong; the test now checks the right thing.
+  - **Tests:**
+    - The fast set ran in three parallel parts on the tool's commit (448d13e, 02:16 to 02:54 UTC, in a separate copy of the repository, at low priority beside the trials): 3,967 passed, 34 skipped, none failed.
+    - No existing code or test file was changed. New: the tool, the probe and `tests/test_w5_do_transformed.py`, 13 tests (12 fast, about 15 s; one slow, about 35 s). All pass, also beside the ³Fᵒ tool's and PT1's test files in one process, in either order.
+    - The tests that read the claims, the task list and the journal passed on the final text (`test_agent_tools.py`, `test_w2_gate_summary.py`, `test_w3c_el2p_value.py`, `test_n2_tn_assembly.py`, `test_w2_bethe_spark.py`).
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 86, $744.96. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 86: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Also for the owner, unchanged: how S_HR's uncertainty is set (NOTES 72h item 2), and whether to run W5a on the DGX Spark (optional, low in value).
+  - Without those (NOTES 96h): a rule for the two Dᵒ rows with this tool, pushed before its rows, at sizes that fit 30 minutes; then the electron–electron term, derived in SymPy first.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress
