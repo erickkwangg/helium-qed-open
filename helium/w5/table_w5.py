@@ -104,6 +104,10 @@ Two readings found earlier are shown beside the plain verdict, never in place of
   rounded; read that way the printed value's centre is half a unit further from zero, with half a unit as u.
 - M3 (NOTES 11d, 15d): Tables 2 and 3 print the Q_B and Q_C rows at half the sums their labels state; ours are the
   labelled sums, so they are also compared with twice the printed value (u(reference) doubled).
+The summary also names, for 2^3P's S_HR row while it is rule SP7's, the reading of rules SP10 and SP11 (NOTES 67d,
+68e): its basis steps do not fall over Omega = 10 to 14, so SP7's u, from one basis step, is not shown to be safe
+(from W5 run 92; before that the summary said "no reading found earlier" for this row, which was wrong from W5 run
+58, when SP10's row was read).
 E_rad2's u_B50 (PYP21's B50, the same input on both sides) is listed but not put in U, as in compare_s5.py.
 
 E_2. Rules S6 and S7 keep E_2's coefficient h2 (H_2 = pi alpha^3 h2 q) as a symbol, so the helium E_SE and the
@@ -2262,6 +2266,10 @@ def main(argv=None):
             why.append(f"M3: against twice the printed value, {r['M3_twice_printed']['verdict']}")
         if "M4_truncation_reading" in r:
             why.append(f"M4: printed read as truncated, {r['M4_truncation_reading']['verdict']}")
+        if (r["row"], r["state"], r.get("rule")) == ("S_HR", "2^3P", "SP7"):
+            why.append("SP10 and SP11 (NOTES 67d, 68e): its basis steps do not fall over Omega = 10 to 14, so SP7's u, "
+                       "from one basis step, is not shown to be safe; how this row's u is set is the owner's decision "
+                       "(NOTES 72h item 2)")
         if r["row"] == "E_VP" and cs5.get(f"E_VP {r['state']}", {}).get("explained") is True:
             c = cs5[f"E_VP {r['state']}"]
             why.append(f"VP3: ours minus the printed formula at our inputs is {c['ours_minus_formula']}, exactly "

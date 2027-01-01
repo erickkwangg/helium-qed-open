@@ -718,7 +718,12 @@ def test_second_order_s_hr_of_2_3P_is_sp7s_row():
                                          "SP7 changes only 2^3P's S_HR row"))
     assert d["verdict_counts"] == {"agree": 12, "in between": 2, "more than 3U apart (unconfirmed)": 9}
     text = (W5 / "table_w5_output.txt").read_text()
-    assert "S_HR 2^3P: more than 3U apart (unconfirmed); no reading found earlier" in text
+    # (until W5 run 92 the summary said "no reading found earlier" here, wrong from W5 run 58: it now names SP10's and
+    # SP11's reading, NOTES 67d and 68e)
+    assert ("S_HR 2^3P: more than 3U apart (unconfirmed); SP10 and SP11 (NOTES 67d, 68e): its basis steps do not "
+            "fall over Omega = 10 to 14, so SP7's u, from one basis step, is not shown to be safe; how this row's u is "
+            "set is the owner's decision (NOTES 72h item 2)") in text
+    assert "no reading found earlier" not in text  # every row that does not agree now has a reading
 
 
 @pytest.mark.parametrize("what", ["E_rad2", "replaces_A_T", "2^3S changed", "2^3P unchanged"])

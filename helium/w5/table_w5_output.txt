@@ -240,7 +240,7 @@ Guards: S5 guards: pass, S6 guards: pass, S7 guards: pass, SH2 checks: pass, SP3
     E_rad2 He+(1S): in between; M4: printed read as truncated, agree
     3Pe (Q_B) 2^3S: more than 3U apart (unconfirmed); M3: against twice the printed value, agree
     1Pe (Q_C) 2^3S: more than 3U apart (unconfirmed); M3: against twice the printed value, agree
-    S_HR 2^3P: more than 3U apart (unconfirmed); no reading found earlier
+    S_HR 2^3P: more than 3U apart (unconfirmed); SP10 and SP11 (NOTES 67d, 68e): its basis steps do not fall over Omega = 10 to 14, so SP7's u, from one basis step, is not shown to be safe; how this row's u is set is the owner's decision (NOTES 72h item 2)
     3Po (Q_B) 2^3P: more than 3U apart (unconfirmed); M3: against twice the printed value, agree
     3Do (Q_B) 2^3P: more than 3U apart (unconfirmed); M3: against twice the printed value, agree
     1Po (Q_C) 2^3P: more than 3U apart (unconfirmed); M3: against twice the printed value, agree
