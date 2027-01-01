@@ -7986,3 +7986,94 @@ Tests: `tests/test_w5_qp3.py`, 21 tests (20 fast, about 1 s; one slow, 87 s on t
 3. **For the owner:** whether to run W5a on the DGX Spark. It is optional and low in value (about even odds that check (7) fails; if the forecast holds, it takes 0.014 kHz off the 2³P total's u of 0.075 kHz).
 4. **Once W5a's rows are committed:** apply QP3 (`python helium/w5/qp3_q57_p.py value`) and commit its files as produced. If its use clause is met, rule S23 (S22 re-applied with QP3's Q₅₇), pushed before its values, then the table; an exploratory comparison with PYP21 Table 4 after QP3's value is pushed.
 5. **Without those** (all far below the anomaly): S_spin's Q_B rows, PT10's ³Pᵒ and PS7's ³Dᵒ, on larger bases (split into parts, or `needs-spark`); a test of PQ2's tail, as 92h listed.
+
+## 96. Run 87 (2027-01-01, GitHub Actions run 53072701044; Claude Opus 5.5, max effort)
+
+### 96a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| 448d13e | The tool `do_transformed_p.py` (96b), the timing probe `do_timing_probe.py` and `tests/test_w5_do_transformed.py`, 13 tests (12 fast, about 15 s; one slow, about 35 s) |
+| 37ddf83 | Six scratch trials of the tool (`do_trials/`) and three timing probes (`do_timing_probe/`), files as produced (96c, 96e) |
+| (next) | This record, claim P-302, the task entry, the journal entry |
+
+Estimates. E₂ was not touched; the owner's decision (21g) is still pending. No rule was written or applied, no row was put in use, and no number was compared with a published value.
+
+**Why this step.** 95h items 1 to 4 wait for the owner or for the DGX Spark. Of item 5, S_spin(2³P)'s two largest u parts are two Q_B rows: PT10's ³Pᵒ (6.29 × 10⁻⁵) and PS7's ³Dᵒ (5.71 × 10⁻⁵, 92e). PS7's is still a plain sum whose steps fall slowly (ratio 0.84, p ≈ 0.93). 92h asked, before any number, whether PT1's u for the Q_B source has a rank-2 (³Dᵒ) part that can be carried over, "read the code first". This run read it, found that it has, and built the tool for both Dᵒ rows (³Dᵒ (Q_B) and ¹Dᵒ (Q_C), PS1's ¹Dᵒ row being S_spin's third part, 1.42 × 10⁻⁵).
+
+Not blind: PS1's and PS7's plain Dᵒ rows, values and u were known (the tool's check E reproduces them), and so were PT1's and PT10's rows. The per-term table's output (`table_w5_output.txt`, which prints the printed ³Dᵒ (Q_B) and ¹Dᵒ (Q_C) rows and their M3 comparisons) was read at the start of this run, before the tool was written. No printed value enters the tool or this record.
+
+### 96b. The tool `do_transformed_p.py` (commit 448d13e)
+
+- **The answer to 92h's question: yes.** PT1's `pt_transformed_p.py` builds each unit's u term by term from the full tensor F^{ji} = c [v × D Ψⁱ]ʲ, replacing only the scalar c (1/r₁³ → 1/r₁, 1/r₂³ → 1/r₂; for Q_B's electron–electron unit 1/r³ → w/(2r)). The reason each replacement works is a statement about every component of that tensor. The vector part a^k (PT1's Pᵒ source) and the symmetric traceless part S^{ji} (the Dᵒ source, `ps_sources.split`) are fixed linear maps on the two indices, which commute with H − E. So the Dᵒ sources S(F) minus (H − E) S(U) lose the same 1/r_a² and 1/r² terms. Q_C's electron–electron unit keeps u = 0, as in PT1.
+- **What it forms.** PS1's and PS7's Dᵒ rows, (f/π) ½[Q′ × Q + Q × Q′] with f = 2/3 (³Dᵒ, Q_B) and 1/3 (¹Dᵒ, Q_C), each entering E_SE^sec once, by PT1's identity with P = 1 (2³P is in neither Dᵒ family):
+  T_D(c, d) = [(s_a − s_g)_cᵀ M (s_a − s_g)_d − ⟨a_c|u_d⟩ − ⟨u_c|a_d⟩ + ½(⟨g_c|u_d⟩ + ⟨g_d|u_c⟩)] / (3 s_ref), M = (E S − H)⁻¹,
+  with full sums over the nine components divided by 2π², `ps_sources.unit_forms`' Dᵒ normalization (`el3_p_sym.CONTRACTION['Do']` = 1).
+- **New code:** the full tensor term and its gradient (from Ψ's Hessian), its symmetric traceless part with gradient, and the gradient of the Dᵒ basis tensors ('n1', 'n2'; SymPy, lambdified). The contractions are the ³Fᵒ tool's (`fo_transformed_qd_p.contractions`, generic in the number of components), here with nine; T_n1 is harmonic in each electron's coordinates (`odd_states.tensor_checks`, exact), which the Laplacian route needs.
+- **Checks built in**, PT1's and the ³Fᵒ tool's: A (the source tensors by the new term formula against `ps_sources.unit_tensors`), B (the source vectors against `ps_sources.project`), C (s_g by the Laplacian and kinetic routes), D (u = B y: s_g against (H − E S) y, factor 1 for the Dᵒ families, and transformed = plain per unit, relative to the size of the terms that cancel), E (the plain rows against a committed PS1 or PS7 row at the same Ω, Ω_D and order), F (the norm).
+- **Tests** (`tests/test_w5_do_transformed.py`): the tensors' gradient against central differences; the tensors harmonic, symmetric and traceless; check A pointwise; **the vector part of the new full u tensor, and its gradient, equal PT1's own u fields** (`pt_transformed_p.fields`) on a smooth stand-in Ψ, for both families and every unit, so the Dᵒ u is PT1's tested u; the new gradients against central differences; the contractions and combination against basis fields formed from the definition, for both exchange signs; the assembly on a stand-in pencil (PT1's identity term by term; a factor 3 in s_g, the Pᵒ families', is caught); u = 0 gives the plain sum; check E's lookup; the probe keeps no sums; slow: a tiny row (2, 1, 3) whose plain rows equal `ps_sources`' own code (PS1's path) to 10⁻¹².
+- One test expectation of mine was wrong at first (96f).
+
+### 96c. Six scratch trials (`do_trials/`, files as produced; estimates, not rows of any rule)
+
+`do_transformed_p.py trial` with the committed code (448d13e; the tool file was not changed after), each in a process of its own, one thread, on this runner (AMD EPYC 9V74), four or five at once beside the fast set's three parts (niced), so the times are rough. Rows in α⁷m, as the labels state (each enters S_spin once).
+
+| (Ω, Ω_D, order) | N, N_d | ³Dᵒ (Q_B): transformed; plain | ¹Dᵒ (Q_C): transformed; plain | check C | check D: s_g; kinetic; T | check E | seconds: state, matrices, quadrature |
+|---|---|---|---|---|---|---|---|
+| (4, 3, 6) | 70, 60 | −0.001 031 586 389; −0.000 928 240 270 | −0.000 212 362 256; −0.000 185 070 594 | 1.7 × 10⁻⁵, 3.3 × 10⁻⁵ | 3.1 × 10⁻⁵; 1.1 × 10⁻⁴; 1.4 × 10⁻⁴ | no committed row | 1, 5, 107 |
+| (6, 4, 8) | 168, 105 | −0.001 066 325 535; −0.000 964 830 243 | −0.000 210 783 243; −0.000 189 243 698 | 3.0 × 10⁻⁸, 1.4 × 10⁻⁷ | 1.0 × 10⁻⁷; 1.1 × 10⁻⁶; 1.6 × 10⁻⁶ | +4.6 × 10⁻¹⁸, −2.4 × 10⁻¹⁹ | 8, 20, 703 |
+| (6, 5, 8) | 168, 168 | −0.001 086 754 930; −0.000 990 390 419 | −0.000 210 922 895; −0.000 192 850 067 | 1.5 × 10⁻⁷, 4.0 × 10⁻⁷ | 3.4 × 10⁻⁷; 3.0 × 10⁻⁶; 3.4 × 10⁻⁶ | no committed row | 8, 48, 822 |
+| (6, 6, 8) | 168, 252 | −0.001 095 496 976; −0.001 008 732 080 | −0.000 211 000 707; −0.000 195 481 503 | 4.4 × 10⁻⁷, 1.0 × 10⁻⁶ | 1.4 × 10⁻⁶; 7.0 × 10⁻⁶; 9.0 × 10⁻⁶ | no committed row | 8, 102, 1114 |
+| (8, 6, 8) | 330, 252 | −0.001 095 274 932; −0.001 008 678 470 | −0.000 210 900 964; −0.000 195 433 523 | 4.5 × 10⁻⁷, 4.7 × 10⁻⁷ | 1.4 × 10⁻⁶; 7.0 × 10⁻⁶; 9.0 × 10⁻⁶ | +7.1 × 10⁻¹⁶, +2.0 × 10⁻¹⁷ | 30, 109, 1116 |
+| (6, 4, 10) | 168, 105 | −0.001 066 325 495; −0.000 964 830 245 | −0.000 210 783 243; −0.000 189 243 698 | 2.6 × 10⁻⁹, 2.0 × 10⁻⁹ | 1.1 × 10⁻⁸; 4.2 × 10⁻⁸; 5.3 × 10⁻⁸ | −2.1 × 10⁻¹⁷, +2.7 × 10⁻¹⁹ | 8, 22, 1280 |
+
+- Check C: ³Dᵒ then ¹Dᵒ. Check D: the larger of the two families. Check E: plain row minus PS1's committed row (`ps1_rows/ps1_O6_D4_n8.json`, `ps1_O8_D6_n8.json`, `ps1_O6_D4_n10.json`), ³Dᵒ then ¹Dᵒ; relative 4.7 × 10⁻¹⁵ and 1.3 × 10⁻¹⁵ at (6, 4, 8), 7.1 × 10⁻¹³ and 1.0 × 10⁻¹³ at (8, 6, 8), 2.2 × 10⁻¹⁴ and 1.4 × 10⁻¹⁵ at (6, 4, 10).
+- In every trial: check A ≤ 1.6 × 10⁻¹⁶ (relative); check B ≤ 5.0 × 10⁻¹⁶ (relative); the noise term (row from the perturbed vectors minus row) ≤ 7.7 × 10⁻¹⁴; the asymmetry 0; Q × Q and Q′ × Q′ negative; norm − 1 = −9.2 × 10⁻⁹ at order 8 (−2.2 × 10⁻⁶ at order 6, −2.7 × 10⁻¹¹ at order 10). Peak memory 0.30 to 0.51 GB.
+- **The quadrature order** (6, 4, 8) → (6, 4, 10): the transformed rows change by +4.0 × 10⁻¹¹ (³Dᵒ) and +1.5 × 10⁻¹³ (¹Dᵒ), the plain rows by −1.7 × 10⁻¹² and +1.6 × 10⁻¹³. Checks C and D fall about 30-fold (C ≤ 2.6 × 10⁻⁹, D ≤ 5.3 × 10⁻⁸ at order 10), so at these sizes they are set by the quadrature, not by the tool's algebra.
+- A first trial at (3, 2, 4) ran with a draft whose check D divided by the wrong size (96f); it is not committed.
+
+### 96d. What this shows (readings, not results)
+
+- **The tool works, and its normalization is PS1's:** check E holds to 10⁻¹⁵ to 10⁻¹³ relative; checks A and B to rounding; checks C and D far inside PQ1's and PQ2's limits (C ≤ 10⁻³; D ≤ 10⁻⁴ for s_g and 10⁻³ for transformed = plain) at order 8. They grow about 2.5-fold per Ω_D step (check D's T: 1.6, 3.4, 9.0 × 10⁻⁶ at Ω_D = 4, 5, 6), so at Ω_D = 8 they would be near 5 × 10⁻⁵, still inside.
+- **¹Dᵒ (Q_C): the transformation works very well.** At state Ω = 6 the steps in Ω_D are −1.40 × 10⁻⁷ and −7.78 × 10⁻⁸ (plain: −3.61 × 10⁻⁶ and −2.63 × 10⁻⁶), 3 to 4 % of the plain steps. A power law through the three rows (p = 1.9) leaves a tail of −1.9 × 10⁻⁷. The state step 6 → 8 at Ω_D = 6 is +1.0 × 10⁻⁷.
+- **³Dᵒ (Q_B): it helps, less.** Steps −2.04 × 10⁻⁵ and −8.74 × 10⁻⁶ (ratio 0.43; p = 3.2; power tail −1.1 × 10⁻⁵), against plain −2.56 × 10⁻⁵ and −1.83 × 10⁻⁵ (ratio 0.72; p = 0.64). The state step 6 → 8 at Ω_D = 6 is +2.2 × 10⁻⁷.
+  - **The slow part is the electron–electron unit alone.** In the unit forms T_D(c, d) of ³Dᵒ, the nuclear form T(N, N) steps by −1.6 × 10⁻⁶ and −8.2 × 10⁻⁷ (plain −6.7 × 10⁻⁵, −4.9 × 10⁻⁵), the cross form by about 10⁻⁶, but T(E, E) by −1.29 × 10⁻⁴ and −5.63 × 10⁻⁵ (plain −1.16 × 10⁻⁴, −8.32 × 10⁻⁵). T(E, E) enters the row with weight (2/(3π)) × 0.75.
+  - **PT1's ³Pᵒ (Q_B) rows show the same**, read from its committed rows (`pt1_rows/pt1_O6_n8.json` to `pt1_O10_n8.json`): its T(E, E) steps are −1.05 × 10⁻³ and −4.07 × 10⁻⁴, 68 % and 43 % of the plain ones, while T(N, N) has converged. So the u parts of both Q_B rows, S_spin's two largest, come from the electron–electron unit's slow convergence, which PT1's u_E = (w/(2r)) r × (∇₁ − ∇₂)Ψ improves only partly.
+  - **A lead, not derived in code** (for a later run to derive in SymPy first, as CLAUDE.md asks): u_E removes the 1/r² term where the electrons meet. But (H − E)u_E also carries the Coulomb term (1/r)u_E, which is of order 1/r with the same direction-dependent factor, and the source has a 1/r term of its own from the state's cusp. If these do not cancel, f − g keeps a direction-dependent 1/r term, whose image under G has a non-analytic (r ln r-type) part that Hylleraas-type bases reach only slowly. An added term in u could remove it, if the derivation confirms this.
+- **Against the rows in use** (arithmetic): the transformed rows at (6, 6, 8) lie below the rows in use and inside their u. ³Dᵒ: −0.001 095 50 against PS7's −0.001 059 06 (u 5.71 × 10⁻⁵), 3.6 × 10⁻⁵ below. ¹Dᵒ: −0.000 211 00 against PS1's −0.000 198 98 (u 1.42 × 10⁻⁵), 1.2 × 10⁻⁵ below.
+  - A bound holds for the diagonal forms only: G is negative definite on each Dᵒ family (their states lie far above 2³P), so a plain basis sum of Q × Q or Q′ × Q′ lies above the exact value, up to the state's and the quadrature's errors. The trials' transformed diagonal forms lie below the largest committed plain ones, as that allows (³Dᵒ at (6, 6, 8): Q × Q −0.004 015 1 and Q′ × Q′ −0.006 875 2, against PS7's (10, 12, 8) −0.003 905 9 and −0.006 594 1; ¹Dᵒ: −0.001 982 9 and −0.002 413 1, against PS1's (10, 8, 8) −0.001 924 8 and −0.002 196 3). The rows themselves are cross forms, ½[Q′ × Q + Q × Q′], which no such bound covers.
+  - How the transformed rows converge at the state and Ω_D of a rule is not known until a rule, pushed before its rows, forms them.
+- Arithmetic only, applied by no rule: each 10⁻⁵ by which either row moves moves S_spin(2³P) and the 2³P total by 10⁻⁵ α⁷m (counted once), about 0.0014 kHz. It cannot matter for the anomaly (0.477 MHz).
+
+### 96e. Timing probes (`do_timing_probe.py`, times only, no row; `do_timing_probe/`)
+
+The probe solves the state, builds the Dᵒ basis, runs the tool's quadrature loop on the first 30 chunks of the order-8 log rule and discards the sums. Three ran at once, one thread each, beside the (6, 4, 10) trial and the fast set's three (niced) parts, so the estimates are rough, perhaps ±30 %.
+
+| (Ω, Ω_D, order) | N_d | s per chunk | quadrature (estimate; 1,454 chunks) | state | peak (no matrices) |
+|---|---|---|---|---|---|
+| (10, 6, 8) | 252 | 0.86 | 1,248 s | 114 s | 0.79 GB |
+| (10, 7, 8) | 360 | 1.15 | 1,670 s | 111 s | 0.79 GB |
+| (10, 8, 8) | 495 | 1.85 | 2,692 s | 114 s | 0.83 GB |
+
+- With the matrices and the solve (109 s at N_d = 252 in the trials; PS7's committed rows record them at N_d = 495 and above), a whole row at (10, 6, 8) takes about 25 minutes; (10, 7, 8) and (10, 8, 8) are over the 30-minute limit (about 32 and 50 minutes; PS7's (10, 8, 8) row records 185 s for the matrices and 14 s for the solve). The cost barely depends on the state's size: (6, 6, 8) and (8, 6, 8) took the same time.
+
+### 96f. Mistakes and corrections in run 87
+
+All were found and fixed before the commit they concern. No committed number changed.
+- My first draft of check D divided |T_y − T_plain| by |T_plain|. The terms that cancel in that identity are about 10⁵ times larger than T_plain, so the check read 2 × 10⁵ on the first tiny trial. The ³Fᵒ tool divides by |T_y| + |the correction|; this tool now does the same. The trial made with the draft, (3, 2, 4), is not committed.
+- One test first expected Q_C's u fields to have no electron–electron key. PT1's own `fields` returns an explicit zero there, and so does this tool; the test now checks that the entry is zero.
+
+### 96g. Status of the claims
+
+New claim P-302 (the tool, its tests, six scratch trials and three timing probes), at `derived`. Nothing in use changes: P-301 (S22) stands; the ³Dᵒ (Q_B) row in use is still PS7's (P-288, in use since S18, P-289) and the ¹Dᵒ (Q_C) row PS1's (P-191). The tool builds on P-258 (PT1's transformed sum) and P-297 (the ³Fᵒ tool's contractions). Not checked by W5c or an expert.
+
+### 96h. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **For the owner (72h item 2):** how S_HR's u is set; unchanged.
+3. **For the owner (95h item 3):** whether to run W5a on the DGX Spark; unchanged.
+4. **Once W5a's rows are committed:** apply QP3, as 95h item 4 says.
+5. **Without those** (all far below the anomaly):
+   - **A rule for the two Dᵒ rows by this tool, pushed before its rows.** For example (the next run decides): the state at Ω = 10 (PS7's) or 8, Ω_D = 4, 5, 6 at order 8 (each fits the 30-minute limit by 96e, about 12 to 25 minutes); a state step at Ω_D = 6; a quadrature term from PS1's committed pair (6, 4, 8) and (6, 4, 10); PT1's u (twice the last step, the geometric tail and the power tail when the steps keep their sign); PQ2's checks with check D's factor 1; use clauses (the ³Dᵒ row in place of PS7's only if its u is below 5.71 × 10⁻⁵, the ¹Dᵒ row in place of PS1's only if below 1.42 × 10⁻⁵); a forecast. The trials at (6, 4, 8), (6, 5, 8), (6, 6, 8), (8, 6, 8) and (6, 4, 10) have sizes a rule might use; a rule that uses them must say so. Ω_D = 7 and 8 need the quadrature split into parts (as PT10's, `pt_split_p.py`) or a `needs-spark` task.
+   - **The electron–electron unit of both Q_B rows (96d):** derive in SymPy what (H − E)u_E leaves where the electrons meet, and, if it is a 1/r term, a u that removes it; then test it on the trial sizes before any rule. This could cut both of S_spin's largest parts.
+   - As before: a test of PQ2's tail (92h).
