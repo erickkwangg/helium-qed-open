@@ -1,0 +1,309 @@
+{
+ "rule": "S23",
+ "label": "estimates; rule S22 for 2^3P with the 3Do (Q_B) and 1Do (Q_C) spin rows from rule PD1 (each counted once); h2 a symbol",
+ "guards": {
+  "(1) PD1's file: rule PD1, rows 3Do (Q_B) and 1Do (Q_C), its eleven checks all pass": true,
+  "(1) PD1's 3Do value and u: finite, u > 0, its candidate value and u": true,
+  "(1) PD1's record of the 3Do row in use is PS7's stored row, exactly, and it has a value": true,
+  "(1) PD1's 3Do RA is formed and equals RA formed again; minus_in_use is PD1 - PS7": true,
+  "(1) PD1's use clause is met for 3Do: u(PD1) < u(PS7), formed again, and its u_below_in_use is True": true,
+  "(1) PD1's 1Do value and u: finite, u > 0, its candidate value and u": true,
+  "(1) PD1's record of the 1Do row in use is PS1's stored row, exactly, and it has a value": true,
+  "(1) PD1's 1Do RA is formed and equals RA formed again; minus_in_use is PD1 - PS1": true,
+  "(1) PD1's use clause is met for 1Do: u(PD1) < u(PS1), formed again, and its u_below_in_use is True": true,
+  "(2) S5 to S22 passed all their guards": true,
+  "(2) S22's file is rule S22's and holds 2^3P values": true,
+  "(2) QP2's checks pass and its value and u are S22's stored Q57": true,
+  "(2) EP1's file passes rule S22's guard (1), and its value and u are S22's stored E4": true,
+  "(2) PT1's file passes rule S11's guard (1)": true,
+  "(2) PS7's file passes rule S18's guard (1), and its row is the stored one": true,
+  "(2) PT10's file passes rule S19's guard (1), and its rows are the stored ones": true,
+  "(2) PQ1's file passes rule S20's guard (1), and its row is the stored one": true,
+  "(2) PS6's file passes rule S17's guard (1), and its row is the stored one": true,
+  "(2) PQ2's file passes rule S21's guard (1), and its row is the stored one": true,
+  "(2) the S_HR of 2^3P S22 used is SP7's stored value and u, which S14 stored as not widened": true,
+  "(3) S22's stored parts and S_spin are reproduced; one 3Do (Q_B) part, PS7's x1, and one 1Do (Q_C) part, PS1's x1; only they change": true,
+  "(6) S_spin enters E_SE and the total with coefficient 1, and no other term": true,
+  "(7) h2 enters only through E_SE": true,
+  "2^3P: E4_rule_guards": true,
+  "2^3P: S_HR_rule": true,
+  "2^3P: E0_vs_Aznabaev": true,
+  "2^3P: E4_vs_PYP16": true,
+  "2^3P: PS1_checks": true,
+  "2^3P: PS2_checks": true,
+  "2^3P: PS2_rows_are_3Po_3Do_3Fo": true,
+  "(7) 2^3P: B is rule S6's stored B": true,
+  "(4) rule S22's stored 2^3P values are reproduced with EP1's E4, SP7's S_HR, S22's S_spin and QP2's Q57": true,
+  "(5) only S_spin changes from the inputs of (4)": true,
+  "(6) each change is the derivative times the change of S_spin; E_VP, E_rad2, E_rad3 exactly (4)'s": true,
+  "(8) joint u_num <= sum of the four u_num": true
+ },
+ "all_guards_pass": true,
+ "values": {
+  "2^3P": {
+   "S_spin": {
+    "S23 (rule PD1's 3Do (Q_B) and 1Do (Q_C) rows)": {
+     "value": -0.08018878507662387,
+     "u": 0.00010615572820620663,
+     "parts": [
+      {
+       "row": "3Po (Q_B)",
+       "rule": "PT10",
+       "factor": 1,
+       "value": -0.015992641178648348,
+       "u": 6.293005637831098e-05
+      },
+      {
+       "row": "3Do (Q_B)",
+       "rule": "PD1",
+       "factor": 1,
+       "value": -0.001095239519747389,
+       "u": 1.7615498107275166e-05
+      },
+      {
+       "row": "1Po (Q_C)",
+       "rule": "PT10",
+       "factor": 1,
+       "value": -0.05703034912000181,
+       "u": 3.3193371302975283e-07
+      },
+      {
+       "row": "1Do (Q_C)",
+       "rule": "PD1",
+       "factor": 1,
+       "value": -0.00021089107974527462,
+       "u": 2.3560327387930605e-07
+      },
+      {
+       "row": "3Po (Q_D)",
+       "rule": "PQ1",
+       "factor": 2,
+       "value": -0.0024246509008405415,
+       "u": 6.085314532826725e-06
+      },
+      {
+       "row": "3Do (Q_D)",
+       "rule": "PS2",
+       "factor": 2,
+       "value": -1.3247492575359326e-05,
+       "u": 2.5052404979431856e-06
+      },
+      {
+       "row": "3Fo (Q_D)",
+       "rule": "PQ2",
+       "factor": 2,
+       "value": -0.0004919336958246243,
+       "u": 3.930763336085802e-06
+      }
+     ]
+    },
+    "S21 (rule PQ2's 3Fo (Q_D) row)": {
+     "value": -0.08014069204109374,
+     "u": 0.0001596005372163123,
+     "parts": [
+      {
+       "row": "3Po (Q_B)",
+       "rule": "PT10",
+       "factor": 1,
+       "value": -0.015992641178648348,
+       "u": 6.293005637831098e-05
+      },
+      {
+       "row": "3Do (Q_B)",
+       "rule": "PS7",
+       "factor": 1,
+       "value": -0.0010590561579958309,
+       "u": 5.7104379759004775e-05
+      },
+      {
+       "row": "1Po (Q_C)",
+       "rule": "PT10",
+       "factor": 1,
+       "value": -0.05703034912000181,
+       "u": 3.3193371302975283e-07
+      },
+      {
+       "row": "1Do (Q_C)",
+       "rule": "PS1",
+       "factor": 1,
+       "value": -0.00019898140596669557,
+       "u": 1.4191530632255353e-05
+      },
+      {
+       "row": "3Po (Q_D)",
+       "rule": "PQ1",
+       "factor": 2,
+       "value": -0.0024246509008405415,
+       "u": 6.085314532826725e-06
+      },
+      {
+       "row": "3Do (Q_D)",
+       "rule": "PS2",
+       "factor": 2,
+       "value": -1.3247492575359326e-05,
+       "u": 2.5052404979431856e-06
+      },
+      {
+       "row": "3Fo (Q_D)",
+       "rule": "PQ2",
+       "factor": 2,
+       "value": -0.0004919336958246243,
+       "u": 3.930763336085802e-06
+      }
+     ]
+    },
+    "rule PD1 as stored (the 3Do (Q_B) and 1Do (Q_C) rows, each counted once)": {
+     "3Do": {
+      "value": -0.001095239519747389,
+      "u": 1.7615498107275166e-05
+     },
+     "1Do": {
+      "value": -0.00021089107974527462,
+      "u": 2.3560327387930605e-07
+     }
+    },
+    "replaced rows (rule PS7's 3Do (Q_B), rule PS1's 1Do (Q_C))": {
+     "3Do": {
+      "rule": "PS7",
+      "value": -0.0010590561579958309,
+      "u": 5.7104379759004775e-05
+     },
+     "1Do": {
+      "rule": "PS1",
+      "value": -0.00019898140596669557,
+      "u": 1.4191530632255353e-05
+     }
+    },
+    "RA (PD1's reading, reported as its use clause asks; not a guard)": {
+     "3Do": {
+      "RA": "consistent",
+      "RA_stored": "consistent",
+      "in_use_rule": "PS7",
+      "PD1_minus_in_use": -3.618336175155814e-05,
+      "u_PD1_plus_u_in_use": 7.471987786627994e-05,
+      "u_PD1_below_u_in_use": true
+     },
+     "1Do": {
+      "RA": "consistent",
+      "RA_stored": "consistent",
+      "in_use_rule": "PS1",
+      "PD1_minus_in_use": -1.1909673778579043e-05,
+      "u_PD1_plus_u_in_use": 1.4427133906134659e-05,
+      "u_PD1_below_u_in_use": true
+     }
+    },
+    "change": -4.809303553013344e-05,
+    "change_u": -5.3444809010105664e-05,
+    "dE_dS_spin": {
+     "E_SE": 1.0,
+     "E_VP": 0.0,
+     "E_rad2": 0.0,
+     "E_rad3": 0.0,
+     "total": 1.0
+    }
+   },
+   "E4": {
+    "S22 (rule EP1's E4)": {
+     "value": -1.9673582945675923,
+     "u": 1.042856180189646e-06
+    }
+   },
+   "S_HR": {
+    "rule SP7 (as S14)": {
+     "value": 190.79861583136395,
+     "u": 4.340262299253067e-05
+    }
+   },
+   "Q57": {
+    "rule QP2 (as S10 to S14)": {
+     "value": 24.525750937959984,
+     "u": 1.645737312117035e-05
+    }
+   },
+   "terms": {
+    "E_SE": {
+     "value": "-359.259952048957",
+     "u_num": "5.012e-04",
+     "replaces": "-359.259903955921",
+     "replaces_u_num": "5.546e-04",
+     "change": "-4.8093e-5"
+    },
+    "E_VP": {
+     "value": "-34.3838756046868",
+     "u_num": "4.865e-06",
+     "replaces": "-34.3838756046868",
+     "replaces_u_num": "4.865e-06",
+     "change": "0.0"
+    },
+    "E_rad2": {
+     "value": "-69.096349846342",
+     "u_num": "1.210e-07",
+     "replaces": "-69.096349846342",
+     "replaces_u_num": "1.210e-07",
+     "change": "0.0"
+    },
+    "E_rad3": {
+     "value": "0.213009164860757",
+     "u_num": "3.731e-10",
+     "replaces": "0.213009164860757",
+     "replaces_u_num": "3.731e-10",
+     "change": "0.0"
+    }
+   },
+   "E_SE": {
+    "A": "-359.259952048957",
+    "u_num_A": "5.012e-04",
+    "B": "-0.013798147643141",
+    "u_B": "3.16e-09",
+    "A_kHz": "-48914.82281",
+    "u_num_A_kHz": "6.823e-02"
+   },
+   "total": {
+    "A_T": "-462.527168335125",
+    "u_num_A_T_joint": "4.993e-04",
+    "u_num_sum_of_terms": "5.061e-04",
+    "u_B50": "4.17e-04",
+    "B": "-0.013798147643141",
+    "replaces_A_T": "-462.527120242089",
+    "replaces_u_num_joint": "5.527e-04",
+    "A_T_kHz": "-62975.10856",
+    "u_num_A_T_kHz": "6.798e-02",
+    "change_kHz": "-0.00654808"
+   },
+   "largest_u_parts_of_A_T": {
+    "Q57": 0.00022153469987878135,
+    "S_spin": 0.00010615572820620663,
+    "S_HR": 9.00831584685953e-05,
+    "Q28": 2.4866125657305774e-05,
+    "E4": 1.962297535606822e-05
+   },
+   "replaces_rule": "S22"
+  },
+  "2^3S": "unchanged: rule S13 (s13_values.json)",
+  "He+(1S)": {
+   "terms": {
+    "E_SE": {
+     "value": "-367.553512208453",
+     "u_num": "0"
+    },
+    "E_VP": {
+     "value": "-34.7160039603045",
+     "u_num": "0"
+    },
+    "E_rad2": {
+     "value": "-69.8855812218643",
+     "u_num": "0"
+    },
+    "E_rad3": {
+     "value": "0.215442195209767",
+     "u_num": "0"
+    }
+   },
+   "total": "-471.939655195412",
+   "u_num": "0",
+   "u_B50": "4.21e-04",
+   "kHz": "-64256.66005",
+   "note": "exact hydrogenic values; E_2 does not enter"
+  }
+ }
+}
