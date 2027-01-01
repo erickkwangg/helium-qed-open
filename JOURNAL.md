@@ -10830,3 +10830,36 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without those (NOTES 96h): a rule for the two Dᵒ rows with this tool, pushed before its rows, at sizes that fit 30 minutes; then the electron–electron term, derived in SymPy first.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2027-01-01 03:30 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 88)
+- Did:
+  - CI's last completed run on main was cancelled (at 9c4c941), with no failing tests listed, so there was nothing to fix first.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Run 87 built a faster method for two rows of the 2³P spin sum, the ³Dᵒ (Q_B) and ¹Dᵒ (Q_C) rows, but wrote no rule for them.
+  - Rule PD1 applies it to both rows. I pushed it at 03:03 UTC, before any of its rows. Its three new rows ran at once, one thread each, in 11 to 18 minutes.
+  - PD1 also reuses three of run 87's committed trial rows for two small parts of its uncertainty. It pins their file hashes and says they were known.
+  - Then I tested run 87's lead in SymPy (stage D13): what the method's correction term leaves behind where the two electrons meet.
+- Found:
+  - **All of PD1's checks pass for both rows.** Nothing was compared with a published value.
+  - **³Dᵒ (Q_B): −0.001 095 2, uncertainty 1.8 × 10⁻⁵.** That is a third of the old row's (5.7 × 10⁻⁵).
+  - **¹Dᵒ (Q_C): −0.000 210 9, uncertainty 2.4 × 10⁻⁷.** That is a sixtieth of the old row's (1.4 × 10⁻⁵).
+  - Both agree with the old rows within their uncertainties. So a later rule may put them in use.
+  - If it does, the 2³P total moves by −0.0065 kHz and its uncertainty falls from 0.075 to 0.068 kHz. It cannot matter for the anomaly (477 kHz).
+  - The forecast was right on every count but one.
+  - **D13 confirms the lead.** Where the electrons meet, the correction leaves a 1/r term. A log term added to it removes that term exactly.
+  - **But it is not the whole story.** The correction leaves a term of the same kind at each nucleus, and there the sums converge fast. So only a trial of the log term can tell whether it helps.
+  - New claims P-303 and P-304 (derived). Not blind: the old rows and run 87's trials were known. Not checked by the blind checker W5c or an expert.
+  - **Mistakes** (none changed a committed number): three in D13's first code and docstring, all fixed before the push. When I stopped a slow first run of D13, my command also ended itself; the rows and the tests were not touched.
+  - **Tests:**
+    - The fast set ran in three parallel parts on the rule's commit (bc4b2ff, 03:04 to 03:29 UTC, in a separate copy of the repository, beside the rows): 3,967 passed, 34 skipped, none failed.
+    - No existing code or test file was changed. New: `tests/test_w5_pd1.py` (21 fast tests, about 1 s) and `tests/test_w5_d13.py` (8 tests: 7 fast, about 12 s; one slow, about 2 minutes). All pass on the committed files.
+    - The tests that read the claims, the task list and the journal passed on the final text (`test_agent_tools.py`, `test_w2_gate_summary.py`, `test_w3c_el2p_value.py`, `test_n2_tn_assembly.py`, `test_w2_bethe_spark.py`).
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 87, $756.38. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 87: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Also for the owner, unchanged: how S_HR's uncertainty is set (NOTES 72h item 2), and whether to run W5a on the DGX Spark (optional, low in value).
+  - Without those (NOTES 97h): rule S23, which puts PD1's two rows into the 2³P spin sum, pushed before its values; then a trial of the log term in a variant of the tool, before any rule.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

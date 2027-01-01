@@ -8077,3 +8077,86 @@ New claim P-302 (the tool, its tests, six scratch trials and three timing probes
    - **A rule for the two Dᵒ rows by this tool, pushed before its rows.** For example (the next run decides): the state at Ω = 10 (PS7's) or 8, Ω_D = 4, 5, 6 at order 8 (each fits the 30-minute limit by 96e, about 12 to 25 minutes); a state step at Ω_D = 6; a quadrature term from PS1's committed pair (6, 4, 8) and (6, 4, 10); PT1's u (twice the last step, the geometric tail and the power tail when the steps keep their sign); PQ2's checks with check D's factor 1; use clauses (the ³Dᵒ row in place of PS7's only if its u is below 5.71 × 10⁻⁵, the ¹Dᵒ row in place of PS1's only if below 1.42 × 10⁻⁵); a forecast. The trials at (6, 4, 8), (6, 5, 8), (6, 6, 8), (8, 6, 8) and (6, 4, 10) have sizes a rule might use; a rule that uses them must say so. Ω_D = 7 and 8 need the quadrature split into parts (as PT10's, `pt_split_p.py`) or a `needs-spark` task.
    - **The electron–electron unit of both Q_B rows (96d):** derive in SymPy what (H − E)u_E leaves where the electrons meet, and, if it is a 1/r term, a u that removes it; then test it on the trial sizes before any rule. This could cut both of S_spin's largest parts.
    - As before: a test of PQ2's tail (92h).
+
+## 97. Run 88 (2027-01-01, GitHub Actions run 53078978887; Claude Opus 5.5, max effort)
+
+### 97a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| bc4b2ff | Rule PD1 (`pd1_do_rows_p.py`): the ³Dᵒ (Q_B) and ¹Dᵒ (Q_C) spin rows of 2³P by run 87's tool; pushed at 03:03:49 UTC, before any of its production rows (97b). Before the push only a smoke run on stand-in rows (run 87's state-6 trials relabelled; nothing written) |
+| 57cbe14 | Stage D13 (`d13_ee_residual.py`, exact, SymPy): what PT1's u leaves where the electrons meet and at a nucleus (97e); its output and record as produced; `tests/test_w5_d13.py` |
+| fc29f55 | PD1's three production rows (`pd1_rows/`), files as produced |
+| 9387d58 | Rule PD1 applied once: `pd1_value.json`, `pd1_value_output.txt` |
+| c142530 | `tests/test_w5_pd1.py` |
+| (next) | This record, claims P-303 and P-304, the task entry, the journal entry |
+
+PD1's numbers are estimates; D13 is exact. E₂ was not touched; the owner's decision (21g) is still pending. This is 96h item 5's first two entries; items 1 to 4 wait for the owner or the DGX Spark.
+
+Not blind. Known when PD1 was written: PS1's and PS7's plain Dᵒ rows, values and u; PT1's, PT10's, PQ1's and PQ2's rows and values; run 87's tool, its six trials (among them the three rows PD1 takes as known rows, and the sequence (6, 4 to 6, 8) at a smaller state) and its timing probes. The per-term table's output was not opened in this run. No printed value enters PD1 or D13, and nothing here was compared with a published number.
+
+### 97b. Rule PD1 (docstring of `pd1_do_rows_p.py`, pushed in bc4b2ff)
+
+- **Production rows**, one process and one thread each: (Ω, Ω_D, order) = (10, 4, 8), (10, 5, 8), (10, 6, 8), with run 87's tool at its default settings (log rule, chunk 1500, noise 10⁻¹³, check B on, PT1's y).
+- **Known rows**, taken as committed and pinned by SHA-256 (check (0)): run 87's trials (8, 6, 8) for the state step and (6, 4, 8), (6, 4, 10) for the order term. The tool is deterministic and unchanged since, so making them again would repeat them and cost about 55 minutes of the runner's four cores. So the state step's lower row and the whole order term were known in advance; the rule says so.
+- **Each row separately:** value V(10, 6, 8); u = the basis term (the largest of 2|D6|, the geometric tail and the power tail through Ω_D = 4, 5, 6; no value if ρ ≥ 0.8171) + the state term 4|V(10, 6, 8) − V(8, 6, 8)| + the order term 2|V(6, 4, 10) − V(6, 4, 8)| + the noise term + half the asymmetry.
+- **Checks:** (0) to (6) for both rows (hashes and settings, norm, checks A to E; check E on the known rows, as the production sizes have no committed plain row); per row (7) the diagonal forms Q × Q and Q′ × Q′, transformed and plain, negative and not rising with Ω_D (the bases are nested and the corrections do not depend on the basis, so a basis sum of a negative-definite form can only fall), and ρ < 1; (8) the transformation helps and the noise is at most 1 %. No plain-bound check (PQ2's (9)): the rows are cross forms.
+- **Readings:** RA, each row against the row in use (PS7's ³Dᵒ, PS1's ¹Dᵒ); RB, the steps of the unit forms. **Use:** each row separately, if its u is below the u of the row in use.
+
+### 97c. The rows and the result (`pd1_value_output.txt`; estimates, α⁷m)
+
+| (Ω, Ω_D, order) | ³Dᵒ (Q_B): transformed; plain | ¹Dᵒ (Q_C): transformed; plain | minutes |
+|---|---|---|---|
+| (10, 4, 8) | −0.001 066 067 468; −0.000 964 809 059 | −0.000 210 678 434; −0.000 189 203 655 | 11.2 |
+| (10, 5, 8) | −0.001 086 502 635; −0.000 990 349 570 | −0.000 210 814 342; −0.000 192 803 830 | 12.3 |
+| (10, 6, 8) | −0.001 095 239 520; −0.001 008 670 580 | −0.000 210 891 080; −0.000 195 429 988 | 17.7 |
+| (8, 6, 8), known | −0.001 095 274 932; −0.001 008 678 470 | −0.000 210 900 964; −0.000 195 433 523 | — |
+| (6, 4, 8), known | −0.001 066 325 535; −0.000 964 830 243 | −0.000 210 783 243; −0.000 189 243 698 | — |
+| (6, 4, 10), known | −0.001 066 325 495; −0.000 964 830 245 | −0.000 210 783 243; −0.000 189 243 698 | — |
+
+- **Every check passes:** norm − 1 = −9.2 × 10⁻⁹; A 1.5 × 10⁻¹⁶; B 5.0 × 10⁻¹⁶; C 4.7 × 10⁻⁷ (order 8) and 2.6 × 10⁻⁹ (order 10); D 1.4 × 10⁻⁶ (s_g) and 9.0 × 10⁻⁶ (transformed = plain); E 7.1 × 10⁻¹⁶; (7) and (8) for both rows. The rows ran at once, beside the fast set and D13, at 0.81 GB each.
+- **³Dᵒ (Q_B) = −0.001 095 239 520, u 1.76 × 10⁻⁵.** u: basis 1.75 × 10⁻⁵ (2|D6|; D5 = −2.044 × 10⁻⁵, D6 = −8.74 × 10⁻⁶, ρ = 0.428; geometric tail 6.5 × 10⁻⁶; power tail 1.12 × 10⁻⁵ at p = 3.16), state 1.4 × 10⁻⁷, order 8.1 × 10⁻¹¹, noise 7.7 × 10⁻¹⁴, asymmetry 0. PS7's row in use: −0.001 059 056 158, u 5.71 × 10⁻⁵. **The u falls 3.2-fold; RA: consistent** (PD1 − PS7 = −3.62 × 10⁻⁵ against 7.47 × 10⁻⁵); the use clause is met.
+- **¹Dᵒ (Q_C) = −0.000 210 891 080, u 2.36 × 10⁻⁷.** u: basis 1.96 × 10⁻⁷ (the power tail, p = 1.81; D5 = −1.36 × 10⁻⁷, D6 = −7.67 × 10⁻⁸, ρ = 0.565), state 3.9 × 10⁻⁸, order 2.9 × 10⁻¹³, noise 1.2 × 10⁻¹⁴. PS1's row in use: −0.000 198 981 406, u 1.42 × 10⁻⁵. **The u falls 60-fold; RA: consistent** (−1.19 × 10⁻⁵ against 1.44 × 10⁻⁵); the use clause is met.
+- **RB** (steps Ω_D 4 → 5 → 6). ³Dᵒ: T(E, E) −1.294 × 10⁻⁴, −5.63 × 10⁻⁵ (plain −1.163 × 10⁻⁴, −8.31 × 10⁻⁵); T(N, N) −1.56 × 10⁻⁶, −8.1 × 10⁻⁷ (plain −6.69 × 10⁻⁵, −4.92 × 10⁻⁵); T(N, E) about −1.2 × 10⁻⁶. ¹Dᵒ: T(E, E) equals plain (Q_C's electron–electron u is zero), −3.01 × 10⁻⁵, −1.66 × 10⁻⁵; T(N, N) −1.15 × 10⁻⁵, −6.4 × 10⁻⁶; T(N, E) +1.79 × 10⁻⁵, +9.9 × 10⁻⁶.
+- **The forecast** was right on every count but one: it had ¹Dᵒ's basis and state terms of the same size; the state term is 5 times smaller. The value row took 17.7 minutes (the probe's estimate was about 25).
+
+### 97d. What this shows (readings, not results)
+
+- Both rows are much sharper than the rows in use, and both RA read consistent, so a later rule may put both in. **Arithmetic, applied by no rule:** S_spin(2³P) and the 2³P total would move by −4.81 × 10⁻⁵ α⁷m (−0.0065 kHz); S_spin's u would fall from 1.60 × 10⁻⁴ to 1.06 × 10⁻⁴, and the total's joint u from 5.53 × 10⁻⁴ to 4.99 × 10⁻⁴ α⁷m (0.075 to 0.068 kHz). It cannot matter for the anomaly (0.477 MHz).
+- After that, S_spin's largest u part by far would be PT10's ³Pᵒ (Q_B) row (6.29 × 10⁻⁵ of 1.06 × 10⁻⁴), whose slow part is also the electron–electron unit (96d). PD1's ³Dᵒ row (1.76 × 10⁻⁵) would be second.
+- ³Dᵒ's u is twice its last step, from three rows at small Ω_D. The plain rows' step ratio rose from 0.81 to 0.84 between Ω_D = 8 and 12 (PS7); if the transformed ratio also rises at larger Ω_D, these three rows cannot show it (a limit). PS7's own power-law extrapolation (its value minus its tail, −0.001 115 64) lies 2.8 × 10⁻⁶ below PD1's interval (−0.001 112 86 at its lower end); both are three-point fits, and the reading decides nothing. For ¹Dᵒ, PS1's extrapolation (−0.000 210 79) lies inside PD1's interval.
+- ¹Dᵒ's row steps (about 10⁻⁷) are about a hundred times smaller than its unit forms' steps (about 10⁻⁵): the unit forms' steps cancel in the row's combination.
+
+### 97e. Stage D13: what PT1's u leaves where the electrons meet, and at a nucleus (`d13_ee_residual.py`; exact)
+
+- **Method.** Local expansions of the triplet state with Kato's cusp factors, derived in the script from the radial equations (1/4 for the relative p-wave where the electrons meet; −Z and −Z/2 for the s- and p-waves at a nucleus). Where the electrons meet, r = r₁ − r₂ with R fixed, ∇₁ − ∇₂ = 2∇_r and −½(∇₁² + ∇₂²) = −∇_r² − ¼∇_R² exactly; Ψⁱ = A_ik r_k (1 + r/4) + cubic terms. F and PT1's U (with PT1's w written in r and R) for every component (j, i), so for the Pᵒ and Dᵒ parts at once. The residual f − g is expanded along three rational unit rays; it is linear in the coefficients, so taking each in turn gives the general result exactly. Terms bounded where the electrons meet (−¼∇_R² U, V_N − E) cannot change the 1/r² and 1/r terms and are left out (argued, not computed).
+- **Results, all as derived (`d13_ee_residual_output.txt`):**
+  - Electrons meet, PT1's u_E: **no 1/r² term, but a 1/r term −½[n × A^{i·}]ʲ/r**, from the state's p-wave part there (A^{ik} = ∂Ψⁱ/∂r_k at r = 0). The source's own 1/r term (from the cusp factor 1 + r/4) gives +½; the Coulomb term (1/r) u_E gives −1. The cubic terms give none. **This confirms run 87's lead.** The term is l = 1 in the direction n, and r Y₁ is harmonic, so G maps it to an r ln r term, which integer powers of r₁₂ reach only slowly.
+  - With **U_L = (w/12) ln(r/(1 + r)) [r × (∇₁ − ∇₂)Ψⁱ]ʲ** added to u_E: no 1/r² and no 1/r term.
+  - Nucleus, PT1's u_N: no 1/r₁² term; a 1/r₁ term +(Z/2)[n × A^{i·}]ʲ/r₁ (l = 1) from the p-wave part and −2[n × Bⁱ n]ʲ/r₁ (l = 2) from the d-wave part.
+- **Readings, not results:**
+  - The nucleus leaves an l = 1 1/r₁ term of the same kind, yet T(N, N) converges fast in PD1's and run 87's rows (its steps 40 to 60 times smaller than plain). So the 1/r term alone does not explain why only T(E, E) is slow. A judgment, not derived: the basis has several exponents in r₁ and r₂ but only powers of r₁₂, which may let it follow r₁ ln r₁ more easily than r₁₂ ln r₁₂.
+  - Whether U_L speeds up T(E, E) only a trial can tell. It would apply to both Q_B rows (PT10's ³Pᵒ and PD1's ³Dᵒ), which are fixed linear maps on the same tensor.
+- **Limits:** local expansions only; nothing here gives the size of the effect on a row; no tool uses U_L yet.
+
+### 97f. Mistakes and corrections in run 88
+
+None changed a committed number.
+- D13's first version declared the cusp factor's unknown positive, so it found no solution at the nucleus (a = −Z). Fixed before any output.
+- D13's first full run was very slow: it simplified each expression on the ray before the series, and the ray variable was not declared positive. I stopped it (no output existed) and declared t > 0. My `pkill -f` pattern also matched the shell command I was running, which ended that command before its edit applied. The rows and the test runs were not touched; I reapplied the edit.
+- D13's docstring said −∇_r² of r ln r Y₁ gives +3Y₁/r; it gives −3Y₁/r. Fixed before the push. The code computes directly, so no output changed.
+- PD1's forecast was wrong on one count (97c).
+
+### 97g. Status of the claims
+
+New: P-303 (rule PD1) and P-304 (stage D13), at `derived`. Nothing in use changes: P-301 (S22) stands; the ³Dᵒ (Q_B) row in use is still PS7's (P-288) and the ¹Dᵒ (Q_C) row PS1's (P-191) until a later rule, pushed before its values, puts PD1's in. Not checked by W5c or an expert.
+
+### 97h. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **For the owner:** how S_HR's u is set (72h item 2); whether to run W5a (95h item 3). Unchanged.
+3. **Once W5a's rows are committed:** apply QP3 (95h item 4).
+4. **Without those** (all far below the anomaly):
+   - **Rule S23:** rule S22 re-applied for 2³P with PD1's two rows in S_spin in place of PS7's ³Dᵒ and PS1's ¹Dᵒ (each entering once), as PD1's use clauses allow, with S21's kind of guards, and the per-term table switched to it. Push it before its values. Its effect is known in advance (97d).
+   - **U_L in a trial:** a variant of run 87's tool (and of PT1's) whose Q_B electron–electron u has the scalar w/(2r) + (w/12) ln(r/(1 + r)) in place of w/(2r), with its gradient and checks C and D as before; trials at PD1's and run 87's sizes, comparing T(E, E)'s steps. Only then a rule. If it works, it could cut PT10's ³Pᵒ (Q_B) row, S_spin's largest part after S23.
+   - As before: a test of PQ2's tail (92h).
