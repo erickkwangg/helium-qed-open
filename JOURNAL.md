@@ -10753,6 +10753,7 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
     - One existing code file was changed: the table script. Its test file now has 130 tests (was 116). Eight earlier tests now read S14's E_VP or S21's values from the record, as those are no longer in use.
     - New: the rule and `tests/test_w5_s22.py`, 20 tests (19 fast, about 10 s; one slow, about 4 s). All pass on the committed files.
     - The S19 to S22, EP1 and table test files pass in one process in either order.
+    - After the record commit, all W5 fast tests (102 files) on the final code (f093f92, 01:22 to 01:26 UTC), in three parallel parts: 1,527 passed, 28 skipped, none failed.
     - The tests that read the claims, the task list and the journal passed on the final text (`test_agent_tools.py`, `test_w2_gate_summary.py`, `test_w3c_el2p_value.py`, `test_n2_tn_assembly.py`, `test_w2_bethe_spark.py`).
     - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
   - **Spend** before this run: W5's runs 1 to 84, $731.00. W5's cap is $3,000.
