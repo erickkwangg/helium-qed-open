@@ -8469,3 +8469,66 @@ New claim P-309 (rule S24 and the table switched to it), at `derived`. P-305 sta
 2. **For the owner:** how S_HR's u is set (72h item 2; the table's summary now names the reading behind that question); whether to run W5a (95h item 3). Unchanged.
 3. **Once W5a's rows are committed:** apply QP3 (95h item 4).
 4. **Without those** (all far below the anomaly): what sets T(E, E)'s rate in the Q_B rows is still open (98h), with no stage planned; check that CI passes `tests/test_w5_d12.py` at 0941997 or later (100a).
+
+## 102. Run 93 (2027-01-01, GitHub Actions run 53100287240; Claude Opus 5.5, max effort)
+
+### 102a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| f824c9c | The import-time precision scan (`import_precision_scan.py`), its record as produced at 97ed93a (`import_precision_scan.json`, `import_precision_scan_output.txt`) and `tests/test_w5_import_precision.py` (102b, 102c) |
+| 8b766dd | The committed-record test split so that CI's shallow checkout skips its git part (102f) |
+| (next) | This record, claim P-310, the task entry, the journal entry |
+
+Not a rule. No physics value was computed, compared or changed, and no existing code or test file was changed. E₂ was not touched; the owner's decision (21g) is still pending.
+
+**Why this step.** 101h items 1 to 3 wait for the owner or the DGX Spark, and item 4's T(E, E) rate has no stage planned (every such step is worth under 0.01 kHz). Run 90 fixed CI's D12 failure, a number that mpmath parsed at import at whatever precision was current then, and wrote down the lesson as "not checked across the repository" (99b). That failure went unseen for eleven runs (79 to 89), because each was told the latest CI run was a cancelled one. This run checks the lesson for every W5 module and test file, and finds what sets the precision in CI. Run 81 had found and fixed the other half for the rule tests, computations that run at the precision current at call time (90b); this run cites it and does not repeat it.
+
+**CI first (CLAUDE.md).** The latest completed CI run named in this run's instructions was cancelled (at 22adb4c), with no failing test listed, so there was nothing to fix first. During this run, the CI run at 0941997, the first with run 90's D12 fix, finished shards 0, 1 and 2: all three passed. Shard 2 holds `tests/test_w5_d12.py` (by `tools/test_shards.py` at that commit) and had failed on it in every completed CI run since run 78 (99b). So the fix holds in CI. Shard 3 was still running at 07:01 UTC.
+
+### 102b. The scan (`import_precision_scan.py`, f824c9c; not a rule)
+
+- **Part 1, sources (static).** Every `.py` file under `helium/` and `tests/` at the commit (1,399 at 97ed93a) is parsed with `ast`; nothing is imported. Listed: each assignment to mpmath's or python-flint's precision (`dps`, `prec`) that runs at import, in the module body, module-level blocks or class bodies, but not in a function or an `if __name__ == "__main__":` block. A spelling that sets an attribute of the module object and not the context (`import mpmath as mp; mp.dps = …`) is listed apart; none was found.
+- **Part 2, sinks (dynamic).** Each of W5's 216 modules and 111 test files is imported in a fresh process twice, with mpmath and flint at 53 bits and at 50 digits (169 bits), in a temporary git worktree at the commit, so that an import cannot write into the working tree. Every mpmath or flint number the import made is fingerprinted exactly: module globals, default arguments, class attributes, searched into dicts, lists, tuples and sets. A **sink** is a number whose fingerprint differs between the two imports. A **source** is a file whose import leaves the precision changed.
+- **Limits.** Numbers stored where the search does not reach (instance attributes, closures, caches) are not seen. The dynamic part imports W5's files only. A source set by a function at call time is not a source here (run 81's kind, 90b).
+
+### 102c. What it found (`import_precision_scan_output.txt`; 223 s on this runner, an AMD EPYC 9V74)
+
+- **All 327 files imported, at both precisions.** The worktree was clean afterwards: no import wrote a file. One module, `sp4_d2_diagnostic.py` (run 48's diagnostic), runs its whole computation at import, since it has no main guard (70 to 92 s per import).
+- **Sinks: 2, both harmless.** W5's code makes only 6 mpmath or flint numbers at import, in 5 files. Two depend on the precision, both default arguments: `d7_hydrogen_ops.numeric_check(a=mp.mpf("1e-25"))` and `d10_r2_hydrogen.check_w_rules(mu_num=mp.mpf("1e-12"))`. Each is the cutoff of a numerical check whose result is printed to two or three digits (`{e3:.1e}`, `{worst:.2e}`), so a change in its last bits cannot reach a committed file. I left both as they are. The other four are precision-independent: D12's `E_MODEL` (run 90's fix), and S7's and S8's `REL` tolerances, which are parsed after their module sets 40 digits.
+- **Sources: 91 import-time assignments in the repository, 25 of them in 24 W5 files.** 47 of W5's 327 files leave the precision changed after their import, in three ways:
+  - mpmath at 40 digits (136 bits) and flint at 200 bits (25 files): rules S5 to S24, `compare_s5.py` and `compare_s6.py`, each with `mp.mp.dps = 40` at import, and three test files that import them;
+  - flint at 200 bits only (19 files): the files that import C0's `c0_reassemble.py` or C8's `c8_hydrogenic.py`, each with `ctx.prec = 200` at import (13 compare scripts, `d7_matching.py`, `d9_vp_qbasis.py`, `table_w5.py` and three test files);
+  - mpmath at 50 digits (169 bits) (3 files): `d1_chi_mu_regions.py` and the two files that import it.
+- Across the repository, the values set at import are 12, 25, 30, 34, 40, 50 and 60 digits for mpmath (40 digits 38 times, 30 digits 22 times) and 200, 256 and 512 bits for flint, besides four set from a variable.
+
+### 102d. What this means in CI, and two preset runs (scratch; not committed)
+
+- **In CI, every test runs at the precision its shard's collection left.** pytest imports every test file of a shard before it runs any test. `tests/conftest.py`'s fixture restores the precision after each file to what it was when that file's tests began, and that is what collection left. So every test in a shard runs with mpmath at 53 bits or at one of the values above, and flint at 53 or 200 bits. Which one depends on which files share the shard. In a fresh process running one file, it is what that file's own imports leave. D12's failure was a number parsed at import while an earlier import had left more digits (99b). Run 81's was a computation at call time (90b).
+- **Preset run 1 (the state in which CI's D12 test failed).** W5's fast tests (the 110 files other than this run's), with mpmath at 169 bits and flint at 200, set before collection and again after it, by a scratch pytest plugin outside the repository, at f824c9c, in a separate worktree, in two parts: **1,720 passed, 28 skipped, none failed** (8.0 and 6.9 minutes; 98 slow tests deselected).
+- **Preset run 2** (mpmath at 30 digits, 103 bits, the second most common value set at import, below the 40 digits the rules set; flint at 53), the same way: **1,720 passed, 28 skipped, none failed** (7.9 and 6.8 minutes). The plugin printed the preset after collection and at the end of all four parts.
+- **The slow tests were not run this way.** Of W5's 85 slow test functions, 16 look from their text like reruns in the test process that are compared with committed files; two of them (D8's) in fact run their script in a fresh process through a helper. Reading the modules of the other 14: 11 are SymPy derivations (exact) or set their own precision with `workdps` (`d5_m1_exact`, `d5_middle_energy`); D12's sets 50 digits and parses `E_MODEL` at 53 bits (run 90); the two trial reruns (`pfree_trial`, `pweak_trial`) use no mpmath or flint in their own files, and their solve takes its precision as an argument (512 bits, `sp1_shr_p.solve_p`). Not run, so a reading only. The other slow reruns run their scripts in a fresh process (`subprocess`), which starts at 53 bits whatever the test process's state.
+
+### 102e. Readings, not results
+
+- No number that W5's code makes at import can move a committed file. W5's fast tests pass with the precision CI left in the D12 failure, and at 30 digits, below what the rules set. Together with run 81's fix (90b), the two known ways a shard's collection can change a W5 test's result are now covered for the fast tests.
+- What is left: rules S5 to S24 set 40 digits only when first imported and compute at whatever precision is current when called. Their tests set the 40 digits themselves (90b). A new test that calls a rule without that setup would run at its shard's precision.
+- **A proposal for the owner, not done** (it would change `tests/conftest.py`, shared by every task): the fixture could also report, or reset, the precision at the start of each test file's collection. A reset to 53 bits alone would break the rule tests whose module an earlier file imported first (90b's case), so a report is the safer first step.
+
+### 102f. Mistakes and corrections in run 93
+
+None changed a committed number.
+- My first draft of the scan listed the files to import from the working tree while importing them from the worktree at HEAD. Files not yet committed would then have failed. I changed both parts to read the worktree before the first full scan.
+- **A test that CI could not run.** The first version of the committed-record test (pushed in f824c9c) used git history: `merge-base` and `ls-tree` at the record's commit. CI checks out only the last commit (depth 1), so it would have failed there. I found this while the fast set ran, split the test, and pushed the fix in 8b766dd. The part without git checks the record's text and the findings in 102c. The git part skips when the commit is not in the clone, as `tests/test_w3b_el3_m1_form.py` does. In a depth-1 clone, 6 tests pass and 1 skips. No CI run tests f824c9c: every recent run of `tests.yml` is a `workflow_dispatch` started with an agent run, at that run's starting commit (this run's is at 97ed93a, still queued), so the next one will test this run's last commit.
+- One progress check waited 120 s in a single command and hit the tool's 2-minute limit, as in run 90 (99e). It only read the test logs.
+
+### 102g. Status of the claims
+
+New claim P-310 (the import-time precision scan and the two preset runs), at `derived`. P-294 (stage D12) stands, and CI now passes its test (102a). Not checked by W5c or an expert.
+
+### 102h. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **For the owner:** how S_HR's u is set (72h item 2); whether to run W5a (95h item 3); and, new, whether `tests/conftest.py` should report the precision that collection leaves (102e).
+3. **Once W5a's rows are committed:** apply QP3 (95h item 4).
+4. **Without those** (all far below the anomaly): what sets T(E, E)'s rate in the Q_B rows is still open (98h), with no stage planned. Check CI's shard 3 at 0941997 (still running at the end of this run, 102a) and the next CI run, the first with this run's test file.

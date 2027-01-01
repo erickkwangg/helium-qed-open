@@ -10989,3 +10989,38 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without those (NOTES 101h): what makes the slowest sums slow is still open, with no stage planned.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2027-01-01 07:00 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 93)
+- Did:
+  - **CI first.** The latest completed CI run named in my instructions was cancelled, with no failing tests listed, so there was nothing to fix first.
+  - **Run 90's fix holds in CI.** During this run, CI finished three of its four parts at 0941997, the first commit with run 90's fix of the D12 test. All three passed, including the part that holds the D12 test. That part had failed in every completed CI run since run 78. The fourth part was still running at the end of this run.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Without the owner's decisions, each physics step left is worth under 0.01 kHz. So this run did a check that run 90 named but never ran.
+  - The D12 test failed because one number was made when its file loaded, at whatever working precision the math library had at that moment. That failure went unseen for eleven runs. I searched all of W5's code and tests for more of that kind.
+  - New tool, `import_precision_scan.py`. It reads all 1,399 Python files in `helium/` and `tests/` for lines that set the precision while a file loads. It also loads each of W5's 327 files twice, once at the default precision and once at 50 digits, and compares every high-precision number the load made.
+  - Then I ran W5's fast tests twice more, with the precision preset to values that CI can leave: 50 digits, as when the D12 test failed, and 30 digits.
+- Found:
+  - **Only 2 of W5's numbers depend on the precision at load time, and both are harmless.** Each is a default cutoff of a numerical check whose result is printed to two or three digits, so no committed file can change. I left both as they are.
+  - **But 47 of W5's 327 files change the precision when they load.** The rule files S5 to S24, for example, set 40 digits. Across the repository, 91 lines do this.
+  - **What that means:** in CI, each test runs at whatever precision the loading of its group of test files left. That depends on which files happen to share the group.
+  - **W5's fast tests do not depend on it.** With the precision preset to 50 digits, and again to 30 digits, all 1,720 passed both times (28 skipped).
+  - Run 81 had already fixed the other half of this problem, for the rule tests (NOTES 90b).
+  - A proposal for the owner, not done, because the file is shared by every task: `tests/conftest.py` could report the precision that loading leaves. Resetting it would break some rule tests, so a report is the safer first step.
+  - New claim P-310 (derived). No physics value was computed, compared or changed. Not checked by the blind checker W5c or an expert.
+  - **Mistakes** (none changed a committed number):
+    - My first version of one new test needed the repository's history, which CI's checkout leaves out, so it would have failed in CI. I fixed it before any CI run reached it; in a copy without the history it now skips that part.
+    - My first draft of the tool listed files from one copy of the repository and loaded them from another. I fixed it before the first full scan.
+    - One progress check waited 120 s and hit the tool's time limit, as in run 90.
+  - **Tests:**
+    - The fast set ran in four parallel parts on the tool's commit (f824c9c, 06:40 to 07:00 UTC, in a separate copy of the repository, beside the two preset runs): 4,134 passed, 34 skipped, none failed.
+    - New: `tests/test_w5_import_precision.py` (7 tests, about 1 s). All pass. No existing code or test file was changed.
+    - The tests that read the claims, the task list and the journal passed on the final text (`test_agent_tools.py`, `test_w2_gate_summary.py`, `test_w3c_el2p_value.py`, `test_n2_tn_assembly.py`, `test_w2_bethe_spark.py`).
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 92, $805.08. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **For the owner**, as in runs 18 to 92: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Also for the owner: how S_HR's uncertainty is set (NOTES 72h item 2), and whether to run W5a on the DGX Spark (optional, low in value), both unchanged. New: whether `tests/conftest.py` should report the precision that loading leaves (NOTES 102e).
+  - Without those (NOTES 102h): what makes the slowest sums slow is still open, with no stage planned.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress
