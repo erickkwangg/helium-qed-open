@@ -10652,6 +10652,7 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - **Tests:**
     - The fast set ran in three parallel parts on the run's starting commit (32efd10, 23:24 to 23:42 UTC, in a separate copy of the repository, beside the first two rows): 3,841 passed, 34 skipped, none failed.
     - No existing code or test file was changed. New: the rule and `tests/test_w5_pq2.py`, 10 tests (all fast, about 1 s). All pass on the committed files.
+    - After the record commit, all W5 fast tests (99 files) on the final code (6d494b6), in three parallel parts: 1,443 passed, 28 skipped, none failed.
     - The tests that read the claims, the task list and the journal passed on the final text (`test_agent_tools.py`, `test_w2_gate_summary.py`, `test_w3c_el2p_value.py`, `test_n2_tn_assembly.py`, `test_w2_bethe_spark.py`).
     - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
   - **Spend** before this run: W5's runs 1 to 81, $709.67. W5's cap is $3,000.
