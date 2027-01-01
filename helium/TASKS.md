@@ -1284,7 +1284,7 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - Spend: W3's 30 runs are logged at $571.68 and W3b's first five runs at $105.07; this run is logged by the workflow. Together they count under W3's cap of $2,000.
 
 ### W5 — Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation
-- Status: in progress (run 90, 2027-01-01, GitHub Actions run 53087997249, lead, claude-opus-5-5)
+- Status: in progress (run 91, 2027-01-01, GitHub Actions run 53092525285, lead, claude-opus-5-5)
 - Prerequisites: G2, W3
 - Notes: added by the owner on 2026-12-18. Preregistered, confirmatory for our own derivation's total (PREREGISTRATION.md section 0: H5 re-assembled these terms from the published formulas with our own expectation values; that comparison is exploratory and is not repeated here). Runs on Claude Opus 5.5 at max effort (the default). Blind checker: W5c. May span many runs; sub-tasks W5a, W5b, … if useful.
 - Sources (record the versions): PYP21 = arXiv:2103.01037v2: E_SE (lines 294–384; second order 331–383, spin traces 369–382), E_VP (386–404), E_rad2 (eq:QED2, 406–415), E_rad3 (eq:QED3, 417–429), He⁺ (679–682), Tables 2–5. PYP21r = arXiv:2012.00503v2: the derivation of E_SE and E_VP, and He⁺'s E_VP (lines 2215, 2224; the missing 1/π of C0's M2). Open questions from the setup checks: M3 (Table 5 needs the spin-dependent second-order rows of E_SE counted twice; PYP21r's `total2`, line 1955, lacks that factor 2), A2's row VP3 (a possible double count in E_VP's electron–electron coefficient, 52/63 against 26/63), and M4 (some Table 5 entries look truncated, not rounded).
@@ -2424,6 +2424,15 @@ Conventions for all six tasks (they follow R3's and R3c's practice):
   - **Next** (99g): the owner's decisions (E₂; S_HR's u; W5a). Without them: what sets T(E, E)'s rate (open; no stage planned); a test of PQ2's tail; check that CI passes the D12 test on f0d7262 or later.
   - Tests: `tests/test_w5_d12.py`, 17 tests (was 15; 16 fast, about 4 s; one slow, about 16 s); `tests/test_w5_ul_trial.py`, 18 tests (was 11; 16 fast, under 1 s; two slow, about 45 s). All pass. The fast set: see the journal entry.
   - Spend before this run: W5's runs 1 to 89, $779.25 (`runs/log.jsonl`); W5's cap is $3,000.
+- Progress (2027-01-01, run 91, cloud): rule PQ3, a test of rule PQ2's tail for the ³Fᵒ (Q_D) row by two larger rows, and a value from them (99g item 4, third entry; 91e). Record: NOTES section 100; claim P-308 (derived). Estimates. Not blind: PQ2's rows and value and PS3's plain rows at the new sizes were known; the printed ³Fᵒ (Q_D) row was not opened. Nothing in use changes, and nothing was compared with a published value. E₂ was not touched; the owner's decision (NOTES 21g) is still pending.
+  - **CI first:** the latest completed run named in the instructions was cancelled, with no failures. During the run, CI at 5694e60 (before run 90's D12 fix) finished: only the D12 test failed, as run 90 found. CI at 0941997 (with the fix) was still running at the end.
+  - **Rule PQ3** (`pq3_fo_tail_p.py`, pushed in c2abeee before any part): transformed rows at (10, 7, 8) and (10, 8, 8), their quadratures split into 2 and 4 parts by the new tool `fo_split_p.py` (run 81's row code unchanged; merged = unsplit to 3 × 10⁻¹⁶ on a small basis). A test, 'holds' if the steps keep falling and the power law through Ω_F = 6, 7, 8 has its limit inside PQ2's interval; a value V(10, 8, 8) with PQ2's form of u; RA; a use clause.
+  - **Result** (a9b6730, e44d72b): every check passes. **The test holds:** the steps are 0.99 and 0.98 of PQ2's law continued, the local power rises from 1.41 to 1.52, and the new limit lies at 0.92 of PQ2's u. **³Fᵒ (Q_D) = −0.000 493 215 007, u 2.36 × 10⁻⁶** (PQ2's 3.93 × 10⁻⁶); RA consistent; the use clause is met.
+  - **Reading:** PQ2's tail was on the long side. PQ3's own interval is tight: the lower laws' limits lie below it by 0.11 and 0.05 of its u, as a rising p predicts (NOTES 100d). Putting PQ3's row in use would move the 2³P total by −0.000 35 kHz and its u by about −0.0004 kHz.
+  - **Mistakes** (100f): three wrong expectations in my first draft of the rule's tests, fixed before the push; two forecast misses (a merge's time and memory). No committed number changed.
+  - **Next** (100h): the owner's decisions (E₂; S_HR's u; W5a). Without them: optionally rule S24, which puts PQ3's row in S_spin; what sets T(E, E)'s rate (open; no stage planned); check CI on the D12 fix.
+  - Tests: `tests/test_w5_fo_split.py` (7 tests: 6 fast, under 2 s; one slow, about 20 s) and `tests/test_w5_pq3.py` (30 fast tests, about 1 s). All pass. The fast set: see the journal entry.
+  - Spend before this run: W5's runs 1 to 90, $788.24 (`runs/log.jsonl`); W5's cap is $3,000.
 
 ### W5a — Q₅₇ of 2³P at Ω = 18 (rule QP3's rows), on the DGX Spark `needs-spark`
 - Status: todo

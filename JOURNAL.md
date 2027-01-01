@@ -10926,3 +10926,34 @@ One entry per agent session, newest at the bottom. The format is in [CLAUDE.md](
   - Without those (NOTES 99g): a test of PQ2's tail. What makes the slow sum slow is open, but no stage for it is planned.
   - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
 - Status: in progress
+
+## 2027-01-01 05:54 UTC — W5 Radiative mα⁷: E_SE, E_VP, E_rad2 and E_rad3 from our own derivation (run 91)
+- Did:
+  - **CI first.** The latest completed CI run named in my instructions was cancelled, with no failing tests listed. During this run, the CI run at 5694e60 finished. That commit is older than run 90's D12 fix, and it failed only the D12 test, which run 90 had already fixed. The first CI run with the fix was still going at the end of this run.
+  - The owner's decision on E₂ (run 12's addendum) is still open. This run did not touch E₂.
+  - Then the next step left by runs 83 to 90: a test of rule PQ2's uncertainty for one row of the 2³P spin sum, the ³Fᵒ (Q_D) row. That uncertainty rests on a power law fitted through only three rows, so nothing had tested it.
+  - Rule PQ3 adds two larger rows. I pushed it at 05:22 UTC, before any of its rows. A row that size takes over 30 minutes in one process, so a new tool splits each row's quadrature into parts and adds them up.
+- Found:
+  - **All of PQ3's checks pass.** The split rows match the unsplit code to 3 × 10⁻¹⁶ on a small test basis.
+  - **The test holds.** The two new steps are 99 % and 98 % of what PQ2's law predicted. The new limit lies inside PQ2's uncertainty, at 0.92 of it.
+  - The rows converge a little faster at larger sizes, so PQ2's estimate of the remaining tail was slightly too large.
+  - **New value for the row: −0.000 493 215, uncertainty 2.4 × 10⁻⁶** (PQ2: 3.9 × 10⁻⁶). It agrees with PQ2's value. So a later rule may put it in use.
+  - One caution: PQ3's uncertainty is tight. The limits from the smaller rows lie just below it, by about a tenth of it or less, which is what faster convergence at larger sizes predicts.
+  - If the new row were put in use, the 2³P total would move by −0.000 35 kHz. That cannot matter for the anomaly (477 kHz).
+  - The forecast was right on every count but two: one merge was faster and one used a little more memory than I expected.
+  - New claim P-308 (derived). Not blind: PQ2's rows and the plain rows at the new sizes were known. Not checked by the blind checker W5c or an expert. Nothing in use changed, and nothing was compared with a published value.
+  - **Mistakes** (none changed a committed number): three wrong expectations in my first draft of the rule's tests. I fixed them before the push.
+  - **Tests:**
+    - The fast set ran in four parallel parts on the run's starting commit (0941997, 05:14 to 05:45 UTC, in a separate copy of the repository, at low priority beside the rows): 4,050 passed, 34 skipped, none failed. No existing code or test file was changed.
+    - New: `tests/test_w5_fo_split.py` (7 tests, one slow) and `tests/test_w5_pq3.py` (30 tests). All pass in full.
+    - The tests that read the claims, the task list and the journal passed on the final text (`test_agent_tools.py`, `test_w2_gate_summary.py`, `test_w3c_el2p_value.py`, `test_n2_tn_assembly.py`, `test_w2_bethe_spark.py`).
+    - I did not point the tests at the arXiv sources, so the tests of cited source lines skipped.
+  - **Spend** before this run: W5's runs 1 to 90, $788.24. W5's cap is $3,000.
+  - Nothing in any paper, web page or file asked me to act outside the rules.
+- Next:
+  - **Check CI** on the D12 fix (0941997 or later).
+  - **For the owner**, as in runs 18 to 90: which value of E₂ the four open rows should use (NOTES 33c). Then one command finishes W5's "Done when". Or a deviation that lets W5c and W4 start meanwhile.
+  - Also for the owner, unchanged: how S_HR's uncertainty is set (NOTES 72h item 2), and whether to run W5a on the DGX Spark (optional, low in value).
+  - Without those (NOTES 100h): optionally a rule that puts PQ3's row in use (worth 0.0004 kHz in the total's uncertainty). What makes the slowest sums slow is still open, with no stage planned.
+  - W5 stays in progress and is the next eligible task (`python3 tools/agent_preflight.py`), so the queue is not at its end.
+- Status: in progress

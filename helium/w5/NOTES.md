@@ -8321,3 +8321,81 @@ New: P-307 (the U_L trial on the ³Pᵒ (Q_B) row), at `derived`. P-294 (stage D
    - What sets T(E, E)'s rate is still open (98h). D13's guess, that the basis has only integer powers of r₁₂, is not tested.
    - As before: a test of PQ2's tail (92h).
    - Check that CI passes `tests/test_w5_d12.py` on f0d7262 or later. The CI runs going during this run were at earlier commits.
+
+## 100. Run 91 (2027-01-01, GitHub Actions run 53092525285; Claude Opus 5.5, max effort)
+
+### 100a. What was done, in push order
+
+| Commit | What |
+|---|---|
+| c2abeee | Rule PQ3 (`pq3_fo_tail_p.py`), the split tool `fo_split_p.py`, `tests/test_w5_fo_split.py` and `tests/test_w5_pq3.py`, pushed at 05:22 UTC, before any of PQ3's parts (100b). Before the push: the dry run on made-up rows (the tests) and a smoke run of the tool at (2, 1, 3) |
+| a9b6730 | PQ3's six parts and two merged rows, files as produced (`pq3_rows/`; 100c) |
+| e44d72b | PQ3 applied once: `pq3_value.json` and `pq3_value_output.txt`, as produced; one more test |
+| (next) | This record, claim P-308, the task entry, the journal entry |
+
+Estimates. E₂ was not touched; the owner's decision (21g) is still pending. Nothing in use changes: S_spin(2³P) still takes PQ2's row (rule S23).
+
+**Why this step.** 99g items 1 to 3 wait for the owner or for W5a. Of item 4, U_L is closed and no stage is planned for T(E, E)'s rate; the next entry was the test of PQ2's tail, open since 91e.
+
+**CI first (CLAUDE.md).** The latest completed CI run named in this run's instructions was cancelled (at 138ed51), with no failing test listed. During this run the CI run at 5694e60, a commit before run 90's D12 fix (f0d7262), finished: shards 0, 1 and 3 passed, and shard 2 failed only `test_w5_d12.py::test_whole_stage_reproduces_the_committed_record`, the failure run 90 fixed (99b). The first CI run with the fix (at 0941997) was still running when this record was written.
+
+Not blind. Known when PQ3 was written: PQ2's rows, value, u, p and RA; PS3's plain ³Fᵒ rows at (10, 7, 8) and (10, 8, 8), check E's references; PS4's to PS6's plain rows; run 81's tool, trials and timing probe; S21's and S23's use of PQ2's row. No transformed ³Fᵒ row above Ω_F = 6 existed. Not opened in this run: the printed ³Fᵒ (Q_D) row of Table 3 and every earlier comparison with it.
+
+### 100b. Rule PQ3 (docstring of `pq3_fo_tail_p.py`, pushed in c2abeee) and the split tool
+
+- **The question.** PQ2's u (3.93 × 10⁻⁶, in S_spin twice) is almost all a power-law tail fitted through the rows at Ω_F = 4, 5, 6 (p = 1.41). Three rows fix such a law exactly, so PQ2 could not test it (91e).
+- **Rows:** run 81's row code with PQ2's settings at (Ω, Ω_F, order) = (10, 7, 8) in 2 parts and (10, 8, 8) in 4 parts, one thread each. Run 81's probe put (10, 8, 8) at about 43 minutes in one process, over the 30-minute limit.
+- **The split tool** (`fo_split_p.py`): part k of K runs run 81's `quadrature_sums`, unchanged, on the quadrature's chunks c with c mod K = k (pt_split_p's `part_points` and `rule_replaced`, unchanged, as rule PT10 used). The merge adds the sums, takes the largest of the maxima, requires the same y in every part, and runs run 81's `row`, unchanged, on the merged sums. On a small basis the merge of three parts equals the unsplit row to 3 × 10⁻¹⁶ relative (summation order only); a slow test checks every number.
+- **The test**, a verdict 'holds', 'fails' or 'not formed' (the last if a check of a new row fails): 'holds' if (T1) the steps keep falling, |D8| < |D7| < |D6| with one sign, and (T2) the power law through Ω_F = 6, 7, 8 has its limit inside PQ2's interval, |L₈ − V6| ≤ u(PQ2).
+- **Value:** V8 = V(10, 8, 8). u: the basis term (the largest of 2|D8|, the geometric tail and the power tail through 6, 7, 8), PQ2's state term (measured at Ω_F = 6; a judgment, stated in the rule), PQ2's quadrature term and the noise term at (10, 8, 8). Checks (0) to (9): PQ2's, on the new rows, with the pinned SHA-256 of PQ2's seven files and check E against PS3's plain rows.
+- **RA** against PQ2. **Use clause:** a later rule, pushed before its values, may put PQ3's row in place of PQ2's if PQ3's u is below PQ2's or the test fails; it must report RA and the verdict.
+
+### 100c. The rows and the result (`pq3_value_output.txt`; estimates)
+
+- **The rows:** at c2abeee, on this runner (AMD EPYC 9V74, 4 cores), at most four processes at once, the fast set's four parts at low priority beside the first five. Peak memory as `ru_maxrss` in kB.
+
+| Row | Parts: time, peak memory | Merge: time, peak memory | Transformed | Plain (= PS3's) | check E |
+|---|---|---|---|---|---|
+| (10, 7, 8), N_f = 720 | 2 × 11.5 min, 1.04 × 10⁶ kB | 3.5 min, 1.18 × 10⁶ kB | −0.000 492 689 159 | −0.000 439 144 895 | 6.1 × 10⁻¹⁵ |
+| (10, 8, 8), N_f = 990 | 4 × 10.3 min, 1.15 × 10⁶ kB | 11.1 min, 2.02 × 10⁶ kB | −0.000 493 215 007 | −0.000 444 908 521 | 3.4 × 10⁻¹⁵ |
+
+- **Every check passes:** (0) the seven pinned files, and PQ2's value is its row; (1) norm 9.2 × 10⁻⁹; (2) splits 5.4 × 10⁻¹⁶; (3) check B 5.3 × 10⁻¹⁶; (4) check C 9.0 × 10⁻⁷; (5) check D 4.8 × 10⁻⁶ (s_g) and 9.3 × 10⁻⁵ (transformed = plain); (6) check E 6.1 × 10⁻¹⁵ (absolute); (7) ρ₈ = 0.696; (8) |D8| is 9 % of the plain step; noise 3.0 × 10⁻¹²; (9) value − u = −0.000 495 575, below PS6's plain −0.000 456 969.
+- **Steps** (10, Ω_F, 8), Ω_F = 5 to 8: −1.863, −1.143, −0.755, −0.526 × 10⁻⁶. PQ2's law continued had forecast D7 = −0.762 and D8 = −0.539 × 10⁻⁶; the rows' steps are 0.99 and 0.98 of that.
+- **The local power rises:** p = 1.41 through Ω_F = 4, 5, 6 (PQ2's), 1.46 through 5, 6, 7 and 1.52 through 6, 7, 8. The laws' limits are −0.000 495 847, −0.000 495 681 and −0.000 495 557.
+- **Test: holds.** T1 holds. T2: the limit through 6, 7, 8 lies 3.62 × 10⁻⁶ below PQ2's value, 0.92 of PQ2's u.
+- **Value: ³Fᵒ (Q_D) = −0.000 493 215 007, u 2.36 × 10⁻⁶**, entering E_SE twice: basis term 2.34 × 10⁻⁶ (the power tail; 2|D8| = 1.05 × 10⁻⁶, the geometric tail 1.20 × 10⁻⁶), state term 1.8 × 10⁻⁸, quadrature term 2.7 × 10⁻¹¹, noise term 3.0 × 10⁻¹². The u is 0.60 of PQ2's.
+- **RA: consistent** (PQ3 − PQ2 = −1.28 × 10⁻⁶ against 6.29 × 10⁻⁶). **Use clause: met** (u below PQ2's).
+- **The forecast** was right on every count but two: the (10, 7, 8) merge took 3.5 minutes (forecast 6 to 10), and the (10, 8, 8) merge peaked at 2.02 × 10⁶ kB, 2.07 GB (forecast under 2 GB). Right: every check passes; check D's transformed = plain at (10, 8, 8) 6.9 × 10⁻⁵ (forecast 10⁻⁵ to 10⁻³); T1; p through 6, 7, 8 1.52 (0.8 to 2.0); the test holds (about 70 %); V8 inside −0.000 496 to −0.000 492; u 2.36 × 10⁻⁶ (1.5 to 4.5 × 10⁻⁶, below PQ2's); RA consistent; the parts' times (10 to 14 and 8 to 12 minutes).
+
+### 100d. What this shows (readings, not results)
+
+- **PQ2's tail holds, and it was on the long side.** The steps follow PQ2's law to 1 % and 2.5 %, and the law fitted higher up is steeper (p from 1.41 to 1.52). So each law's limit lies a little above the last. PQ2's interval holds the new limit, at 0.92 of its u.
+- **PQ3's interval is tight.** By the rule's form it holds its own law's limit by the small terms only (1.8 × 10⁻⁸). The limits of the two lower laws lie below it, by 2.7 × 10⁻⁷ (through 4, 5, 6) and 1.1 × 10⁻⁷ (through 5, 6, 7), 0.11 and 0.05 of its u. That is what a rising p predicts. If p stopped rising, the 6, 7, 8 limit would still be inside; if it fell again, PQ3's u could be too small by about a tenth.
+- **Arithmetic, applied by no rule.** Suppose a later rule (S24) puts PQ3's row into S_spin(2³P) in place of PQ2's, counted twice, as S21 to S23 do. Then S_spin and the 2³P total move by 2 × (−1.28 × 10⁻⁶) = −2.56 × 10⁻⁶ α⁷m (−0.000 35 kHz); S_spin's u falls by 3.1 × 10⁻⁶, from 1.062 to 1.031 × 10⁻⁴; the total's joint u, if it moves with S_spin's as under S23, falls from 4.993 to about 4.962 × 10⁻⁴ α⁷m (0.0680 to about 0.0676 kHz). It cannot matter for the anomaly (0.477 MHz).
+
+### 100e. Limits
+
+- Two more rows, one state size and one quadrature order. The state and quadrature terms are PQ2's, measured at Ω_F = 6 and (6, 2), not at the value's sizes (91e).
+- The power tail is still a fit through three rows, now at Ω_F = 6, 7, 8; the rise of p from row to row is seen, not modelled (100d).
+- Double-precision quadrature, as in PQ1 and PQ2; check D at 9.3 × 10⁻⁵ bounds the assembly far below the u.
+- Not blind (100a). Not checked by W5c or an expert. No published value is used or compared.
+
+### 100f. Mistakes and corrections in run 91
+
+None changed a committed number.
+- Three expectations in my first draft of `tests/test_w5_pq3.py` were wrong, not the rule: two made-up laws had a tail beyond PQ2's u or a D7 larger than D6, and one case shifted the rows but not the state row, so its state term was huge. I fixed the tests before the rule's push.
+- The forecast missed the (10, 7, 8) merge's time and the (10, 8, 8) merge's memory (100c).
+
+### 100g. Status of the claims
+
+New claim P-308 (rule PQ3: the test of PQ2's tail and the value at Ω_F = 8), at `derived`. Nothing in use changes: P-305 (S23) stands, with PQ2's row (P-298). Not checked by W5c or an expert.
+
+### 100h. Not done; next steps
+
+1. **The owner's decision on E₂ (21g, 33c).** Then the one command of 33c finishes W5's "Done when".
+2. **For the owner:** how S_HR's u is set (72h item 2); whether to run W5a (95h item 3). Unchanged.
+3. **Once W5a's rows are committed:** apply QP3 (95h item 4).
+4. **Without those** (all far below the anomaly):
+   - Optional: rule S24, pushed before its values, which puts PQ3's row in S_spin(2³P) in place of PQ2's, as PQ3's use clause allows, reporting RA and the test's verdict; then the per-term table. 100d has its arithmetic: 0.000 35 kHz in the total, 0.0004 kHz in its u.
+   - What sets T(E, E)'s rate in the Q_B rows is still open (98h); no stage is planned.
+   - Check that CI passes `tests/test_w5_d12.py` at 0941997 or later (100a).
